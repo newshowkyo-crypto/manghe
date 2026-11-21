@@ -75,4 +75,12 @@ router.get('/api/campaign/box_rain/schedule', authMiddleware, (req, res) => {
   return res.json({ code: 200, msg: 'success', data: campaigns.modules.box_rain.schedule(db) });
 });
 
+router.get('/api/campaign/flash/status', authMiddleware, (req, res) => {
+  const db = getDB();
+  const flash = require('../lib/campaigns/flash-window');
+  const cfg = require('../lib/campaign-engine').getConfig(db, 'flash_boost');
+  const a = flash.activeWindow(new Date());
+  return res.json({ code: 200, msg: 'success', data: { enabled: !!(cfg && cfg.enabled), today_count: flash.dayWindows(db, new Date().toISOString().slice(0, 10)).length, ...a } });
+});
+
 module.exports = router;

@@ -7,6 +7,7 @@ const fair = require('../services/fair');
 const openService = require('../services/fair/open-service');
 const campaigns = require('../lib/campaigns');
 const capi = require('../services/capi');
+const flash = require('../lib/campaigns/flash-window');
 
 const router = express.Router();
 
@@ -67,6 +68,8 @@ router.post('/open', authMiddleware, async (req, res) => {
       const boxPrice = Math.floor((r.spent || 0) / Math.max(1, (r.results || []).length));
       await campaigns.onFirstOpen(db, req.user.id);
       await campaigns.onOpen(db, req.user.id, Number(count) || 1, r.results || [], boxPrice, Number(box_id));
+      // 闪电窗加成（K16/M22-C：窗内 ×2 等额返 balance）
+      try { const fw = flash.activeWindow(new Date()); await flash.onOpen(db, req.user.id, boxPrice, fw.active); } catch (e) { console.error('[fair] flash:', e.message); }
       // FirstOpen 主转化（J31：首次成功开盒 → emit；value=盒价，不可关改名）
       if (db.prepare('SELECT count(*) c FROM fair_open_record WHERE member_id = ?').get(req.user.id).c === (r.results || []).length) {
         const attr = db.prepare('SELECT click_id FROM attribution WHERE member_id = ? ORDER BY id DESC LIMIT 1').get(req.user.id);

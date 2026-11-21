@@ -186,6 +186,12 @@ if (process.env.MX_RECALL !== 'off') {
   const recallTimer = setInterval(() => { require('./lib/recall-sequence').sweep(recallDb).catch((e) => console.error('[recall]', e.message)); }, 3600000);
   recallTimer.unref && recallTimer.unref();
 }
+// 闪电窗推送（K16：每 5 分钟查窗开→push 订阅者）
+if (process.env.MX_FLASH_NOTIFY !== 'off') {
+  const flashDb = db.getDB();
+  const flashTimer = setInterval(() => { require('./lib/campaigns/flash-window').sweepNotify(flashDb).catch((e) => console.error('[flash]', e.message)); }, 300000);
+  flashTimer.unref && flashTimer.unref();
+}
 // 分渠道 CPA 守门（J32：每小时扫，超阈值自动暂停链接）
 if (process.env.MX_CHANNEL_GUARD !== 'off') {
   const guardDb = db.getDB();
