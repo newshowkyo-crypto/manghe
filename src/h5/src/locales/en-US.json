@@ -478,7 +478,12 @@
     "type_other": "Other",
     "carousel": "Carousel",
     "gameplay_entry": "Gameplay",
-    "winning_scroll": "Winners"
+    "winning_scroll": "Winners",
+    "mx_view_odds": "View odds",
+    "mx_act_signin": "Daily check-in",
+    "mx_act_rain": "Box rain",
+    "mx_act_recharge": "Recharge",
+    "mx_top_winners": "Top winners today"
   },
   "ranking": {
     "tab_daily": "Daily",

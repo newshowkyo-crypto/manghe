@@ -1,0 +1,51 @@
+<template>
+  <div class="act-banner" v-if="visible">
+    <div class="paid-line" v-if="paidToday > 0">
+      💸 MX${{ (paidToday / 100).toLocaleString('es-MX') }} pagados hoy
+    </div>
+    <div class="entries">
+      <div class="entry" @click="go('/campaign/signin')">📅 {{ $t('home.mx_act_signin') }}</div>
+      <div class="entry" :class="{ hot: rainSoon }" @click="go('/campaign/box_rain')">🌧️ {{ rainText }}</div>
+      <div class="entry" @click="go('/pay/mx')">💳 {{ $t('home.mx_act_recharge') }}</div>
+    </div>
+  </div>
+</template>
+
+<script>
+// 活动入口横幅（任务卡 K01 / M19#8 金额贴纸）：paid_today 真数据（0 隐藏）；box_rain :00/:30 亮起
+import api from '../../utils/api'
+
+export default {
+  name: 'ActivityBanner',
+  data() { return { paidToday: 0, rainSoon: false, timer: null } },
+  computed: {
+    rainText() { return this.rainSoon ? '🌧️ ¡Lluvia AHORA!' : this.$t('home.mx_act_rain') },
+    visible() { return this.paidToday > 0 || true }, // 活动入口恒显；金额行按真数据
+  },
+  async mounted() {
+    try {
+      const r = await api.get('/campaign/paid_today')
+      this.paidToday = (r.data && r.data.paid_today_mx) || 0
+    } catch (e) { /* 未登录不拦 */ }
+    this.checkRain()
+    this.timer = setInterval(this.checkRain, 15000)
+  },
+  beforeUnmount() { clearInterval(this.timer) },
+  methods: {
+    checkRain() {
+      const m = new Date().getMinutes()
+      this.rainSoon = m === 0 || m === 30 // 整点/半点窗口亮起（K14 半随机时刻上线后改读 schedule）
+    },
+    go(path) { this.$router.push(path) },
+  },
+}
+</script>
+
+<style scoped>
+.act-banner { background: var(--bg-card-solid); border-radius: 12px; margin: 0 12px 12px; padding: 12px 14px; }
+.paid-line { color: #16a34a; font-weight: 800; font-size: 14px; margin-bottom: 8px; }
+.entries { display: flex; gap: 8px; }
+.entry { flex: 1; text-align: center; background: #f7f8fa; border-radius: 8px; padding: 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.entry.hot { background: #fff1f1; color: #ee0a24; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .6; } }
+</style>

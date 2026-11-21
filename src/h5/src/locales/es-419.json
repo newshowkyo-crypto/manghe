@@ -478,7 +478,12 @@
     "type_other": "Otros",
     "carousel": "Carrusel",
     "gameplay_entry": "Juegos",
-    "winning_scroll": "Ganadores"
+    "winning_scroll": "Ganadores",
+    "mx_view_odds": "Ver probabilidades",
+    "mx_act_signin": "Check-in diario",
+    "mx_act_rain": "Lluvia de cajas",
+    "mx_act_recharge": "Recargar",
+    "mx_top_winners": "Top ganadores de hoy"
   },
   "ranking": {
     "tab_daily": "Diario",

@@ -123,4 +123,35 @@ router.get('/verify', (req, res) => {
   }
 });
 
+// GET /api/fair/list — MX 主题盒列表（K01 / API-规格-B §2.1）：只列 MX 盒（id>=8001），
+// EV 用 validateBoxEV 实算；异常盒剔除并记日志（公示契约兜底）
+router.get('/list', (req, res) => {
+  try {
+    const db = getDB();
+    const boxes = db.prepare('SELECT id, name, cover_image, price, extra_config FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id').all();
+    const data = [];
+    for (const b of boxes) {
+      let mx = null;
+      try { mx = (JSON.parse(b.extra_config || '{}').mx) || null; } catch { mx = null; }
+      if (!mx || !mx.price_cents) { console.error('[fair/list] skip no-mx box', b.id); continue; }
+      const items = openService.loadMxItems(db, b.id)
+        .map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents }));
+      const evr = fair.validateBoxEV({ price: mx.price_cents, items });
+      if (!evr.ok) { console.error('[fair/list] skip invalid box', b.id, evr.reasons.join(';')); continue; }
+      data.push({
+        id: b.id,
+        name: b.name,
+        price_cents: mx.price_cents,
+        cover: b.cover_image || null,
+        age_affinity: mx.age_affinity || 'all', // K06 未写则默认 all（K15/K17 不依赖此字段过滤）
+        ev_cents: evr.ev,
+      });
+    }
+    return res.json({ code: 200, msg: 'success', data: { boxes: data } });
+  } catch (e) {
+    console.error('[fair/list]', e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
 module.exports = router;

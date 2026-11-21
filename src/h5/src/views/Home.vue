@@ -25,7 +25,7 @@
         </van-notice-bar>
       </div>
 
-      <!-- 热门盲盒 -->
+      <!-- 热门盲盒（MX 主区：K01 改造——fair/list + MxBoxCard） -->
       <div class="section-title">
         <span>{{ $t('home.hot') }}</span>
         <van-button size="small" plain to="/shop" hairline>{{ $t('common.all') }}</van-button>
@@ -36,16 +36,19 @@
         <div class="skeleton-card skeleton" v-for="i in 4" :key="i" />
       </div>
 
-      <!-- 盲盒列表 -->
+      <!-- MX 盲盒列表（fair 内核盒） -->
       <div v-else class="box-grid">
-        <div class="box-card card-interactive" v-for="box in boxList" :key="box.id" @click="goBoxDetail(box.id)">
-          <img :src="box.cover_image || localPlaceholder" class="box-cover" loading="lazy" />
-          <div class="box-name">{{ box.name }}</div>
-          <div class="box-price">{{ $formatCurrency(box.price) }}</div>
-        </div>
+        <MxBoxCard v-for="box in mxBoxes" :key="box.id" :box="box"
+          @open="goBoxDetail" @odds="(id) => router.push('/fair/box/' + id)" />
       </div>
 
-      <van-empty v-if="!loading && boxList.length === 0" :description="$t('common.no_data')" />
+      <van-empty v-if="!loading && mxBoxes.length === 0" :description="$t('common.no_data')" />
+
+      <!-- 活动入口横幅（paid_today 真数据 + 三入口） -->
+      <ActivityBanner />
+
+      <!-- Top ganadores（真实流水） -->
+      <TopWinners />
     </van-pull-refresh>
   </div>
 </template>
@@ -54,17 +57,16 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '../utils/api'
+import MxBoxCard from '../components/home/MxBoxCard.vue'
+import ActivityBanner from '../components/home/ActivityBanner.vue'
+import TopWinners from '../components/home/TopWinners.vue'
 
 const router = useRouter()
-const boxList = ref([])
 const loading = ref(false)
 const refreshing = ref(false)
 const banners = ref([
   { id: 1, url: '/assets/banner-default.png' }
 ])
-
-// 本地占位图
-const localPlaceholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="150" height="150"%3E%3Crect fill="%23eee" width="150" height="150"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="14" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EBox%3C/text%3E%3C/svg%3E'
 
 const gameTypes = [
   { key: 'normal', nameKey: 'game.normal', icon: 'gift-o', color: '#ee0a24' },
@@ -97,11 +99,14 @@ const goBoxDetail = (id) => {
   router.push(`/box/${id}`)
 }
 
+const mxBoxes = ref([])
+
 const loadData = async () => {
   loading.value = true
   try {
-    const res = await api.get('/box/list')
-    boxList.value = res.data || []
+    // K01：MX 盒列表走 fair 内核（/api/fair/list，契约见 API-规格-B §2.1）
+    const res = await api.get('/fair/list')
+    mxBoxes.value = (res.data && res.data.boxes) || []
   } catch (e) {
     console.error(e)
   } finally {
