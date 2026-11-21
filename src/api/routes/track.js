@@ -99,5 +99,30 @@ router.get('/api/track/region-policy', (req, res) => {
   return res.json({ code: 200, msg: 'success', data: { region, maintenance: (policy.maintenance || []).includes(region) } });
 });
 
+
+// ==================== 商店壳 click_id 前置签发（任务卡 J24 / M16）====================
+// GET /api/track/storeclick?v=a|b&... → 签发 click_id（landing=store_click）→ 302 主站（原 query 全透传）
+// GET /api/track/pixel?landing=store_view&... → 1px 打点（商店页访问）
+router.get('/api/track/storeclick', (req, res) => {
+  const db = getDB();
+  const captured = captureLanding(db, req, 'store_click');
+  setCookies(res, captured.row);
+  const qs = new URLSearchParams();
+  for (const k of ['ttclid', 'fbclid', 'gclid', 'ref_code', 'campaign', 'ad_id', 'utm_source', 'utm_campaign', 'src', 'v']) {
+    if (req.query[k]) qs.set(k, req.query[k]);
+  }
+  qs.set('click_id', captured.row.click_id); // 主站入口统一带 click_id（红线 11：原值透传不重建）
+  return res.redirect(302, '/main/home?' + qs.toString());
+});
+
+const PIXEL_GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
+router.get('/api/track/pixel', (req, res) => {
+  const db = getDB();
+  captureLanding(db, req, (req.query.landing || 'store_view').toString());
+  res.set('Content-Type', 'image/gif');
+  res.set('Cache-Control', 'no-store');
+  return res.status(200).send(PIXEL_GIF);
+});
+
 module.exports = router;                    // Express router（app.use 用）
 module.exports.s2sHandler = s2sHandler;    // 测试直取 handler

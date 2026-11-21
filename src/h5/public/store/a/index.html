@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caja Misteriosa MX — Premios reales</title>
+<style>
+:root { --brand:#7c3aed; --brand2:#a855f7; --ink:#1a1a2e; --muted:#6b7280; }
+* { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
+body { background:#f4f5f7; color:var(--ink); }
+.header { background:linear-gradient(160deg,var(--brand),var(--brand2)); padding:28px 18px 20px; text-align:center; color:#fff; }
+.logo-row { display:flex; align-items:center; justify-content:center; gap:10px; }
+.logo-badge { width:64px; height:64px; border-radius:16px; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.25); }
+.logo-badge svg { width:44px; height:44px; }
+.app-name { font-size:22px; font-weight:800; }
+.dev { font-size:12px; opacity:.85; margin-top:2px; }
+.banner { background:#fff3c4; color:#7a5b00; font-weight:700; font-size:14px; padding:10px 14px; border-radius:10px; margin:14px auto 0; max-width:420px; }
+.meta-row { display:flex; justify-content:center; gap:18px; margin-top:12px; font-size:12px; opacity:.9; }
+.shots { display:flex; gap:10px; overflow-x:auto; padding:16px 18px 6px; scroll-snap-type:x mandatory; }
+.shot { flex:0 0 62%; max-width:260px; aspect-ratio:9/16; border-radius:14px; scroll-snap-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:17px; text-align:center; padding:14px; }
+.shot.s1 { background:linear-gradient(150deg,#7c3aed,#c084fc); }
+.shot.s2 { background:linear-gradient(150deg,#0ea5e9,#67e8f9); }
+.shot.s3 { background:linear-gradient(150deg,#f59e0b,#fde047); color:#4a2c00; }
+.shot small { font-weight:500; font-size:12px; opacity:.9; margin-top:6px; }
+.desc { padding:12px 22px; font-size:13px; color:var(--muted); line-height:1.6; text-align:center; }
+.cta-bar { position:sticky; bottom:0; background:#fff; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -4px 16px rgba(0,0,0,.08); text-align:center; }
+.cta { display:block; width:100%; max-width:420px; margin:0 auto; background:linear-gradient(90deg,#16a34a,#22c55e); color:#fff; border:none; border-radius:12px; padding:15px; font-size:18px; font-weight:800; letter-spacing:.5px; cursor:pointer; }
+.cta:active { transform:scale(.98); }
+.trust { font-size:11px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo-row">
+    <div class="logo-badge" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="4" fill="#7c3aed"/><rect x="6" y="14" width="36" height="8" rx="3" fill="#a855f7"/><rect x="21" y="6" width="6" height="34" rx="2" fill="#fde047" transform="rotate(8 24 24)"/><circle cx="24" cy="38" r="4" fill="#fbbf24"/></svg>
+    </div>
+    <div>
+      <div class="app-name">Caja Misteriosa MX</div>
+      <div class="dev">Caja Misteriosa MX SA de CV · 12 MB · v2.4.0</div>
+    </div>
+  </div>
+  <div class="banner">🎁 Recibe tu primera caja GRATIS al instalar</div>
+  <div class="meta-row"><span>⚽ Premios reales</span><span>🔐 Probabilidades transparentes</span><span>🏦 Retiro vía SPEI</span></div>
+</div>
+
+<div class="shots">
+  <div class="shot s1">Abre tu caja<br><small>Probabilidades transparentes en cada caja</small></div>
+  <div class="shot s2">Gana premios reales<br><small>Gift cards, 3C y saldo SPEI</small></div>
+  <div class="shot s3">Retira vía SPEI<br><small>Recicla tu premio 24/7</small></div>
+</div>
+
+<p class="desc">Abre cajas misteriosas con premios reales: tarjetas de regalo, electrónica, saldo directo vía SPEI y más. Probabilidades publicadas y verificables. Mayores de 18 años.</p>
+
+<div class="cta-bar">
+  <button class="cta" id="installBtn">INSTALAR</button>
+  <div class="trust">Al continuar confirmas que tienes 18+ años.</div>
+</div>
+
+<script>
+// 商店风格落地壳·变体 A（任务卡 J24 / M16）
+// 合规底线：自有品牌呈现（不冒充任何第三方应用市场、无伪造评分）；INSTALAR = 签发 click_id 后 302 进主站
+(function () {
+  var qs = new URLSearchParams(window.location.search);
+  var btn = document.getElementById('installBtn');
+  btn.addEventListener('click', function () {
+    var target = '/api/track/storeclick?v=a&src=' + encodeURIComponent(qs.get('utm_source') || qs.get('src') || 'direct');
+    ['ttclid', 'fbclid', 'gclid', 'ref_code', 'campaign', 'ad_id', 'utm_campaign'].forEach(function (k) {
+      var v = qs.get(k);
+      if (v) target += '&' + k + '=' + encodeURIComponent(v);
+    });
+    window.location.href = target; // → 302 /main/home?click_id=...（透传原 query）
+  });
+  // 访问打点（1px，landing=store_view）
+  var px = new Image();
+  px.src = '/api/track/pixel?landing=store_view&v=a' +
+    '&ttclid=' + encodeURIComponent(qs.get('ttclid') || '') +
+    '&fbclid=' + encodeURIComponent(qs.get('fbclid') || '') +
+    '&ref_code=' + encodeURIComponent(qs.get('ref_code') || '') +
+    '&utm_source=' + encodeURIComponent(qs.get('utm_source') || qs.get('src') || 'direct') +
+    '&_=' + Date.now();
+})();
+</script>
+</body>
+</html>

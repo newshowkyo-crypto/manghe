@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu primera caja GRATIS — Caja Misteriosa MX</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
+body { min-height:100vh; background:radial-gradient(1200px 600px at 50% -10%, #7c3aed 0%, #312e81 55%, #0f172a 100%); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; }
+.badge { display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); padding:6px 14px; border-radius:999px; font-size:12px; letter-spacing:1px; }
+h1 { font-size:34px; font-weight:900; margin:16px 0 6px; line-height:1.15; }
+h1 span { color:#fde047; }
+.sub { font-size:15px; opacity:.85; margin-bottom:22px; }
+.countdown { background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:12px 26px; font-size:26px; font-weight:800; letter-spacing:2px; margin-bottom:22px; }
+.countdown small { display:block; font-size:11px; font-weight:500; opacity:.75; letter-spacing:1px; }
+.cta { width:100%; max-width:380px; background:linear-gradient(90deg,#16a34a,#22c55e); border:none; color:#fff; font-size:19px; font-weight:900; padding:17px; border-radius:14px; cursor:pointer; box-shadow:0 10px 24px rgba(22,163,74,.4); }
+.cta:active { transform:scale(.98); }
+.trust { font-size:11px; opacity:.7; margin-top:12px; }
+.perks { list-style:none; margin-top:22px; font-size:13px; opacity:.9; display:grid; gap:6px; }
+</style>
+</head>
+<body>
+<div>
+  <span class="badge">🎁 SOLO HOY · PARA NUEVOS USUARIOS</span>
+  <h1>Tu primera caja <span>GRATIS</span></h1>
+  <p class="sub">Abre y gana premios reales: saldo SPEI, gift cards y 3C</p>
+  <div class="countdown"><span id="cd">14:59</span><small>TU CAJA GRATIS EXPIRA EN</small></div>
+  <button class="cta" id="installBtn">INSTALAR Y RECLAMAR</button>
+  <div class="trust">Al continuar confirmas que tienes 18+ años.</div>
+  <ul class="perks">
+    <li>✅ Probabilidades transparentes y verificables</li>
+    <li>✅ Recicla tu premio vía SPEI 24/7</li>
+    <li>✅ Premios reales, sin letra pequeña</li>
+  </ul>
+</div>
+
+<script>
+// 利益直给落地壳·变体 B（任务卡 J24 / M16）：大标题 + 倒计时 + INSTALAR
+(function () {
+  var qs = new URLSearchParams(window.location.search);
+  // 倒计时：进站即计时（sessionStorage 持久）
+  var KEY = 'storeb_deadline';
+  var deadline = Number(sessionStorage.getItem(KEY) || 0);
+  if (!deadline || deadline < Date.now()) { deadline = Date.now() + 14 * 60 * 1000 + 59000; sessionStorage.setItem(KEY, String(deadline)); }
+  var el = document.getElementById('cd');
+  function tick() {
+    var left = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+    var m = String(Math.floor(left / 60)).padStart(2, '0');
+    var s = String(left % 60).padStart(2, '0');
+    el.textContent = m + ':' + s;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  document.getElementById('installBtn').addEventListener('click', function () {
+    var target = '/api/track/storeclick?v=b&src=' + encodeURIComponent(qs.get('utm_source') || qs.get('src') || 'direct');
+    ['ttclid', 'fbclid', 'gclid', 'ref_code', 'campaign', 'ad_id', 'utm_campaign'].forEach(function (k) {
+      var v = qs.get(k);
+      if (v) target += '&' + k + '=' + encodeURIComponent(v);
+    });
+    window.location.href = target;
+  });
+
+  var px = new Image();
+  px.src = '/api/track/pixel?landing=store_view&v=b' +
+    '&ttclid=' + encodeURIComponent(qs.get('ttclid') || '') +
+    '&fbclid=' + encodeURIComponent(qs.get('fbclid') || '') +
+    '&ref_code=' + encodeURIComponent(qs.get('ref_code') || '') +
+    '&utm_source=' + encodeURIComponent(qs.get('utm_source') || qs.get('src') || 'direct') +
+    '&_=' + Date.now();
+})();
+</script>
+</body>
+</html>
