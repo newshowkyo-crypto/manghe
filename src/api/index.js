@@ -176,6 +176,12 @@ app.use('/admin/upload', require('./middleware/admin-auth').adminAuth, (req,res,
 if (process.env.MX_ROAS_HEARTBEAT !== 'off') {
   require('./services/capi/roas-heartbeat').start(db.getDB());
 }
+// 分渠道 CPA 守门（J32：每小时扫，超阈值自动暂停链接）
+if (process.env.MX_CHANNEL_GUARD !== 'off') {
+  const guardDb = db.getDB();
+  const guardTimer = setInterval(() => { require('./lib/channel-guard').run(guardDb).catch((e) => console.error('[channel-guard]', e.message)); }, 3600000);
+  guardTimer.unref && guardTimer.unref();
+}
 
 // 健康检查
 app.get('/health', (req, res) => {

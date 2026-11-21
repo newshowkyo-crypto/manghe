@@ -5,6 +5,7 @@
 const crypto = require('crypto');
 const meta = require('./meta');
 const tiktok = require('./tiktok');
+const postbackOut = require('./postback-out');
 
 const SETTINGS_KEY = 'capi';
 
@@ -78,7 +79,9 @@ async function emit(db, event, ctx = {}) {
       value: ctx.value || 0, event_id: eventId, channel: 'disabled',
       status: 'disabled', response: 'event off by settings',
     });
-    return { event_id: eventId, dispatched, deduped: false };
+    // 出站 S2S postback（J32：RichAds/Pop 自建回传，MOCK 跟随总线）
+  try { await postbackOut.dispatch(db, event, ctx, eventId); } catch (e) { console.error('[capi] postback_out:', e.message); }
+  return { event_id: eventId, dispatched, deduped: false };
   }
 
   const useMockMeta = settings.track_mock || !(settings.meta.access_token || '').trim();
