@@ -112,3 +112,22 @@ test('确定性重放：同 server_seed + 同 client_seeds → 同淘汰序列',
   }
   assert.deepStrictEqual(elim2, elim1); // 确定性：同输入同输出（provably fair 复算语义）
 });
+
+test('D02 原子性：dup join 409 时余额不变；create/join 三写可见性一致', () => {
+  const db = memDb('br-d02');
+  const c = br.createRoom(db, 1, 8001, 8);
+  // createRoom 三写同事务：扣款/建房/占号可见性一致
+  const bal1 = db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx;
+  assert.strictEqual(bal1, 1000000 - 10000); // 只扣一次报名费
+  assert.strictEqual(db.prepare('SELECT pool_cents FROM mx_br_room WHERE room_id=?').get(c.room_id).pool_cents, 10000);
+  assert.strictEqual(db.prepare('SELECT count(*) c FROM mx_br_entry WHERE room_id=?').get(c.room_id).c, 1);
+  // 正常 join
+  br.joinRoom(db, 2, c.room_id);
+  const bal2 = db.prepare('SELECT balance_mx FROM member WHERE id=2').get().balance_mx;
+  assert.strictEqual(bal2, 1000000 - 10000);
+  // dup join 抛 409 且余额/占号数/池不变（事务回滚语义）
+  assert.throws(() => br.joinRoom(db, 2, c.room_id), (e) => e.businessCode === 409);
+  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=2').get().balance_mx, bal2);
+  assert.strictEqual(db.prepare('SELECT count(*) c FROM mx_br_entry WHERE room_id=? AND member_id=2').get(c.room_id).c, 1);
+  assert.strictEqual(db.prepare('SELECT pool_cents FROM mx_br_room WHERE room_id=?').get(c.room_id).pool_cents, 20000);
+});

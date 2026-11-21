@@ -21,40 +21,51 @@ function loadBrBox(db, boxId) {
   return { box, items, table, ranges, mx: { price_cents: priceCents } };
 }
 
-/** 建房（enrolling；报名费=盒价） */
+/** 建房（enrolling；报名费=盒价）。D02：扣款+建房+占号同事务（任一步失败整体回滚，杜绝钱扣号未占） */
 function createRoom(db, memberId, boxId, n) {
   if (![8, 16, 32, 64].includes(n)) { const e = new Error('N 仅支持 8/16/32/64'); e.businessCode = 422; throw e; }
   const { mx } = loadBrBox(db, boxId);
   const active = db.prepare(`SELECT count(*) c FROM mx_br_room r JOIN mx_br_entry e ON e.room_id = r.room_id
     WHERE e.member_id = ? AND r.status IN ('enrolling','running')`).get(memberId).c;
   if (active >= 2) { const e = new Error('ERR_BR_LIMIT: 同时最多 2 场'); e.businessCode = 422; throw e; }
-  const seed = ensureActiveSeed(db);
-  const roomId = 'BR' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
-  wallet.debit(db, memberId, mx.price_cents, 'balance', 'fair_open', 'br:' + roomId);
-  db.prepare(`INSERT INTO mx_br_room (room_id, box_id, n_players, entry_fee_cents, server_seed_id, pool_cents, commission_cents, status, created_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, 'enrolling', datetime('now'))`)
-    .run(roomId, boxId, n, mx.price_cents, seed.id, mx.price_cents, Math.floor(mx.price_cents * 0.15));
-  db.prepare("INSERT INTO mx_br_entry (room_id, member_id, client_seed, alive) VALUES (?, ?, ?, 1)")
-    .run(roomId, memberId, crypto.randomBytes(8).toString('hex'));
-  return { room_id: roomId, entry_fee_cents: mx.price_cents, n, need: n - 1 };
+  let lastResult = null;
+  const tx = db.transaction(() => {
+    const seed = ensureActiveSeed(db);
+    const roomId = 'BR' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
+    wallet.debit(db, memberId, mx.price_cents, 'balance', 'fair_open', 'br:' + roomId);
+    db.prepare(`INSERT INTO mx_br_room (room_id, box_id, n_players, entry_fee_cents, server_seed_id, pool_cents, commission_cents, status, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, 'enrolling', datetime('now'))`)
+      .run(roomId, boxId, n, mx.price_cents, seed.id, mx.price_cents, Math.floor(mx.price_cents * 0.15));
+    db.prepare("INSERT INTO mx_br_entry (room_id, member_id, client_seed, alive) VALUES (?, ?, ?, 1)")
+      .run(roomId, memberId, crypto.randomBytes(8).toString('hex'));
+    lastResult = { room_id: roomId, entry_fee_cents: mx.price_cents, n, need: n - 1 };
+  });
+  tx();
+  return lastResult;
 }
 
+/** 加入（D02：dup 检查+扣款+占号+池累计+满员开赛同事务） */
 function joinRoom(db, memberId, roomId) {
   const room = db.prepare('SELECT * FROM mx_br_room WHERE room_id = ?').get(roomId);
   if (!room || room.status !== 'enrolling') { const e = new Error('ERR_ROOM_NOT_JOINABLE'); e.businessCode = 422; throw e; }
-  const dup = db.prepare('SELECT id FROM mx_br_entry WHERE room_id = ? AND member_id = ?').get(roomId, memberId);
-  if (dup) { const e = new Error('ERR_ALREADY_JOINED'); e.businessCode = 409; throw e; }
   const { mx } = loadBrBox(db, room.box_id);
-  wallet.debit(db, memberId, mx.price_cents, 'balance', 'fair_open', 'br:' + roomId);
-  db.prepare("INSERT INTO mx_br_entry (room_id, member_id, client_seed, alive) VALUES (?, ?, ?, 1)")
-    .run(roomId, memberId, crypto.randomBytes(8).toString('hex'));
-  db.prepare("UPDATE mx_br_room SET pool_cents = pool_cents + ?, commission_cents = commission_cents + ? WHERE room_id = ?")
-    .run(mx.price_cents, Math.floor(mx.price_cents * 0.15), roomId);
-  const count = db.prepare('SELECT count(*) c FROM mx_br_entry WHERE room_id = ?').get(roomId).c;
-  if (count === room.n_players) {
-    db.prepare("UPDATE mx_br_room SET status = 'running' WHERE room_id = ?").run(roomId);
-  }
-  return { room_id: roomId, joined: true, started: count === room.n_players };
+  let lastResult = null;
+  const tx = db.transaction(() => {
+    const dup = db.prepare('SELECT id FROM mx_br_entry WHERE room_id = ? AND member_id = ?').get(roomId, memberId);
+    if (dup) { const e = new Error('ERR_ALREADY_JOINED'); e.code = 'ERR_ALREADY_JOINED'; e.businessCode = 409; throw e; }
+    wallet.debit(db, memberId, mx.price_cents, 'balance', 'fair_open', 'br:' + roomId);
+    db.prepare("INSERT INTO mx_br_entry (room_id, member_id, client_seed, alive) VALUES (?, ?, ?, 1)")
+      .run(roomId, memberId, crypto.randomBytes(8).toString('hex'));
+    db.prepare("UPDATE mx_br_room SET pool_cents = pool_cents + ?, commission_cents = commission_cents + ? WHERE room_id = ?")
+      .run(mx.price_cents, Math.floor(mx.price_cents * 0.15), roomId);
+    const count = db.prepare('SELECT count(*) c FROM mx_br_entry WHERE room_id = ?').get(roomId).c;
+    if (count === room.n_players) {
+      db.prepare("UPDATE mx_br_room SET status = 'running' WHERE room_id = ?").run(roomId);
+    }
+    lastResult = { room_id: roomId, joined: true, started: count === room.n_players };
+  });
+  tx();
+  return lastResult;
 }
 
 /** 单轮执行：存活者各开一盒（deterministic drops）→ 淘汰累计最低 K 人（确定性平值抽签）*/
