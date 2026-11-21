@@ -166,6 +166,7 @@ app.use('/admin', require('./routes/admin-mx'));  // MX 后台+EV保存守卫（
 app.use('/admin', require('./routes/admin-campaign'));  // MX 活动后台（J29）
 app.use('/admin', require('./routes/admin-agency'));  // MX 裂变后台（J29）
 app.use('/admin', require('./routes/admin-track'));  // MX track 后台（J30）
+app.use('/admin', require('./routes/admin-risk-mx'));  // MX 风控（K13）
 app.use('/admin', require('./routes/admin-crud'));
 app.use('/admin', require('./routes/admin-operations'));
 // 注意：upload.js 是 H5 端上传路由，后台上传功能在 admin-crud.js 中实现
