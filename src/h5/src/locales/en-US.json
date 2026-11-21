@@ -738,7 +738,8 @@
     "view": "View",
     "pick_goods": "Pick Goods",
     "select_address_required": "Please select address",
-    "pick_order_submitted": "Pickup request submitted"
+    "pick_order_submitted": "Pickup request submitted",
+    "prize_missing": "Prize not found"
   },
   "address": {
     "default_address": "Default",
@@ -956,7 +957,8 @@
     "payee_short": "Payee: ",
     "payment_method_label": "Method: ",
     "withdraw_amount_label": "Amount: ",
-    "fee_label": "Fee: "
+    "fee_label": "Fee: ",
+    "earned_today": "Earned today"
   },
   "vip": {
     "total_consumption": "Total spend",
@@ -1251,7 +1253,14 @@
     "userInfo.phone_invalid": "Please enter a valid phone number",
     "userInfo.code_sent": "Verification code sent",
     "userInfo.code_required": "Please enter verification code",
-    "userInfo.bind_success": "Bound successfully"
+    "userInfo.bind_success": "Bound successfully",
+    "export_generated": "Profile exported",
+    "not_set": "Not set",
+    "uid": "User ID",
+    "invite_code": "Invite code",
+    "register_time": "Registered",
+    "phone_invalid": "Invalid phone",
+    "code_required": "Enter the code"
   },
   "box_open": {
     "preparing_prize": "Preparing your prize~",
@@ -1711,7 +1720,10 @@
     "faq_5_question": "How long does an exchange take to ship?",
     "faq_5_answer": "After a successful exchange, items ship within 48 hours. Track your shipment under \"Receipt details\".",
     "faq_6_question": "How do I contact support?",
-    "faq_6_answer": "You can reach us via online chat, phone, or WeChat. Service hours are daily 9:00-22:00."
+    "faq_6_answer": "You can reach us via online chat, phone, or WeChat. Service hours are daily 9:00-22:00.",
+    "wechat_service": "Chat support",
+    "wechat_service_desc": "Chat with support",
+    "wechat_scan_tip": "Scan to chat"
   },
   "realNameAuth": {
     "title": "Identity Verification",
@@ -2186,7 +2198,8 @@
     "current_version": "Current version {version}",
     "latest_version": "You are using the latest version",
     "user_agreement": "User Agreement",
-    "privacy_policy": "Privacy Policy"
+    "privacy_policy": "Privacy Policy",
+    "wechat_service": "Chat support"
   },
   "FaqIndex": {
     "title": "FAQ",
@@ -2772,5 +2785,8 @@
     "mock_note": "Not configured in this environment",
     "denied": "Permission denied",
     "ok": "Notifications enabled"
+  },
+  "trn": {
+    "next": "Next tournament: Saturday 20:00"
   }
 }

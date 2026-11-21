@@ -731,7 +731,8 @@
     "view": "보기",
     "pick_goods": "상품 선택",
     "select_address_required": "주소를 선택하세요",
-    "pick_order_submitted": "픽업 신청이 접수되었습니다"
+    "pick_order_submitted": "픽업 신청이 접수되었습니다",
+    "prize_missing": "상품 없음"
   },
   "address": {
     "default_address": "기본",
@@ -949,7 +950,8 @@
     "payee_short": "수취인: ",
     "payment_method_label": "방법: ",
     "withdraw_amount_label": "금액: ",
-    "fee_label": "수수료: "
+    "fee_label": "수수료: ",
+    "earned_today": "오늘의 수익"
   },
   "vip": {
     "total_consumption": "총 지출",
@@ -1246,7 +1248,14 @@
       "code_sent": "인증 코드가 전송되었습니다",
       "code_required": "인증 코드를 입력하세요",
       "bind_success": "연결되었습니다"
-    }
+    },
+    "export_generated": "프로필 내보내기 완료",
+    "not_set": "미설정",
+    "uid": "사용자 ID",
+    "invite_code": "초대 코드",
+    "register_time": "가입일",
+    "phone_invalid": "번호 무효",
+    "code_required": "코드 입력"
   },
   "box_open": {
     "preparing_prize": "상품을 준비 중입니다~",
@@ -1693,10 +1702,10 @@
     "online_service": "온라인 지원",
     "online_service_desc": "즉시 온라인 채팅",
     "phone_service": "전화 지원",
-    "wechat_service": "WeChat 지원",
-    "wechat_service_desc": "WeChat 추가하려면 스캔하세요",
+    "wechat_service": "채팅 상담",
+    "wechat_service_desc": "상담원과 채팅",
     "connecting": "온라인 지원 연결 중...",
-    "wechat_scan_tip": "WeChat으로 QR 코드를 스캔하여 지원을 추가하세요",
+    "wechat_scan_tip": "스캔하여 상담",
     "phone_template": "지원 전화: {phone}",
     "faq_1_question": "잔액을 어떻게 충전하나요?",
     "faq_1_answer": "\"나 - 잔액 - 충전\"으로 이동하여 금액과 결제 방법을 선택하고 결제를 완료하세요.",
@@ -2184,7 +2193,7 @@
     "contact": "문의하기",
     "service_phone": "서비스 전화",
     "email": "이메일",
-    "wechat_service": "WeChat 서비스",
+    "wechat_service": "채팅 상담",
     "address": "주소",
     "record_info": "기록 정보",
     "check_update": "업데이트 확인",
@@ -2658,5 +2667,8 @@
     "exchange_success": "교환 성공",
     "confirm_button": "확인",
     "cancel_button": "취소"
+  },
+  "trn": {
+    "next": "다음 토너먼트: 토요일 20:00"
   }
 }

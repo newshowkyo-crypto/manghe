@@ -731,7 +731,8 @@
     "view": "Ver",
     "pick_goods": "Recoger Bienes",
     "select_address_required": "Seleccione dirección",
-    "pick_order_submitted": "Solicitud de recogida enviada"
+    "pick_order_submitted": "Solicitud de recogida enviada",
+    "prize_missing": "Premio no encontrado"
   },
   "address": {
     "default_address": "Predeterminada",
@@ -949,7 +950,8 @@
     "payee_short": "Beneficiario: ",
     "payment_method_label": "Método: ",
     "withdraw_amount_label": "Monto: ",
-    "fee_label": "Comisión: "
+    "fee_label": "Comisión: ",
+    "earned_today": "Ganancias de hoy"
   },
   "vip": {
     "total_consumption": "Gasto total",
@@ -1244,7 +1246,14 @@
     "userInfo.phone_invalid": "Ingrese un número de teléfono válido",
     "userInfo.code_sent": "Código de verificación enviado",
     "userInfo.code_required": "Ingrese el código de verificación",
-    "userInfo.bind_success": "Vinculado correctamente"
+    "userInfo.bind_success": "Vinculado correctamente",
+    "export_generated": "Perfil exportado",
+    "not_set": "Sin configurar",
+    "uid": "ID de usuario",
+    "invite_code": "Código de invitación",
+    "register_time": "Fecha de registro",
+    "phone_invalid": "Celular inválido",
+    "code_required": "Ingresa el código"
   },
   "box_open": {
     "preparing_prize": "Preparando tu premio~",
@@ -1691,10 +1700,10 @@
     "online_service": "Soporte en línea",
     "online_service_desc": "Chat en línea instantáneo",
     "phone_service": "Soporte telefónico",
-    "wechat_service": "Soporte WeChat",
-    "wechat_service_desc": "Escanea para agregar WeChat",
+    "wechat_service": "Atención por chat",
+    "wechat_service_desc": "Chatea con soporte",
     "connecting": "Conectando con soporte en línea...",
-    "wechat_scan_tip": "Escanea el código QR con WeChat para agregar soporte",
+    "wechat_scan_tip": "Escanea para chatear",
     "phone_template": "Teléfono de soporte: {phone}",
     "faq_1_question": "¿Cómo recargo saldo?",
     "faq_1_answer": "Ve a \"Mi - Saldo - Recargar\", elige un monto y método de pago, y completa el pago.",
@@ -2182,7 +2191,7 @@
     "contact": "Contacto",
     "service_phone": "Teléfono de Servicio",
     "email": "Correo Electrónico",
-    "wechat_service": "Servicio de WeChat",
+    "wechat_service": "Atención por chat",
     "address": "Dirección",
     "record_info": "Información de Registro",
     "check_update": "Buscar Actualizaciones",
@@ -2656,5 +2665,8 @@
     "exchange_success": "Canje exitoso",
     "confirm_button": "Confirmar",
     "cancel_button": "Cancelar"
+  },
+  "trn": {
+    "next": "Próximo torneo: sábado 20:00"
   }
 }

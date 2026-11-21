@@ -731,7 +731,8 @@
     "view": "查看",
     "pick_goods": "提货商品",
     "select_address_required": "请选择地址",
-    "pick_order_submitted": "提货申请已提交"
+    "pick_order_submitted": "提货申请已提交",
+    "prize_missing": "奖品不存在"
   },
   "address": {
     "default_address": "默认地址",
@@ -949,7 +950,8 @@
     "payee_short": "收款人：",
     "payment_method_label": "收款方式：",
     "withdraw_amount_label": "提现金额：",
-    "fee_label": "手续费："
+    "fee_label": "手续费：",
+    "earned_today": "今日收益"
   },
   "vip": {
     "total_consumption": "总消费",
@@ -1244,7 +1246,14 @@
     "userInfo.phone_invalid": "请输入正确的手机号",
     "userInfo.code_sent": "验证码已发送",
     "userInfo.code_required": "请输入验证码",
-    "userInfo.bind_success": "绑定成功"
+    "userInfo.bind_success": "绑定成功",
+    "export_generated": "已导出",
+    "not_set": "未设置",
+    "uid": "用户ID",
+    "invite_code": "邀请码",
+    "register_time": "注册时间",
+    "phone_invalid": "手机号无效",
+    "code_required": "请输入验证码"
   },
   "box_open": {
     "preparing_prize": "正在为您准备奖品~",
@@ -1691,10 +1700,10 @@
     "online_service": "在线客服",
     "online_service_desc": "在线即时沟通",
     "phone_service": "电话客服",
-    "wechat_service": "微信客服",
-    "wechat_service_desc": "扫码添加微信",
+    "wechat_service": "在线客服",
+    "wechat_service_desc": "与客服聊天",
     "connecting": "正在连接在线客服...",
-    "wechat_scan_tip": "请使用微信扫码添加客服",
+    "wechat_scan_tip": "扫码联系客服",
     "phone_template": "客服电话: {phone}",
     "faq_1_question": "如何充值余额？",
     "faq_1_answer": "进入「我的-余额-充值」页面，选择充值金额和支付方式，完成支付即可到账。",
@@ -2182,7 +2191,7 @@
     "contact": "联系方式",
     "service_phone": "客服电话",
     "email": "邮箱",
-    "wechat_service": "微信客服",
+    "wechat_service": "在线客服",
     "address": "地址",
     "record_info": "备案信息",
     "check_update": "检查更新",
@@ -2656,5 +2665,8 @@
     "exchange_success": "兑换成功",
     "confirm_button": "确定",
     "cancel_button": "取消"
+  },
+  "trn": {
+    "next": "下一场：周六 20:00"
   }
 }

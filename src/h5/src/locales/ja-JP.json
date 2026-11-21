@@ -651,7 +651,8 @@
     "view": "表示",
     "pick_goods": "商品を受け取る",
     "select_address_required": "住所を選択してください",
-    "pick_order_submitted": "受け取り申請を送信しました"
+    "pick_order_submitted": "受け取り申請を送信しました",
+    "prize_missing": "賞品なし"
   },
   "order": {
     "select_address": "配送先住所を選択してください",
@@ -949,7 +950,8 @@
     "payee_short": "受取人：",
     "payment_method_label": "受取方法：",
     "withdraw_amount_label": "出金金額：",
-    "fee_label": "手数料："
+    "fee_label": "手数料：",
+    "earned_today": "本日の収益"
   },
   "vip": {
     "total_consumption": "累計消費",
@@ -1244,7 +1246,14 @@
     "userInfo.phone_invalid": "正しい電話番号を入力してください",
     "userInfo.code_sent": "認証コードを送信しました",
     "userInfo.code_required": "認証コードを入力してください",
-    "userInfo.bind_success": "連携しました"
+    "userInfo.bind_success": "連携しました",
+    "export_generated": "エクスポート済み",
+    "not_set": "未設定",
+    "uid": "ユーザーID",
+    "invite_code": "招待コード",
+    "register_time": "登録日",
+    "phone_invalid": "電話番号が無効",
+    "code_required": "コードを入力"
   },
   "box_open": {
     "preparing_prize": "まもなく景品をお届けします〜",
@@ -1691,10 +1700,10 @@
     "online_service": "オンラインサポート",
     "online_service_desc": "オンラインチャット",
     "phone_service": "電話サポート",
-    "wechat_service": "WeChatサポート",
-    "wechat_service_desc": "QRコードをスキャン",
+    "wechat_service": "チャットサポート",
+    "wechat_service_desc": "サポートとチャット",
     "connecting": "オンラインサポートに接続中...",
-    "wechat_scan_tip": "WeChatでQRコードをスキャンしてサポートを追加してください",
+    "wechat_scan_tip": "スキャンしてチャット",
     "phone_template": "サポート電話: {phone}",
     "faq_1_question": "残高をチャージするには？",
     "faq_1_answer": "「マイページ - 残高 - チャージ」に進み、金額と支払い方法を選択して支払いを完了してください。",
@@ -2182,7 +2191,7 @@
     "contact": "お問い合わせ",
     "service_phone": "カスタマーホットライン",
     "email": "メール",
-    "wechat_service": "WeChatカスタマーサービス",
+    "wechat_service": "チャットサポート",
     "address": "住所",
     "record_info": "届出情報",
     "check_update": "更新を確認",
@@ -2656,5 +2665,8 @@
     "exchange_success": "交換成功",
     "confirm_button": "確認",
     "cancel_button": "キャンセル"
+  },
+  "trn": {
+    "next": "次のトーナメント: 土曜 20:00"
   }
 }

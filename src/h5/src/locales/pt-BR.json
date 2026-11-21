@@ -731,7 +731,8 @@
     "view": "Ver",
     "pick_goods": "Escolher mercadorias",
     "select_address_required": "Selecione o endereço",
-    "pick_order_submitted": "Solicitação de retirada enviada"
+    "pick_order_submitted": "Solicitação de retirada enviada",
+    "prize_missing": "Prêmio não encontrado"
   },
   "address": {
     "default_address": "Padrão",
@@ -949,7 +950,8 @@
     "payee_short": "Beneficiário: ",
     "payment_method_label": "Método: ",
     "withdraw_amount_label": "Valor: ",
-    "fee_label": "Taxa: "
+    "fee_label": "Taxa: ",
+    "earned_today": "Ganhos de hoje"
   },
   "vip": {
     "total_consumption": "Total gasto",
@@ -1246,7 +1248,14 @@
       "code_sent": "Código de verificação enviado",
       "code_required": "Digite o código de verificação",
       "bind_success": "Vinculado com sucesso"
-    }
+    },
+    "export_generated": "Perfil exportado",
+    "not_set": "Não definido",
+    "uid": "ID do usuário",
+    "invite_code": "Código de convite",
+    "register_time": "Registrado",
+    "phone_invalid": "Celular inválido",
+    "code_required": "Digite o código"
   },
   "box_open": {
     "preparing_prize": "Preparando seu prêmio~",
@@ -1693,10 +1702,10 @@
     "online_service": "Suporte online",
     "online_service_desc": "Chat online instantâneo",
     "phone_service": "Suporte por telefone",
-    "wechat_service": "Suporte WeChat",
-    "wechat_service_desc": "Escaneie para adicionar WeChat",
+    "wechat_service": "Suporte por chat",
+    "wechat_service_desc": "Converse com o suporte",
     "connecting": "Conectando ao suporte online...",
-    "wechat_scan_tip": "Por favor, escaneie o código QR com o WeChat para adicionar suporte",
+    "wechat_scan_tip": "Escaneie para conversar",
     "phone_template": "Telefone de suporte: {phone}",
     "faq_1_question": "Como recarregar meu saldo?",
     "faq_1_answer": "Vá para \"Eu - Saldo - Recarregar\", selecione um valor e método de pagamento e conclua o pagamento.",
@@ -2184,7 +2193,7 @@
     "contact": "Contate-nos",
     "service_phone": "Telefone de atendimento",
     "email": "E-mail",
-    "wechat_service": "Serviço WeChat",
+    "wechat_service": "Suporte por chat",
     "address": "Endereço",
     "record_info": "Informações do Registro",
     "check_update": "Verificar Atualizações",
@@ -2658,5 +2667,8 @@
     "exchange_success": "Troca bem-sucedida",
     "confirm_button": "Confirmar",
     "cancel_button": "Cancelar"
+  },
+  "trn": {
+    "next": "Próximo torneio: sábado 20:00"
   }
 }

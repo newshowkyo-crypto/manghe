@@ -731,7 +731,8 @@
     "view": "عرض",
     "pick_goods": "اختيار البضائع",
     "select_address_required": "الرجاء اختيار العنوان",
-    "pick_order_submitted": "تم إرسال طلب الاستلام"
+    "pick_order_submitted": "تم إرسال طلب الاستلام",
+    "prize_missing": "الجائزة غير موجودة"
   },
   "address": {
     "default_address": "افتراضي",
@@ -949,7 +950,8 @@
     "payee_short": "المستفيد: ",
     "payment_method_label": "الطريقة: ",
     "withdraw_amount_label": "المبلغ: ",
-    "fee_label": "رسوم: "
+    "fee_label": "رسوم: ",
+    "earned_today": "أرباح اليوم"
   },
   "vip": {
     "total_consumption": "إجمالي الإنفاق",
@@ -1246,7 +1248,14 @@
       "code_sent": "تم إرسال رمز التحقق",
       "code_required": "الرجاء إدخال رمز التحقق",
       "bind_success": "تم الربط بنجاح"
-    }
+    },
+    "export_generated": "تم تصدير الملف",
+    "not_set": "غير محدد",
+    "uid": "معرف المستخدم",
+    "invite_code": "رمز الدعوة",
+    "register_time": "تاريخ التسجيل",
+    "phone_invalid": "هاتف غير صالح",
+    "code_required": "أدخل الرمز"
   },
   "box_open": {
     "preparing_prize": "جاري تحضير جائزتك~",
@@ -1693,10 +1702,10 @@
     "online_service": "دعم عبر الإنترنت",
     "online_service_desc": "محادثة فورية عبر الإنترنت",
     "phone_service": "دعم الهاتف",
-    "wechat_service": "دعم WeChat",
-    "wechat_service_desc": "امسح لإضافة WeChat",
+    "wechat_service": "دعم عبر الدردشة",
+    "wechat_service_desc": "تحدث مع الدعم",
     "connecting": "جاري الاتصال بدعم العملاء عبر الإنترنت...",
-    "wechat_scan_tip": "يرجى مسح رمز QR باستخدام WeChat لإضافة الدعم",
+    "wechat_scan_tip": "امسح للدردشة",
     "phone_template": "هاتف الدعم: {phone}",
     "faq_1_question": "كيف أشحن رصيدي؟",
     "faq_1_answer": "انتقل إلى \"حسابي - الرصيد - شحن\"، حدد مبلغًا وطريقة دفع وأكمل الدفع.",
@@ -2184,7 +2193,7 @@
     "contact": "اتصل بنا",
     "service_phone": "هاتف الخدمة",
     "email": "البريد الإلكتروني",
-    "wechat_service": "خدمة WeChat",
+    "wechat_service": "دعم عبر الدردشة",
     "address": "العنوان",
     "record_info": "معلومات السجل",
     "check_update": "التحقق من التحديثات",
@@ -2658,5 +2667,8 @@
     "exchange_success": "نجح الاستبدال",
     "confirm_button": "تأكيد",
     "cancel_button": "إلغاء"
+  },
+  "trn": {
+    "next": "البطولة القادمة: السبت 20:00"
   }
 }

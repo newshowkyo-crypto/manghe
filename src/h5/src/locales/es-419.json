@@ -738,7 +738,8 @@
     "view": "Ver",
     "pick_goods": "Recoger Bienes",
     "select_address_required": "Seleccione dirección",
-    "pick_order_submitted": "Solicitud de recogida enviada"
+    "pick_order_submitted": "Solicitud de recogida enviada",
+    "prize_missing": "Premio no encontrado"
   },
   "address": {
     "default_address": "Predeterminada",
@@ -956,7 +957,8 @@
     "payee_short": "Beneficiario: ",
     "payment_method_label": "Método: ",
     "withdraw_amount_label": "Monto: ",
-    "fee_label": "Comisión: "
+    "fee_label": "Comisión: ",
+    "earned_today": "Ganancias de hoy"
   },
   "vip": {
     "total_consumption": "Gasto total",
@@ -1251,7 +1253,14 @@
     "userInfo.phone_invalid": "Ingrese un número de teléfono válido",
     "userInfo.code_sent": "Código de verificación enviado",
     "userInfo.code_required": "Ingrese el código de verificación",
-    "userInfo.bind_success": "Vinculado correctamente"
+    "userInfo.bind_success": "Vinculado correctamente",
+    "export_generated": "Perfil exportado",
+    "not_set": "Sin configurar",
+    "uid": "ID de usuario",
+    "invite_code": "Código de invitación",
+    "register_time": "Fecha de registro",
+    "phone_invalid": "Celular inválido",
+    "code_required": "Ingresa el código"
   },
   "box_open": {
     "preparing_prize": "Preparando tu premio~",
@@ -1711,7 +1720,10 @@
     "faq_5_question": "¿Cuánto tarda en llegar un canje?",
     "faq_5_answer": "Después de un canje exitoso, el envío se organiza en 48 horas. Rastrea tu pedido en \"Detalles de recepción\".",
     "faq_6_question": "¿Cómo contacto a soporte?",
-    "faq_6_answer": "Puedes contactarnos por chat en línea, teléfono o WeChat. Horario de atención: diario 9:00-22:00."
+    "faq_6_answer": "Puedes contactarnos por chat en línea, teléfono o WeChat. Horario de atención: diario 9:00-22:00.",
+    "wechat_service": "Atención por chat",
+    "wechat_service_desc": "Chatea con soporte",
+    "wechat_scan_tip": "Escanea para chatear"
   },
   "realNameAuth": {
     "title": "Verificación de identidad",
@@ -2186,7 +2198,8 @@
     "current_version": "Versión actual {version}",
     "latest_version": "Estás usando la última versión",
     "user_agreement": "Acuerdo de Usuario",
-    "privacy_policy": "Política de Privacidad"
+    "privacy_policy": "Política de Privacidad",
+    "wechat_service": "Atención por chat"
   },
   "FaqIndex": {
     "title": "Preguntas Frecuentes",
@@ -2772,5 +2785,8 @@
     "mock_note": "No configurado en este entorno",
     "denied": "Permiso denegado",
     "ok": "Activadas"
+  },
+  "trn": {
+    "next": "Próximo torneo: sábado 20:00"
   }
 }
