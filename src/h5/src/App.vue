@@ -4,6 +4,7 @@
   <PwaInstallPrompt />
   <WelcomeStack />
   <OnboardingHost />
+  <FlashAlert />
 </template>
 
 <script setup>
