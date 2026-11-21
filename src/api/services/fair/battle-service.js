@@ -72,7 +72,8 @@ function settle(db, roomId) {
     rounds: room.rounds,
     table,
   });
-  const winnerId = Number(result.standardWinner);
+  // TIE（totals 并列）→ jackpotWinner 加权决胜（确定性，fair-core 同源；红线 15 守恒不受影响）
+  const winnerId = result.standardWinner === 'TIE' ? Number(result.jackpotWinner) : Number(result.standardWinner);
   const loser = entries.find((e) => e.member_id !== winnerId);
   const winner = entries.find((e) => e.member_id === winnerId);
   // 逐 drop 快照（复算证据）
