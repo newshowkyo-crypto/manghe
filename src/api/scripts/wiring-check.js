@@ -1,6 +1,7 @@
 // P0 接线冒烟（任务卡 K06）：静态断言（前端接线 grep）+ 动态契约（起 API 验端点）+ 双端 build
 // 用法：node scripts/wiring-check.js（前导 MX_DB_PATH + node PATH）
 const { execSync, spawn } = require('child_process');
+process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
 const fs = require('fs');
 const path = require('path');
 
