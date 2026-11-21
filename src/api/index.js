@@ -149,6 +149,7 @@ app.use(require('./routes/callback-mx'));  // MX 回调+过期 job（J14）
 app.use(require('./routes/recycle-mx'));  // MX 回购（J16）
 app.use(require('./routes/cashout'));  // MX 出金（J17）
 app.use(require('./routes/shipping-mx'));  // MX 履约（J19）
+app.use(require('./routes/pwa-reward'));  // PWA 安装奖励（J23）
 app.use(require('./routes/digital-redeem'));  // 数字品发码（J20）
 app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 

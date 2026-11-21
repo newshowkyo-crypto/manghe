@@ -45,15 +45,23 @@ onMounted(() => {
     e.preventDefault()
     // 保存事件
     deferredPrompt = e
-    // 显示安装提示
-    showInstallPrompt.value = true
+    // 首开成功后才弹（J23：Instala la app y recibe 1 caja GRATIS）
+    if (localStorage.getItem('mx_first_open_done') === '1') {
+      showInstallPrompt.value = true
+    }
   })
 
-  // 监听安装完成
+  // 监听安装完成 → 领奖励（J23：device 级一次）
   window.addEventListener('appinstalled', () => {
     showInstallPrompt.value = false
     deferredPrompt = null
-    console.log('PWA installed successfully')
+    try {
+      import('../utils/api').then(({ default: api }) => {
+        const fp = localStorage.getItem('mx_device_fp') || ('fp-' + Math.random().toString(36).slice(2, 10))
+        localStorage.setItem('mx_device_fp', fp)
+        api.post('/pwa/installed', { device_fp: fp }).catch(() => {})
+      })
+    } catch (e) { /* ignore */ }
   })
 })
 

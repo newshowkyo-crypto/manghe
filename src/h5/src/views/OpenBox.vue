@@ -57,6 +57,8 @@ async function draw(){
     if (res.code === 200) {
       prizes.value = res.data.prizes
       drawn.value = true
+      // 首开打标（J23 PWA 安装奖励门控；fair 流程在 J26 onboarding 同步打标）
+      try { localStorage.setItem('mx_first_open_done', '1') } catch (e) { /* ignore */ }
     } else {
       error.value=res.msg || t('common.operation_fail')
     }
