@@ -1,0 +1,113 @@
+// fair 三端点（任务卡 J05 / API规格 §4）：概率公示 + provably fair 开盒 + 复算
+// 响应格式全站统一 {code, msg, data}；金额 MXN 整数分，odds bps
+const express = require('express');
+const { getDB } = require('../lib/db');
+const authMiddleware = require('../middleware/auth');
+const fair = require('../services/fair');
+const openService = require('../services/fair/open-service');
+
+const router = express.Router();
+
+// GET /api/fair/box/:id — 概率公示（约束 A3：每盒每物品精确赔率公开）
+router.get('/box/:id', (req, res) => {
+  try {
+    const db = getDB();
+    const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(req.params.id);
+    if (!box) return res.json({ code: 404, msg: '盒子不存在或已下架', data: null });
+    const mx = openService.mxBoxConfig(box);
+    if (!mx || !mx.price_cents) {
+      return res.json({ code: 422, msg: 'ERR_NOT_MX_BOX: 盒子未配置 MX fair 参数', data: null });
+    }
+    const items = openService.loadMxItems(db, box.id);
+    const evr = fair.validateBoxEV({
+      price: mx.price_cents,
+      items: items.map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents })),
+    });
+    if (!evr.ok) return res.json({ code: 422, msg: evr.reasons.join('; '), data: null });
+
+    const seed = openService.ensureActiveSeed(db);
+    return res.json({
+      code: 200, msg: 'success',
+      data: {
+        box_id: box.id,
+        name: box.name,
+        price_mx: mx.price_cents,
+        ev_mx: evr.ev,
+        guarantee: mx.guarantee || null,
+        items: items.map((i) => ({
+          goods_id: i.bg_id, goods_name: i.goods_name, goods_image: i.goods_image,
+          odds_bps: i.odds_bps, msrp_mx: i.value_cents, fulfill_type: i.fulfill_type,
+        })),
+        server_seed_hash: seed.seed_hash,
+      },
+    });
+  } catch (e) {
+    console.error('[fair/box]', e.code || e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
+// POST /api/fair/open — 开盒（主转化 FirstOpen 判定点，J31 接事件）
+router.post('/open', authMiddleware, (req, res) => {
+  try {
+    const db = getDB();
+    if (!req.user || !req.user.id) return res.json({ code: 401, msg: '未登录', data: null });
+    const { box_id, client_seed, count } = req.body || {};
+    const r = openService.openBox(db, req.user.id, Number(box_id), client_seed, Number(count) || 1);
+    return res.json({
+      code: 200, msg: 'success',
+      data: {
+        box_id: Number(box_id),
+        results: r.results,
+        spent: r.spent,
+        server_seed_hash: r.seed_hash,
+        server_seed_revealed: r.server_seed_revealed,
+      },
+    });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    console.error('[fair/open]', e.code || e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
+// GET /api/fair/verify?open_id= — 独立复算（约束 A3：事后可复算）
+router.get('/verify', (req, res) => {
+  try {
+    const db = getDB();
+    const rec = db.prepare('SELECT * FROM fair_open_record WHERE open_id = ?').get(req.query.open_id || '');
+    if (!rec) return res.json({ code: 404, msg: 'open_id 不存在', data: null });
+    const seed = db.prepare('SELECT * FROM fair_seed WHERE id = ?').get(rec.server_seed_id);
+    const bg = db.prepare('SELECT * FROM blind_box_goods WHERE id = ?').get(rec.goods_id);
+    let mx = null;
+    try { mx = bg && bg.mx_meta ? JSON.parse(bg.mx_meta) : null; } catch { mx = null; }
+    if (!seed || !mx) return res.json({ code: 404, msg: '复算数据缺失', data: null });
+
+    const ticket = fair.computeTicket({ serverSeed: seed.server_seed, clientSeed: rec.client_seed, nonce: rec.nonce });
+    const items = openService.loadMxItems(db, rec.box_id);
+    let expected;
+    try { expected = openService.hitItem(items, ticket); } catch { expected = null; }
+
+    return res.json({
+      code: 200, msg: 'success',
+      data: {
+        open_id: rec.open_id,
+        roll: {
+          server_seed: seed.server_seed,      // retired 种子原文；active 不泄露
+          seed_retired: seed.status !== 'active',
+          client_seed: rec.client_seed,
+          nonce: rec.nonce,
+          ticket_computed: ticket,
+          ticket_recorded: rec.ticket,
+        },
+        hit: expected ? { goods_id: expected.bg_id, goods_name: expected.goods_name, odds_bps: expected.odds_bps } : null,
+        match: ticket === rec.ticket && !!expected && expected.bg_id === rec.goods_id,
+      },
+    });
+  } catch (e) {
+    console.error('[fair/verify]', e.code || e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
+module.exports = router;

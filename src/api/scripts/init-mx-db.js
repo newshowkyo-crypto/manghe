@@ -26,6 +26,10 @@ function main() {
   const r004 = run004(db);
   console.log('[init-mx-db] 004 迁移:', JSON.stringify(r004));
 
+  const run005 = require('../migrations/005_mx_blind_box_goods_meta');
+  const r005 = run005(db);
+  console.log('[init-mx-db] 005 迁移:', JSON.stringify(r005));
+
   // 最小启动数据：超级管理员（密码仅存 bcrypt 哈希）
   const admin = db.prepare('SELECT id FROM admin WHERE username = ?').get('admin');
   if (!admin) {

@@ -135,6 +135,7 @@ app.use('/api/upload', authMiddleware, require('./routes/upload'));
 app.use('/api/lord_record', require('./routes/lord_record'));
 app.use('/api/Identity', authMiddleware, require('./routes/Identity'));
 app.use('/api/compliance', authMiddleware, require('./routes/compliance'));
+app.use('/api/fair', require('./routes/fair'));
 
 // 后台路由
 app.use('/admin', require('./routes/admin'));
