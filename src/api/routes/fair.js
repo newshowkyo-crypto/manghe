@@ -55,7 +55,13 @@ router.post('/open', authMiddleware, async (req, res) => {
     const db = getDB();
     if (!req.user || !req.user.id) return res.json({ code: 401, msg: '未登录', data: null });
     const { box_id, client_seed, count } = req.body || {};
+    // run 盒占号（K10 / M22-B）：占不到号 422（在扣款事务前，幂等）
+    const runClaim = require('../services/fair/box-run').occupyRun(db, Number(box_id), req.user.id);
     const r = openService.openBox(db, req.user.id, Number(box_id), client_seed, Number(count) || 1);
+    // Last One 特别奖（占到最后一个号）
+    if (runClaim.last_one) {
+      try { require('../services/fair/box-run').grantLastOne(db, req.user.id, Number(box_id), r.results[0].open_id); } catch (e) { console.error('[fair] last_one:', e.message); }
+    }
     // 活动钩子（J27：首开券/连开倍率/回收再开/KOL 房；try/catch 不影响开盒响应）
     try {
       const boxPrice = Math.floor((r.spent || 0) / Math.max(1, (r.results || []).length));
@@ -125,6 +131,17 @@ router.get('/verify', (req, res) => {
 
 // GET /api/fair/list — MX 主题盒列表（K01 / API-规格-B §2.1）：只列 MX 盒（id>=8001），
 // EV 用 validateBoxEV 实算；异常盒剔除并记日志（公示契约兜底）
+router.get('/run/:box_id', (req, res) => {
+  try {
+    const db = getDB();
+    const st = require('../services/fair/box-run').runState(db, Number(req.params.box_id));
+    return res.json({ code: 200, msg: 'success', data: st || { normal: true } });
+  } catch (e) {
+    console.error('[fair/run]', e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
 router.get('/list', (req, res) => {
   try {
     const db = getDB();

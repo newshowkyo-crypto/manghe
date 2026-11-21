@@ -38,6 +38,12 @@
 
       <div class="section seed">
         <h3>{{ $t('fair.seed_hash') }}</h3>
+        <div class="run-bar" v-if="run">
+          <b>Quedan: {{ run.run_left }}/{{ run.run_total }}</b>
+          <van-progress :percentage="(run.run_left / run.run_total) * 100" color="#ee0a24" />
+          <div class="last-one lo" v-if="run.run_left === 1">¡ÚLTIMO! + Premio Last One</div>
+          <div class="last-one" v-else-if="run.sold_out">SOLD OUT</div>
+        </div>
         <code class="hash">{{ data.server_seed_hash }}</code>
         <p class="note">{{ $t('fair.seed_hash_note') }}</p>
         <van-button size="small" plain type="primary" to="/fair/verify">
@@ -59,13 +65,17 @@ import api from '../../utils/api'
 export default {
   name: 'FairBoxOdds',
   data() {
-    return { data: null, error: '' }
+    return { data: null, error: '', run: null }
   },
   async mounted() {
     try {
       const r = await api.get(`/fair/box/${this.$route.params.id}`)
       if (r.code === 200) this.data = r.data
       else this.error = r.msg || this.$t('fair.error_not_found')
+      try {
+        const rr = await api.get('/fair/run/' + this.$route.params.id)
+        if (rr.data && rr.data.run_total) this.run = rr.data
+      } catch (e) { /* 普通盒 */ }
     } catch (e) {
       this.error = this.$t('fair.error_not_found')
     }
@@ -104,4 +114,9 @@ export default {
 .loading { text-align: center; padding: 40px; }
 .actions { margin-top: 16px; padding-bottom: 24px; }
 .error-box { padding: 40px 16px; text-align: center; }
+.run-bar { border: 1px dashed #ee0a24; border-radius: 8px; padding: 10px; margin-top: 10px; }
+.run-bar b { display: block; margin-bottom: 6px; color: #ee0a24; }
+.last-one { font-weight: 800; color: #f59e0b; margin-top: 6px; }
+.last-one.lo { color: #ee0a24; font-size: 16px; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .5; } }
 </style>

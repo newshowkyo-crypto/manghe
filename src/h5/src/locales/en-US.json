@@ -2730,7 +2730,8 @@
     "label": "Label",
     "track": "Track",
     "no_address": "Add an address first",
-    "ship_ok": "Shipping requested (2-5 days)"
+    "ship_ok": "Shipping requested (2-5 days)",
+    "run_left": "Left"
   },
   "co": {
     "title": "Withdraw via SPEI",

@@ -2740,7 +2740,8 @@
     "label": "Guía",
     "track": "Rastrear",
     "no_address": "Agrega una dirección primero",
-    "ship_ok": "Envío solicitado (2-5 días)"
+    "ship_ok": "Envío solicitado (2-5 días)",
+    "run_left": "Quedan"
   },
   "co": {
     "title": "Retirar vía SPEI",
