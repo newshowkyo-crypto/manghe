@@ -9,14 +9,6 @@
         </van-swipe-item>
       </van-swipe>
 
-      <!-- 玩法入口 -->
-      <div class="game-nav">
-        <div class="game-item touch-target press-feedback" v-for="g in gameTypes" :key="g.key" @click="goGame(g.key)">
-          <van-icon :name="g.icon" size="28" :color="g.color" />
-          <span>{{ $t(g.nameKey) }}</span>
-        </div>
-      </div>
-
       <!-- 中奖滚动 -->
       <div class="scroll-news">
         <van-icon name="volume-o" size="16" color="#ee0a24" />
@@ -74,33 +66,6 @@ const banners = ref([
   { id: 3, url: '/assets/mx/banner/banner-3.svg' }
 ])
 
-const gameTypes = [
-  { key: 'normal', nameKey: 'game.normal', icon: 'gift-o', color: '#ee0a24' },
-  { key: 'yfs', nameKey: 'game.yfs', icon: 'star-o', color: '#ff976a' },
-  { key: 'ddp', nameKey: 'game.ddp', icon: 'friends-o', color: '#07c160' },
-  { key: 'lord', nameKey: 'game.lord', icon: 'gem-o', color: '#1989fa' },
-  { key: 'luckyBag', nameKey: 'game.luckyBag', icon: 'bag-o', color: '#7232dd' },
-  { key: 'ring', nameKey: 'game.ring', icon: 'medal-o', color: '#f5a623' },
-  { key: 'pt', nameKey: 'game.pt', icon: 'arrow-up', color: '#00bcd4' },
-  { key: 'ranking', nameKey: 'game.ranking', icon: 'chart-trending-o', color: '#ee0a24' }
-]
-
-const goGame = (key) => {
-  const routeMap = {
-    normal: { name: 'shop' },
-    yfs: { name: 'yfsList' },
-    ddp: { name: 'ddpIndex' },
-    lord: { name: 'lordIndex' },
-    luckyBag: { name: 'luckyBagIndex' },
-    ring: { name: 'ringIndex' },
-    pt: { name: 'ptIndex' },
-    ranking: { name: 'rankingIndex' }
-  }
-  if (routeMap[key]) {
-    router.push(routeMap[key])
-  }
-}
-
 const goBoxDetail = (id) => {
   router.push(`/box/${id}`)
 }
@@ -145,24 +110,6 @@ onMounted(loadData)
   object-fit: cover;
 }
 
-.game-nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  padding: 16px;
-  background: var(--bg-card-solid);
-  margin: 12px;
-  border-radius: 12px;
-}
-
-.game-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: var(--fs-xs);
-  color: var(--text-secondary);
-}
 
 .scroll-news {
   display: flex;

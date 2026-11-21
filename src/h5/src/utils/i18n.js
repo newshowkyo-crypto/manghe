@@ -35,18 +35,8 @@ function detectLocale() {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved && LOCALES.some(l => l.value === saved)) return saved
   } catch (e) { /* ignore */ }
-  const nav = (navigator.language || 'zh-CN').toLowerCase()
-  if (nav.startsWith('zh')) {
-    return /tw|hk|mo|hant/.test(nav) ? 'zh-TW' : 'zh-CN'
-  }
-  if (nav.startsWith('es')) {
-    return /es-es|es-es/.test(nav) ? 'es-ES' : 'es-419'
-  }
-  if (nav.startsWith('ja')) return 'ja-JP'
-  if (nav.startsWith('pt')) return 'pt-BR'
-  if (nav.startsWith('ko')) return 'ko-KR'
-  if (nav.startsWith('ar')) return 'ar-AE'
-  return 'es-MX'  // MX 站默认语言（J21）
+  // C05：MX 站成品化——所有无偏好用户强制 es-MX（含 zh 浏览器，杜绝本次审查实测的中文界面）
+  return 'es-MX'
 }
 
 export const i18n = createI18n({
