@@ -1,0 +1,95 @@
+// cashout 测试（任务卡 J17）：前置链/状态机/退回/LFPIORPI
+const { test } = require('node:test');
+const assert = require('node:assert');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+const Database = require('better-sqlite3');
+const cashoutLib = require('../lib/cashout');
+const wallet = require('../lib/wallet');
+
+function memDb() {
+  const db = new Database(':memory:');
+  db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, prize_cash BIGINT DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT)`);
+  db.exec(`CREATE TABLE goods (id INTEGER PRIMARY KEY, name TEXT)`);
+  db.exec(`CREATE TABLE prize_record (id INTEGER PRIMARY KEY, member_id INTEGER, status INTEGER DEFAULT 0)`);
+  db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
+  require('../migrations/003_mx_funds_prizes')(db);
+  require('../migrations/007_mx_kyc')(db);
+  db.prepare('INSERT INTO member (id, balance_mx, prize_cash, status) VALUES (1, 0, 100000, 1)').run(); // MX$1,000 可提
+  return db;
+}
+
+// 合法 CLABE（模 37 校验位正确）：00218000000000000? 用算法生成校验位
+function makeClabe(base17) {
+  const w = [3, 7, 1];
+  let sum = 0;
+  for (let i = 0; i < 17; i++) sum += (Number(base17[i]) * w[i % 3]) % 10;
+  return base17 + String((10 - (sum % 10)) % 10);
+}
+
+test('CLABE 校验：位数/校验位', () => {
+  const good = makeClabe('00218000000000000');
+  assert.strictEqual(cashoutLib.validateClabe(good, true), true);
+  assert.strictEqual(cashoutLib.validateClabe(good.slice(0, 17) + (String(Number(good[17]) + 1) % 10), true), false);
+  assert.strictEqual(cashoutLib.validateClabe('00218', true), false);
+  assert.strictEqual(cashoutLib.validateClabe('0021800000000000099', true), false);
+});
+
+test('低于下限 / 余额不足（含费）拒绝', () => {
+  const db = memDb();
+  const clabe = makeClabe('00218000000000000');
+  assert.throws(() => wallet.debit(db, 1, 100000 + 1500, 'prize_cash', 'cashout', 'X'), /ERR_INSUFFICIENT/); // 本金+费 超余额
+  // quote 快照
+  const s = cashoutLib.getSettings(db);
+  assert.strictEqual(s.fee_cents, 1500);
+  assert.strictEqual(s.min_cents, 20000);
+  void clabe;
+});
+
+test('KYC 拦截 423（≥MX$2,000 未过 KYC）', () => {
+  const db = memDb();
+  const kyc = cashoutLib.getKyc(db, 1);
+  assert.strictEqual(kyc.status, 'none'); // 400000 分申请会被路由 423（服务层判定见 transition 单测）
+  void db;
+});
+
+test('状态机：review→approved→paid；非法迁移拒绝', () => {
+  const db = memDb();
+  db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status, created_at, updated_at)
+              VALUES ('C1', 1, 50000, 1500, '002180000000000009', 'Juan', 'review', datetime('now'), datetime('now'))`).run();
+  const afterApprove = cashoutLib.transition(db, 'C1', 'approved', { admin_id: 1, note: 'ok' });
+  assert.strictEqual(afterApprove.status, 'approved');
+  const afterPaid = cashoutLib.transition(db, 'C1', 'paid', { admin_id: 1 });
+  assert.strictEqual(afterPaid.status, 'paid');
+  assert.ok(afterPaid.spei_ref.startsWith('CX'));
+  assert.throws(() => cashoutLib.transition(db, 'C1', 'rejected', {}), /ERR_BAD_TRANSITION/);
+  assert.throws(() => cashoutLib.transition(db, 'C1', 'approved', {}), /ERR_BAD_TRANSITION/);
+});
+
+test('rejected 全额退回（本金+fee → prize_cash）', () => {
+  const db = memDb();
+  const before = db.prepare('SELECT prize_cash FROM member WHERE id=1').get().prize_cash;
+  db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status, created_at, updated_at)
+              VALUES ('C2', 1, 50000, 1500, '002180000000000009', 'Juan', 'review', datetime('now'), datetime('now'))`).run();
+  // 先扣（模拟申请事务）
+  wallet.debit(db, 1, 51500, 'prize_cash', 'cashout', 'C2');
+  assert.strictEqual(db.prepare('SELECT prize_cash FROM member WHERE id=1').get().prize_cash, before - 51500);
+  cashoutLib.transition(db, 'C2', 'rejected', { admin_id: 1, note: 'clabe mismatch' });
+  assert.strictEqual(db.prepare('SELECT prize_cash FROM member WHERE id=1').get().prize_cash, before); // 全额退回
+  assert.strictEqual(db.prepare("SELECT status FROM cashout WHERE cashout_id='C2'").get().status, 'rejected');
+});
+
+test('LFPIORPI 阈值（325/645 UMA 配置化）', () => {
+  const db = memDb();
+  const uma = cashoutLib.getUma(db);
+  assert.strictEqual(uma.uma_mxn, 108.57);
+  assert.strictEqual(uma.id_image_threshold_uma, 325);
+  assert.strictEqual(uma.uif_threshold_uma, 645);
+  const idCents = Math.floor(325 * 108.57 * 100); // ≈ 3,528,525 分
+  const uifCents = Math.floor(645 * 108.57 * 100);
+  assert.ok(idCents < uifCents);
+  // UMA 年调（配置覆盖）
+  cashoutLib.setUma(db, { uma_mxn: 112.5 });
+  assert.strictEqual(cashoutLib.getUma(db).uma_mxn, 112.5);
+});

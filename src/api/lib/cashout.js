@@ -1,0 +1,96 @@
+// cashout 状态机与校验（任务卡 J17 / M2+M10 / API规格 §3）
+// 唯一现金出口：prize_cash → SPEI payout 本人 CLABE
+// 红线 A1：扣减/退回均走 wallet（pool prize_cash, source cashout）；状态迁移只由本服务函数驱动
+const wallet = require('./wallet');
+
+const FEE_CENTS = 1500;      // 出金费 MX$15/笔（可被 settings 覆盖）
+const MIN_CENTS = 20000;     // 最低 MX$200
+const KYC_THRESHOLD = 200000; // ≥ MX$2,000 需 KYC
+
+function getSettings(db) {
+  const row = db.prepare("SELECT value FROM track_settings WHERE key = 'cashout'").get();
+  if (!row) return { fee_cents: FEE_CENTS, min_cents: MIN_CENTS, kyc_threshold_cents: KYC_THRESHOLD, clabe_check_digit: true };
+  try { return { fee_cents: FEE_CENTS, min_cents: MIN_CENTS, kyc_threshold_cents: KYC_THRESHOLD, clabe_check_digit: true, ...JSON.parse(row.value) }; }
+  catch { return { fee_cents: FEE_CENTS, min_cents: MIN_CENTS, kyc_threshold_cents: KYC_THRESHOLD, clabe_check_digit: true }; }
+}
+
+function setSettings(db, patch) {
+  const next = { ...getSettings(db), ...patch };
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('cashout', ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
+    .run(JSON.stringify(next));
+  return next;
+}
+
+// LFPIORPI（约束 B9）：UMA 值配置化（默认 2026 日值 108.57 MXN/UMA，年调）
+function getUma(db) {
+  const row = db.prepare("SELECT value FROM track_settings WHERE key = 'lfpiorpi'").get();
+  let cfg = { uma_mxn: 108.57, id_image_threshold_uma: 325, uif_threshold_uma: 645 };
+  if (row) { try { cfg = { ...cfg, ...JSON.parse(row.value) }; } catch { /* keep default */ } }
+  return cfg;
+}
+
+function setUma(db, patch) {
+  const next = { ...getUma(db), ...patch };
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('lfpiorpi', ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
+    .run(JSON.stringify(next));
+  return next;
+}
+
+/** CLABE 校验：18 位数字 + 模 37 校验位（可关）；CLABE 结构 3位银行+3位城市+12位账户 */
+function validateClabe(clabe, checkDigitEnabled) {
+  if (!/^\d{18}$/.test(String(clabe || ''))) return false;
+  if (!checkDigitEnabled) return true;
+  // BMEX 模 37 算法（w=3,7,1 循环；对 17 位计算校验位比对第 18 位）
+  const w = [3, 7, 1];
+  let sum = 0;
+  for (let i = 0; i < 17; i++) sum += (Number(clabe[i]) * w[i % 3]) % 10;
+  const check = (10 - (sum % 10)) % 10;
+  return check === Number(clabe[17]);
+}
+
+function getKyc(db, memberId) {
+  return db.prepare('SELECT * FROM mx_kyc WHERE member_id = ?').get(memberId) || { status: 'none', id_image_url: null };
+}
+
+/** mock payout（真实 SPEI payout 联调期替换；Provider 形状留此） */
+function payout(db, cashoutRow) {
+  const speiRef = 'CX' + Date.now().toString(36).toUpperCase() + String(cashoutRow.id % 97).padStart(2, '0');
+  return { spei_ref: speiRef, provider: 'MOCK_STP', eta: '1-2h' };
+}
+
+const ALLOWED_TRANSITIONS = { review: ['approved', 'rejected'], approved: ['paid', 'rejected'], paid: [], rejected: [] };
+
+/**
+ * 状态迁移（唯一入口；非法迁移 422）
+ * @param action 'approved'|'paid'|'rejected'
+ * @param opts {admin_id, note}
+ */
+function transition(db, cashoutId, action, opts = {}) {
+  const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashoutId);
+  if (!row) { const e = new Error('cashout 不存在'); e.businessCode = 404; throw e; }
+  if (!ALLOWED_TRANSITIONS[row.status].includes(action)) {
+    const e = new Error(`ERR_BAD_TRANSITION: ${row.status} → ${action} 不允许`);
+    e.code = 'ERR_BAD_TRANSITION';
+    e.businessCode = 422;
+    throw e;
+  }
+  const tx = db.transaction(() => {
+    if (action === 'rejected') {
+      // 退回本金 + fee（全额回到 prize_cash）
+      wallet.credit(db, row.member_id, row.amount + row.fee, 'prize_cash', 'recycle', 'cashout_reject:' + row.cashout_id);
+    }
+    if (action === 'paid') {
+      const r = payout(db, row);
+      db.prepare('UPDATE cashout SET spei_ref = ? WHERE id = ?').run(r.spei_ref, row.id);
+    }
+    db.prepare(`UPDATE cashout SET status = ?, audit_admin_id = COALESCE(?, audit_admin_id),
+                audit_note = COALESCE(?, audit_note), updated_at = datetime('now') WHERE id = ?`)
+      .run(action, opts.admin_id || null, opts.note || null, row.id);
+  });
+  tx();
+  return db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashoutId);
+}
+
+module.exports = { getSettings, setSettings, getUma, setUma, validateClabe, getKyc, transition, payout, ALLOWED_TRANSITIONS };

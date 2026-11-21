@@ -6,7 +6,7 @@
 
 const POOLS = {
   balance: { column: 'balance_mx', creditSources: ['deposit', 'campaign_bonus', 'commission', 'campaign_grant', 'welcome', 'pwa_install', 'cash_direct_recycle_rebate'], debitSources: ['fair_open'] },
-  prize_cash: { column: 'prize_cash', creditSources: ['recycle'], debitSources: ['cashout'] },
+  prize_cash: { column: 'prize_cash', creditSources: ['recycle', 'cashout_refund'], debitSources: ['cashout'] },
 };
 
 function resolvePool(pool) {

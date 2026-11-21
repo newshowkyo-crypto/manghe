@@ -1,0 +1,103 @@
+// cashout 三端点（任务卡 J17 / API规格 §3）：报价 / 申请 / 流水
+// 审核动作（approved/paid/rejected）由 J18 admin-mx 挂 /admin/cashout/:id/:action 调 transition
+const express = require('express');
+const crypto = require('crypto');
+const { getDB } = require('../lib/db');
+const authMiddleware = require('../middleware/auth');
+const wallet = require('../lib/wallet');
+const cashoutLib = require('../lib/cashout');
+
+const router = express.Router();
+
+// GET /api/user/cashout_quote
+router.get('/api/user/cashout_quote', authMiddleware, (req, res) => {
+  const settings = cashoutLib.getSettings(getDB());
+  const m = getDB().prepare('SELECT prize_cash FROM member WHERE id = ?').get(req.user.id);
+  return res.json({
+    code: 200, msg: 'success',
+    data: {
+      fee_mx: settings.fee_cents,
+      min_mx: settings.min_cents,
+      prize_cash: m ? m.prize_cash : 0,
+      eta: '1-2h',
+      note: 'Retiros vía SPEI a tu propia CLABE',
+    },
+  });
+});
+
+// POST /api/user/cashout
+router.post('/api/user/cashout', authMiddleware, (req, res) => {
+  try {
+    const db = getDB();
+    const settings = cashoutLib.getSettings(db);
+    const { amount_mx, clabe, clabe_name } = req.body || {};
+    const amount = Number(amount_mx);
+    if (!Number.isInteger(amount) || amount <= 0) return res.json({ code: 400, msg: 'amount_mx 须为正整数（分）', data: null });
+    const m = db.prepare('SELECT prize_cash FROM member WHERE id = ?').get(req.user.id);
+    const prizeCash = m ? m.prize_cash : 0;
+    // 前置链
+    if (amount < settings.min_cents) return res.json({ code: 422, msg: `ERR_MIN_CASHOUT: 最低 MX$${settings.min_cents / 100}`, data: null });
+    if (amount + settings.fee_cents > prizeCash) return res.json({ code: 422, msg: 'ERR_INSUFFICIENT_PRIZE_CASH: prize_cash 不足（含手续费）', data: null });
+    if (!cashoutLib.validateClabe(clabe, settings.clabe_check_digit)) return res.json({ code: 422, msg: 'ERR_BAD_CLABE: CLABE 须为 18 位且校验位正确', data: null });
+    if (!clabe_name || !String(clabe_name).trim()) return res.json({ code: 422, msg: 'ERR_BAD_NAME: 姓名必填', data: null });
+
+    // KYC 门槛（≥MX$2,000）
+    let kycRequired = false;
+    if (amount >= settings.kyc_threshold_cents) {
+      const kyc = cashoutLib.getKyc(db, req.user.id);
+      if (kyc.status !== 'approved') {
+        return res.json({ code: 423, msg: 'KYC_REQUIRED: requiere verificación de identidad para retiros ≥ MX$2,000', data: { kyc_status: kyc.status } });
+      }
+      kycRequired = true;
+    }
+
+    // LFPIORPI（约束 B9）
+    const uma = cashoutLib.getUma(db);
+    const idImageThreshold = Math.floor(uma.id_image_threshold_uma * uma.uma_mxn * 100);
+    const uifThreshold = Math.floor(uma.uif_threshold_uma * uma.uma_mxn * 100);
+    let uifRequired = 0;
+    if (amount > idImageThreshold) {
+      const kyc = cashoutLib.getKyc(db, req.user.id);
+      if (!kyc.id_image_url) {
+        return res.json({ code: 423, msg: 'LFPIORPI_ID_IMAGE: se requiere imagen de identificación (operación > 325 UMA)', data: { kyc_status: kyc.status } });
+      }
+    }
+    if (amount > uifThreshold) uifRequired = 1;
+
+    // 事务：扣 prize_cash（含费）+ 建单 review
+    const cashoutId = 'C' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
+    const tx = db.transaction(() => {
+      wallet.debit(db, req.user.id, amount + settings.fee_cents, 'prize_cash', 'cashout', cashoutId);
+      db.prepare(`INSERT INTO cashout
+        (cashout_id, member_id, amount, fee, clabe, clabe_name, status, kyc_ok, uif_report_required, uma_snapshot, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, 'review', ?, ?, ?, datetime('now'), datetime('now'))`)
+        .run(cashoutId, req.user.id, amount, settings.fee_cents, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, uma.uma_mxn);
+    });
+    tx();
+    return res.json({
+      code: 200, msg: 'success',
+      data: { cashout_id: cashoutId, fee_mx: settings.fee_cents, eta: '1-2h', status: 'review' },
+    });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    console.error('[cashout]', e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
+// GET /api/user/cashout_log
+router.get('/api/user/cashout_log', authMiddleware, (req, res) => {
+  const db = getDB();
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const size = Math.min(50, Number(req.query.size) || 20);
+  const rows = db.prepare(`SELECT cashout_id, amount, fee, status, clabe, spei_ref, uif_report_required, created_at, updated_at
+    FROM cashout WHERE member_id = ? ORDER BY id DESC LIMIT ? OFFSET ?`)
+    .all(req.user.id, size, (page - 1) * size);
+  const total = db.prepare('SELECT count(*) c FROM cashout WHERE member_id = ?').get(req.user.id).c;
+  return res.json({
+    code: 200, msg: 'success',
+    data: { total, page, size, items: rows.map((r) => ({ ...r, clabe_tail: String(r.clabe).slice(-4), clabe: undefined })) },
+  });
+});
+
+module.exports = router;
