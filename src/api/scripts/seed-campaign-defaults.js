@@ -35,6 +35,10 @@ const DEFAULTS = [
     config: { window_minutes: 5, boost_bps: 5000, max_bonus_cents: 10000 } },
   { key: 'comeback_bomb', name: 'Caja de regreso MX$30', category: 'extension', enabled: 1, budget: 20000000,
     config: { inactive_days: 7, cash_cents: 3000, once_per_days: 30 } },
+  { key: 'first_cashout_boost', name: 'Primer retiro sin comisión + MX$20', category: 'extension', enabled: 1, budget: 10000000,
+    config: { bonus_cents: 2000 } },
+  { key: 'pwa_install', name: 'Instala la app y recibe 1 caja GRATIS', category: 'coldstart', enabled: 1, budget: 20000000,
+    config: { reward_cents: 500, frequency: 'once_device' } },
   // ---- 弹窗组（v2 B/C 节，J25/J26 消费）----
   { key: 'welcome_stack', name: 'Pila de bienvenida (popups pre-registro)', category: 'popup', enabled: 1, budget: 0,
     config: {

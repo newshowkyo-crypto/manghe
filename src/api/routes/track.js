@@ -28,7 +28,17 @@ router.get('/s/:slug', (req, res) => {
     if (!link || link.status !== 'active') {
       return res.redirect(302, '/');
     }
-    return res.redirect(302, link.target_url); // target query 原样透传（302 不改写 URL）
+    // 归因透传（红线 11）：广告 query（ttclid/fbclid/gclid/ref_code/utm_*）合并到 target —— target 自带参数优先，缺的补上
+    try {
+      const targetUrl = new URL(link.target_url, 'http://merge.invalid');
+      for (const [k, v] of Object.entries(req.query)) {
+        if (!targetUrl.searchParams.has(k) && v) targetUrl.searchParams.set(k, String(v));
+      }
+      const merged = targetUrl.toString().replace(/^http:\/\/merge\.invalid/, '');
+      return res.redirect(302, merged);
+    } catch (e) {
+      return res.redirect(302, link.target_url);
+    }
   } catch (e) {
     console.error('[track/s]', e.message);
     return res.redirect(302, '/');

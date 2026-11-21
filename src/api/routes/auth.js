@@ -54,7 +54,18 @@ router.post('/register', async (req, res) => {
   // 注册钩子（J10 裂变绑定 + J26 welcome 奖；try/catch 不阻塞注册）
   try {
     const agency = require('../lib/agency');
-    agency.bindRelation(db, info.lastInsertRowid, invite_code);
+    let refForAgency = invite_code;
+    // 归因兜底：click_id → attribution.ref_code（投放链接 ref_code 与表单填写不一致时以归因为准）
+    const attribution = require('../lib/attribution');
+    if ((req.body || {}).click_id) {
+      const ar = attribution.bindMember(db, req.body.click_id, info.lastInsertRowid);
+      void ar;
+      if (!refForAgency) {
+        const row = attribution.getAttribution(db, req.body.click_id);
+        if (row && row.ref_code) refForAgency = row.ref_code;
+      }
+    }
+    agency.bindRelation(db, info.lastInsertRowid, refForAgency);
     const { grantWelcome } = require('../lib/onboarding-sequence');
     grantWelcome(db, info.lastInsertRowid);
     const capi = require('../services/capi');

@@ -26,7 +26,7 @@ router.get('/api/user/cashout_quote', authMiddleware, (req, res) => {
 });
 
 // POST /api/user/cashout
-router.post('/api/user/cashout', authMiddleware, (req, res) => {
+router.post('/api/user/cashout', authMiddleware, async (req, res) => {
   try {
     const db = getDB();
     const settings = cashoutLib.getSettings(db);
@@ -67,7 +67,7 @@ router.post('/api/user/cashout', authMiddleware, (req, res) => {
     // 首提加速（J28 / v2 D#9）：首次提现免手续费 + MX$20 加成（加成入 balance，红线 A1）
     let fee = settings.fee_cents;
     try {
-      const boost = require('../lib/campaigns').modules.first_cashout_boost.handler({ db, memberId: req.user.id });
+      const boost = await require('../lib/campaigns').modules.first_cashout_boost.handler({ db, memberId: req.user.id });
       if (boost.feeWaived) fee = 0;
     } catch (e) { console.error('[cashout] boost:', e.message); }
     if (amount + fee > prizeCash) return res.json({ code: 422, msg: 'ERR_INSUFFICIENT_PRIZE_CASH: prize_cash 不足（含手续费）', data: null });
