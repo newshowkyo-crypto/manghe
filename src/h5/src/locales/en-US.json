@@ -2723,5 +2723,36 @@
     "track": "Track",
     "no_address": "Add an address first",
     "ship_ok": "Shipping requested (2-5 days)"
+  },
+  "co": {
+    "title": "Withdraw via SPEI",
+    "prize_cash": "Withdrawable balance",
+    "fee": "Fee",
+    "min": "Minimum",
+    "amount": "Amount (MX cents)",
+    "clabe": "CLABE",
+    "name": "Holder",
+    "clabe_hint": "18-digit CLABE under your name.",
+    "submit": "Request withdrawal",
+    "view_log": "History",
+    "err_min": "Below minimum",
+    "err_clabe": "Invalid CLABE",
+    "err_name": "Enter holder name",
+    "success": "Request sent — review in 1-2h",
+    "kyc_required": "Identity verification required (≥MX$2,000)"
+  },
+  "mxpool": {
+    "open_label": "Open-box balance",
+    "not_retirable": "NOT WITHDRAWABLE",
+    "retirable_label": "Withdrawable balance",
+    "withdraw_spei": "Withdraw via SPEI",
+    "kyc_hint": "≥MX$2,000 requires KYC",
+    "recharge": "Recharge",
+    "go_open": "Open boxes",
+    "cashout_log": "Withdrawal history"
+  },
+  "col": {
+    "title": "Withdrawal history",
+    "clabe_tail": "CLABE"
   }
 }

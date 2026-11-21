@@ -2733,5 +2733,36 @@
     "track": "Rastrear",
     "no_address": "Agrega una dirección primero",
     "ship_ok": "Envío solicitado (2-5 días)"
+  },
+  "co": {
+    "title": "Retirar vía SPEI",
+    "prize_cash": "Saldo retirable",
+    "fee": "Comisión",
+    "min": "Mínimo",
+    "amount": "Monto (centavos MX)",
+    "clabe": "CLABE",
+    "name": "Titular",
+    "clabe_hint": "CLABE de 18 dígitos a tu nombre. Retiros ≥ MX$2,000 requieren verificación de identidad.",
+    "submit": "Solicitar retiro",
+    "view_log": "Historial de retiros",
+    "err_min": "Monto por debajo del mínimo",
+    "err_clabe": "CLABE inválida (18 dígitos + verificador)",
+    "err_name": "Ingresa el titular",
+    "success": "Solicitud enviada — revisión en 1-2h",
+    "kyc_required": "Verificación de identidad requerida (≥MX$2,000)"
+  },
+  "mxpool": {
+    "open_label": "Saldo para abrir cajas",
+    "not_retirable": "NO RETIRABLE",
+    "retirable_label": "Saldo retirable (reciclaje)",
+    "withdraw_spei": "Retirar vía SPEI",
+    "kyc_hint": "Retiros ≥ MX$2,000 requieren KYC",
+    "recharge": "Recargar",
+    "go_open": "Abrir cajas",
+    "cashout_log": "Historial de retiros"
+  },
+  "col": {
+    "title": "Historial de retiros",
+    "clabe_tail": "CLABE"
   }
 }
