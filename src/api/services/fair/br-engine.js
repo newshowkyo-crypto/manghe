@@ -143,7 +143,7 @@ function sweepTimeout(db, minutes = 30) {
   for (const r of stale) {
     const tx = db.transaction(() => {
       const entries = db.prepare('SELECT member_id FROM mx_br_entry WHERE room_id = ?').all(r.room_id);
-      for (const e of entries) wallet.credit(db, e.member_id, r.entry_fee_cents, 'balance', 'deposit', 'br_refund:' + r.room_id);
+      for (const e of entries) wallet.credit(db, e.member_id, r.entry_fee_cents, 'balance', 'game_refund', 'br_refund:' + r.room_id);
       db.prepare("UPDATE mx_br_room SET status = 'refunded', settled_at = datetime('now') WHERE room_id = ?").run(r.room_id);
     });
     tx();

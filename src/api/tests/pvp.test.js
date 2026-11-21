@@ -56,8 +56,17 @@ test('超时退款：waiting>30min 原路退', () => {
   const db = memDb();
   const c = pvp.createRoom(db, 1, 8009);
   db.prepare("UPDATE mx_battle_room SET created_at = datetime('now', '-31 minutes') WHERE room_id = ?").run(c.room_id);
-  const n = pvp.sweepTimeout(db, 30);
+  // D04：捕获 wallet.credit，断言退款走专用源 game_refund（不虚增 deposit 充值口径）
+  const wallet = require('../lib/wallet');
+  const origCredit = wallet.credit;
+  const calls = [];
+  wallet.credit = (...args) => { calls.push(args); return origCredit(...args); };
+  let n;
+  try { n = pvp.sweepTimeout(db, 30); } finally { wallet.credit = origCredit; }
   assert.strictEqual(n, 1);
   assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 50000); // 全额退回
   assert.strictEqual(db.prepare('SELECT status FROM mx_battle_room WHERE room_id = ?').get(c.room_id).status, 'refunded');
+  assert.strictEqual(calls.length, 1);
+  assert.strictEqual(calls[0][4], 'game_refund');      // source（D04 修正：原误用 'deposit'）
+  assert.strictEqual(calls[0][5], 'pvp_refund:' + c.room_id); // bizRef 保留
 });

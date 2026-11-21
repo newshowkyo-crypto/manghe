@@ -78,8 +78,20 @@ test('限2场 + 未满自动解散退款', () => {
   const c2 = br.createRoom(db, 1, 8001, 8);
   assert.throws(() => br.createRoom(db, 1, 8001, 8), /ERR_BR_LIMIT/);
   db.prepare("UPDATE mx_br_room SET created_at = datetime('now', '-31 minutes') WHERE room_id = ?").run(c2.room_id);
-  const n = br.sweepTimeout(db, 30);
+  // D04：捕获 wallet.credit，断言解散退款走 game_refund（不虚增 deposit 充值口径）
+  const wallet = require('../lib/wallet');
+  const origCredit = wallet.credit;
+  const calls = [];
+  wallet.credit = (...args) => { calls.push(args); return origCredit(...args); };
+  let n;
+  try { n = br.sweepTimeout(db, 30); } finally { wallet.credit = origCredit; }
   assert.strictEqual(n, 1);
+  assert.strictEqual(db.prepare("SELECT status FROM mx_br_room WHERE room_id = ?").get(c2.room_id).status, 'refunded');
+  assert.ok(calls.length >= 1, '解散退款应向创建者退入场费');
+  for (const call of calls) {
+    assert.strictEqual(call[4], 'game_refund'); // source（D04 修正：原误用 'deposit'）
+    assert.strictEqual(call[5], 'br_refund:' + c2.room_id); // bizRef 保留
+  }
   const c3 = br.createRoom(db, 1, 8001, 8);
   assert.ok(c3.room_id);
 });

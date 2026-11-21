@@ -5,7 +5,8 @@
 // legacy member.balance（元语义）不归本文件管——V6MAX 旧玩法冻结不动
 
 const POOLS = {
-  balance: { column: 'balance_mx', creditSources: ['deposit', 'campaign_bonus', 'commission', 'campaign_grant', 'welcome', 'pwa_install', 'cash_direct_recycle_rebate'], debitSources: ['fair_open'] },
+  // D04：game_refund = 玩法流局/解散退款专用（BR/PVP），不虚增 deposit 充值对账口径
+  balance: { column: 'balance_mx', creditSources: ['deposit', 'campaign_bonus', 'commission', 'campaign_grant', 'welcome', 'pwa_install', 'cash_direct_recycle_rebate', 'game_refund'], debitSources: ['fair_open'] },
   prize_cash: { column: 'prize_cash', creditSources: ['recycle', 'cashout_refund', 'br_pool'], debitSources: ['cashout'] },
 };
 
