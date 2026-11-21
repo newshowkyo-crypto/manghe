@@ -58,6 +58,10 @@ function main() {
   const r015 = run015(db);
   console.log('[init-mx-db] 015 迁移:', JSON.stringify(r015));
 
+  const run016 = require('../migrations/016_mx_cashout_boost');
+  const r016 = run016(db);
+  console.log('[init-mx-db] 016 迁移:', JSON.stringify(r016));
+
   // 最小启动数据：超级管理员（密码仅存 bcrypt 哈希）
   const admin = db.prepare('SELECT id FROM admin WHERE username = ?').get('admin');
   if (!admin) {

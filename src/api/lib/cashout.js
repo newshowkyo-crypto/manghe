@@ -84,6 +84,14 @@ function transition(db, cashoutId, action, opts = {}) {
     if (action === 'paid') {
       const r = payout(db, row);
       db.prepare('UPDATE cashout SET spei_ref = ? WHERE id = ?').run(r.spei_ref, row.id);
+      // D06：首提加成在 paid 终态发放（申请时只打标不发钱；paid→paid 非法迁移天然幂等）
+      // 失败（预算尽/停用/异常）不阻断 paid——本金支付优先
+      if (row.first_boost) {
+        try {
+          const g = require('./campaigns/first-cashout-boost').settle(db, row);
+          if (!g.ok) console.error('[cashout] first_boost settle skipped:', g.reason);
+        } catch (e) { console.error('[cashout] first_boost settle:', e.message); }
+      }
     }
     db.prepare(`UPDATE cashout SET status = ?, audit_admin_id = COALESCE(?, audit_admin_id),
                 audit_note = COALESCE(?, audit_note), updated_at = datetime('now') WHERE id = ?`)

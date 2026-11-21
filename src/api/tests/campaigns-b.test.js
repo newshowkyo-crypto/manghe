@@ -80,13 +80,22 @@ test('box_rain same member re-claim rejected', async () => {
   assert.strictEqual(r2.reason, 'already_claimed');
 });
 
-test('first_cashout_boost: bonus to balance once', async () => {
+test('first_cashout_boost: 申请只判定不发钱（D06），paid 终态才发放一次', async () => {
   const db = memDb();
+  require('../migrations/016_mx_cashout_boost')(db); // cashout.first_boost 列
   const r1 = await campaigns.modules.first_cashout_boost.handler({ db, memberId: 1 });
   assert.strictEqual(r1.feeWaived, true);
-  assert.strictEqual(r1.bonus, 2000);
-  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 2000);
-  db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status) VALUES ('C1', 1, 20000, 1500, '002180000000000009', 'Juan', 'review')`).run();
+  assert.strictEqual(r1.firstBoost, true);
+  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 0, '申请时零发放（D06 修正：原申请即发 MX$20）');
+  // 建首单（打标）→ paid 终态发放一次
+  db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status, first_boost) VALUES ('CB1', 1, 20000, 0, '002180000000000009', 'Juan', 'review', 1)`).run();
+  const cashoutLib = require('../lib/cashout');
+  cashoutLib.transition(db, 'CB1', 'approved', { admin_id: 1 });
+  cashoutLib.transition(db, 'CB1', 'paid', { admin_id: 1 });
+  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 2000, 'paid 时加成入 balance');
+  const rlog = db.prepare("SELECT count(*) c FROM campaign_reward_log WHERE config_key='first_cashout_boost' AND biz_ref='first_cashout:CB1'").get().c;
+  assert.strictEqual(rlog, 1, 'bizRef 带 cashout_id，单次发放');
+  // 非首单：handler 不再豁免
   const r2 = await campaigns.modules.first_cashout_boost.handler({ db, memberId: 1 });
   assert.strictEqual(r2.feeWaived, false);
 });

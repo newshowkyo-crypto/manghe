@@ -103,3 +103,25 @@ test('LFPIORPI 阈值（325/645 UMA 配置化）', () => {
   cashoutLib.setUma(db, { uma_mxn: 112.5 });
   assert.strictEqual(cashoutLib.getUma(db).uma_mxn, 112.5);
 });
+
+test('D06：first_boost 打标单 rejected 无加成；未打标单 paid 也不发（只有打标+paid 才发）', () => {
+  const db = memDb();
+  require('../migrations/016_mx_cashout_boost')(db);
+  db.prepare(`INSERT INTO campaign_config (key,name,category,enabled,config,budget_total,budget_used)
+              VALUES ('first_cashout_boost','Primer retiro','extension',1,'{"bonus_cents":2000}',0,0)`).run();
+  // 打标单 rejected → 无加成（本金+fee 正常退回）
+  db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status, first_boost)
+              VALUES ('CD1', 1, 20000, 1500, '002180000000000009', 'Juan', 'review', 1)`).run();
+  wallet.debit(db, 1, 21500, 'prize_cash', 'cashout', 'CD1'); // 模拟申请事务扣款
+  cashoutLib.transition(db, 'CD1', 'rejected', { admin_id: 1 });
+  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 0, 'rejected 零加成');
+  assert.strictEqual(db.prepare('SELECT prize_cash FROM member WHERE id=1').get().prize_cash, 100000, 'rejected 退回正常');
+  const rlog1 = db.prepare("SELECT count(*) c FROM campaign_reward_log WHERE config_key='first_cashout_boost'").get().c;
+  assert.strictEqual(rlog1, 0, 'rejected 不留发放流水');
+  // 未打标单 paid → 也不发
+  db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status, first_boost)
+              VALUES ('CD2', 1, 20000, 0, '002180000000000009', 'Juan', 'review', 0)`).run();
+  cashoutLib.transition(db, 'CD2', 'approved', { admin_id: 1 });
+  cashoutLib.transition(db, 'CD2', 'paid', { admin_id: 1 });
+  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 0, '未打标 paid 不发');
+});
