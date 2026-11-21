@@ -5,7 +5,8 @@
 process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
 const crypto = require('crypto');
 const { getDB } = require('../lib/db');
-const { signPayload, getSecret } = require('../services/mx-psp');
+const { signPayload } = require('../services/mx-psp/sign');
+const { getSecret } = require('../services/mx-psp');
 
 async function main() {
   const [payId, result = 'paid'] = process.argv.slice(2);

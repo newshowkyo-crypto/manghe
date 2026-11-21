@@ -72,6 +72,7 @@ module.exports = function runMigration(db) {
     expires_at      TEXT,
     paid_at         TEXT
   )`);
+  addCol('mxpay_order', 'response', 'TEXT');  // 回调入账/失败审计备注（J14）
   db.exec(`CREATE INDEX IF NOT EXISTS idx_mxpay_member ON mxpay_order(member_id, status)`);
 
   // ---- M2 出金单（红线 A1：唯一现金出口，只从 prize_cash 扣）----

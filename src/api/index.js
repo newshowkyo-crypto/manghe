@@ -45,23 +45,31 @@ const defaultOrigins = [portGroup.h5, portGroup.admin].flatMap(port => [`http://
 const allowedOrigins = (process.env.CORS_ORIGIN || defaultOrigins).split(',').map(s => s.trim()).filter(Boolean);
 const allowNoOrigin = process.env.CORS_ALLOW_NO_ORIGIN === 'true';
 const allowAnyOrigin = allowedOrigins.includes('*');
-app.use(cors({
-  origin: (origin, callback) => {
-    // wildcard 场景：不返回具体来源，避免与 credentials 冲突
-    if (allowAnyOrigin) return callback(null, true);
-    if (origin && allowedOrigins.includes(origin)) return callback(null, origin);
-    // 无来源请求仅在显式开启时放行（移动端/服务端直连场景）
-    if (!origin && allowNoOrigin) return callback(null, true);
-    return callback(new Error('Not allowed by CORS'));
-  },
-  credentials: !allowAnyOrigin,
+// 服务端到服务端端点（PSP 回调 / S2S postback）不受浏览器 CORS 约束：
+// 真实供应商回调不携带 Origin，凭 HMAC 验签保护（J14/J09）；浏览器 CORS 白名单照常生效。
+const SERVER_TO_SERVER_PREFIXES = ['/api/callback/', '/s2s/'];
+app.use(cors((req, callback) => {
+  // 服务端路径：origin:false = 不注入 CORS 头并放行（非浏览器调用本不需要 CORS 头）
+  if (SERVER_TO_SERVER_PREFIXES.some((p) => (req.url || '').startsWith(p))) {
+    return callback(null, { origin: false });
+  }
+  const origin = req.headers && req.headers.origin;
+  // wildcard 场景：不返回具体来源，避免与 credentials 冲突
+  if (allowAnyOrigin) return callback(null, { origin: true, credentials: false });
+  if (origin && allowedOrigins.includes(origin)) return callback(null, { origin, credentials: true });
+  // 无来源请求仅在显式开启时放行（移动端/服务端直连场景）
+  if (!origin && allowNoOrigin) return callback(null, { origin: false });
+  return callback(new Error('Not allowed by CORS'));
 }));
 
 // 速率限制（开发环境放宽，生产环境严格）
 const rateLimitMax = isProd ? 100 : 1000;
 app.use(createRateLimiter(60000, rateLimitMax));
 
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '10mb', verify: (req, res, buf) => {
+  // MX PSP 回调 HMAC 需原始字节（J14）：仅对回调路径保留 rawBody，避免二次 parse 拿不到流
+  if (req.url && req.url.startsWith('/api/callback/')) req.rawBody = buf;
+} }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // 初始化数据库
@@ -137,6 +145,7 @@ app.use('/api/Identity', authMiddleware, require('./routes/Identity'));
 app.use('/api/compliance', authMiddleware, require('./routes/compliance'));
 app.use('/api/fair', require('./routes/fair'));
 app.use('/api/pay/mx', authMiddleware, require('./routes/pay-mx'));  // MX 支付（J13）
+app.use(require('./routes/callback-mx'));  // MX 回调+过期 job（J14）
 app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 
 // 后台路由
