@@ -75,9 +75,19 @@ test('rejected 全额退回（本金+fee → prize_cash）', () => {
   // 先扣（模拟申请事务）
   wallet.debit(db, 1, 51500, 'prize_cash', 'cashout', 'C2');
   assert.strictEqual(db.prepare('SELECT prize_cash FROM member WHERE id=1').get().prize_cash, before - 51500);
-  cashoutLib.transition(db, 'C2', 'rejected', { admin_id: 1, note: 'clabe mismatch' });
+  // D03：捕获 wallet.credit 调用，断言退回走专用源 cashout_refund（不混入 recycle 回收口径）
+  const origCredit = wallet.credit;
+  const calls = [];
+  wallet.credit = (...args) => { calls.push(args); return origCredit(...args); };
+  try {
+    cashoutLib.transition(db, 'C2', 'rejected', { admin_id: 1, note: 'clabe mismatch' });
+  } finally { wallet.credit = origCredit; }
   assert.strictEqual(db.prepare('SELECT prize_cash FROM member WHERE id=1').get().prize_cash, before); // 全额退回
   assert.strictEqual(db.prepare("SELECT status FROM cashout WHERE cashout_id='C2'").get().status, 'rejected');
+  assert.strictEqual(calls.length, 1);
+  assert.strictEqual(calls[0][3], 'prize_cash');           // pool
+  assert.strictEqual(calls[0][4], 'cashout_refund');       // source（D03 修正：原误用 'recycle'）
+  assert.strictEqual(calls[0][5], 'cashout_reject:C2');    // bizRef 保留（审计可溯）
 });
 
 test('LFPIORPI 阈值（325/645 UMA 配置化）', () => {

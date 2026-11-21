@@ -78,8 +78,8 @@ function transition(db, cashoutId, action, opts = {}) {
   }
   const tx = db.transaction(() => {
     if (action === 'rejected') {
-      // 退回本金 + fee（全额回到 prize_cash）
-      wallet.credit(db, row.member_id, row.amount + row.fee, 'prize_cash', 'recycle', 'cashout_reject:' + row.cashout_id);
+      // 退回本金 + fee（全额回到 prize_cash；D03：专用源 cashout_refund，不再混入 recycle 回收口径）
+      wallet.credit(db, row.member_id, row.amount + row.fee, 'prize_cash', 'cashout_refund', 'cashout_reject:' + row.cashout_id);
     }
     if (action === 'paid') {
       const r = payout(db, row);
