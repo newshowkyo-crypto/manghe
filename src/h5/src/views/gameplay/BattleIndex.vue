@@ -1,0 +1,62 @@
+<template>
+  <div class="bt-index">
+    <van-nav-bar title="Batalla de cajas" left-arrow @click-left="$router.back()" />
+    <div class="content">
+      <div class="card">
+        <h3>⚔️ Crear batalla</h3>
+        <div class="counts">
+          <div v-for="n in [1, 3, 4]" :key="n" class="cnt" :class="{ active: rounds === n }" @click="rounds = n">×{{ n }}</div>
+        </div>
+        <van-button type="danger" block :loading="loading" @click="create">Crear (MX$300)</van-button>
+      </div>
+      <div class="card">
+        <h3>🚪 Unirse a una sala</h3>
+        <van-field v-model="roomId" placeholder="Room ID" />
+        <van-button type="primary" block class="mt" :loading="joining" @click="join">Unirse</van-button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+// Battles 大厅（任务卡 K07 / primedrop 屏 05 语义）
+import api from '../../utils/api'
+import { showToast } from 'vant'
+
+export default {
+  name: 'BattleIndex',
+  data() { return { rounds: 3, roomId: '', loading: false, joining: false } },
+  methods: {
+    async create() {
+      this.loading = true
+      try {
+        const r = await api.post('/battle/create', { box_id: 8001, rounds: this.rounds })
+        if (r.code === 200) {
+          showToast('Sala creada: ' + r.data.room_id)
+          this.$router.push('/battle/' + r.data.room_id)
+        } else showToast(r.msg)
+      } catch (e) { /* interceptor */ }
+      this.loading = false
+    },
+    async join() {
+      this.joining = true
+      try {
+        const r = await api.post('/battle/join', { room_id: this.roomId.trim() })
+        if (r.code === 200) this.$router.push('/battle/' + this.roomId.trim())
+        else showToast(r.msg)
+      } catch (e) { /* interceptor */ }
+      this.joining = false
+    },
+  },
+}
+</script>
+
+<style scoped>
+.content { padding: 14px; display: grid; gap: 14px; }
+.card { background: #fff; border-radius: 12px; padding: 14px; }
+.card h3 { margin: 0 0 10px; }
+.counts { display: flex; gap: 8px; margin-bottom: 10px; }
+.cnt { flex: 1; text-align: center; border: 1px solid #ddd; border-radius: 8px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.cnt.active { border-color: #ee0a24; color: #ee0a24; background: #fff1f1; }
+.mt { margin-top: 10px; }
+</style>
