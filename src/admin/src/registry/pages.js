@@ -37,6 +37,7 @@ export const PAGES = [
   { path: '/mx/agency_admin', name: 'Comisiones de agencia MX', module: 'MX Management', type: 'custom', component: 'mx/MxAgencyAdmin' },
   { path: '/mx/track_settings', name: 'Configuración de tracking MX', module: 'MX Management', type: 'custom', component: 'mx/TrackSettings' },
   { path: '/mx/track_links', name: 'Enlaces promocionales MX', module: 'MX Management', type: 'custom', component: 'mx/TrackLinks' },
+  { path: '/mx/creative', name: 'Generador de creativos MX', module: 'MX Management', type: 'custom', component: 'mx/CreativeStudio' },
   { path: '/mx/risk_rules', name: 'Riesgo MX', module: 'MX Management', type: 'custom', component: 'mx/RiskRules' },
   { path: '/mx/track_reports', name: 'Reportes de atribución MX', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
   // ==================== Dashboard ====================
