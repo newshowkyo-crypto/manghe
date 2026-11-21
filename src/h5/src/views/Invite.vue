@@ -1,6 +1,10 @@
 <template>
   <div class="invite-page">
     <van-nav-bar :title="$t('Invite.title')" left-arrow @click-left="$router.back()" />
+    <!-- 实时收益条（任务卡 K05 / M19#6）：当日佣金真数据 30s 轮询 -->
+    <div class="live-earn">
+      💰 {{ $t('invite.earned_today') }}: <b>MX${{ (todayMx / 100).toFixed(2) }}</b>
+    </div>
     <div class="invite-card">
       <h2>{{ $t('Invite.subtitle') }}</h2>
       <p>{{ $t('Invite.desc') }}</p>
@@ -19,12 +23,30 @@
 </template>
 
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useUserStore } from '../stores/user'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
+import api from '../utils/api'
 
 const { t } = useI18n()
 const userStore = useUserStore()
+const todayMx = ref(0)
+let pollTimer = null
+
+// 当日佣金（frozen+settled 真数据；30s 轮询 M19#6）
+const loadSummary = async () => {
+  try {
+    const r = await api.get('/campaign/invite_summary')
+    todayMx.value = (r.data && r.data.today_mx) || 0
+  } catch (e) { /* 未登录隐藏 */ }
+}
+
+onMounted(() => {
+  loadSummary()
+  pollTimer = setInterval(loadSummary, 30000)
+})
+onBeforeUnmount(() => clearInterval(pollTimer))
 
 const copyCode = () => {
   if (!userStore.userInfo?.invite_code) return showToast(t('Invite.login_required'))
@@ -35,6 +57,14 @@ const copyCode = () => {
 
 <style scoped>
 .invite-page { min-height: 100vh; }
+.live-earn {
+  background: #fff3c4;
+  color: #7a5b00;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 16px;
+  text-align: center;
+}
 .invite-card {
   background: linear-gradient(135deg, #1989fa, #07c160);
   color: #fff;

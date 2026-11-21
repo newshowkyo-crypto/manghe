@@ -44,6 +44,9 @@
 
       <van-empty v-if="!loading && mxBoxes.length === 0" :description="$t('common.no_data')" />
 
+      <!-- 免费活动触发点（K05：freebox/daily_free） -->
+      <DailyFreeTimer />
+
       <!-- 活动入口横幅（paid_today 真数据 + 三入口） -->
       <ActivityBanner />
 
@@ -59,6 +62,7 @@ import { useRouter } from 'vue-router'
 import api from '../utils/api'
 import MxBoxCard from '../components/home/MxBoxCard.vue'
 import ActivityBanner from '../components/home/ActivityBanner.vue'
+import DailyFreeTimer from '../components/home/DailyFreeTimer.vue'
 import TopWinners from '../components/home/TopWinners.vue'
 
 const router = useRouter()

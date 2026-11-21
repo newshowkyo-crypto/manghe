@@ -483,7 +483,15 @@
     "mx_act_signin": "Daily check-in",
     "mx_act_rain": "Box rain",
     "mx_act_recharge": "Recharge",
-    "mx_top_winners": "Top winners today"
+    "mx_top_winners": "Top winners today",
+    "df_freebox_title": "Daily free box",
+    "df_freebox_done": "Already claimed today",
+    "df_freebox_sub": "Claim your free box (1/day/device)",
+    "df_dwell": "Dwell",
+    "df_claim": "Claim",
+    "df_daily_claim": "30s box",
+    "df_already": "Already claimed today",
+    "df_dwell_short": "Stay 30s to claim"
   },
   "ranking": {
     "tab_daily": "Daily",

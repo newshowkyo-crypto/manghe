@@ -483,7 +483,15 @@
     "mx_act_signin": "Check-in diario",
     "mx_act_rain": "Lluvia de cajas",
     "mx_act_recharge": "Recargar",
-    "mx_top_winners": "Top ganadores de hoy"
+    "mx_top_winners": "Top ganadores de hoy",
+    "df_freebox_title": "Caja gratis diaria",
+    "df_freebox_done": "Ya reclamaste hoy — vuelve mañana",
+    "df_freebox_sub": "Reclama tu caja gratis (1 por día por dispositivo)",
+    "df_dwell": "Permanencia",
+    "df_claim": "Reclamar",
+    "df_daily_claim": "Caja 30s",
+    "df_already": "Ya reclamaste hoy",
+    "df_dwell_short": "Quédate 30s para reclamar"
   },
   "ranking": {
     "tab_daily": "Diario",
