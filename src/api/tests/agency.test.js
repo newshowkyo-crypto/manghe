@@ -13,7 +13,7 @@ function memDb() {
   // 最小 member 表（测试内建，避免拉整个 schema）
   db.exec(`CREATE TABLE member (
     id INTEGER PRIMARY KEY, mobile TEXT, invite_code TEXT UNIQUE,
-    balance REAL DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT)`);
+    balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT)`);
   return db;
 }
 
@@ -37,7 +37,7 @@ test('三级分佣金额正确（净充 100000 分 → 30000/10000/5000 frozen�
   const ledger = db.prepare('SELECT * FROM commission_ledger_mx ORDER BY member_id').all();
   assert.ok(ledger.every((l) => l.status === 'frozen' && l.unfreeze_at));
   // 冻结期不得入 balance（红线 A1）
-  const balances = db.prepare('SELECT id, balance FROM member ORDER BY id').all();
+  const balances = db.prepare('SELECT id, balance_mx AS balance FROM member ORDER BY id').all();
   assert.ok(balances.every((m) => m.balance === 0));
 });
 
@@ -51,7 +51,7 @@ test('冻结 24h 内 unlockDue 不动、到期后入 balance + settled', () => {
   r = agency.unlockDue(db);
   assert.strictEqual(r.settled, 3);
   assert.strictEqual(r.credited, 45000);
-  const bal = Object.fromEntries(db.prepare('SELECT id, balance FROM member').all().map((m) => [m.id, m.balance]));
+  const bal = Object.fromEntries(db.prepare('SELECT id, balance_mx AS balance FROM member').all().map((m) => [m.id, m.balance]));
   assert.strictEqual(bal[3], 30000); // C = D 的直属上级（L1 30%）
   assert.strictEqual(bal[2], 10000); // B = L2 10%
   assert.strictEqual(bal[1], 5000);  // A = L3 5%
@@ -97,7 +97,8 @@ test('同 device_fp 当日注册 ≥3 → 第 4 号佣金 cancelled', () => {
 test('佣金只入 balance（unlockDue 代码断言）', () => {
   // 静态断言：unlockDue 的入账语句只动 member.balance（pool: balance）
   const src = fsMod.readFileSync(path.resolve(__dirname, '../lib/agency.js'), 'utf-8');
-  assert.ok(src.includes("UPDATE member SET balance = balance + ?"));
+  assert.ok(src.includes("wallet.credit(db, row.member_id, row.commission, 'balance', 'commission'")); // J15 wallet 唯一入口
   assert.ok(src.includes('pool: balance'));
-  assert.ok(!/SETs+prize_cash|INTOs+prize_cash/.test(src)); // 佣金绝不写 prize_cash（红线 A1）
+  assert.ok(!/UPDATE\s+member\s+SET/.test(src.replace(/^s*\/\/.*$/gm, ''))); // agency 内无裸余额 UPDATE
+  assert.ok(!/SET\s+prize_cash|INTO\s+prize_cash/.test(src)); // 佣金绝不写 prize_cash（红线 A1）
 });

@@ -1,6 +1,7 @@
 // ROAS 活动引擎（任务卡 J11 / M14+M19）
 // 配置驱动铁律：任何金额/比例/时段/上限一律读 campaign_config.config JSON，禁止硬编码
 // 红线 A1：grant 只允许 pool='balance'；预算封顶：budget_used ≥ budget_total 自动停
+const wallet = require('./wallet');
 const HANDLERS = {};
 
 function registerHandler(key, fn) {
@@ -108,8 +109,8 @@ function grant(db, key, memberId, amount, opts = {}) {
     return { ok: false, reason: 'budget_exhausted_auto_stopped' };
   }
   const tx = db.transaction(() => {
-    // pool: balance —— 活动赠送只进不可提池（红线 A1）
-    db.prepare("UPDATE member SET balance = balance + ?, updated_at = datetime('now') WHERE id = ?").run(amount, memberId);
+    // pool: balance —— 活动赠送只进不可提池（红线 A1）；wallet 唯一入口（J15）
+    wallet.credit(db, memberId, amount, 'balance', 'campaign_grant', key);
     db.prepare("UPDATE campaign_config SET budget_used = budget_used + ?, updated_at = datetime('now') WHERE key = ?").run(amount, key);
     db.prepare("INSERT INTO campaign_reward_log (config_key, member_id, amount, pool, biz_ref, created_at) VALUES (?, ?, ?, 'balance', ?, datetime('now'))")
       .run(key, memberId, amount, opts.bizRef || null);

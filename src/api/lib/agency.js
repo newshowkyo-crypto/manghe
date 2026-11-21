@@ -3,6 +3,7 @@
 // 红线 A1 兼容：佣金冻结期不入账，解锁时才入 balance（不可提池）——绝不入 prize_cash
 // 防薅：同 IP/同 device_fp 当日注册 ≥3 账号 → 该新号的佣金 cancelled（riskFlag 初筛）
 const { riskFlagBase } = require('./attribution');
+const wallet = require('./wallet');
 
 const AGENCY_KEY = 'agency';
 
@@ -122,8 +123,8 @@ function unlockDue(db) {
   let credited = 0;
   const tx = db.transaction(() => {
     for (const row of due) {
-      // pool: balance —— 佣金属赠送类，只进不可提池（红线 A1）
-      db.prepare('UPDATE member SET balance = balance + ?, updated_at = datetime(\'now\') WHERE id = ?').run(row.commission, row.member_id);
+      // pool: balance —— 佣金属赠送类，只进不可提池（红线 A1）；wallet 唯一入口（J15）
+      wallet.credit(db, row.member_id, row.commission, 'balance', 'commission', 'commission_' + row.id);
       db.prepare("UPDATE commission_ledger_mx SET status = 'settled' WHERE id = ?").run(row.id);
       credited += row.commission;
     }

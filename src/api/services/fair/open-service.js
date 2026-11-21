@@ -4,6 +4,7 @@
 // 保底：盒 extra_config.mx.guarantee（J06 写入）——距上次高价值档已达 max_draws 则强制命中 top 档
 const crypto = require('crypto');
 const fair = require('./index');
+const wallet = require('../../lib/wallet');
 
 const SEED_TTL_MS = 24 * 60 * 60 * 1000;
 const SEED_MAX_DRAWS = 10000;
@@ -130,10 +131,8 @@ function openBox(db, memberId, boxId, clientSeed, count) {
   const seed = ensureActiveSeed(db);
 
   const tx = db.transaction(() => {
-    const debited = db
-      .prepare('UPDATE member SET balance = balance - ? WHERE id = ? AND balance >= ?')
-      .run(spent, memberId, spent);
-    if (!debited.changes) throw codedError('ERR_INSUFFICIENT_BALANCE', '余额不足');
+    // pool: balance —— 开盒扣款走 wallet 唯一入口（J15）
+    try { wallet.debit(db, memberId, spent, 'balance', 'fair_open'); } catch { throw codedError('ERR_INSUFFICIENT_BALANCE', '余额不足'); }
 
     // 首抽先做保底判定（基于既有抽数），其余按 ticket
     const results = [];

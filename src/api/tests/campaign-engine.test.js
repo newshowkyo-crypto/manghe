@@ -9,7 +9,7 @@ const engine = require('../lib/campaign-engine');
 function memDb() {
   const db = new Database(':memory:');
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
-  db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, balance REAL DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT DEFAULT (datetime('now')))`);
+  db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT DEFAULT (datetime('now')))`);
   db.prepare('INSERT INTO member (id, balance, status) VALUES (1, 0, 1)').run();
   db.prepare(`INSERT INTO campaign_config (key, name, category, enabled, config, budget_total, budget_used)
               VALUES ('test_act', '测试活动', 'evergreen', 1, '{"amount_cents": 500}', 2000, 0)`).run();
@@ -43,7 +43,7 @@ test('grant 只进 balance（红线 A1）+ 流水与预算累计', () => {
   assert.ok(r.reason.includes('FORBIDDEN_POOL'));
   const ok = engine.grant(db, 'test_act', 1, 500);
   assert.strictEqual(ok.ok, true);
-  assert.strictEqual(db.prepare('SELECT balance FROM member WHERE id = 1').get().balance, 500);
+  assert.strictEqual(db.prepare('SELECT balance_mx AS balance FROM member WHERE id = 1').get().balance, 500);
   const log = db.prepare("SELECT * FROM campaign_reward_log WHERE config_key = 'test_act'").get();
   assert.strictEqual(log.pool, 'balance');
   assert.strictEqual(log.amount, 500);

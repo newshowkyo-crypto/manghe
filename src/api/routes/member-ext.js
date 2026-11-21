@@ -579,5 +579,23 @@ router.get('/withdrawal_banks',(req,res)=>{
  return res.json({code:200,data:list.map(bank=>({id:bank.id,bank_name:bank.bank_name,account_tail:String(bank.account_no || '').slice(-4),is_default:bank.is_default}))});
 });
 
+// ==================== MX 双余额 wallet（任务卡 J15 / API规格 §2）====================
+// 实际挂载路径 /api/member/wallet（member-ext 挂载于 /api/member，见 index.js）；
+// 数据面 = lib/wallet.js（balance_mx 分 / prize_cash 分，唯一资金入口）
+router.get('/wallet', (req, res) => {
+  const m = getDB().prepare('SELECT balance_mx, prize_cash FROM member WHERE id = ?').get(req.user.id);
+  if (!m) return res.json({ code: 404, msg: '会员不存在', data: null });
+  const kycThreshold = Number(process.env.MX_KYC_THRESHOLD_MX) || 200000; // MXN 分（MX$2,000）
+  return res.json({
+    code: 200, msg: 'success',
+    data: {
+      balance: m.balance_mx,
+      balance_locked: false,
+      prize_cash: m.prize_cash,
+      prize_cash_withdrawable: m.prize_cash > 0,
+      kyc_required_threshold_mx: kycThreshold,
+    },
+  });
+});
 
 module.exports = router;

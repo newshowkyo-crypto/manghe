@@ -12,7 +12,7 @@ const { handleCallback } = require('../routes/callback-mx');
 function memDb() {
   const db = new Database(':memory:');
   // 003 会 ALTER member/goods/prize_record，最小表先行
-  db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, mobile TEXT, balance REAL DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT)`);
+  db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, mobile TEXT, balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT)`);
   db.exec(`CREATE TABLE goods (id INTEGER PRIMARY KEY, name TEXT)`);
   db.exec(`CREATE TABLE prize_record (id INTEGER PRIMARY KEY, member_id INTEGER, status INTEGER DEFAULT 0)`);
   require('../migrations/003_mx_funds_prizes')(db); // mxpay_order/cashout/digital_code + 双池列
@@ -46,7 +46,7 @@ test('验签失败 401 且不入账', async () => {
   await handleCallback(db, makeReq({ pay_id: 'PTEST1', provider_txn_id: 'TX1', status: 'paid', amount: 50000 }, 'badsig'), res);
   assert.strictEqual(res.state.statusCode, 401);
   assert.strictEqual(db.prepare("SELECT status FROM mxpay_order WHERE pay_id='PTEST1'").get().status, 'pending');
-  assert.strictEqual(db.prepare('SELECT balance FROM member WHERE id=1').get().balance, 0);
+  assert.strictEqual(db.prepare('SELECT balance_mx AS balance FROM member WHERE id=1').get().balance, 0);
 });
 
 test('首笔回调入账：order=paid + balance 增加 + 活动赠送 + 佣金 frozen', async () => {
@@ -64,7 +64,7 @@ test('首笔回调入账：order=paid + balance 增加 + 活动赠送 + 佣金 f
   assert.strictEqual(res.state.body.data.credited, 50000);
   assert.strictEqual(res.state.body.data.bonus, 10000); // 100% 封顶 MX$100
   assert.strictEqual(res.state.body.data.net, 40000);   // 净充值口径
-  assert.strictEqual(db.prepare('SELECT balance FROM member WHERE id=1').get().balance, 60000); // 本金+赠送同池（红线 A1）
+  assert.strictEqual(db.prepare('SELECT balance_mx AS balance FROM member WHERE id=1').get().balance, 60000); // 本金+赠送同池（红线 A1）
   assert.strictEqual(db.prepare("SELECT status FROM mxpay_order WHERE pay_id='PTEST1'").get().status, 'paid');
   const ledger = db.prepare("SELECT * FROM commission_ledger_mx WHERE from_member_id=1").all();
   assert.strictEqual(ledger.length, 1);
@@ -79,7 +79,7 @@ test('同 txn 重复推送只入账一次（dup:true）', async () => {
   const r1 = makeRes(); await handleCallback(db, makeReq(payload), r1);
   const r2 = makeRes(); await handleCallback(db, makeReq(payload), r2);
   assert.strictEqual(r2.state.body.data.dup, true);
-  assert.strictEqual(db.prepare('SELECT balance FROM member WHERE id=1').get().balance, 50000); // 只加一次（无活动配置）
+  assert.strictEqual(db.prepare('SELECT balance_mx AS balance FROM member WHERE id=1').get().balance, 50000); // 只加一次（无活动配置）
 });
 
 test('金额不符拒入账并标 failed', async () => {
@@ -88,7 +88,7 @@ test('金额不符拒入账并标 failed', async () => {
   await handleCallback(db, makeReq({ pay_id: 'PTEST1', provider_txn_id: 'TXN9', status: 'paid', amount: 49999 }), res);
   assert.strictEqual(res.state.body.data.reason, 'amount_mismatch');
   assert.strictEqual(db.prepare("SELECT status FROM mxpay_order WHERE pay_id='PTEST1'").get().status, 'failed');
-  assert.strictEqual(db.prepare('SELECT balance FROM member WHERE id=1').get().balance, 0);
+  assert.strictEqual(db.prepare('SELECT balance_mx AS balance FROM member WHERE id=1').get().balance, 0);
 });
 
 test('过期单转 expired；迟到 paid 回调仍入账', async () => {
@@ -102,7 +102,7 @@ test('过期单转 expired；迟到 paid 回调仍入账', async () => {
   const res = makeRes();
   await handleCallback(db, makeReq({ pay_id: 'PTEST1', provider_txn_id: 'TXNLATE', status: 'paid', amount: 50000 }), res);
   assert.strictEqual(res.state.body.data.credited, 50000);
-  assert.strictEqual(db.prepare('SELECT balance FROM member WHERE id=1').get().balance, 50000);
+  assert.strictEqual(db.prepare('SELECT balance_mx AS balance FROM member WHERE id=1').get().balance, 50000);
 });
 
 test('FirstDeposit vs Purchase 判定', async () => {

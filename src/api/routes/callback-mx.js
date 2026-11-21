@@ -10,6 +10,7 @@ const psp = require('../services/mx-psp');
 const capi = require('../services/capi');
 const agency = require('../lib/agency');
 const engine = require('../lib/campaign-engine');
+const wallet = require('../lib/wallet');
 
 const router = express.Router();
 
@@ -81,9 +82,8 @@ async function handleCallback(db, req, res) {
   const net = order.amount - bonusGranted;
   db.prepare("UPDATE mxpay_order SET bonus = ?, response = 'credited' WHERE pay_id = ?").run(bonusGranted, order.pay_id);
 
-  const credited = db.prepare("UPDATE member SET balance = balance + ?, updated_at = datetime('now') WHERE id = ?")
-    .run(order.amount, order.member_id).changes;
-  if (!credited) throw new Error('MEMBER_CREDIT_FAILED');
+  // pool: balance —— 充值本金（+赠送同池）走 wallet 唯一入口（J15/红线 A1）
+  try { wallet.credit(db, order.member_id, order.amount, 'balance', 'deposit', order.pay_id); } catch (e) { throw new Error('MEMBER_CREDIT_FAILED: ' + e.message); }
 
   // 6. 钩子链（try/catch，失败不回滚入账只记日志）
   try {

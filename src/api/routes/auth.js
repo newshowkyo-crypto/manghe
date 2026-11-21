@@ -13,10 +13,14 @@ const loginLimiter = createLoginRateLimiter(900000, 5);
 
 // 注册
 router.post('/register', (req, res) => {
-  const { mobile, password, invite_code } = req.body;
+  const { mobile, password, invite_code, adult_confirmed } = req.body;
   
   if (!mobile || !password) {
     return res.json({ code: 400, msg: '手机号和密码不能为空' });
+  }
+  // 约束 B8：18+ 门——注册必须显式声明已满 18 岁
+  if (adult_confirmed !== true) {
+    return res.json({ code: 422, msg: 'Debes confirmar que tienes 18+ años', data: null });
   }
   
   const db = getDB();
