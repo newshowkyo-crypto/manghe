@@ -33,6 +33,8 @@ export const PAGES = [
   { path: '/mx/channels', name: 'MX支付通道配置', module: 'MX Management', type: 'custom', component: 'mx/MxChannels' },
   { path: '/mx/recycle_rates', name: 'MX回收率表', module: 'MX Management', type: 'custom', component: 'mx/MxRecycleRates' },
   { path: '/mx/ev_audit', name: 'MX EV 审计', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
+  { path: '/mx/campaign_admin', name: 'MX 活动管理', module: 'MX Management', type: 'custom', component: 'mx/MxCampaignAdmin' },
+  { path: '/mx/agency_admin', name: 'MX 裂变佣金', module: 'MX Management', type: 'custom', component: 'mx/MxAgencyAdmin' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Dashboard', module: 'Dashboard', type: 'dashboard', component: 'Dashboard' },
 
