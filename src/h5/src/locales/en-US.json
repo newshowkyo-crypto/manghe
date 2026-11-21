@@ -2700,5 +2700,28 @@
     "go_recharge": "Ir a recargar",
     "insufficient_title": "Saldo insuficiente",
     "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
+  },
+  "wh": {
+    "recycle_title": "Recycle prize",
+    "item": "Prize",
+    "value_basis": "Value obtained",
+    "rate": "Rate",
+    "cashout": "You receive",
+    "recycle_confirm": "Confirm recycle",
+    "recycle_btn": "Recycle",
+    "redeem_title": "Digital code",
+    "redeem_note": "Generate your unique code (cannot be re-issued)",
+    "redeem_get": "Generate code",
+    "redeem_btn": "View code",
+    "vendor": "Vendor",
+    "ship_title": "Home delivery",
+    "address": "Address",
+    "freight": "Shipping",
+    "ship_confirm": "Request shipping",
+    "ship_btn": "Ship",
+    "label": "Label",
+    "track": "Track",
+    "no_address": "Add an address first",
+    "ship_ok": "Shipping requested (2-5 days)"
   }
 }

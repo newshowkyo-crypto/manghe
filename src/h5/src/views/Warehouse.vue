@@ -21,26 +21,33 @@
               </div>
             </div>
             <div class="prize-actions">
-              <van-button 
-                v-if="p.status === 0" 
-                size="small" 
-                type="primary" 
-                plain 
+              <!-- MX 三键（K03）：p.mx 有元数据时走新流程 -->
+              <template v-if="p.mx && p.status === 0">
+                <van-button size="small" type="success" plain @click="openMx('recycle', p)">{{ $t('wh.recycle_btn') }}</van-button>
+                <van-button v-if="p.mx.fulfill_type === 'digital'" size="small" type="primary" plain @click="openMx('redeem', p)">{{ $t('wh.redeem_btn') }}</van-button>
+                <van-button v-else size="small" type="warning" plain @click="openMx('ship', p)">{{ $t('wh.ship_btn') }}</van-button>
+              </template>
+              <template v-else>
+              <van-button
+                v-if="p.status === 0"
+                size="small"
+                type="primary"
+                plain
                 @click="exchange(p.id)"
               >
                 {{ $t('Warehouse.exchange_points') }}
               </van-button>
-              <van-button 
-                v-if="p.status === 0" 
-                size="small" 
-                type="warning" 
-                plain 
+              <van-button
+                v-if="p.status === 0"
+                size="small"
+                type="warning"
+                plain
                 @click="showShipDialog(p.id)"
               >
                 {{ $t('Warehouse.ship_goods') }}
               </van-button>
-              <van-button 
-                v-if="p.status === 0" 
+              <van-button
+                v-if="p.status === 0"
                 size="small" 
                 type="success" 
                 plain 
@@ -57,6 +64,7 @@
               >
                 {{ $t('Warehouse.transfer') }}
               </van-button>
+              </template>
             </div>
           </div>
           
@@ -202,6 +210,9 @@
       @select="onSelectAddress"
     />
   </div>
+  <RecycleDialog :show="mxDialog.show && mxDialog.kind==='recycle'" :prize="mxDialog.prize" @close="mxDialog.show=false" @success="onMxSuccess" />
+  <RedeemDialog :show="mxDialog.show && mxDialog.kind==='redeem'" :prize="mxDialog.prize" @close="mxDialog.show=false" @success="onMxSuccess" />
+  <ShipDialog :show="mxDialog.show && mxDialog.kind==='ship'" :prize="mxDialog.prize" @close="mxDialog.show=false" @success="onMxSuccess" />
 </template>
 
 <script setup>
@@ -286,6 +297,7 @@ const loadPrizes = async (loadMore = false) => {
       allPrizes.value = newData
     }
     hasMore.value = newData.length >= limit.value
+    await attachMxMeta(allPrizes.value)
   } catch (e) {
     // R8修复: 加载失败时回滚页码，不跳页
     if (loadMore) {
