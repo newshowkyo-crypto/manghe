@@ -70,4 +70,9 @@ router.get('/api/campaign/double_hours', authMiddleware, (req, res) => {
   return res.json({ code: 200, msg: 'success', data: { enabled: !!(cfg && cfg.enabled), active, slots: cfg ? (cfg.config.slots || []) : [] } });
 });
 
+router.get('/api/campaign/box_rain/schedule', authMiddleware, (req, res) => {
+  const db = getDB();
+  return res.json({ code: 200, msg: 'success', data: campaigns.modules.box_rain.schedule(db) });
+});
+
 module.exports = router;

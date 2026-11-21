@@ -12,6 +12,12 @@ async function claim(ctx) {
   const round = 'rain:' + new Date().toISOString().slice(0, 13);
   const dup = db.prepare('SELECT id FROM campaign_participation WHERE config_key = ? AND member_id = ?').get(round, memberId);
   if (dup) return { ok: false, reason: 'already_claimed' };
+  // K14 资格：正常期需当日 ≥1 次开盒（防白嫖号）；乱斗期（掉落后 60s）仅需登录
+  const nowMin = new Date().getUTCHours() * 60 + new Date().getUTCMinutes();
+  void nowMin;
+  const opensToday = db.prepare("SELECT count(*) c FROM fair_open_record WHERE member_id = ? AND date(created_at) = date('now')").get(memberId).c;
+  const brawl = isBrawl(db, round);
+  if (!brawl && opensToday < 1) return { ok: false, reason: 'no_open_today' };
   const claimed = db.prepare(`UPDATE campaign_config SET config = json_set(config, '$.remaining', json_extract(config, '$.remaining') - 1)
     WHERE key = ? AND json_extract(config, '$.remaining') > 0`).run(round);
   if (!claimed.changes) {
@@ -34,4 +40,37 @@ async function claim(ctx) {
   return { ok: g.ok, granted: g.ok ? valueCents : 0, round };
 }
 
-module.exports = { key: 'box_rain', claim, joinable: true };
+// K14 / M22-D FOMO 升级：半随机时刻（日期 seed）+ 当日开盒资格 + 60s 乱斗期
+const crypto2 = require('crypto');
+
+/** 当日掉落时刻（日期 seed 确定性；只下发 next_in_seconds 不下发绝对时刻） */
+function schedule(db, now = new Date()) {
+  const cfg = engine.getConfig(db, 'box_rain');
+  const times = (cfg && cfg.config && cfg.config.at_minutes) || [0, 30];
+  const jitter = (cfg && cfg.config && cfg.config.jitter_minutes) || 7; // ±7 分钟半随机
+  const daySeed = crypto2.createHash('sha256').update('rain-' + now.toISOString().slice(0, 10)).digest();
+  const slots = times.map((m, i) => {
+    const offset = (daySeed[i] % (jitter * 2 + 1)) - jitter; // -7..+7
+    return m + offset;
+  });
+  const nowMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+  const future = slots.filter((s) => s > nowMin).sort((a, b) => a - b);
+  const nextAbsMin = future.length ? future[0] : slots[0] + 1440;
+  return { next_in_seconds: (nextAbsMin - nowMin) * 60, today_total: slots.length };
+}
+
+/** 乱斗期：轮次行创建后 60s 内未领完 → open_brawl（任何登录用户可抢） */
+function isBrawl(db, round) {
+  const row = db.prepare('SELECT config FROM campaign_config WHERE key = ?').get(round);
+  if (!row) return false;
+  try {
+    const c = JSON.parse(row.config);
+    return c.state === 'open_brawl';
+  } catch { return false; }
+}
+
+function markBrawl(db, round) {
+  db.prepare("UPDATE campaign_config SET config = json_set(config, '$.state', 'open_brawl') WHERE key = ?").run(round);
+}
+
+module.exports = { key: 'box_rain', claim, schedule, isBrawl, markBrawl, joinable: true };
