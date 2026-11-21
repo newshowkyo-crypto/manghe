@@ -173,7 +173,8 @@ const router = createRouter({
 // 区域维护守卫（J21/约束 B11）：BR 等维护区跳转维护页（force_region 参数供测试）
 let _regionPolicy = null
 // 旧玩法入口下线守卫（任务卡 K20 / B10）：MX 站隐藏旧玩法页（env 可恢复）
-const LEGACY_GAMEPLAY_ON = process.env.V6_LEGACY_GAMEPLAY === 'on'
+// P0 修复：process.env 在浏览器运行时不存在（Vite build 静态替换才通过，dev 直接白屏）→ import.meta.env
+const LEGACY_GAMEPLAY_ON = import.meta.env.V6_LEGACY_GAMEPLAY === 'on'
 router.beforeEach((to, from, next) => {
   if (!LEGACY_GAMEPLAY_ON && /^(yfs|ddp|lord|ring|pt|welfarePool|welfare)/.test(to.path)) {
     return next('/shop')

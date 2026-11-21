@@ -41,7 +41,9 @@ app.use((req, res, next) => {
 // 无 Origin 头的请求（curl / 移动端 / 服务端），而 credentials:true 又允许携带凭证，
 // 等于完全绕过白名单。现改为：显式配置 CORS_ALLOW_NO_ORIGIN=true 才放行无来源请求，
 // 且 wildcard(*) 不再与 credentials 同时生效（浏览器会拒绝该组合）。
-const defaultOrigins = [portGroup.h5, portGroup.admin].flatMap(port => [`http://localhost:${port}`, `http://127.0.0.1:${port}`]).join(',');
+// P0 修复（总审查实测）：Vite dev proxy 转发浏览器请求时会把 Origin 改写为 target（http://127.0.0.1:3000）
+// 导致 CORS 拒绝 → H5 dev 全接口 500。把 API 自身 origin 一并加入 dev 白名单（生产同域反代不受影响）。
+const defaultOrigins = [portGroup.h5, portGroup.admin, `http://127.0.0.1:${portGroup.api}`, `http://localhost:${portGroup.api}`].flatMap(port => [`http://localhost:${port}`, `http://127.0.0.1:${port}`]).join(',');
 const allowedOrigins = (process.env.CORS_ORIGIN || defaultOrigins).split(',').map(s => s.trim()).filter(Boolean);
 const allowNoOrigin = process.env.CORS_ALLOW_NO_ORIGIN === 'true';
 const allowAnyOrigin = allowedOrigins.includes('*');
@@ -59,6 +61,7 @@ app.use(cors((req, callback) => {
   if (origin && allowedOrigins.includes(origin)) return callback(null, { origin, credentials: true });
   // 无来源请求仅在显式开启时放行（移动端/服务端直连场景）
   if (!origin && allowNoOrigin) return callback(null, { origin: false });
+  console.error('[CORS-DEBUG] rejected origin=', JSON.stringify(origin), 'url=', req.url, 'allowed=', JSON.stringify(allowedOrigins));
   return callback(new Error('Not allowed by CORS'));
 }));
 
@@ -272,7 +275,9 @@ app.use((err, req, res, next) => {
   });
 });
 
-const server=app.listen(PORT, process.env.HOST, (error) => {
+// P0 修复（总审查实测）：Windows 下未显式 HOST 时 Node 监听 :: 导致 127.0.0.1（vite proxy）被拒 502
+// —— dev 链路从未通过。默认 0.0.0.0（IPv4 wildcard），生产可用 HOST env 覆盖。
+const server=app.listen(PORT, process.env.HOST || '0.0.0.0', (error) => {
   // Express 5 passes listen errors to this callback. Never print readiness on EADDRINUSE.
   if(error){console.error('API_LISTEN_ERROR',error.code || 'LISTEN_FAILED');db.close();process.exit(1);}
   console.log('RUNTIME_IDENTITY ' + JSON.stringify({ pid:process.pid,run_id:process.env.RUN_ID || null,
