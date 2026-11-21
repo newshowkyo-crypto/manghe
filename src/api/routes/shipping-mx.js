@@ -66,7 +66,7 @@ router.post('/api/prize/shipping_request', authMiddleware, (req, res) => {
 
     // 地址校验：MX 邮编 5 位 + 手机 10 位
     const addr = db.prepare('SELECT * FROM member_address WHERE id = ? AND member_id = ?').get(address_id, req.user.id);
-    if (!addr) return res.json({ code: 404, msg: '地址不存在', data: null });
+    if (!addr) return res.json({ code: 404, msg: 'Dirección no encontrada', data: null });
     if (!/^\d{5}$/.test(String(addr.postcode || ''))) return res.json({ code: 422, msg: 'ERR_BAD_POSTCODE: MX 邮编须 5 位', data: null });
     if (!/^\d{10}$/.test(String(addr.mobile || '').replace(/\D/g, ''))) return res.json({ code: 422, msg: 'ERR_BAD_PHONE: MX 手机须 10 位', data: null });
 
@@ -86,7 +86,7 @@ router.post('/api/prize/shipping_request', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[shipping]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

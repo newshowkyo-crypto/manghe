@@ -53,7 +53,7 @@ router.get('/api/track/landing', (req, res) => {
     return res.json({ code: 200, msg: 'success', data: { click_id: captured.row.click_id, fresh: captured.fresh } });
   } catch (e) {
     console.error('[track/landing]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -82,7 +82,7 @@ router.post('/s2s/postback', (req, res) => {
   getDB()._s2s = s2sHandler; // 挂引用供复用（无状态）
   s2sHandler(getDB(), req, res).catch((e) => {
     console.error('[s2s/postback]', e.message);
-    res.json({ code: 500, msg: '服务器内部错误', data: null });
+    res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   });
 });
 

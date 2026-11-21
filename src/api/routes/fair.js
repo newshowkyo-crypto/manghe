@@ -16,10 +16,10 @@ router.get('/box/:id', (req, res) => {
   try {
     const db = getDB();
     const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(req.params.id);
-    if (!box) return res.json({ code: 404, msg: '盒子不存在或已下架', data: null });
+    if (!box) return res.json({ code: 404, msg: 'Caja no encontrada o desactivada', data: null });
     const mx = openService.mxBoxConfig(box);
     if (!mx || !mx.price_cents) {
-      return res.json({ code: 422, msg: 'ERR_NOT_MX_BOX: 盒子未配置 MX fair 参数', data: null });
+      return res.json({ code: 422, msg: 'ERR_NOT_MX_BOX: Caja sin parámetros MX fair', data: null });
     }
     const items = openService.loadMxItems(db, box.id);
     const evr = fair.validateBoxEV({
@@ -46,7 +46,7 @@ router.get('/box/:id', (req, res) => {
     });
   } catch (e) {
     console.error('[fair/box]', e.code || e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -54,7 +54,7 @@ router.get('/box/:id', (req, res) => {
 router.post('/open', authMiddleware, async (req, res) => {
   try {
     const db = getDB();
-    if (!req.user || !req.user.id) return res.json({ code: 401, msg: '未登录', data: null });
+    if (!req.user || !req.user.id) return res.json({ code: 401, msg: 'No autenticado', data: null });
     const { box_id, client_seed, count } = req.body || {};
     // run 盒占号（K10 / M22-B）：占不到号 422（在扣款事务前，幂等）
     const runClaim = require('../services/fair/box-run').occupyRun(db, Number(box_id), req.user.id);
@@ -89,7 +89,7 @@ router.post('/open', authMiddleware, async (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[fair/open]', e.code || e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -128,7 +128,7 @@ router.get('/verify', (req, res) => {
     });
   } catch (e) {
     console.error('[fair/verify]', e.code || e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -141,7 +141,7 @@ router.get('/run/:box_id', (req, res) => {
     return res.json({ code: 200, msg: 'success', data: st || { normal: true } });
   } catch (e) {
     console.error('[fair/run]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -170,7 +170,7 @@ router.get('/list', (req, res) => {
     return res.json({ code: 200, msg: 'success', data: { boxes: data } });
   } catch (e) {
     console.error('[fair/list]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

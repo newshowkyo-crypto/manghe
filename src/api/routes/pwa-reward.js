@@ -37,7 +37,7 @@ router.post('/api/pwa/installed', authMiddleware, (req, res) => {
     return res.json({ code: 200, msg: 'success', data: { already: false, granted: g.ok ? reward : 0 } });
   } catch (e) {
     console.error('[pwa/installed]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

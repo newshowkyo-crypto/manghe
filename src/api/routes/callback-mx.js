@@ -18,7 +18,7 @@ const router = express.Router();
 router.post('/api/callback/mxpsp', (req, res) => {
   handleCallback(getDB(), req, res).catch((e) => {
     console.error('[callback/mxpsp]', e.message);
-    res.json({ code: 500, msg: '服务器内部错误', data: null });
+    res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   });
 });
 
@@ -35,7 +35,7 @@ async function handleCallback(db, req, res) {
     return res.json({ code: 400, msg: '缺少 pay_id/provider_txn_id', data: null });
   }
   const order = db.prepare('SELECT * FROM mxpay_order WHERE pay_id = ?').get(parsed.pay_id);
-  if (!order) return res.json({ code: 404, msg: '充值单不存在', data: null });
+  if (!order) return res.json({ code: 404, msg: 'Orden de recarga no encontrada', data: null });
 
   // 3. 原子占位：仅 pending/expired 可被置 paid（幂等红线：同 txn 重复推送只入账一次）
   const claimed = db.prepare(

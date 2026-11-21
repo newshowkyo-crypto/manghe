@@ -23,7 +23,7 @@ router.post('/api/push/subscribe', authMiddleware, (req, res) => {
     return res.json({ code: 200, msg: 'success', data: { subscribed: true } });
   } catch (e) {
     console.error('[push/subscribe]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

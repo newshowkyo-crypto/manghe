@@ -36,7 +36,7 @@ router.get('/channels', authMiddleware, (req, res) => {
     return res.json({ code: 200, msg: 'success', data: { country, usd_rate: usdRate, channels } });
   } catch (e) {
     console.error('[paymx/channels]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -67,7 +67,7 @@ router.post('/deposit_quote', authMiddleware, (req, res) => {
     return res.json({ code: 200, msg: 'success', data: { pay_id: payId, channel, ...voucher } });
   } catch (e) {
     console.error('[paymx/quote]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -77,11 +77,11 @@ router.get('/status', authMiddleware, (req, res) => {
     const db = getDB();
     const order = db.prepare('SELECT pay_id, channel, amount, bonus, status, provider_txn_id, created_at, expires_at, paid_at FROM mxpay_order WHERE pay_id = ? AND member_id = ?')
       .get(req.query.pay_id || '', req.user.id);
-    if (!order) return res.json({ code: 404, msg: '充值单不存在', data: null });
+    if (!order) return res.json({ code: 404, msg: 'Orden de recarga no encontrada', data: null });
     return res.json({ code: 200, msg: 'success', data: order });
   } catch (e) {
     console.error('[paymx/status]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

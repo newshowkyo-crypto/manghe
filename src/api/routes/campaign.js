@@ -24,11 +24,11 @@ router.post('/api/campaign/join', authMiddleware, (req, res) => {
       .catch((e) => {
         if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
         console.error('[campaign/join]', e.message);
-        res.json({ code: 500, msg: '服务器内部错误', data: null });
+        res.json({ code: 500, msg: 'Error interno del servidor', data: null });
       });
   } catch (e) {
     console.error('[campaign/join]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -38,14 +38,14 @@ router.post('/api/campaign/signin', authMiddleware, (req, res) => {
   const db = getDB();
   campaigns.modules.signin_ladder.handler({ db, memberId: req.user.id })
     .then((r) => res.json({ code: 200, msg: 'success', data: r }))
-    .catch((e) => { console.error('[signin]', e.message); res.json({ code: 500, msg: '服务器内部错误', data: null }); });
+    .catch((e) => { console.error('[signin]', e.message); res.json({ code: 500, msg: 'Error interno del servidor', data: null }); });
 });
 
 router.post('/api/campaign/box_rain/claim', authMiddleware, (req, res) => {
   const db = getDB();
   campaigns.modules.box_rain.claim({ db, memberId: req.user.id })
     .then((r) => res.json({ code: 200, msg: 'success', data: r }))
-    .catch((e) => { console.error('[box_rain]', e.message); res.json({ code: 500, msg: '服务器内部错误', data: null }); });
+    .catch((e) => { console.error('[box_rain]', e.message); res.json({ code: 500, msg: 'Error interno del servidor', data: null }); });
 });
 
 router.get('/api/campaign/leaderboard', authMiddleware, (req, res) => {

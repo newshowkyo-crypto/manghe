@@ -13,14 +13,14 @@ router.post('/api/prize/redeem_digital', authMiddleware, (req, res) => {
     const { user_goods_id } = req.body || {};
     if (!user_goods_id) return res.json({ code: 400, msg: 'user_goods_id 必填', data: null });
     const prize = db.prepare('SELECT * FROM prize_record WHERE id = ? AND member_id = ?').get(user_goods_id, req.user.id);
-    if (!prize) return res.json({ code: 404, msg: '物品不存在', data: null });
+    if (!prize) return res.json({ code: 404, msg: 'Premio no encontrado', data: null });
     if (prize.status !== 0) return res.json({ code: 409, msg: 'ERR_ALREADY_REDEEMED: 物品已被处理（已回收/已发货/已核销）', data: null });
 
     const bg = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE id = ?').get(prize.goods_id);
     let mx = null;
     try { mx = bg && bg.mx_meta ? JSON.parse(bg.mx_meta) : null; } catch { mx = null; }
     if (!mx || mx.fulfill_type !== 'digital') {
-      return res.json({ code: 422, msg: 'ERR_NOT_DIGITAL: 该奖品不是数字品', data: null });
+      return res.json({ code: 422, msg: 'ERR_NOT_DIGITAL: Este premio no es digital', data: null });
     }
 
     // 防重发：同 prize 已发过码 → 409（重复领取即重发）
@@ -41,7 +41,7 @@ router.post('/api/prize/redeem_digital', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[redeem_digital]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

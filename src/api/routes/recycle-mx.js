@@ -32,7 +32,7 @@ router.get('/api/user/prize_items', authMiddleware, (req, res) => {
     return res.json({ code: 200, msg: 'success', data: { items: data } });
   } catch (e) {
     console.error('[recycle/items]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -54,7 +54,7 @@ router.post('/api/recycle', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[recycle]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

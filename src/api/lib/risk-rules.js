@@ -2,10 +2,12 @@
 const crypto = require('crypto');
 
 function thresholds(db) {
-  const row = db.prepare("SELECT value FROM track_settings WHERE key = 'risk_rules'").get();
   const def = { first_withdraw_ratio: 0.9, new_member_days: 7, same_source_limit: 3, recycle_count_24h: 15, recycle_open_ratio: 0.9 };
-  if (!row) return def;
-  try { return { ...def, ...JSON.parse(row.value) }; } catch { return def; }
+  try {
+    const row = db.prepare("SELECT value FROM track_settings WHERE key = 'risk_rules'").get();
+    if (!row) return def;
+    return { ...def, ...JSON.parse(row.value) };
+  } catch { return def; } // 表缺失（独立夹具）走默认
 }
 
 /** 规则1：新号首提比例（注册≤7d 且 首提/净充值 > 阈值） */

@@ -89,7 +89,7 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[cashout]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

@@ -52,7 +52,7 @@ router.get('/api/popup/config', (req, res) => {
     });
   } catch (e) {
     console.error('[popup/config]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

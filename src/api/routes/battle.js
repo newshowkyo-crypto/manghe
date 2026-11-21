@@ -15,7 +15,7 @@ router.post('/api/battle/create', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[battle/create]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -27,14 +27,14 @@ router.post('/api/battle/join', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[battle/join]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
 router.get('/api/battle/:id', authMiddleware, (req, res) => {
   const db = getDB();
   const state = battleService.roomState(db, req.params.id);
-  if (!state) return res.json({ code: 404, msg: '房间不存在', data: null });
+  if (!state) return res.json({ code: 404, msg: 'Sala no encontrada', data: null });
   return res.json({ code: 200, msg: 'success', data: state });
 });
 
@@ -49,7 +49,7 @@ router.post('/api/battle/pvp/create', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[pvp/create]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -61,7 +61,7 @@ router.post('/api/battle/pvp/join', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[pvp/join]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

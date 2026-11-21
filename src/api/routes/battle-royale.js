@@ -22,7 +22,7 @@ router.post('/api/br/create', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[br/create]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -34,7 +34,7 @@ router.post('/api/br/join', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[br/join]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -47,21 +47,21 @@ router.post('/api/br/:id/round', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[br/round]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
 router.get('/api/br/:id/state', authMiddleware, (req, res) => {
   const db = getDB();
   const st = br.state(db, String(req.params.id));
-  if (!st) return res.json({ code: 404, msg: '房间不存在', data: null });
+  if (!st) return res.json({ code: 404, msg: 'Sala no encontrada', data: null });
   return res.json({ code: 200, msg: 'success', data: st });
 });
 
 router.get('/api/br/:id/spectate', (req, res) => {
   const db = getDB();
   const st = br.state(db, String(req.params.id));
-  if (!st) return res.json({ code: 404, msg: '房间不存在', data: null });
+  if (!st) return res.json({ code: 404, msg: 'Sala no encontrada', data: null });
   return res.json({ code: 200, msg: 'success', data: { ...st, spectate: true, join_cta: st.status === 'enrolling' } });
 });
 
@@ -87,7 +87,7 @@ router.post('/api/br/tournament/enroll', authMiddleware, (req, res) => {
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
     console.error('[trn/enroll]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
@@ -98,7 +98,7 @@ router.post('/admin/br/tournament/champion-prize', adminAuth, (req, res) => {
     return res.json({ code: 200, msg: 'success', data: { granted_id: r } });
   } catch (e) {
     console.error('[trn/champ]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 
