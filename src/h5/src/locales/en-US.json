@@ -148,7 +148,6 @@
     "mode_email_register": "Email signup",
     "mode_email_reset": "Forgot password",
     "mode_sms": "Phone",
-    "mode_wechat_oneclick": "WeChat login",
     "mode_google": "Continue with Google",
     "other_login": "Other sign-in options",
     "one_tap_login": "One-tap sign in",
@@ -193,7 +192,6 @@
     "privacy_link_plain": "Privacy Policy",
     "agreement_required": "Please read and accept the Terms of Service first",
     "agreement_required_mixed": "Please read and accept the Terms of Service first",
-    "agreement_wechat_required": "Please read and accept the Terms of Service before signing in",
     "agreement_google_required": "Please read and accept the Terms of Service before continuing with Google",
     "mp_agreement_tip": "By signing in, you agree to the terms and privacy policy.",
     "mp_phone_auth": "WeChat sign in",
@@ -240,8 +238,6 @@
     "method_stripe": "Stripe",
     "method_paypal": "PayPal",
     "method_balance": "Balance",
-    "method_wechat": "WeChat Pay",
-    "method_alipay": "Alipay",
     "method_juhepay": "Aggregated pay",
     "method_heepay": "Heepay",
     "duoduo_coin": "Credits",
@@ -383,8 +379,6 @@
     "coin_price_value": "{amount} Credits",
     "remark": "Note",
     "remark_placeholder": "Please enter a note",
-    "method_wechat": "WeChat",
-    "method_alipay": "Alipay",
     "method_juhepay": "Aggregate Pay",
     "method_heepay": "UnionPay",
     "method_stripe": "Stripe",
@@ -1691,10 +1685,7 @@
     "online_service": "Online support",
     "online_service_desc": "Instant online chat",
     "phone_service": "Phone support",
-    "wechat_service": "WeChat support",
-    "wechat_service_desc": "Scan to add WeChat",
     "connecting": "Connecting to online support...",
-    "wechat_scan_tip": "Please scan the QR code with WeChat to add support",
     "phone_template": "Support phone: {phone}",
     "faq_1_question": "How do I top up my balance?",
     "faq_1_answer": "Go to \"Me - Balance - Top up\", select an amount and payment method, and complete the payment.",
@@ -1794,8 +1785,6 @@
     "status_failed": "Payment failed",
     "status_cancelled": "Cancelled",
     "status_expired": "Expired",
-    "payment_wechat": "WeChat Pay",
-    "payment_alipay": "Alipay",
     "payment_unionpay": "UnionPay"
   },
   "rechargeIndex": {
@@ -1814,10 +1803,6 @@
     "invalid_amount": "Please enter a valid amount",
     "recharge_success": "Top-up successful",
     "submit_failed": "Submission failed",
-    "payment_wechat": "WeChat Pay",
-    "payment_wechat_desc": "Recommended via WeChat",
-    "payment_alipay": "Alipay",
-    "payment_alipay_desc": "Recommended via Alipay",
     "payment_unionpay": "UnionPay",
     "payment_unionpay_desc": "Supports major bank cards",
     "gift_suffix": "Get {gift}"
@@ -2182,7 +2167,6 @@
     "contact": "Contact Us",
     "service_phone": "Service Phone",
     "email": "Email",
-    "wechat_service": "WeChat Service",
     "address": "Address",
     "record_info": "Record Information",
     "check_update": "Check for Updates",
@@ -2684,5 +2668,15 @@
     "open_box": "Open this box",
     "error_not_found": "Not found",
     "back_home": "Back to home"
+  },
+  "paymx": {
+    "title": "Deposit funds",
+    "pick_channel": "Choose payment method",
+    "amount": "Amount (MXN)",
+    "usd_hint": "USD reference",
+    "continue": "Continue",
+    "check_status": "Check deposit status",
+    "status": "Status",
+    "card_pending": "Card verification in progress (mock 3DS)"
   }
 }

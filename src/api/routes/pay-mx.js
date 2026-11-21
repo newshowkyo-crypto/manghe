@@ -19,6 +19,12 @@ router.get('/channels', authMiddleware, (req, res) => {
     const member = db.prepare('SELECT country_code FROM member WHERE id = ?').get(req.user.id);
     const country = (member && member.country_code) || 'MX';
     const isMX = country === 'MX';
+    // USD 参考价（currency_rate 表 MXN→USD；无汇率则 null → H5 隐藏旁注，J22）
+    let usdRate = null;
+    try {
+      const r = db.prepare("SELECT rate FROM currency_rate WHERE from_code = 'MXN' AND to_code = 'USD' ORDER BY id DESC LIMIT 1").get();
+      if (r && r.rate > 0) usdRate = r.rate;
+    } catch { /* 表不存在则隐藏 */ }
     const channels = Object.entries(psp.CHANNELS)
       .filter(([name]) => isMX || name === 'card' || name === 'usdt')
       .map(([name, def]) => ({
@@ -27,7 +33,7 @@ router.get('/channels', authMiddleware, (req, res) => {
         max_mx: def.max || null,
         deposit_only: name === 'oxxo',
       }));
-    return res.json({ code: 200, msg: 'success', data: { country, channels } });
+    return res.json({ code: 200, msg: 'success', data: { country, usd_rate: usdRate, channels } });
   } catch (e) {
     console.error('[paymx/channels]', e.message);
     return res.json({ code: 500, msg: '服务器内部错误', data: null });

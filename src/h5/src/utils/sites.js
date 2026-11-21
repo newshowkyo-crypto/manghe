@@ -7,21 +7,21 @@
 export const SITES = {
   'default': {
     id: 'default',
-    name: 'V6MAX',
-    domain: 'v6max.com',
-    locales: ['zh-CN', 'zh-TW', 'en-US', 'es-419', 'ja-JP', 'es-ES', 'pt-BR', 'ko-KR', 'ar-AE'],
-    defaultLocale: 'zh-CN',
-    currencies: ['CNY', 'USD', 'EUR', 'JPY', 'GBP'],
-    defaultCurrency: 'CNY',
-    timezone: 'Asia/Shanghai',
+    name: 'Caja Misteriosa MX',
+    domain: 'm.cajamisteriosa.mx',
+    locales: ['es-MX', 'es-419', 'en-US'],
+    defaultLocale: 'es-MX',
+    currencies: ['MXN', 'USD'],
+    defaultCurrency: 'MXN',
+    timezone: 'America/Mexico_City',
     features: {
-      payment: ['alipay', 'wechat', 'card'],
-      withdraw: ['bank', 'alipay'],
-      auth: ['email', 'phone', 'wechat', 'google'],
+      payment: ['spei', 'oxxo', 'card', 'usdt'],
+      withdraw: ['spei'],
+      auth: ['phone', 'email'],
     },
     compliance: {
       minAge: 18,
-      restrictedRegions: [],
+      restrictedRegions: ['BR'], // 约束 B11：巴西隔离
     },
   },
   'overseas': {

@@ -148,7 +148,6 @@
     "mode_email_register": "Registro",
     "mode_email_reset": "Olvidé mi clave",
     "mode_sms": "Teléfono",
-    "mode_wechat_oneclick": "Entrar con WeChat",
     "mode_google": "Continuar con Google",
     "other_login": "Otras formas de entrar",
     "one_tap_login": "Entrar con un toque",
@@ -193,7 +192,6 @@
     "privacy_link_plain": "Política de privacidad",
     "agreement_required": "Lee y acepta los Términos de servicio primero",
     "agreement_required_mixed": "Lee y acepta los Términos de servicio primero",
-    "agreement_wechat_required": "Lee y acepta los Términos de servicio antes de entrar",
     "agreement_google_required": "Lee y acepta los Términos de servicio antes de continuar con Google",
     "mp_agreement_tip": "Al iniciar sesión, aceptas los términos y la política de privacidad.",
     "mp_phone_auth": "Entrar con WeChat",
@@ -240,8 +238,6 @@
     "method_stripe": "Stripe",
     "method_paypal": "PayPal",
     "method_balance": "Saldo",
-    "method_wechat": "Pago WeChat",
-    "method_alipay": "Alipay",
     "method_juhepay": "Pago agregado",
     "method_heepay": "Pago UnionPay",
     "duoduo_coin": "Cr?ditos",
@@ -383,8 +379,6 @@
     "coin_price_value": "{amount} monedas",
     "remark": "Nota",
     "remark_placeholder": "Agrega una nota",
-    "method_wechat": "WeChat",
-    "method_alipay": "Alipay",
     "method_juhepay": "Pago agregado",
     "method_heepay": "UnionPay",
     "method_stripe": "Stripe",
@@ -1691,10 +1685,7 @@
     "online_service": "Soporte en línea",
     "online_service_desc": "Chat en línea instantáneo",
     "phone_service": "Soporte telefónico",
-    "wechat_service": "Soporte WeChat",
-    "wechat_service_desc": "Escanea para agregar WeChat",
     "connecting": "Conectando con soporte en línea...",
-    "wechat_scan_tip": "Escanea el código QR con WeChat para agregar soporte",
     "phone_template": "Teléfono de soporte: {phone}",
     "faq_1_question": "¿Cómo recargo saldo?",
     "faq_1_answer": "Ve a \"Mi - Saldo - Recargar\", elige un monto y método de pago, y completa el pago.",
@@ -1794,8 +1785,6 @@
     "status_failed": "Pago fallido",
     "status_cancelled": "Cancelado",
     "status_expired": "Expirado",
-    "payment_wechat": "WeChat Pay",
-    "payment_alipay": "Alipay",
     "payment_unionpay": "UnionPay"
   },
   "rechargeIndex": {
@@ -1814,10 +1803,6 @@
     "invalid_amount": "Ingresa un monto válido",
     "recharge_success": "Recarga exitosa",
     "submit_failed": "Error al enviar",
-    "payment_wechat": "WeChat Pay",
-    "payment_wechat_desc": "Recomendado con WeChat",
-    "payment_alipay": "Alipay",
-    "payment_alipay_desc": "Recomendado con Alipay",
     "payment_unionpay": "UnionPay",
     "payment_unionpay_desc": "Acepta las principales tarjetas",
     "gift_suffix": "Obtén {gift}"
@@ -2182,7 +2167,6 @@
     "contact": "Contacto",
     "service_phone": "Teléfono de Servicio",
     "email": "Correo Electrónico",
-    "wechat_service": "Servicio de WeChat",
     "address": "Dirección",
     "record_info": "Información de Registro",
     "check_update": "Buscar Actualizaciones",
@@ -2684,5 +2668,15 @@
     "open_box": "Abrir esta caja",
     "error_not_found": "No encontrado",
     "back_home": "Volver al inicio"
+  },
+  "paymx": {
+    "title": "Recargar saldo",
+    "pick_channel": "Elige tu método de pago",
+    "amount": "Monto (MXN)",
+    "usd_hint": "Referencia USD",
+    "continue": "Continuar",
+    "check_status": "Consultar estado del depósito",
+    "status": "Estado",
+    "card_pending": "Verificación de tarjeta en proceso (mock 3DS)"
   }
 }

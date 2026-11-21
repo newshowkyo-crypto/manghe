@@ -26,6 +26,7 @@ const routes = [
   { path: '/vip', name: 'vip', component: () => import('../views/Vip.vue') },
 
   // ==================== Fair 公示与验证（J07） ====================
+  { path: '/pay/mx', name: 'payMx', component: () => import('../views/pay/PayMx.vue') },
   { path: '/fair/box/:id', name: 'fairBoxOdds', component: () => import('../views/fair/BoxOdds.vue') },
   { path: '/fair/verify', name: 'fairVerify', component: () => import('../views/fair/Verify.vue') },
   { path: '/maintenance-br', name: 'maintenanceBr', component: () => import('../views/fair/MaintenanceBr.vue') },

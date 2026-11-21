@@ -9,9 +9,9 @@ const STORAGE_KEY = 'v6_locale'
  */
 function getCurrentLocale() {
   try {
-    return localStorage.getItem(STORAGE_KEY) || 'zh-CN'
+    return localStorage.getItem(STORAGE_KEY) || 'es-MX'
   } catch (e) {
-    return 'zh-CN'
+    return 'es-MX'
   }
 }
 

@@ -1,11 +1,12 @@
 // 通用货币格式化工具 - 根据 locale 动态显示货币符号
-// 支持九种语言的货币格式
+// 支持十种语言的货币格式；MX 站默认 es-MX → MXN（J22）
 
 const LOCALE_CURRENCY_MAP = {
+  'es-MX': { currency: 'MXN', symbol: 'MX$', locale: 'es-MX' },
+  'es-419': { currency: 'MXN', symbol: 'MX$', locale: 'es-419' },
   'zh-CN': { currency: 'CNY', symbol: '¥', locale: 'zh-CN' },
   'zh-TW': { currency: 'TWD', symbol: 'NT$', locale: 'zh-TW' },
   'en-US': { currency: 'USD', symbol: '$', locale: 'en-US' },
-  'es-419': { currency: 'MXN', symbol: 'MX$', locale: 'es-419' },
   'ja-JP': { currency: 'JPY', symbol: '¥', locale: 'ja-JP' },
   'es-ES': { currency: 'EUR', symbol: '€', locale: 'es-ES' },
   'pt-BR': { currency: 'BRL', symbol: 'R$', locale: 'pt-BR' },
@@ -13,7 +14,7 @@ const LOCALE_CURRENCY_MAP = {
   'ar-AE': { currency: 'AED', symbol: 'د.إ', locale: 'ar-AE' },
 }
 
-const DEFAULT_LOCALE = 'zh-CN'
+const DEFAULT_LOCALE = 'es-MX' // MX 站主币 MXN（J22）
 
 /**
  * 获取当前 locale 的货币配置
@@ -33,7 +34,7 @@ export function getCurrencyConfig(locale) {
  */
 export function formatCurrency(value, locale, options = {}) {
   const config = getCurrencyConfig(locale)
-  const { 
+  const {
     divideBy100 = true,  // 是否除以 100（分转元）
     decimals = 2,        // 小数位数
     showSymbol = true,   // 是否显示货币符号
@@ -86,12 +87,12 @@ export function getCurrencySymbol(locale) {
  */
 export function formatDate(date, locale, options = {}) {
   if (!date) return ''
-  
+
   const d = date instanceof Date ? date : new Date(date)
   if (isNaN(d.getTime())) return ''
 
   const config = getCurrencyConfig(locale)
-  
+
   try {
     return new Intl.DateTimeFormat(config.locale, {
       year: 'numeric',
@@ -131,13 +132,13 @@ export function formatDateTime(date, locale) {
  */
 export function formatNumber(value, locale, decimals = 2) {
   if (value === null || value === undefined || isNaN(value)) return '0'
-  
+
   // R26-P1-01: 强制转数值
   const numValue = Number(value)
   if (!Number.isFinite(numValue)) return '0'
-  
+
   const config = getCurrencyConfig(locale)
-  
+
   try {
     return new Intl.NumberFormat(config.locale, {
       minimumFractionDigits: decimals,
