@@ -7,6 +7,7 @@ const zhCN = localeModules['../locales/zh-CN.json']
 const zhTW = localeModules['../locales/zh-TW.json']
 const enUS = localeModules['../locales/en-US.json']
 const es419 = localeModules['../locales/es-419.json']
+const esMX = localeModules['../locales/es-MX.json']
 const jaJP = localeModules['../locales/ja-JP.json']
 const esES = localeModules['../locales/es-ES.json']
 const ptBR = localeModules['../locales/pt-BR.json']
@@ -18,6 +19,7 @@ export const LOCALES = [
   { value: 'zh-CN', label: '简体中文', short: '简', rtl: false },
   { value: 'zh-TW', label: '繁體中文', short: '繁', rtl: false },
   { value: 'en-US', label: 'English', short: 'EN', rtl: false },
+  { value: 'es-MX', label: 'Español (México)', short: 'MX', rtl: false },
   { value: 'es-419', label: 'Español LATAM', short: 'ES', rtl: false },
   { value: 'ja-JP', label: '日本語', short: 'JA', rtl: false },
   { value: 'es-ES', label: 'Español España', short: 'ES', rtl: false },
@@ -44,7 +46,7 @@ function detectLocale() {
   if (nav.startsWith('pt')) return 'pt-BR'
   if (nav.startsWith('ko')) return 'ko-KR'
   if (nav.startsWith('ar')) return 'ar-AE'
-  return 'en-US'
+  return 'es-MX'  // MX 站默认语言（J21）
 }
 
 export const i18n = createI18n({
@@ -61,6 +63,7 @@ export const i18n = createI18n({
     'zh-TW': zhTW,
     'en-US': enUS,
     'es-419': es419,
+    'es-MX': esMX,
     'ja-JP': jaJP,
     'es-ES': esES,
     'pt-BR': ptBR,

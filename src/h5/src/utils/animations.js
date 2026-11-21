@@ -16,7 +16,7 @@ export const ANIMATIONS = {
     duration: 360,
     easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
     fillMode: 'both',
-    description: '从下方淡入上移',
+    description: 'fade-in-up',
     descriptionEn: 'Fade in from bottom',
   },
   fadeIn: {
@@ -24,7 +24,7 @@ export const ANIMATIONS = {
     duration: 280,
     easing: 'ease',
     fillMode: 'both',
-    description: '淡入',
+    description: 'fade-in',
     descriptionEn: 'Fade in',
   },
   popIn: {
@@ -32,7 +32,7 @@ export const ANIMATIONS = {
     duration: 400,
     easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
     fillMode: 'both',
-    description: '弹出进入',
+    description: 'pop-in',
     descriptionEn: 'Pop in',
   },
   shimmer: {
@@ -41,7 +41,7 @@ export const ANIMATIONS = {
     easing: 'linear',
     fillMode: 'none',
     infinite: true,
-    description: '骨架屏闪光',
+    description: 'skeleton-shimmer',
     descriptionEn: 'Skeleton shimmer',
   },
   floatUp: {
@@ -49,7 +49,7 @@ export const ANIMATIONS = {
     duration: 600,
     easing: 'ease-out',
     fillMode: 'both',
-    description: '向上漂浮',
+    description: 'float-up',
     descriptionEn: 'Float up',
   },
 }

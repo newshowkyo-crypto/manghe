@@ -74,5 +74,30 @@ router.post('/s2s/postback', (req, res) => {
   });
 });
 
+
+// ==================== 区域策略（J21 / 约束 B11 巴西隔离）====================
+// GET /api/track/region-policy?country=XX（匿名可达；track 挂载无鉴权）
+// 维护名单走 track_settings.region_policy：{maintenance:['BR']}
+router.get('/api/track/region-policy', (req, res) => {
+  const db = getDB();
+  let country = (req.query.country || '').toString().toUpperCase();
+  if (!country) {
+    const auth = req.headers.authorization || '';
+    if (auth.startsWith('Bearer ')) {
+      try {
+        const jwt = require('jsonwebtoken');
+        const decoded = jwt.verify(auth.slice(7), process.env.JWT_SECRET);
+        const m = db.prepare('SELECT country_code FROM member WHERE id = ?').get(decoded.id);
+        if (m && m.country_code) country = m.country_code;
+      } catch { /* 匿名走默认 */ }
+    }
+  }
+  const row = db.prepare("SELECT value FROM track_settings WHERE key = 'region_policy'").get();
+  let policy = { maintenance: ['BR'] };
+  if (row) { try { policy = { ...policy, ...JSON.parse(row.value) }; } catch { /* default */ } }
+  const region = country || 'MX';
+  return res.json({ code: 200, msg: 'success', data: { region, maintenance: (policy.maintenance || []).includes(region) } });
+});
+
 module.exports = router;                    // Express router（app.use 用）
 module.exports.s2sHandler = s2sHandler;    // 测试直取 handler

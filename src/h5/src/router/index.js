@@ -28,6 +28,7 @@ const routes = [
   // ==================== Fair 公示与验证（J07） ====================
   { path: '/fair/box/:id', name: 'fairBoxOdds', component: () => import('../views/fair/BoxOdds.vue') },
   { path: '/fair/verify', name: 'fairVerify', component: () => import('../views/fair/Verify.vue') },
+  { path: '/maintenance-br', name: 'maintenanceBr', component: () => import('../views/fair/MaintenanceBr.vue') },
 
   // ==================== 玩法页 ====================
   { path: '/gameplay/yfs', name: 'yfsList', component: () => import('../views/gameplay/YfsList.vue') },
@@ -154,6 +155,23 @@ const router = createRouter({
 })
 
 // 路由守卫
+
+// 区域维护守卫（J21/约束 B11）：BR 等维护区跳转维护页（force_region 参数供测试）
+let _regionPolicy = null
+router.beforeEach(async (to, from, next) => {
+  if (to.name === 'maintenanceBr') return next()
+  try {
+    if (!_regionPolicy) {
+      const { default: api } = await import('../utils/api')
+      const force = new URLSearchParams(window.location.search).get('force_region') || ''
+      const r = await api.get('/api/track/region-policy' + (force ? '?country=' + force : ''))
+      _regionPolicy = r.data
+    }
+    if (_regionPolicy && _regionPolicy.maintenance) return next('/maintenance-br')
+  } catch (e) { /* 策略接口失败不阻断访问 */ }
+  next()
+})
+
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
   const needAuth = [
