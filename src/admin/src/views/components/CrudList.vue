@@ -2,7 +2,7 @@
   <div class="crud-page">
     <div class="page-header">
       <h2>{{ title }}</h2>
-      <el-button v-if="canCreate" type="primary" @click="handleCreate">新增</el-button>
+      <el-button v-if="canCreate" type="primary" @click="handleCreate">Nuevo</el-button>
     </div>
 
     <div class="search-bar" v-if="searchFields.length">
@@ -19,11 +19,11 @@
 
     <el-table :data="tableData" v-loading="loading" border stripe>
       <el-table-column v-for="col in displayColumns" :key="col" :prop="col" :label="fieldLabels[col] || col" :width="colWidth(col)" />
-      <el-table-column label="操作" width="200" fixed="right">
+      <el-table-column label="Acciones" width="200" fixed="right">
         <template #default="{ row }">
           <el-button size="small" @click="handleView(row)">查看</el-button>
-          <el-button v-if="canUpdate" size="small" type="primary" @click="handleEdit(row)">编辑</el-button>
-          <el-button v-if="canDelete" size="small" type="danger" @click="handleDelete(row)">删除</el-button>
+          <el-button v-if="canUpdate" size="small" type="primary" @click="handleEdit(row)">Editar</el-button>
+          <el-button v-if="canDelete" size="small" type="danger" @click="handleDelete(row)">Eliminar</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -51,7 +51,7 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button @click="dialogVisible = false">Cancelar</el-button>
         <el-button type="primary" @click="handleSave">保存</el-button>
       </template>
     </el-dialog>
@@ -115,30 +115,30 @@ const fetchData = async () => {
 const handleSearch = () => { pagination.page = 1; fetchData() }
 const handleReset = () => { Object.keys(searchForm).forEach(k => delete searchForm[k]); pagination.page = 1; fetchData() }
 const handleCreate = () => {
-  isEdit.value = false; editId.value = null; dialogTitle.value = '新增'
+  isEdit.value = false; editId.value = null; dialogTitle.value = 'Nuevo'
   Object.keys(formData).forEach(k => delete formData[k])
   props.formFields.forEach(f => { formData[f] = props.fieldTypes[f] === 'switch' ? false : '' })
   dialogVisible.value = true
 }
 const handleEdit = (row) => {
-  isEdit.value = true; editId.value = row.id; dialogTitle.value = '编辑'
+  isEdit.value = true; editId.value = row.id; dialogTitle.value = 'Editar'
   props.formFields.forEach(f => { formData[f] = row[f] ?? '' })
   dialogVisible.value = true
 }
 const handleView = (row) => { ElMessage.info(JSON.stringify(row, null, 2)) }
 const handleDelete = async (row) => {
   try {
-    await ElMessageBox.confirm('确定删除？', '提示', { type: 'warning' })
+    await ElMessageBox.confirm('确定Eliminar？', '提示', { type: 'warning' })
     const res = await api.post(`/${props.table}/delete`, { id: row.id })
-    if (res.code === 200) { ElMessage.success('删除成功'); fetchData() }
-  } catch (e) { if (e !== 'cancel') ElMessage.error('删除失败') }
+    if (res.code === 200) { ElMessage.success('Eliminar成功'); fetchData() }
+  } catch (e) { if (e !== 'cancel') ElMessage.error('Eliminar失败') }
 }
 const handleSave = async () => {
   try {
     const res = isEdit.value
       ? await api.post(`/${props.table}/update`, { id: editId.value, ...formData })
       : await api.post(`/${props.table}/create`, { ...formData })
-    if (res.code === 200) { ElMessage.success('保存成功'); dialogVisible.value = false; fetchData() }
+    if (res.code === 200) { ElMessage.success('Guardado'); dialogVisible.value = false; fetchData() }
     else ElMessage.error(res.msg || '保存失败')
   } catch (e) { ElMessage.error('保存失败') }
 }

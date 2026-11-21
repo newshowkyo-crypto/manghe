@@ -1,7 +1,7 @@
 <template>
   <div class="mx-rates">
     <el-card>
-      <template #header><b>品类回收率表（bps）</b>（变更留痕；刷新 = 同步到全部 MX 商品 mx_meta）</template>
+      <template #header><b>品类Tasa de reciclaje表（bps）</b>（变更留痕；刷新 = 同步到全部 MX 商品 mx_meta）</template>
       <el-form label-width="180px" style="max-width: 520px">
         <el-form-item v-for="(label, key) in LABELS" :key="key" :label="label">
           <el-input-number v-model="rates[key]" :min="1000" :max="10000" :step="100" />

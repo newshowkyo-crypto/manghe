@@ -16,7 +16,7 @@
         <el-table-column label="已结" width="90">
           <template #default="{ row }">{{ (row.settled / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column label="取消" width="90">
+        <el-table-column label="Cancelar" width="90">
           <template #default="{ row }">{{ (row.cancelled / 100).toFixed(2) }}</template>
         </el-table-column>
         <el-table-column prop="entries" label="笔数" width="70" />

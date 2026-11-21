@@ -31,7 +31,7 @@ const F = {
 export const PAGES = [
   // ==================== MX Management（J18） ====================
   { path: '/mx/channels', name: 'MX支付通道配置', module: 'MX Management', type: 'custom', component: 'mx/MxChannels' },
-  { path: '/mx/recycle_rates', name: 'MX回收率表', module: 'MX Management', type: 'custom', component: 'mx/MxRecycleRates' },
+  { path: '/mx/recycle_rates', name: 'MXTasa de reciclaje表', module: 'MX Management', type: 'custom', component: 'mx/MxRecycleRates' },
   { path: '/mx/ev_audit', name: 'MX EV 审计', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
   { path: '/mx/campaign_admin', name: 'MX 活动管理', module: 'MX Management', type: 'custom', component: 'mx/MxCampaignAdmin' },
   { path: '/mx/agency_admin', name: 'MX 裂变佣金', module: 'MX Management', type: 'custom', component: 'mx/MxAgencyAdmin' },
@@ -42,11 +42,11 @@ export const PAGES = [
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Dashboard', module: 'Dashboard', type: 'dashboard', component: 'Dashboard' },
 
-  // ==================== 系统设置 ====================
-  { path: '/config/website', name: '基础参数配置', module: 'System Settings', type: 'custom', component: 'config/WebsiteConfig' },
-  { path: '/config/overseas_overview', name: '海外改造总览', module: 'System Settings', type: 'dashboard', component: 'config/OverseasOverview' },
-  { path: '/config/overseas', name: '海外站点配置', module: 'System Settings', type: 'custom', component: 'config/OverseasConfig' },
-  { path: '/config/base', name: '后台参数设置', module: 'System Settings', type: 'config', table: 'config_base', fields: [
+  // ==================== Sistema ====================
+  { path: '/config/website', name: 'Configuración básica', module: 'System Settings', type: 'custom', component: 'config/WebsiteConfig' },
+  { path: '/config/overseas_overview', name: 'Resumen de adaptación', module: 'System Settings', type: 'dashboard', component: 'config/OverseasOverview' },
+  { path: '/config/overseas', name: 'Configuración del sitio', module: 'System Settings', type: 'custom', component: 'config/OverseasConfig' },
+  { path: '/config/base', name: 'Parámetros del sistema', module: 'System Settings', type: 'config', table: 'config_base', fields: [
     { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
     { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
@@ -54,7 +54,7 @@ export const PAGES = [
     { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
     { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/email', name: '邮箱发信设置', module: 'System Settings', type: 'config', table: 'config_email', fields: [
+  { path: '/config/email', name: 'Correo发信设置', module: 'System Settings', type: 'config', table: 'config_email', fields: [
     { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
     { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
@@ -75,7 +75,7 @@ export const PAGES = [
     { label: 'Amount', prop: 'amount', type: 'number', column: true, form: true, search: false },
     { label: '赠送', prop: 'bonus', type: 'number', column: true, form: true, search: false },
   ]},
-  { path: '/config/transfer', name: '奖品转赠设置', module: 'System Settings', type: 'config', table: 'config_transfer', fields: [
+  { path: '/config/transfer', name: 'Premios转赠设置', module: 'System Settings', type: 'config', table: 'config_transfer', fields: [
     { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
     { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
@@ -84,15 +84,15 @@ export const PAGES = [
     { label: '银行代码', prop: 'code', type: 'text', column: true, form: true, search: true },
     F.status,
   ]},
-  { path: '/config/qiandao', name: '签到奖励设置', module: 'System Settings', type: 'config', table: 'config_qiandao', fields: [
-    { label: '签到天数', prop: 'day', type: 'number', column: true, form: true, search: false },
+  { path: '/config/qiandao', name: 'Check-in奖励设置', module: 'System Settings', type: 'config', table: 'config_qiandao', fields: [
+    { label: 'Check-in天数', prop: 'day', type: 'number', column: true, form: true, search: false },
     { label: '奖励', prop: 'reward', type: 'number', column: true, form: true, search: false },
   ]},
   { path: '/config/fenxiao', name: '分销参数设置', module: 'System Settings', type: 'config', table: 'config_fenxiao', fields: [
     { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
     { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/short_link', name: '活码系统设置', module: 'System Settings', type: 'config', table: 'config_short_link', fields: [
+  { path: '/config/short_link', name: '活码Sistema', module: 'System Settings', type: 'config', table: 'config_short_link', fields: [
     { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
     { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
@@ -113,7 +113,7 @@ export const PAGES = [
   { path: '/compliance/draw_audit', name: '开奖记录审计', module: '合规', type: 'crud', table: 'draw_audit', fields: [
     { label: '盲盒ID', prop: 'box_id', type: 'number', column: true, form: false, search: true },
     { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
-    { label: '奖品', prop: 'prize_name', type: 'text', column: true, form: false, search: false },
+    { label: 'Premios', prop: 'prize_name', type: 'text', column: true, form: false, search: false },
     { label: '概率', prop: 'rate', type: 'number', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
@@ -137,7 +137,7 @@ export const PAGES = [
     { label: '汇率', prop: 'rate', type: 'number', column: true, form: true, search: false },
   ]},
 
-  // ==================== 盲盒管理 ====================
+  // ==================== Cajas misteriosas ====================
   { path: '/box/list', name: 'Blind Box List', module: 'Blind Box Management', type: 'custom', component: 'box/BoxList' },
   { path: '/box/goods', name: '盲盒商品', module: 'Blind Box Management', type: 'custom', component: 'box/BoxGoods' },
   { path: '/box/buy', name: '购买方案', module: 'Blind Box Management', type: 'crud', table: 'blind_box_buy', fields: [
@@ -154,25 +154,25 @@ export const PAGES = [
   { path: '/box/prize_record', name: 'Medium奖记录', module: 'Blind Box Management', type: 'crud', table: 'prize_record', fields: [
     { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: '盲盒ID', prop: 'box_id', type: 'number', column: true, form: false, search: true },
-    { label: '奖品', prop: 'goods_name', type: 'text', column: true, form: false, search: false },
+    { label: 'Premios', prop: 'goods_name', type: 'text', column: true, form: false, search: false },
     { label: 'Level', prop: 'goods_level', type: 'text', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
   { path: '/box/prize_give_log', name: '转增记录', module: 'Blind Box Management', type: 'crud', table: 'prize_give_log', fields: [
     { label: '赠出人', prop: 'from_uid', type: 'number', column: true, form: false, search: true },
     { label: '接收人', prop: 'to_uid', type: 'number', column: true, form: false, search: true },
-    { label: '奖品ID', prop: 'prize_id', type: 'number', column: true, form: false, search: false },
+    { label: 'PremiosID', prop: 'prize_id', type: 'number', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
   { path: '/complaint', name: 'Complaints & After-sales', module: '订单', type: 'custom', component: 'order/ComplaintManage' },
-  { path: '/box/order', name: '盲盒订单列表', module: 'Blind Box Management', type: 'crud', table: 'blind_box_order', fields: [
+  { path: '/box/order', name: '盲盒Lista de pedidos', module: 'Blind Box Management', type: 'crud', table: 'blind_box_order', fields: [
     { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
     { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: 'Amount', prop: 'total_price', type: 'number', column: true, form: false, search: false },
     { label: 'Status', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: '待支付', value: 0 }, { label: '已支付', value: 1 }, { label: '已完成', value: 2 }, { label: '已Cancel', value: 3 }] },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/box/match_probability', name: '对碰概率配置', module: 'Blind Box Management', type: 'crud', table: 'blind_box_match_probability', fields: [
+  { path: '/box/match_probability', name: '对碰Probabilidades', module: 'Blind Box Management', type: 'crud', table: 'blind_box_match_probability', fields: [
     { label: '配置名', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: '概率', prop: 'rate', type: 'number', column: true, form: true, search: false },
     F.status,
@@ -180,10 +180,10 @@ export const PAGES = [
   { path: '/box/match_win_record', name: '对碰Medium奖记录', module: 'Blind Box Management', type: 'crud', table: 'blind_box_match_win_record', fields: [
     { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
     { label: '对碰ID', prop: 'match_id', type: 'number', column: true, form: false, search: true },
-    { label: '奖品', prop: 'prize_name', type: 'text', column: true, form: false, search: false },
+    { label: 'Premios', prop: 'prize_name', type: 'text', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/box/match_guarantee_goods', name: '对碰次商品列表', module: 'Blind Box Management', type: 'crud', table: 'blind_box_match_guarantee_goods', fields: [
+  { path: '/box/match_guarantee_goods', name: '对碰次Lista de productos', module: 'Blind Box Management', type: 'crud', table: 'blind_box_match_guarantee_goods', fields: [
     { label: '商品名', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: '概率', prop: 'rate', type: 'number', column: true, form: true, search: false },
     F.status,
@@ -191,7 +191,7 @@ export const PAGES = [
   { path: '/box/lord_record', name: '领主记录', module: 'Blind Box Management', type: 'crud', table: 'blind_box_lord_record', fields: [
     { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: '盲盒ID', prop: 'box_id', type: 'number', column: true, form: false, search: true },
-    { label: '奖品ID', prop: 'prize_id', type: 'number', column: true, form: false, search: false },
+    { label: 'PremiosID', prop: 'prize_id', type: 'number', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
 
@@ -205,13 +205,13 @@ export const PAGES = [
   ]},
 
   // ==================== 订单 ====================
-  { path: '/goods/order', name: '发货订单列表', module: '订单', type: 'crud', table: 'goods_order', fields: [
+  { path: '/goods/order', name: '发货Lista de pedidos', module: '订单', type: 'crud', table: 'goods_order', fields: [
     { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
     { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: '物流Status', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: '待发货', value: 0 }, { label: '已发货', value: 1 }, { label: '已签收', value: 2 }] },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/recharge', name: '支付订单列表', module: '订单', type: 'crud', table: 'recharge_order', fields: [
+  { path: '/recharge', name: '支付Lista de pedidos', module: '订单', type: 'crud', table: 'recharge_order', fields: [
     { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
     { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: 'Amount', prop: 'amount', type: 'number', column: true, form: false, search: false },
@@ -225,7 +225,7 @@ export const PAGES = [
     { label: '父ID', prop: 'parent_id', type: 'number', column: true, form: true, search: false },
     F.status, F.sort,
   ]},
-  { path: '/goods/index', name: '商品列表', module: '商品', type: 'crud', table: 'goods', fields: [
+  { path: '/goods/index', name: 'Lista de productos', module: '商品', type: 'crud', table: 'goods', fields: [
     { label:'封面',prop:'cover',type:'image',column:true,form:true,search:false },
     { label: '商品名', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: 'Category', prop: 'category_id', type: 'number', column: true, form: true, search: true },
@@ -239,7 +239,7 @@ export const PAGES = [
     { label: 'Stock', prop: 'stock', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/integral_points_goods_category', name: '积分点商品分类', module: '商品', type: 'crud', table: 'integral_points_goods_category', fields: [
+  { path: '/integral_points_goods_category', name: 'Puntos点Categorías', module: '商品', type: 'crud', table: 'integral_points_goods_category', fields: [
     { label: '分类名', prop: 'name', type: 'text', column: true, form: true, search: true },
     F.status, F.sort,
   ]},
@@ -261,9 +261,9 @@ export const PAGES = [
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
   { path: '/member/withdrawal', name: 'Withdrawal List', module: '客户管理', type: 'custom', component: 'member/Withdrawal' },
-  { path: '/member/qiandao_log', name: '签到记录', module: '客户管理', type: 'crud', table: 'qiandao_log', fields: [
+  { path: '/member/qiandao_log', name: 'Check-in记录', module: '客户管理', type: 'crud', table: 'qiandao_log', fields: [
     { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
-    { label: '签到天数', prop: 'day', type: 'number', column: true, form: false, search: false },
+    { label: 'Check-in天数', prop: 'day', type: 'number', column: true, form: false, search: false },
     { label: '奖励', prop: 'reward', type: 'number', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
@@ -326,8 +326,8 @@ export const PAGES = [
     { label: '奖励值', prop: 'reward_val', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/cdkey', name: '兑换码列表', module: '消息与活动', type: 'crud', table: 'cdkey', fields: [
-    { label: '兑换码', prop: 'code', type: 'text', column: true, form: true, search: true },
+  { path: '/cdkey', name: 'Códigos de canje列表', module: '消息与活动', type: 'crud', table: 'cdkey', fields: [
+    { label: 'Códigos de canje', prop: 'code', type: 'text', column: true, form: true, search: true },
     { label: '奖励值', prop: 'reward_val', type: 'number', column: true, form: true, search: false },
     { label: 'Status', prop: 'used', type: 'switch', column: true, form: true, search: true },
   ]},
@@ -385,25 +385,25 @@ export const PAGES = [
     F.status,
   ]},
 
-  // ==================== 优惠券 ====================
-  { path: '/coupon/shop', name: '商城优惠券', module: '优惠券', type: 'crud', table: 'coupon_shop', fields: [
+  // ==================== Cupones ====================
+  { path: '/coupon/shop', name: '商城Cupones', module: 'Cupones', type: 'crud', table: 'coupon_shop', fields: [
     { label: '券名', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: '面额', prop: 'amount', type: 'number', column: true, form: true, search: false },
     { label: '门槛', prop: 'threshold', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/coupon/integral', name: '积分优惠券', module: '优惠券', type: 'crud', table: 'coupon_integral', fields: [
+  { path: '/coupon/integral', name: 'PuntosCupones', module: 'Cupones', type: 'crud', table: 'coupon_integral', fields: [
     { label: '券名', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: 'Points', prop: 'points', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/coupon', name: '优惠券列表', module: '优惠券', type: 'crud', table: 'coupon', fields: [
+  { path: '/coupon', name: 'Cupones列表', module: 'Cupones', type: 'crud', table: 'coupon', fields: [
     { label: '券名', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: 'Type', prop: 'type', type: 'text', column: true, form: true, search: true },
     { label: '面额', prop: 'amount', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/member/coupon', name: '客户优惠券', module: '优惠券', type: 'crud', table: 'member_coupon', fields: [
+  { path: '/member/coupon', name: '客户Cupones', module: 'Cupones', type: 'crud', table: 'member_coupon', fields: [
     { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: '模板ID', prop: 'template_id', type: 'number', column: true, form: false, search: false },
     { label: 'Status', prop: 'status', type: 'switch', column: true, form: false, search: false },
@@ -436,7 +436,7 @@ export const PAGES = [
     { label: 'Quantity', prop: 'qty', type: 'number', column: true, form: false, search: false },
   ]},
   { path: '/welfare_pool', name: '福利池管理', module: '福利', type: 'crud', table: 'welfare_pool', fields: [
-    { label: '奖池名', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: 'Premios名', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: '门槛', prop: 'threshold', type: 'number', column: true, form: true, search: false },
     { label: '当前值', prop: 'current_val', type: 'number', column: true, form: true, search: false },
     { label: 'Status', prop: 'status', type: 'switch', column: true, form: true, search: true },
@@ -458,7 +458,7 @@ export const PAGES = [
   { path: '/security_protect/logs', name: '拦截日志', module: '风控', type: 'crud', table: 'security_protect_log', fields: [
     { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
     { label: 'Type', prop: 'type', type: 'text', column: true, form: false, search: true },
-    { label: '原因', prop: 'reason', type: 'text', column: true, form: false, search: false },
+    { label: 'Motivo', prop: 'reason', type: 'text', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
   { path: '/security_protect/payment_risk_log', name: '支付风控日志', module: '风控', type: 'crud', table: 'payment_risk_log', fields: [
@@ -468,7 +468,7 @@ export const PAGES = [
   ]},
   { path: '/security_protect/payment_chargeback_log', name: '支付拒付日志', module: '风控', type: 'crud', table: 'payment_chargeback_log', fields: [
     { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
-    { label: '拒付原因', prop: 'reason', type: 'text', column: true, form: false, search: false },
+    { label: '拒付Motivo', prop: 'reason', type: 'text', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
 
@@ -491,14 +491,14 @@ export const PAGES = [
     { label: 'Permissions', prop: 'rules', type: 'textarea', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/admin', name: '后台管理员', module: '系统', type: 'crud', table: 'admin', fields: [
+  { path: '/admin', name: '后台Administradores', module: '系统', type: 'crud', table: 'admin', fields: [
     { label: '用户名', prop: 'username', type: 'text', column: true, form: true, search: true },
     { label: 'Nickname', prop: 'nickname', type: 'text', column: true, form: true, search: false },
     { label: 'Permissions组', prop: 'group_id', type: 'number', column: true, form: true, search: true },
     F.status,
   ]},
   { path: '/admin_log', name: '后台日志列表', module: '系统', type: 'crud', table: 'admin_log', fields: [
-    { label: '管理员ID', prop: 'admin_id', type: 'number', column: true, form: false, search: true },
+    { label: 'AdministradoresID', prop: 'admin_id', type: 'number', column: true, form: false, search: true },
     { label: 'Actions', prop: 'action', type: 'text', column: true, form: false, search: true },
     { label: 'URL', prop: 'url', type: 'text', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },

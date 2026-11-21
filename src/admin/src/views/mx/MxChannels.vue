@@ -4,7 +4,7 @@
       <template #header><b>MX 支付通道配置</b>（红线：OXXO 仅充值；SPEI 上限 MX$8,000）</template>
       <el-table :data="channels" v-loading="loading">
         <el-table-column prop="channel" label="通道" width="120" />
-        <el-table-column label="启用" width="80">
+        <el-table-column label="Activo" width="80">
           <template #default="{ row }"><el-switch v-model="row.enabled" /></template>
         </el-table-column>
         <el-table-column label="单笔下限(分)" width="140">

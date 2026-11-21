@@ -3,7 +3,7 @@
     <el-card>
       <template #header>
         <b>归因报表</b>
-        <el-button size="small" style="float:right" @click="exportCsv">导出 CSV</el-button>
+        <el-button size="small" style="float:right" @click="exportCsv">Exportar CSV</el-button>
       </template>
       <el-form inline>
         <el-form-item label="从"><el-date-picker v-model="from" type="date" value-format="YYYY-MM-DD" /></el-form-item>
@@ -33,7 +33,7 @@
         <el-table-column label="应计佣金(MX$)" width="130">
           <template #default="{ row }">{{ (row.commissions_mx / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column prop="status" label="状态" width="90" />
+        <el-table-column prop="status" label="Estado" width="90" />
       </el-table>
     </el-card>
   </div>

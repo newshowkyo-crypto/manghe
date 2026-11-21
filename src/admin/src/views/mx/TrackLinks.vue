@@ -20,10 +20,10 @@
         <el-table-column prop="label" label="标签" width="120" />
         <el-table-column prop="channel" label="渠道" width="90" />
         <el-table-column prop="clicks" label="点击" width="70" />
-        <el-table-column label="状态" width="90">
+        <el-table-column label="Estado" width="90">
           <template #default="{ row }"><el-tag :type="row.status === 'active' ? 'success' : 'info'">{{ row.status }}</el-tag></template>
         </el-table-column>
-        <el-table-column label="操作" width="120">
+        <el-table-column label="Acciones" width="120">
           <template #default="{ row }">
             <el-button v-if="row.status === 'active'" size="small" @click="act(row, 'pause')">暂停</el-button>
             <el-button v-else size="small" @click="act(row, 'resume')">恢复</el-button>

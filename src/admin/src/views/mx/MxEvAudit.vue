@@ -1,7 +1,7 @@
 <template>
   <div class="mx-ev-audit">
     <el-card>
-      <template #header><b>概率配置版本与 EV 校验报告</b>（红线 A2：EV ≥ price；odds Σbps = 10000）</template>
+      <template #header><b>Probabilidades版本与 EV 校验报告</b>（红线 A2：EV ≥ price；odds Σbps = 10000）</template>
       <el-table :data="boxes" v-loading="loading" :row-class-name="rowClass">
         <el-table-column prop="box_id" label="盒ID" width="90" />
         <el-table-column prop="name" label="盒名" width="180" />

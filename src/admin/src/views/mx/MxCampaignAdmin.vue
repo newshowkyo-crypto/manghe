@@ -3,7 +3,7 @@
     <el-card>
       <template #header>
         <b>MX 活动管理</b>
-        <el-button size="small" style="float:right" @click="exportCsv">导出 CSV</el-button>
+        <el-button size="small" style="float:right" @click="exportCsv">Exportar CSV</el-button>
       </template>
       <el-table :data="list" v-loading="loading" size="small">
         <el-table-column prop="key" label="Key" width="180" />
@@ -27,7 +27,7 @@
             <el-input v-model="row.configText" type="textarea" :rows="2" />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="90">
+        <el-table-column label="Acciones" width="90">
           <template #default="{ row }">
             <el-button size="small" type="primary" @click="save(row)">保存</el-button>
           </template>

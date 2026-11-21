@@ -14,7 +14,7 @@
     <!-- 右侧登录表单 -->
     <div class="login-form">
       <h2 class="form-title">欢迎回来</h2>
-      <p class="form-subtitle">请输入您的账号密码以访问控制台</p>
+      <p class="form-subtitle">Escribe您的账号密码以访问控制台</p>
 
       <el-form :model="form" class="login-form-body" @submit.prevent="handleLogin">
         <el-form-item>
@@ -71,7 +71,7 @@ const form = ref({
 
 const handleLogin = async () => {
   if (!form.value.username || !form.value.password) {
-    ElMessage.warning('请输入账号和密码')
+    ElMessage.warning('Escribe账号和密码')
     return
   }
 

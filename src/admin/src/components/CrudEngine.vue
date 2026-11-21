@@ -351,7 +351,7 @@ const handleSelectionChange = (rows) => {
 }
 
 const handleRowClick = (row) => {
-  // 可选：双击编辑
+  // 可选：双击Editar
   // handleEdit(row)
 }
 

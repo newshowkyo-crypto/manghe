@@ -231,7 +231,7 @@ const handleReply = () => {
 
 const saveConfig = async () => {
   try {
-    // 加载投诉原因列表并Save
+    // 加载投诉Motivo列表并Save
     const res = await api.get('/complaint/config')
     const reasons = res.data || []
     await api.post('/complaint/config', { reasons })
