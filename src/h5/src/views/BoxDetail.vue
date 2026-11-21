@@ -39,11 +39,30 @@
       </div>
       
       <!-- {{ $t('common.buy') }} -->
-      <div class="buy-bar">
+      <!-- MX 双轨（K02）：isMx 走 fair/open 新流程 -->
+      <div v-if="isMx" class="mx-buy-bar">
+        <div class="mx-wallet" v-if="wallet">
+          <span>{{ $t('mx.balance') }}: <b>{{ fmtMx(wallet.balance) }}</b></span>
+          <span class="mx-odds-link" @click="$router.push('/fair/box/' + route.params.id)">{{ $t('mx.view_odds') }}</span>
+        </div>
+        <div class="mx-counts">
+          <div v-for="n in [1, 3, 5, 10]" :key="n" class="mx-count" :class="{ active: mxCount === n }" @click="mxCount = n">
+            ×{{ n }}
+          </div>
+        </div>
+        <div class="mx-total">{{ $t('mx.total') }}: <b>{{ fmtMx((mxCfg ? mxCfg.price_cents : 0) * mxCount) }}</b></div>
+        <van-button type="danger" round block :disabled="!canBuy" :loading="submitting" @click="handleMxOpen">
+          {{ $t('mx.open_now') }}
+        </van-button>
+        <van-button v-if="wallet && wallet.balance < (mxCfg ? mxCfg.price_cents : 0) * mxCount" plain block class="mx-recharge" to="/pay/mx">
+          {{ $t('mx.go_recharge') }}
+        </van-button>
+      </div>
+      <div v-else class="buy-bar">
         <van-stepper v-model="buyCount" min="1" max="10" :disabled="!canBuy || !!pending" />
-        <van-button 
-          type="danger" 
-          round 
+        <van-button
+          type="danger"
+          round
           :disabled="!canBuy"
           :loading="submitting"
           @click="handleBuy"
@@ -80,6 +99,55 @@ const loading = ref(false)
 const submitting = ref(false)
 const pending=ref(null),intentKey='v6-box-purchase-'+route.params.id
 
+// ===== MX 双轨（任务卡 K02）：/api/fair/box/:id 可达即 MX 盒 =====
+const isMx = ref(false)
+const mxCfg = ref(null) // {price_cents, ev_cents, guarantee, seed_hash}
+const wallet = ref(null)
+const mxCount = ref(1)
+const mxSeed = ref('mx-' + Math.random().toString(36).slice(2, 10))
+
+const fmtMx = (cents) => 'MX$' + (Number(cents || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 })
+
+const loadMx = async () => {
+  try {
+    const r = await api.get(`/fair/box/${route.params.id}`)
+    if (r.code === 200 && r.data) {
+      isMx.value = true
+      mxCfg.value = { price_cents: r.data.price_cents, ev_cents: r.data.ev_mx, guarantee: r.data.guarantee, seed_hash: r.data.server_seed_hash }
+      try {
+        const w = await api.get('/member/wallet')
+        wallet.value = w.data
+      } catch (e) { /* 未登录：购买时引导 */ }
+    }
+  } catch (e) { /* 非 MX 盒走旧轨 */ }
+}
+
+const handleMxOpen = async () => {
+  if (!userStore.isLoggedIn) {
+    showToast(t('common.login_required'))
+    return router.push('/login')
+  }
+  if (submitting.value) return
+  submitting.value = true
+  try {
+    const r = await api.post('/fair/open', { box_id: Number(route.params.id), client_seed: mxSeed.value, count: mxCount.value })
+    if (r.code === 200) {
+      try { localStorage.setItem('mx_first_open_done', '1') } catch (e) { /* ignore */ }
+      sessionStorage.setItem('mx_open_result', JSON.stringify({ ...r.data, box_name: box.value ? box.value.name : '', box_id: Number(route.params.id) }))
+      router.push('/fair/open/' + route.params.id)
+    } else if (r.code === 422 && /余额|INSUFFICIENT/.test(r.msg || '')) {
+      showDialog({ title: t('mx.insufficient_title'), message: t('mx.insufficient_msg') })
+        .then(() => router.push('/pay/mx')).catch(() => {})
+    } else {
+      showToast(r.msg)
+    }
+  } catch (e) {
+    showToast(e.message || t('common.network_error'))
+  } finally {
+    submitting.value = false
+  }
+}
+
 // 本地占位图（避免外部服务依赖）
 const localPlaceholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="200"%3E%3Crect fill="%23eee" width="200" height="200"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="14" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EGoods%3C/text%3E%3C/svg%3E'
 
@@ -87,6 +155,7 @@ const totalPrice = computed(() => box.value ? ((box.value.price / 100) * buyCoun
 
 // 购买资格检查
 const canBuy = computed(() => {
+  if (isMx.value) return true
   if (!box.value) return false
   if (box.value.status !== 1) return false
   // stock: -1=无限, 0=无库存, >0=具体库存
@@ -177,7 +246,10 @@ const handleBuy = async () => {
   }
 }
 
-onMounted(loadBox)
+onMounted(async () => {
+  await loadMx()
+  await loadBox()
+})
 </script>
 
 <style scoped>
@@ -236,4 +308,18 @@ h2 { margin: 10px 0 5px; }
   border-top: 1px solid #eee;
   align-items: center;
 }
+.mx-buy-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  max-width: 500px; margin: 0 auto;
+  background: #fff; border-top: 1px solid #eee;
+  padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
+}
+.mx-wallet { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+.mx-odds-link { color: #1989fa; cursor: pointer; }
+.mx-counts { display: flex; gap: 8px; margin-bottom: 8px; }
+.mx-count { flex: 1; text-align: center; border: 1px solid #e5e6eb; border-radius: 8px; padding: 8px 0; font-weight: 700; cursor: pointer; }
+.mx-count.active { border-color: #ee0a24; background: #fff1f1; color: #ee0a24; }
+.mx-total { font-size: 14px; margin-bottom: 8px; }
+.mx-recharge { margin-top: 8px; }
 </style>

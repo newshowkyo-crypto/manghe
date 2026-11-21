@@ -30,6 +30,7 @@ const routes = [
   { path: '/campaign/box_rain', name: 'campaignBoxRain', component: () => import('../views/campaign/BoxRain.vue') },
   { path: '/campaign/leaderboard', name: 'campaignLeaderboard', component: () => import('../views/campaign/Leaderboard.vue') },
   { path: '/pay/mx', name: 'payMx', component: () => import('../views/pay/PayMx.vue') },
+  { path: '/fair/open/:boxId', name: 'fairOpen', component: () => import('../views/fair/FairOpen.vue') },
   { path: '/fair/box/:id', name: 'fairBoxOdds', component: () => import('../views/fair/BoxOdds.vue') },
   { path: '/fair/verify', name: 'fairVerify', component: () => import('../views/fair/Verify.vue') },
   { path: '/maintenance-br', name: 'maintenanceBr', component: () => import('../views/fair/MaintenanceBr.vue') },

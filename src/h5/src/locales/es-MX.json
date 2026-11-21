@@ -2693,5 +2693,22 @@
     "check_status": "Consultar estado del depósito",
     "status": "Estado",
     "card_pending": "Verificación de tarjeta en proceso (mock 3DS)"
+  },
+  "fo": {
+    "title": "Resultado de apertura",
+    "spent": "Total pagado",
+    "verify": "Verificar",
+    "share": "Compartir",
+    "again": "Abrir otra vez",
+    "recharge": "Recargar saldo"
+  },
+  "mx": {
+    "balance": "Saldo para abrir",
+    "view_odds": "Ver probabilidades",
+    "total": "Total",
+    "open_now": "ABRIR",
+    "go_recharge": "Ir a recargar",
+    "insufficient_title": "Saldo insuficiente",
+    "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
   }
 }
