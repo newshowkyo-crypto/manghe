@@ -172,6 +172,11 @@ app.use('/admin/upload', require('./middleware/admin-auth').adminAuth, (req,res,
   require('./middleware/admin-auth').requirePermission('create')(req,res,next);
 },require('./routes/upload'));
 
+// ROAS 心跳 job（J31：每小时扫 T+1h/24h/72h/168h 到点窗口）
+if (process.env.MX_ROAS_HEARTBEAT !== 'off') {
+  require('./services/capi/roas-heartbeat').start(db.getDB());
+}
+
 // 健康检查
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

@@ -12,7 +12,7 @@ const JWT_SECRET = require('../lib/secret').resolveJwtSecret();
 const loginLimiter = createLoginRateLimiter(900000, 5);
 
 // 注册
-router.post('/register', (req, res) => {
+router.post('/register', async (req, res) => {
   const { mobile, password, invite_code, adult_confirmed } = req.body;
   
   if (!mobile || !password) {
@@ -57,6 +57,8 @@ router.post('/register', (req, res) => {
     agency.bindRelation(db, info.lastInsertRowid, invite_code);
     const { grantWelcome } = require('../lib/onboarding-sequence');
     grantWelcome(db, info.lastInsertRowid);
+    const capi = require('../services/capi');
+    await capi.emit(db, 'Register', { member_id: info.lastInsertRowid, ip: req.ip, ua: req.headers['user-agent'] });
   } catch (e) { console.error('[register hooks]', e.message); }
   
   res.json({

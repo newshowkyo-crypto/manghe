@@ -6,6 +6,7 @@ const authMiddleware = require('../middleware/auth');
 const fair = require('../services/fair');
 const openService = require('../services/fair/open-service');
 const campaigns = require('../lib/campaigns');
+const capi = require('../services/capi');
 
 const router = express.Router();
 
@@ -60,6 +61,11 @@ router.post('/open', authMiddleware, async (req, res) => {
       const boxPrice = Math.floor((r.spent || 0) / Math.max(1, (r.results || []).length));
       await campaigns.onFirstOpen(db, req.user.id);
       await campaigns.onOpen(db, req.user.id, Number(count) || 1, r.results || [], boxPrice, Number(box_id));
+      // FirstOpen 主转化（J31：首次成功开盒 → emit；value=盒价，不可关改名）
+      if (db.prepare('SELECT count(*) c FROM fair_open_record WHERE member_id = ?').get(req.user.id).c === (r.results || []).length) {
+        const attr = db.prepare('SELECT click_id FROM attribution WHERE member_id = ? ORDER BY id DESC LIMIT 1').get(req.user.id);
+        await capi.emit(db, 'FirstOpen', { click_id: attr && attr.click_id, member_id: req.user.id, value: boxPrice, currency: 'MXN' });
+      }
     } catch (e) { console.error('[fair] campaign hooks:', e.message); }
     return res.json({
       code: 200, msg: 'success',
