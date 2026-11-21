@@ -1,8 +1,8 @@
-// /api/callback/mxpsp（任务卡 J14 / M1 / 红线 A4 幂等）
-// 验签 401 → provider_txn_id 原子占位（UPDATE ... WHERE status IN pending/expired）→ dup 不重复入账
-// 金额核对不符 → 标 failed 不入账 → 入账事务：order=paid + 充值全额入 balance（分语义）
-//   + 首充活动赠送经 campaign-engine grant（净额=amount−bonus）
-// 钩子链（try/catch 不回滚入账）：agency.onNetDeposit(净额) + capi.emit(FirstDeposit|Purchase, value=净额)
+// /api/callback/mxpsp（任务卡 J14 / M1 / 红线 A4 幂等；D01 入账段原子化）
+// 验签 401 → 原子入账事务：占位（provider_txn_id，仅 pending/expired 可置 paid）→ 金额核对不符标 failed
+//   → 首充活动赠送（engine.grant，内层事务自动 savepoint 嵌套）→ 本金全额 credit（wallet 唯一入口）
+//   —— 任一步抛错整体回滚（订单回 pending，PSP 重推可自愈）；dup 不重复入账
+// 钩子链（事务外，try/catch 不回滚入账）：agency.onNetDeposit(净额) + capi.emit(FirstDeposit|Purchase) + campaigns.onDepositPaid
 const express = require('express');
 const { getDB } = require('../lib/db');
 const sign = require('../services/mx-psp/sign');
@@ -37,69 +37,71 @@ async function handleCallback(db, req, res) {
   const order = db.prepare('SELECT * FROM mxpay_order WHERE pay_id = ?').get(parsed.pay_id);
   if (!order) return res.json({ code: 404, msg: 'Orden de recarga no encontrada', data: null });
 
-  // 3. 原子占位：仅 pending/expired 可被置 paid（幂等红线：同 txn 重复推送只入账一次）
-  const claimed = db.prepare(
-    "UPDATE mxpay_order SET status = 'paid', provider_txn_id = ?, paid_at = datetime('now') WHERE pay_id = ? AND status IN ('pending','expired')"
-  ).run(parsed.provider_txn_id, parsed.pay_id);
-  if (!claimed.changes) {
-    return res.json({ code: 200, msg: 'success', data: { dup: true } });
-  }
-  if (parsed.status !== 'paid') {
-    db.prepare("UPDATE mxpay_order SET status = 'failed', response = ? WHERE pay_id = ?").run('callback:' + parsed.status, parsed.pay_id);
-    return res.json({ code: 200, msg: 'success', data: { status: 'failed' } });
-  }
-  // 4. 金额核对：不符 → failed + 审计，绝不入账
-  if (Number(parsed.amount) !== Number(order.amount)) {
-    db.prepare("UPDATE mxpay_order SET status = 'failed', response = ? WHERE pay_id = ?")
-      .run(`amount_mismatch: expected=${order.amount} got=${parsed.amount}`, parsed.pay_id);
-    console.error(`[callback/mxpsp] 金额不符 pay_id=${parsed.pay_id} 期望=${order.amount} 实收=${parsed.amount}`);
-    return res.json({ code: 200, msg: 'success', data: { status: 'failed', reason: 'amount_mismatch' } });
-  }
-
-  // 5. 入账事务：全额入 balance（分语义，pool: balance）+ 首充活动赠送
-  const wasFirstDeposit = db.prepare(
-    "SELECT count(*) c FROM mxpay_order WHERE member_id = ? AND status = 'paid' AND pay_id != ?"
-  ).get(order.member_id, order.pay_id).c === 0;
-
-  let bonusGranted = 0;
-  if (wasFirstDeposit) {
-    const cfg = engine.getConfig(db, 'first_deposit_bonus');
-    if (cfg && cfg.enabled) {
-      const b = cfg.config || {};
-      if (order.amount >= (b.min_deposit_cents || 0)) {
-        const bonus = Math.min(Math.floor((order.amount * (b.bonus_rate_bps || 0)) / 10000), b.max_bonus_cents || 0);
-        if (bonus > 0) {
-          const freq = b.frequency || 'once_member';
-          const j = engine.join(db, 'first_deposit_bonus', order.member_id, null, { frequency: freq });
-          if (j.allowed) {
-            const g = engine.grant(db, 'first_deposit_bonus', order.member_id, bonus, { bizRef: order.pay_id });
-            if (g.ok) bonusGranted = bonus;
+  // 3-5. 原子入账事务（D01）：占位+核对+赠送+本金同事务；事务体内无 await（async 钩子全部留在外面，铁律 J.3）
+  const result = db.transaction(() => {
+    // 占位：仅 pending/expired 可被置 paid（幂等红线：同 txn 重复推送只入账一次）
+    const claimed = db.prepare(
+      "UPDATE mxpay_order SET status = 'paid', provider_txn_id = ?, paid_at = datetime('now') WHERE pay_id = ? AND status IN ('pending','expired')"
+    ).run(parsed.provider_txn_id, parsed.pay_id);
+    if (!claimed.changes) return { dup: true };
+    if (parsed.status !== 'paid') {
+      db.prepare("UPDATE mxpay_order SET status = 'failed', response = ? WHERE pay_id = ?").run('callback:' + parsed.status, parsed.pay_id);
+      return { status: 'failed' };
+    }
+    // 金额核对：不符 → failed + 审计，绝不入账
+    if (Number(parsed.amount) !== Number(order.amount)) {
+      db.prepare("UPDATE mxpay_order SET status = 'failed', response = ? WHERE pay_id = ?")
+        .run(`amount_mismatch: expected=${order.amount} got=${parsed.amount}`, parsed.pay_id);
+      console.error(`[callback/mxpsp] 金额不符 pay_id=${parsed.pay_id} 期望=${order.amount} 实收=${parsed.amount}`);
+      return { status: 'failed', reason: 'amount_mismatch' };
+    }
+    // 首充判定（事务内读，与写入一致）+ 首充活动赠送
+    const wasFirstDeposit = db.prepare(
+      "SELECT count(*) c FROM mxpay_order WHERE member_id = ? AND status = 'paid' AND pay_id != ?"
+    ).get(order.member_id, order.pay_id).c === 0;
+    let bonusGranted = 0;
+    if (wasFirstDeposit) {
+      const cfg = engine.getConfig(db, 'first_deposit_bonus');
+      if (cfg && cfg.enabled) {
+        const b = cfg.config || {};
+        if (order.amount >= (b.min_deposit_cents || 0)) {
+          const bonus = Math.min(Math.floor((order.amount * (b.bonus_rate_bps || 0)) / 10000), b.max_bonus_cents || 0);
+          if (bonus > 0) {
+            const freq = b.frequency || 'once_member';
+            const j = engine.join(db, 'first_deposit_bonus', order.member_id, null, { frequency: freq });
+            if (j.allowed) {
+              const g = engine.grant(db, 'first_deposit_bonus', order.member_id, bonus, { bizRef: order.pay_id });
+              if (g.ok) bonusGranted = bonus;
+            }
           }
         }
       }
     }
-  }
-  const net = order.amount - bonusGranted;
-  db.prepare("UPDATE mxpay_order SET bonus = ?, response = 'credited' WHERE pay_id = ?").run(bonusGranted, order.pay_id);
+    const net = order.amount - bonusGranted;
+    db.prepare("UPDATE mxpay_order SET bonus = ?, response = 'credited' WHERE pay_id = ?").run(bonusGranted, order.pay_id);
+    // pool: balance —— 充值本金（+赠送同池）走 wallet 唯一入口（J15/红线 A1）；失败抛错=整单回滚
+    wallet.credit(db, order.member_id, order.amount, 'balance', 'deposit', order.pay_id);
+    return { status: 'paid', credited: order.amount, bonus: bonusGranted, net, wasFirstDeposit };
+  })();
 
-  // pool: balance —— 充值本金（+赠送同池）走 wallet 唯一入口（J15/红线 A1）
-  try { wallet.credit(db, order.member_id, order.amount, 'balance', 'deposit', order.pay_id); } catch (e) { throw new Error('MEMBER_CREDIT_FAILED: ' + e.message); }
+  if (result.dup) return res.json({ code: 200, msg: 'success', data: { dup: true } });
+  if (result.status === 'failed') return res.json({ code: 200, msg: 'success', data: result });
 
-  // 6. 钩子链（try/catch，失败不回滚入账只记日志）
+  // 6. 钩子链（事务外：失败只记日志，不回滚已入账资金）
   try {
-    agency.onNetDeposit(db, order.member_id, net);
+    agency.onNetDeposit(db, order.member_id, result.net);
   } catch (e) { console.error('[callback] agency hook:', e.message); }
   try {
     const attr = db.prepare('SELECT click_id FROM attribution WHERE member_id = ? ORDER BY id DESC LIMIT 1').get(order.member_id);
-    const event = wasFirstDeposit ? 'FirstDeposit' : 'Purchase';
-    capi.emit(db, event, { click_id: attr && attr.click_id, member_id: order.member_id, value: net, currency: 'MXN' });
+    const event = result.wasFirstDeposit ? 'FirstDeposit' : 'Purchase';
+    capi.emit(db, event, { click_id: attr && attr.click_id, member_id: order.member_id, value: result.net, currency: 'MXN' });
   } catch (e) { console.error('[callback] capi hook:', e.message); }
   try {
     const campaigns = require('../lib/campaigns');
-    await campaigns.onDepositPaid(db, order.member_id, net, wasFirstDeposit);
+    await campaigns.onDepositPaid(db, order.member_id, result.net, result.wasFirstDeposit);
   } catch (e) { console.error('[callback] campaign hook:', e.message); }
 
-  return res.json({ code: 200, msg: 'success', data: { status: 'paid', credited: order.amount, bonus: bonusGranted, net } });
+  return res.json({ code: 200, msg: 'success', data: { status: 'paid', credited: result.credited, bonus: result.bonus, net: result.net } });
 }
 
 // OXXO/SPEI 过期 job：60s 扫 pending 且 expires_at 已过 → expired
