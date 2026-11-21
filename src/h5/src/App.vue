@@ -2,6 +2,7 @@
   <router-view />
   <PwaUpdatePrompt />
   <PwaInstallPrompt />
+  <WelcomeStack />
 </template>
 
 <script setup>
