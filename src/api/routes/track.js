@@ -45,4 +45,34 @@ router.get('/api/track/landing', (req, res) => {
   }
 });
 
-module.exports = router;
+// ============ S2S postback（对主播联盟/投放平台回传确认，任务卡 J09 / API规格 §7） ============
+// POST /s2s/postback?ref_code=&event=first_open|first_deposit&amount=&sig=
+// sig = HMAC_SHA256(s2s_secret, `ref_code|event|amount`) hex；验签失败 401（不落任何数据）
+const crypto = require('crypto');
+const { getSettings } = require('../services/capi');
+
+async function s2sHandler(db, req, res) {
+  const q = req.query || {};
+  const { ref_code, event, amount, sig } = q;
+  const settings = getSettings(db);
+  const expected = crypto.createHmac('sha256', settings.s2s_secret).update(`${ref_code}|${event}|${amount}`).digest('hex');
+  if (!sig || sig !== expected) {
+    return res.status(401).json({ code: 401, msg: 'invalid signature', data: null });
+  }
+  db.prepare(`INSERT INTO track_event_log
+    (event, click_id, member_id, value, event_id, channel, status, response, created_at)
+    VALUES (?, ?, NULL, ?, ?, 's2s_in', 'accepted', NULL, datetime('now'))`)
+    .run(event || '', ref_code || '', Number(amount) || 0, 's2s_' + crypto.randomUUID());
+  return res.json({ code: 200, msg: 'success', data: null });
+}
+
+router.post('/s2s/postback', (req, res) => {
+  getDB()._s2s = s2sHandler; // 挂引用供复用（无状态）
+  s2sHandler(getDB(), req, res).catch((e) => {
+    console.error('[s2s/postback]', e.message);
+    res.json({ code: 500, msg: '服务器内部错误', data: null });
+  });
+});
+
+module.exports = router;                    // Express router（app.use 用）
+module.exports.s2sHandler = s2sHandler;    // 测试直取 handler
