@@ -1,7 +1,7 @@
 <template>
   <div class="mx-box-card" @click="$emit('open', box.id)">
     <div class="sticker">SPEI 24/7</div>
-    <img :src="box.cover || placeholder" class="cover" loading="lazy" />
+    <ImgFallback :src="box.cover || ''" :label="box.name" fallback-kind="box" class="cover" />
     <div class="info">
       <div class="name">{{ box.name }}</div>
       <div class="price">{{ fmt(box.price_cents) }}</div>
@@ -12,8 +12,11 @@
 
 <script>
 // MX 盒卡片（任务卡 K01 / M19#8 角标）：SPEI 24/7 贴纸常驻 + 公示页链接
+import ImgFallback from '../common/ImgFallback.vue'
+
 export default {
   name: 'MxBoxCard',
+  components: { ImgFallback },
   props: ['box'],
   emits: ['open', 'odds'],
   computed: {

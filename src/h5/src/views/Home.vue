@@ -69,7 +69,9 @@ const router = useRouter()
 const loading = ref(false)
 const refreshing = ref(false)
 const banners = ref([
-  { id: 1, url: '/assets/banner-default.png' }
+  { id: 1, url: '/assets/mx/banner/banner-1.svg' },
+  { id: 2, url: '/assets/mx/banner/banner-2.svg' },
+  { id: 3, url: '/assets/mx/banner/banner-3.svg' }
 ])
 
 const gameTypes = [
