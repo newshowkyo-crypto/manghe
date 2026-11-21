@@ -1,0 +1,86 @@
+// 回购服务（任务卡 J16 / M3 / 红线 A1 + API规格 §2）
+// 回购价 = value_basis × 品类回收率（digital 9200 / dropship 8500 / stock 8000 bps；cash_direct 10000）
+// 防并发红线：UPDATE ... WHERE status=0 条件更新，changes=0 → 409 整单回滚
+//   （参考 reference/blindbox-pay/app/service/BlindboxService.php recovery() 的 status=0 条件删除模式）
+const wallet = require('./wallet');
+
+const FALLBACK_RATE_BY_FULFILL = { digital: 9200, dropship: 8500, stock: 8000 };
+
+/** 读某持有品的回购参数（mx_meta 快照） */
+function loadRecycleParams(db, prizeId, memberId) {
+  const prize = db
+    .prepare('SELECT id, goods_id, goods_name, value_basis, status FROM prize_record WHERE id = ? AND member_id = ?')
+    .get(prizeId, memberId);
+  if (!prize) return { error: 'PRIZE_NOT_FOUND' };
+  const bg = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE id = ?').get(prize.goods_id);
+  let mx = null;
+  try { mx = bg && bg.mx_meta ? JSON.parse(bg.mx_meta) : null; } catch { mx = null; }
+  if (!mx) return { error: 'MX_META_MISSING' };
+  const rateBps = mx.special === 'cash_direct' ? 10000 : (Number(mx.cashout_rate_bps) || FALLBACK_RATE_BY_FULFILL[mx.fulfill_type] || 8500);
+  return {
+    prize_id: prize.id,
+    goods_id: prize.goods_id,
+    title: prize.goods_name,
+    value_basis: Number(prize.value_basis) || 0,
+    rate_bps: rateBps,
+    fulfill_type: mx.fulfill_type || 'dropship',
+    deliverable_countries: mx.deliverable_countries || ['MX'],
+    special: mx.special || null,
+  };
+}
+
+/** 实时报价（向下取整，商户利） */
+function quote(params) {
+  return Math.floor((params.value_basis * params.rate_bps) / 10000);
+}
+
+/**
+ * 回购主流程（一单事务）：逐条条件锁定 → 汇总 → wallet.credit(prize_cash,'recycle')
+ * @param items [{user_goods_id, num}]（num 仅支持 1：盲盒奖品为单件实体）
+ */
+function recycle(db, memberId, items) {
+  if (!Array.isArray(items) || items.length === 0) {
+    const e = new Error('items 必填');
+    e.businessCode = 400;
+    throw e;
+  }
+  const lines = [];
+  const tx = db.transaction(() => {
+    for (const it of items) {
+      const params = loadRecycleParams(db, it.user_goods_id, memberId);
+      if (params.error) {
+        const e = new Error(`ERR_RECYCLE_${params.error}: 物品 ${it.user_goods_id} 参数缺失`);
+        e.businessCode = params.error === 'PRIZE_NOT_FOUND' ? 404 : 422;
+        throw e;
+      }
+      // 防并发红线：条件更新（status 0→1），抢不到即整单回滚
+      const locked = db
+        .prepare('UPDATE prize_record SET status = 1, updated_at = datetime(\'now\') WHERE id = ? AND member_id = ? AND status = 0')
+        .run(params.prize_id, memberId);
+      if (!locked.changes) {
+        const e = new Error(`ERR_CONCURRENT_RECYCLE: 物品 ${params.prize_id} 已被处理`);
+        e.code = 'ERR_CONCURRENT_RECYCLE';
+        e.businessCode = 409;
+        throw e;
+      }
+      const cashout = quote(params);
+      lines.push({
+        goods_id: params.goods_id,
+        prize_id: params.prize_id,
+        title: params.title,
+        value_basis: params.value_basis,
+        rate: params.rate_bps / 10000,
+        cashout,
+        fulfill_type: params.fulfill_type,
+      });
+    }
+    const total = lines.reduce((s, l) => s + l.cashout, 0);
+    if (total > 0) {
+      wallet.credit(db, memberId, total, 'prize_cash', 'recycle', 'recycle:' + lines.map((l) => l.prize_id).join(','));
+    }
+    return { prize_cash_added: total, lines };
+  });
+  return tx();
+}
+
+module.exports = { loadRecycleParams, quote, recycle, FALLBACK_RATE_BY_FULFILL };
