@@ -22,6 +22,10 @@ function main() {
   const applied = run003(db);
   console.log('[init-mx-db] 003 迁移:', applied.length ? applied.join(', ') : '已应用过');
 
+  const run004 = require('../migrations/004_mx_track_agency_campaign');
+  const r004 = run004(db);
+  console.log('[init-mx-db] 004 迁移:', JSON.stringify(r004));
+
   // 最小启动数据：超级管理员（密码仅存 bcrypt 哈希）
   const admin = db.prepare('SELECT id FROM admin WHERE username = ?').get('admin');
   if (!admin) {
