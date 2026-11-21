@@ -1,5 +1,12 @@
 <template>
-  <div class="df-card" v-if="loggedIn">
+  <div class="df-card" v-if="!loggedIn">
+    <div class="df-left">
+      <div class="df-title">🎁 {{ ('home.df_freebox_title') }}</div>
+      <div class="df-sub">{{ ('home.df_login_cta') }}</div>
+    </div>
+    <van-button size="small" type="primary" round @click="$router.push('/login')">{{ ('common.login_required') }}</van-button>
+  </div>
+  <div class="df-card" v-else-if="loggedIn">
     <div class="df-left">
       <div class="df-title">🎁 {{ $t('home.df_freebox_title') }}</div>
       <div class="df-sub">{{ freeboxDone ? $t('home.df_freebox_done') : $t('home.df_freebox_sub') }}</div>

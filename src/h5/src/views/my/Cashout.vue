@@ -11,7 +11,7 @@
       </div>
 
       <van-field v-model="amount" type="number" :label="$t('co.amount')" :placeholder="String(quote.min_mx || 20000)" />
-      <van-field v-model="clabe" maxlength="18" :label="$t('co.clabe')" placeholder="002180000000000009" />
+      <van-field v-model="clabe" maxlength="18" :label="$t('co.clabe')" placeholder="0021 8000 0000 0000 09" />
       <van-field v-model="clabeName" :label="$t('co.name')" placeholder="Titular de la cuenta" />
       <div class="hint">{{ $t('co.clabe_hint') }}</div>
 
