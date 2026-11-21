@@ -64,19 +64,27 @@ router.post('/api/user/cashout', authMiddleware, (req, res) => {
     }
     if (amount > uifThreshold) uifRequired = 1;
 
+    // 首提加速（J28 / v2 D#9）：首次提现免手续费 + MX$20 加成（加成入 balance，红线 A1）
+    let fee = settings.fee_cents;
+    try {
+      const boost = require('../lib/campaigns').modules.first_cashout_boost.handler({ db, memberId: req.user.id });
+      if (boost.feeWaived) fee = 0;
+    } catch (e) { console.error('[cashout] boost:', e.message); }
+    if (amount + fee > prizeCash) return res.json({ code: 422, msg: 'ERR_INSUFFICIENT_PRIZE_CASH: prize_cash 不足（含手续费）', data: null });
+
     // 事务：扣 prize_cash（含费）+ 建单 review
     const cashoutId = 'C' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
     const tx = db.transaction(() => {
-      wallet.debit(db, req.user.id, amount + settings.fee_cents, 'prize_cash', 'cashout', cashoutId);
+      wallet.debit(db, req.user.id, amount + fee, 'prize_cash', 'cashout', cashoutId);
       db.prepare(`INSERT INTO cashout
         (cashout_id, member_id, amount, fee, clabe, clabe_name, status, kyc_ok, uif_report_required, uma_snapshot, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, 'review', ?, ?, ?, datetime('now'), datetime('now'))`)
-        .run(cashoutId, req.user.id, amount, settings.fee_cents, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, uma.uma_mxn);
+        .run(cashoutId, req.user.id, amount, fee, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, uma.uma_mxn);
     });
     tx();
     return res.json({
       code: 200, msg: 'success',
-      data: { cashout_id: cashoutId, fee_mx: settings.fee_cents, eta: '1-2h', status: 'review' },
+      data: { cashout_id: cashoutId, fee_mx: fee, eta: '1-2h', status: 'review' },
     });
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });

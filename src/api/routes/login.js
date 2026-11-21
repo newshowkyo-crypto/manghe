@@ -112,11 +112,18 @@ router.post('/account_login', loginLimiter, (req, res) => {
   }
   
   // 更新登录信息
+  const prevLogin = db.prepare('SELECT last_login_at FROM member WHERE id = ?').get(member.id);
   db.prepare(`
     UPDATE member SET last_login_ip = ?, last_login_at = datetime('now')
     WHERE id = ?
   `).run(req.ip, member.id);
-  
+
+  // comeback_bomb 钩子（J28：7 天未登录回访 → MX$30，一次/30 天；用更新前旧值判定）
+  try {
+    require('../lib/campaigns').modules.comeback_bomb.handler({ db, memberId: member.id, prevLastLoginAt: prevLogin ? prevLogin.last_login_at : null })
+      .then((r) => { if (r.ok) console.log('[comeback] granted', r.granted); }).catch(() => {});
+  } catch (e) { /* ignore */ }
+
   const token = generateToken(member.id, member.mobile);
   
   delete member.password;

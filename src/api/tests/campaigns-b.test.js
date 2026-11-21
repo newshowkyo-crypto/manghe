@@ -1,0 +1,95 @@
+// 活动实现 B 测试（任务卡 J28）：签到链路/盒雨并发/首提加速/时段
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const Database = require('better-sqlite3');
+const campaigns = require('../lib/campaigns');
+
+function memDb() {
+  const db = new Database(':memory:');
+  db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, prize_cash BIGINT DEFAULT 0, status INTEGER DEFAULT 1, country_code TEXT DEFAULT 'MX', created_at TEXT DEFAULT (datetime('now')), updated_at TEXT)`);
+  db.exec(`CREATE TABLE goods (id INTEGER PRIMARY KEY, name TEXT)`);
+  db.exec(`CREATE TABLE prize_record (id INTEGER PRIMARY KEY, member_id INTEGER, status INTEGER DEFAULT 0)`);
+  db.exec(`CREATE TABLE blind_box (id INTEGER PRIMARY KEY, name TEXT, price REAL DEFAULT 0, status INTEGER DEFAULT 1, extra_config TEXT)`);
+  db.exec(`CREATE TABLE blind_box_goods (id INTEGER PRIMARY KEY, box_id INTEGER, goods_name TEXT, status INTEGER DEFAULT 1, mx_meta TEXT)`);
+  db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
+  require('../migrations/003_mx_funds_prizes')(db);
+  const ins = db.prepare('INSERT INTO member (id, status) VALUES (?, 1)');
+  for (let i = 1; i <= 40; i++) ins.run(i);
+  db.prepare(`INSERT INTO campaign_config (key,name,category,enabled,config,budget_total,budget_used) VALUES ('signin_ladder','Escalera','extension',1,'{"days":7,"day7_cash_cents":5000}',0,0)`).run();
+  db.prepare(`INSERT INTO campaign_config (key,name,category,enabled,config,budget_total,budget_used) VALUES ('box_rain','Lluvia','extension',1,'{"per_round":20,"at_minutes":[0],"value_cents":9900}',0,0)`).run();
+  db.prepare(`INSERT INTO campaign_config (key,name,category,enabled,config,budget_total,budget_used) VALUES ('first_cashout_boost','Primer retiro','extension',1,'{"bonus_cents":2000}',0,0)`).run();
+  db.prepare(`INSERT INTO campaign_config (key,name,category,enabled,config,budget_total,budget_used) VALUES ('double_hours','Horas','extension',1,'{"slots":[{"start":"00:00","end":"23:59"}],"double_rate_bps":10000,"max_cents":20000}',0,0)`).run();
+  return db;
+}
+
+const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+
+test('signin 7-day streak grants MX$50 on day 7', async () => {
+  const db = memDb();
+  const mod = campaigns.modules.signin_ladder;
+  for (let i = 6; i >= 1; i--) {
+    db.prepare(`INSERT INTO campaign_participation (config_key, member_id, device_fp, joined_at) VALUES ('signin_ladder', 1, NULL, ?)`).run(day(i) + 'T12:00:00.000Z');
+    db.prepare(`INSERT INTO campaign_reward_log (config_key, member_id, amount, pool, biz_ref, created_at) VALUES ('signin_ladder', 1, 0, 'balance', ?, ?)`).run('signin:' + day(i), day(i) + 'T12:00:00.000Z');
+  }
+  const r = await mod.handler({ db, memberId: 1 });
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.streak, 7);
+  assert.strictEqual(r.day7_granted, 5000);
+  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id = 1').get().balance_mx, 5000);
+});
+
+test('signin streak resets after 3-day gap', async () => {
+  const db = memDb();
+  db.prepare(`INSERT INTO campaign_participation (config_key, member_id, device_fp, joined_at) VALUES ('signin_ladder', 2, NULL, ?)`).run(day(3) + 'T12:00:00.000Z');
+  db.prepare(`INSERT INTO campaign_reward_log (config_key, member_id, amount, pool, biz_ref, created_at) VALUES ('signin_ladder', 2, 0, 'balance', ?, ?)`).run('signin:' + day(3), day(3) + 'T12:00:00.000Z');
+  const r = await campaigns.modules.signin_ladder.handler({ db, memberId: 2 });
+  assert.strictEqual(r.streak, 1);
+});
+
+test('signin same-day duplicate rejected', async () => {
+  const db = memDb();
+  await campaigns.modules.signin_ladder.handler({ db, memberId: 3 });
+  const r2 = await campaigns.modules.signin_ladder.handler({ db, memberId: 3 });
+  assert.strictEqual(r2.reason, 'already_today');
+});
+
+test('box_rain: 30 claim 20 slots, no oversell', async () => {
+  const db = memDb();
+  const results = await Promise.allSettled(
+    Array.from({ length: 30 }, (_, i) => Promise.resolve().then(() => campaigns.modules.box_rain.claim({ db, memberId: i + 1 })))
+  );
+  const granted = results.filter((r) => r.status === 'fulfilled' && r.value.ok).length;
+  const empty = results.filter((r) => r.status === 'fulfilled' && r.value.reason === 'round_empty').length;
+  assert.strictEqual(granted, 20);
+  assert.strictEqual(empty, 10);
+  const remaining = JSON.parse(db.prepare(`SELECT config FROM campaign_config WHERE key LIKE 'rain:%'`).all()[0].config).remaining;
+  assert.strictEqual(remaining, 0);
+});
+
+test('box_rain same member re-claim rejected', async () => {
+  const db = memDb();
+  await campaigns.modules.box_rain.claim({ db, memberId: 1 });
+  const r2 = await campaigns.modules.box_rain.claim({ db, memberId: 1 });
+  assert.strictEqual(r2.reason, 'already_claimed');
+});
+
+test('first_cashout_boost: bonus to balance once', async () => {
+  const db = memDb();
+  const r1 = await campaigns.modules.first_cashout_boost.handler({ db, memberId: 1 });
+  assert.strictEqual(r1.feeWaived, true);
+  assert.strictEqual(r1.bonus, 2000);
+  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 2000);
+  db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status) VALUES ('C1', 1, 20000, 1500, '002180000000000009', 'Juan', 'review')`).run();
+  const r2 = await campaigns.modules.first_cashout_boost.handler({ db, memberId: 1 });
+  assert.strictEqual(r2.feeWaived, false);
+});
+
+test('double_hours: slot grant with cap', async () => {
+  const db = memDb();
+  const r = await campaigns.modules.double_hours.handler({ db, memberId: 1, depositAmount: 30000 });
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(r.granted, 20000);
+  assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 20000);
+});

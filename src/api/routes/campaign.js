@@ -32,4 +32,42 @@ router.post('/api/campaign/join', authMiddleware, (req, res) => {
   }
 });
 
+
+// ==================== v2 D 节扩展端点（任务卡 J28）====================
+router.post('/api/campaign/signin', authMiddleware, (req, res) => {
+  const db = getDB();
+  campaigns.modules.signin_ladder.handler({ db, memberId: req.user.id })
+    .then((r) => res.json({ code: 200, msg: 'success', data: r }))
+    .catch((e) => { console.error('[signin]', e.message); res.json({ code: 500, msg: '服务器内部错误', data: null }); });
+});
+
+router.post('/api/campaign/box_rain/claim', authMiddleware, (req, res) => {
+  const db = getDB();
+  campaigns.modules.box_rain.claim({ db, memberId: req.user.id })
+    .then((r) => res.json({ code: 200, msg: 'success', data: r }))
+    .catch((e) => { console.error('[box_rain]', e.message); res.json({ code: 500, msg: '服务器内部错误', data: null }); });
+});
+
+router.get('/api/campaign/leaderboard', authMiddleware, (req, res) => {
+  const db = getDB();
+  return res.json({ code: 200, msg: 'success', data: { top: campaigns.leaderboard(db) } });
+});
+
+router.get('/api/campaign/paid_today', authMiddleware, (req, res) => {
+  const db = getDB();
+  return res.json({ code: 200, msg: 'success', data: campaigns.paidToday(db) });
+});
+
+router.get('/api/campaign/invite_summary', authMiddleware, (req, res) => {
+  const db = getDB();
+  return res.json({ code: 200, msg: 'success', data: campaigns.inviteSummary(db, req.user.id) });
+});
+
+router.get('/api/campaign/double_hours', authMiddleware, (req, res) => {
+  const db = getDB();
+  const cfg = engine.getConfig(db, 'double_hours');
+  const active = cfg && cfg.enabled ? campaigns.modules.double_hours.inSlot(cfg, new Date()) : false;
+  return res.json({ code: 200, msg: 'success', data: { enabled: !!(cfg && cfg.enabled), active, slots: cfg ? (cfg.config.slots || []) : [] } });
+});
+
 module.exports = router;

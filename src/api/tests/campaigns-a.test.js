@@ -32,6 +32,12 @@ function memDb() {
     { key: 'recycle_reopen', name: 'Recicla +5%', category: 'evergreen', config: { bonus_rate_bps: 500, window_minutes: 10 } },
     { key: 'daily_free_box', name: 'Caja diaria', category: 'evergreen', config: { require_dwell_seconds: 30, value_cents: 500 } },
     { key: 'kol_room', name: 'Caja KOL', category: 'evergreen', config: { boost_bps: 300 } },
+    { key: 'signin_ladder', name: 'Escalera 7 días', category: 'extension', config: { days: 7, day7_cash_cents: 5000 } },
+    { key: 'double_hours', name: 'Horas dobles', category: 'extension', config: { slots: [ { start: '12:00', end: '14:00' } ], double_rate_bps: 10000, max_cents: 20000 } },
+    { key: 'box_rain', name: 'Lluvia de cajas', category: 'extension', config: { per_round: 20, at_minutes: [0, 30], value_cents: 9900 } },
+    { key: 'rolling_gold', name: 'Oro rodante', category: 'extension', config: { window_minutes: 5, boost_bps: 5000, max_bonus_cents: 10000 } },
+    { key: 'comeback_bomb', name: 'Caja de regreso', category: 'extension', config: { inactive_days: 7, cash_cents: 3000, once_per_days: 30 } },
+    { key: 'first_cashout_boost', name: 'Primer retiro sin comisión', category: 'extension', config: { bonus_cents: 2000 } },
   ];
   const ins = db.prepare('INSERT INTO campaign_config (key,name,category,enabled,config,budget_total,budget_used) VALUES (?,?,?,?,?,0,0)');
   for (const d of defs) ins.run(d.key, d.name, d.category, 1, JSON.stringify(d.config));
@@ -124,7 +130,7 @@ test('first_deposit_bonus handler 状态查询 + listForUser', async () => {
   assert.strictEqual(r.ok, true);
   assert.strictEqual(r.already, false);
   const list = campaigns.listForUser(db, 1);
-  assert.strictEqual(list.length, 9);
+  assert.strictEqual(list.length, 15); // 9 项 J27 + 6 项 J28（signin/double_hours/box_rain/rolling_gold/comeback/first_cashout）
   assert.ok(list.every((c) => c.enabled === true));
 });
 

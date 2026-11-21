@@ -12,6 +12,13 @@ const modules = {
   recycle_reopen: require('./recycle-reopen'),
   daily_free_box: require('./daily-free-box'),
   kol_room: require('./kol-room'),
+  // ---- v2 D 节扩展（J28） ----
+  signin_ladder: require('./signin-ladder'),
+  double_hours: require('./double-hours'),
+  box_rain: require('./box-rain'),
+  rolling_gold: require('./rolling-gold'),
+  comeback_bomb: require('./comeback-bomb'),
+  first_cashout_boost: require('./first-cashout-boost'),
 };
 
 for (const [key, mod] of Object.entries(modules)) {
@@ -66,4 +73,27 @@ function listForUser(db, memberId) {
   });
 }
 
-module.exports = { modules, onDepositPaid, onOpen, onFirstOpen, listForUser, wallet };
+
+/** invite_live（v2 D#6）：当日佣金（frozen+settled 合计） */
+function inviteSummary(db, memberId) {
+  const r = db.prepare("SELECT COALESCE(SUM(commission),0) s FROM commission_ledger_mx WHERE member_id = ? AND date(created_at) = date('now')").get(memberId);
+  return { today_mx: r.s };
+}
+
+/** amount_stickers（v2 D#8）：今日真实 cashout paid 总额（真数据，无则 0 → H5 隐藏） */
+function paidToday(db) {
+  const r = db.prepare("SELECT COALESCE(SUM(amount),0) s FROM cashout WHERE status = 'paid' AND date(updated_at) = date('now')").get();
+  return { paid_today_mx: r.s };
+}
+
+/** top_winners（v2 D#9）：近 24h 真实高额开盒 top10（脱敏） */
+function leaderboard(db) {
+  const rows = db.prepare().all();
+  return rows.map((r) => ({
+    who: (r.mobile ? r.mobile.slice(-2).padStart(6, '*') : 'M***a') + '',
+    prize: r.goods_name,
+    amount_mx: r.value_basis || 0,
+  }));
+}
+
+module.exports = { modules, onDepositPaid, onOpen, onFirstOpen, listForUser, inviteSummary, paidToday, leaderboard, wallet };

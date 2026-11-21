@@ -1,0 +1,55 @@
+<template>
+  <div class="sg-page">
+    <van-nav-bar title="Check-in de 7 días" left-arrow @click-left="$router.back()" />
+    <div class="sg-body">
+      <div class="streak">Racha: <b>{{ streak }}</b> día(s)</div>
+      <div class="steps">
+        <div v-for="n in 7" :key="n" class="step" :class="{ done: n <= streak, reward: n === 7 }">{{ n === 7 ? 'MX$50' : 'Día ' + n }}</div>
+      </div>
+      <van-button type="danger" block :disabled="done" :loading="loading" @click="signin">{{ done ? 'Ya registraste hoy' : 'Registrar hoy' }}</van-button>
+    </div>
+  </div>
+</template>
+
+<script>
+import api from '../../utils/api'
+import { showToast } from 'vant'
+
+export default {
+  name: 'SigninLadder',
+  data() { return { streak: 0, done: false, loading: false } },
+  async mounted() {
+    try {
+      const r = await api.get('/campaign/list')
+      const sg = (r.data.campaigns || []).find((c) => c.key === 'signin_ladder')
+      if (sg && sg.joined) this.done = true
+    } catch (e) { /* ignore */ }
+  },
+  methods: {
+    async signin() {
+      this.loading = true
+      try {
+        const r = await api.post('/campaign/signin')
+        if (r.data && r.data.ok) {
+          this.streak = r.data.streak
+          if (r.data.streak >= 7) showToast('¡MX$50 acreditado!')
+          else showToast('Día ' + r.data.streak)
+          this.done = true
+        } else {
+          showToast(r.data && r.data.reason === 'already_today' ? 'Ya registraste hoy' : 'Intenta mañana')
+        }
+      } catch (e) { /* interceptor */ }
+      this.loading = false
+    },
+  },
+}
+</script>
+
+<style scoped>
+.sg-body { padding: 16px; }
+.streak { font-size: 15px; margin-bottom: 12px; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.step { border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px; font-size: 13px; min-width: 64px; text-align: center; }
+.step.done { background: #16a34a; color: #fff; border-color: #16a34a; }
+.step.reward { border-color: #f59e0b; color: #b45309; font-weight: 800; }
+</style>
