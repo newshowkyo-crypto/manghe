@@ -1,0 +1,54 @@
+/**
+ * 初始化 MX 独立库 blindbox-mx.db（任务卡 J02）
+ *
+ * 1. schema.sql 全量建表（复用 lib/db.js init 逻辑）
+ * 2. 跑 003_mx_funds_prizes.js 迁移（幂等）
+ * 3. 最小启动数据：超级管理员 admin / admin123456（bcrypt，登录走 /admin/login）
+ *
+ * 用法：node scripts/init-mx-db.js
+ */
+process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+
+const path = require('path');
+const fs = require('fs');
+const bcrypt = require('bcryptjs');
+const { getDB, init, dbPath } = require('../lib/db');
+
+function main() {
+  const db = init(); // 建库 + 应用 schema.sql（member 表缺失时自动执行）
+  console.log('[init-mx-db] DB:', dbPath);
+
+  const run003 = require('../migrations/003_mx_funds_prizes');
+  const applied = run003(db);
+  console.log('[init-mx-db] 003 迁移:', applied.length ? applied.join(', ') : '已应用过');
+
+  // 最小启动数据：超级管理员（密码仅存 bcrypt 哈希）
+  const admin = db.prepare('SELECT id FROM admin WHERE username = ?').get('admin');
+  if (!admin) {
+    db.prepare(
+      'INSERT INTO admin (username, password, nickname, group_id, status) VALUES (?,?,?,?,1)'
+    ).run('admin', bcrypt.hashSync('admin123456', 10), 'MX超级管理员', 1);
+    console.log('[init-mx-db] 已创建管理员 admin / admin123456');
+  }
+
+  const tables = db
+    .prepare("SELECT count(*) c FROM sqlite_master WHERE type='table'")
+    .get().c;
+  const checks = {
+    prize_cash: !!db.prepare('PRAGMA table_info(member)').all().find((c) => c.name === 'prize_cash'),
+    mxpay_order: !!db.prepare("SELECT name FROM sqlite_master WHERE name='mxpay_order'").get(),
+    cashout: !!db.prepare("SELECT name FROM sqlite_master WHERE name='cashout'").get(),
+    digital_code: !!db.prepare("SELECT name FROM sqlite_master WHERE name='digital_code'").get(),
+    provider_txn_unique: !!db
+      .prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='sqlite_autoindex_mxpay_order_2'")
+      .get(),
+  };
+  console.log('[init-mx-db] tables:', tables, JSON.stringify(checks));
+  if (!Object.values(checks).every(Boolean)) {
+    console.error('[init-mx-db] 校验失败');
+    process.exit(1);
+  }
+  console.log('[init-mx-db] OK');
+}
+
+main();

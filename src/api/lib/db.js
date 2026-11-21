@@ -21,7 +21,8 @@ function resolveDbPath(dbPath) {
   return path.resolve(__dirname, '../../../', dbPath);
 }
 
-const dbPath = resolveDbPath(process.env.DB_PATH || 'database/v6max.db');
+// MX 二开：MX_DB_PATH 优先（独立库 blindbox-mx.db），未设置时保持原行为，不污染原测试库
+const dbPath = resolveDbPath(process.env.MX_DB_PATH || process.env.DB_PATH || 'database/v6max.db');
 const schemaPath = path.resolve(__dirname, '../../../database/schema.sql');
 
 let db = null;
