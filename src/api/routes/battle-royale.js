@@ -71,4 +71,35 @@ router.get('/admin/br/config', adminAuth, (req, res) => {
   return res.json({ code: 200, msg: 'success', data: { rooms: rows } });
 });
 
+// ==================== 周末生存赛（任务卡 K17 / M22-E）====================
+const tournament = require('../lib/tournament');
+
+router.get('/api/br/tournament', authMiddleware, (req, res) => {
+  const db = getDB();
+  return res.json({ code: 200, msg: 'success', data: tournament.info(db) });
+});
+
+router.post('/api/br/tournament/enroll', authMiddleware, (req, res) => {
+  try {
+    const db = getDB();
+    const r = tournament.enroll(db, req.user.id, Number((req.body || {}).box_id) || 8001);
+    return res.json({ code: 200, msg: 'success', data: r });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    console.error('[trn/enroll]', e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
+router.post('/admin/br/tournament/champion-prize', adminAuth, (req, res) => {
+  try {
+    const db = getDB();
+    const r = tournament.grantChampionPrize(db, String((req.body || {}).room_id || ''), Number((req.body || {}).hero_goods_bg_id) || 0);
+    return res.json({ code: 200, msg: 'success', data: { granted_id: r } });
+  } catch (e) {
+    console.error('[trn/champ]', e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
 module.exports = router;

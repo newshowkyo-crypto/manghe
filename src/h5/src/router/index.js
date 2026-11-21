@@ -32,6 +32,7 @@ const routes = [
   { path: '/cashout', name: 'cashout', component: () => import('../views/my/Cashout.vue') },
   { path: '/cashout/log', name: 'cashoutLog', component: () => import('../views/my/CashoutLog.vue') },
   { path: '/br', name: 'brLobby', component: () => import('../views/battle-royale/BrLobby.vue') },
+  { path: '/br/tournament', name: 'brTournament', component: () => import('../views/battle-royale/BrTournament.vue') },
   { path: '/br/:roomId', name: 'brRoom', component: () => import('../views/battle-royale/BrRoom.vue') },
   { path: '/upgrade', name: 'upgradeIndex', component: () => import('../views/gameplay/UpgradeIndex.vue') },
   { path: '/battle', name: 'battleIndex', component: () => import('../views/gameplay/BattleIndex.vue') },
