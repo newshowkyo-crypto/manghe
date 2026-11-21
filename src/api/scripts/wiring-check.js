@@ -1,0 +1,81 @@
+// P0 接线冒烟（任务卡 K06）：静态断言（前端接线 grep）+ 动态契约（起 API 验端点）+ 双端 build
+// 用法：node scripts/wiring-check.js（前导 MX_DB_PATH + node PATH）
+const { execSync, spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const REPO = path.resolve(__dirname, '../../../..');
+const H5_SRC = path.join(REPO, 'base/src/h5/src');
+const results = [];
+let exitCode = 0;
+
+function check(name, cond, detail) {
+  results.push({ name, pass: !!cond, detail: detail || '' });
+  console.log((cond ? '✔' : '✘') + ' ' + name + (cond ? '' : ' → ' + (detail || '')));
+  if (!cond) exitCode = 1;
+}
+
+function readFile(rel) { return fs.readFileSync(path.join(H5_SRC, rel), 'utf-8'); }
+function has(rel, needle) { return readFile(rel).includes(needle); }
+
+function run(cmd, cwd) {
+  try { execSync(cmd, { cwd, stdio: 'pipe', shell: 'bash' }); return 0; } catch (e) { return e.status || 1; }
+}
+
+async function main() {
+  console.log('[wiring] 1. h5 build…');
+  check('h5 build', run('npm run build', path.join(REPO, 'base/src/h5')) === 0);
+  console.log('[wiring] 2. admin build…');
+  check('admin build', run('npm run build', path.join(REPO, 'base/src/admin')) === 0);
+
+  console.log('[wiring] 3. 静态接线断言…');
+  check('Home→fair/list', has('views/Home.vue', 'fair/list'));
+  check('Home→paid_today(组件)', has('components/home/ActivityBanner.vue', 'paid_today'));
+  check('Home→leaderboard(组件)', has('components/home/TopWinners.vue', 'leaderboard'));
+  check('Home→campaign/signin(组件)', has('components/home/ActivityBanner.vue', '/campaign/signin'));
+  check('Home→fair/box 公示链接', has('views/Home.vue', '/fair/box/'));
+  check('Home→freebox join', has('components/home/DailyFreeTimer.vue', "key: 'freebox'"));
+  check('Home→daily_free_box', has('components/home/DailyFreeTimer.vue', 'daily_free_box'));
+  check('BoxDetail→fair/open', has('views/BoxDetail.vue', 'fair/open'));
+  check('BoxDetail→wallet', has('views/BoxDetail.vue', 'member/wallet'));
+  check('BoxDetail→/pay/mx', has('views/BoxDetail.vue', '/pay/mx'));
+  check('BoxDetail→公示链接', has('views/BoxDetail.vue', '/fair/box/'));
+  check('Warehouse→recycle(对话框)', has('components/warehouse/RecycleDialog.vue', '/recycle'));
+  check('Warehouse→redeem(对话框)', has('components/warehouse/RedeemDialog.vue', 'redeem_digital'));
+  check('Warehouse→shipping(对话框)', has('components/warehouse/ShipDialog.vue', 'shipping_request'));
+  check('Balance→wallet', has('views/Balance.vue', 'member/wallet'));
+  check('Cashout→quote', has('views/my/Cashout.vue', 'cashout_quote'));
+  check('Cashout→submit', has('views/my/Cashout.vue', '/user/cashout'));
+  check('router→/cashout', has('router/index.js', "path: '/cashout'"));
+  check('router→/pay/mx', has('router/index.js', "path: '/pay/mx'"));
+  check('router→/campaign/signin', has('router/index.js', '/campaign/signin'));
+  check('Invite→invite_summary', has('views/Invite.vue', 'invite_summary'));
+
+  console.log('[wiring] 4. 动态契约（起 API）…');
+  const proc = spawn('node', ['index.js'], { cwd: path.join(REPO, 'base/src/api'), stdio: 'ignore', env: process.env });
+  await new Promise((r) => setTimeout(r, 5000));
+  let up = false;
+  try { up = (await fetch('http://localhost:3000/health', { headers: { Origin: 'http://localhost:5173' } })).ok; } catch { /* down */ }
+  check('API health', up);
+  if (up) {
+    const fl = await fetch('http://localhost:3000/api/fair/list', { headers: { Origin: 'http://localhost:5173' } }).then((r) => r.json()).catch(() => null);
+    check('GET /api/fair/list 12 盒', fl && fl.data && fl.data.boxes && fl.data.boxes.length === 12, JSON.stringify(fl && { n: fl.data.boxes.length }));
+    const tk = await fetch('http://localhost:3000/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:5173' }, body: JSON.stringify({ mobile: '18800009999', password: 'test123456' }) }).then((r) => r.json()).catch(() => null);
+    if (tk && tk.data && tk.data.token) {
+      const cl = await fetch('http://localhost:3000/api/campaign/list', { headers: { Origin: 'http://localhost:5173', Authorization: 'Bearer ' + tk.data.token } }).then((r) => r.json()).catch(() => null);
+      check('GET /api/campaign/list 15 项', cl && cl.data && cl.data.campaigns && cl.data.campaigns.length === 15, JSON.stringify(cl && { n: cl.data.campaigns.length }));
+      const pt = await fetch('http://localhost:3000/api/campaign/paid_today', { headers: { Origin: 'http://localhost:5173', Authorization: 'Bearer ' + tk.data.token } }).then((r) => r.json()).catch(() => null);
+      check('GET /api/campaign/paid_today', pt && pt.data && typeof pt.data.paid_today_mx === 'number');
+    } else {
+      check('登录契约', false, 'login 失败');
+    }
+  }
+  try { proc.kill(); } catch { /* ignore */ }
+
+  fs.writeFileSync(path.join(REPO, 'docs/reports/LOOP-B/wiring-check.txt'),
+    `# wiring-check ${new Date().toISOString()}\n` + results.map((r) => (r.pass ? 'PASS' : 'FAIL') + ' ' + r.name + (r.detail ? ' — ' + r.detail : '')).join('\n'));
+  console.log(`\n[wiring] 结果: ${results.filter((r) => r.pass).length}/${results.length} PASS → docs/reports/LOOP-B/wiring-check.txt`);
+  process.exit(exitCode);
+}
+
+main().catch((e) => { console.error('[wiring] FATAL', e.message); process.exit(1); });
