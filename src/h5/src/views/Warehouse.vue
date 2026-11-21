@@ -26,6 +26,7 @@
                 <van-button size="small" type="success" plain @click="openMx('recycle', p)">{{ $t('wh.recycle_btn') }}</van-button>
                 <van-button v-if="p.mx.fulfill_type === 'digital'" size="small" type="primary" plain @click="openMx('redeem', p)">{{ $t('wh.redeem_btn') }}</van-button>
                 <van-button v-else size="small" type="warning" plain @click="openMx('ship', p)">{{ $t('wh.ship_btn') }}</van-button>
+                <van-button size="small" plain @click="$router.push('/upgrade?prize_id=' + p.id)">Mejorar</van-button>
               </template>
               <template v-else>
               <van-button

@@ -31,6 +31,7 @@ const routes = [
   { path: '/campaign/leaderboard', name: 'campaignLeaderboard', component: () => import('../views/campaign/Leaderboard.vue') },
   { path: '/cashout', name: 'cashout', component: () => import('../views/my/Cashout.vue') },
   { path: '/cashout/log', name: 'cashoutLog', component: () => import('../views/my/CashoutLog.vue') },
+  { path: '/upgrade', name: 'upgradeIndex', component: () => import('../views/gameplay/UpgradeIndex.vue') },
   { path: '/battle', name: 'battleIndex', component: () => import('../views/gameplay/BattleIndex.vue') },
   { path: '/battle/:roomId', name: 'battleRoom', component: () => import('../views/gameplay/BattleRoom.vue') },
   { path: '/pay/mx', name: 'payMx', component: () => import('../views/pay/PayMx.vue') },

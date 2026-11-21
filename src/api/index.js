@@ -154,6 +154,7 @@ app.use(require('./routes/popup-config'));  // 注册前弹窗配置（J25）
 app.use(require('./routes/campaign'));  // 用户侧活动（J27；路由内全路径，勿加前缀——K05 修复双重挂载 404）
 app.use(require('./routes/digital-redeem'));  // 数字品发码（J20）
 app.use(require('./routes/battle'));  // Battles/PVP（K07/K09）
+app.use(require('./routes/upgrade'));  // Upgrade 升级器（K08）
 app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 
 // 后台路由

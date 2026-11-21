@@ -46,6 +46,10 @@ function main() {
   const r009 = run009(db);
   console.log('[init-mx-db] 009 迁移:', JSON.stringify(r009));
 
+  const run010 = require('../migrations/010_mx_upgrade');
+  const r010 = run010(db);
+  console.log('[init-mx-db] 010 迁移:', JSON.stringify(r010));
+
   // 最小启动数据：超级管理员（密码仅存 bcrypt 哈希）
   const admin = db.prepare('SELECT id FROM admin WHERE username = ?').get('admin');
   if (!admin) {
