@@ -17,6 +17,7 @@ function memDb() {
   db.exec(`CREATE TABLE campaign_reward_log (id INTEGER PRIMARY KEY, config_key TEXT, member_id INTEGER, amount BIGINT, pool TEXT, biz_ref TEXT, created_at TEXT)`);
   db.exec(`CREATE TABLE risk_alert (id INTEGER PRIMARY KEY, type TEXT, level TEXT DEFAULT 'warning', member_id INTEGER, content TEXT, is_read INTEGER DEFAULT 0, status INTEGER DEFAULT 1, created_at TEXT DEFAULT (datetime('now')))`);
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
+  db.prepare('INSERT INTO member (id, status) VALUES (1, 1)').run();
   return db;
 }
 
@@ -25,6 +26,7 @@ test('规则1：新号首提比例超阈值告警', () => {
   db.prepare(`INSERT INTO mxpay_order (pay_id, member_id, channel, amount, bonus, status) VALUES ('P1', 1, 'spei', 50000, 0, 'paid')`).run();
   db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status) VALUES ('C1', 1, 49000, 1500, '002180000000000009', 'X', 'paid')`).run();
   const a = risk.ruleFirstWithdraw(db, 1);
+  console.log('DBG rule1:', JSON.stringify(a), 'th:', JSON.stringify(risk.thresholds(db)));
   assert.ok(a && a.rule === 'first_withdraw_ratio' && a.severity === 'high');
   // 老号（>7d）不告警
   db.prepare(`UPDATE member SET created_at = datetime('now', '-30 days') WHERE id = 1`).run();

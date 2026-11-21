@@ -135,7 +135,7 @@ const handleMxOpen = async () => {
       try { localStorage.setItem('mx_first_open_done', '1') } catch (e) { /* ignore */ }
       sessionStorage.setItem('mx_open_result', JSON.stringify({ ...r.data, box_name: box.value ? box.value.name : '', box_id: Number(route.params.id) }))
       router.push('/fair/open/' + route.params.id)
-    } else if (r.code === 422 && /余额|INSUFFICIENT/.test(r.msg || '')) {
+    } else if (r.code === 422 && /INSUFFICIENT|saldo/i.test(r.msg || '')) {
       showDialog({ title: t('mx.insufficient_title'), message: t('mx.insufficient_msg') })
         .then(() => router.push('/pay/mx')).catch(() => {})
     } else {

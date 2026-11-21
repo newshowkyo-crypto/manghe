@@ -1,0 +1,2530 @@
+{
+  "generated_at": "2026-11-21T20:07:18.890Z",
+  "goods": {
+    "10000": {
+      "url": "/assets/mx/goods/10000.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10001": {
+      "url": "/assets/mx/goods/10001.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10002": {
+      "url": "/assets/mx/goods/10002.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10003": {
+      "url": "/assets/mx/goods/10003.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10004": {
+      "url": "/assets/mx/goods/10004.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10005": {
+      "url": "/assets/mx/goods/10005.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10006": {
+      "url": "/assets/mx/goods/10006.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10007": {
+      "url": "/assets/mx/goods/10007.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10008": {
+      "url": "/assets/mx/goods/10008.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10009": {
+      "url": "/assets/mx/goods/10009.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10010": {
+      "url": "/assets/mx/goods/10010.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10011": {
+      "url": "/assets/mx/goods/10011.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10012": {
+      "url": "/assets/mx/goods/10012.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10013": {
+      "url": "/assets/mx/goods/10013.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10014": {
+      "url": "/assets/mx/goods/10014.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10015": {
+      "url": "/assets/mx/goods/10015.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10016": {
+      "url": "/assets/mx/goods/10016.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10017": {
+      "url": "/assets/mx/goods/10017.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10018": {
+      "url": "/assets/mx/goods/10018.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10019": {
+      "url": "/assets/mx/goods/10019.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10020": {
+      "url": "/assets/mx/goods/10020.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10021": {
+      "url": "/assets/mx/goods/10021.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10022": {
+      "url": "/assets/mx/goods/10022.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10023": {
+      "url": "/assets/mx/goods/10023.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10024": {
+      "url": "/assets/mx/goods/10024.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10025": {
+      "url": "/assets/mx/goods/10025.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10026": {
+      "url": "/assets/mx/goods/10026.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10027": {
+      "url": "/assets/mx/goods/10027.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10028": {
+      "url": "/assets/mx/goods/10028.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10029": {
+      "url": "/assets/mx/goods/10029.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10030": {
+      "url": "/assets/mx/goods/10030.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10031": {
+      "url": "/assets/mx/goods/10031.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10032": {
+      "url": "/assets/mx/goods/10032.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10033": {
+      "url": "/assets/mx/goods/10033.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10034": {
+      "url": "/assets/mx/goods/10034.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10035": {
+      "url": "/assets/mx/goods/10035.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10036": {
+      "url": "/assets/mx/goods/10036.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10037": {
+      "url": "/assets/mx/goods/10037.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10038": {
+      "url": "/assets/mx/goods/10038.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10039": {
+      "url": "/assets/mx/goods/10039.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10040": {
+      "url": "/assets/mx/goods/10040.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10041": {
+      "url": "/assets/mx/goods/10041.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10042": {
+      "url": "/assets/mx/goods/10042.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10043": {
+      "url": "/assets/mx/goods/10043.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10044": {
+      "url": "/assets/mx/goods/10044.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10045": {
+      "url": "/assets/mx/goods/10045.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10046": {
+      "url": "/assets/mx/goods/10046.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10047": {
+      "url": "/assets/mx/goods/10047.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10048": {
+      "url": "/assets/mx/goods/10048.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10049": {
+      "url": "/assets/mx/goods/10049.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10050": {
+      "url": "/assets/mx/goods/10050.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10051": {
+      "url": "/assets/mx/goods/10051.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10052": {
+      "url": "/assets/mx/goods/10052.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10053": {
+      "url": "/assets/mx/goods/10053.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10054": {
+      "url": "/assets/mx/goods/10054.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10055": {
+      "url": "/assets/mx/goods/10055.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10056": {
+      "url": "/assets/mx/goods/10056.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10057": {
+      "url": "/assets/mx/goods/10057.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10058": {
+      "url": "/assets/mx/goods/10058.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10059": {
+      "url": "/assets/mx/goods/10059.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10060": {
+      "url": "/assets/mx/goods/10060.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10061": {
+      "url": "/assets/mx/goods/10061.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10062": {
+      "url": "/assets/mx/goods/10062.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10063": {
+      "url": "/assets/mx/goods/10063.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10064": {
+      "url": "/assets/mx/goods/10064.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10065": {
+      "url": "/assets/mx/goods/10065.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10066": {
+      "url": "/assets/mx/goods/10066.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10067": {
+      "url": "/assets/mx/goods/10067.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10068": {
+      "url": "/assets/mx/goods/10068.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10069": {
+      "url": "/assets/mx/goods/10069.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10070": {
+      "url": "/assets/mx/goods/10070.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10071": {
+      "url": "/assets/mx/goods/10071.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10072": {
+      "url": "/assets/mx/goods/10072.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10073": {
+      "url": "/assets/mx/goods/10073.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10074": {
+      "url": "/assets/mx/goods/10074.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10075": {
+      "url": "/assets/mx/goods/10075.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10076": {
+      "url": "/assets/mx/goods/10076.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10077": {
+      "url": "/assets/mx/goods/10077.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10078": {
+      "url": "/assets/mx/goods/10078.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10079": {
+      "url": "/assets/mx/goods/10079.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10080": {
+      "url": "/assets/mx/goods/10080.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10081": {
+      "url": "/assets/mx/goods/10081.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10082": {
+      "url": "/assets/mx/goods/10082.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10083": {
+      "url": "/assets/mx/goods/10083.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10084": {
+      "url": "/assets/mx/goods/10084.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10085": {
+      "url": "/assets/mx/goods/10085.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10086": {
+      "url": "/assets/mx/goods/10086.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10087": {
+      "url": "/assets/mx/goods/10087.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10088": {
+      "url": "/assets/mx/goods/10088.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10089": {
+      "url": "/assets/mx/goods/10089.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10090": {
+      "url": "/assets/mx/goods/10090.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10091": {
+      "url": "/assets/mx/goods/10091.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10092": {
+      "url": "/assets/mx/goods/10092.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10093": {
+      "url": "/assets/mx/goods/10093.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10094": {
+      "url": "/assets/mx/goods/10094.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10095": {
+      "url": "/assets/mx/goods/10095.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10096": {
+      "url": "/assets/mx/goods/10096.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10097": {
+      "url": "/assets/mx/goods/10097.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10098": {
+      "url": "/assets/mx/goods/10098.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10099": {
+      "url": "/assets/mx/goods/10099.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10100": {
+      "url": "/assets/mx/goods/10100.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10101": {
+      "url": "/assets/mx/goods/10101.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10102": {
+      "url": "/assets/mx/goods/10102.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10103": {
+      "url": "/assets/mx/goods/10103.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10104": {
+      "url": "/assets/mx/goods/10104.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10105": {
+      "url": "/assets/mx/goods/10105.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10106": {
+      "url": "/assets/mx/goods/10106.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10107": {
+      "url": "/assets/mx/goods/10107.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10108": {
+      "url": "/assets/mx/goods/10108.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10109": {
+      "url": "/assets/mx/goods/10109.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10110": {
+      "url": "/assets/mx/goods/10110.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10111": {
+      "url": "/assets/mx/goods/10111.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10112": {
+      "url": "/assets/mx/goods/10112.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10113": {
+      "url": "/assets/mx/goods/10113.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10114": {
+      "url": "/assets/mx/goods/10114.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10115": {
+      "url": "/assets/mx/goods/10115.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10116": {
+      "url": "/assets/mx/goods/10116.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10117": {
+      "url": "/assets/mx/goods/10117.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10118": {
+      "url": "/assets/mx/goods/10118.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10119": {
+      "url": "/assets/mx/goods/10119.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10120": {
+      "url": "/assets/mx/goods/10120.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10121": {
+      "url": "/assets/mx/goods/10121.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10122": {
+      "url": "/assets/mx/goods/10122.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10123": {
+      "url": "/assets/mx/goods/10123.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10124": {
+      "url": "/assets/mx/goods/10124.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10125": {
+      "url": "/assets/mx/goods/10125.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10126": {
+      "url": "/assets/mx/goods/10126.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10127": {
+      "url": "/assets/mx/goods/10127.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10128": {
+      "url": "/assets/mx/goods/10128.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10129": {
+      "url": "/assets/mx/goods/10129.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10130": {
+      "url": "/assets/mx/goods/10130.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10131": {
+      "url": "/assets/mx/goods/10131.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10132": {
+      "url": "/assets/mx/goods/10132.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10133": {
+      "url": "/assets/mx/goods/10133.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10134": {
+      "url": "/assets/mx/goods/10134.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10135": {
+      "url": "/assets/mx/goods/10135.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10136": {
+      "url": "/assets/mx/goods/10136.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10137": {
+      "url": "/assets/mx/goods/10137.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10138": {
+      "url": "/assets/mx/goods/10138.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10139": {
+      "url": "/assets/mx/goods/10139.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10140": {
+      "url": "/assets/mx/goods/10140.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10141": {
+      "url": "/assets/mx/goods/10141.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10142": {
+      "url": "/assets/mx/goods/10142.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10143": {
+      "url": "/assets/mx/goods/10143.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10144": {
+      "url": "/assets/mx/goods/10144.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10145": {
+      "url": "/assets/mx/goods/10145.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10146": {
+      "url": "/assets/mx/goods/10146.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10147": {
+      "url": "/assets/mx/goods/10147.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10148": {
+      "url": "/assets/mx/goods/10148.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10149": {
+      "url": "/assets/mx/goods/10149.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10150": {
+      "url": "/assets/mx/goods/10150.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10151": {
+      "url": "/assets/mx/goods/10151.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10152": {
+      "url": "/assets/mx/goods/10152.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10153": {
+      "url": "/assets/mx/goods/10153.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10154": {
+      "url": "/assets/mx/goods/10154.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10155": {
+      "url": "/assets/mx/goods/10155.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10156": {
+      "url": "/assets/mx/goods/10156.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10157": {
+      "url": "/assets/mx/goods/10157.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10158": {
+      "url": "/assets/mx/goods/10158.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10159": {
+      "url": "/assets/mx/goods/10159.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10160": {
+      "url": "/assets/mx/goods/10160.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10161": {
+      "url": "/assets/mx/goods/10161.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10162": {
+      "url": "/assets/mx/goods/10162.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10163": {
+      "url": "/assets/mx/goods/10163.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10164": {
+      "url": "/assets/mx/goods/10164.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10165": {
+      "url": "/assets/mx/goods/10165.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10166": {
+      "url": "/assets/mx/goods/10166.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10167": {
+      "url": "/assets/mx/goods/10167.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10168": {
+      "url": "/assets/mx/goods/10168.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10169": {
+      "url": "/assets/mx/goods/10169.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10170": {
+      "url": "/assets/mx/goods/10170.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10171": {
+      "url": "/assets/mx/goods/10171.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10172": {
+      "url": "/assets/mx/goods/10172.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10173": {
+      "url": "/assets/mx/goods/10173.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10174": {
+      "url": "/assets/mx/goods/10174.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10175": {
+      "url": "/assets/mx/goods/10175.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10176": {
+      "url": "/assets/mx/goods/10176.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10177": {
+      "url": "/assets/mx/goods/10177.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10178": {
+      "url": "/assets/mx/goods/10178.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10179": {
+      "url": "/assets/mx/goods/10179.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10180": {
+      "url": "/assets/mx/goods/10180.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10181": {
+      "url": "/assets/mx/goods/10181.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10182": {
+      "url": "/assets/mx/goods/10182.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10183": {
+      "url": "/assets/mx/goods/10183.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10184": {
+      "url": "/assets/mx/goods/10184.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10185": {
+      "url": "/assets/mx/goods/10185.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10186": {
+      "url": "/assets/mx/goods/10186.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10187": {
+      "url": "/assets/mx/goods/10187.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10188": {
+      "url": "/assets/mx/goods/10188.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10189": {
+      "url": "/assets/mx/goods/10189.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10190": {
+      "url": "/assets/mx/goods/10190.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10191": {
+      "url": "/assets/mx/goods/10191.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10192": {
+      "url": "/assets/mx/goods/10192.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10193": {
+      "url": "/assets/mx/goods/10193.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10194": {
+      "url": "/assets/mx/goods/10194.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10195": {
+      "url": "/assets/mx/goods/10195.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10196": {
+      "url": "/assets/mx/goods/10196.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10197": {
+      "url": "/assets/mx/goods/10197.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10198": {
+      "url": "/assets/mx/goods/10198.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10199": {
+      "url": "/assets/mx/goods/10199.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10200": {
+      "url": "/assets/mx/goods/10200.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10201": {
+      "url": "/assets/mx/goods/10201.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10202": {
+      "url": "/assets/mx/goods/10202.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10203": {
+      "url": "/assets/mx/goods/10203.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10204": {
+      "url": "/assets/mx/goods/10204.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10205": {
+      "url": "/assets/mx/goods/10205.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10206": {
+      "url": "/assets/mx/goods/10206.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10207": {
+      "url": "/assets/mx/goods/10207.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10208": {
+      "url": "/assets/mx/goods/10208.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10209": {
+      "url": "/assets/mx/goods/10209.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10210": {
+      "url": "/assets/mx/goods/10210.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10211": {
+      "url": "/assets/mx/goods/10211.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10212": {
+      "url": "/assets/mx/goods/10212.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10213": {
+      "url": "/assets/mx/goods/10213.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10214": {
+      "url": "/assets/mx/goods/10214.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10215": {
+      "url": "/assets/mx/goods/10215.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10216": {
+      "url": "/assets/mx/goods/10216.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10217": {
+      "url": "/assets/mx/goods/10217.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10218": {
+      "url": "/assets/mx/goods/10218.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10219": {
+      "url": "/assets/mx/goods/10219.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10220": {
+      "url": "/assets/mx/goods/10220.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10221": {
+      "url": "/assets/mx/goods/10221.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10222": {
+      "url": "/assets/mx/goods/10222.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10223": {
+      "url": "/assets/mx/goods/10223.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10224": {
+      "url": "/assets/mx/goods/10224.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10225": {
+      "url": "/assets/mx/goods/10225.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10226": {
+      "url": "/assets/mx/goods/10226.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10227": {
+      "url": "/assets/mx/goods/10227.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10228": {
+      "url": "/assets/mx/goods/10228.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10229": {
+      "url": "/assets/mx/goods/10229.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10230": {
+      "url": "/assets/mx/goods/10230.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10231": {
+      "url": "/assets/mx/goods/10231.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10232": {
+      "url": "/assets/mx/goods/10232.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10233": {
+      "url": "/assets/mx/goods/10233.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10234": {
+      "url": "/assets/mx/goods/10234.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10235": {
+      "url": "/assets/mx/goods/10235.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10236": {
+      "url": "/assets/mx/goods/10236.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10237": {
+      "url": "/assets/mx/goods/10237.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10238": {
+      "url": "/assets/mx/goods/10238.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10239": {
+      "url": "/assets/mx/goods/10239.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10240": {
+      "url": "/assets/mx/goods/10240.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10241": {
+      "url": "/assets/mx/goods/10241.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10242": {
+      "url": "/assets/mx/goods/10242.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10243": {
+      "url": "/assets/mx/goods/10243.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10244": {
+      "url": "/assets/mx/goods/10244.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10245": {
+      "url": "/assets/mx/goods/10245.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10246": {
+      "url": "/assets/mx/goods/10246.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10247": {
+      "url": "/assets/mx/goods/10247.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10248": {
+      "url": "/assets/mx/goods/10248.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10249": {
+      "url": "/assets/mx/goods/10249.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10250": {
+      "url": "/assets/mx/goods/10250.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10251": {
+      "url": "/assets/mx/goods/10251.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10252": {
+      "url": "/assets/mx/goods/10252.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10253": {
+      "url": "/assets/mx/goods/10253.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10254": {
+      "url": "/assets/mx/goods/10254.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10255": {
+      "url": "/assets/mx/goods/10255.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10256": {
+      "url": "/assets/mx/goods/10256.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10257": {
+      "url": "/assets/mx/goods/10257.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10258": {
+      "url": "/assets/mx/goods/10258.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10259": {
+      "url": "/assets/mx/goods/10259.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10260": {
+      "url": "/assets/mx/goods/10260.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10261": {
+      "url": "/assets/mx/goods/10261.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10262": {
+      "url": "/assets/mx/goods/10262.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10263": {
+      "url": "/assets/mx/goods/10263.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10264": {
+      "url": "/assets/mx/goods/10264.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10265": {
+      "url": "/assets/mx/goods/10265.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10266": {
+      "url": "/assets/mx/goods/10266.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10267": {
+      "url": "/assets/mx/goods/10267.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10268": {
+      "url": "/assets/mx/goods/10268.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10269": {
+      "url": "/assets/mx/goods/10269.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10270": {
+      "url": "/assets/mx/goods/10270.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10271": {
+      "url": "/assets/mx/goods/10271.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10272": {
+      "url": "/assets/mx/goods/10272.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10273": {
+      "url": "/assets/mx/goods/10273.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10274": {
+      "url": "/assets/mx/goods/10274.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10275": {
+      "url": "/assets/mx/goods/10275.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10276": {
+      "url": "/assets/mx/goods/10276.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10277": {
+      "url": "/assets/mx/goods/10277.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10278": {
+      "url": "/assets/mx/goods/10278.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10279": {
+      "url": "/assets/mx/goods/10279.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10280": {
+      "url": "/assets/mx/goods/10280.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10281": {
+      "url": "/assets/mx/goods/10281.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10282": {
+      "url": "/assets/mx/goods/10282.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10283": {
+      "url": "/assets/mx/goods/10283.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10284": {
+      "url": "/assets/mx/goods/10284.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10285": {
+      "url": "/assets/mx/goods/10285.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10286": {
+      "url": "/assets/mx/goods/10286.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10287": {
+      "url": "/assets/mx/goods/10287.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10288": {
+      "url": "/assets/mx/goods/10288.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10289": {
+      "url": "/assets/mx/goods/10289.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10290": {
+      "url": "/assets/mx/goods/10290.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10291": {
+      "url": "/assets/mx/goods/10291.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10292": {
+      "url": "/assets/mx/goods/10292.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10293": {
+      "url": "/assets/mx/goods/10293.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10294": {
+      "url": "/assets/mx/goods/10294.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10295": {
+      "url": "/assets/mx/goods/10295.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10296": {
+      "url": "/assets/mx/goods/10296.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10297": {
+      "url": "/assets/mx/goods/10297.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10298": {
+      "url": "/assets/mx/goods/10298.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10299": {
+      "url": "/assets/mx/goods/10299.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10300": {
+      "url": "/assets/mx/goods/10300.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10301": {
+      "url": "/assets/mx/goods/10301.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10302": {
+      "url": "/assets/mx/goods/10302.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10303": {
+      "url": "/assets/mx/goods/10303.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10304": {
+      "url": "/assets/mx/goods/10304.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10305": {
+      "url": "/assets/mx/goods/10305.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10306": {
+      "url": "/assets/mx/goods/10306.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10307": {
+      "url": "/assets/mx/goods/10307.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10308": {
+      "url": "/assets/mx/goods/10308.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10309": {
+      "url": "/assets/mx/goods/10309.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10310": {
+      "url": "/assets/mx/goods/10310.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10311": {
+      "url": "/assets/mx/goods/10311.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10312": {
+      "url": "/assets/mx/goods/10312.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10313": {
+      "url": "/assets/mx/goods/10313.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10314": {
+      "url": "/assets/mx/goods/10314.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10315": {
+      "url": "/assets/mx/goods/10315.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10316": {
+      "url": "/assets/mx/goods/10316.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10317": {
+      "url": "/assets/mx/goods/10317.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10318": {
+      "url": "/assets/mx/goods/10318.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10319": {
+      "url": "/assets/mx/goods/10319.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10320": {
+      "url": "/assets/mx/goods/10320.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10321": {
+      "url": "/assets/mx/goods/10321.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10322": {
+      "url": "/assets/mx/goods/10322.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10323": {
+      "url": "/assets/mx/goods/10323.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10324": {
+      "url": "/assets/mx/goods/10324.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10325": {
+      "url": "/assets/mx/goods/10325.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10326": {
+      "url": "/assets/mx/goods/10326.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10327": {
+      "url": "/assets/mx/goods/10327.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10328": {
+      "url": "/assets/mx/goods/10328.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10329": {
+      "url": "/assets/mx/goods/10329.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10330": {
+      "url": "/assets/mx/goods/10330.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10331": {
+      "url": "/assets/mx/goods/10331.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10332": {
+      "url": "/assets/mx/goods/10332.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10333": {
+      "url": "/assets/mx/goods/10333.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10334": {
+      "url": "/assets/mx/goods/10334.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10335": {
+      "url": "/assets/mx/goods/10335.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10336": {
+      "url": "/assets/mx/goods/10336.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10337": {
+      "url": "/assets/mx/goods/10337.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10338": {
+      "url": "/assets/mx/goods/10338.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10339": {
+      "url": "/assets/mx/goods/10339.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10340": {
+      "url": "/assets/mx/goods/10340.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10341": {
+      "url": "/assets/mx/goods/10341.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10342": {
+      "url": "/assets/mx/goods/10342.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10343": {
+      "url": "/assets/mx/goods/10343.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10344": {
+      "url": "/assets/mx/goods/10344.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10345": {
+      "url": "/assets/mx/goods/10345.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10346": {
+      "url": "/assets/mx/goods/10346.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10347": {
+      "url": "/assets/mx/goods/10347.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10348": {
+      "url": "/assets/mx/goods/10348.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10349": {
+      "url": "/assets/mx/goods/10349.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10350": {
+      "url": "/assets/mx/goods/10350.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10351": {
+      "url": "/assets/mx/goods/10351.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10352": {
+      "url": "/assets/mx/goods/10352.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10353": {
+      "url": "/assets/mx/goods/10353.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10354": {
+      "url": "/assets/mx/goods/10354.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10355": {
+      "url": "/assets/mx/goods/10355.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10356": {
+      "url": "/assets/mx/goods/10356.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10357": {
+      "url": "/assets/mx/goods/10357.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10358": {
+      "url": "/assets/mx/goods/10358.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10359": {
+      "url": "/assets/mx/goods/10359.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10360": {
+      "url": "/assets/mx/goods/10360.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10361": {
+      "url": "/assets/mx/goods/10361.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10362": {
+      "url": "/assets/mx/goods/10362.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10363": {
+      "url": "/assets/mx/goods/10363.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10364": {
+      "url": "/assets/mx/goods/10364.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10365": {
+      "url": "/assets/mx/goods/10365.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10366": {
+      "url": "/assets/mx/goods/10366.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10367": {
+      "url": "/assets/mx/goods/10367.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10368": {
+      "url": "/assets/mx/goods/10368.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10369": {
+      "url": "/assets/mx/goods/10369.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10370": {
+      "url": "/assets/mx/goods/10370.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10371": {
+      "url": "/assets/mx/goods/10371.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10372": {
+      "url": "/assets/mx/goods/10372.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10373": {
+      "url": "/assets/mx/goods/10373.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10374": {
+      "url": "/assets/mx/goods/10374.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10375": {
+      "url": "/assets/mx/goods/10375.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10376": {
+      "url": "/assets/mx/goods/10376.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10377": {
+      "url": "/assets/mx/goods/10377.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10378": {
+      "url": "/assets/mx/goods/10378.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10379": {
+      "url": "/assets/mx/goods/10379.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10380": {
+      "url": "/assets/mx/goods/10380.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10381": {
+      "url": "/assets/mx/goods/10381.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10382": {
+      "url": "/assets/mx/goods/10382.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10383": {
+      "url": "/assets/mx/goods/10383.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10384": {
+      "url": "/assets/mx/goods/10384.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10385": {
+      "url": "/assets/mx/goods/10385.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10386": {
+      "url": "/assets/mx/goods/10386.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10387": {
+      "url": "/assets/mx/goods/10387.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10388": {
+      "url": "/assets/mx/goods/10388.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10389": {
+      "url": "/assets/mx/goods/10389.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10390": {
+      "url": "/assets/mx/goods/10390.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10391": {
+      "url": "/assets/mx/goods/10391.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10392": {
+      "url": "/assets/mx/goods/10392.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10393": {
+      "url": "/assets/mx/goods/10393.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10394": {
+      "url": "/assets/mx/goods/10394.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10395": {
+      "url": "/assets/mx/goods/10395.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10396": {
+      "url": "/assets/mx/goods/10396.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10397": {
+      "url": "/assets/mx/goods/10397.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10398": {
+      "url": "/assets/mx/goods/10398.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10399": {
+      "url": "/assets/mx/goods/10399.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10400": {
+      "url": "/assets/mx/goods/10400.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10401": {
+      "url": "/assets/mx/goods/10401.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10402": {
+      "url": "/assets/mx/goods/10402.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10403": {
+      "url": "/assets/mx/goods/10403.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10404": {
+      "url": "/assets/mx/goods/10404.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10405": {
+      "url": "/assets/mx/goods/10405.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10406": {
+      "url": "/assets/mx/goods/10406.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10407": {
+      "url": "/assets/mx/goods/10407.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10408": {
+      "url": "/assets/mx/goods/10408.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10409": {
+      "url": "/assets/mx/goods/10409.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10410": {
+      "url": "/assets/mx/goods/10410.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10411": {
+      "url": "/assets/mx/goods/10411.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10412": {
+      "url": "/assets/mx/goods/10412.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10413": {
+      "url": "/assets/mx/goods/10413.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10414": {
+      "url": "/assets/mx/goods/10414.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10415": {
+      "url": "/assets/mx/goods/10415.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10416": {
+      "url": "/assets/mx/goods/10416.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10417": {
+      "url": "/assets/mx/goods/10417.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10418": {
+      "url": "/assets/mx/goods/10418.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10419": {
+      "url": "/assets/mx/goods/10419.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10420": {
+      "url": "/assets/mx/goods/10420.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10421": {
+      "url": "/assets/mx/goods/10421.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10422": {
+      "url": "/assets/mx/goods/10422.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10423": {
+      "url": "/assets/mx/goods/10423.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10424": {
+      "url": "/assets/mx/goods/10424.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10425": {
+      "url": "/assets/mx/goods/10425.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10426": {
+      "url": "/assets/mx/goods/10426.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10427": {
+      "url": "/assets/mx/goods/10427.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10428": {
+      "url": "/assets/mx/goods/10428.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10429": {
+      "url": "/assets/mx/goods/10429.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10430": {
+      "url": "/assets/mx/goods/10430.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10431": {
+      "url": "/assets/mx/goods/10431.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10432": {
+      "url": "/assets/mx/goods/10432.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10433": {
+      "url": "/assets/mx/goods/10433.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10434": {
+      "url": "/assets/mx/goods/10434.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10435": {
+      "url": "/assets/mx/goods/10435.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10436": {
+      "url": "/assets/mx/goods/10436.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10437": {
+      "url": "/assets/mx/goods/10437.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10438": {
+      "url": "/assets/mx/goods/10438.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10439": {
+      "url": "/assets/mx/goods/10439.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10440": {
+      "url": "/assets/mx/goods/10440.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10441": {
+      "url": "/assets/mx/goods/10441.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10442": {
+      "url": "/assets/mx/goods/10442.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10443": {
+      "url": "/assets/mx/goods/10443.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10444": {
+      "url": "/assets/mx/goods/10444.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10445": {
+      "url": "/assets/mx/goods/10445.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10446": {
+      "url": "/assets/mx/goods/10446.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10447": {
+      "url": "/assets/mx/goods/10447.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10448": {
+      "url": "/assets/mx/goods/10448.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10449": {
+      "url": "/assets/mx/goods/10449.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10450": {
+      "url": "/assets/mx/goods/10450.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10451": {
+      "url": "/assets/mx/goods/10451.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10452": {
+      "url": "/assets/mx/goods/10452.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10453": {
+      "url": "/assets/mx/goods/10453.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10454": {
+      "url": "/assets/mx/goods/10454.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10455": {
+      "url": "/assets/mx/goods/10455.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10456": {
+      "url": "/assets/mx/goods/10456.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10457": {
+      "url": "/assets/mx/goods/10457.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10458": {
+      "url": "/assets/mx/goods/10458.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10459": {
+      "url": "/assets/mx/goods/10459.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10460": {
+      "url": "/assets/mx/goods/10460.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10461": {
+      "url": "/assets/mx/goods/10461.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10462": {
+      "url": "/assets/mx/goods/10462.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10463": {
+      "url": "/assets/mx/goods/10463.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10464": {
+      "url": "/assets/mx/goods/10464.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10465": {
+      "url": "/assets/mx/goods/10465.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10466": {
+      "url": "/assets/mx/goods/10466.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10467": {
+      "url": "/assets/mx/goods/10467.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10468": {
+      "url": "/assets/mx/goods/10468.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10469": {
+      "url": "/assets/mx/goods/10469.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10470": {
+      "url": "/assets/mx/goods/10470.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10471": {
+      "url": "/assets/mx/goods/10471.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10472": {
+      "url": "/assets/mx/goods/10472.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10473": {
+      "url": "/assets/mx/goods/10473.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10474": {
+      "url": "/assets/mx/goods/10474.webp",
+      "cat": "tech",
+      "source": "local_pool"
+    },
+    "10475": {
+      "url": "/assets/mx/goods/10475.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10476": {
+      "url": "/assets/mx/goods/10476.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10477": {
+      "url": "/assets/mx/goods/10477.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10478": {
+      "url": "/assets/mx/goods/10478.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10479": {
+      "url": "/assets/mx/goods/10479.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10480": {
+      "url": "/assets/mx/goods/10480.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10481": {
+      "url": "/assets/mx/goods/10481.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10482": {
+      "url": "/assets/mx/goods/10482.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10483": {
+      "url": "/assets/mx/goods/10483.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10484": {
+      "url": "/assets/mx/goods/10484.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10485": {
+      "url": "/assets/mx/goods/10485.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10486": {
+      "url": "/assets/mx/goods/10486.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10487": {
+      "url": "/assets/mx/goods/10487.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10488": {
+      "url": "/assets/mx/goods/10488.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10489": {
+      "url": "/assets/mx/goods/10489.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10490": {
+      "url": "/assets/mx/goods/10490.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10491": {
+      "url": "/assets/mx/goods/10491.webp",
+      "cat": "big",
+      "source": "local_pool"
+    },
+    "10492": {
+      "url": "/assets/mx/goods/10492.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10493": {
+      "url": "/assets/mx/goods/10493.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10494": {
+      "url": "/assets/mx/goods/10494.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10495": {
+      "url": "/assets/mx/goods/10495.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10496": {
+      "url": "/assets/mx/goods/10496.webp",
+      "cat": "digital",
+      "source": "local_pool"
+    },
+    "10497": {
+      "url": "/assets/mx/goods/10497.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10498": {
+      "url": "/assets/mx/goods/10498.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    },
+    "10499": {
+      "url": "/assets/mx/goods/10499.webp",
+      "cat": "cultural",
+      "source": "local_pool"
+    }
+  },
+  "boxes": {
+    "8001": "/assets/mx/box/8001.svg",
+    "8002": "/assets/mx/box/8002.svg",
+    "8003": "/assets/mx/box/8003.svg",
+    "8004": "/assets/mx/box/8004.svg",
+    "8005": "/assets/mx/box/8005.svg",
+    "8006": "/assets/mx/box/8006.svg",
+    "8007": "/assets/mx/box/8007.svg",
+    "8008": "/assets/mx/box/8008.svg",
+    "8009": "/assets/mx/box/8009.svg",
+    "8010": "/assets/mx/box/8010.svg",
+    "8011": "/assets/mx/box/8011.svg",
+    "8012": "/assets/mx/box/8012.svg"
+  },
+  "banners": [
+    "/assets/mx/banner/banner-1.svg",
+    "/assets/mx/banner/banner-2.svg",
+    "/assets/mx/banner/banner-3.svg"
+  ],
+  "cat_digital": "/assets/mx/cat/digital.svg",
+  "cat_tech": "/assets/mx/cat/tech.svg",
+  "cat_big": "/assets/mx/cat/big.svg",
+  "cat_cultural": "/assets/mx/cat/cultural.svg",
+  "cat_cash": "/assets/mx/cat/cash.svg",
+  "cat_box": "/assets/mx/cat/box.svg"
+}

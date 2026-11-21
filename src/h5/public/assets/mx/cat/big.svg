@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#f59e0b"/>
+  <rect x="96" y="150" width="320" height="240" rx="18" fill="rgba(255,255,255,0.18)"/>
+  <rect x="96" y="150" width="320" height="52" rx="14" fill="rgba(255,255,255,0.3)"/>
+  <rect x="236" y="120" width="40" height="200" rx="10" fill="rgba(255,255,255,0.55)" transform="rotate(8 256 240)"/>
+  <circle cx="256" cy="392" r="22" fill="rgba(255,255,255,0.7)"/>
+  <text x="50%" y="480" fill="#fff" font-family="sans-serif" font-weight="800" font-size="34" text-anchor="middle">Premio Mayor</text>
+</svg>
