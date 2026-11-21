@@ -38,4 +38,31 @@ router.get('/api/battle/:id', authMiddleware, (req, res) => {
   return res.json({ code: 200, msg: 'success', data: state });
 });
 
+// ==================== PVP 拆红包（任务卡 K09 / M19#7）====================
+const pvp = require('../services/fair/pvp');
+
+router.post('/api/battle/pvp/create', authMiddleware, (req, res) => {
+  try {
+    const db = getDB();
+    const r = pvp.createRoom(db, req.user.id, Number((req.body || {}).box_id) || 8009);
+    return res.json({ code: 200, msg: 'success', data: r });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    console.error('[pvp/create]', e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
+router.post('/api/battle/pvp/join', authMiddleware, (req, res) => {
+  try {
+    const db = getDB();
+    const r = pvp.joinRoom(db, req.user.id, String((req.body || {}).room_id || ''));
+    return res.json({ code: 200, msg: 'success', data: r });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    console.error('[pvp/join]', e.message);
+    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+  }
+});
+
 module.exports = router;
