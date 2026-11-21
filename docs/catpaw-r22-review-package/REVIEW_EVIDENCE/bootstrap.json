@@ -1,0 +1,16 @@
+{
+  "run_id": "codex-r22-20261111T032415Z",
+  "source": "E:\\逆向\\1\\docs\\evidence\\r15-20261110T135852Z-163407\\runtime.db",
+  "source_sha256_before": "e7ffd6235d77283078a82d8024fa46d0670b578d0d5a89cb26ebd33e6af05ec7",
+  "source_sha256_after_backup": "e7ffd6235d77283078a82d8024fa46d0670b578d0d5a89cb26ebd33e6af05ec7",
+  "destination": "E:\\逆向\\1\\docs\\evidence\\codex-r22-20261111T032415Z\\runtime.db",
+  "destination_sha256_initial": "558a64d5a04e9715c9bd2ee869465286d619bbddd2b6e111a425027e41cc9a12",
+  "consistent_backup": true,
+  "profile": "codex_r22",
+  "ports": {
+    "api": 4250,
+    "h5": 6323,
+    "admin": 6324
+  },
+  "integrity": "ok"
+}

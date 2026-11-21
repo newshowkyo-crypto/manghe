@@ -1,0 +1,444 @@
+/**
+ * 主题切换样式
+ * 支持亮色/暗色模式切换，保持与Vant组件兼容
+ */
+
+/* ========== 主题切换过渡 ========== */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 页面容器过渡 */
+.page {
+  transition: background-color 0.3s ease;
+}
+
+/* 卡片过渡 */
+.card {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* 文字过渡 */
+.text-primary,
+.text-secondary,
+.text-placeholder {
+  transition: color 0.3s ease;
+}
+
+/* ========== 暗色模式下的Vant组件适配 ========== */
+[data-theme='dark'] .van-nav-bar {
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-nav-bar__title,
+[data-theme='dark'] .van-nav-bar .van-icon {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-tabbar {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-tabbar-item {
+  color: var(--text-secondary);
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-tabbar-item--active {
+  color: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-cell {
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-cell::after {
+  border-color: var(--border-color);
+}
+
+[data-theme='dark'] .van-cell__title,
+[data-theme='dark'] .van-cell__value {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-cell__label {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .van-field__control {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-field__placeholder {
+  color: var(--text-placeholder);
+}
+
+[data-theme='dark'] .van-button {
+  border-color: var(--border-color-strong);
+}
+
+[data-theme='dark'] .van-button--default {
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-button--primary {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fff;
+}
+
+[data-theme='dark'] .van-popup {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-popup--round {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-toast {
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+}
+
+[data-theme='dark'] .van-dialog {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-dialog__title {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-dialog__message {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .van-action-sheet {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-action-sheet__item {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-action-sheet__cancel {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-picker {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-picker__mask {
+  background-image: linear-gradient(180deg, rgba(30, 32, 52, 0.9), rgba(30, 32, 52, 0.4)), linear-gradient(0deg, rgba(30, 32, 52, 0.9), rgba(30, 32, 52, 0.4));
+}
+
+[data-theme='dark'] .van-picker-column__item {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .van-picker-column__item--selected {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-search {
+  background: var(--bg-page);
+}
+
+[data-theme='dark'] .van-search__content {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-search__input {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-search__placeholder {
+  color: var(--text-placeholder);
+}
+
+[data-theme='dark'] .van-tag {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .van-tag--primary {
+  background: var(--brand-primary-light);
+  color: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-tag--success {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+[data-theme='dark'] .van-tag--danger {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+[data-theme='dark'] .van-tag--warning {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+[data-theme='dark'] .van-tag--info {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--info);
+}
+
+[data-theme='dark'] .van-empty__description {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .van-loading {
+  color: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-skeleton__row,
+[data-theme='dark'] .van-skeleton__title {
+  background: var(--bg-muted);
+}
+
+[data-theme='dark'] .van-sticky {
+  background: var(--bg-page);
+}
+
+[data-theme='dark'] .van-list__loading,
+[data-theme='dark'] .van-list__finished-text,
+[data-theme='dark'] .van-list__error-text {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .van-pull-refresh__track {
+  background: var(--bg-page);
+}
+
+[data-theme='dark'] .van-pull-refresh__head {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .van-swipe-indicator {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='dark'] .van-swipe-indicator--active {
+  background: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-checkbox__icon {
+  border-color: var(--border-color-strong);
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-checkbox__icon--checked {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-checkbox__label {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-radio__icon {
+  border-color: var(--border-color-strong);
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-radio__icon--checked {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-radio__label {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-switch {
+  background: var(--bg-muted);
+}
+
+[data-theme='dark'] .van-switch--on {
+  background: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-slider {
+  background: var(--bg-muted);
+}
+
+[data-theme='dark'] .van-slider__button {
+  background: var(--bg-card-solid);
+  border: 2rpx solid var(--brand-primary);
+}
+
+[data-theme='dark'] .van-slider__button-wrapper::after {
+  background: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-progress {
+  background: var(--bg-muted);
+}
+
+[data-theme='dark'] .van-progress__portion {
+  background: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-circle__text {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-collapse-item__title {
+  color: var(--text-primary);
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-collapse-item__content {
+  color: var(--text-secondary);
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-collapse-item::after {
+  border-color: var(--border-color);
+}
+
+[data-theme='dark'] .van-dropdown-menu {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-dropdown-menu__title {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-dropdown-item {
+  background: var(--bg-card-solid);
+}
+
+[data-theme='dark'] .van-dropdown-item__option {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .van-dropdown-item__option--active {
+  color: var(--brand-primary);
+}
+
+[data-theme='dark'] .van-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+[data-theme='dark'] .van-overflow-hidden {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* ========== 暗色模式下的自定义组件适配 ========== */
+[data-theme='dark'] .skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-muted) 37%, var(--bg-subtle) 63%);
+  background-size: 200% 100%;
+}
+
+[data-theme='dark'] .divider {
+  background: var(--divider);
+}
+
+[data-theme='dark'] .section-title {
+  color: var(--text-primary);
+}
+
+[data-theme='dark'] .price {
+  color: var(--brand-primary);
+}
+
+/* ========== 主题切换按钮样式 ========== */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
+.theme-toggle-icon {
+  font-size: 32rpx;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+/* ========== 主题切换动画 ========== */
+@keyframes themeFadeIn {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+.theme-fade-in {
+  animation: themeFadeIn 0.3s ease;
+}
+
+/* ========== 系统暗色模式自动检测 ========== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-page: #1a1a2e;
+    --bg-card: #16213e;
+    --bg-card-solid: #16213e;
+    --bg-muted: #0f3460;
+    --bg-subtle: #0f3460;
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0a0;
+    --text-placeholder: #666666;
+    --border-color: #2a2a4a;
+    --border-color-strong: #3a3a5a;
+    --divider: #2a2a4a;
+  }
+}
+
+/* ========== 系统主题检测提示 ========== */
+.system-theme-hint {
+  position: fixed;
+  bottom: 200rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16rpx 32rpx;
+  background: var(--bg-card-solid);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-float);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  z-index: var(--z-toast);
+  animation: fadeIn 0.3s ease;
+}
+
+/* ========== 主题加载占位 ========== */
+.theme-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-page);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--border-color);
+  border-top-color: var(--brand-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}

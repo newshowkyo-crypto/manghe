@@ -1,0 +1,13 @@
+{
+  "total": 49,
+  "counts": {
+    "SELF_TEST_PASS": 45,
+    "CODEX_ONLY": 1,
+    "DEPENDENCY_REVIEW": 3
+  },
+  "local_parent_count": 45,
+  "unclosed_local_parents": [],
+  "pending_local_children": 0,
+  "public_comparison_pending": [],
+  "scope": "Structure/evidence references only; not a product test or independent approval"
+}

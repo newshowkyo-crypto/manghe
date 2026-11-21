@@ -1,0 +1,482 @@
+{
+  "generated_at": "2026-11-09T09:59:24.728Z",
+  "total_pages": 67,
+  "mapped": 67,
+  "unmapped": 0,
+  "mappings": [
+    {
+      "id": "H5-001",
+      "name": "home__boxDetails__index",
+      "originalPath": "/pages/home/boxDetails/index",
+      "mappedRoute": "/pages/home/boxDetails/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-002",
+      "name": "home__boxList__index",
+      "originalPath": "/pages/home/boxList/index",
+      "mappedRoute": "/pages/home/boxList/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-003",
+      "name": "home__codeBonus__index",
+      "originalPath": "/pages/home/codeBonus/index",
+      "mappedRoute": "/pages/home/codeBonus/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-004",
+      "name": "home__dailyBenefits__index",
+      "originalPath": "/pages/home/dailyBenefits/index",
+      "mappedRoute": "/pages/home/dailyBenefits/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-005",
+      "name": "home__ddp__index",
+      "originalPath": "/pages/home/ddp/index",
+      "mappedRoute": "/pages/home/ddp/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-006",
+      "name": "home__ddp__peizeList",
+      "originalPath": "/pages/home/ddp/peizeList",
+      "mappedRoute": "/pages/home/ddp/peizeList",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-007",
+      "name": "home__hotBox__index",
+      "originalPath": "/pages/home/hotBox/index",
+      "mappedRoute": "/pages/home/hotBox/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-008",
+      "name": "home__lord__index",
+      "originalPath": "/pages/home/lord/index",
+      "mappedRoute": "/pages/home/lord/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-009",
+      "name": "home__luckyBag__index",
+      "originalPath": "/pages/home/luckyBag/index",
+      "mappedRoute": "/pages/home/luckyBag/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-010",
+      "name": "home__newsContent__index",
+      "originalPath": "/pages/home/newsContent/index",
+      "mappedRoute": "/pages/home/newsContent/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-011",
+      "name": "home__openBox__index",
+      "originalPath": "/pages/home/openBox/index",
+      "mappedRoute": "/pages/home/openBox/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-012",
+      "name": "home__pt__details",
+      "originalPath": "/pages/home/pt/details",
+      "mappedRoute": "/pages/home/pt/details",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-013",
+      "name": "home__pt__index",
+      "originalPath": "/pages/home/pt/index",
+      "mappedRoute": "/pages/home/pt/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-014",
+      "name": "home__pt__ranking",
+      "originalPath": "/pages/home/pt/ranking",
+      "mappedRoute": "/pages/home/pt/ranking",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-015",
+      "name": "home__ranking__index",
+      "originalPath": "/pages/home/ranking/index",
+      "mappedRoute": "/pages/home/ranking/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-016",
+      "name": "home__ring__index",
+      "originalPath": "/pages/home/ring/index",
+      "mappedRoute": "/pages/home/ring/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-017",
+      "name": "home__webView__index",
+      "originalPath": "/pages/home/webView/index",
+      "mappedRoute": "/pages/home/webView/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-018",
+      "name": "home__weekLimit__index",
+      "originalPath": "/pages/home/weekLimit/index",
+      "mappedRoute": "/pages/home/weekLimit/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-019",
+      "name": "home__welfarePool__index",
+      "originalPath": "/pages/home/welfarePool/index",
+      "mappedRoute": "/pages/home/welfarePool/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-020",
+      "name": "home__welfarePool__welfarePoolDetail",
+      "originalPath": "/pages/home/welfarePool/welfarePoolDetail",
+      "mappedRoute": "/pages/home/welfarePool/welfarePoolDetail",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-021",
+      "name": "home__yfs__changeBox",
+      "originalPath": "/pages/home/yfs/changeBox",
+      "mappedRoute": "/pages/home/yfs/changeBox",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-022",
+      "name": "home__yfs__index",
+      "originalPath": "/pages/home/yfs/index",
+      "mappedRoute": "/pages/home/yfs/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-023",
+      "name": "login",
+      "originalPath": "/pages/login",
+      "mappedRoute": "/pages/login",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-024",
+      "name": "my__address__form",
+      "originalPath": "/pages/my/address/form",
+      "mappedRoute": "/pages/my/address/form",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-025",
+      "name": "my__address__index",
+      "originalPath": "/pages/my/address/index",
+      "mappedRoute": "/pages/my/address/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-026",
+      "name": "my__agreement__index",
+      "originalPath": "/pages/my/agreement/index",
+      "mappedRoute": "/pages/my/agreement/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-027",
+      "name": "my__balance__index",
+      "originalPath": "/pages/my/balance/index",
+      "mappedRoute": "/pages/my/balance/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-028",
+      "name": "my__certification__index",
+      "originalPath": "/pages/my/certification/index",
+      "mappedRoute": "/pages/my/certification/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-029",
+      "name": "my__complaint__detail",
+      "originalPath": "/pages/my/complaint/detail",
+      "mappedRoute": "/pages/my/complaint/detail",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-030",
+      "name": "my__complaint__index",
+      "originalPath": "/pages/my/complaint/index",
+      "mappedRoute": "/pages/my/complaint/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-031",
+      "name": "my__complaint__policy",
+      "originalPath": "/pages/my/complaint/policy",
+      "mappedRoute": "/pages/my/complaint/policy",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-032",
+      "name": "my__complaint__submit",
+      "originalPath": "/pages/my/complaint/submit",
+      "mappedRoute": "/pages/my/complaint/submit",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-033",
+      "name": "my__coupon__index",
+      "originalPath": "/pages/my/coupon/index",
+      "mappedRoute": "/pages/my/coupon/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-034",
+      "name": "my__gift__index",
+      "originalPath": "/pages/my/gift/index",
+      "mappedRoute": "/pages/my/gift/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-035",
+      "name": "my__invite__balance",
+      "originalPath": "/pages/my/invite/balance",
+      "mappedRoute": "/pages/my/invite/balance",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-036",
+      "name": "my__invite__index",
+      "originalPath": "/pages/my/invite/index",
+      "mappedRoute": "/pages/my/invite/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-037",
+      "name": "my__invite__record",
+      "originalPath": "/pages/my/invite/record",
+      "mappedRoute": "/pages/my/invite/record",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-038",
+      "name": "my__invite__withdraw",
+      "originalPath": "/pages/my/invite/withdraw",
+      "mappedRoute": "/pages/my/invite/withdraw",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-039",
+      "name": "my__login",
+      "originalPath": "/pages/my/login",
+      "mappedRoute": "/pages/my/login",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-040",
+      "name": "my__myOrder__index",
+      "originalPath": "/pages/my/myOrder/index",
+      "mappedRoute": "/pages/my/myOrder/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-041",
+      "name": "my__orderDetails__index",
+      "originalPath": "/pages/my/orderDetails/index",
+      "mappedRoute": "/pages/my/orderDetails/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-042",
+      "name": "my__points__index",
+      "originalPath": "/pages/my/points/index",
+      "mappedRoute": "/pages/my/points/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-043",
+      "name": "my__privacy__index",
+      "originalPath": "/pages/my/privacy/index",
+      "mappedRoute": "/pages/my/privacy/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-044",
+      "name": "my__setUp__index",
+      "originalPath": "/pages/my/setUp/index",
+      "mappedRoute": "/pages/my/setUp/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-045",
+      "name": "my__signIn__index",
+      "originalPath": "/pages/my/signIn/index",
+      "mappedRoute": "/pages/my/signIn/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-046",
+      "name": "my__team__index",
+      "originalPath": "/pages/my/team/index",
+      "mappedRoute": "/pages/my/team/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-047",
+      "name": "my__userInfo__index",
+      "originalPath": "/pages/my/userInfo/index",
+      "mappedRoute": "/pages/my/userInfo/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-048",
+      "name": "my__vip__index",
+      "originalPath": "/pages/my/vip/index",
+      "mappedRoute": "/pages/my/vip/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-049",
+      "name": "my__vip__pointsGoodsInfo",
+      "originalPath": "/pages/my/vip/pointsGoodsInfo",
+      "mappedRoute": "/pages/my/vip/pointsGoodsInfo",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-050",
+      "name": "my__vip__pointsMall",
+      "originalPath": "/pages/my/vip/pointsMall",
+      "mappedRoute": "/pages/my/vip/pointsMall",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-051",
+      "name": "my__xyb__index",
+      "originalPath": "/pages/my/xyb/index",
+      "mappedRoute": "/pages/my/xyb/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-052",
+      "name": "payment__result",
+      "originalPath": "/pages/payment/result",
+      "mappedRoute": "/pages/payment/result",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-053",
+      "name": "shop__advanced",
+      "originalPath": "/pages/shop/advanced",
+      "mappedRoute": "/pages/shop/advanced",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-054",
+      "name": "shop__classGoodsList",
+      "originalPath": "/pages/shop/classGoodsList",
+      "mappedRoute": "/pages/shop/classGoodsList",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-055",
+      "name": "shop__confirmOrder",
+      "originalPath": "/pages/shop/confirmOrder",
+      "mappedRoute": "/pages/shop/confirmOrder",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-056",
+      "name": "shop__goodsDetails",
+      "originalPath": "/pages/shop/goodsDetails",
+      "mappedRoute": "/pages/shop/goodsDetails",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-057",
+      "name": "shop__paySuccess",
+      "originalPath": "/pages/shop/paySuccess",
+      "mappedRoute": "/pages/shop/paySuccess",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-058",
+      "name": "tabbar__home",
+      "originalPath": "/pages/tabbar/home",
+      "mappedRoute": "/pages/tabbar/home",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-059",
+      "name": "tabbar__my",
+      "originalPath": "/pages/tabbar/my",
+      "mappedRoute": "/pages/tabbar/my",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-060",
+      "name": "tabbar__shop",
+      "originalPath": "/pages/tabbar/shop",
+      "mappedRoute": "/pages/tabbar/shop",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-061",
+      "name": "tabbar__warehouse__index",
+      "originalPath": "/pages/tabbar/warehouse/index",
+      "mappedRoute": "/pages/tabbar/warehouse/index",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-062",
+      "name": "tabbar__welfare",
+      "originalPath": "/pages/tabbar/welfare",
+      "mappedRoute": "/pages/tabbar/welfare",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-063",
+      "name": "warehouse__pickOrder",
+      "originalPath": "/pages/warehouse/pickOrder",
+      "mappedRoute": "/pages/warehouse/pickOrder",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-064",
+      "name": "warehouse__transferLog",
+      "originalPath": "/pages/warehouse/transferLog",
+      "mappedRoute": "/pages/warehouse/transferLog",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-065",
+      "name": "welfare__chooseGift",
+      "originalPath": "/pages/welfare/chooseGift",
+      "mappedRoute": "/pages/welfare/chooseGift",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-066",
+      "name": "welfare__createRoom",
+      "originalPath": "/pages/welfare/createRoom",
+      "mappedRoute": "/pages/welfare/createRoom",
+      "matchType": "direct"
+    },
+    {
+      "id": "H5-067",
+      "name": "welfare__details",
+      "originalPath": "/pages/welfare/details",
+      "mappedRoute": "/pages/welfare/details",
+      "matchType": "direct"
+    }
+  ],
+  "unmapped_pages": [],
+  "route_count": 120,
+  "view_count": 86,
+  "component_count": 87,
+  "missing_components": []
+}

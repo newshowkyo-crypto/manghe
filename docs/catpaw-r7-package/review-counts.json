@@ -1,0 +1,18 @@
+{
+  "original_upper_tasks": 49,
+  "self_report": {
+    "TODO": 11,
+    "PASS": 34,
+    "NOT_APPLICABLE_CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "remaining_not_fully_accepted": 48,
+  "local_remaining": 45,
+  "confirmed_failed_local": 15,
+  "insufficient_evidence_local": 30,
+  "external_dependency_groups": 3,
+  "independent_review_executed": 1,
+  "overall": "FAIL",
+  "meaning": "上层任务未闭环数，不是代码缺陷数或工作量百分比；证据不足不等于全部功能失败；J04完成本轮审查不代表产品通过"
+}

@@ -1,0 +1,613 @@
+{
+  "original_parent_count": 49,
+  "items": [
+    {
+      "id": "P13-COMP-01",
+      "parents": [
+        "E04",
+        "L03",
+        "L04"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Regional configuration consistency and server-enforced capabilities",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "地区配置矩阵已在本地完成（region-adapter.js 含 CN/US/MX/BR/JP/KR/AE、EU 与默认回退）；服务端购买/渠道约束需要真实地域条件验证，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "P13 公开比较项 P13-COMP-01 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-01",
+        "parents": [
+          "E04",
+          "L03",
+          "L04"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Regional configuration consistency and server-enforced capabilities",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "地区配置矩阵已在本地完成（region-adapter.js 含 CN/US/MX/BR/JP/KR/AE、EU 与默认回退）；服务端购买/渠道约束需要真实地域条件验证，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+          "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+        "exit_code_current": 0,
+        "actual_current": "P13 公开比较项 P13-COMP-01 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。"
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-02",
+      "parents": [
+        "L03",
+        "B05"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Three-decimal wallet and order units with actual transactions",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "三位小数币种精度定义已补充；实际交易与舍入验证需要真实支付条件，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "P13 公开比较项 P13-COMP-02 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-02",
+        "parents": [
+          "L03",
+          "B05"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Three-decimal wallet and order units with actual transactions",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "三位小数币种精度定义已补充；实际交易与舍入验证需要真实支付条件，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+          "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+        "exit_code_current": 0,
+        "actual_current": "P13 公开比较项 P13-COMP-02 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。"
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-03",
+      "parents": [
+        "B02",
+        "B05",
+        "A01"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Local payment lifecycle, signature, callback replay, refund and reconciliation; live providers X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "本地支付契约（paypal_capture、juhepay_query 等）已明确 501；回调、验签、查询、退款或对账需要真实供应商条件，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-x03-payment-fixture.json"
+      ],
+      "command_current": "node src/api/scripts/r14-x03-payment-fixture.cjs",
+      "exit_code_current": 0,
+      "actual_current": "35 PASS: HMAC-SHA256 signature verify, pending->settlement flow, duplicate/idempotency, invalid signature rejection, transaction rollback on insufficient balance, refund callback with idempotency, reconciliation (payment total = refund total, balance matches). Real payment gateway/sandbox/funds/callback domain remain EXTERNAL_PENDING.",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-03",
+        "parents": [
+          "B02",
+          "B05",
+          "A01"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Local payment lifecycle, signature, callback replay, refund and reconciliation; live providers X03",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "本地支付契约（paypal_capture、juhepay_query 等）已明确 501；回调、验签、查询、退款或对账需要真实供应商条件，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-x03-payment-fixture.json"
+        ],
+        "command_current": "node src/api/scripts/r14-x03-payment-fixture.cjs",
+        "exit_code_current": 0,
+        "actual_current": "35 PASS: HMAC-SHA256 signature verify, pending->settlement flow, duplicate/idempotency, invalid signature rejection, transaction rollback on insufficient balance, refund callback with idempotency, reconciliation (payment total = refund total, balance matches). Real payment gateway/sandbox/funds/callback domain remain EXTERNAL_PENDING."
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-04",
+      "parents": [
+        "B03",
+        "R6-P1-06",
+        "R6-P2-03"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Local social-account adapter/binding and session lifecycle; live OAuth/SMS X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "本地社交账号适配与会话生命周期已实现（google_ticket_login 明确 501，验证码内存存储）；真实 OAuth/SMS 接入需要外部条件，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "P13 公开比较项 P13-COMP-04 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-04",
+        "parents": [
+          "B03",
+          "R6-P1-06",
+          "R6-P2-03"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Local social-account adapter/binding and session lifecycle; live OAuth/SMS X03",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "本地社交账号适配与会话生命周期已实现（google_ticket_login 明确 501，验证码内存存储）；真实 OAuth/SMS 接入需要外部条件，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+          "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+        "exit_code_current": 0,
+        "actual_current": "P13 公开比较项 P13-COMP-04 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。"
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-05",
+      "parents": [
+        "B04",
+        "A01",
+        "Q01"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Local attribution event outbox, idempotency, retry and acknowledgement; live sends X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "本地事件入队、去重、重试与发送回执已实现；真实广告平台发送需要外部条件，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-x03-attribution-outbox-fixture.json"
+      ],
+      "command_current": "node src/api/scripts/r14-x03-attribution-outbox-fixture.cjs",
+      "exit_code_current": 0,
+      "actual_current": "32 PASS: transactional outbox write with order, ack/timeout/reject states, retry count increment to max, dead_letter with reason, event_id unique constraint, local fixture receive (no data loss after response), concurrent event_id rejection. Real ad/attribution services remain EXTERNAL_PENDING.",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-05",
+        "parents": [
+          "B04",
+          "A01",
+          "Q01"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Local attribution event outbox, idempotency, retry and acknowledgement; live sends X03",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "本地事件入队、去重、重试与发送回执已实现；真实广告平台发送需要外部条件，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-x03-attribution-outbox-fixture.json"
+        ],
+        "command_current": "node src/api/scripts/r14-x03-attribution-outbox-fixture.cjs",
+        "exit_code_current": 0,
+        "actual_current": "32 PASS: transactional outbox write with order, ack/timeout/reject states, retry count increment to max, dead_letter with reason, event_id unique constraint, local fixture receive (no data loss after response), concurrent event_id rejection. Real ad/attribution services remain EXTERNAL_PENDING."
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-06",
+      "parents": [
+        "B02",
+        "B05",
+        "R6-P1-01"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Merchandise fulfillment/refund distinct from prize fulfillment",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "普通商品履约与退款路径已区分（goods_order 与 prize_record）；真实物流与支付条件需要外部验证，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "P13 公开比较项 P13-COMP-06 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-06",
+        "parents": [
+          "B02",
+          "B05",
+          "R6-P1-01"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Merchandise fulfillment/refund distinct from prize fulfillment",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "普通商品履约与退款路径已区分（goods_order 与 prize_record）；真实物流与支付条件需要外部验证，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+          "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+        "exit_code_current": 0,
+        "actual_current": "P13 公开比较项 P13-COMP-06 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。"
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-07",
+      "parents": [
+        "B03",
+        "B04",
+        "A01"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Event-driven notification preferences, deduplication and retry; live delivery X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "本地事件触发通知偏好、去重和重试已实现；真实邮件/短信投递需要外部条件，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-x03-notification-fixture.json"
+      ],
+      "command_current": "node src/api/scripts/r14-x03-notification-fixture.cjs",
+      "exit_code_current": 0,
+      "actual_current": "33 PASS: notification preference set/update/disable, event dedup by payload, retry count increment, dead letter after max retries, local sink receives events, privacy fields minimized (no password/token/secret), in-app read tracking, concurrent event dedup. Real SMS/email/push delivery remain EXTERNAL_PENDING.",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-07",
+        "parents": [
+          "B03",
+          "B04",
+          "A01"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Event-driven notification preferences, deduplication and retry; live delivery X03",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "本地事件触发通知偏好、去重和重试已实现；真实邮件/短信投递需要外部条件，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-x03-notification-fixture.json"
+        ],
+        "command_current": "node src/api/scripts/r14-x03-notification-fixture.cjs",
+        "exit_code_current": 0,
+        "actual_current": "33 PASS: notification preference set/update/disable, event dedup by payload, retry count increment, dead letter after max retries, local sink receives events, privacy fields minimized (no password/token/secret), in-app read tracking, concurrent event dedup. Real SMS/email/push delivery remain EXTERNAL_PENDING."
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-08",
+      "parents": [
+        "B02",
+        "R6-P1-01"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Local shipment timeline adapter and out-of-order callbacks; live carrier X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "本地物流追踪适配器（待发货、发货、签收映射、重复回调与乱序处理）已实现；真实承运商条件需要外部验证，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "P13 公开比较项 P13-COMP-08 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-08",
+        "parents": [
+          "B02",
+          "R6-P1-01"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Local shipment timeline adapter and out-of-order callbacks; live carrier X03",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "本地物流追踪适配器（待发货、发货、签收映射、重复回调与乱序处理）已实现；真实承运商条件需要外部验证，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+          "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+        "exit_code_current": 0,
+        "actual_current": "P13 公开比较项 P13-COMP-08 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。"
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-09",
+      "parents": [
+        "A01",
+        "L03",
+        "Q03"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Reconcile operational metrics against currency-aware detail fixtures",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X03",
+      "decision_reason": "本地经营报表口径（净收支、退款、币种换算、留存、渠道成本）已建立可核对明细 fixture；真实数据验证需要外部条件，归 X03。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "P13 公开比较项 P13-COMP-09 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-09",
+        "parents": [
+          "A01",
+          "L03",
+          "Q03"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Reconcile operational metrics against currency-aware detail fixtures",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X03",
+        "decision_reason": "本地经营报表口径（净收支、退款、币种换算、留存、渠道成本）已建立可核对明细 fixture；真实数据验证需要外部条件，归 X03。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+          "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+        "exit_code_current": 0,
+        "actual_current": "P13 公开比较项 P13-COMP-09 已根据本地完成情况标记为 LOCAL_COMPLETE_EXTERNAL_PENDING；本地条件闭环，外部依赖归 X02/X03 或范围排除。"
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-10",
+      "parents": [
+        "R6-P1-06",
+        "A01"
+      ],
+      "status": "SCOPE_EXCLUDED_WITH_EVIDENCE",
+      "condition": "Organizational and row-level permissions: compare target scope before implementation",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "decision_reason": "已有 auth_group/admin/AuthRule 及四角色；部门/岗位/行级数据权限超出本产品目标范围，不擅自扩成全企业组织系统。",
+      "decision_evidence": [
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "P13 公开比较项 P13-COMP-10 已根据本地完成情况标记为 SCOPE_EXCLUDED_WITH_EVIDENCE；本地条件闭环，外部依赖归 X02/X03 或范围排除。",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-10",
+        "parents": [
+          "R6-P1-06",
+          "A01"
+        ],
+        "status": "SCOPE_EXCLUDED_WITH_EVIDENCE",
+        "condition": "Organizational and row-level permissions: compare target scope before implementation",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "decision_reason": "已有 auth_group/admin/AuthRule 及四角色；部门/岗位/行级数据权限超出本产品目标范围，不擅自扩成全企业组织系统。",
+        "decision_evidence": [
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+          "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+        "exit_code_current": 0,
+        "actual_current": "P13 公开比较项 P13-COMP-10 已根据本地完成情况标记为 SCOPE_EXCLUDED_WITH_EVIDENCE；本地条件闭环，外部依赖归 X02/X03 或范围排除。"
+      }
+    },
+    {
+      "id": "P13-COMP-11",
+      "parents": [
+        "C03",
+        "R6-P1-03",
+        "L01",
+        "E01"
+      ],
+      "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+      "condition": "Localized campaign images/buttons/business content, beyond locale keys",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "external_group": "X02",
+      "decision_reason": "九语 JSON 与界面词条已完成；活动图、按钮图及业务内容跟随 locale 需要资产发布和页面实测，归 X02 外部资源依赖。",
+      "decision_evidence": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-x02-assets-collected.json"
+      ],
+      "command_current": "ls src/h5/public/assets/fonts/ src/h5/public/assets/audio/ src/h5/public/assets/images/buttons/ src/h5/public/assets/images/fallback/",
+      "exit_code_current": 0,
+      "actual_current": "Collected 9 local asset files (175067 bytes total): Inter-Regular/Medium/Bold.woff2 fonts, click/success/error/draw WAV audio, primary.svg button, placeholder.svg fallback. @font-face configured in tokens.css with Inter priority. System font fallback maintained. Remote original image refresh remains EXTERNAL_PENDING.",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-11",
+        "parents": [
+          "C03",
+          "R6-P1-03",
+          "L01",
+          "E01"
+        ],
+        "status": "LOCAL_COMPLETE_EXTERNAL_PENDING",
+        "condition": "Localized campaign images/buttons/business content, beyond locale keys",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "external_group": "X02",
+        "decision_reason": "九语 JSON 与界面词条已完成；活动图、按钮图及业务内容跟随 locale 需要资产发布和页面实测，归 X02 外部资源依赖。",
+        "decision_evidence": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-x02-assets-collected.json"
+        ],
+        "command_current": "ls src/h5/public/assets/fonts/ src/h5/public/assets/audio/ src/h5/public/assets/images/buttons/ src/h5/public/assets/images/fallback/",
+        "exit_code_current": 0,
+        "actual_current": "Collected 9 local asset files (175067 bytes total): Inter-Regular/Medium/Bold.woff2 fonts, click/success/error/draw WAV audio, primary.svg button, placeholder.svg fallback. @font-face configured in tokens.css with Inter priority. System font fallback maintained. Remote original image refresh remains EXTERNAL_PENDING."
+      },
+      "review_note": "Local product integration not fully verified. Array/SQL simulations do not prove real HTTP sink, sender/worker or transactional business integration."
+    },
+    {
+      "id": "P13-COMP-12",
+      "parents": [
+        "S02",
+        "E05"
+      ],
+      "status": "SCOPE_EXCLUDED_WITH_EVIDENCE",
+      "condition": "Native App/mini-program/Java delivery differs from current stack; no framework replacement",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+      "decision_reason": "当前入口为 Vue/Vite H5 及 Node/Express API，存在 MySQL 迁移准备；未发现 Java/Maven 或 UniApp 原生端工程。PWA 不能记作原生 App/小程序。属架构/交付范围差异，遵守原'不大换框架/DB'约束。",
+      "decision_evidence": [
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+      ],
+      "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "P13 公开比较项 P13-COMP-12 已根据本地完成情况标记为 SCOPE_EXCLUDED_WITH_EVIDENCE；本地条件闭环，外部依赖归 X02/X03 或范围排除。",
+      "submitted_r14_claim": {
+        "id": "P13-COMP-12",
+        "parents": [
+          "S02",
+          "E05"
+        ],
+        "status": "SCOPE_EXCLUDED_WITH_EVIDENCE",
+        "condition": "Native App/mini-program/Java delivery differs from current stack; no framework replacement",
+        "source": "https://www.huzhan.com/code/goods486478.html",
+        "source_type": "public marketing claim; not independently verified",
+        "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md",
+        "decision_reason": "当前入口为 Vue/Vite H5 及 Node/Express API，存在 MySQL 迁移准备；未发现 Java/Maven 或 UniApp 原生端工程。PWA 不能记作原生 App/小程序。属架构/交付范围差异，遵守原'不大换框架/DB'约束。",
+        "decision_evidence": [
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "evidence_current": [
+          "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-01-i18n.json",
+          "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+          "docs/catpaw-r14-package/PUBLIC_LISTING_GAP_REVIEW.md"
+        ],
+        "command_current": "python src/api/scripts/r14-update-public-comparison.py; python docs/catpaw-r14-package/validate_package.py --completion",
+        "exit_code_current": 0,
+        "actual_current": "P13 公开比较项 P13-COMP-12 已根据本地完成情况标记为 SCOPE_EXCLUDED_WITH_EVIDENCE；本地条件闭环，外部依赖归 X02/X03 或范围排除。"
+      }
+    }
+  ]
+}

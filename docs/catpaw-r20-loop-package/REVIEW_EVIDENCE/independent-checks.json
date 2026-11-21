@@ -1,0 +1,243 @@
+{
+  "run_id": "codex-r19-20261110T121338Z",
+  "scope": "Fresh isolated synthetic HTTP/service tests and current H5 build browser; not all 49-parent acceptance",
+  "passed": 8,
+  "failed": 1,
+  "checks": [
+    {
+      "name": "R16-01 omitted play_type cannot bypass lock",
+      "passed": true,
+      "actual": {
+        "box": 208,
+        "lockCode": 200,
+        "purchaseCode": 409,
+        "walletDelta": 0
+      }
+    },
+    {
+      "name": "R16-02 same request changed batch rejected",
+      "passed": true,
+      "actual": {
+        "first": 200,
+        "sameReplay": 200,
+        "changed": 409
+      }
+    },
+    {
+      "name": "R16-03 tower does not exceed configured maximum through actual HTTP",
+      "passed": true,
+      "actual": {
+        "first": {
+          "box_id": 209,
+          "from_level": 1,
+          "to_level": 2,
+          "result": "up",
+          "consecutive_up": 1,
+          "consecutive_down": 0,
+          "drop_safety_triggered": 0,
+          "hidden_prize_triggered": 0,
+          "reward_type": null,
+          "reward_id": null,
+          "reward_qty": 1,
+          "consecutive_bonus_triggered": false,
+          "rewards": [],
+          "best_level": 2,
+          "challenge_count": 1,
+          "max_level": 2,
+          "at_max_level": true
+        },
+        "second": {
+          "box_id": 209,
+          "from_level": 2,
+          "to_level": 2,
+          "result": "max_reached",
+          "consecutive_up": 0,
+          "consecutive_down": 0,
+          "drop_safety_triggered": 0,
+          "hidden_prize_triggered": 0,
+          "reward_type": null,
+          "reward_id": null,
+          "reward_qty": 1,
+          "consecutive_bonus_triggered": false,
+          "rewards": [],
+          "best_level": 2,
+          "challenge_count": 2,
+          "max_level": 2,
+          "at_max_level": true
+        }
+      }
+    },
+    {
+      "name": "R16-04 empty pool rejects without participation or accumulated value",
+      "passed": true,
+      "actual": {
+        "rejected": {
+          "code": 400
+        },
+        "participation": 0,
+        "current": 0
+      }
+    },
+    {
+      "name": "Pool stocked positive control grants two prizes",
+      "passed": true,
+      "actual": {
+        "rewardCount": 2,
+        "stock": 1
+      }
+    },
+    {
+      "name": "Current H5 pickup displays existing synthetic address",
+      "passed": true,
+      "actual": {
+        "fixtureAddressId": 556,
+        "clicked": true,
+        "bodyText": "提货申请已提交",
+        "events": [
+          {
+            "url": "/api/member/my_address",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/order/get_prize_record",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/order/apply_deliver",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/member/my_address",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/order/get_prize_record",
+            "http": 200,
+            "code": 200
+          }
+        ]
+      }
+    },
+    {
+      "name": "Current H5 pickup reaches actual submission after click",
+      "passed": true,
+      "actual": {
+        "clicked": true,
+        "events": [
+          {
+            "url": "/api/member/my_address",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/order/get_prize_record",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/order/apply_deliver",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/member/my_address",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/order/get_prize_record",
+            "http": 200,
+            "code": 200
+          }
+        ],
+        "note": "No API error alone is insufficient; the real submission must occur."
+      }
+    },
+    {
+      "name": "Current pickup actually reserves selected prize",
+      "passed": true,
+      "actual": {
+        "prizeId": 7789,
+        "status": 2,
+        "finalUrl": "http://127.0.0.1:6123/#/pages/warehouse/index",
+        "bodyText": "提货申请已提交"
+      }
+    },
+    {
+      "name": "Pickup can load owned selected prize outside first20",
+      "passed": false,
+      "actual": {
+        "prizeId": 7769,
+        "body": "提货订单\n\n加载失败\n\n重新加载\n提货申请已提交"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "name": "actual owned service identity",
+      "identity": {
+        "pid": 29140,
+        "run_id": "codex-r19-20261110T121338Z",
+        "profile": "codex_r19",
+        "port": 4050,
+        "db_path": "E:\\逆向\\1\\docs\\evidence\\codex-r19-20261110T121338Z\\runtime.db"
+      }
+    },
+    {
+      "name": "Synthetic address precondition",
+      "http": 200,
+      "code": 200,
+      "dataIsArray": true,
+      "count": 1,
+      "fixtureAddressId": 556
+    },
+    {
+      "name": "Real browser pickup current build",
+      "clicked": true,
+      "bodyText": "提货申请已提交",
+      "events": [
+        {
+          "url": "/api/member/my_address",
+          "http": 200,
+          "code": 200
+        },
+        {
+          "url": "/api/order/get_prize_record",
+          "http": 200,
+          "code": 200
+        },
+        {
+          "url": "/api/order/apply_deliver",
+          "http": 200,
+          "code": 200
+        },
+        {
+          "url": "/api/member/my_address",
+          "http": 200,
+          "code": 200
+        },
+        {
+          "url": "/api/order/get_prize_record",
+          "http": 200,
+          "code": 200
+        }
+      ]
+    }
+  ],
+  "cleanup": [
+    {
+      "label": "h5-preview",
+      "pid": 73464,
+      "stopped": true
+    },
+    {
+      "label": "target-api",
+      "pid": 29140,
+      "stopped": true
+    }
+  ]
+}

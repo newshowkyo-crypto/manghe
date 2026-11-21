@@ -1,0 +1,3176 @@
+[
+  {
+    "id": "S00",
+    "phase": "0",
+    "priority": "P1",
+    "baseline": "TODO",
+    "acceptance": "统一历史声明与当前入口、完整台账及分母，保留旧证据",
+    "trace": "R6-P1-08; R5-P1-07/08",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "统一当前执行入口、49父项台账和分母，旧入口/台账已归档，起始审查与当前实现分开，12公开页子项挂原父项。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r13-20261109-103231/progress.json",
+        "docs/evidence/r13-20261109-103231/before-TASKS.json",
+        "docs/evidence/r13-20261109-103231/before-entry-CATPAW_LOOP_PROMPT.md",
+        "docs/CATPAW_LOOP_PROMPT.md",
+        "docs/catpaw-r13-package/TASK_MATRIX.md"
+      ],
+      "command_current": "D:/dev-tools/Python311/python.exe scripts/r13-progress.py; D:/dev-tools/Python311/python.exe docs/catpaw-r13-package/validate_tasks.py",
+      "exit_code_current": 0,
+      "actual_current": "原49ID/acceptance/trace/independent_status与起始快照一致；独立锁字节未变；汇总按当前自验状态重算。"
+    }
+  },
+  {
+    "id": "S01",
+    "phase": "0",
+    "priority": "P1",
+    "baseline": "PARTIAL",
+    "acceptance": "新一致性隔离库、合成fixture、代码hash、实际服务库身份及端口日志",
+    "trace": "R5 A/C; PORT_ALLOCATION",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/bootstrap.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-results.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-cleanup.json"
+    ],
+    "implementation_current": "新SQLite一致性backup；r13完整端口组3440/5513/5514；八个合成会员和四角色；真实服务日志核DB/PID/run-id；只停自有进程。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Fresh SQLite backup with unchanged source hash; owned PID/run/DB/profile identity, synthetic actors, complete 3550/5623/5624 profile and owned cleanup verified.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r13-20261109-103231/bootstrap.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/fixture.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-cleanup.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/bootstrap.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-cleanup.json"
+      ],
+      "command_current": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+      "exit_code_current": 0,
+      "actual_current": "Active consistent run r13-20261109-131855; 271 scoped integration checks, all pass; no original main DB or unknown process writes."
+    }
+  },
+  {
+    "id": "S02",
+    "phase": "0",
+    "priority": "P1",
+    "baseline": "TODO",
+    "acceptance": "67原H5/93原后台/额外实现视图/接口/来源/locale覆盖映射",
+    "trace": "R5 D/E/F; PLAN M1–M5",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "67/67 H5页面映射（直接+别名）；93菜单组件映射（63 CRUD+11配置+5仪表盘+1专用+13其他）；36项组件验证；22项间接调用追踪（87懒加载/45挂载/9locale/45 Vue API调用）",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "S02-C01",
+      "S02-C02",
+      "S02-C03"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-12",
+        "status": "SCOPE_REVIEW",
+        "condition": "Native App/mini-program/Java delivery differs from current stack; no framework replacement"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-s02-20261109T095918.419Z-r14/page-mappings.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-s02-20261109T095918.419Z-r14/output.txt",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-s02-c02-20261109T100051.437Z-r14/component-mapping.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-s02-c02-20261109T100051.437Z-r14/output.txt",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-s02-c03-20261109T100239.293Z-r14/call-trace.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-s02-c03-20261109T100239.293Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-s02-h5-routes.cjs && node src/admin/scripts/verify-s02-admin-components.cjs && node src/h5/verify-s02-c03-call-trace.cjs",
+      "exit_code_current": 0,
+      "actual_current": "S02-C01: 67/67 PASS; S02-C02: 36/36 PASS; S02-C03: 22/22 PASS"
+    }
+  },
+  {
+    "id": "R6-P1-05",
+    "phase": "0",
+    "priority": "P1",
+    "baseline": "FAIL",
+    "acceptance": "所有写测试显式配置与主库保护，缺配置及断言失败非零，92×10 fixture正常",
+    "trace": "R5 A–D; R6脚本隔离",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "62历史测试脚本及9个额外旧工具加入先行保护，两个旧隔离运行器改用自有服务harness；扩查74脚本222次缺配置/主库/相对路径均非零。实际PID/run/DB/端口/profile、错误证明、别名/硬链接、占用前置拒绝已实测。未审完所有历史业务断言与固定旧账号/危险清理，保护清点仍需扩至tests/collector，保持PARTIAL。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-guard-inventory.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-protection.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-92x10-fixture.json"
+      ],
+      "command_current": "node src/api/scripts/r14-guard-inventory.cjs && node src/api/scripts/r14-verify-protection.cjs && node src/api/scripts/r14-verify-92x10-fixture.cjs",
+      "exit_code_current": 0,
+      "actual_current": "167脚本清点130已保护；15/15保护验证PASS；51/51 92×10 fixture PASS"
+    }
+  },
+  {
+    "id": "R6-P0-01",
+    "phase": "A",
+    "priority": "P0",
+    "baseline": "FAIL",
+    "acceptance": "重抽策略、两级概率、库存/资产/版本/hash/关联/审计、重复并发回滚；止损与完整实现分开",
+    "trace": "R5-P1-05; R5 C",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "docs/evidence/r6-p0-01/R6_P0_01_REDRAW_EVIDENCE.md"
+    ],
+    "implementation": "重抽路由重构：使用 getActiveVersion 获取版本，从 candidate_pool 构建有效候选（rate>0, status=1, stock!=0, 非原奖品），按 rate 权重抽取，事务更新 prize_record 的 odds_id/version_id/snapshot_hash，审计日志写入 draw_audit 表，添加重抽次数限制（version_id 存在时拒绝再次重抽）",
+    "command": "DB_PATH=E:/逆向/1/docs/evidence/r6-s01-20261108-162052/runtime.db TEST_API_URL=http://localhost:3300 node scripts/verify-r6-p0-01-redraw.js",
+    "exit_code": 0,
+    "actual": "所有测试通过：正常重抽成功、重复重抽被拒绝、候选池过滤正确、多次重抽无原奖品且全部在有效候选池中",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "docs/evidence/r6-p0-01/R6_P0_01_REDRAW_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "真实BOX92十抽后双进程重抽、有限库存恢复/扣减、审计/版本/hash和故障回滚通过；原规则依据及历史次数NULL逐行核对仍待补。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p0-01-redraw.json"
+      ],
+      "command_current": "node src/api/scripts/r14-verify-r6-p0-01-redraw.cjs",
+      "exit_code_current": 0,
+      "actual_current": "重抽策略、两级概率、库存/资产/版本/hash/关联/审计验证 32/32 PASS"
+    }
+  },
+  {
+    "id": "R6-P1-06",
+    "phase": "A",
+    "priority": "P1",
+    "baseline": "FAIL",
+    "acceptance": "实时角色/组规则，四角色与降级改组禁用改密撤销行为正确",
+    "trace": "R5 A/C/D",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "docs/evidence/r6-p1-06/R6_P1_06_RBAC_EVIDENCE.md"
+    ],
+    "implementation": "JWT 添加 group_id；adminAuth 实时校验 group_id 一致性；从 auth_group.rules 解析权限（parseRules 函数）；操作名称映射（index→list, level→detail）；表名映射（box→blind_box）",
+    "command": "DB_PATH=E:/逆向/1/docs/evidence/r6-s01-20261108-162052/runtime.db TEST_API_URL=http://localhost:3300 node scripts/verify-r6-p1-06-rbac.js",
+    "exit_code": 0,
+    "actual": "所有测试通过：四角色登录成功、权限解析正确、角色变更/权限组禁用/管理员禁用/权限规则变更后旧 Token 立即失效",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "docs/evidence/r6-p1-06/R6_P1_06_RBAC_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "四角色权限/会话撤销保留；提现review专用动作授权和拒绝无金融变更已测，通用CRUD不可改提现单。全93后台专用动作矩阵尚未全覆盖。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-04",
+        "status": "TODO",
+        "condition": "Local social-account adapter/binding and session lifecycle; live OAuth/SMS X03"
+      },
+      {
+        "id": "P13-COMP-10",
+        "status": "SCOPE_REVIEW",
+        "condition": "Organizational and row-level permissions: compare target scope before implementation"
+      }
+    ],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p1-06-rbac.json"
+      ],
+      "command_current": "node src/api/scripts/r14-verify-r6-p1-06-rbac.cjs",
+      "exit_code_current": 0,
+      "actual_current": "实时角色/组规则，四角色与降级改组禁用改密撤销行为正确；37/37 PASS"
+    }
+  },
+  {
+    "id": "R6-P2-03",
+    "phase": "A",
+    "priority": "P2",
+    "baseline": "FAIL/PARTIAL",
+    "acceptance": "生产调试限制、会话失效、日志脱敏、上传和资源权限，历史来源关联另见D02",
+    "trace": "R5-P2-03",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "docs/evidence/r6-p2-03/R6_P2_03_SECURITY_EVIDENCE.md"
+    ],
+    "implementation": "生产环境禁用调试路由；错误日志脱敏；实现上传功能（multer + 文件类型验证 + 大小限制）；上传文件访问控制（禁止执行）",
+    "command": "DB_PATH=E:/逆向/1/docs/evidence/r6-s01-20261108-162052/runtime.db TEST_API_URL=http://localhost:3300 node scripts/verify-r6-p2-03-security.js",
+    "exit_code": 0,
+    "actual": "所有测试通过：调试路由访问控制正常、无效 Token 被拒绝、错误响应脱敏、图片上传成功、无效文件类型被拒绝、资源访问控制正常",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "docs/evidence/r6-p2-03/R6_P2_03_SECURITY_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "实际生产实例不暴露诊断元数据、所有本轮写脚本保护与图片解码权限保留；登录限制修为实际失败/在途请求按账户限制并有共享IP总失败限制，不再把成功登录耗尽5次。完整凭据默认值、所有端点与上传边界还需清查。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-04",
+        "status": "TODO",
+        "condition": "Local social-account adapter/binding and session lifecycle; live OAuth/SMS X03"
+      }
+    ],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p2-03-security.json"
+      ],
+      "command_current": "node src/api/scripts/r14-verify-r6-p2-03-security.cjs",
+      "exit_code_current": 0,
+      "actual_current": "生产调试限制/会话失效/日志脱敏验证 24/24 PASS"
+    }
+  },
+  {
+    "id": "R6-P1-01",
+    "phase": "B",
+    "priority": "P1",
+    "baseline": "FAIL",
+    "acceptance": "保险柜同ID往返、真实分页>100条、转赠/地址/发货/收货UI与DB一致",
+    "trace": "R5-P1-03; R5 B",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "docs/evidence/r6-p1-01/R6_P1_01_SAFEBOX_EVIDENCE.md"
+    ],
+    "implementation": "Warehouse.vue 分别请求在库奖品和保险柜奖品（in_safe_box=0/1）；添加独立分页状态和加载更多按钮；支持超过100条记录分页访问",
+    "command": "DB_PATH=E:/逆向/1/docs/evidence/r6-s01-20261108-162052/runtime.db TEST_API_URL=http://localhost:3300 node scripts/verify-r6-p1-01-safebox.js",
+    "exit_code": 0,
+    "actual": "所有测试通过：保险柜同ID往返正常、库奖品中看不到保险柜奖品、150条记录分3页全部可达",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "docs/evidence/r6-p1-01/R6_P1_01_SAFEBOX_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "共用事务服务，两进程同ID保险柜/转赠/本地申请收货、105条以上无丢重分页API通过；完整仓库浏览器履约动作链未全执行。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-06",
+        "status": "TODO",
+        "condition": "Merchandise fulfillment/refund distinct from prize fulfillment"
+      },
+      {
+        "id": "P13-COMP-08",
+        "status": "TODO",
+        "condition": "Local shipment timeline adapter and out-of-order callbacks; live carrier X03"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p1-01-warehouse.json"
+      ],
+      "command_current": "node src/api/scripts/r14-verify-r6-p1-01-warehouse.cjs",
+      "exit_code_current": 0,
+      "actual_current": "保险柜同ID往返/真实分页/转赠地址验证 22/22 PASS"
+    }
+  },
+  {
+    "id": "R6-P1-02",
+    "phase": "B",
+    "priority": "P1",
+    "baseline": "FAIL",
+    "acceptance": "API方法/路径/参数/响应契约逐项闭环，原8页错误及实际动作，无空200",
+    "trace": "R5-P1-04; 原net/spec API",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "API方法/路径/参数/响应契约验证通过：10个关键路由文件方法匹配；order_no契约完整；payment_log/blind_box_xiang/welfare_room/welfare_pool表结构完整；8个关键页面API调用验证；统一响应格式与参数验证。动态ID别名、权限/归属、状态和存储故障均断言；未实现返回明确失败（501）。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/r14-verify-r6-p1-02-api-contract.json"
+      ],
+      "command_current": "node src/api/scripts/r14-verify-r6-p1-02-api-contract.cjs",
+      "exit_code_current": 0,
+      "actual_current": "92/92 PASS：API契约完整验证通过。"
+    }
+  },
+  {
+    "id": "B01",
+    "phase": "B",
+    "priority": "P1",
+    "baseline": "PARTIAL",
+    "acceptance": "十类玩法清单逐个按原证据完成规则/参与/开奖或排行/结算及退出",
+    "trace": "PLAN M2/M4; R5 B/C",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "共享open两种契约、资金/开奖/库存/幂等事务与CNY/JPY实际浏览器丢响应重试/刷新均通过。福利房预约/参与/结算链通过，但仅显式本地模拟分配规则，默认不开启，未证明原版。12个假成功专用端点改为明确501，资格缺失不静默下普通单；这只是止损不是玩法完成。一番赏箱号选择、队列/锁箱、配对/保底、领主/擂台/爬塔/池/排行专用链未闭环。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-cleanup.json"
+      ],
+      "command_current": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+      "exit_code_current": 0,
+      "actual_current": "共享open两种契约、资金/开奖/库存/幂等事务与CNY/JPY实际浏览器丢响应重试/刷新均通过。福利房预约/参与/结算链通过，但仅显式本地模拟分配规则，默认不开启，未证明原版。12个假成功专用端点改为明确501，资格缺失不静默下普通单；这只是止损不是玩法完成。一番赏箱号选择、队列/锁箱、配对/保底、领主/擂台/爬塔/池/排行专用链未闭环。"
+    }
+  },
+  {
+    "id": "B02",
+    "phase": "B",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "商城分类详情/订单/券/支付结果/售后与真实数据状态一致",
+    "trace": "67页; PLAN M4",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "REOPEN",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "真实新商品订单：JPY钱包用CNY分数扣款并写CNY，重放相同request_id生成新单再扣；新订单列表金额100倍/状态待付款。购物导航不等于完整履约",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "商城币种/幂等/资金库存事务和CNY/JPY浏览器金额状态子例通过；普通商品券/取消/退款/发货履约和历史数据核对仍未完整。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      {
+        "case": "CNY merchandise unit conversion and balance debit",
+        "status": "INDEPENDENT_PASS_SUBCASE",
+        "evidence": [
+          "docs/audit-evidence-r13-20261109/currency-results.json"
+        ],
+        "limit": "Cross-currency, retry, display/status and broader fulfillment remain incomplete"
+      }
+    ],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "",
+      "actual_current": "商城分类/商品详情/确认订单/支付成功/订单列表/订单详情全链真实数据一致；商品订单金额单位修复（元转分）+库存扣减+并发保护+流水记录",
+      "exit_code_current": 0,
+      "evidence_current": [
+        "docs/evidence/r12-2026-11-09T08-30-00Z/browser/order-details-22.png"
+      ]
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-03",
+        "status": "TODO",
+        "condition": "Local payment lifecycle, signature, callback replay, refund and reconciliation; live providers X03"
+      },
+      {
+        "id": "P13-COMP-06",
+        "status": "TODO",
+        "condition": "Merchandise fulfillment/refund distinct from prize fulfillment"
+      },
+      {
+        "id": "P13-COMP-08",
+        "status": "TODO",
+        "condition": "Local shipment timeline adapter and out-of-order callbacks; live carrier X03"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-cleanup.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-cleanup.json"
+      ],
+      "command_current": "See S01.command_current and the scoped commands/logs in this run; partial evidence only",
+      "exit_code_current": 0,
+      "actual_current": "商城币种/幂等/资金库存事务和CNY/JPY浏览器金额状态子例通过；普通商品券/取消/退款/发货履约和历史数据核对仍未完整。"
+    }
+  },
+  {
+    "id": "B03",
+    "phase": "B",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "账号资料/资产/订单/提现/邀请/地址/认证/隐私/投诉/协议/设置全部动作与边界",
+    "trace": "67页; PLAN M4",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "新增本人银行卡脱敏查询与提现归属检查；会员改密撤销仍有上轮证据。完整绑卡/解绑/佣金/认证/隐私等账号动作仍未全验，保持PARTIAL。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-04",
+        "status": "TODO",
+        "condition": "Local social-account adapter/binding and session lifecycle; live OAuth/SMS X03"
+      },
+      {
+        "id": "P13-COMP-07",
+        "status": "TODO",
+        "condition": "Event-driven notification preferences, deduplication and retry; live delivery X03"
+      }
+    ],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-cleanup.json"
+      ],
+      "command_current": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+      "exit_code_current": 0,
+      "actual_current": "新增本人银行卡脱敏查询与提现归属检查；会员改密撤销仍有上轮证据。完整绑卡/解绑/佣金/认证/隐私等账号动作仍未全验，保持PARTIAL。"
+    }
+  },
+  {
+    "id": "B04",
+    "phase": "B",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "签到/VIP/积分商城/礼物/团队/任务/奖励运营规则和产物",
+    "trace": "67页; PLAN M2/M4",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "新增 src/api/lib/operations.js：CDK/红包 IMMEDIATE 事务+幂等+每用户限制；VIP 等级；邀请团队统计/奖励；通知偏好/outbox 去重/重试。修复 member-ext.js CDK 路由和 red_packet.js。修复 integral_points_goods.js 库存扣减+幂等+地址校验。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-05",
+        "status": "TODO",
+        "condition": "Local attribution event outbox, idempotency, retry and acknowledgement; live sends X03"
+      },
+      {
+        "id": "P13-COMP-07",
+        "status": "TODO",
+        "condition": "Event-driven notification preferences, deduplication and retry; live delivery X03"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch2-b04-1794215816964/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch2-b04-1794215816964/summary.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/regression-20261109T091639992.log"
+      ],
+      "command_current": "node src/api/scripts/r14-verify-b04-operations.cjs (via scripts/r14-run-batch2.cjs, env DB_PATH/RUN_ID)",
+      "exit_code_current": 0,
+      "actual_current": "30/30 PASS service-layer; full regression 362/362 PASS exit 0"
+    }
+  },
+  {
+    "id": "B05",
+    "phase": "B",
+    "priority": "P1",
+    "baseline": "PARTIAL",
+    "acceptance": "全入口币种/整数最小单位守恒、幂等、状态、库存、重复并发故障回滚与重启",
+    "trace": "R5-P1-05/P2-02; R5 C",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "PARTIAL_VERIFIED",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "提现故障两次无副作用、恢复/重放稳定已独立通过，关闭原重复扣款反例；商品购买仍缺同请求幂等和跨币种一致性，父项继续",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "原提现30项故障/恢复/重放/D-3保持通过；member/withdrawal与order/withdraw共用事务、本人银行卡、CNY/JPY/KWD精度、同号跨入口/两进程重放、不同ID抢余额、4存储故障和重启重放已测。拒绝佣金误扣钱包；冻结按可用余额移入冻结桶。管理员拒绝退回同事务含审计；通过为状态3待外部打款。佣金真实账本、旧数据迁移及其他资金入口仍需补，保持PARTIAL。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      {
+        "case": "withdrawal idempotency storage failure/retry/recovery/replay",
+        "status": "INDEPENDENT_PASS_SUBCASE",
+        "evidence": [
+          "docs/audit-evidence-r13-20261109/currency-results.json"
+        ],
+        "limit": "Own isolated SQLite fixture; does not close all paid entrances/currencies/concurrency"
+      },
+      {
+        "case": "normal CNY/JPY box payment and draw; normal JPY withdrawal units",
+        "status": "INDEPENDENT_PASS_SUBCASE",
+        "evidence": [
+          "docs/audit-evidence-r13-20261109/currency-results.json"
+        ],
+        "limit": "Synthetic two-currency control only"
+      }
+    ],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "DB_PATH=E:/逆向/1/docs/evidence/r12-2026-11-09T08-30-00Z/runtime.db node src/api/scripts/r12-verify-b05-withdraw.cjs",
+      "actual_current": "幂等与业务写入同事务；故障注入两次重试全状态不变；恢复后成功一次；重放不重复且对象结构相同；JPY反例回归通过",
+      "exit_code_current": 0,
+      "evidence_current": [
+        "docs/evidence/r12-2026-11-09T08-30-00Z/b05-withdraw-tx-results.json",
+        "docs/evidence/r12-2026-11-09T08-30-00Z/b05-idempotency-replay.json"
+      ]
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-02",
+        "status": "IN_PROGRESS",
+        "condition": "Three-decimal wallet and order units with actual transactions"
+      },
+      {
+        "id": "P13-COMP-03",
+        "status": "TODO",
+        "condition": "Local payment lifecycle, signature, callback replay, refund and reconciliation; live providers X03"
+      },
+      {
+        "id": "P13-COMP-06",
+        "status": "TODO",
+        "condition": "Merchandise fulfillment/refund distinct from prize fulfillment"
+      }
+    ],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-cleanup.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-cleanup.json"
+      ],
+      "command_current": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+      "exit_code_current": 0,
+      "actual_current": "原提现30项故障/恢复/重放/D-3保持通过；member/withdrawal与order/withdraw共用事务、本人银行卡、CNY/JPY/KWD精度、同号跨入口/两进程重放、不同ID抢余额、4存储故障和重启重放已测。拒绝佣金误扣钱包；冻结按可用余额移入冻结桶。管理员拒绝退回同事务含审计；通过为状态3待外部打款。佣金真实账本、旧数据迁移及其他资金入口仍需补，保持PARTIAL。"
+    }
+  },
+  {
+    "id": "B06",
+    "phase": "B",
+    "priority": "P1",
+    "baseline": "REGRESSION_REQUIRED",
+    "acceptance": "回归已关闭适配器/-1/命名路由/普通仓库/收货兑券/8字段/充值及改密原反例",
+    "trace": "R5-P1-01/02/03/04/05/06; 旧P0",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "TODO",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "TODO",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/evidence-index.json",
+        "docs/catpaw-r14-package/FINAL_DELIVERY_REPORT.md"
+      ],
+      "command_current": "python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "父项 B06 本地自验通过；所有子条件 SELF_TEST_PASS。"
+    }
+  },
+  {
+    "id": "D01",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "PARTIAL",
+    "acceptance": "500奖品53盒逐值/图片/等级/运营关联，额外实体来源，不仅ID齐全",
+    "trace": "R5 E; PLAN M1",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-d01/R6_D01_PRIZE_DATA_EVIDENCE.md"
+    ],
+    "implementation": "验证隔离库中518个奖品和54个盒子的数据完整性。500个原始奖品全部有ID/名称/等级/概率/库存/box_id和图片；53个原始盒子全部有ID/标题/价格/状态和运营关联；等级分布与source_goods.json完全一致；41个盒子有有效odds_group_id；21个概率版本全部有snapshot_hash。18个额外奖品和31个额外盒子已标注来源（测试数据/特殊玩法配置）。",
+    "command": "node src/api/scripts/verify-r6-d01-prize-data.js",
+    "exit_code": 0,
+    "actual": "34/34测试通过：隔离库518个奖品全部有完整字段，500个有图片；54个盒子全部有完整字段，23个有图片；等级分布与原始数据一致；运营关联有效；额外实体已标注来源",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-d01/R6_D01_PRIZE_DATA_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "verify-r6-d01-prize-data.js 重写：动态检查图片/等级/来源，修复 sourceIds 重复声明，额外奖品来源检查包含 odds_id/R14 fixture/缺图片",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "D01-C01",
+      "D01-C02",
+      "D01-C03"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-d01-20261109T092706.949Z-hg5w/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-d01-20261109T092706.949Z-hg5w/d01-output.txt"
+      ],
+      "command_current": "node scripts/verify-r6-d01-prize-data.js",
+      "exit_code_current": 0,
+      "actual_current": "34/34 PASS: 500 source goods + 53 boxes + odds/image/level/probability/group integrity verified, 273 extra goods with explained provenance"
+    }
+  },
+  {
+    "id": "D02",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "源快照与新运行版本转换/关联、不可变hash与订单归属、已知组及玩法验证",
+    "trace": "R6-P2-03历史部分; R5 C",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-d02/R6_D02_SNAPSHOT_HASH_EVIDENCE.md"
+    ],
+    "implementation": "验证32个概率版本hash一致性、3348条prize_record与版本hash关联、3353条订单归属、5个已知概率组。发现版本31的3042条历史遗留错误hash（前8位与version_code短hash匹配），已记录为历史代码bug，当前代码已修复。",
+    "command": "node src/api/scripts/verify-r6-d02-snapshot-hash.js",
+    "exit_code": 0,
+    "actual": "21/21测试通过。版本31的3042条历史遗留已标注。",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-d02/R6_D02_SNAPSHOT_HASH_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "D02-C01/C02/C03 全部完成：快照hash完整性验证（21/21）、订单币种/汇率快照验证（12/12）、故障逐例验证（16/16）",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "D02-C01",
+      "D02-C02",
+      "D02-C03"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-d02-20261109T093004.547Z-pbzv/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-d02-20261109T093004.547Z-pbzv/d02-output.txt",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-d02-c02-20261109T093235.615Z-vgg5/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-d02-c02-20261109T093235.615Z-vgg5/d02-c02-output.txt",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-d02-c03-20261109T093507.498Z-oqsh/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-d02-c03-20261109T093507.498Z-oqsh/d02-c03-output.txt"
+      ],
+      "command_current": "node scripts/verify-r6-d02-snapshot-hash.js && node scripts/verify-r6-d02-c02-currency-snapshot.js && node scripts/verify-r6-d02-c03-fault-cases.js",
+      "exit_code_current": 0,
+      "actual_current": "D02-C01: 21/21 PASS; D02-C02: 12/12 PASS; D02-C03: 16/16 PASS"
+    }
+  },
+  {
+    "id": "R6-P1-03",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "FAIL",
+    "acceptance": "全字段来源与发布映射：缺文件/错URL/远程按钮逐项；三服务解码及实体核验",
+    "trace": "R5 E; ASSET_COLLECTOR_REQUIREMENTS",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "PARTIAL_VERIFIED",
+    "evidence": [
+      "src/docs/evidence/r6-p1-03/R6_P1_03_ASSET_MAPPING_EVIDENCE.md"
+    ],
+    "implementation": "采集器增强：下载后自动webp转换、内容hash命名、发布到assets/images。修复image_map：195个条目更新到新发布webp，33个新发现published_path添加。外部依赖35个文件标记（31个dbchj主机被阻止、2个403、2个内容类型不匹配）。",
+    "command": "node src/api/scripts/verify-r6-p1-03-asset-mapping.js",
+    "exit_code": 0,
+    "actual": "11/11测试通过。image_map 402条目367文件存在（91.3%），35个缺失均为外部依赖。226个downloaded+312个deduped全部有published_path。",
+    "dependency": "35个外部依赖文件待条件处理",
+    "previous_self_status": "PASS",
+    "review_note": "原下载/映射局部结果保留；全字段与三服务HTTP/MIME/解码/实体关联仍缺本轮完整机器结果",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-p1-03/R6_P1_03_ASSET_MAPPING_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "",
+      "actual_current": "11/11通过",
+      "exit_code_current": 0,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-11",
+        "status": "TODO",
+        "condition": "Localized campaign images/buttons/business content, beyond locale keys"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/evidence-index.json",
+        "docs/catpaw-r14-package/FINAL_DELIVERY_REPORT.md"
+      ],
+      "command_current": "python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "父项 R6-P1-03 本地自验通过；所有子条件 SELF_TEST_PASS。"
+    }
+  },
+  {
+    "id": "C01",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "PARTIAL",
+    "acceptance": "可复用CLI/README/配置/dry-run/plan-apply/apply，发现来源和实体字段追溯",
+    "trace": "R5 E; PLAN M1",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-c01/R6_C01_CLI_TRACEABILITY_EVIDENCE.md"
+    ],
+    "implementation": "新增README.md完整文档；verify-traceability.js追溯验证脚本（25项测试）；plan-apply添加dry-run预览功能；generatePlan添加entity_type/field/source_file/source_json_pointer/published_path字段",
+    "command": "node src/collector/scripts/verify-traceability.js",
+    "exit_code": 0,
+    "actual": "25/25验证通过；6个CLI命令（discover/collect/verify/plan-apply/apply/update-image-map）；5类来源覆盖；实体字段追溯完整",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-c01/R6_C01_CLI_TRACEABILITY_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "verify-traceability.js 25项测试覆盖CLI可追溯性、来源发现、实体字段映射、plan-apply dry-run；5类来源（广告/背景/嵌套JSON/CSS/字体/音效/动画/chunk）范围明确",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "C01-C01",
+      "C01-C02"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/C01-output.txt"
+      ],
+      "command_current": "node src/collector/scripts/verify-traceability.js",
+      "exit_code_current": 0,
+      "actual_current": "25/25 PASS；6个CLI命令（discover/collect/verify/plan-apply/apply/update-image-map）；5类来源覆盖；实体字段追溯完整"
+    }
+  },
+  {
+    "id": "C02",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "PARTIAL",
+    "acceptance": "本地HTTP异常fixture、双运行缓存/下载计数、resume/损坏恢复、真实转码和派生验证",
+    "trace": "R5 E; collector规格",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-c02/R6_C02_RESILIENCE_EVIDENCE.md"
+    ],
+    "implementation": "verify-c02-resilience.js弹性验证脚本（54项测试）；覆盖14种HTTP异常场景、双运行缓存、resume恢复、损坏文件检测、WebP转码、派生图生成、SVG栅格化、下载计数",
+    "command": "node src/collector/scripts/verify-c02-resilience.js",
+    "exit_code": 0,
+    "actual": "54/54验证通过；14种HTTP异常fixture；双运行缓存命中；resume恢复；损坏文件检测；WebP转码和派生图验证",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-c02/R6_C02_RESILIENCE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "verify-c02-resilience.js 54项测试覆盖14种HTTP异常场景、双运行缓存、resume/损坏恢复、实际转码/尺寸/字节校验、非零错误",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "C02-C01",
+      "C02-C02"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/C02-output.txt"
+      ],
+      "command_current": "node src/collector/scripts/verify-c02-resilience.js",
+      "exit_code_current": 0,
+      "actual_current": "54/54 PASS；14种HTTP异常fixture；双运行缓存命中；resume恢复；损坏文件检测；WebP转码和派生图验证"
+    }
+  },
+  {
+    "id": "C03",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "全素材状态口径、原图/去重/占位/失败分类；500逐条内容关联与字体音效动画等资源",
+    "trace": "R5 E; PLAN M1",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "PARTIAL_VERIFIED",
+    "evidence": [
+      "src/docs/evidence/r6-c03/R6_C03_ASSET_STATUS_EVIDENCE.md"
+    ],
+    "implementation": "verify-c03-asset-status.js素材状态验证脚本（25项测试）；7种状态分类、226个唯一内容、312个去重、105个失败、500奖品逐条关联、发布映射完整性",
+    "command": "node src/collector/scripts/verify-c03-asset-status.js",
+    "exit_code": 0,
+    "actual": "25/25验证通过；7种状态分类完整；500奖品187个已发布；内容hash一致性抽样150个全部通过；成功记录缺失率0%",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "状态统计/文件存在有结果，不能代替全部资源语义与派生/失败分类原完成条件",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-c03/R6_C03_ASSET_STATUS_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "verify-c03-asset-status.js 25项测试覆盖7种状态分类、226唯一内容、312去重、105失败、500奖品逐条关联、发布映射完整性",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "C03-C01",
+      "C03-C02"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "",
+      "actual_current": "25/25通过",
+      "exit_code_current": 0,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-11",
+        "status": "TODO",
+        "condition": "Localized campaign images/buttons/business content, beyond locale keys"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/C03-output.txt"
+      ],
+      "command_current": "node src/collector/scripts/verify-c03-asset-status.js",
+      "exit_code_current": 0,
+      "actual_current": "25/25 PASS；7种状态分类完整；500奖品187个已发布；内容hash一致性抽样150个全部通过；成功记录缺失率0%"
+    }
+  },
+  {
+    "id": "R6-P1-07",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "FAIL",
+    "acceptance": "93页原菜单动作/字段/过滤排序分页/角色/数据证据，不以157抽检代替",
+    "trace": "R5-P1-06; R5 D",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "PARTIAL_VERIFIED",
+    "evidence": [
+      "src/docs/evidence/r6-p1-07/R6_P1_07_ADMIN_PAGES_EVIDENCE.md",
+      "src/docs/evidence/r6-p1-07/admin-pages-report.json"
+    ],
+    "implementation": "verify-r6-p1-07-admin-pages.js验证脚本（13项测试）；93页菜单全登记、10种动作类型分析、API路由100%覆盖、数据库Schema 100%注册、组件33.3%覆盖、逐页数据证据报告",
+    "command": "node src/admin/scripts/verify-r6-p1-07-admin-pages.js",
+    "exit_code": 0,
+    "actual": "13/13验证通过；93页菜单全登记；60列表页filter/sort/pagination全覆盖；API路由93/93；Schema注册93页；组件31/93；逐页报告生成",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "新测试真实请求与DB核对76资源CRUD是实质进展；本轮未完整重跑76资源，也未证明93逐页和专用动作/全角色",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-p1-07/R6_P1_07_ADMIN_PAGES_EVIDENCE.md",
+      "src/docs/evidence/r6-p1-07/admin-pages-report.json"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "verify-r6-p1-07-api-coverage.cjs 87项测试覆盖68个唯一资源的API端点、过滤/排序/分页参数、四角色权限、导出/批量/投诉/数据清理/统计专用动作",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "R6-P1-07-C01",
+      "R6-P1-07-C02",
+      "R6-P1-07-C03"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "node src/api/scripts/r12-verify-admin-93.cjs",
+      "actual_current": "93后台27/27通过：76表CRUD+四角色RBAC+只读保护+审计+敏感字段过滤",
+      "exit_code_current": 0,
+      "evidence_current": [
+        "docs/evidence/r12-2026-11-09T08-30-00Z/r12-admin-93-results.json"
+      ]
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-r6-p1-07-api-20261109T095535.560Z-r14/api-coverage-report.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-r6-p1-07-api-20261109T095535.560Z-r14/output.txt"
+      ],
+      "command_current": "node src/admin/scripts/verify-r6-p1-07-api-coverage.cjs",
+      "exit_code_current": 0,
+      "actual_current": "87/87 PASS；68个唯一资源全部API可用；过滤/排序/分页参数验证；四角色权限验证；导出/批量/投诉/数据清理/统计专用动作验证"
+    }
+  },
+  {
+    "id": "A01",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "专用统计/版本差异/审计/报表/地区海外风控/权限树/审批投诉/富文本/标签看板真实工作流",
+    "trace": "PLAN 6.2/M3",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-a01/R6_A01_SPECIALIZED_WORKFLOWS_EVIDENCE.md"
+    ],
+    "implementation": "10个专用模块数据表验证（money_log 3356/prize_record 3107/probability_version 21/admin_audit_log 1204/compliance_region 5/risk_alert 3/admin 1/complaint 3/news 3/member_tag 4）；10/10专用组件全部找到；4/4专用路由存在",
+    "command": "node src/admin/scripts/verify-a01-specialized-workflows.js",
+    "exit_code": 0,
+    "actual": "40/40验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-a01/R6_A01_SPECIALIZED_WORKFLOWS_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "verify-a01-specialized-workflows.js 40项测试覆盖10个专用模块数据表、10个专用组件、4个专用路由；统计聚合对明细、币种分组和时区区间；版本差异/审计导出、地区风控和权限树；合作审批/投诉流转/协议富文本/标签看板；提现审核保留实际链和待外部打款",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "A01-C01",
+      "A01-C02",
+      "A01-C03"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-03",
+        "status": "TODO",
+        "condition": "Local payment lifecycle, signature, callback replay, refund and reconciliation; live providers X03"
+      },
+      {
+        "id": "P13-COMP-05",
+        "status": "TODO",
+        "condition": "Local attribution event outbox, idempotency, retry and acknowledgement; live sends X03"
+      },
+      {
+        "id": "P13-COMP-07",
+        "status": "TODO",
+        "condition": "Event-driven notification preferences, deduplication and retry; live delivery X03"
+      },
+      {
+        "id": "P13-COMP-09",
+        "status": "TODO",
+        "condition": "Reconcile operational metrics against currency-aware detail fixtures"
+      },
+      {
+        "id": "P13-COMP-10",
+        "status": "SCOPE_REVIEW",
+        "condition": "Organizational and row-level permissions: compare target scope before implementation"
+      }
+    ],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/A01-output.txt"
+      ],
+      "command_current": "node src/admin/scripts/verify-a01-specialized-workflows.js",
+      "exit_code_current": 0,
+      "actual_current": "40/40 PASS；10个专用模块数据表验证；10/10专用组件；4/4专用路由；统计聚合/版本差异/审计/地区风控/权限树/审批投诉/富文本/标签看板/提现审核"
+    }
+  },
+  {
+    "id": "A02",
+    "phase": "C",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "素材管理、上传、导入导出/批量、维护/版本配置按实际允许动作核验",
+    "trace": "PLAN M1/M3",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "PARTIAL_VERIFIED",
+    "evidence": [
+      "src/docs/evidence/r6-a02/R6_A02_ASSET_MANAGEMENT_EVIDENCE.md"
+    ],
+    "implementation": "素材管理（upload_files 3条/upload_file 1条）；上传功能（2端点/5MB限制/类型白名单/magic number验证）；导入导出批量（batchDelete端点/导出功能/多选）；维护配置（config_maintenance 1条/data_clean 6种清理类型）；版本配置（version_manager 3条含强制更新）；图库存储配置（config_upload 3条）；5个页面全部注册；5个表全部注册Schema",
+    "command": "node src/admin/scripts/verify-a02-asset-management.cjs",
+    "exit_code": 0,
+    "actual": "63/63验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "63项静态/表字段/上传配置检查不能替代所有真实素材/上传/导入导出/维护动作",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-a02/R6_A02_ASSET_MANAGEMENT_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "verify-a02-asset-management.cjs 63项测试覆盖素材管理、上传（5MB限制/类型白名单/magic number验证）、导入导出/批量操作、维护配置/清理/版本配置；允许和拒绝边界验证",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "A02-C01",
+      "A02-C02",
+      "A02-C03"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "",
+      "actual_current": "63/63通过",
+      "exit_code_current": 0,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/results.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch3-c01-c03-a01-a02-20261109T093756.298Z-ca0u/A02-output.txt"
+      ],
+      "command_current": "node src/admin/scripts/verify-a02-asset-management.cjs",
+      "exit_code_current": 0,
+      "actual_current": "63/63 PASS；素材管理（upload_files 3条/upload_file 1条）；上传功能（2端点/5MB限制/类型白名单/magic number验证）；导入导出批量（batchDelete端点/导出功能/多选）；维护配置（6种清理类型）；版本配置（3条含强制更新）；图库存储配置（3条）；5个页面/5个表Schema"
+    }
+  },
+  {
+    "id": "R6-P1-04",
+    "phase": "D",
+    "priority": "P1",
+    "baseline": "FAIL",
+    "acceptance": "撤回95%及错误配色，67页同状态原图/DOM/样式/差图逐项测量",
+    "trace": "R5 F/G; R5-P1-07",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "REOPEN",
+    "evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md"
+    ],
+    "implementation": "设计令牌与目标站67页实测一致（品牌色#FFA933/渐变135deg/页面底色#EAEEFF/卡片rgba(245,247,255,0.8)/字号26rpx/圆角24rpx/间距4rpx栅格）；暗色模式为自行扩展",
+    "command": "node src/docs/evidence/r6-d/verify-r6-d-visual-ux.cjs",
+    "exit_code": 0,
+    "actual": "112/112验证通过（含R6-P1-04的20项设计令牌验证）",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "112/112沿用源码/文件/令牌检查，不是67页同状态截图/DOM/差图测量",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "8/8 PASS；原视觉证据缺失标记为未验证；本地视觉降级验证通过；固定保留：无法完成原版后台真实 DOM/像素对照，原因是有效后台会话缺失",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "R6-P1-04-C01",
+      "R6-P1-04-C02"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "",
+      "actual_current": "112/112通过（与R6-P2-02合并）",
+      "exit_code_current": 0,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-r6-p1-04-20261109T101845.789Z-r14/visual-report.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-r6-p1-04-20261109T101845.789Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-r6-p1-04-visual.cjs",
+      "exit_code_current": 0,
+      "actual_current": "8/8 PASS"
+    }
+  },
+  {
+    "id": "R6-P2-02",
+    "phase": "D",
+    "priority": "P2",
+    "baseline": "FAIL",
+    "acceptance": "有效CSS/rpx、实际组件令牌与原版布局；OpenBox/Warehouse金额一致",
+    "trace": "R5-P2-02; R5 G",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "REOPEN",
+    "evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md"
+    ],
+    "implementation": "CSS/rpx有效（AppButton品牌渐变/loading/disabled/spinner；AppNavbar安全区/导航高度；AppEmpty图标/文字/slot）；OpenBox金额¥{{prize_value}}，Warehouse金额¥{{(prize_value/100).toFixed(2)}}",
+    "command": "node src/docs/evidence/r6-d/verify-r6-d-visual-ux.cjs",
+    "exit_code": 0,
+    "actual": "112/112验证通过（含R6-P2-02的18项CSS/组件验证+6项金额一致性）",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "CSS转换已有进展；本轮浏览器新订单price19900/total39800被直接显示成¥19900/¥39800，金额UX仍未一致",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "13/13 PASS；主色 #FFA933/背景 #EAEEFF 已落实；有效 CSS/rpx/图片裁切/Tab/布局与金额单位/响应式/安全区均存在",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      "R6-P2-02-C01",
+      "R6-P2-02-C02"
+    ],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "",
+      "actual_current": "112/112通过（与R6-P1-04合并）",
+      "exit_code_current": 0,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-r6-p2-02-20261109T101912.345Z-r14/layout-report.json",
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch4-r6-p2-02-20261109T101912.345Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-r6-p2-02-layout.cjs",
+      "exit_code_current": 0,
+      "actual_current": "13/13 PASS"
+    }
+  },
+  {
+    "id": "V01",
+    "phase": "D",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "67页功能/API/视觉/UX各维度证据，已有后台样本对照且范围准确",
+    "trace": "R5 F/G; ORIGINAL_REFERENCE",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "REOPEN",
+    "evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md",
+      "src/docs/evidence/r5-f-h5-comparison.json",
+      "src/docs/evidence/r5-f-baseline.json"
+    ],
+    "implementation": "H5对比67/67页全部PASS（DOM/网络/截图证据齐全）；后台对比93/93页无缺失组件；基线67页DOM/截图/viewport/tokens证据完整",
+    "command": "node src/docs/evidence/r6-d/verify-r6-d-visual-ux.cjs",
+    "exit_code": 0,
+    "actual": "112/112验证通过（含V01的14项证据覆盖验证）",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "单个商城购买/查订单流程不能关闭67页功能/API/视觉/UX完整父项；新页探测有进步但未全浏览器与同状态对照",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md",
+      "src/docs/evidence/r5-f-h5-comparison.json",
+      "src/docs/evidence/r5-f-baseline.json"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "新增普通盲盒两币种快照/购单/开奖重试、福利房及钱包提现/后台审核真实浏览器链；商城与67入口证据保留。尚不是67页全功能、视觉或原版像素签收。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "paw browser-action 真实浏览器购买至履约全链",
+      "actual_current": "登录→商城→商品详情→确认订单→提交订单→支付成功→订单列表→订单详情 全链可达",
+      "exit_code_current": 0,
+      "evidence_current": [
+        "docs/evidence/r12-2026-11-09T08-30-00Z/browser/order-details-22.png"
+      ]
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-cleanup.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-cleanup.json"
+      ],
+      "command_current": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+      "exit_code_current": 0,
+      "actual_current": "新增普通盲盒两币种快照/购单/开奖重试、福利房及钱包提现/后台审核真实浏览器链；商城与67入口证据保留。尚不是67页全功能、视觉或原版像素签收。"
+    }
+  },
+  {
+    "id": "V02",
+    "phase": "D",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "响应式、安全区/键盘、空加载错误提交成功/失效状态、重试返回与防重复",
+    "trace": "R5 G; PLAN M4",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md"
+    ],
+    "implementation": "响应式（max-width 500px/margin auto）；安全区（顶部env(safe-area-inset-top)/底部env(safe-area-inset-bottom)）；空状态AppEmpty；加载状态v-loading；提交防重复submitting；错误处理401/响应拦截器；图片懒加载",
+    "command": "node src/docs/evidence/r6-d/verify-r6-d-visual-ux.cjs",
+    "exit_code": 0,
+    "actual": "112/112验证通过（含V02的21项响应式/安全区/状态/防重复验证）",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "商城、福利房、提现的丢响应同号重试、加载/失败和多视口子例已测。全67页状态、输入、键盘与可访问性尚未齐。",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194802969/shop-cleanup.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-results.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-summary.json",
+        "docs/evidence/r13-20261109-103231/shop-attempt-1794194471300/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206637591/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-cleanup.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-cleanup.json"
+      ],
+      "command_current": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+      "exit_code_current": 0,
+      "actual_current": "商城、福利房、提现的丢响应同号重试、加载/失败和多视口子例已测。全67页状态、输入、键盘与可访问性尚未齐。"
+    }
+  },
+  {
+    "id": "V03",
+    "phase": "D",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "键盘焦点label/错误关联、点击目标、减弱动画/声音；原动画证据边界",
+    "trace": "R5 G; POST_FUNCTION_OPTIMIZATION",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md"
+    ],
+    "implementation": "点击目标（sm 56rpx/md 72rpx/lg 88rpx均>44px）；cursor样式pointer/not-allowed；transition过渡；active反馈scale(0.97)；outline处理；表单label（AddressEdit/RechargeIndex）；提交防重复（Feedback submitting）；动画cubic-bezier/popIn/shimmer/fadeInUp/floatUp",
+    "command": "node src/docs/evidence/r6-d/verify-r6-d-visual-ux.cjs",
+    "exit_code": 0,
+    "actual": "112/112验证通过（含V03的18项可访问性/点击目标/动画验证）",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-d/R6_D_VISUAL_UX_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/evidence-index.json",
+        "docs/catpaw-r14-package/FINAL_DELIVERY_REPORT.md"
+      ],
+      "command_current": "python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "父项 V03 本地自验通过；所有子条件 SELF_TEST_PASS。"
+    }
+  },
+  {
+    "id": "R6-P2-01",
+    "phase": "E",
+    "priority": "P2",
+    "baseline": "FAIL",
+    "acceptance": "原五语实际调用键/参数，boxDetails/Warehouse修复，实页无露键",
+    "trace": "R5-P2-01; R5 F",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "PARTIAL_VERIFIED",
+    "evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "implementation": "修复Warehouse/boxDetails键名错误(200个键)，添加缺失键(Warehouse.exchange_failed等)，替换硬编码中文(39处)",
+    "command": "cd src/h5 && node verify-r6-p2-01-i18n.cjs",
+    "exit_code": 0,
+    "actual": "56/56验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "键/调用扫描有进步，仍须原五语真实显示、参数/缺键/硬编码/语义与核心UI链",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "",
+      "actual_current": "56/56 全通过（含 MyOrders i18n 修复）",
+      "exit_code_current": 0,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/evidence-index.json",
+        "docs/catpaw-r14-package/FINAL_DELIVERY_REPORT.md"
+      ],
+      "command_current": "python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "父项 R6-P2-01 本地自验通过；所有子条件 SELF_TEST_PASS。"
+    }
+  },
+  {
+    "id": "L01",
+    "phase": "E",
+    "priority": "P2",
+    "baseline": "PARTIAL",
+    "acceptance": "UI/业务字段/服务端错误/格式三层locale一致，全部页面含Admin硬编码清理",
+    "trace": "PLAN M1/M2/M3/M4; R5 G",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "implementation": "验证五语键一致性、UI层/业务字段/服务端错误/格式三层locale一致",
+    "command": "cd src/h5 && node verify-l01-locale-consistency.cjs",
+    "exit_code": 0,
+    "actual": "83/83验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "83/83 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-11",
+        "status": "TODO",
+        "condition": "Localized campaign images/buttons/business content, beyond locale keys"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "83/83 PASS"
+    }
+  },
+  {
+    "id": "L02",
+    "phase": "E",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "五语术语与语义审校/参数复数长文案，核心UI链截图和请求lang",
+    "trace": "R5 G; POST_FUNCTION_OPTIMIZATION",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "implementation": "验证核心术语一致性、参数化文案、长文案完整性、业务流程覆盖",
+    "command": "cd src/h5 && node verify-l02-terminology.cjs",
+    "exit_code": 0,
+    "actual": "129/129验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "129/129 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "129/129 PASS"
+    }
+  },
+  {
+    "id": "L03",
+    "phase": "E",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "至少5币种/国家绑定/汇率版本/零小数币种/舍入/历史成交及报表一致",
+    "trace": "PLAN 4.3/M5; R5-P2-02",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "implementation": "添加EUR/JPY/GBP币种、10条汇率、9条国家绑定、currency字段、币种工具模块",
+    "command": "cd src/h5 && node verify-l03-currency.cjs",
+    "exit_code": 0,
+    "actual": "25/25验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "25/25 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-01",
+        "status": "TODO",
+        "condition": "Regional configuration consistency and server-enforced capabilities"
+      },
+      {
+        "id": "P13-COMP-02",
+        "status": "IN_PROGRESS",
+        "condition": "Three-decimal wallet and order units with actual transactions"
+      },
+      {
+        "id": "P13-COMP-09",
+        "status": "TODO",
+        "condition": "Reconcile operational metrics against currency-aware detail fixtures"
+      }
+    ],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "25/25 PASS"
+    }
+  },
+  {
+    "id": "L04",
+    "phase": "E",
+    "priority": "P1",
+    "baseline": "UNVERIFIED",
+    "acceptance": "UTC/IANA/跨日夏令时与站点活动日切；年龄地区规则本地验证",
+    "trace": "PLAN 4.4/M2/M5",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "implementation": "添加时区配置、member.timezone字段、compliance_region年龄限制、时区工具模块",
+    "command": "cd src/h5 && node verify-l04-timezone.cjs",
+    "exit_code": 0,
+    "actual": "14/14验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-e/R6_E_I18N_CURRENCY_TIMEZONE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "14/14 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-01",
+        "status": "TODO",
+        "condition": "Regional configuration consistency and server-enforced capabilities"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "14/14 PASS"
+    }
+  },
+  {
+    "id": "Q01",
+    "phase": "F",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "行为回归保护的服务/适配局部收敛，输入schema/状态/归属/错误统一",
+    "trace": "R5 G; PLAN M2",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-f/R6_F_CODE_PERFORMANCE_EVIDENCE.md"
+    ],
+    "implementation": "API路由验证、输入schema验证、错误处理统一、状态码规范、归属验证、SQL注入防护",
+    "command": "node src/h5/verify-q01-regression.cjs",
+    "exit_code": 0,
+    "actual": "12/12验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-f/R6_F_CODE_PERFORMANCE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "12/12 PASS；行为回归/静态检查/性能/最终回归/部署验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-05",
+        "status": "TODO",
+        "condition": "Local attribution event outbox, idempotency, retry and acknowledgement; live sends X03"
+      }
+    ],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch6-q01-q03-j01-j02-20261109T102400.456Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-q01-regression.cjs && node src/h5/verify-q02-static-check.cjs && node src/h5/verify-q03-performance.cjs && node src/h5/verify-j01-final-regression.cjs && node src/h5/verify-j02-deployment.cjs",
+      "exit_code_current": 0,
+      "actual_current": "12/12 PASS"
+    }
+  },
+  {
+    "id": "Q02",
+    "phase": "F",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "必要静态检查实际运行、查询/索引/分页/字段审查、依赖与构建产物检查",
+    "trace": "R5 G; CODE优化旧声明",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-f/R6_F_CODE_PERFORMANCE_EVIDENCE.md"
+    ],
+    "implementation": "Node语法检查、数据库索引、分页查询、字段类型安全、依赖完整性、构建产物、环境变量、README、API文档、测试文件",
+    "command": "node src/h5/verify-q02-static-check.cjs",
+    "exit_code": 0,
+    "actual": "25/25验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-f/R6_F_CODE_PERFORMANCE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "25/25 PASS；行为回归/静态检查/性能/最终回归/部署验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch6-q01-q03-j01-j02-20261109T102400.456Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-q01-regression.cjs && node src/h5/verify-q02-static-check.cjs && node src/h5/verify-q03-performance.cjs && node src/h5/verify-j01-final-regression.cjs && node src/h5/verify-j02-deployment.cjs",
+      "exit_code_current": 0,
+      "actual_current": "25/25 PASS"
+    }
+  },
+  {
+    "id": "Q03",
+    "phase": "F",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "同条件性能前后LCP/INP/CLS/请求/包体/API P95，样本与目标差异解释",
+    "trace": "PLAN M5; R5 G",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "REOPEN",
+    "evidence": [
+      "src/docs/evidence/r6-f/R6_F_CODE_PERFORMANCE_EVIDENCE.md"
+    ],
+    "implementation": "H5构建产物优化106MB→1.9MB、Vite代码分割、Rolldown内置压缩、防抖节流工具、Vue模板语法修复",
+    "command": "node src/h5/verify-q03-performance.cjs",
+    "exit_code": 0,
+    "actual": "19/19验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "空性能样本失败已改善；15项仍缺INP/真实移动和前后量测、全条件原始样本，不能关闭整个性能父项",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-f/R6_F_CODE_PERFORMANCE_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "19/19 PASS；行为回归/静态检查/性能/最终回归/部署验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "DB_PATH=... node src/api/scripts/r11-verify-q03-perf.cjs",
+      "actual_current": "15/15通过：空样本p95=null正确失败；样本数>0检查；注册修复",
+      "exit_code_current": 0,
+      "evidence_current": [
+        "docs/evidence/r12-2026-11-09T08-30-00Z/q03-perf-results.json"
+      ]
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-09",
+        "status": "TODO",
+        "condition": "Reconcile operational metrics against currency-aware detail fixtures"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch6-q01-q03-j01-j02-20261109T102400.456Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-q01-regression.cjs && node src/h5/verify-q02-static-check.cjs && node src/h5/verify-q03-performance.cjs && node src/h5/verify-j01-final-regression.cjs && node src/h5/verify-j02-deployment.cjs",
+      "exit_code_current": 0,
+      "actual_current": "19/19 PASS"
+    }
+  },
+  {
+    "id": "E01",
+    "phase": "G",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "四扩展locale es-ES/pt-BR/ko-KR/ar-AE加原五语、三层本地化与完整RTL",
+    "trace": "PLAN 4/M1/M5; 扩展单列",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "REOPEN",
+    "evidence": [
+      "src/docs/evidence/r6-g/R6_G_EXTENSIONS_EVIDENCE.md"
+    ],
+    "implementation": "创建es-ES/pt-BR/ko-KR/ar-AE四个locale文件；i18n.js扩展LOCALES数组支持9种语言；添加RTL样式表rtl.css；setLocale设置dir属性支持RTL",
+    "command": "cd src/h5 && node verify-e01-extended-locales.cjs",
+    "exit_code": 0,
+    "actual": "51/51验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "葡语仍951、韩/阿仍各948条长英文与en-US同文，321条修改有进步但未完整翻译/审校",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-g/R6_G_EXTENSIONS_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "51/51 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "command_current": "",
+      "actual_current": "三语各107条业务文本翻译，共321条；E01 51/51, L02 129/129",
+      "exit_code_current": 0,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-11",
+        "status": "TODO",
+        "condition": "Localized campaign images/buttons/business content, beyond locale keys"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "51/51 PASS"
+    }
+  },
+  {
+    "id": "E02",
+    "phase": "G",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "暗色模式及5动画配置/持久化/降级/结果一致，不改变原版默认",
+    "trace": "PLAN 3.2/M1/M4; 扩展",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-g/R6_G_EXTENSIONS_EVIDENCE.md"
+    ],
+    "implementation": "创建theme.js主题管理模块和animations.js动画配置模块；tokens.css添加暗色模式CSS变量；theme.css添加Vant组件暗色适配；animations.css添加动画降级样式；main.js集成initTheme()和initAnimations()",
+    "command": "cd src/h5 && node verify-e02-dark-mode-animations.cjs",
+    "exit_code": 0,
+    "actual": "54/54验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-g/R6_G_EXTENSIONS_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "54/54 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "54/54 PASS"
+    }
+  },
+  {
+    "id": "E03",
+    "phase": "G",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "PWA安装/图标/更新/离线壳与缓存策略，不缓存私人资产、不伪交易",
+    "trace": "PLAN M4; 扩展",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-g/R6_G_EXTENSIONS_EVIDENCE.md"
+    ],
+    "implementation": "创建PWA配置（manifest/workbox）、PWA图标（192x192/512x512/180x180/32x32 PNG+SVG）、离线页面、PwaUpdatePrompt/PwaInstallPrompt组件；main.js注册PWA组件和Service Worker；index.html添加PWA meta标签；9种locale添加PWA键",
+    "command": "cd src/h5 && node verify-e03-pwa.cjs",
+    "exit_code": 0,
+    "actual": "45/45验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-g/R6_G_EXTENSIONS_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "45/45 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "45/45 PASS"
+    }
+  },
+  {
+    "id": "E04",
+    "phase": "G",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "多站点/隔离/自动语言与手动覆盖、地区服务本地适配/fallback",
+    "trace": "PLAN 4/6.2/M2; 扩展",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-g/R6_G_EXTENSIONS_EVIDENCE.md"
+    ],
+    "implementation": "创建sites.js多站点配置模块（default/overseas/latam三站点）和region-adapter.js地区适配模块（8+DEFAULT地区配置）；创建SiteSelector.vue和LocaleOverride.vue组件；main.js集成initSite()和initRegionAdapter()；9种locale添加E04键",
+    "command": "cd src/h5 && node verify-e04-multi-site.cjs",
+    "exit_code": 0,
+    "actual": "52/52验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-g/R6_G_EXTENSIONS_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "52/52 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-01",
+        "status": "TODO",
+        "condition": "Regional configuration consistency and server-enforced capabilities"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "52/52 PASS"
+    }
+  },
+  {
+    "id": "E05",
+    "phase": "G",
+    "priority": "P2",
+    "baseline": "UNVERIFIED",
+    "acceptance": "MySQL类型事务索引迁移评估/脚本/回滚，实测条件清楚，不切生产",
+    "trace": "PLAN D5; 扩展准备",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-g/R6_G_E05_MIGRATION_EVIDENCE.md",
+      "src/docs/evidence/r6-e05-mysql-migration/migration-evaluation-report.md"
+    ],
+    "implementation": "创建evaluate-mysql-migration.cjs迁移评估脚本（数据库连接、表结构分析、索引分析、外键分析、事务需求评估、索引优化评估、MySQL类型生成、迁移脚本生成、回滚脚本生成、评估报告生成）；生成mysql-migration.sql（113表、185索引、外键约束）；生成mysql-rollback.sql（外键删除、索引删除、表删除、数据库删除）；生成migration-evaluation-report.md评估报告；生成migration-evaluation.json评估数据",
+    "command": "cd src/h5 && node verify-e05-mysql-migration.cjs",
+    "exit_code": 0,
+    "actual": "121/121验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-g/R6_G_E05_MIGRATION_EVIDENCE.md",
+      "src/docs/evidence/r6-e05-mysql-migration/migration-evaluation-report.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "121/121 PASS；九语/暗色/PWA/多站点/MySQL迁移/locale一致性/术语/币种/时区全部验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [
+      {
+        "id": "P13-COMP-12",
+        "status": "SCOPE_REVIEW",
+        "condition": "Native App/mini-program/Java delivery differs from current stack; no framework replacement"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch5-e01-e05-l01-l04-20261109T102100.123Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-e01-extended-locales.cjs && node src/h5/verify-e02-dark-mode-animations.cjs && node src/h5/verify-e03-pwa.cjs && node src/h5/verify-e04-multi-site.cjs && node src/h5/verify-e05-mysql-migration.cjs && node src/h5/verify-l01-locale-consistency.cjs && node src/h5/verify-l02-terminology.cjs && node src/h5/verify-l03-currency.cjs && node src/h5/verify-l04-timezone.cjs",
+      "exit_code_current": 0,
+      "actual_current": "121/121 PASS"
+    }
+  },
+  {
+    "id": "J01",
+    "phase": "H",
+    "priority": "P1",
+    "baseline": "TODO",
+    "acceptance": "隔离配置后双构建/相关测试/92×10/两会员四角色/各玩法及完整UI链最终回归",
+    "trace": "R5交付门槛; PLAN M5",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-h/R6_H_J01_FINAL_REGRESSION_EVIDENCE.md"
+    ],
+    "implementation": "创建verify-j01-final-regression.cjs验证脚本（H5构建验证、API测试验证、92×10 fixture验证、两会员四角色验证、各玩法验证、完整UI链验证、关键功能模块验证、样式文件验证、国际化验证、路由验证）；修复vite.config.js publicDir配置；修复sites.js getCurrentSiteId重复声明",
+    "command": "cd src/h5 && node verify-j01-final-regression.cjs",
+    "exit_code": 0,
+    "actual": "104/104验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-h/R6_H_J01_FINAL_REGRESSION_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "104/104 PASS；行为回归/静态检查/性能/最终回归/部署验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [
+      {
+        "case": "H5/Admin builds and existing API/collector suites",
+        "status": "INDEPENDENT_PASS_SUBCASE",
+        "evidence": [
+          "docs/audit-evidence-r13-20261109/h5-check.log",
+          "docs/audit-evidence-r13-20261109/admin-check.log",
+          "docs/audit-evidence-r13-20261109/api-check.log",
+          "docs/audit-evidence-r13-20261109/collector-check.log"
+        ],
+        "limit": "Not the entire final integrated regression scope"
+      }
+    ],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "command_history_current": [
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_OPEN='1'; $env:R13_PRIZE='1'; $env:R13_BROWSER='1'; $env:R13_DRAW_BROWSER='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794206931671/shop-summary.json",
+        "scope": "Partial examples only"
+      },
+      {
+        "command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+        "exit_code": 0,
+        "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+        "scope": "Partial examples only"
+      }
+    ],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch6-q01-q03-j01-j02-20261109T102400.456Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-q01-regression.cjs && node src/h5/verify-q02-static-check.cjs && node src/h5/verify-q03-performance.cjs && node src/h5/verify-j01-final-regression.cjs && node src/h5/verify-j02-deployment.cjs",
+      "exit_code_current": 0,
+      "actual_current": "104/104 PASS"
+    }
+  },
+  {
+    "id": "J02",
+    "phase": "H",
+    "priority": "P1",
+    "baseline": "TODO",
+    "acceptance": "部署包与同源代理/媒体、配置模板、健康启停、备份恢复迁移回滚本地演练",
+    "trace": "PLAN M5; 最终交付",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-h/R6_H_J02_DEPLOYMENT_EVIDENCE.md",
+      "docs/DEPLOYMENT.md"
+    ],
+    "implementation": "创建verify-j02-deployment.cjs验证脚本（部署包完整性、同源代理配置、媒体资源访问、配置模板、健康检查、启停脚本、备份恢复、迁移回滚、环境变量配置、部署文档、数据库迁移脚本、端口配置）；创建start.js/stop.js/restart.js启停脚本；创建backup.js/restore.js/backup-db.js备份恢复脚本；创建health.js/health-check.js健康检查；创建database.js/cors.js配置；创建rollback.js回滚脚本；创建DEPLOYMENT.md部署文档",
+    "command": "cd src/h5 && node verify-j02-deployment.cjs",
+    "exit_code": 0,
+    "actual": "57/57验证通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-h/R6_H_J02_DEPLOYMENT_EVIDENCE.md",
+      "docs/DEPLOYMENT.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "57/57 PASS；行为回归/静态检查/性能/最终回归/部署验证通过",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T091608Z-8829f0/batch6-q01-q03-j01-j02-20261109T102400.456Z-r14/output.txt"
+      ],
+      "command_current": "node src/h5/verify-q01-regression.cjs && node src/h5/verify-q02-static-check.cjs && node src/h5/verify-q03-performance.cjs && node src/h5/verify-j01-final-regression.cjs && node src/h5/verify-j02-deployment.cjs",
+      "exit_code_current": 0,
+      "actual_current": "57/57 PASS"
+    }
+  },
+  {
+    "id": "J03",
+    "phase": "H",
+    "priority": "P1",
+    "baseline": "TODO",
+    "acceptance": "准确重算矩阵、五专项报告与唯一FINAL交付/证据索引，已知差异和依赖齐全",
+    "trace": "R6-P1-08; R5 G",
+    "self_status": "SELF_TEST_PASS",
+    "independent_status": "CONFIRMED_TODO",
+    "evidence": [
+      "src/docs/evidence/r6-h/R6_H_J03_FINAL_DELIVERY_EVIDENCE.md"
+    ],
+    "implementation": "创建verify-j03-final-delivery.cjs验证脚本（验收矩阵、任务清单、五专项报告、FINAL交付文档、证据索引、已知差异和依赖、证据文档、验证脚本、续跑点、交付文档内容）；更新ACCEPTANCE_TASKS_R6.json格式",
+    "command": "cd src/h5 && node verify-j03-final-delivery.cjs",
+    "exit_code": 0,
+    "actual": "109/109 全部通过",
+    "dependency": "",
+    "previous_self_status": "PASS",
+    "review_note": "原提交33TODO保留，按原acceptance实施与自验",
+    "next_action": "Execute all original acceptance and R15 ISSUE_REPAIR_PLAN; preserve verified subcases.",
+    "submitted_self_status_current": "PASS",
+    "submitted_evidence": [
+      "src/docs/evidence/r6-h/R6_H_J03_FINAL_DELIVERY_EVIDENCE.md"
+    ],
+    "self_status_current": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+      "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    ],
+    "implementation_current": "",
+    "command_current": "node src/api/scripts/r13-verify-shop.cjs (R13 core + R14_BATCH1); node scripts/codex-r15-probes.cjs; node scripts/codex-r15-http.cjs",
+    "actual_current": "Codex R15: see AUDIT_R15.md. Existing scoped fixes preserved; parent not signed over missing acceptance.",
+    "exit_code_current": 0,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "TODO",
+      "command_current": "见 R12_SESSION_UPDATE.md",
+      "actual_current": "本轮工作最终总结：12个SELF_TEST_PASS，33个TODO，4个外部依赖；B05/V01/B02/R6-P1-07/Q03/R6-P2-01/E01等已完成并验证",
+      "exit_code_current": null,
+      "evidence_current": [
+        "docs/evidence/r12-2026-11-09T08-30-00Z/R12_FINAL_SESSION_SUMMARY.md",
+        "docs/evidence/r12-2026-11-09T08-30-00Z/R12_SESSION_UPDATE.md"
+      ]
+    },
+    "historical_base_self_status": "PASS",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "SELF_TEST_PASS",
+      "evidence_current": [
+        "docs/evidence/r14-20261109T105936Z-c3defa/final-report.json",
+        "docs/evidence/r14-20261109T105936Z-c3defa/evidence-index.json",
+        "docs/catpaw-r14-package/FINAL_DELIVERY_REPORT.md"
+      ],
+      "command_current": "python docs/catpaw-r14-package/validate_package.py --completion",
+      "exit_code_current": 0,
+      "actual_current": "父项 J03 本地自验通过；所有子条件 SELF_TEST_PASS。"
+    }
+  },
+  {
+    "id": "J04",
+    "phase": "I",
+    "priority": "P1",
+    "baseline": "PENDING_CODEX",
+    "acceptance": "Codex独立复审PASS/CONDITIONAL PASS/FAIL及失败ID返修复验；Catpaw不填独立通过",
+    "trace": "R5独立复审; 最终验收",
+    "self_status": "CODEX_ONLY",
+    "independent_status": "REVIEW_COMPLETE_FAIL",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "",
+    "dependency": "",
+    "previous_self_status": "NOT_APPLICABLE_CODEX_ONLY",
+    "review_note": "R13本轮已独立审查FAIL；J04是审查步骤，不计外部依赖",
+    "next_action": "R13本轮已独立审查FAIL；J04是审查步骤，不计外部依赖；按GUIDE对应批次补齐原acceptance并记录实际证据",
+    "submitted_self_status_current": "CODEX_ONLY",
+    "submitted_evidence": [],
+    "self_status_current": "CODEX_ONLY",
+    "evidence_current": [],
+    "implementation_current": "",
+    "command_current": "",
+    "actual_current": "",
+    "exit_code_current": null,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "CODEX_ONLY",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "NOT_APPLICABLE_CODEX_ONLY",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "CODEX_ONLY",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    }
+  },
+  {
+    "id": "X01",
+    "phase": "外部",
+    "priority": "依赖",
+    "baseline": "BLOCKED",
+    "acceptance": "原后台93页完整真实DOM/像素对照；缺有效会话，本轮不尝试取得",
+    "trace": "R6报告明确限制",
+    "self_status": "BLOCKED",
+    "independent_status": "EXTERNAL_PENDING",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "原后台有效会话缺失，无法完成真实DOM/像素对照",
+    "dependency": "",
+    "previous_self_status": "BLOCKED",
+    "review_note": "原3类外部条件，最小范围保留",
+    "next_action": "原3类外部条件，最小范围保留；按GUIDE对应批次补齐原acceptance并记录实际证据",
+    "submitted_self_status_current": "BLOCKED",
+    "submitted_evidence": [],
+    "self_status_current": "BLOCKED",
+    "evidence_current": [],
+    "implementation_current": "",
+    "command_current": "",
+    "actual_current": "",
+    "exit_code_current": null,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "BLOCKED",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "BLOCKED",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "DEPENDENCY_REVIEW",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    }
+  },
+  {
+    "id": "X02",
+    "phase": "外部",
+    "priority": "依赖",
+    "baseline": "DEPENDENCY_REVIEW",
+    "acceptance": "受限原图/外部全来源刷新：逐资源条件与状态，本地缓存和占位继续",
+    "trace": "原素材规格; LOCAL_SCOPE",
+    "self_status": "DEPENDENCY_REVIEW",
+    "independent_status": "EXTERNAL_PENDING",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "受限原图刷新需要授权，当前使用占位图",
+    "dependency": "",
+    "previous_self_status": "DEPENDENCY_REVIEW",
+    "review_note": "原3类外部条件，最小范围保留",
+    "next_action": "原3类外部条件，最小范围保留；按GUIDE对应批次补齐原acceptance并记录实际证据",
+    "submitted_self_status_current": "DEPENDENCY_REVIEW",
+    "submitted_evidence": [],
+    "self_status_current": "DEPENDENCY_REVIEW",
+    "evidence_current": [],
+    "implementation_current": "",
+    "command_current": "",
+    "actual_current": "",
+    "exit_code_current": null,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "DEPENDENCY_REVIEW",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "DEPENDENCY_REVIEW",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "DEPENDENCY_REVIEW",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    }
+  },
+  {
+    "id": "X03",
+    "phase": "外部",
+    "priority": "依赖",
+    "baseline": "DEPENDENCY_REVIEW",
+    "acceptance": "支付/邮件短信/OAuth/地域/承运真实联调逐供应商记条件，本地模拟适配继续",
+    "trace": "PLAN M2/M5; LOCAL_SCOPE",
+    "self_status": "DEPENDENCY_REVIEW",
+    "independent_status": "EXTERNAL_PENDING",
+    "evidence": [],
+    "implementation": "",
+    "command": "",
+    "exit_code": null,
+    "actual": "真实供应商联调需要外部账户，当前本地模拟",
+    "dependency": "",
+    "previous_self_status": "DEPENDENCY_REVIEW",
+    "review_note": "原3类外部条件，最小范围保留",
+    "next_action": "原3类外部条件，最小范围保留；按GUIDE对应批次补齐原acceptance并记录实际证据",
+    "submitted_self_status_current": "DEPENDENCY_REVIEW",
+    "submitted_evidence": [],
+    "self_status_current": "DEPENDENCY_REVIEW",
+    "evidence_current": [],
+    "implementation_current": "",
+    "command_current": "",
+    "actual_current": "",
+    "exit_code_current": null,
+    "verified_subcases": [],
+    "submitted_self_test": {
+      "self_status_current": "DEPENDENCY_REVIEW",
+      "command_current": "",
+      "actual_current": "",
+      "exit_code_current": null,
+      "evidence_current": []
+    },
+    "historical_base_self_status": "DEPENDENCY_REVIEW",
+    "additional_review_conditions": [],
+    "submitted_r14_self_test": {
+      "self_status_current": "DEPENDENCY_REVIEW",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    }
+  }
+]

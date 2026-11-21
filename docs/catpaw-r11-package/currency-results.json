@@ -1,0 +1,72 @@
+[
+  {
+    "test": "delivered BOX92 stock precondition",
+    "goods": [
+      {
+        "stock": 0,
+        "count": 14
+      }
+    ]
+  },
+  {
+    "test": "isolated service identity",
+    "pid": 25212,
+    "port": 61869,
+    "db": "E:\\逆向\\1\\docs\\audit-evidence-r11-20261109\\runtime.db"
+  },
+  {
+    "test": "normal synthetic login",
+    "currency": "JPY",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "currency order conversion",
+    "currency": "JPY",
+    "code": 200,
+    "message": "订单创建成功",
+    "boxPriceCnyMinor": 12900,
+    "configuredCnyJpyRate": 20,
+    "expectedMinor": 2580,
+    "actualMinor": 129,
+    "actualBalanceDelta": 129
+  },
+  {
+    "test": "normal draw",
+    "currency": "JPY",
+    "code": 200,
+    "prizes": 1
+  },
+  {
+    "test": "JPY withdrawal unit consistency",
+    "requestedMajor": 100,
+    "expectedMinor": 100,
+    "code": 200,
+    "actualBalanceDelta": 10000,
+    "actualFreezeDelta": 10000,
+    "storedAmount": 10000
+  },
+  {
+    "test": "normal synthetic login",
+    "currency": "CNY",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "currency order conversion",
+    "currency": "CNY",
+    "code": 200,
+    "message": "订单创建成功",
+    "boxPriceCnyMinor": 12900,
+    "configuredCnyJpyRate": 20,
+    "expectedMinor": 12900,
+    "actualMinor": 12900,
+    "actualBalanceDelta": 12900
+  },
+  {
+    "test": "normal draw",
+    "currency": "CNY",
+    "code": 200,
+    "prizes": 1
+  }
+]

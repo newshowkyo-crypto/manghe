@@ -1,0 +1,1621 @@
+{
+  "active_versions": 58,
+  "matching_failure_count": 57,
+  "failures": [
+    {
+      "version": 46,
+      "box": 26,
+      "unmatched_odds": [
+        {
+          "id": 486,
+          "title": "A赏"
+        },
+        {
+          "id": 485,
+          "title": "B赏"
+        },
+        {
+          "id": 488,
+          "title": "C赏"
+        },
+        {
+          "id": 489,
+          "title": "D赏"
+        },
+        {
+          "id": 490,
+          "title": "E赏"
+        },
+        {
+          "id": 491,
+          "title": "F赏"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 47,
+      "box": 88,
+      "unmatched_odds": [
+        {
+          "id": 523,
+          "title": "神话款"
+        },
+        {
+          "id": 524,
+          "title": "传说款"
+        },
+        {
+          "id": 527,
+          "title": "普通款"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 48,
+      "box": 89,
+      "unmatched_odds": [
+        {
+          "id": 565,
+          "title": "普通款"
+        },
+        {
+          "id": 568,
+          "title": "神话款"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 49,
+      "box": 92,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 50,
+      "box": 50,
+      "unmatched_odds": [
+        {
+          "id": 487,
+          "title": "14碰"
+        },
+        {
+          "id": 479,
+          "title": "13碰"
+        },
+        {
+          "id": 478,
+          "title": "12碰"
+        },
+        {
+          "id": 477,
+          "title": "11碰"
+        },
+        {
+          "id": 476,
+          "title": "10碰"
+        },
+        {
+          "id": 475,
+          "title": "9碰"
+        },
+        {
+          "id": 474,
+          "title": "8碰"
+        },
+        {
+          "id": 473,
+          "title": "7碰"
+        },
+        {
+          "id": 472,
+          "title": "6碰"
+        },
+        {
+          "id": 471,
+          "title": "5碰"
+        },
+        {
+          "id": 461,
+          "title": "4碰"
+        },
+        {
+          "id": 460,
+          "title": "3碰"
+        },
+        {
+          "id": 459,
+          "title": "2碰"
+        },
+        {
+          "id": 458,
+          "title": "1碰"
+        },
+        {
+          "id": 457,
+          "title": "0碰"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 51,
+      "box": 46,
+      "unmatched_odds": [
+        {
+          "id": 462,
+          "title": "A赏"
+        },
+        {
+          "id": 492,
+          "title": "B赏"
+        },
+        {
+          "id": 493,
+          "title": "C赏"
+        },
+        {
+          "id": 494,
+          "title": "D赏"
+        },
+        {
+          "id": 495,
+          "title": "E赏"
+        },
+        {
+          "id": 496,
+          "title": "F赏"
+        },
+        {
+          "id": 497,
+          "title": "G赏"
+        },
+        {
+          "id": 498,
+          "title": "H赏"
+        },
+        {
+          "id": 499,
+          "title": "I赏"
+        },
+        {
+          "id": 500,
+          "title": "J赏"
+        },
+        {
+          "id": 501,
+          "title": "K赏"
+        },
+        {
+          "id": 502,
+          "title": "L赏"
+        },
+        {
+          "id": 503,
+          "title": "M赏"
+        },
+        {
+          "id": 504,
+          "title": "N赏"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 52,
+      "box": 95,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 53,
+      "box": 96,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 54,
+      "box": 97,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 55,
+      "box": 98,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 56,
+      "box": 99,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 57,
+      "box": 100,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 58,
+      "box": 101,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 59,
+      "box": 102,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 60,
+      "box": 103,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 61,
+      "box": 104,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 62,
+      "box": 105,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 63,
+      "box": 106,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 64,
+      "box": 107,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 65,
+      "box": 108,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 66,
+      "box": 109,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 67,
+      "box": 110,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 68,
+      "box": 111,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 69,
+      "box": 112,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 70,
+      "box": 115,
+      "unmatched_odds": [
+        {
+          "id": 569,
+          "title": "R16 A赏"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 71,
+      "box": 86,
+      "unmatched_odds": [
+        {
+          "id": 570,
+          "title": "牧日者充气床垫打地铺家用全自动单双人靠背气垫床户外野露营便携"
+        },
+        {
+          "id": 571,
+          "title": "苹果ipad Air"
+        },
+        {
+          "id": 572,
+          "title": "小米15Ultra"
+        },
+        {
+          "id": 573,
+          "title": "影石运动相机"
+        },
+        {
+          "id": 574,
+          "title": "苹果17Pro Max"
+        },
+        {
+          "id": 575,
+          "title": "华为手写笔"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 72,
+      "box": 150,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 73,
+      "box": 151,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 74,
+      "box": 152,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 75,
+      "box": 153,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 76,
+      "box": 154,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 77,
+      "box": 155,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 78,
+      "box": 156,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 79,
+      "box": 157,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 80,
+      "box": 158,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 81,
+      "box": 159,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 82,
+      "box": 160,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 83,
+      "box": 161,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 84,
+      "box": 162,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 85,
+      "box": 163,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 86,
+      "box": 164,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 87,
+      "box": 165,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 88,
+      "box": 166,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 89,
+      "box": 172,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 90,
+      "box": 173,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 91,
+      "box": 174,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 92,
+      "box": 180,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 93,
+      "box": 181,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 94,
+      "box": 182,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 95,
+      "box": 188,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 96,
+      "box": 189,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 97,
+      "box": 190,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 98,
+      "box": 196,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 99,
+      "box": 197,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 100,
+      "box": 198,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 102,
+      "box": 225,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    },
+    {
+      "version": 103,
+      "box": 226,
+      "unmatched_odds": [
+        {
+          "id": 518,
+          "title": "神话款"
+        },
+        {
+          "id": 519,
+          "title": "传说"
+        },
+        {
+          "id": 520,
+          "title": "史诗"
+        },
+        {
+          "id": 522,
+          "title": "普通"
+        }
+      ],
+      "pool_fields": [
+        "odds_id",
+        "goods_ids",
+        "goods"
+      ]
+    }
+  ]
+}

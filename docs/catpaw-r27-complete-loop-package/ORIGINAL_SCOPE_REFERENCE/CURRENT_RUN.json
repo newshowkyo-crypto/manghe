@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED",
+  "run_id": "r15-20261110T135852Z-163407",
+  "evidence_dir": "E:\\逆向\\1\\docs\\evidence\\r15-20261110T135852Z-163407",
+  "database": "E:\\逆向\\1\\docs\\evidence\\r15-20261110T135852Z-163407\\runtime.db",
+  "profile": "r15",
+  "ports": {
+    "api": 3650,
+    "h5": 5723,
+    "admin": 5724
+  },
+  "created_by": "catpaw-r15-package/prepare_run.py"
+}

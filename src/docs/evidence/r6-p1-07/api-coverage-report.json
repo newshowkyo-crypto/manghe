@@ -1,0 +1,485 @@
+{
+  "generated_at": "2026-11-09T09:55:43.127Z",
+  "menu_count": 93,
+  "unique_resources": 68,
+  "api_results": [
+    {
+      "resource": "index",
+      "apiPath": "/admin/dashboard/stats",
+      "status": 200,
+      "code": 200,
+      "ok": true
+    },
+    {
+      "resource": "general",
+      "apiPath": "/admin/config_website/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "compliance",
+      "apiPath": "/admin/compliance_region/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "currency_manage",
+      "apiPath": "/admin/currency/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box",
+      "apiPath": "/admin/blind_box/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box.goods",
+      "apiPath": "/admin/blind_box_goods/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box.buy",
+      "apiPath": "/admin/blind_box_buy/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box.odds_group",
+      "apiPath": "/admin/odds_group/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "general.tower_levels",
+      "apiPath": "/admin/tower_level/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box.prize_record",
+      "apiPath": "/admin/prize_record/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box.prize_give_log",
+      "apiPath": "/admin/prize_give_log/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "ComplaintManage",
+      "apiPath": "/admin/complaint/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "goods.order",
+      "apiPath": "/admin/goods_order/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box.order",
+      "apiPath": "/admin/blind_box_order/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "recharge",
+      "apiPath": "/admin/recharge_order/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "goods.menu",
+      "apiPath": "/admin/goods_menu/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "goods",
+      "apiPath": "/admin/goods/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "integral_points_goods",
+      "apiPath": "/admin/integral_points_goods/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "integral_points_goods_category",
+      "apiPath": "/admin/integral_points_goods_category/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member",
+      "apiPath": "/admin/member/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.level",
+      "apiPath": "/admin/member_level/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.money_log",
+      "apiPath": "/admin/money_log/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.withdrawal",
+      "apiPath": "/admin/withdrawal/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.qiandao_log",
+      "apiPath": "/admin/qiandao_log/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.address",
+      "apiPath": "/admin/member_address/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.bank",
+      "apiPath": "/admin/member_bank/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.popularize_log",
+      "apiPath": "/admin/popularize_log/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.consumption_level",
+      "apiPath": "/admin/member_consumption_level/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "statistics",
+      "apiPath": "/admin/statistics/overall",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "general.bank",
+      "apiPath": "/admin/system_bank/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "notice",
+      "apiPath": "/admin/notice/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "MemberTag",
+      "apiPath": "/admin/member_tag/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "sys_reward",
+      "apiPath": "/admin/sys_reward/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "newer",
+      "apiPath": "/admin/newer_present/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "task",
+      "apiPath": "/admin/task/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "cdkey",
+      "apiPath": "/admin/cdkey/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "card",
+      "apiPath": "/admin/card/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.card",
+      "apiPath": "/admin/member_card/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "general.qiandao_set",
+      "apiPath": "/admin/config_qiandao/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "red_packet",
+      "apiPath": "/admin/red_packet/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "upload_files",
+      "apiPath": "/admin/upload_files/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "front_button",
+      "apiPath": "/admin/front_button/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "news.category",
+      "apiPath": "/admin/news_category/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "news",
+      "apiPath": "/admin/news/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "advert",
+      "apiPath": "/admin/advert/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "general.sys_data_del",
+      "apiPath": "/admin/config_maintenance/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "general.short_link",
+      "apiPath": "/admin/short_link/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box_match_probability",
+      "apiPath": "/admin/blind_box_match_probability/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box_match_win_record",
+      "apiPath": "/admin/blind_box_match_win_record/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box_match_guarantee_goods",
+      "apiPath": "/admin/blind_box_match_guarantee_goods/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "blind_box.lord_record",
+      "apiPath": "/admin/lord_record/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "Coupon",
+      "apiPath": "/admin/coupon/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "integral_points_coupon",
+      "apiPath": "/admin/coupon_integral/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "coupon",
+      "apiPath": "/admin/coupon/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "member.coupon",
+      "apiPath": "/admin/member_coupon/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "rank",
+      "apiPath": "/admin/rank_info/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "welfare_room",
+      "apiPath": "/admin/welfare_room/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "welfare_room_goods",
+      "apiPath": "/admin/welfare_room_goods/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "welfare_pool",
+      "apiPath": "/admin/welfare_pool/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "RiskAlert",
+      "apiPath": "/admin/risk_alert/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "security_protect",
+      "apiPath": "/admin/security_protect_log/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "cooperation",
+      "apiPath": "/admin/cooperation/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "agreement",
+      "apiPath": "/admin/agreement/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "AuthGroup",
+      "apiPath": "/admin/auth_group/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "admin",
+      "apiPath": "/admin/admin/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "AdminLog",
+      "apiPath": "/admin/admin_log/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "auth",
+      "apiPath": "/admin/auth_group/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "resource": "version_manager",
+      "apiPath": "/admin/version_manager/list",
+      "status": 200,
+      "code": 0,
+      "ok": true
+    }
+  ],
+  "passed": 87,
+  "failed": 0
+}

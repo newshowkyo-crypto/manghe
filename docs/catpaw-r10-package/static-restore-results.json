@@ -1,0 +1,53 @@
+{
+  "submittedCounts": {
+    "TODO": 17,
+    "SELF_TEST_PASS": 28,
+    "CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "explicitTodo": [
+    "S00",
+    "S02",
+    "B01",
+    "B02",
+    "B03",
+    "R6-P1-07",
+    "A01",
+    "A02",
+    "R6-P1-04",
+    "V01",
+    "V02",
+    "V03",
+    "L02",
+    "L04",
+    "Q03",
+    "J01",
+    "J03"
+  ],
+  "registryCount": 93,
+  "adminVueCount": 18,
+  "h5DistBytes": 112139860,
+  "locales": {
+    "pt-BR": {
+      "leaves": 2275,
+      "longEnglishMatches": 1177
+    },
+    "ko-KR": {
+      "leaves": 2275,
+      "longEnglishMatches": 1177
+    },
+    "ar-AE": {
+      "leaves": 2275,
+      "longEnglishMatches": 1177
+    }
+  },
+  "restore": {
+    "integrity": "ok",
+    "markerCount": 0,
+    "objects": {
+      "index": 50,
+      "table": 114
+    }
+  }
+}

@@ -1,0 +1,21 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),state=JSON.parse(fs.readFileSync(path.join(root,'docs/catpaw-r15-package/CURRENT_RUN.json'),'utf8'));
+process.env.DB_PATH=state.database;process.env.RUN_ID=state.run_id;process.env.V6_PROFILE=state.profile;
+require('../src/api/lib/test-config').getWriteContext({api:false});
+const Database=require('../src/api/node_modules/better-sqlite3'),db=new Database(state.database);db.pragma('foreign_keys=ON');
+const tower=require('../src/api/lib/gameplay-tower'),pool=require('../src/api/lib/gameplay-welfare-pool');tower.ensureSchema(db);pool.ensureSchema(db);
+const results=[];const save=(name,actual)=>results.push({name,actual});
+const member=Number(db.prepare("INSERT INTO member(mobile,password,nickname,balance,integral,status,currency_code) VALUES(?,?,?,100000,0,1,'CNY')").run('codex-audit-'+crypto.randomUUID(),require('../src/api/node_modules/bcryptjs').hashSync(crypto.randomUUID(),10),'Codex synthetic').lastInsertRowid);
+function box(){return Number(db.prepare("INSERT INTO blind_box(name,price,status,box_type,type,total_box_count) VALUES('Codex independent synthetic',19900,1,'6',6,10)").run().lastInsertRowid);}
+const first=box(),second=box();
+for(const b of [first,second])for(const level of [1,2])db.prepare("INSERT INTO tower_level(box_id,blind_box_id,level_no,prob_up,prob_same,prob_down,reward_type,reward_id,reward_qty,consecutive_up_threshold,hidden_prize_goods_id) VALUES(?,?,?,100,0,0,'integral',1,50,1,1)").run(b,b,level);
+const before=db.prepare('SELECT balance,integral FROM member WHERE id=?').get(member);
+const one=tower.challenge(db,member,first),two=tower.challenge(db,member,first),after=db.prepare('SELECT balance,integral FROM member WHERE id=?').get(member);
+save('tower configured two levels can advance past maximum',{configuredMax:2,first:one.to_level,second:two.to_level});
+save('tower reward metadata is returned but asset not granted',{reward:one.reward_type,qty:one.reward_qty,before,after,prizes:db.prepare('SELECT COUNT(*) n FROM prize_record WHERE member_id=?').get(member).n});
+let other;try{other=tower.challenge(db,member,second);}catch(e){other={error:e.code || e.message};}save('same member cannot start another tower due to member-only primary key',other);
+const pid=Number(db.prepare("INSERT INTO welfare_pool(name,threshold,current_val,status,box_id,daily_consumption) VALUES('Codex synthetic pool',0,0,1,?,1)").run(first).lastInsertRowid);
+const joined=pool.join(db,member,pid,-5);
+save('negative welfare pool count silently becomes one',{requested:-5,actual:joined.num});
+save('pool join creates participation without reward settlement',{joined,prizes:db.prepare('SELECT COUNT(*) n FROM prize_record WHERE member_id=?').get(member).n,status:db.prepare('SELECT status,prize_id FROM welfare_pool_participant WHERE pool_id=? AND member_id=?').get(pid,member)});
+db.close();fs.writeFileSync(path.join(state.evidence_dir,'independent-service-counterexamples.json'),JSON.stringify({local_only:true,synthetic_member:member,results},null,2));console.log(JSON.stringify(results));

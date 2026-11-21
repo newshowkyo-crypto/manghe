@@ -1,0 +1,263 @@
+{
+  "exhaustiveness": "All currently known open/partial/mitigated issues from this session; newly found issues must be appended, not hidden.",
+  "items": [
+    {
+      "id": "ENV-01",
+      "parents": [
+        "S01",
+        "R6-P1-05"
+      ],
+      "state": "PARTIAL",
+      "issue": "74旧入口222负向已过；tests/collector、固定旧账号/破坏清理/旧断言未全审。",
+      "entry_points": "src/api/lib/test-config.js; src/api/scripts; scripts/r13-guard-negative-tests.cjs",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "GAME-01",
+      "parents": [
+        "B01",
+        "R6-P1-02"
+      ],
+      "state": "OPEN",
+      "issue": "一番赏changeBox原版是箱号列表选择返回，当前实现误作奖品兑换并调用不存在接口。",
+      "entry_points": "src/h5/src/views/gameplay/YfsChangeBox.vue; local cached public changeBox chunk",
+      "evidence": null
+    },
+    {
+      "id": "GAME-02",
+      "parents": [
+        "B01"
+      ],
+      "state": "MITIGATED_NOT_COMPLETE",
+      "issue": "锁箱/队列/愿望卡/碰撞/批次列表/挑战人数共12端点原假成功现明确501，全部专用状态与规则仍需实现。",
+      "entry_points": "src/api/routes/blind_box.js",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "GAME-03",
+      "parents": [
+        "B01",
+        "D01"
+      ],
+      "state": "OPEN",
+      "issue": "源admin_boxes.type与运行type/box_type有冲突；逐盒追溯，不能补空盒凑玩法或把所有类型映射普通开奖。",
+      "entry_points": "assets/data/admin_boxes.json; source_goods.json; src/api/routes/box.js",
+      "evidence": null
+    },
+    {
+      "id": "GAME-04",
+      "parents": [
+        "B01"
+      ],
+      "state": "PARTIAL",
+      "issue": "福利房真实预约/参与/结算已测，但分配仅显式local_uniform_per_gift_v1模拟，原规则未核实，默认关闭。",
+      "entry_points": "src/api/lib/welfare-room.js",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "GAME-05",
+      "parents": [
+        "B01",
+        "B05"
+      ],
+      "state": "MITIGATED_NOT_COMPLETE",
+      "issue": "福利池原无状态参与已改501，前端改读真实pool且不再普通下单；资格/额度/奖励/结算未实现。",
+      "entry_points": "src/api/routes/welfare_pool.js; WelfarePoolDetail.vue",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "GAME-06",
+      "parents": [
+        "B01",
+        "B05"
+      ],
+      "state": "MITIGATED_NOT_COMPLETE",
+      "issue": "tower/welfare_pool play_type不再静默普通下单；爬塔独立进度/升降层/保底/排行等仍未闭环。",
+      "entry_points": "src/api/routes/order.js; gameplay/PtDetails.vue; routes/common.js",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "GAME-07",
+      "parents": [
+        "B01",
+        "B04",
+        "A01"
+      ],
+      "state": "OPEN",
+      "issue": "领主/擂台与排行榜统计/奖励链、币种/时区聚合尚未验证；不能以列表或数量证明规则。",
+      "entry_points": "routes/lord_record.js; ranking.js; rank.js; common.js",
+      "evidence": null
+    },
+    {
+      "id": "MONEY-01",
+      "parents": [
+        "B02",
+        "B05",
+        "L03"
+      ],
+      "state": "VERIFIED_SUBCASE",
+      "issue": "商城199 CNY×2的CNY/JPY、同号/变参/竞争/故障/恢复/刷新及CNY/JPY/KWD UI已过；保留修复。",
+      "entry_points": "lib/shop.js; r13-verify-shop.cjs",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "MONEY-02",
+      "parents": [
+        "B02",
+        "B05"
+      ],
+      "state": "OPEN",
+      "issue": "商品券/运费/取消/退款/发货收货/售后与支付回调对账仍不完整。",
+      "entry_points": "routes/pay.js; order-ext.js; shop.js",
+      "evidence": null
+    },
+    {
+      "id": "MONEY-03",
+      "parents": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "state": "MITIGATED_NOT_COMPLETE",
+      "issue": "佣金累计/可提/冻结/结算语义未确认；明确拒绝误扣钱包，不等于佣金完成。",
+      "entry_points": "lib/withdrawal.js; views/Withdraw.vue",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "MONEY-04",
+      "parents": [
+        "B03",
+        "B05"
+      ],
+      "state": "PARTIAL",
+      "issue": "提现本人银行卡/两入口/冻结/拒绝退回/审核待外部打款已测；绑定解绑、外部打款、本地回调生命周期仍需补。",
+      "entry_points": "lib/withdrawal.js; admin-withdrawal.js",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "MONEY-05",
+      "parents": [
+        "B05",
+        "D02",
+        "L03"
+      ],
+      "state": "PARTIAL",
+      "issue": "新盲盒订单加入金额/币种/来源/汇率/舍入元数据并验证历史不重算；旧混合商城/盲盒/提现逐行判定迁移未做。",
+      "entry_points": "lib/box-order-contract.js; order-ext.js; SHOP_CONTRACT.md",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "STATE-01",
+      "parents": [
+        "B05",
+        "B06"
+      ],
+      "state": "MITIGATED_NOT_COMPLETE",
+      "issue": "旧盲盒取消不退款、无状态直接收货已禁止；真实允许取消/退款与实物履约完整契约仍须原依据。",
+      "entry_points": "routes/order-ext.js; lib/prize-actions.js",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "ADMIN-01",
+      "parents": [
+        "R6-P1-07",
+        "A01"
+      ],
+      "state": "PARTIAL",
+      "issue": "嵌套专用视图import退回空组件的空白缺陷已修；93页所有专用动作仍未实测完。",
+      "entry_points": "src/admin/src/router/index.js; registry/pages.js",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "ADMIN-02",
+      "parents": [
+        "A01",
+        "A02"
+      ],
+      "state": "OPEN",
+      "issue": "统计/权限树/地区风控/版本审计/投诉审批/富文本/标签/导入批量维护需真实工作流与角色。",
+      "entry_points": "src/admin/src/views; src/api/routes/admin.js; admin-crud.js",
+      "evidence": null
+    },
+    {
+      "id": "UI-01",
+      "parents": [
+        "V01",
+        "V02",
+        "V03",
+        "R6-P1-04"
+      ],
+      "state": "PARTIAL",
+      "issue": "67入口截图与已过几条UI链不能证明67全功能/视觉/UX；每页状态与原图测量仍欠。",
+      "entry_points": "H5_67.md; docs/evidence/r13-20261109-103231",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "I18N-01",
+      "parents": [
+        "E01",
+        "L01",
+        "L02",
+        "R6-P2-01"
+      ],
+      "state": "OPEN",
+      "issue": "约843种长英文同文候选需逐键例外/翻译/语义；H5/Admin/业务字段/错误三层、阿语RTL真实验证。",
+      "entry_points": "src/h5/src/locales; src/admin/src; locales-gap evidence",
+      "evidence": null
+    },
+    {
+      "id": "ASSET-01",
+      "parents": [
+        "D01",
+        "D02",
+        "R6-P1-03",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "state": "OPEN",
+      "issue": "500/53逐字段/来源/版本与全素材映射、三服务实际HTTP解码、collector本地完整故障/缓存/恢复未全闭环。",
+      "entry_points": "assets/data; src/collector; spec/assets/harvest.md",
+      "evidence": null
+    },
+    {
+      "id": "EXTEND-01",
+      "parents": [
+        "L03",
+        "L04",
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ],
+      "state": "OPEN",
+      "issue": "国家币种/IANA活动日切、暗色五动画/PWA/多站点/MySQL准备与隔离演练未齐。",
+      "entry_points": "TASK_WORKCARDS.md; reference/BASE_EXECUTION_GUIDE_R7.md",
+      "evidence": null
+    },
+    {
+      "id": "QUALITY-01",
+      "parents": [
+        "Q01",
+        "Q02",
+        "Q03"
+      ],
+      "state": "PARTIAL",
+      "issue": "55单元/184语法/双构建不是全部质量；真实查询/索引/分页/依赖产物/性能同条件对比仍需完成。",
+      "entry_points": "syntax-current.json; api-unit-current.log; TASK_WORKCARDS.md",
+      "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json"
+    },
+    {
+      "id": "SHIP-01",
+      "parents": [
+        "J01",
+        "J02",
+        "J03"
+      ],
+      "state": "OPEN",
+      "issue": "最终全业务集成、部署包同源媒体/备份恢复/迁移回滚和唯一FINAL及专项报告未齐。",
+      "entry_points": "EXECUTION_GUIDE.md; FINAL_DELIVERY_REQUIREMENTS.md",
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "package": "R15",
+  "includes_db_or_credentials": false,
+  "verdict": "FAIL",
+  "original_parent_count": 49,
+  "local_not_fully_signed": 44
+}

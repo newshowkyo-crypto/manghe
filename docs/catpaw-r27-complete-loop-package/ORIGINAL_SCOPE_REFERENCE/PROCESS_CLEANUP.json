@@ -1,0 +1,21 @@
+{
+  "own_core_cleanup": {
+    "ownPids": [
+      69476,
+      47616,
+      69680,
+      70020,
+      71632
+    ],
+    "previewPid": null,
+    "allOwnProcessesStopped": true,
+    "browserClosed": true,
+    "userProcessesTouched": false
+  },
+  "http_cleanup": {
+    "ownedPid": 51488,
+    "stopped": true,
+    "userProcessesTouched": false
+  },
+  "user_processes_stopped": false
+}

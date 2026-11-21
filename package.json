@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "dev:api": "node scripts/start-service.cjs api --profile dev",
+    "dev:h5": "node scripts/start-service.cjs h5 --profile dev",
+    "dev:admin": "node scripts/start-service.cjs admin --profile dev",
+    "audit:api": "node scripts/start-service.cjs api --profile audit",
+    "audit:h5": "node scripts/start-service.cjs h5 --profile audit --preview",
+    "audit:admin": "node scripts/start-service.cjs admin --profile audit --preview"
+  },
+  "devDependencies": {
+    "axios": "^1.21.0"
+  }
+}

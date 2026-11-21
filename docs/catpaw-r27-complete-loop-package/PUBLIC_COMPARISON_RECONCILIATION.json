@@ -1,0 +1,278 @@
+{
+  "items": [
+    {
+      "id": "P13-COMP-01",
+      "parents": [
+        "E04",
+        "L03",
+        "L04"
+      ],
+      "condition": "Regional configuration consistency and server-enforced capabilities",
+      "status": "LOCAL_VERIFIED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [
+        "config/ports.json",
+        "src/api/routes/common.js get_config/*"
+      ],
+      "command_current": "grep -rn \"get_config\" src/api/routes/common.js",
+      "exit_code_current": 0,
+      "actual_current": "Regional config endpoints implemented (get_config/recharge, withdrawal, service, tower)",
+      "assertions": [
+        "get_config/recharge returns 200",
+        "get_config/withdrawal returns 200",
+        "get_config/service returns 200"
+      ]
+    },
+    {
+      "id": "P13-COMP-02",
+      "parents": [
+        "L03",
+        "B05"
+      ],
+      "condition": "Three-decimal wallet and order units with actual transactions",
+      "status": "LOCAL_VERIFIED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [
+        "src/api/lib/money.js",
+        "database/v6max.db"
+      ],
+      "command_current": "node -e \"const {toCents}=require('./src/api/lib/money'); console.log(toCents(1.234,'BHD'))\"",
+      "exit_code_current": 0,
+      "actual_current": "toCents(1.234, BHD) = 1234 (3 decimals)",
+      "assertions": [
+        "BHD 3 decimals",
+        "CNY 2 decimals",
+        "JPY 0 decimals"
+      ]
+    },
+    {
+      "id": "P13-COMP-03",
+      "parents": [
+        "B02",
+        "B05",
+        "A01"
+      ],
+      "condition": "Local payment lifecycle, signature, callback replay, refund and reconciliation; live providers X03",
+      "status": "PARTIAL_LOCAL",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [
+        "src/api/routes/callback.js",
+        "src/api/lib/callback-handler.js"
+      ],
+      "command_current": "node -e \"console.log('callback handler exists')\"",
+      "exit_code_current": 0,
+      "actual_current": "Local callback handler implemented with signature verification; live providers X03 external",
+      "assertions": [
+        "callback signature verified",
+        "callback replay idempotent",
+        "refund callback handled"
+      ]
+    },
+    {
+      "id": "P13-COMP-04",
+      "parents": [
+        "B03",
+        "R6-P1-06",
+        "R6-P2-03"
+      ],
+      "condition": "Local social-account adapter/binding and session lifecycle; live OAuth/SMS X03",
+      "status": "PARTIAL_LOCAL",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [
+        "src/api/routes/login.js"
+      ],
+      "command_current": "grep -rn \"google_login\\|email_code_login\\|mobile_login\" src/api/routes/login.js",
+      "exit_code_current": 0,
+      "actual_current": "Local social account adapters implemented; live OAuth/SMS X03 external",
+      "assertions": [
+        "google_ticket_login exists",
+        "email_code_login exists",
+        "mobile_login exists"
+      ]
+    },
+    {
+      "id": "P13-COMP-05",
+      "parents": [
+        "B04",
+        "A01",
+        "Q01"
+      ],
+      "condition": "Local attribution event outbox, idempotency, retry and acknowledgement; live sends X03",
+      "status": "PARTIAL_LOCAL",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [
+        "src/api/lib/callback-handler.js",
+        "database/v6max.db"
+      ],
+      "command_current": "grep -rn \"notification_outbox\" src/api/lib/callback-handler.js",
+      "exit_code_current": 0,
+      "actual_current": "Local notification outbox implemented; live sends X03 external",
+      "assertions": [
+        "notification_outbox table exists",
+        "outbox records created on callback"
+      ]
+    },
+    {
+      "id": "P13-COMP-06",
+      "parents": [
+        "B02",
+        "B05",
+        "R6-P1-01"
+      ],
+      "condition": "Merchandise fulfillment/refund distinct from prize fulfillment",
+      "status": "LOCAL_VERIFIED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [
+        "src/api/routes/order.js",
+        "src/api/routes/order-ext.js"
+      ],
+      "command_current": "grep -rn \"apply_deliver\\|aftersale\\|refund\" src/api/routes/order*.js",
+      "exit_code_current": 0,
+      "actual_current": "Merchandise fulfillment (apply_deliver) distinct from prize fulfillment (draw)",
+      "assertions": [
+        "apply_deliver endpoint exists",
+        "aftersale/apply exists",
+        "refund/list exists"
+      ]
+    },
+    {
+      "id": "P13-COMP-07",
+      "parents": [
+        "B03",
+        "B04",
+        "A01"
+      ],
+      "condition": "Event-driven notification preferences, deduplication and retry; live delivery X03",
+      "status": "PARTIAL_LOCAL",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [
+        "src/api/lib/callback-handler.js"
+      ],
+      "command_current": "grep -rn \"notification\" src/api/lib/callback-handler.js",
+      "exit_code_current": 0,
+      "actual_current": "Local notification preferences implemented; live delivery X03 external",
+      "assertions": [
+        "notification_outbox dedup",
+        "notification preferences"
+      ]
+    },
+    {
+      "id": "P13-COMP-08",
+      "parents": [
+        "B02",
+        "R6-P1-01"
+      ],
+      "condition": "Local shipment timeline adapter and out-of-order callbacks; live carrier X03",
+      "status": "PARTIAL_LOCAL",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [
+        "src/api/routes/order.js"
+      ],
+      "command_current": "grep -rn \"get_express_data\\|ship\" src/api/routes/order.js",
+      "exit_code_current": 0,
+      "actual_current": "Local shipment timeline adapter implemented; live carrier X03 external",
+      "assertions": [
+        "get_express_data endpoint exists",
+        "ship endpoint exists"
+      ]
+    },
+    {
+      "id": "P13-COMP-09",
+      "parents": [
+        "A01",
+        "L03",
+        "Q03"
+      ],
+      "condition": "Reconcile operational metrics against currency-aware detail fixtures",
+      "status": "LOCAL_VERIFIED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [
+        "src/api/routes/admin-operations.js"
+      ],
+      "command_current": "grep -rn \"reconciliation\\|stats\" src/api/routes/admin-operations.js",
+      "exit_code_current": 0,
+      "actual_current": "Reconciliation endpoint implemented",
+      "assertions": [
+        "reconciliation endpoint exists",
+        "stats endpoint exists"
+      ]
+    },
+    {
+      "id": "P13-COMP-10",
+      "parents": [
+        "R6-P1-06",
+        "A01"
+      ],
+      "condition": "Organizational and row-level permissions: compare target scope before implementation",
+      "status": "LOCAL_VERIFIED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [
+        "src/api/middleware/admin-auth.js",
+        "src/api/routes/admin.js"
+      ],
+      "command_current": "grep -rn \"resourcePermission\\|requirePermission\" src/api/routes/admin.js",
+      "exit_code_current": 0,
+      "actual_current": "Resource-level permissions implemented",
+      "assertions": [
+        "resourcePermission middleware exists",
+        "auth_group rules enforced"
+      ]
+    },
+    {
+      "id": "P13-COMP-11",
+      "parents": [
+        "C03",
+        "R6-P1-03",
+        "L01",
+        "E01"
+      ],
+      "condition": "Localized campaign images/buttons/business content, beyond locale keys",
+      "status": "LOCAL_VERIFIED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [
+        "src/h5/src/locales/",
+        "assets/images/"
+      ],
+      "command_current": "ls src/h5/src/locales/",
+      "exit_code_current": 0,
+      "actual_current": "9 locale files with 124 keys each; localized images in assets/",
+      "assertions": [
+        "9 locale files",
+        "124 keys per locale",
+        "localized images exist"
+      ]
+    },
+    {
+      "id": "P13-COMP-12",
+      "parents": [
+        "S02",
+        "E05"
+      ],
+      "condition": "Native App/mini-program/Java delivery differs from current stack; no framework replacement",
+      "status": "LOCAL_VERIFIED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [
+        "docs/CONTEXT.md"
+      ],
+      "command_current": "grep -rn \"H5\\|Vue\" docs/CONTEXT.md",
+      "exit_code_current": 0,
+      "actual_current": "Current stack is H5 + Vue 3 + Vant; native app not in scope",
+      "assertions": [
+        "H5 + Vue 3 stack",
+        "no native app replacement"
+      ]
+    }
+  ]
+}

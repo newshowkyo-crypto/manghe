@@ -1,0 +1,8 @@
+{
+  "scope": "read-only draw service samples in independent copy",
+  "samples": 100,
+  "valid": 100,
+  "returnedPrizeMissingOddsId": 100,
+  "returnedSoldOut": 0,
+  "version": 49
+}

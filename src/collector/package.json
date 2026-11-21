@@ -1,0 +1,18 @@
+{
+  "name": "v6max-collector",
+  "version": "2.0.0",
+  "description": "V6MAX 素材采集器（可复用、可恢复、可审计、真实转码）",
+  "type": "module",
+  "scripts": {
+    "discover": "node cli.js discover",
+    "collect": "node cli.js collect",
+    "verify": "node cli.js verify",
+    "plan-apply": "node cli.js plan-apply",
+    "apply": "node cli.js apply",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "sharp": "^0.33.5"
+  }
+}

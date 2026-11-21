@@ -1,0 +1,40 @@
+{
+  "run_id": "codex-r17-20261110T063233Z",
+  "scope": "Independent private DB service test, deterministic 100% upward probability",
+  "configuredQuantity": 3,
+  "stockBefore": 5,
+  "stockAfter": 4,
+  "prizeRows": 1,
+  "rewardRecord": [
+    {
+      "reward_qty": 3
+    }
+  ],
+  "response": {
+    "box_id": 136,
+    "from_level": 1,
+    "to_level": 2,
+    "result": "up",
+    "consecutive_up": 1,
+    "consecutive_down": 0,
+    "drop_safety_triggered": 0,
+    "hidden_prize_triggered": 0,
+    "reward_type": "consecutive_up_bonus",
+    "reward_id": 1240,
+    "reward_qty": 3,
+    "consecutive_bonus_triggered": true,
+    "rewards": [
+      {
+        "type": "consecutive_up_bonus",
+        "goods_id": 1240,
+        "goods_name": "Codex quantity prize",
+        "prize_record_id": 6748
+      }
+    ],
+    "best_level": 2,
+    "challenge_count": 1,
+    "max_level": 2,
+    "at_max_level": true
+  },
+  "passed": false
+}

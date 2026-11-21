@@ -1,0 +1,224 @@
+// 保存 DB_PATH，防止被 .env 文件覆盖
+const savedDbPath = process.env.DB_PATH;
+
+// 加载 .env 文件，但不覆盖已设置的环境变量（如 DB_PATH）
+if (process.env.V6_ISOLATED_TEST !== '1') require('dotenv').config({ override: false });
+
+// 恢复 DB_PATH
+if (savedDbPath) {
+  process.env.DB_PATH = savedDbPath;
+}
+
+// 调试：打印 DB_PATH
+console.log('DB_PATH after dotenv:', process.env.DB_PATH);
+
+// 打印实际使用的数据库路径
+const actualDbPath = require('path').resolve(__dirname, '../..', process.env.DB_PATH || 'database/v6max.db');
+console.log('Actual DB path:', actualDbPath);
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+const db = require('./lib/db');
+const authMiddleware = require('./middleware/auth');
+const { setSecurityHeaders, createRateLimiter, sanitizeError } = require('./lib/security');
+
+const app = express();
+const portProfiles = require('../../config/ports.json');
+const portGroup = portProfiles[process.env.V6_PROFILE || 'dev'];
+if (!portGroup) throw new Error('Unknown V6_PROFILE');
+const PORT = Number(process.env.PORT === undefined ? portGroup.api : process.env.PORT);
+if(!Number.isInteger(PORT) || PORT<0 || PORT>65535)throw new Error('Invalid API port');
+const isProd = process.env.NODE_ENV === 'production';
+
+// 安全响应头
+app.use((req, res, next) => {
+  setSecurityHeaders(res);
+  next();
+});
+
+// CORS 配置（限制来源）
+// R22-P1-02: 原实现 `if (!origin || allowedOrigins.includes(origin))` 会放行所有
+// 无 Origin 头的请求（curl / 移动端 / 服务端），而 credentials:true 又允许携带凭证，
+// 等于完全绕过白名单。现改为：显式配置 CORS_ALLOW_NO_ORIGIN=true 才放行无来源请求，
+// 且 wildcard(*) 不再与 credentials 同时生效（浏览器会拒绝该组合）。
+const defaultOrigins = [portGroup.h5, portGroup.admin].flatMap(port => [`http://localhost:${port}`, `http://127.0.0.1:${port}`]).join(',');
+const allowedOrigins = (process.env.CORS_ORIGIN || defaultOrigins).split(',').map(s => s.trim()).filter(Boolean);
+const allowNoOrigin = process.env.CORS_ALLOW_NO_ORIGIN === 'true';
+const allowAnyOrigin = allowedOrigins.includes('*');
+app.use(cors({
+  origin: (origin, callback) => {
+    // wildcard 场景：不返回具体来源，避免与 credentials 冲突
+    if (allowAnyOrigin) return callback(null, true);
+    if (origin && allowedOrigins.includes(origin)) return callback(null, origin);
+    // 无来源请求仅在显式开启时放行（移动端/服务端直连场景）
+    if (!origin && allowNoOrigin) return callback(null, true);
+    return callback(new Error('Not allowed by CORS'));
+  },
+  credentials: !allowAnyOrigin,
+}));
+
+// 速率限制（开发环境放宽，生产环境严格）
+const rateLimitMax = isProd ? 100 : 1000;
+app.use(createRateLimiter(60000, rateLimitMax));
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// 初始化数据库
+db.init();
+require('./lib/session-state').ensureSchema(db.getDB());
+const welfareRooms=require('./lib/welfare-room');
+welfareRooms.ensureSchema(db.getDB());
+const welfareSettlementTimer=setInterval(()=>{
+  for(const room of db.getDB().prepare("SELECT id FROM welfare_room WHERE status=1 AND draw_at IS NOT NULL AND draw_at<=? LIMIT 100").all(new Date().toISOString())){
+    try{welfareRooms.settle(db.getDB(),room.id);}catch(error){console.error('[welfare-settlement]',error.code || 'STORAGE_ERROR');}
+  }
+},30000);
+welfareSettlementTimer.unref();
+
+// 本地素材（采集自目标站的图片，本地化存储）
+const ASSETS_DIR = path.join(__dirname, '../../assets');
+app.use('/assets', express.static(ASSETS_DIR, {
+  maxAge: '30d',
+  immutable: true,
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.svg')) res.setHeader('Cache-Control', 'public, max-age=604800');
+  },
+}));
+
+// R6-P2-03: 上传文件访问（带权限控制）
+const UPLOADS_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '../../uploads');
+app.use('/uploads', express.static(UPLOADS_DIR, {
+  maxAge: '1d',
+  setHeaders(res, filePath) {
+    // 禁止执行上传的文件
+    res.setHeader('Content-Disposition', 'inline');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+  },
+}));
+
+// 原版 API 适配层（/api/<controller>/<action> 协议）
+app.use('/api', require('./routes/original'));
+
+// 路由
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/login', require('./routes/login'));
+app.use('/api/member', authMiddleware, require('./routes/member'));
+app.use('/api/member', authMiddleware, require('./routes/member-ext'));
+app.use('/api/address', authMiddleware, require('./routes/address'));
+app.use('/api/box', require('./routes/box'));
+app.use('/api/blind_box', require('./routes/blind_box'));
+app.use('/api/order', authMiddleware, require('./routes/order'));
+app.use('/api/order', authMiddleware, require('./routes/order-ext'));
+// R15-P1-02: 回调端点（签名验证，无需用户登录）
+app.use('/api/callback', require('./routes/callback'));
+app.use('/api/goods', require('./routes/goods'));
+app.use('/api/config', require('./routes/config'));
+app.use('/api/common', require('./routes/common'));
+app.use('/api/exchange', authMiddleware, require('./routes/order-ext'));
+app.use('/api/task', authMiddleware, require('./routes/task'));
+// R4-P1-01: 所有写业务入口统一鉴权
+app.use('/api/complaint_api', authMiddleware, require('./routes/complaint_api'));
+app.use('/api/integral_points_coupon', authMiddleware, require('./routes/integral_points_coupon'));
+app.use('/api/integral_points_goods', authMiddleware, require('./routes/integral_points_goods'));
+app.use('/api/prizeRecord', authMiddleware, require('./routes/prizeRecord'));
+app.use('/api/prize_record', authMiddleware, require('./routes/prize_record'));
+app.use('/api/welfare_pool', require('./routes/welfare_pool'));
+app.use('/api/welfare_room', require('./routes/welfare_room'));
+app.use('/api/welfare', authMiddleware, require('./routes/welfare'));
+app.use('/api/Rank', require('./routes/rank'));
+app.use('/api/ranking', require('./routes/ranking'));
+app.use('/api/pay', authMiddleware, require('./routes/pay'));
+app.use('/api/red_packet', authMiddleware, require('./routes/red_packet'));
+app.use('/api/operations', authMiddleware, require('./routes/operations'));
+app.use('/api/upload', authMiddleware, require('./routes/upload'));
+app.use('/api/lord_record', require('./routes/lord_record'));
+app.use('/api/Identity', authMiddleware, require('./routes/Identity'));
+app.use('/api/compliance', authMiddleware, require('./routes/compliance'));
+
+// 后台路由
+app.use('/admin', require('./routes/admin'));
+app.use('/admin/withdrawal',require('./routes/admin-withdrawal'));
+app.use('/admin', require('./routes/admin-crud'));
+app.use('/admin', require('./routes/admin-operations'));
+// 注意：upload.js 是 H5 端上传路由，后台上传功能在 admin-crud.js 中实现
+
+// Admin image uploads use the same decoder and directory, with explicit resource/action authorization.
+app.use('/admin/upload', require('./middleware/admin-auth').adminAuth, (req,res,next)=>{
+  req.params.table='upload_file';
+  require('./middleware/admin-auth').requirePermission('create')(req,res,next);
+},require('./routes/upload'));
+
+// 健康检查
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+// Available only on an explicitly owned loopback test instance, never in production.
+if(process.env.V6_ISOLATED_TEST==='1' && process.env.NODE_ENV==='test' && process.env.HOST==='127.0.0.1' && process.env.FIXTURE_PROBE_SECRET){
+  app.get('/__fixture/identity',(req,res)=>{
+    const supplied=req.get('X-Fixture-Probe'),expected=process.env.FIXTURE_PROBE_SECRET;
+    if(typeof supplied!=='string' || Buffer.byteLength(supplied)!==Buffer.byteLength(expected) || !require('crypto').timingSafeEqual(Buffer.from(supplied),Buffer.from(expected)))return res.status(403).json({code:403});
+    let marker=null;
+    try{marker=db.getDB().prepare('SELECT marker FROM r13_fixture_identity WHERE run_id=?').get(process.env.RUN_ID)?.marker || null;}catch{}
+    return res.json({pid:process.pid,run_id:process.env.RUN_ID,profile:process.env.V6_PROFILE,port:req.socket.localPort,db_path:require('fs').realpathSync(db.dbPath),marker});
+  });
+}
+
+// R6-P2-03: 生产环境禁用调试路由
+if (!isProd) {
+  // DEBUG: 测试 member-ext 是否加载
+  app.get('/debug/routes', (req, res) => {
+    const memberExt = require('./routes/member-ext');
+    const routes = memberExt.stack.filter(r => r.route).map(r => ({
+      path: r.route.path,
+      methods: Object.keys(r.route.methods)
+    }));
+    res.json({ routes: routes.slice(0, 20) });
+  });
+
+  // DEBUG: 直接测试地址列表
+  app.get('/debug/address-list', authMiddleware, (req, res) => {
+    const db = require('./lib/db').getDB();
+    const memberId = req.user.id;
+    const addresses = db.prepare('SELECT * FROM member_address WHERE member_id = ? ORDER BY is_default DESC, id DESC').all(memberId);
+    res.json({ code: 200, msg: 'success', data: addresses });
+  });
+} else {
+  // 生产环境返回 404
+  app.get('/debug/routes', (req, res) => {
+    res.status(404).json({ code: 404, msg: 'Not Found' });
+  });
+  app.get('/debug/address-list', (req, res) => {
+    res.status(404).json({ code: 404, msg: 'Not Found' });
+  });
+}
+
+// 404
+app.use((req, res) => {
+  res.status(404).json({ code: 404, msg: 'Not Found' });
+});
+
+// 错误处理（脱敏）
+app.use((err, req, res, next) => {
+  // R6-P2-03: 日志脱敏 - 生产环境不记录详细错误
+  if (isProd) {
+    console.error('Error:', err.message || 'Unknown error');
+  } else {
+    console.error('Error:', err);
+  }
+  const status = err.status || 500;
+  const message = sanitizeError(err, isProd);
+  res.status(status).json({
+    code: status,
+    msg: message
+  });
+});
+
+const server=app.listen(PORT, process.env.HOST, (error) => {
+  // Express 5 passes listen errors to this callback. Never print readiness on EADDRINUSE.
+  if(error){console.error('API_LISTEN_ERROR',error.code || 'LISTEN_FAILED');db.close();process.exit(1);}
+  console.log('RUNTIME_IDENTITY ' + JSON.stringify({ pid:process.pid,run_id:process.env.RUN_ID || null,
+    profile:process.env.V6_PROFILE || 'dev',port:server.address().port,db_path:require('fs').realpathSync(db.dbPath) }));
+  console.log(`V6MAX API Server running on http://localhost:${PORT}`);
+  console.log(`Database: ${process.env.DB_PATH || '../../database/v6max.db'}`);
+});

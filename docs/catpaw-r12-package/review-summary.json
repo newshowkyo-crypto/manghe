@@ -1,0 +1,14 @@
+{
+  "overall": "FAIL",
+  "original_upper_tasks": 49,
+  "submitted_actual_self_test_pass": 39,
+  "submitted_actual_TODO": 6,
+  "report_claimed_self_test_pass": 45,
+  "report_claimed_TODO": 0,
+  "reopened_items": 5,
+  "confirmed_local_not_closed": 11,
+  "other_local_items_needing_full_independent_confirmation": 34,
+  "external_groups": 3,
+  "review_executed": 1,
+  "note": "11=6原TODO+5重开；34部分或证据待完整确认，不表示整个功能不存在；上轮两个JPY单位/汇率反例已关闭"
+}

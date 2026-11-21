@@ -1,0 +1,142 @@
+[
+  {
+    "test": "delivered fixture member normal login",
+    "code": 400,
+    "tokenIssued": false
+  },
+  {
+    "test": "delivered fixture admin normal login",
+    "code": 400,
+    "tokenIssued": false
+  },
+  {
+    "test": "independent bcrypt fixture normal login",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "BOX92 ten normal API draws",
+    "successful": 10,
+    "drawCodes": [
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      }
+    ],
+    "balanceDelta": 129000,
+    "lastPrizeId": 3240
+  },
+  {
+    "test": "normal redraw of versioned prize",
+    "code": 400,
+    "message": "无可重抽商品（候选池为空或全部无效）",
+    "before": {
+      "goods_id": 891,
+      "odds_id": 522,
+      "version_id": 49,
+      "redraw_count": 0
+    },
+    "after": {
+      "goods_id": 891,
+      "odds_id": 522,
+      "version_id": 49,
+      "redraw_count": 0
+    }
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r7_admin",
+    "loginCode": 200,
+    "listHttp": 200,
+    "listCode": 0
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r7_operator",
+    "loginCode": 200,
+    "listHttp": 200,
+    "listCode": 0
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r7_finance",
+    "loginCode": 200,
+    "listHttp": 403,
+    "listCode": 403
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r7_auditor",
+    "loginCode": 200,
+    "listHttp": 403,
+    "listCode": 403
+  },
+  {
+    "test": "same session after group change",
+    "http": 403,
+    "code": 403
+  },
+  {
+    "test": "production debug routes",
+    "http": 404,
+    "code": 404
+  },
+  {
+    "test": "browser real login form",
+    "route": "/",
+    "textContainsPassword": false
+  },
+  {
+    "test": "browser warehouse initial",
+    "text": "仓库\n在库\n已兑换\n已发货\n保险柜\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nMR魂强袭自由\n神话款\n价值 ¥830.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独",
+    "rpx": false,
+    "font": "13px"
+  },
+  {
+    "test": "browser safe tab",
+    "text": "仓库\n在库\n已兑换\n已发货\n保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险柜测试奖品\n在保险柜中\n移出保险柜\nR7保险"
+  },
+  {
+    "test": "runtime identity",
+    "port": 65479,
+    "pid": 39132,
+    "db": "E:\\逆向\\1\\docs\\audit-evidence-r8-20261108\\runtime.db",
+    "scope": "own copied fixture only; credentials never logged"
+  }
+]

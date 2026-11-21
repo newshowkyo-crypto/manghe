@@ -1,0 +1,7 @@
+当前入口：E:/逆向/1/docs/CATPAW_R6_LOOP_PROMPT.txt
+配套必读：
+E:/逆向/1/docs/CATPAW_R6_EXECUTION_GUIDE.md
+E:/逆向/1/docs/CATPAW_HANDOFF_CONSTRAINTS.md
+E:/逆向/1/docs/PORT_ALLOCATION.md
+E:/逆向/1/docs/CODEX_AUDIT_REPORT.md（R6独立FAIL）
+不拼接旧轮指令，未关闭任务按R6指导迁移。

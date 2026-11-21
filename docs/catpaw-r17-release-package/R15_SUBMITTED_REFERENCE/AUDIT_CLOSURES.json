@@ -1,0 +1,114 @@
+{
+  "issues": [
+    {
+      "id": "R15-P0-01",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p0-01-yfs-lock.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p0-01-yfs-lock.cjs",
+      "exit_code_current": 0,
+      "actual_current": "13 PASS"
+    },
+    {
+      "id": "R15-P0-02",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p0-02-tower.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p0-02-tower.cjs",
+      "exit_code_current": 0,
+      "actual_current": "16 PASS"
+    },
+    {
+      "id": "R15-P0-03",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p0-03-welfare-pool.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p0-03-welfare-pool.cjs",
+      "exit_code_current": 0,
+      "actual_current": "18 PASS"
+    },
+    {
+      "id": "R15-P0-04",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-x03-payment-fixture.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p0-04-x03-isolation.cjs",
+      "exit_code_current": 0,
+      "actual_current": "100 PASS"
+    },
+    {
+      "id": "R15-P1-01",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-01-contract-match.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p1-01-contract-match.cjs",
+      "exit_code_current": 0,
+      "actual_current": "20 PASS, 0 FAIL"
+    },
+    {
+      "id": "R15-P1-02",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-02-callback-integration.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p1-02-callback-integration.cjs",
+      "exit_code_current": 0,
+      "actual_current": "31 PASS, 0 FAIL"
+    },
+    {
+      "id": "R15-P1-03",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-03-h5-pages.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p1-03-h5-pages.cjs",
+      "exit_code_current": 0,
+      "actual_current": "343 PASS, 0 FAIL"
+    },
+    {
+      "id": "R15-P1-04",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-04-admin-pages.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p1-04-admin-pages.cjs",
+      "exit_code_current": 0,
+      "actual_current": "556 PASS, 0 FAIL"
+    },
+    {
+      "id": "R15-P1-05",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-05-i18n-audit.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p1-05-i18n-audit.cjs",
+      "exit_code_current": 0,
+      "actual_current": "31 PASS, 0 FAIL"
+    },
+    {
+      "id": "R15-P1-06",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-06-performance.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p1-06-performance.cjs && node src/api/scripts/r15-verify-p1-06-deployment.cjs",
+      "exit_code_current": 0,
+      "actual_current": "12+24 PASS, 0 FAIL"
+    },
+    {
+      "id": "R15-P1-07",
+      "status": "CLOSED",
+      "evidence_current": [
+        "docs/evidence/r15-20261110T050130Z-e47cca/FINAL-DELIVERY.json"
+      ],
+      "command_current": "node src/api/scripts/r15-verify-p1-07-matrix.cjs",
+      "exit_code_current": 0,
+      "actual_current": "15 PASS, 0 FAIL"
+    }
+  ]
+}

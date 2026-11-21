@@ -1,0 +1,380 @@
+{
+  "generated_at": "2026-11-08T07:19:48.018Z",
+  "page_count": 93,
+  "crud_count": 63,
+  "missing_components": 0,
+  "pages": [
+    {
+      "path": "/dashboard",
+      "has_component": true
+    },
+    {
+      "path": "/config/website",
+      "has_component": true
+    },
+    {
+      "path": "/config/overseas_overview",
+      "has_component": true
+    },
+    {
+      "path": "/config/overseas",
+      "has_component": true
+    },
+    {
+      "path": "/config/base",
+      "has_component": true
+    },
+    {
+      "path": "/config/canshu",
+      "has_component": true
+    },
+    {
+      "path": "/config/email",
+      "has_component": true
+    },
+    {
+      "path": "/config/freight",
+      "has_component": true
+    },
+    {
+      "path": "/config/upload",
+      "has_component": true
+    },
+    {
+      "path": "/config/maintenance",
+      "has_component": true
+    },
+    {
+      "path": "/config/recharge",
+      "has_component": true
+    },
+    {
+      "path": "/config/transfer",
+      "has_component": true
+    },
+    {
+      "path": "/config/bank",
+      "has_component": true
+    },
+    {
+      "path": "/config/qiandao",
+      "has_component": true
+    },
+    {
+      "path": "/config/fenxiao",
+      "has_component": true
+    },
+    {
+      "path": "/config/short_link",
+      "has_component": true
+    },
+    {
+      "path": "/config/admin_safe",
+      "has_component": true
+    },
+    {
+      "path": "/config/sys_data_del",
+      "has_component": true
+    },
+    {
+      "path": "/compliance/region_policy",
+      "has_component": true
+    },
+    {
+      "path": "/compliance/probability_version",
+      "has_component": true
+    },
+    {
+      "path": "/compliance/draw_audit",
+      "has_component": true
+    },
+    {
+      "path": "/currency_manage/currency",
+      "has_component": true
+    },
+    {
+      "path": "/currency_manage/country",
+      "has_component": true
+    },
+    {
+      "path": "/currency_manage/rate",
+      "has_component": true
+    },
+    {
+      "path": "/box/list",
+      "has_component": true
+    },
+    {
+      "path": "/box/goods",
+      "has_component": true
+    },
+    {
+      "path": "/box/buy",
+      "has_component": true
+    },
+    {
+      "path": "/box/odds_group",
+      "has_component": true
+    },
+    {
+      "path": "/box/prize_record",
+      "has_component": true
+    },
+    {
+      "path": "/box/prize_give_log",
+      "has_component": true
+    },
+    {
+      "path": "/complaint",
+      "has_component": true
+    },
+    {
+      "path": "/box/order",
+      "has_component": true
+    },
+    {
+      "path": "/box/match_probability",
+      "has_component": true
+    },
+    {
+      "path": "/box/match_win_record",
+      "has_component": true
+    },
+    {
+      "path": "/box/match_guarantee_goods",
+      "has_component": true
+    },
+    {
+      "path": "/box/lord_record",
+      "has_component": true
+    },
+    {
+      "path": "/general/tower_levels",
+      "has_component": true
+    },
+    {
+      "path": "/goods/order",
+      "has_component": true
+    },
+    {
+      "path": "/recharge",
+      "has_component": true
+    },
+    {
+      "path": "/goods/menu",
+      "has_component": true
+    },
+    {
+      "path": "/goods/index",
+      "has_component": true
+    },
+    {
+      "path": "/integral_points_goods",
+      "has_component": true
+    },
+    {
+      "path": "/integral_points_goods_category",
+      "has_component": true
+    },
+    {
+      "path": "/member/index",
+      "has_component": true
+    },
+    {
+      "path": "/member/level",
+      "has_component": true
+    },
+    {
+      "path": "/member/money_log",
+      "has_component": true
+    },
+    {
+      "path": "/member/withdrawal",
+      "has_component": true
+    },
+    {
+      "path": "/member/qiandao_log",
+      "has_component": true
+    },
+    {
+      "path": "/member/address",
+      "has_component": true
+    },
+    {
+      "path": "/member/bank",
+      "has_component": true
+    },
+    {
+      "path": "/member/popularize_log",
+      "has_component": true
+    },
+    {
+      "path": "/member/consumption_level",
+      "has_component": true
+    },
+    {
+      "path": "/member/tag",
+      "has_component": true
+    },
+    {
+      "path": "/member/tag_dashboard",
+      "has_component": true
+    },
+    {
+      "path": "/statistics/overall",
+      "has_component": true
+    },
+    {
+      "path": "/statistics/user_game_summary",
+      "has_component": true
+    },
+    {
+      "path": "/notice",
+      "has_component": true
+    },
+    {
+      "path": "/sys_reward",
+      "has_component": true
+    },
+    {
+      "path": "/newer/present",
+      "has_component": true
+    },
+    {
+      "path": "/task",
+      "has_component": true
+    },
+    {
+      "path": "/cdkey",
+      "has_component": true
+    },
+    {
+      "path": "/card",
+      "has_component": true
+    },
+    {
+      "path": "/member/card",
+      "has_component": true
+    },
+    {
+      "path": "/red_packet",
+      "has_component": true
+    },
+    {
+      "path": "/upload_files",
+      "has_component": true
+    },
+    {
+      "path": "/front_button",
+      "has_component": true
+    },
+    {
+      "path": "/news/category",
+      "has_component": true
+    },
+    {
+      "path": "/news",
+      "has_component": true
+    },
+    {
+      "path": "/advert",
+      "has_component": true
+    },
+    {
+      "path": "/general/short_link",
+      "has_component": true
+    },
+    {
+      "path": "/coupon/shop",
+      "has_component": true
+    },
+    {
+      "path": "/coupon/integral",
+      "has_component": true
+    },
+    {
+      "path": "/coupon",
+      "has_component": true
+    },
+    {
+      "path": "/member/coupon",
+      "has_component": true
+    },
+    {
+      "path": "/rank/prize_log",
+      "has_component": true
+    },
+    {
+      "path": "/rank/rank_info",
+      "has_component": true
+    },
+    {
+      "path": "/welfare_room",
+      "has_component": true
+    },
+    {
+      "path": "/welfare_room_goods",
+      "has_component": true
+    },
+    {
+      "path": "/welfare_pool",
+      "has_component": true
+    },
+    {
+      "path": "/risk/dashboard",
+      "has_component": true
+    },
+    {
+      "path": "/risk/index",
+      "has_component": true
+    },
+    {
+      "path": "/risk/settings",
+      "has_component": true
+    },
+    {
+      "path": "/security_protect/settings",
+      "has_component": true
+    },
+    {
+      "path": "/security_protect/logs",
+      "has_component": true
+    },
+    {
+      "path": "/security_protect/payment_risk_log",
+      "has_component": true
+    },
+    {
+      "path": "/security_protect/payment_chargeback_log",
+      "has_component": true
+    },
+    {
+      "path": "/cooperation",
+      "has_component": true
+    },
+    {
+      "path": "/agreement",
+      "has_component": true
+    },
+    {
+      "path": "/auth_group",
+      "has_component": true
+    },
+    {
+      "path": "/admin",
+      "has_component": true
+    },
+    {
+      "path": "/admin_log",
+      "has_component": true
+    },
+    {
+      "path": "/auth",
+      "has_component": true
+    },
+    {
+      "path": "/version_manager",
+      "has_component": true
+    }
+  ]
+}

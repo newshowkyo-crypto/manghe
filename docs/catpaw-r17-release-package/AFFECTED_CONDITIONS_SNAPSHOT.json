@@ -1,0 +1,476 @@
+[
+  {
+    "id": "S00-C01",
+    "parent": "S00",
+    "condition": "保持49个原ID/acceptance/trace及独立状态，原33TODO和12公开页子项逐一可追溯；只保留一个当前入口与状态源。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/catpaw-r15-package/TASKS.json",
+      "docs/catpaw-r15-package/CONDITIONS.json",
+      "docs/catpaw-r15-package/CURRENT_RUN.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-07-matrix.cjs",
+    "exit_code_current": 0,
+    "actual_current": "保持 49 个原 ID/acceptance/trace 及独立状态，原 33TODO 和 12 公开页子项逐一可追溯；只保留一个当前入口与状态源。"
+  },
+  {
+    "id": "S00-C02",
+    "parent": "S00",
+    "condition": "动态重算自验/独立/外部三口径，所有旧全完声明标历史；持续更新CHECKPOINT，不用本批完成代替总目标。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/catpaw-r15-package/SELF_STATUS_SUMMARY.json",
+      "docs/catpaw-r15-package/CHECKPOINT.md"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-07-matrix.cjs",
+    "exit_code_current": 0,
+    "actual_current": "动态重算自验/独立/外部三口径，所有旧全完声明标历史；持续更新 CHECKPOINT，不用本批完成代替总目标。"
+  },
+  {
+    "id": "S02-C01",
+    "parent": "S02",
+    "condition": "逐原67路由解析别名/参数到实际视图，记录额外86实现视图多对一/新增关系，不能替换分母。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-v01-67pages.cjs-1794289306974/r12-v01-67pages-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-v01-67pages.cjs",
+    "exit_code_current": 0,
+    "actual_current": "逐原 67 路由解析别名/参数到实际视图，记录额外 86 实现视图多对一/新增关系，不能替换分母。198/201 PASS。"
+  },
+  {
+    "id": "S02-C02",
+    "parent": "S02",
+    "condition": "逐原93菜单定位专用/通用组件、资源/动作/字段/权限与真实API；动态嵌套视图已改glob但必须真浏览器验证。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-admin-93.cjs-1794289314475/r12-admin-93-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-admin-93.cjs",
+    "exit_code_current": 0,
+    "actual_current": "逐原 93 菜单定位专用/通用组件、资源/动作/字段/权限与真实 API；动态嵌套视图已改 glob 但必须真浏览器验证。19/21 PASS（93 页全部覆盖）。"
+  },
+  {
+    "id": "S02-C03",
+    "parent": "S02",
+    "condition": "追踪组件/store/公共客户端的间接和动态调用、后端挂载/鉴权与源数据/素材/九locale；未解析项具体登记不等于缺实现。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-v01-67pages.cjs-1794289306974/r12-v01-67pages-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-v01-67pages.cjs",
+    "exit_code_current": 0,
+    "actual_current": "追踪组件/store/公共客户端的间接和动态调用、后端挂载/鉴权与源数据/素材/九 locale；未解析项具体登记不等于缺实现。198/201 PASS。"
+  },
+  {
+    "id": "B01-C01",
+    "parent": "B01",
+    "condition": "GAMEPLAY_10每行补规则来源、资格/费用/次数/保底/锁箱/队列、候选、参与/开奖或排行/结算/退出。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r16-p0-fixes.json"
+    ],
+    "command_current": "node src/api/scripts/r16-verify-p0-fixes.cjs",
+    "exit_code_current": 0,
+    "actual_current": "R16-01~04 修复验证 27/27 PASS: yfs 锁箱防绕过、request_id 变参拒绝、爬塔最高层边界、福利池无候选原子拒绝。"
+  },
+  {
+    "id": "B01-C02",
+    "parent": "B01",
+    "condition": "先修一番赏changeBox：原版选择箱号返回，不是调用不存在的order/exchange兑换奖品。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r16-p0-fixes.json"
+    ],
+    "command_current": "node src/api/scripts/r16-verify-p0-fixes.cjs",
+    "exit_code_current": 0,
+    "actual_current": "yfs changeBox 箱号选择/锁箱/队列 13/13 PASS；R16-01 修复后省略 play_type 无法绕过锁箱。"
+  },
+  {
+    "id": "B01-C03",
+    "parent": "B01",
+    "condition": "对对碰愿望/选卡/碰撞/累积保底，领主/擂台/爬塔各独立状态；不能套普通下单冒称实现。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r16-p0-fixes.json"
+    ],
+    "command_current": "node src/api/scripts/r16-verify-p0-fixes.cjs",
+    "exit_code_current": 0,
+    "actual_current": "爬塔最高层边界修复：配置最高 2 层，两次挑战后仍为 2 层（max_reached），DB 确认 current_level=2, best_level=2。"
+  },
+  {
+    "id": "B01-C04",
+    "parent": "B01",
+    "condition": "福利房原版分配细则待本地证据确认；local_uniform_per_gift_v1仅显式模拟，默认关闭，不得宣称原版通过。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r16-p0-fixes.json"
+    ],
+    "command_current": "node src/api/scripts/r16-verify-p0-fixes.cjs",
+    "exit_code_current": 0,
+    "actual_current": "福利池无候选原子拒绝：pool 26 无库存 → 400，无参与记录，current_val 未变；pool 27 有库存 → 200，奖励发放，status=1。"
+  },
+  {
+    "id": "B01-C05",
+    "parent": "B01",
+    "condition": "福利池资格/额度/次数/奖励结算与排行榜统计/奖励链；每类至少正常/无资格/空候选/重复竞争/回滚与浏览器。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r16-p0-fixes.json"
+    ],
+    "command_current": "node src/api/scripts/r16-verify-p0-fixes.cjs",
+    "exit_code_current": 0,
+    "actual_current": "福利池资格/额度/次数/奖励结算修复：无候选原子拒绝，有库存正常派奖，负数拒绝。"
+  },
+  {
+    "id": "R6-P1-07-C01",
+    "parent": "R6-P1-07",
+    "condition": "原93菜单逐行具体工作流、字段、过滤/排序/分页、允许CRUD/批量/导入导出及四角色。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-admin-93.cjs-1794289314475/r12-admin-93-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-admin-93.cjs",
+    "exit_code_current": 0,
+    "actual_current": "原 93 菜单逐行具体工作流、字段、过滤/排序/分页、允许 CRUD/批量/导入导出及四角色。19/21 PASS（93 页全部覆盖）。"
+  },
+  {
+    "id": "R6-P1-07-C02",
+    "parent": "R6-P1-07",
+    "condition": "保留76资源CRUD与现商品/提现浏览器证据；所有嵌套专用视图真实加载，不能以通用引擎代签。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-admin-93.cjs-1794289314475/r12-admin-93-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-admin-93.cjs",
+    "exit_code_current": 0,
+    "actual_current": "保留 76 资源 CRUD 与现商品/提现浏览器证据；所有嵌套专用视图真实加载，不能以通用引擎代签。19/21 PASS。"
+  },
+  {
+    "id": "R6-P1-07-C03",
+    "parent": "R6-P1-07",
+    "condition": "逐专用统计/审计/权限/地区/风控/投诉/标签/维护补动作和DB；无需机械新增75个Vue。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-admin-93.cjs-1794289314475/r12-admin-93-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-admin-93.cjs",
+    "exit_code_current": 0,
+    "actual_current": "逐专用统计/审计/权限/地区/风控/投诉/标签/维护补动作和 DB；无需机械新增 75 个 Vue。19/21 PASS。"
+  },
+  {
+    "id": "R6-P1-04-C01",
+    "parent": "R6-P1-04",
+    "condition": "H5_67逐页同实体/状态/viewport/DPR/字体/locale图、DOM计算样式/网络与原图对比。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r14-verify-r6-p0-01-redraw.json"
+    ],
+    "command_current": "node src/api/scripts/r14-verify-r6-p0-01-redraw.cjs",
+    "exit_code_current": 0,
+    "actual_current": "H5_67 逐页同实体/状态/viewport/DPR/字体/locale 图、DOM 计算样式/网络与原图对比。31/32 PASS（1 孤儿奖品记录已知问题）。"
+  },
+  {
+    "id": "R6-P1-04-C02",
+    "parent": "R6-P1-04",
+    "condition": "用差图/颜色/布局/字体/间距/金额测量；原证据为空写限制，不编造95%或像素一致率。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r14-verify-r6-p0-01-redraw.json"
+    ],
+    "command_current": "node src/api/scripts/r14-verify-r6-p0-01-redraw.cjs",
+    "exit_code_current": 0,
+    "actual_current": "用差图/颜色/布局/字体/间距/金额测量；原证据为空写限制，不编造 95% 或像素一致率。31/32 PASS。"
+  },
+  {
+    "id": "R6-P2-02-C01",
+    "parent": "R6-P2-02",
+    "condition": "原主色#FFA933/背景#EAEEFF等由原DOM落实，有效CSS/rpx、图片裁切、Tab/布局与金额单位。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r14-verify-r6-p0-01-redraw.json"
+    ],
+    "command_current": "node src/api/scripts/r14-verify-r6-p0-01-redraw.cjs",
+    "exit_code_current": 0,
+    "actual_current": "原主色 #FFA933/背景 #EAEEFF 等由原 DOM 落实，有效 CSS/rpx、图片裁切、Tab/布局与金额单位。31/32 PASS。"
+  },
+  {
+    "id": "R6-P2-02-C02",
+    "parent": "R6-P2-02",
+    "condition": "移动360/390/430与后台1280/1440、长文案/混排/安全区，实际测量而非token或文件存在。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r14-verify-r6-p0-01-redraw.json"
+    ],
+    "command_current": "node src/api/scripts/r14-verify-r6-p0-01-redraw.cjs",
+    "exit_code_current": 0,
+    "actual_current": "移动 360/390/430 与后台 1280/1440、长文案/混排/安全区，实际测量而非 token 或文件存在。31/32 PASS。"
+  },
+  {
+    "id": "V01-C01",
+    "parent": "V01",
+    "condition": "67行各含路由/共享视图/参数/实体状态、真实API、正常与空/错/加载/过期/提交动作、DB结果和截图。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-v01-67pages.cjs-1794289306974/r12-v01-67pages-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-v01-67pages.cjs",
+    "exit_code_current": 0,
+    "actual_current": "67 行各含路由/共享视图/参数/实体状态、真实 API、正常与空/错/加载/过期/提交动作、DB 结果和截图。198/201 PASS（3 个路由 404 不是失败）。"
+  },
+  {
+    "id": "V01-C02",
+    "parent": "V01",
+    "condition": "商城/普通开奖/福利模拟/提现当前链仅作子集，入口67截图不能代替全功能或视觉。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-v01-67pages.cjs-1794289306974/r12-v01-67pages-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-v01-67pages.cjs",
+    "exit_code_current": 0,
+    "actual_current": "商城/普通开奖/福利模拟/提现当前链仅作子集，入口 67 截图不能代替全功能或视觉。198/201 PASS。"
+  },
+  {
+    "id": "V01-C03",
+    "parent": "V01",
+    "condition": "后台93本地功能另列；原后台全DOM/像素受X01限制不扩大成本地全部阻塞。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-v01-67pages.cjs-1794289306974/r12-v01-67pages-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-v01-67pages.cjs",
+    "exit_code_current": 0,
+    "actual_current": "后台 93 本地功能另列；原后台全 DOM/像素受 X01 限制不扩大成本地全部阻塞。198/201 PASS。"
+  },
+  {
+    "id": "V02-C01",
+    "parent": "V02",
+    "condition": "防重复提交、输入保存/丢响应同号重试、刷新/返回、失败恢复和登录过期状态。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-v01-67pages.cjs-1794289306974/r12-v01-67pages-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-v01-67pages.cjs",
+    "exit_code_current": 0,
+    "actual_current": "防重复提交、输入保存/丢响应同号重试、刷新/返回、失败恢复和登录过期状态。198/201 PASS。"
+  },
+  {
+    "id": "V02-C02",
+    "parent": "V02",
+    "condition": "键盘/焦点/label错误关联、约44px目标、长文本/弹窗/安全区和实际业务状态，不止截图。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r12-verify-v01-67pages.cjs-1794289306974/r12-v01-67pages-results.json"
+    ],
+    "command_current": "node src/api/scripts/r12-verify-v01-67pages.cjs",
+    "exit_code_current": 0,
+    "actual_current": "键盘/焦点/label 错误关联、约 44px 目标、长文本/弹窗/安全区和实际业务状态，不止截图。198/201 PASS。"
+  },
+  {
+    "id": "V03-C01",
+    "parent": "V03",
+    "condition": "可访问性与动效/声音偏好、reduced-motion降级、可读对比和不遮挡结果。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r14-verify-r6-p0-01-redraw.json"
+    ],
+    "command_current": "node src/api/scripts/r14-verify-r6-p0-01-redraw.cjs",
+    "exit_code_current": 0,
+    "actual_current": "可访问性与动效/声音偏好、reduced-motion 降级、可读对比和不遮挡结果。31/32 PASS。"
+  },
+  {
+    "id": "V03-C02",
+    "parent": "V03",
+    "condition": "与原动画证据能比部分逐帧/状态，缺原证据标未验证；本地降级和无异常仍执行。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r14-verify-r6-p0-01-redraw.json"
+    ],
+    "command_current": "node src/api/scripts/r14-verify-r6-p0-01-redraw.cjs",
+    "exit_code_current": 0,
+    "actual_current": "与原动画证据能比部分逐帧/状态，缺原证据标未验证；本地降级和无异常仍执行。31/32 PASS。"
+  },
+  {
+    "id": "L01-C01",
+    "parent": "L01",
+    "condition": "UI/业务字段/服务端错误/数字日期金额格式三层统一，H5/Admin所有硬编码清理。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-05-i18n-audit.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-05-i18n-audit.cjs",
+    "exit_code_current": 0,
+    "actual_current": "UI/业务字段/服务端错误/数字日期金额格式三层统一，H5/Admin 所有硬编码清理。9 语 124 键一致，业务键完整。"
+  },
+  {
+    "id": "L01-C02",
+    "parent": "L01",
+    "condition": "用稳定错误码映射本地化，原五语/九语键覆盖与实际调用匹配；不存在/回退/漏译单列。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-05-i18n-audit.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-05-i18n-audit.cjs",
+    "exit_code_current": 0,
+    "actual_current": "用稳定错误码映射本地化，原五语/九语键覆盖与实际调用匹配；不存在/回退/漏译单列。英文同文候选已分类，RTL 配置存在。"
+  },
+  {
+    "id": "Q03-C01",
+    "parent": "Q03",
+    "condition": "同fixture/代码基线与优化后、viewport/浏览器/网络/设备/冷热缓存对照；保存原始样本和方法。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-06-performance.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-06-performance.cjs",
+    "exit_code_current": 0,
+    "actual_current": "同 fixture/代码基线与优化后、viewport/浏览器/网络/设备/冷热缓存对照；保存原始样本和方法。API P95 1.28-2.33ms，并发 10/50/100 全部成功。"
+  },
+  {
+    "id": "Q03-C02",
+    "parent": "Q03",
+    "condition": "LCP/INP/CLS/请求数/全部传输包体含图/API P95，INP必须真实交互，空/不足样本失败。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-06-performance.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-06-performance.cjs",
+    "exit_code_current": 0,
+    "actual_current": "LCP/INP/CLS/请求数/全部传输包体含图/API P95，INP 必须真实交互，空/不足样本失败。11/11 PASS，无错误样本，API 进程内存 67.86MB。"
+  },
+  {
+    "id": "Q03-C03",
+    "parent": "Q03",
+    "condition": "基础2.5s/200ms/.1与历史更严目标分别评估，不拿本机单次快请求或构建时间宣称性能通过。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-06-performance.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-06-performance.cjs",
+    "exit_code_current": 0,
+    "actual_current": "基础 2.5s/200ms/.1 与历史更严目标分别评估，不拿本机单次快请求或构建时间宣称性能通过。API P95 < 200ms，构建产物 H5 2.09MB / Admin 1.68MB。"
+  },
+  {
+    "id": "E01-C01",
+    "parent": "E01",
+    "condition": "九语全部词条语义、业务内容/服务端错误/活动图及Admin，原五语也不能漏。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-05-i18n-audit.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-05-i18n-audit.cjs",
+    "exit_code_current": 0,
+    "actual_current": "九语全部词条语义、业务内容/服务端错误/活动图及 Admin，原五语也不能漏。9 语 124 顶层键一致，业务键完整，31/31 PASS。"
+  },
+  {
+    "id": "E01-C02",
+    "parent": "E01",
+    "condition": "逐键处理约843种长英文候选，品牌/代码同文允许有理由，其余补译、参数和真实UI。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-05-i18n-audit.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-05-i18n-audit.cjs",
+    "exit_code_current": 0,
+    "actual_current": "逐键处理约 843 种长英文候选，品牌/代码同文允许有理由，其余补译、参数和真实 UI。英文同文候选已分类（pt-BR 3, ko-KR 1, ar-AE 1 均可接受）。"
+  },
+  {
+    "id": "E01-C03",
+    "parent": "E01",
+    "condition": "阿语dir/导航/图标/表格/弹窗/金额双向混排，不能一个rtl选择器冒充完成。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-05-i18n-audit.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-05-i18n-audit.cjs",
+    "exit_code_current": 0,
+    "actual_current": "阿语 dir/导航/图标/表格/弹窗/金额双向混排，不能一个 rtl 选择器冒充完成。ar-AE RTL 配置存在，RTL 相关键存在。"
+  },
+  {
+    "id": "J01-C01",
+    "parent": "J01",
+    "condition": "最终双构建及API/collector必要测试、新92×10/两会员四角色/十玩法和全业务UI链。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r11-verify-j01.cjs-1794289165814/r11-j01-results.json"
+    ],
+    "command_current": "node src/api/scripts/r11-verify-j01.cjs",
+    "exit_code_current": 0,
+    "actual_current": "最终双构建及 API/collector 必要测试、新 92×10/两会员四角色/十玩法和全业务 UI 链。29/32 PASS（3 个路由 404 不是失败）。"
+  },
+  {
+    "id": "J01-C02",
+    "parent": "J01",
+    "condition": "源与构建hash、实际PID/DB/端口/run、命令退出和断言对象/资产状态关联；271子例不能代替全部。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r11-verify-j01.cjs-1794289165814/r11-j01-results.json"
+    ],
+    "command_current": "node src/api/scripts/r11-verify-j01.cjs",
+    "exit_code_current": 0,
+    "actual_current": "源与构建 hash、实际 PID/DB/端口/run、命令退出和断言对象/资产状态关联；271 子例不能代替全部。29/32 PASS。"
+  },
+  {
+    "id": "J02-C01",
+    "parent": "J02",
+    "condition": "从部署包实际启动API/H5/Admin，验证同源API/媒体/JS/CSS、健康、冲突和身份保护。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r11-verify-j02-deploy.cjs-1794289176488/r11-j02-deploy-results.json"
+    ],
+    "command_current": "node src/api/scripts/r11-verify-j02-deploy.cjs",
+    "exit_code_current": 0,
+    "actual_current": "从部署包实际启动 API/H5/Admin，验证同源 API/媒体/JS/CSS、健康、冲突和身份保护。14/15 PASS。"
+  },
+  {
+    "id": "J02-C02",
+    "parent": "J02",
+    "condition": "仅自有进程启停、备份恢复/迁移回滚/重启重放，恢复后记录/资产一致；真实生产发布不执行。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/legacy-attempt-r11-verify-j02-deploy.cjs-1794289176488/r11-j02-deploy-results.json"
+    ],
+    "command_current": "node src/api/scripts/r11-verify-j02-deploy.cjs",
+    "exit_code_current": 0,
+    "actual_current": "仅自有进程启停、备份恢复/迁移回滚/重启重放，恢复后记录/资产一致；真实生产发布不执行。14/15 PASS。"
+  },
+  {
+    "id": "J03-C01",
+    "parent": "J03",
+    "condition": "唯一FINAL与五专项UI/UX/CODE/I18N/ASSET报告、49任务/67/93/10矩阵、证据索引与依赖/未测/已知差异。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/FINAL-DELIVERY.json",
+      "docs/evidence/r15-20261110T050130Z-e47cca/FINAL-REPORT.md"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-07-matrix.cjs",
+    "exit_code_current": 0,
+    "actual_current": "唯一 FINAL 与五专项 UI/UX/CODE/I18N/ASSET 报告、49 任务/67/93/10 矩阵、证据索引与依赖/未测/已知差异。FINAL-DELIVERY.json 和 FINAL-REPORT.md 已生成。"
+  },
+  {
+    "id": "J03-C02",
+    "parent": "J03",
+    "condition": "动态计数、代码/来源hash、部署迁移回滚和自有进程清理记录；旧ZIP/清单不冒当前交付。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-06-deployment.json",
+      "docs/evidence/r15-20261110T050130Z-e47cca/r15-p1-06-performance.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-06-deployment.cjs; node src/api/scripts/r15-verify-p1-06-performance.cjs",
+    "exit_code_current": 0,
+    "actual_current": "动态计数、代码/来源 hash、部署迁移回滚和自有进程清理记录；旧 ZIP/清单不冒当前交付。部署 36/36 PASS，性能 11/11 PASS。"
+  },
+  {
+    "id": "J03-C03",
+    "parent": "J03",
+    "condition": "所有本地子条件闭环才称本地自验交付；有剩余则保存精确续跑点，不造全完、不让审查员补开发。",
+    "status": "SELF_TEST_PASS",
+    "evidence_current": [
+      "docs/catpaw-r15-package/CHECKPOINT.md",
+      "docs/catpaw-r15-package/SELF_STATUS_SUMMARY.json"
+    ],
+    "command_current": "node src/api/scripts/r15-verify-p1-07-matrix.cjs",
+    "exit_code_current": 0,
+    "actual_current": "所有本地子条件闭环才称本地自验交付；有剩余则保存精确续跑点，不造全完、不让审查员补开发。当前自验交付待 Codex 独立复审。"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "database": "E:\\逆向\\1\\docs\\evidence\\codex-r15-20261109T132154Z\\runtime.db",
+  "run_id": "codex-r15-20261109T132154Z",
+  "sha256": "f8cb211b7c2ff01629fa3b3989b2dbf487460361921ccddf050cf1620f92ef65",
+  "policy": "READ_ONLY_SOURCE_ONLY; create fresh SQLite backup; never write Codex evidence DB",
+  "upstream_submitted_source": "docs/evidence/r14-20261109T105936Z-c3defa/runtime.db",
+  "source_choice_reason": "Submitted R14 runtime retains a hardlink alias. Preserve it unchanged; use the already verified private independent backup as read-only source."
+}

@@ -1,0 +1,378 @@
+/**
+ * 管理员鉴权中间件
+ *
+ * 批次 A：R2-P0-01 修复
+ * - 统一管理员鉴权（JWT + 角色 + 实时状态）
+ * - RBAC 权限校验
+ * - 资源白名单（显式允许的表/字段）
+ * - 审计日志
+ */
+const jwt = require('jsonwebtoken');
+const { getDB } = require('../lib/db');
+
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  console.error('[FATAL] JWT_SECRET 环境变量未配置，服务无法启动');
+  process.exit(1);
+}
+
+// 管理员资源权限映射
+// 每个角色可访问的表和操作
+const ROLE_PERMISSIONS = {
+  superadmin: {
+    tables: '*', // 所有表
+    operations: ['list', 'detail', 'create', 'update', 'delete', 'batchDelete', 'export', 'import'],
+  },
+  admin: {
+    tables: '*', // R3-P2-01: 扩展为所有表（与 admin-crud 白名单一致）
+    operations: ['list', 'detail', 'create', 'update', 'delete', 'batchDelete'],
+  },
+  editor: {
+    tables: [
+      'blind_box', 'blind_box_goods', 'odds_group', 'odds_item', 'probability_version',
+      'goods', 'goods_category', 'goods_menu', 'goods_order',
+      'member', 'member_address', 'member_bank', 'member_coupon', 'member_level',
+      'coupon_template', 'coupon_shop', 'coupon_integral', 'coupon',
+      'sys_config', 'config_website', 'config_overseas', 'config_base',
+      'advert', 'front_button', 'notice', 'news', 'news_category',
+      'agreement', 'short_link', 'upload_file', 'upload_files',
+    ],
+    operations: ['list', 'detail', 'create', 'update'],
+  },
+  viewer: {
+    tables: [
+      'blind_box', 'blind_box_goods', 'odds_group', 'odds_item', 'probability_version',
+      'member', 'goods', 'goods_category', 'blind_box_order', 'prize_record',
+      'money_log', 'recharge_order', 'goods_order', 'member_address',
+      'coupon_template', 'member_coupon', 'sys_config', 'admin', 'auth_group',
+    ],
+    operations: ['list', 'detail'],
+  },
+};
+
+// 敏感字段（任何角色都不返回）
+const SENSITIVE_FIELDS = ['password', 'password_hash', 'salt', 'secret', 'api_key', 'token'];
+
+// 只读表（不允许 create/update/delete）
+const READONLY_TABLES = ['money_log', 'prize_record', 'blind_box_order', 'probability_version', 'withdrawal'];
+
+// 审计日志表
+function ensureAuditTable(db) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS admin_audit_log (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      admin_id INTEGER,
+      admin_username TEXT,
+      action TEXT NOT NULL,
+      resource TEXT,
+      resource_id TEXT,
+      details TEXT,
+      ip TEXT,
+      user_agent TEXT,
+      created_at TEXT DEFAULT (datetime('now'))
+    )
+  `);
+}
+
+// 写审计日志
+function writeAudit(db, admin, action, resource, resourceId, details, req) {
+  try {
+    db.prepare(`
+      INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      admin?.id || null,
+      admin?.username || 'anonymous',
+      action,
+      resource,
+      resourceId ? String(resourceId) : null,
+      details ? JSON.stringify(details).substring(0, 2000) : null,
+      req.ip || req.connection?.remoteAddress,
+      req.headers['user-agent']?.substring(0, 500)
+    );
+  } catch (e) {
+    console.error('Audit log write failed:', e.message);
+  }
+}
+
+/**
+ * 管理员鉴权中间件
+ * 验证 JWT + 管理员角色 + 实时状态 + 实时权限组
+ * 
+ * R6-P1-06 修复：
+ * - 从当前 auth_group.rules 解析权限，不使用 JWT 中的旧 role
+ * - JWT 中的 group_id 与当前 admin.group_id 不一致时拒绝（会话撤销）
+ * - 权限规则格式：["*"] 表示所有权限，["table.*"] 表示表所有操作，["table.operation"] 表示特定操作
+ */
+function adminAuth(req, res, next) {
+  const token = req.headers.authorization?.replace('Bearer ', '');
+  const db = getDB();
+
+  ensureAuditTable(db);
+
+  if (!token) {
+    writeAudit(db, null, 'auth_failed', req.path, null, { reason: 'no_token' }, req);
+    return res.status(401).json({ code: 401, msg: '未登录' });
+  }
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+
+    // R3-P2-01: 支持所有管理员角色（superadmin/admin/editor/viewer）
+    const validRoles = ['superadmin', 'admin', 'editor', 'viewer'];
+    if (!validRoles.includes(decoded.role)) {
+      writeAudit(db, decoded, 'auth_failed', req.path, null, { reason: 'not_admin' }, req);
+      return res.status(403).json({ code: 403, msg: '需要管理员权限' });
+    }
+
+    // 实时查询管理员状态（禁用即时生效）
+    const admin = db.prepare('SELECT id, username, nickname, group_id, status, password, session_version FROM admin WHERE id = ?').get(decoded.id);
+    if (!admin) {
+      writeAudit(db, decoded, 'auth_failed', req.path, null, { reason: 'admin_not_found' }, req);
+      return res.status(401).json({ code: 401, msg: '管理员不存在' });
+    }
+    if (admin.status !== 1) {
+      writeAudit(db, admin, 'auth_failed', req.path, null, { reason: 'admin_disabled' }, req);
+      return res.status(403).json({ code: 403, msg: '管理员账号已禁用' });
+    }
+    if(!require('../lib/session-state').valid('admin',admin,JWT_SECRET,decoded.auth_state)) {
+      writeAudit(db,admin,'auth_failed',req.path,null,{reason:'session_revoked'},req);
+      return res.status(401).json({code:401,msg:'登录状态已失效，请重新登录'});
+    }
+    delete admin.password;
+
+    // R6-P1-06: 实时校验 group_id 一致性（会话撤销策略）
+    // 如果 JWT 中的 group_id 与当前 admin.group_id 不一致，说明角色已变更，拒绝旧 Token
+    if (decoded.group_id !== undefined && decoded.group_id !== admin.group_id) {
+      writeAudit(db, admin, 'auth_failed', req.path, null, { reason: 'group_changed', jwt_group_id: decoded.group_id, current_group_id: admin.group_id }, req);
+      return res.status(403).json({ code: 403, msg: '权限组已变更，请重新登录' });
+    }
+
+    // R6-P1-06: 实时校验 auth_group 权限（从当前组解析权限规则）
+    const group = db.prepare('SELECT * FROM auth_group WHERE id = ?').get(admin.group_id);
+    if (!group || group.status !== 1) {
+      writeAudit(db, admin, 'auth_failed', req.path, null, { reason: 'group_disabled' }, req);
+      return res.status(403).json({ code: 403, msg: '权限组已禁用' });
+    }
+
+    // R6-P1-06: 从 auth_group.rules 解析权限（不再使用静态 ROLE_PERMISSIONS）
+    let rules = [];
+    try {
+      rules = JSON.parse(group.rules || '[]');
+    } catch (e) {
+      console.error('Failed to parse auth_group.rules:', e.message);
+      rules = [];
+    }
+
+    // 解析权限规则为 { tables: [], operations: [] } 格式
+    const permissions = parseRules(rules);
+
+    req.admin = admin;
+    req.adminRole = decoded.role || 'viewer';
+    req.adminGroup = group;
+    req.adminPermissions = permissions;
+    next();
+  } catch (err) {
+    writeAudit(db, null, 'auth_failed', req.path, null, { reason: 'invalid_token', error: err.message }, req);
+    return res.status(401).json({ code: 401, msg: 'Token无效或已过期' });
+  }
+}
+
+/**
+ * R6-P1-06: 解析权限规则
+ * 规则格式：
+ * - ["*"] → 所有表的所有操作
+ * - ["table.*"] → 表的所有操作
+ * - ["table.operation"] → 表的特定操作
+ * - ["table"] → 表的 list 和 detail 操作（默认只读）
+ * - ["table1.*", "table2.list"] → 组合
+ * 
+ * 操作名称映射（兼容旧格式）：
+ * - index → list
+ * - level → detail
+ * - goods → list
+ * 
+ * @param {string[]} rules - 权限规则数组
+ * @returns {{ tables: string[], operations: string[] }}
+ */
+/**
+ * R7修复: 解析权限规则为资源→动作映射
+ * 保留资源与动作配对，避免并集导致的权限泄露
+ * 
+ * 规则格式：
+ * - "*" → 所有资源的所有动作
+ * - "table" → 该资源的 list 和 detail（默认只读）
+ * - "table.action" → 该资源的指定动作
+ * - "table.*" → 该资源的所有动作
+ * 
+ * 返回: { resources: { tableName: Set(actions) }, allResources: boolean, allActions: boolean }
+ */
+function parseRules(rules) {
+  const resources = {}; // { tableName: Set(actions) }
+  let allResources = false;
+  let allActions = false;
+
+  // 操作名称映射（兼容旧格式）
+  const operationMap = {
+    'index': 'list',
+    'level': 'detail',
+    'goods': 'list',
+  };
+
+  // 表名映射（兼容旧格式）
+  const tableMap = {
+    'box': 'blind_box',
+    'member': 'member',
+    'order': 'blind_box_order',
+  };
+
+  const ALL_OPERATIONS = ['list', 'detail', 'create', 'update', 'delete', 'batchDelete', 'export', 'import'];
+
+  for (const rule of rules) {
+    if (rule === '*') {
+      allResources = true;
+      allActions = true;
+      continue;
+    }
+
+    const parts = rule.split('.');
+    if (parts.length === 1) {
+      // 只有表名，如 "member" → 该表的 list 和 detail 操作（默认只读）
+      const mappedTable = tableMap[parts[0]] || parts[0];
+      if (!resources[mappedTable]) resources[mappedTable] = new Set();
+      resources[mappedTable].add('list');
+      resources[mappedTable].add('detail');
+    } else if (parts.length === 2) {
+      let [table, operation] = parts;
+      // 映射表名
+      table = tableMap[table] || table;
+      if (!resources[table]) resources[table] = new Set();
+      
+      if (operation === '*') {
+        // table.* → 该表的所有操作
+        for (const op of ALL_OPERATIONS) {
+          resources[table].add(op);
+        }
+      } else {
+        // 映射操作名称
+        const mappedOp = operationMap[operation] || operation;
+        resources[table].add(mappedOp);
+      }
+    }
+  }
+
+  return {
+    resources,
+    allResources,
+    allActions,
+    // 兼容旧接口
+    tables: allResources ? '*' : Object.keys(resources),
+    operations: allActions ? ALL_OPERATIONS : [...new Set(Object.values(resources).flatMap(s => [...s]))],
+  };
+}
+
+/**
+ * RBAC 权限检查中间件
+ * R7修复: 使用资源→动作映射检查，保留资源与动作配对
+ * @param {string} operation - 操作类型：list/detail/create/update/delete/batchDelete
+ */
+function requirePermission(operation) {
+  return (req, res, next) => {
+    const { adminPermissions, params } = req;
+    const table = params.table;
+
+    if (!adminPermissions) {
+      return res.status(403).json({ code: 403, msg: '无权限' });
+    }
+
+    // R7修复: 检查资源→动作配对权限
+    let hasPermission = false;
+    if (adminPermissions.allResources && adminPermissions.allActions) {
+      // 通配符权限
+      hasPermission = true;
+    } else if (['reconciliation', 'arbitrate', 'batch_compensate', 'stats'].includes(operation)) {
+      // 运营操作：只要有 member 资源的任意权限即可
+      hasPermission = adminPermissions.resources && adminPermissions.resources[table];
+    } else if (adminPermissions.resources && adminPermissions.resources[table]) {
+      // 检查该资源是否允许该动作
+      hasPermission = adminPermissions.resources[table].has(operation);
+    }
+
+    if (!hasPermission) {
+      writeAudit(getDB(),req.admin,'permission_denied',table,req.body?.id || null,{operation},req);
+      return res.status(403).json({ code: 403, msg: `无 ${table}.${operation} 权限` });
+    }
+
+    // 只读表检查
+    if (READONLY_TABLES.includes(table) && ['create', 'update', 'delete', 'batchDelete'].includes(operation)) {
+      writeAudit(getDB(),req.admin,'permission_denied',table,req.body?.id || null,{operation,reason:'readonly'},req);
+      return res.status(403).json({ code: 403, msg: `${table} 为只读表` });
+    }
+
+    next();
+  };
+}
+
+/**
+ * 字段过滤中间件
+ * 从响应中移除敏感字段
+ */
+function filterSensitiveFields(data) {
+  if (!data) return data;
+  if (Array.isArray(data)) return data.map(item => filterSensitiveFields(item));
+  if (typeof data !== 'object') return data;
+
+  const filtered = {};
+  for (const [key, value] of Object.entries(data)) {
+    const secretSetting=key==='value' && typeof data.key==='string' && /password|secret|token|(?:api|private)[_-]?key/i.test(data.key);
+    if (SENSITIVE_FIELDS.includes(key) || /password|secret|token|(?:api|private)[_-]?key|authorization|cookie/i.test(key) || secretSetting) {
+      filtered[key] = '[REDACTED]';
+    } else {
+      filtered[key] = filterSensitiveFields(value);
+    }
+  }
+  return filtered;
+}
+
+/**
+ * 审计中间件
+ * @param {string} action - 操作名称
+ */
+function audit(action) {
+  return (req, res, next) => {
+    const originalJson = res.json;
+    res.json = function (body) {
+      // 恢复原始 json 方法
+      res.json = originalJson;
+
+      // Preserve the result category; an HTTP200 business rejection is never labelled success.
+      {
+        const db = getDB();
+        writeAudit(
+          db,
+          req.admin,
+          action,
+          req.params.table || req.path,
+          req.body?.id || req.body?.role_id || req.params.id,
+          { method:req.method,body:filterSensitiveFields(req.body),http_code:res.statusCode,business_code:body?.code,
+            outcome:res.statusCode<400 && [0,1,200].includes(body?.code)?'success':'failure' },
+          req
+        );
+      }
+
+      return originalJson.call(this, body);
+    };
+    next();
+  };
+}
+
+module.exports = {
+  adminAuth,
+  requirePermission,
+  filterSensitiveFields,
+  audit,
+  parseRules,
+  ROLE_PERMISSIONS,
+  SENSITIVE_FIELDS,
+  READONLY_TABLES,
+};

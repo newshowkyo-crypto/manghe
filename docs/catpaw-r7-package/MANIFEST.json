@@ -1,0 +1,24 @@
+{
+  "scope": "documentation only; no databases or credentials",
+  "files": {
+    "ADMIN_93.md": "a5aed80f943e4c687e8bb391022a3b54d836eaacba777532fa1bb62911c7be7c",
+    "AUDIT_R7.md": "d42cb8e68632174376418fc6f9a01cf0fdef006dfa9fb6a19f6e9eb8a5eccc73",
+    "browser-results.json": "4518065a2395e9df1f3769a5456581e4ed839ad6a4f13b1c4abda333c779e945",
+    "CHECKPOINT.md": "bbc021d8ed2c0a55a33f551fef6a3178d69475a9293c53b64f315fa3d536bc13",
+    "CONSTRAINTS.md": "27b185047e9ba9cf6f281c3c69445ac437fe98405836ed9970914e6097ab771b",
+    "FULL_SCOPE_GUIDE.md": "4b013f482a4603368e943cbc7f35d10c2265c0408462c6859940bae06725b5ff",
+    "GAMEPLAY_10.md": "155aa88524ac3493f3fab530ab5e8c269113616aaa7b5334918a3cd4f3517c01",
+    "GUIDE.md": "651c07c61a8cad7e0fa19cf81ffc9221672b376f2883b31b1b59e59f84f68669",
+    "H5_67.md": "c2012b905048de472d9efe4b92792fbc7ec2e1095c416288f949212310983f4b",
+    "LOCAL_SCOPE.md": "cbab9bf1e604f4b5a9d364ec19665b0b032d623c9bd45b131bfbcaa7af6ed37b",
+    "LOOP.txt": "e22b5fb808607570055a64b3adfcabf7cc36a57bf69eefd7cca606a2e3d65df5",
+    "pagination-results.json": "5f4e35ce5beddc0be6121cddfc308478cf237bb55966768b56f36e49aa616cd7",
+    "PERSISTENT_CONSTRAINTS.md": "e268e67f322499da7887cc33592a37fa8c3eee2103ee403880596121ea63acef",
+    "PORT_ALLOCATION.md": "504768a1b3b0f71ddfcdd502e1e60265f556367dea789c1ab616a94b9ebff5e3",
+    "README.md": "3e7a84ecf28b93bc5fd234caeb0bcae90aff1fa248a1eb273dcd51edd86b4cbb",
+    "review-counts.json": "fb6fe2aad77924394f34d8e9d9ff99410d1be5ac0ede7a2fcb516f6ef670351d",
+    "rule-parser-results.json": "fb5ca31c1a1e8e0f2d49288b607b21449b50061c766f50e6fffa49ea1a06de96",
+    "TASKS.json": "5cb172a046b61a86a7376cb40abcfba2a753f7b9de5aaee4ede594ed13964bcc",
+    "TASK_MATRIX.md": "770451dd579078f4644233d041bb55494e26dc934d643789ab3a4b6b5ecf827c"
+  }
+}

@@ -1,0 +1,21 @@
+进入 E:\逆向\1，完整执行 docs/catpaw-r20-loop-package/。你是Catpaw实现和自验代理，Codex负责后续独立复审。本次目标是全部原本地可执行条件真实闭环，不是只完成某批或7张卡。先依次读README、AUDIT_R19、VERIFIED_PROGRESS、CONSTRAINTS、LOCAL_SCOPE、EXECUTION_GUIDE、WORKCARDS、ISSUE_CLOSURES、SCOPE_RECONCILIATION、PUBLIC_COMPARISON_RECONCILIATION、FINAL_DELIVERY_REQUIREMENTS、CHECKPOINT，再读ORIGINAL_SCOPE_REFERENCE全部原主指导和TASKS/CONDITIONS/TASK_WORKCARDS、原49/123/33TODO、67/93/10/12比较清单、reference/ORIGINAL_FULL_SCOPE与BASE_EXECUTION_GUIDE_R7和历史细节。历史远程步骤禁止执行。
+
+最新结论尚未整体完成。剩余至少7组本地工作，不等于7个原父项。保留已独立通过的156范围回归、锁箱省略玩法防绕过/同号变箱拒绝/塔顶/空池原子拒绝、goods奖励3真实发3扣3、本人地址/首屏提货成功。旧“45父/119条件PASS”、R18“6卡全关/514或563项”不能直接继承为完整原条件通过，也不要求从头重做已好功能。
+
+唯一活跃任务源保持docs/catpaw-r15-package/TASKS.json及CONDITIONS.json，入口保持R15。本包三份reconciliation/closure只作新增返修与原条件覆盖核验，不代替台账。原49ID/acceptance/trace/independent_status/TASK_BASELINE_LOCK/PACKAGE_BASELINE/33TODO/123原条件/67/93/10/12分母不得改，可追加适用子例但不删原要求。只写自验字段，不修改独立列。J04不是第四类外部。
+
+先审写/停止/恢复工具，再COMMANDS.md中的Python只读预检命令及Python正常准备，建新SQLite只读backup一致性副本、新随机合成会员/四角色正常登录。完整API/H5/Admin profile登记，冲突换整组，启动核实际PID/run/DB/profile/端口和自建启动实例。所有旧runtime含R15/R18/Codex库、主库、原图/快照/hash/旧证据只读；3430及全部现有/未知进程不接管、不重启、不停止。只127.0.0.1，不读旧凭据/.env秘密/旧Cookie，不原站登录探查采集、不私人第三方/真实外联、不规避验证码验证或工具拦截。恢复到另一全新目标，不覆盖活动库。结束只清理本轮证明自有服务/fixture/浏览器。
+
+优先R19-01：PickOrder只读page1/limit20导致第21/101条本人奖品提货失败；提交后跳未注册/pages/warehouse/index。按本人prize_id精确读取实体，修真实仓库路由，前后页/越权/空失效/互斥/重复并发幂等/回滚/发货收货及浏览器DB全验。再R19-02：goods类型数量守恒保留，旧consecutive_up_bonus配置不得静默成功发0；盘点来源/枚举并明确迁移兼容或写前拒绝，全部十玩法原规则/资格费用状态结算/退出/失败与真实页面逐行补全，福利房不能拿福利池代签。
+
+R19-03修产品PWA导航、安装、更新、离线与私密缓存；服务器404 sw.js/registerSW.js或测试屏蔽SW只是绕过，不算通过。R19-04原67/93每行真实实体动作/状态/API/DB/截图，四角色各测真实资源动作允许拒绝，正确finalUrl/目标实体，不用快照长度/非空/登录页签过，补同状态视觉与多尺寸UX/无障碍。缺原图明确逐项限制不造像素率。
+
+R19-05九语递归全部叶键（124只是顶层命名空间）、语义/变量/复数/同文例外，H5/Admin/UI/业务字段/API错误三层及阿语导航图标表格弹窗金额混排。R19-06同条件前后真实性能：原始LCP/真实交互INP/有效CLS、API P95成功样本与错误率/请求体积含图/实际服务资源；最大资源结束时间不是LCP，null/无样本/不可测不得记PASS。R19-07恢复目标实际启动三服务核DB身份和同源资源，订单钱包冻结库存奖品流水幂等outbox一致、恢复后同号重放/变参/新交易/失败与迁移回滚；原全范围台账和唯一FINAL收口。
+
+严格批次0至7持续循环：下一未关原条件→核已有实现/真实可复用证据→补实际缺口→正常/失败/有效双主体跨进程竞争/同参一次变参拒绝新号/故障回滚/重启与必要真实浏览器→断言响应DB资产库存订单流水幂等最终状态与UI→保存实际命令/cwd/非秘密环境/run/PID/DB/profile/代码构建hash/退出码/对象/原始结果→更新自验台账、本包三份覆盖记录和CHECKPOINT→继续。不能只修7组就漏原资金商城账号运营/53盒500奖品来源/素材三服务HTTP解码/127collector/后台专用工作流/币种IANA日切/暗色动画站点MySQL准备/代码及其余原acceptance。
+
+199CNY×2=39800分，汇率20扣7960JPY；129CNY扣2580JPY。历史混合单位按来源版本隔离dry-run备份迁移回滚，不能全表盲除100。每个PASS必须全部适用原条件完成，真实非空evidence_current数组、本次command_current/exit_code_current/actual_current及断言预期实值；部分先记子例/PARTIAL。必要失败非零，不warning/skip/删断言，不用HTTP200/文件/键/静态token/计数替业务，不改旧失败证据。无法测量修方法或保留未验证，不能降标准。
+
+X01原后台会话、X02原素材刷新、X03真实供应商仅对应外部子项登记，继续所有本地项；不把本地未完改BLOCKED。固定保留“无法完成原版后台真实 DOM/像素对照，原因是有效后台会话缺失”。原父项夹外部条件保留PARTIAL并精确列本地完成/外部未测，J04由独立审查者执行。
+
+原49/123/33TODO/67/93/10/12全部逐条件核清；完成全部本地和新增子条件、公开比较有依据决议、必要回归/浏览器与原报告齐全，才运行原validate_package.py及--completion和本包validate_loop.py及--completion。校验只是结构/门槛，不证明产品通过。交唯一FINAL及UI/UX/CODE/I18N/ASSET五专项、完整矩阵、证据索引、已知差异/外部3类、性能迁移部署与自有进程清理。上下文不足精确CHECKPOINT未完父/子ID、源码、最后命令退出、run实体证据、下一动作，下一轮续接，不造全完。不要要求Codex补开发，不发布公网/生产或接真实资金。最终称“本地自验交付，待Codex独立复审”。

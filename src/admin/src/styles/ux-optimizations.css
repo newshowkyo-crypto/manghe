@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Admin UI/UX 优化层
+   ========================================================================== */
+
+/* ---------- 1. 表格优化 ---------- */
+.el-table {
+  --el-table-header-bg-color: var(--el-fill-color-light);
+  --el-table-row-hover-bg-color: var(--el-fill-color-light);
+  --el-table-border-color: var(--el-border-color-lighter);
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.el-table .el-table__cell {
+  padding: 8px 0;
+}
+
+.el-table--small .el-table__cell {
+  padding: 4px 0;
+}
+
+/* ---------- 2. 按钮优化 ---------- */
+.el-button {
+  font-weight: 500;
+}
+
+.el-button--small {
+  padding: 5px 12px;
+}
+
+.el-button--mini {
+  padding: 3px 8px;
+}
+
+/* ---------- 3. 表单优化 ---------- */
+.el-form-item {
+  margin-bottom: 16px;
+}
+
+.el-form-item__label {
+  font-weight: 500;
+  color: var(--el-text-color-regular);
+}
+
+.el-input__wrapper {
+  border-radius: 6px;
+}
+
+/* ---------- 4. 卡片优化 ---------- */
+.el-card {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* ---------- 5. 分页优化 ---------- */
+.el-pagination {
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+/* ---------- 6. 标签页优化 ---------- */
+.el-tabs__item {
+  font-weight: 500;
+}
+
+.el-tabs__active-bar {
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- 7. 消息提示优化 ---------- */
+.el-message {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- 8. 对话框优化 ---------- */
+.el-dialog {
+  border-radius: 12px;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  padding: 16px 20px;
+  margin-right: 0;
+}
+
+.el-dialog__body {
+  padding: 20px;
+}
+
+.el-dialog__footer {
+  border-top: 1px solid var(--el-border-color-lighter);
+  padding: 12px 20px;
+}
+
+/* ---------- 9. 下拉菜单优化 ---------- */
+.el-dropdown-menu {
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.el-dropdown-menu__item {
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+/* ---------- 10. 侧边栏优化 ---------- */
+.el-menu {
+  border-right: none;
+}
+
+.el-menu-item {
+  border-radius: 6px;
+  margin: 2px 8px;
+}
+
+.el-menu-item.is-active {
+  background-color: var(--el-color-primary-light-9);
+  font-weight: 600;
+}
+
+/* ---------- 11. 面包屑优化 ---------- */
+.el-breadcrumb {
+  font-size: 13px;
+}
+
+.el-breadcrumb__inner {
+  font-weight: 500;
+}
+
+/* ---------- 12. 选择器优化 ---------- */
+.el-select-dropdown {
+  border-radius: 8px;
+}
+
+.el-select-dropdown__item {
+  padding: 8px 12px;
+}
+
+.el-select-dropdown__item.is-selected {
+  font-weight: 600;
+}
+
+/* ---------- 13. 加载优化 ---------- */
+.el-loading-mask {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- 14. 空状态优化 ---------- */
+.el-empty__description p {
+  color: var(--el-text-color-secondary);
+}
+
+/* ---------- 15. 焦点优化 ---------- */
+*:focus-visible {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 16. 减少动画 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

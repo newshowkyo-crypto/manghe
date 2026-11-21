@@ -1,0 +1,173 @@
+{
+  "run_id": "codex-r17-20261110T063233Z",
+  "scope": "Fresh isolated synthetic HTTP/service tests and current H5 build browser; not all 49-parent acceptance",
+  "passed": 5,
+  "failed": 3,
+  "checks": [
+    {
+      "name": "R16-01 omitted play_type cannot bypass lock",
+      "passed": true,
+      "actual": {
+        "box": 133,
+        "lockCode": 200,
+        "purchaseCode": 409,
+        "walletDelta": 0
+      }
+    },
+    {
+      "name": "R16-02 same request changed batch rejected",
+      "passed": true,
+      "actual": {
+        "first": 200,
+        "sameReplay": 200,
+        "changed": 409
+      }
+    },
+    {
+      "name": "R16-03 tower does not exceed configured maximum through actual HTTP",
+      "passed": true,
+      "actual": {
+        "first": {
+          "box_id": 134,
+          "from_level": 1,
+          "to_level": 2,
+          "result": "up",
+          "consecutive_up": 1,
+          "consecutive_down": 0,
+          "drop_safety_triggered": 0,
+          "hidden_prize_triggered": 0,
+          "reward_type": null,
+          "reward_id": null,
+          "reward_qty": 1,
+          "consecutive_bonus_triggered": false,
+          "rewards": [],
+          "best_level": 2,
+          "challenge_count": 1,
+          "max_level": 2,
+          "at_max_level": true
+        },
+        "second": {
+          "box_id": 134,
+          "from_level": 2,
+          "to_level": 2,
+          "result": "max_reached",
+          "consecutive_up": 0,
+          "consecutive_down": 0,
+          "drop_safety_triggered": 0,
+          "hidden_prize_triggered": 0,
+          "reward_type": null,
+          "reward_id": null,
+          "reward_qty": 1,
+          "consecutive_bonus_triggered": false,
+          "rewards": [],
+          "best_level": 2,
+          "challenge_count": 2,
+          "max_level": 2,
+          "at_max_level": true
+        }
+      }
+    },
+    {
+      "name": "R16-04 empty pool rejects without participation or accumulated value",
+      "passed": true,
+      "actual": {
+        "rejected": {
+          "code": 400
+        },
+        "participation": 0,
+        "current": 0
+      }
+    },
+    {
+      "name": "Pool stocked positive control grants two prizes",
+      "passed": true,
+      "actual": {
+        "rewardCount": 2,
+        "stock": 1
+      }
+    },
+    {
+      "name": "H5 pickup submit endpoint implemented",
+      "passed": false,
+      "actual": {
+        "http": 404,
+        "code": 404
+      }
+    },
+    {
+      "name": "Current H5 pickup displays existing synthetic address",
+      "passed": false,
+      "actual": {
+        "fixtureAddressId": 363,
+        "clicked": true,
+        "bodyText": "提货订单\n请选择收货地址\n提货商品\n备注\n邮费\n免运费\n合计：\n¥0.00\n提交提货\n请选择地址",
+        "events": [
+          {
+            "url": "/api/member/my_address",
+            "http": 200,
+            "code": 200
+          }
+        ]
+      }
+    },
+    {
+      "name": "Current H5 pickup reaches actual submission after click",
+      "passed": false,
+      "actual": {
+        "clicked": true,
+        "events": [
+          {
+            "url": "/api/member/my_address",
+            "http": 200,
+            "code": 200
+          }
+        ],
+        "note": "No API error alone is insufficient; the real submission must occur."
+      }
+    }
+  ],
+  "observations": [
+    {
+      "name": "actual owned service identity",
+      "identity": {
+        "pid": 48016,
+        "run_id": "codex-r17-20261110T063233Z",
+        "profile": "codex_r17",
+        "port": 3850,
+        "db_path": "E:\\逆向\\1\\docs\\evidence\\codex-r17-20261110T063233Z\\runtime.db"
+      }
+    },
+    {
+      "name": "Synthetic address precondition",
+      "http": 200,
+      "code": 200,
+      "dataIsArray": true,
+      "count": 1,
+      "fixtureAddressId": 363
+    },
+    {
+      "name": "Real browser pickup current build",
+      "clicked": true,
+      "bodyText": "提货订单\n请选择收货地址\n提货商品\n备注\n邮费\n免运费\n合计：\n¥0.00\n提交提货\n请选择地址",
+      "events": [
+        {
+          "url": "/api/member/my_address",
+          "http": 200,
+          "code": 200
+        }
+      ]
+    }
+  ],
+  "cleanup": [
+    {
+      "label": "h5-preview",
+      "pid": 4376,
+      "stopped": true
+    },
+    {
+      "label": "target-api",
+      "pid": 48016,
+      "stopped": true
+    }
+  ]
+}

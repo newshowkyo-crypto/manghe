@@ -1,0 +1,85 @@
+{
+  "scope": "完整本地任务收口，不仅最新问题",
+  "original_parents": 49,
+  "original_conditions": 123,
+  "original_local_conditions": 119,
+  "old_TODO_preserved": 33,
+  "row_denominators": {
+    "H5": 67,
+    "Admin": 93,
+    "Gameplay": 10
+  },
+  "public_comparisons": 12,
+  "additional_workgroups": 12,
+  "additional_subconditions": 53,
+  "latest_independent_results": {
+    "finance": {
+      "passed": 13,
+      "failed": 0
+    },
+    "migration": {
+      "passed": 5,
+      "failed": 2
+    },
+    "selected_core_regression": {
+      "passed": 106,
+      "failed": 20
+    },
+    "browser_http": {
+      "passed": 5,
+      "failed": 4
+    }
+  },
+  "state_note": "覆盖表未签收数量不等于功能完全未实现；不得将170行API_VERIFIED当170行全条件通过。先核已有实现和证据，保留本轮资金与dry-run等已独立通过子例。",
+  "latest_workgroups": [
+    "R26-P0-01",
+    "R26-P1-01",
+    "R24-P1-01"
+  ],
+  "preserve_verified_cases": {
+    "R19-01": "后页精确读取/提交回仓库关键反例已独立通过，保留。整组权限、竞争、幂等、失败/恢复及履约原条件逐一核，不再把旧两缺陷写未修。",
+    "R19-02": "goods3件守恒、旧非法类型拒绝已独立通过。保留；全部十玩法原规则和UI/状态/结算仍逐原条件核。",
+    "R19-03": "产品fallback和SW提供已有修复与部分浏览器证据；安装、真实版本更新激活、离线恢复及私密缓存逐原条件核。",
+    "R19-04": "已有静态/截图/API和部分后台角色证据；不能由HTTP200、内容非空或角色登录代全67/93动作与四角色权限。",
+    "R19-05": "已有递归叶键和部分真实浏览器语言证据；语义、业务/错误/Admin三层与RTL布局还须原条件逐核。",
+    "R19-06": "已有部分实测但提交冷LCP17932ms被标PASS、INP无条目等未验不能继承；补实际阈值、前后样本。",
+    "R19-07": "有新目标恢复和部分重放证据；完整部署schema、资产/订单/幂等/outbox及全原台账仍逐条件核。"
+  },
+  "external_groups": {
+    "X01": "原后台有效会话/完整真实内页DOM像素",
+    "X02": "原素材真实来源刷新",
+    "X03": "真实支付通知OAuth承运地域供应商"
+  },
+  "J04": "CODEX_ONLY",
+  "latest_actual_failure_classes": [
+    "冻结候选池odds_id契约回归导致真实开奖500",
+    "提货页金额字符串格式化toFixed渲染空白",
+    "历史CNY/未知币种仍错误使用当前钱包JPY"
+  ],
+  "submitted_coverage_counts": {
+    "parent": {
+      "UNRECONCILED": 45,
+      "CODEX_ONLY": 1,
+      "EXTERNAL_PENDING": 3
+    },
+    "original_local": {
+      "UNRECONCILED": 119
+    },
+    "new_conditions": {
+      "UNRECONCILED": 45
+    },
+    "rows": {
+      "API_VERIFIED": 170
+    },
+    "row_cases": {
+      "API_VERIFIED": 160,
+      "UNRECONCILED": 1020
+    },
+    "roles": {
+      "UNRECONCILED": 372
+    },
+    "public_comparison": {
+      "UNRECONCILED": 12
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "created_utc": "2026-11-09T07:09:52.549877+00:00",
+  "role": "Implementation/self-test handoff; not a new independent audit",
+  "source_package": "docs/catpaw-r13-package",
+  "source_tasks_sha256": "da02dbc67cd1b8d1a9a17873ec4d3195e95f18de672fe4a62796fb3ae59ea4ee",
+  "original_task_count": 49,
+  "h5": 67,
+  "admin": 93,
+  "gameplay": 10,
+  "counts": {
+    "SELF_TEST_PASS": 2,
+    "PARTIAL": 22,
+    "TODO": 21,
+    "CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "immutable": {
+    "S00": {
+      "acceptance": "统一历史声明与当前入口、完整台账及分母，保留旧证据",
+      "trace": "R6-P1-08; R5-P1-07/08",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "S01": {
+      "acceptance": "新一致性隔离库、合成fixture、代码hash、实际服务库身份及端口日志",
+      "trace": "R5 A/C; PORT_ALLOCATION",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "S02": {
+      "acceptance": "67原H5/93原后台/额外实现视图/接口/来源/locale覆盖映射",
+      "trace": "R5 D/E/F; PLAN M1–M5",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-05": {
+      "acceptance": "所有写测试显式配置与主库保护，缺配置及断言失败非零，92×10 fixture正常",
+      "trace": "R5 A–D; R6脚本隔离",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P0-01": {
+      "acceptance": "重抽策略、两级概率、库存/资产/版本/hash/关联/审计、重复并发回滚；止损与完整实现分开",
+      "trace": "R5-P1-05; R5 C",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-06": {
+      "acceptance": "实时角色/组规则，四角色与降级改组禁用改密撤销行为正确",
+      "trace": "R5 A/C/D",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P2-03": {
+      "acceptance": "生产调试限制、会话失效、日志脱敏、上传和资源权限，历史来源关联另见D02",
+      "trace": "R5-P2-03",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-01": {
+      "acceptance": "保险柜同ID往返、真实分页>100条、转赠/地址/发货/收货UI与DB一致",
+      "trace": "R5-P1-03; R5 B",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-02": {
+      "acceptance": "API方法/路径/参数/响应契约逐项闭环，原8页错误及实际动作，无空200",
+      "trace": "R5-P1-04; 原net/spec API",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "B01": {
+      "acceptance": "十类玩法清单逐个按原证据完成规则/参与/开奖或排行/结算及退出",
+      "trace": "PLAN M2/M4; R5 B/C",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "B02": {
+      "acceptance": "商城分类详情/订单/券/支付结果/售后与真实数据状态一致",
+      "trace": "67页; PLAN M4",
+      "independent_status": "REOPEN"
+    },
+    "B03": {
+      "acceptance": "账号资料/资产/订单/提现/邀请/地址/认证/隐私/投诉/协议/设置全部动作与边界",
+      "trace": "67页; PLAN M4",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "B04": {
+      "acceptance": "签到/VIP/积分商城/礼物/团队/任务/奖励运营规则和产物",
+      "trace": "67页; PLAN M2/M4",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "B05": {
+      "acceptance": "全入口币种/整数最小单位守恒、幂等、状态、库存、重复并发故障回滚与重启",
+      "trace": "R5-P1-05/P2-02; R5 C",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "B06": {
+      "acceptance": "回归已关闭适配器/-1/命名路由/普通仓库/收货兑券/8字段/充值及改密原反例",
+      "trace": "R5-P1-01/02/03/04/05/06; 旧P0",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "D01": {
+      "acceptance": "500奖品53盒逐值/图片/等级/运营关联，额外实体来源，不仅ID齐全",
+      "trace": "R5 E; PLAN M1",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "D02": {
+      "acceptance": "源快照与新运行版本转换/关联、不可变hash与订单归属、已知组及玩法验证",
+      "trace": "R6-P2-03历史部分; R5 C",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-03": {
+      "acceptance": "全字段来源与发布映射：缺文件/错URL/远程按钮逐项；三服务解码及实体核验",
+      "trace": "R5 E; ASSET_COLLECTOR_REQUIREMENTS",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "C01": {
+      "acceptance": "可复用CLI/README/配置/dry-run/plan-apply/apply，发现来源和实体字段追溯",
+      "trace": "R5 E; PLAN M1",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "C02": {
+      "acceptance": "本地HTTP异常fixture、双运行缓存/下载计数、resume/损坏恢复、真实转码和派生验证",
+      "trace": "R5 E; collector规格",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "C03": {
+      "acceptance": "全素材状态口径、原图/去重/占位/失败分类；500逐条内容关联与字体音效动画等资源",
+      "trace": "R5 E; PLAN M1",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "R6-P1-07": {
+      "acceptance": "93页原菜单动作/字段/过滤排序分页/角色/数据证据，不以157抽检代替",
+      "trace": "R5-P1-06; R5 D",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "A01": {
+      "acceptance": "专用统计/版本差异/审计/报表/地区海外风控/权限树/审批投诉/富文本/标签看板真实工作流",
+      "trace": "PLAN 6.2/M3",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "A02": {
+      "acceptance": "素材管理、上传、导入导出/批量、维护/版本配置按实际允许动作核验",
+      "trace": "PLAN M1/M3",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "R6-P1-04": {
+      "acceptance": "撤回95%及错误配色，67页同状态原图/DOM/样式/差图逐项测量",
+      "trace": "R5 F/G; R5-P1-07",
+      "independent_status": "REOPEN"
+    },
+    "R6-P2-02": {
+      "acceptance": "有效CSS/rpx、实际组件令牌与原版布局；OpenBox/Warehouse金额一致",
+      "trace": "R5-P2-02; R5 G",
+      "independent_status": "REOPEN"
+    },
+    "V01": {
+      "acceptance": "67页功能/API/视觉/UX各维度证据，已有后台样本对照且范围准确",
+      "trace": "R5 F/G; ORIGINAL_REFERENCE",
+      "independent_status": "REOPEN"
+    },
+    "V02": {
+      "acceptance": "响应式、安全区/键盘、空加载错误提交成功/失效状态、重试返回与防重复",
+      "trace": "R5 G; PLAN M4",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "V03": {
+      "acceptance": "键盘焦点label/错误关联、点击目标、减弱动画/声音；原动画证据边界",
+      "trace": "R5 G; POST_FUNCTION_OPTIMIZATION",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P2-01": {
+      "acceptance": "原五语实际调用键/参数，boxDetails/Warehouse修复，实页无露键",
+      "trace": "R5-P2-01; R5 F",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "L01": {
+      "acceptance": "UI/业务字段/服务端错误/格式三层locale一致，全部页面含Admin硬编码清理",
+      "trace": "PLAN M1/M2/M3/M4; R5 G",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "L02": {
+      "acceptance": "五语术语与语义审校/参数复数长文案，核心UI链截图和请求lang",
+      "trace": "R5 G; POST_FUNCTION_OPTIMIZATION",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "L03": {
+      "acceptance": "至少5币种/国家绑定/汇率版本/零小数币种/舍入/历史成交及报表一致",
+      "trace": "PLAN 4.3/M5; R5-P2-02",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "L04": {
+      "acceptance": "UTC/IANA/跨日夏令时与站点活动日切；年龄地区规则本地验证",
+      "trace": "PLAN 4.4/M2/M5",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "Q01": {
+      "acceptance": "行为回归保护的服务/适配局部收敛，输入schema/状态/归属/错误统一",
+      "trace": "R5 G; PLAN M2",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "Q02": {
+      "acceptance": "必要静态检查实际运行、查询/索引/分页/字段审查、依赖与构建产物检查",
+      "trace": "R5 G; CODE优化旧声明",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "Q03": {
+      "acceptance": "同条件性能前后LCP/INP/CLS/请求/包体/API P95，样本与目标差异解释",
+      "trace": "PLAN M5; R5 G",
+      "independent_status": "REOPEN"
+    },
+    "E01": {
+      "acceptance": "四扩展locale es-ES/pt-BR/ko-KR/ar-AE加原五语、三层本地化与完整RTL",
+      "trace": "PLAN 4/M1/M5; 扩展单列",
+      "independent_status": "REOPEN"
+    },
+    "E02": {
+      "acceptance": "暗色模式及5动画配置/持久化/降级/结果一致，不改变原版默认",
+      "trace": "PLAN 3.2/M1/M4; 扩展",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "E03": {
+      "acceptance": "PWA安装/图标/更新/离线壳与缓存策略，不缓存私人资产、不伪交易",
+      "trace": "PLAN M4; 扩展",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "E04": {
+      "acceptance": "多站点/隔离/自动语言与手动覆盖、地区服务本地适配/fallback",
+      "trace": "PLAN 4/6.2/M2; 扩展",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "E05": {
+      "acceptance": "MySQL类型事务索引迁移评估/脚本/回滚，实测条件清楚，不切生产",
+      "trace": "PLAN D5; 扩展准备",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "J01": {
+      "acceptance": "隔离配置后双构建/相关测试/92×10/两会员四角色/各玩法及完整UI链最终回归",
+      "trace": "R5交付门槛; PLAN M5",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "J02": {
+      "acceptance": "部署包与同源代理/媒体、配置模板、健康启停、备份恢复迁移回滚本地演练",
+      "trace": "PLAN M5; 最终交付",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "J03": {
+      "acceptance": "准确重算矩阵、五专项报告与唯一FINAL交付/证据索引，已知差异和依赖齐全",
+      "trace": "R6-P1-08; R5 G",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "J04": {
+      "acceptance": "Codex独立复审PASS/CONDITIONAL PASS/FAIL及失败ID返修复验；Catpaw不填独立通过",
+      "trace": "R5独立复审; 最终验收",
+      "independent_status": "REVIEW_COMPLETE_FAIL"
+    },
+    "X01": {
+      "acceptance": "原后台93页完整真实DOM/像素对照；缺有效会话，本轮不尝试取得",
+      "trace": "R6报告明确限制",
+      "independent_status": "EXTERNAL_PENDING"
+    },
+    "X02": {
+      "acceptance": "受限原图/外部全来源刷新：逐资源条件与状态，本地缓存和占位继续",
+      "trace": "原素材规格; LOCAL_SCOPE",
+      "independent_status": "EXTERNAL_PENDING"
+    },
+    "X03": {
+      "acceptance": "支付/邮件短信/OAuth/地域/承运真实联调逐供应商记条件，本地模拟适配继续",
+      "trace": "PLAN M2/M5; LOCAL_SCOPE",
+      "independent_status": "EXTERNAL_PENDING"
+    }
+  },
+  "lock_sha256": "e8f886b648b5de9ceb9098552f64a9d86a618e7f430595bdb9645c749a4b0eee",
+  "last_verified_scope": {
+    "run_id": "r13-20261109-131855",
+    "status": "IN_PROGRESS_NOT_FINAL_DELIVERY",
+    "counts": {
+      "SELF_TEST_PASS": 2,
+      "PARTIAL": 22,
+      "TODO": 21,
+      "CODEX_ONLY": 1,
+      "BLOCKED": 1,
+      "DEPENDENCY_REVIEW": 2
+    },
+    "local_parents_not_closed": 43,
+    "last_successful_integration": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+    "scoped_checks": 271,
+    "actual_command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+    "independent_fields_unchanged": true,
+    "lock_bytes_unchanged": true,
+    "note": "Scoped self-test examples are not original acceptance closure.",
+    "last_full_scoped_browser_integration": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json"
+  }
+}

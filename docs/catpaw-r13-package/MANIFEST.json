@@ -1,0 +1,150 @@
+{
+  "package": "Catpaw R13 full local loop handoff",
+  "review": "Codex R13 review of Catpaw R12 delivery; overall FAIL",
+  "files": {
+    "ADMIN_93.md": {
+      "sha256": "a5aed80f943e4c687e8bb391022a3b54d836eaacba777532fa1bb62911c7be7c",
+      "bytes": 17125
+    },
+    "AUDIT_R13.md": {
+      "sha256": "190e9a9258a4ca63ca3f5f00260ddbbbde67650ab745a9aeea26b10f950c876d",
+      "bytes": 7378
+    },
+    "BASE_EXECUTION_GUIDE_R7.md": {
+      "sha256": "651c07c61a8cad7e0fa19cf81ffc9221672b376f2883b31b1b59e59f84f68669",
+      "bytes": 9157
+    },
+    "CHECKPOINT.md": {
+      "sha256": "4113bcd10a89592d6964c66e4f90c784590bfb76a09037918907886db0c261b0",
+      "bytes": 1287
+    },
+    "CONSTRAINTS.md": {
+      "sha256": "f6d6075484fa2c04d05b298a60f488312c3eb6265c3f3a1cf041a16a783c5cb9",
+      "bytes": 2614
+    },
+    "GAMEPLAY_10.md": {
+      "sha256": "155aa88524ac3493f3fab530ab5e8c269113616aaa7b5334918a3cd4f3517c01",
+      "bytes": 1639
+    },
+    "GUIDE.md": {
+      "sha256": "b5448718bffb3663c945422eafa09c79b59ffbc898c7b2aade8c7ceeb72795d9",
+      "bytes": 14652
+    },
+    "H5_67.md": {
+      "sha256": "c2012b905048de472d9efe4b92792fbc7ec2e1095c416288f949212310983f4b",
+      "bytes": 7602
+    },
+    "LOCAL_SCOPE.md": {
+      "sha256": "f36508c2adb92695aef9f4577ae7b131299fe2cc3b997d5bec61009f73e2e2cb",
+      "bytes": 2457
+    },
+    "LOOP.txt": {
+      "sha256": "1c30b1ae97b5469b1fce286bff90663b018714d49ca4c593b3241402a19a58f1",
+      "bytes": 4166
+    },
+    "ORIGINAL_FULL_SCOPE.md": {
+      "sha256": "4b013f482a4603368e943cbc7f35d10c2265c0408462c6859940bae06725b5ff",
+      "bytes": 13602
+    },
+    "ORIGINAL_R10_GUIDE.md": {
+      "sha256": "2407d7f0853bd6d97060bdf005ede61ecd038dc33aad48de663581b8ef4ef60f",
+      "bytes": 9040
+    },
+    "ORIGINAL_R11_GUIDE.md": {
+      "sha256": "9beb380a35c38940e7a4ab4658bbdbeaa398fa5ae60526a48bcbf2b39a7bac07",
+      "bytes": 7336
+    },
+    "ORIGINAL_R12_GUIDE.md": {
+      "sha256": "027168ac662e37ff197d995b90098cbc307befe859bceb5d7cef2018246cfe30",
+      "bytes": 7082
+    },
+    "ORIGINAL_R8_GUIDE.md": {
+      "sha256": "0ed5ee612004570a532bfd39a5ca1db5abb6cdfc1873facdd8edc482320f2e44",
+      "bytes": 10994
+    },
+    "ORIGINAL_R9_GUIDE.md": {
+      "sha256": "1708c9eda31e9e89ae4617c1acf6a81cb7f7999f739b4d0dcd81539e8428c27d",
+      "bytes": 8573
+    },
+    "PORT_ALLOCATION.md": {
+      "sha256": "504768a1b3b0f71ddfcdd502e1e60265f556367dea789c1ab616a94b9ebff5e3",
+      "bytes": 3269
+    },
+    "PORTS_SNAPSHOT.json": {
+      "sha256": "a0d4f04a1b1137abe3e61474b0405f33856d515a78db841815f63c21745378bf",
+      "bytes": 323
+    },
+    "README.md": {
+      "sha256": "e6dc58b4c166b9bb724d93ca75cb517037f1ca8b8ec456216765a88738e41d9a",
+      "bytes": 1771
+    },
+    "review-evidence/admin-check.log": {
+      "sha256": "c42245c23ef01d6dd049e1a9d36e6a010625d0f2b1e9357de23b0292a0a503fa",
+      "bytes": 1668
+    },
+    "review-evidence/api-check.log": {
+      "sha256": "5030b2f79f0f0f1e5c82055fac38c35544ffb8a3f7204e78e214d85321137e0c",
+      "bytes": 7939
+    },
+    "review-evidence/business-output.log": {
+      "sha256": "a7f830d2cf98603853d3c2d221dca665eda243c4475e7f18ee6bad5eae649789",
+      "bytes": 2519
+    },
+    "review-evidence/cleanup.json": {
+      "sha256": "f884bedcec31cc5876bb9d5c4172cb79584f44d109753d744248de33af615064",
+      "bytes": 50
+    },
+    "review-evidence/collector-check.log": {
+      "sha256": "3d68fda021e17dc974849184d402b1b969de16a803f428693e55a037dedae162",
+      "bytes": 4419
+    },
+    "review-evidence/currency-results.json": {
+      "sha256": "6342372d2a7e4ad9eaac73d385da8536deb236b43a749b724d9be89ada619151",
+      "bytes": 3465
+    },
+    "review-evidence/h5-check.log": {
+      "sha256": "e14a857159e01df34af3320efa231849d080a0b0e43276ed3ff27f8f566c3be8",
+      "bytes": 11152
+    },
+    "review-evidence/locale-results.json": {
+      "sha256": "8e82d9f4e0a62daf9031e6a87ac4c332c1df242d3841c2a9d8a4e2481a41d83d",
+      "bytes": 162
+    },
+    "review-evidence/new-shop-orders.png": {
+      "sha256": "5baa0df39c2b6bd23c87226dd44ef086cf69166645b2adf2776cfac8de8c49d4",
+      "bytes": 69540
+    },
+    "review-evidence/review-summary.json": {
+      "sha256": "ae2ed99cbc33fc9e74aa7c6ff109d4ec19e9c5d7312c5a8cc66ec4a620623f35",
+      "bytes": 521
+    },
+    "review-evidence/task-counts.json": {
+      "sha256": "37723386df98331ed67b54127770bb8e278674cbe50c5695b89b9b2bff7f9529",
+      "bytes": 89
+    },
+    "SELF_STATUS_SUMMARY.json": {
+      "sha256": "b44d49cb73baf0cac71ce95beb11214e106b7677d905d5740f03cb1b186f7697",
+      "bytes": 306
+    },
+    "TASK_BASELINE_LOCK.json": {
+      "sha256": "e8f886b648b5de9ceb9098552f64a9d86a618e7f430595bdb9645c749a4b0eee",
+      "bytes": 8637
+    },
+    "TASK_MATRIX.md": {
+      "sha256": "e21cc97879ab536633bcac5e774cb915c9c2574a072f74d46e4edab9b13295d6",
+      "bytes": 10379
+    },
+    "TASKS.json": {
+      "sha256": "6e6a163ee873e02487f7fcc747247f628163e9ba91b57e1bd5417cacd565e313",
+      "bytes": 89118
+    },
+    "validate_tasks.py": {
+      "sha256": "3db7bd281178ba9e327891424243efd2d638527d6b3a5904d1a0bd1de7051295",
+      "bytes": 2471
+    },
+    "VERIFIED_PROGRESS.md": {
+      "sha256": "54d46f1aa9c3118e24c3eff0d4259655a656039fd52fe4dfbdced46c8d3e67a2",
+      "bytes": 1668
+    }
+  }
+}

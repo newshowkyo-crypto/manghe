@@ -1,0 +1,38 @@
+{
+  "projectRoot": "../..",
+  "outputDir": "assets/runs",
+  "assetsDir": "assets",
+  "sources": {
+    "source_goods": "assets/data/source_goods.json",
+    "odds_all": "assets/data/odds_all.json",
+    "image_map": "assets/data/image_map.json"
+  },
+  "download": {
+    "concurrency": 4,
+    "timeout": 30000,
+    "maxFileSize": 10485760,
+    "retryAttempts": 3,
+    "retryDelay": 1000,
+    "rateLimitPerHost": 10,
+    "rateLimitInterval": 1000,
+    "allowedHosts": [
+      "mhsc88.oss-cn-beijing.aliyuncs.com",
+      "huixinyunmh.oss-cn-beijing.aliyuncs.com",
+      "image.99blog.cn",
+      "aldmh.oss-cn-beijing.aliyuncs.com",
+      "v6maxinth5.68api.cn"
+    ],
+    "blockedHosts": [
+      "dbchj.oss-cn-beijing.aliyuncs.com"
+    ]
+  },
+  "placeholder": {
+    "enabled": true,
+    "path": "assets/placeholders/missing.svg"
+  },
+  "derivative": {
+    "widths": [200, 400, 800],
+    "format": "webp",
+    "quality": 85
+  }
+}

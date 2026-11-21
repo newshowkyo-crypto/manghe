@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-11-10T12:54:56.108698+00:00",
+  "scope": "Full original local acceptance closure plus latest7 review workstreams. Not a product approval.",
+  "live_package": "docs/catpaw-r15-package",
+  "reference_only": "ORIGINAL_SCOPE_REFERENCE",
+  "original_parents": 49,
+  "original_conditions": 123,
+  "local_conditions": 119,
+  "external_groups": [
+    "X01",
+    "X02",
+    "X03"
+  ],
+  "independent_only": [
+    "J04"
+  ],
+  "read_only_source": "docs/evidence/catpaw-r18-20261110T150000Z-7c31a9/runtime.db",
+  "existing_run_ids_at_package_creation": [
+    "catpaw-r18-20261110T150000Z-7c31a9",
+    "codex-r15-20261109T132154Z",
+    "codex-r16-20261110T041534Z",
+    "codex-r17-20261110T063233Z",
+    "codex-r19-20261110T121338Z",
+    "handoff-r6-20261108",
+    "r10-2026-11-08T17-36-01-988Z",
+    "r11-2026-11-08T19-39-05Z",
+    "r12-2026-11-09T08-30-00Z",
+    "r13-20261109-103231",
+    "r13-20261109-131855",
+    "r14-20261109T071532Z-c7816d",
+    "r14-20261109T071702Z-de4049",
+    "r14-20261109T073226Z-da236e",
+    "r14-20261109T091438Z-140368",
+    "r14-20261109T091608Z-8829f0",
+    "r14-20261109T105936Z-c3defa",
+    "r15-20261109T134532Z-80ccf6",
+    "r15-20261110T035105Z-20a60b",
+    "r15-20261110T050130Z-e47cca",
+    "r6-p0-01",
+    "r6-p1-01",
+    "r6-p1-05",
+    "r6-p1-06",
+    "r6-p2-03",
+    "r6-s00-20261108-162017",
+    "r6-s01-20261108-162052",
+    "r6-s02-20261108-162958",
+    "r7-s01-20261108-211253",
+    "r8-s01-2026-11-08T14-40-45",
+    "r8-s01-2026-11-08T14-40-55",
+    "r8-s01-2026-11-08T14-41-06",
+    "r9-s01-2026-11-09T00-16-11"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "issues": [
+    {
+      "id": "R15-P0-01",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P0-02",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P0-03",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P0-04",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P1-01",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P1-02",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P1-03",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P1-04",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P1-05",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P1-06",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    },
+    {
+      "id": "R15-P1-07",
+      "status": "OPEN",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": ""
+    }
+  ]
+}

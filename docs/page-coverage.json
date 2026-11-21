@@ -1,0 +1,340 @@
+{
+  "covered": [
+    {
+      "page": "home__boxDetails__index",
+      "routePath": "/pages/home/boxDetails/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__boxList__index",
+      "routePath": "/pages/home/boxList/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__codeBonus__index",
+      "routePath": "/pages/home/codeBonus/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__dailyBenefits__index",
+      "routePath": "/pages/home/dailyBenefits/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__ddp__index",
+      "routePath": "/pages/home/ddp/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__ddp__peizeList",
+      "routePath": "/pages/home/ddp/peizeList",
+      "inRouter": true
+    },
+    {
+      "page": "home__hotBox__index",
+      "routePath": "/pages/home/hotBox/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__lord__index",
+      "routePath": "/pages/home/lord/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__luckyBag__index",
+      "routePath": "/pages/home/luckyBag/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__newsContent__index",
+      "routePath": "/pages/home/newsContent/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__openBox__index",
+      "routePath": "/pages/home/openBox/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__pt__details",
+      "routePath": "/pages/home/pt/details",
+      "inRouter": true
+    },
+    {
+      "page": "home__pt__index",
+      "routePath": "/pages/home/pt/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__pt__ranking",
+      "routePath": "/pages/home/pt/ranking",
+      "inRouter": true
+    },
+    {
+      "page": "home__ranking__index",
+      "routePath": "/pages/home/ranking/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__ring__index",
+      "routePath": "/pages/home/ring/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__webView__index",
+      "routePath": "/pages/home/webView/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__weekLimit__index",
+      "routePath": "/pages/home/weekLimit/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__welfarePool__index",
+      "routePath": "/pages/home/welfarePool/index",
+      "inRouter": true
+    },
+    {
+      "page": "home__welfarePool__welfarePoolDetail",
+      "routePath": "/pages/home/welfarePool/welfarePoolDetail",
+      "inRouter": true
+    },
+    {
+      "page": "home__yfs__changeBox",
+      "routePath": "/pages/home/yfs/changeBox",
+      "inRouter": true
+    },
+    {
+      "page": "home__yfs__index",
+      "routePath": "/pages/home/yfs/index",
+      "inRouter": true
+    },
+    {
+      "page": "login",
+      "routePath": "/pages/login",
+      "inRouter": true
+    },
+    {
+      "page": "my__address__form",
+      "routePath": "/pages/my/address/form",
+      "inRouter": true
+    },
+    {
+      "page": "my__address__index",
+      "routePath": "/pages/my/address/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__agreement__index",
+      "routePath": "/pages/my/agreement/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__balance__index",
+      "routePath": "/pages/my/balance/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__certification__index",
+      "routePath": "/pages/my/certification/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__complaint__detail",
+      "routePath": "/pages/my/complaint/detail",
+      "inRouter": true
+    },
+    {
+      "page": "my__complaint__index",
+      "routePath": "/pages/my/complaint/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__complaint__policy",
+      "routePath": "/pages/my/complaint/policy",
+      "inRouter": true
+    },
+    {
+      "page": "my__complaint__submit",
+      "routePath": "/pages/my/complaint/submit",
+      "inRouter": true
+    },
+    {
+      "page": "my__coupon__index",
+      "routePath": "/pages/my/coupon/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__gift__index",
+      "routePath": "/pages/my/gift/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__invite__balance",
+      "routePath": "/pages/my/invite/balance",
+      "inRouter": true
+    },
+    {
+      "page": "my__invite__index",
+      "routePath": "/pages/my/invite/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__invite__record",
+      "routePath": "/pages/my/invite/record",
+      "inRouter": true
+    },
+    {
+      "page": "my__invite__withdraw",
+      "routePath": "/pages/my/invite/withdraw",
+      "inRouter": true
+    },
+    {
+      "page": "my__login",
+      "routePath": "/pages/my/login",
+      "inRouter": true
+    },
+    {
+      "page": "my__myOrder__index",
+      "routePath": "/pages/my/myOrder/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__orderDetails__index",
+      "routePath": "/pages/my/orderDetails/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__points__index",
+      "routePath": "/pages/my/points/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__privacy__index",
+      "routePath": "/pages/my/privacy/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__setUp__index",
+      "routePath": "/pages/my/setUp/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__signIn__index",
+      "routePath": "/pages/my/signIn/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__team__index",
+      "routePath": "/pages/my/team/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__userInfo__index",
+      "routePath": "/pages/my/userInfo/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__vip__index",
+      "routePath": "/pages/my/vip/index",
+      "inRouter": true
+    },
+    {
+      "page": "my__vip__pointsGoodsInfo",
+      "routePath": "/pages/my/vip/pointsGoodsInfo",
+      "inRouter": true
+    },
+    {
+      "page": "my__vip__pointsMall",
+      "routePath": "/pages/my/vip/pointsMall",
+      "inRouter": true
+    },
+    {
+      "page": "my__xyb__index",
+      "routePath": "/pages/my/xyb/index",
+      "inRouter": true
+    },
+    {
+      "page": "payment__result",
+      "routePath": "/pages/payment/result",
+      "inRouter": true
+    },
+    {
+      "page": "shop__advanced",
+      "routePath": "/pages/shop/advanced",
+      "inRouter": true
+    },
+    {
+      "page": "shop__classGoodsList",
+      "routePath": "/pages/shop/classGoodsList",
+      "inRouter": true
+    },
+    {
+      "page": "shop__confirmOrder",
+      "routePath": "/pages/shop/confirmOrder",
+      "inRouter": true
+    },
+    {
+      "page": "shop__goodsDetails",
+      "routePath": "/pages/shop/goodsDetails",
+      "inRouter": true
+    },
+    {
+      "page": "shop__paySuccess",
+      "routePath": "/pages/shop/paySuccess",
+      "inRouter": true
+    },
+    {
+      "page": "tabbar__home",
+      "routePath": "/pages/tabbar/home",
+      "inRouter": true
+    },
+    {
+      "page": "tabbar__my",
+      "routePath": "/pages/tabbar/my",
+      "inRouter": true
+    },
+    {
+      "page": "tabbar__shop",
+      "routePath": "/pages/tabbar/shop",
+      "inRouter": true
+    },
+    {
+      "page": "tabbar__warehouse__index",
+      "routePath": "/pages/tabbar/warehouse/index",
+      "inRouter": true
+    },
+    {
+      "page": "tabbar__welfare",
+      "routePath": "/pages/tabbar/welfare",
+      "inRouter": true
+    },
+    {
+      "page": "warehouse__pickOrder",
+      "routePath": "/pages/warehouse/pickOrder",
+      "inRouter": true
+    },
+    {
+      "page": "warehouse__transferLog",
+      "routePath": "/pages/warehouse/transferLog",
+      "inRouter": true
+    },
+    {
+      "page": "welfare__chooseGift",
+      "routePath": "/pages/welfare/chooseGift",
+      "inRouter": true
+    },
+    {
+      "page": "welfare__createRoom",
+      "routePath": "/pages/welfare/createRoom",
+      "inRouter": true
+    },
+    {
+      "page": "welfare__details",
+      "routePath": "/pages/welfare/details",
+      "inRouter": true
+    }
+  ],
+  "missing": []
+}

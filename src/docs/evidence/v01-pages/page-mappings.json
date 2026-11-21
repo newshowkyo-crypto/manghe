@@ -1,0 +1,1685 @@
+{
+  "generated_at": "2026-11-09T10:14:01.301Z",
+  "total_pages": 67,
+  "mapped_pages": 67,
+  "pages_with_api": 63,
+  "page_mappings": [
+    {
+      "id": "H5-001",
+      "name": "home__boxDetails__index",
+      "originalPath": "/pages/home/boxDetails/index",
+      "actualRoute": "/pages/home/boxDetails/index",
+      "component": "src/h5/src/views/BoxDetail.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-002",
+      "name": "home__boxList__index",
+      "originalPath": "/pages/home/boxList/index",
+      "actualRoute": "/pages/home/boxList/index",
+      "component": "src/h5/src/views/Home.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-003",
+      "name": "home__codeBonus__index",
+      "originalPath": "/pages/home/codeBonus/index",
+      "actualRoute": "/pages/home/codeBonus/index",
+      "component": "src/h5/src/views/home/CodeBonus.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-004",
+      "name": "home__dailyBenefits__index",
+      "originalPath": "/pages/home/dailyBenefits/index",
+      "actualRoute": "/pages/home/dailyBenefits/index",
+      "component": "src/h5/src/views/home/DailyBenefits.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-005",
+      "name": "home__ddp__index",
+      "originalPath": "/pages/home/ddp/index",
+      "actualRoute": "/pages/home/ddp/index",
+      "component": "src/h5/src/views/gameplay/DdpIndex.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-006",
+      "name": "home__ddp__peizeList",
+      "originalPath": "/pages/home/ddp/peizeList",
+      "actualRoute": "/pages/home/ddp/peizeList",
+      "component": "src/h5/src/views/gameplay/DdpIndex.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-007",
+      "name": "home__hotBox__index",
+      "originalPath": "/pages/home/hotBox/index",
+      "actualRoute": "/pages/home/hotBox/index",
+      "component": "src/h5/src/views/home/HotBox.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-008",
+      "name": "home__lord__index",
+      "originalPath": "/pages/home/lord/index",
+      "actualRoute": "/pages/home/lord/index",
+      "component": "src/h5/src/views/gameplay/LordIndex.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-009",
+      "name": "home__luckyBag__index",
+      "originalPath": "/pages/home/luckyBag/index",
+      "actualRoute": "/pages/home/luckyBag/index",
+      "component": "src/h5/src/views/gameplay/LuckyBagIndex.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-010",
+      "name": "home__newsContent__index",
+      "originalPath": "/pages/home/newsContent/index",
+      "actualRoute": "/pages/home/newsContent/index",
+      "component": "src/h5/src/views/home/NewsContent.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-011",
+      "name": "home__openBox__index",
+      "originalPath": "/pages/home/openBox/index",
+      "actualRoute": "/pages/home/openBox/index",
+      "component": "src/h5/src/views/OpenBox.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-012",
+      "name": "home__pt__details",
+      "originalPath": "/pages/home/pt/details",
+      "actualRoute": "/pages/home/pt/details",
+      "component": "src/h5/src/views/features/ReceiptIndex.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-013",
+      "name": "home__pt__index",
+      "originalPath": "/pages/home/pt/index",
+      "actualRoute": "/pages/home/pt/index",
+      "component": "src/h5/src/views/features/ReceiptIndex.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-014",
+      "name": "home__pt__ranking",
+      "originalPath": "/pages/home/pt/ranking",
+      "actualRoute": "/pages/home/pt/ranking",
+      "component": "src/h5/src/views/features/ReceiptIndex.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-015",
+      "name": "home__ranking__index",
+      "originalPath": "/pages/home/ranking/index",
+      "actualRoute": "/pages/home/ranking/index",
+      "component": "src/h5/src/views/gameplay/PtRanking.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-016",
+      "name": "home__ring__index",
+      "originalPath": "/pages/home/ring/index",
+      "actualRoute": "/pages/home/ring/index",
+      "component": "src/h5/src/views/gameplay/RingIndex.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-017",
+      "name": "home__webView__index",
+      "originalPath": "/pages/home/webView/index",
+      "actualRoute": "/pages/home/webView/index",
+      "component": "src/h5/src/views/home/WebView.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-018",
+      "name": "home__weekLimit__index",
+      "originalPath": "/pages/home/weekLimit/index",
+      "actualRoute": "/pages/home/weekLimit/index",
+      "component": "src/h5/src/views/home/WeekLimit.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-019",
+      "name": "home__welfarePool__index",
+      "originalPath": "/pages/home/welfarePool/index",
+      "actualRoute": "/pages/home/welfarePool/index",
+      "component": "src/h5/src/views/gameplay/WelfarePoolDetail.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-020",
+      "name": "home__welfarePool__welfarePoolDetail",
+      "originalPath": "/pages/home/welfarePool/welfarePoolDetail",
+      "actualRoute": "/pages/home/welfarePool/welfarePoolDetail",
+      "component": "src/h5/src/views/gameplay/WelfarePoolDetail.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-021",
+      "name": "home__yfs__changeBox",
+      "originalPath": "/pages/home/yfs/changeBox",
+      "actualRoute": "/pages/home/yfs/changeBox",
+      "component": "src/h5/src/views/gameplay/YfsChangeBox.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-022",
+      "name": "home__yfs__index",
+      "originalPath": "/pages/home/yfs/index",
+      "actualRoute": "/pages/home/yfs/index",
+      "component": "src/h5/src/views/gameplay/YfsChangeBox.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-023",
+      "name": "login",
+      "originalPath": "/pages/login",
+      "actualRoute": "/pages/login",
+      "component": "src/h5/src/views/Login.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-024",
+      "name": "my__address__form",
+      "originalPath": "/pages/my/address/form",
+      "actualRoute": "/pages/my/address/form",
+      "component": "src/h5/src/views/Address.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-025",
+      "name": "my__address__index",
+      "originalPath": "/pages/my/address/index",
+      "actualRoute": "/pages/my/address/index",
+      "component": "src/h5/src/views/Address.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-026",
+      "name": "my__agreement__index",
+      "originalPath": "/pages/my/agreement/index",
+      "actualRoute": "/pages/my/agreement/index",
+      "component": "src/h5/src/views/my/Agreement.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-027",
+      "name": "my__balance__index",
+      "originalPath": "/pages/my/balance/index",
+      "actualRoute": "/pages/my/balance/index",
+      "component": "src/h5/src/views/Balance.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-028",
+      "name": "my__certification__index",
+      "originalPath": "/pages/my/certification/index",
+      "actualRoute": "/pages/my/certification/index",
+      "component": "src/h5/src/views/features/RealNameAuth.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-029",
+      "name": "my__complaint__detail",
+      "originalPath": "/pages/my/complaint/detail",
+      "actualRoute": "/pages/my/complaint/detail",
+      "component": "src/h5/src/views/my/complaint/ComplaintDetail.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-030",
+      "name": "my__complaint__index",
+      "originalPath": "/pages/my/complaint/index",
+      "actualRoute": "/pages/my/complaint/index",
+      "component": "src/h5/src/views/my/complaint/ComplaintDetail.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-031",
+      "name": "my__complaint__policy",
+      "originalPath": "/pages/my/complaint/policy",
+      "actualRoute": "/pages/my/complaint/policy",
+      "component": "src/h5/src/views/my/complaint/ComplaintDetail.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-032",
+      "name": "my__complaint__submit",
+      "originalPath": "/pages/my/complaint/submit",
+      "actualRoute": "/pages/my/complaint/submit",
+      "component": "src/h5/src/views/my/complaint/ComplaintDetail.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-033",
+      "name": "my__coupon__index",
+      "originalPath": "/pages/my/coupon/index",
+      "actualRoute": "/pages/my/coupon/index",
+      "component": "src/h5/src/views/Coupon.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-034",
+      "name": "my__gift__index",
+      "originalPath": "/pages/my/gift/index",
+      "actualRoute": "/pages/my/gift/index",
+      "component": "src/h5/src/views/gameplay/WelfareChooseGift.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-035",
+      "name": "my__invite__balance",
+      "originalPath": "/pages/my/invite/balance",
+      "actualRoute": "/pages/my/invite/balance",
+      "component": "src/h5/src/views/Invite.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-036",
+      "name": "my__invite__index",
+      "originalPath": "/pages/my/invite/index",
+      "actualRoute": "/pages/my/invite/index",
+      "component": "src/h5/src/views/Invite.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-037",
+      "name": "my__invite__record",
+      "originalPath": "/pages/my/invite/record",
+      "actualRoute": "/pages/my/invite/record",
+      "component": "src/h5/src/views/Invite.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-038",
+      "name": "my__invite__withdraw",
+      "originalPath": "/pages/my/invite/withdraw",
+      "actualRoute": "/pages/my/invite/withdraw",
+      "component": "src/h5/src/views/Invite.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-039",
+      "name": "my__login",
+      "originalPath": "/pages/my/login",
+      "actualRoute": "/pages/my/login",
+      "component": "src/h5/src/views/my/Agreement.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-040",
+      "name": "my__myOrder__index",
+      "originalPath": "/pages/my/myOrder/index",
+      "actualRoute": "/pages/my/myOrder/index",
+      "component": "src/h5/src/views/MyOrders.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-041",
+      "name": "my__orderDetails__index",
+      "originalPath": "/pages/my/orderDetails/index",
+      "actualRoute": "/pages/my/orderDetails/index",
+      "component": "src/h5/src/views/my/OrderDetails.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-042",
+      "name": "my__points__index",
+      "originalPath": "/pages/my/points/index",
+      "actualRoute": "/pages/my/points/index",
+      "component": "src/h5/src/views/my/Points.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-043",
+      "name": "my__privacy__index",
+      "originalPath": "/pages/my/privacy/index",
+      "actualRoute": "/pages/my/privacy/index",
+      "component": "src/h5/src/views/my/Privacy.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-044",
+      "name": "my__setUp__index",
+      "originalPath": "/pages/my/setUp/index",
+      "actualRoute": "/pages/my/setUp/index",
+      "component": "src/h5/src/views/my/SetUp.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-045",
+      "name": "my__signIn__index",
+      "originalPath": "/pages/my/signIn/index",
+      "actualRoute": "/pages/my/signIn/index",
+      "component": "src/h5/src/views/SignIn.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-046",
+      "name": "my__team__index",
+      "originalPath": "/pages/my/team/index",
+      "actualRoute": "/pages/my/team/index",
+      "component": "src/h5/src/views/my/Team.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-047",
+      "name": "my__userInfo__index",
+      "originalPath": "/pages/my/userInfo/index",
+      "actualRoute": "/pages/my/userInfo/index",
+      "component": "src/h5/src/views/my/UserInfo.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-048",
+      "name": "my__vip__index",
+      "originalPath": "/pages/my/vip/index",
+      "actualRoute": "/pages/my/vip/index",
+      "component": "src/h5/src/views/my/vip/VipPointsGoodsInfo.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-049",
+      "name": "my__vip__pointsGoodsInfo",
+      "originalPath": "/pages/my/vip/pointsGoodsInfo",
+      "actualRoute": "/pages/my/vip/pointsGoodsInfo",
+      "component": "src/h5/src/views/my/vip/VipPointsGoodsInfo.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-050",
+      "name": "my__vip__pointsMall",
+      "originalPath": "/pages/my/vip/pointsMall",
+      "actualRoute": "/pages/my/vip/pointsMall",
+      "component": "src/h5/src/views/my/vip/VipPointsGoodsInfo.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-051",
+      "name": "my__xyb__index",
+      "originalPath": "/pages/my/xyb/index",
+      "actualRoute": "/pages/my/xyb/index",
+      "component": "src/h5/src/views/my/Xyb.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-052",
+      "name": "payment__result",
+      "originalPath": "/pages/payment/result",
+      "actualRoute": "/pages/payment/result",
+      "component": "src/h5/src/views/payment/Result.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-053",
+      "name": "shop__advanced",
+      "originalPath": "/pages/shop/advanced",
+      "actualRoute": "/pages/shop/advanced",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-054",
+      "name": "shop__classGoodsList",
+      "originalPath": "/pages/shop/classGoodsList",
+      "actualRoute": "/pages/shop/classGoodsList",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-055",
+      "name": "shop__confirmOrder",
+      "originalPath": "/pages/shop/confirmOrder",
+      "actualRoute": "/pages/shop/confirmOrder",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-056",
+      "name": "shop__goodsDetails",
+      "originalPath": "/pages/shop/goodsDetails",
+      "actualRoute": "/pages/shop/goodsDetails",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-057",
+      "name": "shop__paySuccess",
+      "originalPath": "/pages/shop/paySuccess",
+      "actualRoute": "/pages/shop/paySuccess",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-058",
+      "name": "tabbar__home",
+      "originalPath": "/pages/tabbar/home",
+      "actualRoute": "/pages/tabbar/home",
+      "component": "src/h5/src/views/Home.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-059",
+      "name": "tabbar__my",
+      "originalPath": "/pages/tabbar/my",
+      "actualRoute": "/pages/tabbar/my",
+      "component": "src/h5/src/views/My.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-060",
+      "name": "tabbar__shop",
+      "originalPath": "/pages/tabbar/shop",
+      "actualRoute": "/pages/tabbar/shop",
+      "component": "src/h5/src/views/Shop.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-061",
+      "name": "tabbar__warehouse__index",
+      "originalPath": "/pages/tabbar/warehouse/index",
+      "actualRoute": "/pages/tabbar/warehouse/index",
+      "component": "src/h5/src/views/Warehouse.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-062",
+      "name": "tabbar__welfare",
+      "originalPath": "/pages/tabbar/welfare",
+      "actualRoute": "/pages/tabbar/welfare",
+      "component": "src/h5/src/views/Welfare.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-063",
+      "name": "warehouse__pickOrder",
+      "originalPath": "/pages/warehouse/pickOrder",
+      "actualRoute": "/pages/warehouse/pickOrder",
+      "component": "src/h5/src/views/warehouse/PickOrder.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-064",
+      "name": "warehouse__transferLog",
+      "originalPath": "/pages/warehouse/transferLog",
+      "actualRoute": "/pages/warehouse/transferLog",
+      "component": "src/h5/src/views/warehouse/PickOrder.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-065",
+      "name": "welfare__chooseGift",
+      "originalPath": "/pages/welfare/chooseGift",
+      "actualRoute": "/pages/welfare/chooseGift",
+      "component": "src/h5/src/views/gameplay/WelfareChooseGift.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-066",
+      "name": "welfare__createRoom",
+      "originalPath": "/pages/welfare/createRoom",
+      "actualRoute": "/pages/welfare/createRoom",
+      "component": "src/h5/src/views/gameplay/WelfareChooseGift.vue",
+      "routeExists": true,
+      "componentExists": true
+    },
+    {
+      "id": "H5-067",
+      "name": "welfare__details",
+      "originalPath": "/pages/welfare/details",
+      "actualRoute": "/pages/welfare/details",
+      "component": "src/h5/src/views/gameplay/WelfareChooseGift.vue",
+      "routeExists": true,
+      "componentExists": true
+    }
+  ],
+  "api_mappings": [
+    {
+      "id": "H5-001",
+      "name": "home__boxDetails__index",
+      "originalPath": "/pages/home/boxDetails/index",
+      "actualRoute": "/pages/home/boxDetails/index",
+      "component": "src/h5/src/views/BoxDetail.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/detail/${route.params.id}",
+        "/box/probability_snapshot",
+        "/order/create",
+        "(api client imported)"
+      ],
+      "storeCalls": [
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-002",
+      "name": "home__boxList__index",
+      "originalPath": "/pages/home/boxList/index",
+      "actualRoute": "/pages/home/boxList/index",
+      "component": "src/h5/src/views/Home.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-003",
+      "name": "home__codeBonus__index",
+      "originalPath": "/pages/home/codeBonus/index",
+      "actualRoute": "/pages/home/codeBonus/index",
+      "component": "src/h5/src/views/home/CodeBonus.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_front_buttons",
+        "/common/get_front_buttons",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-004",
+      "name": "home__dailyBenefits__index",
+      "originalPath": "/pages/home/dailyBenefits/index",
+      "actualRoute": "/pages/home/dailyBenefits/index",
+      "component": "src/h5/src/views/home/DailyBenefits.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/member/get_day_money",
+        "/member/get_day_money",
+        "/common/get_user_tasks",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-005",
+      "name": "home__ddp__index",
+      "originalPath": "/pages/home/ddp/index",
+      "actualRoute": "/pages/home/ddp/index",
+      "component": "src/h5/src/views/gameplay/DdpIndex.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-006",
+      "name": "home__ddp__peizeList",
+      "originalPath": "/pages/home/ddp/peizeList",
+      "actualRoute": "/pages/home/ddp/peizeList",
+      "component": "src/h5/src/views/gameplay/DdpIndex.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-007",
+      "name": "home__hotBox__index",
+      "originalPath": "/pages/home/hotBox/index",
+      "actualRoute": "/pages/home/hotBox/index",
+      "component": "src/h5/src/views/home/HotBox.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_hot_blind_box",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-008",
+      "name": "home__lord__index",
+      "originalPath": "/pages/home/lord/index",
+      "actualRoute": "/pages/home/lord/index",
+      "component": "src/h5/src/views/gameplay/LordIndex.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-009",
+      "name": "home__luckyBag__index",
+      "originalPath": "/pages/home/luckyBag/index",
+      "actualRoute": "/pages/home/luckyBag/index",
+      "component": "src/h5/src/views/gameplay/LuckyBagIndex.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-010",
+      "name": "home__newsContent__index",
+      "originalPath": "/pages/home/newsContent/index",
+      "actualRoute": "/pages/home/newsContent/index",
+      "component": "src/h5/src/views/home/NewsContent.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_news",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-011",
+      "name": "home__openBox__index",
+      "originalPath": "/pages/home/openBox/index",
+      "actualRoute": "/pages/home/openBox/index",
+      "component": "src/h5/src/views/OpenBox.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/order/draw",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-012",
+      "name": "home__pt__details",
+      "originalPath": "/pages/home/pt/details",
+      "actualRoute": "/pages/home/pt/details",
+      "component": "src/h5/src/views/features/ReceiptIndex.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/order/confirm_receipt",
+        "/order/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-013",
+      "name": "home__pt__index",
+      "originalPath": "/pages/home/pt/index",
+      "actualRoute": "/pages/home/pt/index",
+      "component": "src/h5/src/views/features/ReceiptIndex.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/order/confirm_receipt",
+        "/order/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-014",
+      "name": "home__pt__ranking",
+      "originalPath": "/pages/home/pt/ranking",
+      "actualRoute": "/pages/home/pt/ranking",
+      "component": "src/h5/src/views/features/ReceiptIndex.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/order/confirm_receipt",
+        "/order/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-015",
+      "name": "home__ranking__index",
+      "originalPath": "/pages/home/ranking/index",
+      "actualRoute": "/pages/home/ranking/index",
+      "component": "src/h5/src/views/gameplay/PtRanking.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/ranking/tower",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-016",
+      "name": "home__ring__index",
+      "originalPath": "/pages/home/ring/index",
+      "actualRoute": "/pages/home/ring/index",
+      "component": "src/h5/src/views/gameplay/RingIndex.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-017",
+      "name": "home__webView__index",
+      "originalPath": "/pages/home/webView/index",
+      "actualRoute": "/pages/home/webView/index",
+      "component": "src/h5/src/views/home/WebView.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-018",
+      "name": "home__weekLimit__index",
+      "originalPath": "/pages/home/weekLimit/index",
+      "actualRoute": "/pages/home/weekLimit/index",
+      "component": "src/h5/src/views/home/WeekLimit.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_front_buttons",
+        "/common/get_present_list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-019",
+      "name": "home__welfarePool__index",
+      "originalPath": "/pages/home/welfarePool/index",
+      "actualRoute": "/pages/home/welfarePool/index",
+      "component": "src/h5/src/views/gameplay/WelfarePoolDetail.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/welfare_pool/detail",
+        "/welfare_pool/join",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-020",
+      "name": "home__welfarePool__welfarePoolDetail",
+      "originalPath": "/pages/home/welfarePool/welfarePoolDetail",
+      "actualRoute": "/pages/home/welfarePool/welfarePoolDetail",
+      "component": "src/h5/src/views/gameplay/WelfarePoolDetail.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/welfare_pool/detail",
+        "/welfare_pool/join",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-021",
+      "name": "home__yfs__changeBox",
+      "originalPath": "/pages/home/yfs/changeBox",
+      "actualRoute": "/pages/home/yfs/changeBox",
+      "component": "src/h5/src/views/gameplay/YfsChangeBox.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/detail/${boxId}",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-022",
+      "name": "home__yfs__index",
+      "originalPath": "/pages/home/yfs/index",
+      "actualRoute": "/pages/home/yfs/index",
+      "component": "src/h5/src/views/gameplay/YfsChangeBox.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/detail/${boxId}",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-023",
+      "name": "login",
+      "originalPath": "/pages/login",
+      "actualRoute": "/pages/login",
+      "component": "src/h5/src/views/Login.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-024",
+      "name": "my__address__form",
+      "originalPath": "/pages/my/address/form",
+      "actualRoute": "/pages/my/address/form",
+      "component": "src/h5/src/views/Address.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [],
+      "hasApi": false
+    },
+    {
+      "id": "H5-025",
+      "name": "my__address__index",
+      "originalPath": "/pages/my/address/index",
+      "actualRoute": "/pages/my/address/index",
+      "component": "src/h5/src/views/Address.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [],
+      "hasApi": false
+    },
+    {
+      "id": "H5-026",
+      "name": "my__agreement__index",
+      "originalPath": "/pages/my/agreement/index",
+      "actualRoute": "/pages/my/agreement/index",
+      "component": "src/h5/src/views/my/Agreement.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_agreement",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-027",
+      "name": "my__balance__index",
+      "originalPath": "/pages/my/balance/index",
+      "actualRoute": "/pages/my/balance/index",
+      "component": "src/h5/src/views/Balance.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/member/balance",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-028",
+      "name": "my__certification__index",
+      "originalPath": "/pages/my/certification/index",
+      "actualRoute": "/pages/my/certification/index",
+      "component": "src/h5/src/views/features/RealNameAuth.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/member/real_name_auth",
+        "/member/auth_status",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-029",
+      "name": "my__complaint__detail",
+      "originalPath": "/pages/my/complaint/detail",
+      "actualRoute": "/pages/my/complaint/detail",
+      "component": "src/h5/src/views/my/complaint/ComplaintDetail.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/complaint_api/detail",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-030",
+      "name": "my__complaint__index",
+      "originalPath": "/pages/my/complaint/index",
+      "actualRoute": "/pages/my/complaint/index",
+      "component": "src/h5/src/views/my/complaint/ComplaintDetail.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/complaint_api/detail",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-031",
+      "name": "my__complaint__policy",
+      "originalPath": "/pages/my/complaint/policy",
+      "actualRoute": "/pages/my/complaint/policy",
+      "component": "src/h5/src/views/my/complaint/ComplaintDetail.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/complaint_api/detail",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-032",
+      "name": "my__complaint__submit",
+      "originalPath": "/pages/my/complaint/submit",
+      "actualRoute": "/pages/my/complaint/submit",
+      "component": "src/h5/src/views/my/complaint/ComplaintDetail.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/complaint_api/detail",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-033",
+      "name": "my__coupon__index",
+      "originalPath": "/pages/my/coupon/index",
+      "actualRoute": "/pages/my/coupon/index",
+      "component": "src/h5/src/views/Coupon.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [],
+      "hasApi": false
+    },
+    {
+      "id": "H5-034",
+      "name": "my__gift__index",
+      "originalPath": "/pages/my/gift/index",
+      "actualRoute": "/pages/my/gift/index",
+      "component": "src/h5/src/views/gameplay/WelfareChooseGift.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/welfare_room/eligible_gifts",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-035",
+      "name": "my__invite__balance",
+      "originalPath": "/pages/my/invite/balance",
+      "actualRoute": "/pages/my/invite/balance",
+      "component": "src/h5/src/views/Invite.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [
+        "rStore",
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-036",
+      "name": "my__invite__index",
+      "originalPath": "/pages/my/invite/index",
+      "actualRoute": "/pages/my/invite/index",
+      "component": "src/h5/src/views/Invite.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [
+        "rStore",
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-037",
+      "name": "my__invite__record",
+      "originalPath": "/pages/my/invite/record",
+      "actualRoute": "/pages/my/invite/record",
+      "component": "src/h5/src/views/Invite.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [
+        "rStore",
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-038",
+      "name": "my__invite__withdraw",
+      "originalPath": "/pages/my/invite/withdraw",
+      "actualRoute": "/pages/my/invite/withdraw",
+      "component": "src/h5/src/views/Invite.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [
+        "rStore",
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-039",
+      "name": "my__login",
+      "originalPath": "/pages/my/login",
+      "actualRoute": "/pages/my/login",
+      "component": "src/h5/src/views/my/Agreement.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_agreement",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-040",
+      "name": "my__myOrder__index",
+      "originalPath": "/pages/my/myOrder/index",
+      "actualRoute": "/pages/my/myOrder/index",
+      "component": "src/h5/src/views/MyOrders.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/order/get_goods_order",
+        "/order/get_goods_order",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-041",
+      "name": "my__orderDetails__index",
+      "originalPath": "/pages/my/orderDetails/index",
+      "actualRoute": "/pages/my/orderDetails/index",
+      "component": "src/h5/src/views/my/OrderDetails.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/order/get_goods_order_info",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-042",
+      "name": "my__points__index",
+      "originalPath": "/pages/my/points/index",
+      "actualRoute": "/pages/my/points/index",
+      "component": "src/h5/src/views/my/Points.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/member/money_log",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-043",
+      "name": "my__privacy__index",
+      "originalPath": "/pages/my/privacy/index",
+      "actualRoute": "/pages/my/privacy/index",
+      "component": "src/h5/src/views/my/Privacy.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/member/privacy_center",
+        "/member/privacy_center",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-044",
+      "name": "my__setUp__index",
+      "originalPath": "/pages/my/setUp/index",
+      "actualRoute": "/pages/my/setUp/index",
+      "component": "src/h5/src/views/my/SetUp.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-045",
+      "name": "my__signIn__index",
+      "originalPath": "/pages/my/signIn/index",
+      "actualRoute": "/pages/my/signIn/index",
+      "component": "src/h5/src/views/SignIn.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [],
+      "hasApi": false
+    },
+    {
+      "id": "H5-046",
+      "name": "my__team__index",
+      "originalPath": "/pages/my/team/index",
+      "actualRoute": "/pages/my/team/index",
+      "component": "src/h5/src/views/my/Team.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/member/get_my_team",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-047",
+      "name": "my__userInfo__index",
+      "originalPath": "/pages/my/userInfo/index",
+      "actualRoute": "/pages/my/userInfo/index",
+      "component": "src/h5/src/views/my/UserInfo.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/member/update_info",
+        "/member/send_code",
+        "/member/bind_mobile",
+        "/member/get_user_info",
+        "/common/get_front_buttons",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-048",
+      "name": "my__vip__index",
+      "originalPath": "/pages/my/vip/index",
+      "actualRoute": "/pages/my/vip/index",
+      "component": "src/h5/src/views/my/vip/VipPointsGoodsInfo.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/integral_points_coupon/exchange",
+        "/integral_points_coupon/detail",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-049",
+      "name": "my__vip__pointsGoodsInfo",
+      "originalPath": "/pages/my/vip/pointsGoodsInfo",
+      "actualRoute": "/pages/my/vip/pointsGoodsInfo",
+      "component": "src/h5/src/views/my/vip/VipPointsGoodsInfo.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/integral_points_coupon/exchange",
+        "/integral_points_coupon/detail",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-050",
+      "name": "my__vip__pointsMall",
+      "originalPath": "/pages/my/vip/pointsMall",
+      "actualRoute": "/pages/my/vip/pointsMall",
+      "component": "src/h5/src/views/my/vip/VipPointsGoodsInfo.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/integral_points_coupon/exchange",
+        "/integral_points_coupon/detail",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-051",
+      "name": "my__xyb__index",
+      "originalPath": "/pages/my/xyb/index",
+      "actualRoute": "/pages/my/xyb/index",
+      "component": "src/h5/src/views/my/Xyb.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/member/money_log",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-052",
+      "name": "payment__result",
+      "originalPath": "/pages/payment/result",
+      "actualRoute": "/pages/payment/result",
+      "component": "src/h5/src/views/payment/Result.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_front_buttons",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-053",
+      "name": "shop__advanced",
+      "originalPath": "/pages/shop/advanced",
+      "actualRoute": "/pages/shop/advanced",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_goods_list",
+        "/order/get_prize_record",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-054",
+      "name": "shop__classGoodsList",
+      "originalPath": "/pages/shop/classGoodsList",
+      "actualRoute": "/pages/shop/classGoodsList",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_goods_list",
+        "/order/get_prize_record",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-055",
+      "name": "shop__confirmOrder",
+      "originalPath": "/pages/shop/confirmOrder",
+      "actualRoute": "/pages/shop/confirmOrder",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_goods_list",
+        "/order/get_prize_record",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-056",
+      "name": "shop__goodsDetails",
+      "originalPath": "/pages/shop/goodsDetails",
+      "actualRoute": "/pages/shop/goodsDetails",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_goods_list",
+        "/order/get_prize_record",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-057",
+      "name": "shop__paySuccess",
+      "originalPath": "/pages/shop/paySuccess",
+      "actualRoute": "/pages/shop/paySuccess",
+      "component": "src/h5/src/views/shop/Advanced.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/common/get_goods_list",
+        "/order/get_prize_record",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-058",
+      "name": "tabbar__home",
+      "originalPath": "/pages/tabbar/home",
+      "actualRoute": "/pages/tabbar/home",
+      "component": "src/h5/src/views/Home.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/box/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-059",
+      "name": "tabbar__my",
+      "originalPath": "/pages/tabbar/my",
+      "actualRoute": "/pages/tabbar/my",
+      "component": "src/h5/src/views/My.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [],
+      "storeCalls": [
+        "rStore",
+        "rStore",
+        "rStore",
+        "rStore",
+        "rStore",
+        "rStore",
+        "rStore",
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore",
+        "rStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-060",
+      "name": "tabbar__shop",
+      "originalPath": "/pages/tabbar/shop",
+      "actualRoute": "/pages/tabbar/shop",
+      "component": "src/h5/src/views/Shop.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/goods/categories",
+        "/goods/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-061",
+      "name": "tabbar__warehouse__index",
+      "originalPath": "/pages/tabbar/warehouse/index",
+      "actualRoute": "/pages/tabbar/warehouse/index",
+      "component": "src/h5/src/views/Warehouse.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/order/get_prize_record",
+        "/order/get_prize_record",
+        "/member/address/list",
+        "/order/prize_exchange",
+        "/order/apply_deliver",
+        "/order/confirm_deliver",
+        "/order/prize_safe_box",
+        "/order/prize_give",
+        "(api client imported)"
+      ],
+      "storeCalls": [
+        "UserStore",
+        "rStore",
+        "UserStore",
+        "rStore",
+        "rStore",
+        "rStore"
+      ],
+      "hasApi": true
+    },
+    {
+      "id": "H5-062",
+      "name": "tabbar__welfare",
+      "originalPath": "/pages/tabbar/welfare",
+      "actualRoute": "/pages/tabbar/welfare",
+      "component": "src/h5/src/views/Welfare.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/welfare_room/list",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-063",
+      "name": "warehouse__pickOrder",
+      "originalPath": "/pages/warehouse/pickOrder",
+      "actualRoute": "/pages/warehouse/pickOrder",
+      "component": "src/h5/src/views/warehouse/PickOrder.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/warehouse/pick_order",
+        "/member/my_address",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-064",
+      "name": "warehouse__transferLog",
+      "originalPath": "/pages/warehouse/transferLog",
+      "actualRoute": "/pages/warehouse/transferLog",
+      "component": "src/h5/src/views/warehouse/PickOrder.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/warehouse/pick_order",
+        "/member/my_address",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-065",
+      "name": "welfare__chooseGift",
+      "originalPath": "/pages/welfare/chooseGift",
+      "actualRoute": "/pages/welfare/chooseGift",
+      "component": "src/h5/src/views/gameplay/WelfareChooseGift.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/welfare_room/eligible_gifts",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-066",
+      "name": "welfare__createRoom",
+      "originalPath": "/pages/welfare/createRoom",
+      "actualRoute": "/pages/welfare/createRoom",
+      "component": "src/h5/src/views/gameplay/WelfareChooseGift.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/welfare_room/eligible_gifts",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    },
+    {
+      "id": "H5-067",
+      "name": "welfare__details",
+      "originalPath": "/pages/welfare/details",
+      "actualRoute": "/pages/welfare/details",
+      "component": "src/h5/src/views/gameplay/WelfareChooseGift.vue",
+      "routeExists": true,
+      "componentExists": true,
+      "apiCalls": [
+        "/welfare_room/eligible_gifts",
+        "(api client imported)"
+      ],
+      "storeCalls": [],
+      "hasApi": true
+    }
+  ]
+}

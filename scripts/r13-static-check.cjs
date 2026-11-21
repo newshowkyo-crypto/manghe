@@ -1,0 +1,12 @@
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),run=process.env.RUN_ID;
+if(!run || !/^[\w-]+$/.test(run))throw Error('Explicit RUN_ID required');
+const out=path.join(root,'docs/evidence',run);if(!fs.existsSync(path.join(out,'bootstrap.json')))throw Error('Unknown run');
+const files=[];
+for(const folder of ['src/api/lib','src/api/routes','src/api/middleware'])for(const name of fs.readdirSync(path.join(root,folder)))if(/\.(js|cjs)$/.test(name))files.push(folder+'/'+name);
+for(const folder of ['scripts','src/api/scripts'])for(const name of fs.readdirSync(path.join(root,folder)))if(/^r13-.*\.(js|cjs|mjs)$/.test(name))files.push(folder+'/'+name);
+files.push('src/api/index.js','scripts/start-service.cjs');
+const results=files.map(file=>{const r=spawnSync(process.execPath,['--check',path.join(root,file)],{encoding:'utf8',windowsHide:true});return {file,exit:r.status,error:r.status===0?null:r.stderr};});
+const report={type:'SYNTAX_ONLY_NO_PRODUCT_EXECUTION',count:results.length,passed:results.filter(r=>r.exit===0).length,failed:results.filter(r=>r.exit!==0).length,results};
+fs.writeFileSync(path.join(out,'syntax-check.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({count:report.count,passed:report.passed,failed:report.failed}));
+if(report.failed)process.exitCode=1;

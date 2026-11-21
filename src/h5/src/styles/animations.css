@@ -1,0 +1,238 @@
+/**
+ * 动画样式与降级处理
+ * 5种动画：fadeInUp、fadeIn、popIn、shimmer、floatUp
+ */
+
+/* ========== 动画禁用状态 ========== */
+[data-animations='disabled'] .animate-fade-up,
+[data-animations='disabled'] .animate-fade,
+[data-animations='disabled'] .animate-pop,
+[data-animations='disabled'] .skeleton {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ========== 减少动画偏好 ========== */
+[data-motion='reduced'] .animate-fade-up,
+[data-motion='reduced'] .animate-fade,
+[data-motion='reduced'] .animate-pop {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-motion='reduced'] .skeleton {
+  animation: none !important;
+  background: var(--bg-subtle) !important;
+}
+
+/* 系统级减少动画偏好（prefers-reduced-motion） */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade,
+  .animate-pop,
+  .skeleton {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* 减少动画时使用即时显示 */
+[data-motion='reduced'] [data-animation-fadeInUp='disabled'],
+[data-motion='reduced'] [data-animation-fadeIn='disabled'],
+[data-motion='reduced'] [data-animation-popIn='disabled'] {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ========== 单个动画禁用 ========== */
+[data-animation-fadeInUp='disabled'] .animate-fade-up,
+[data-animation-fadeInUp='disabled'].animate-fade-up {
+  animation: none !important;
+}
+
+[data-animation-fadeIn='disabled'] .animate-fade,
+[data-animation-fadeIn='disabled'].animate-fade {
+  animation: none !important;
+}
+
+[data-animation-popIn='disabled'] .animate-pop,
+[data-animation-popIn='disabled'].animate-pop {
+  animation: none !important;
+}
+
+/* ========== 动画性能优化 ========== */
+.animate-fade-up,
+.animate-fade,
+.animate-pop,
+.skeleton {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ========== 动画工具类 ========== */
+.animate-none {
+  animation: none !important;
+}
+
+.animate-fast {
+  animation-duration: 0.15s !important;
+}
+
+.animate-slow {
+  animation-duration: 0.6s !important;
+}
+
+/* ========== 过渡动画 ========== */
+.transition-all {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.transition-colors {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.transition-transform {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.transition-opacity {
+  transition: opacity 0.2s ease;
+}
+
+/* ========== 交互反馈动画 ========== */
+.active-scale {
+  transition: transform 0.15s ease;
+}
+
+.active-scale:active {
+  transform: scale(0.97);
+}
+
+.active-opacity {
+  transition: opacity 0.15s ease;
+}
+
+.active-opacity:active {
+  opacity: 0.7;
+}
+
+/* ========== 加载动画 ========== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* ========== 页面切换动画 ========== */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes slideOutLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-out-right {
+  animation: slideOutRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-out-left {
+  animation: slideOutLeft 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ========== 降级处理：无动画时直接显示 ========== */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade,
+  .animate-pop,
+  .skeleton,
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-slide-in-right,
+  .animate-slide-in-left,
+  .animate-slide-out-right,
+  .animate-slide-out-left {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .active-scale:active,
+  .active-opacity:active {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ========== 暗色模式动画调整 ========== */
+[data-theme='dark'] .skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-muted) 37%, var(--bg-subtle) 63%);
+  background-size: 200% 100%;
+}
+
+/* ========== 动画延迟工具类 ========== */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ========== 动画填充模式 ========== */
+.fill-mode-backwards {
+  animation-fill-mode: backwards;
+}
+
+.fill-mode-forwards {
+  animation-fill-mode: forwards;
+}
+
+.fill-mode-both {
+  animation-fill-mode: both;
+}

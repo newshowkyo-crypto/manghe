@@ -1,0 +1,2108 @@
+{
+  "generated_at": "2026-11-09T10:18:42.448Z",
+  "submitPatterns": [
+    {
+      "file": "BoxDetail.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": true
+    },
+    {
+      "file": "features/AccountSecurity.vue",
+      "hasLoading": false,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "features/AddressEdit.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "features/AddressIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "features/BalanceIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "features/ExchangeCenter.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "features/MessageIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "features/RealNameAuth.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "features/ReceiptIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "features/RechargeDetail.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "features/RechargeIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "features/TaskCenter.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "features/WithdrawalIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "gameplay/DdpIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/DdpPrizeList.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "gameplay/LordIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/LuckyBagIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/PtDetails.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/PtIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/PtRanking.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/RankingIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/RingIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/WelfareChooseGift.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/WelfareCreateRoom.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": true
+    },
+    {
+      "file": "gameplay/WelfareDetails.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/WelfarePoolDetail.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": true
+    },
+    {
+      "file": "gameplay/WelfarePoolIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/YfsChangeBox.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "gameplay/YfsList.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "home/CodeBonus.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "home/DailyBenefits.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": true
+    },
+    {
+      "file": "home/HotBox.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "home/NewsContent.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "home/WebView.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "home/WeekLimit.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "Home.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "info/About.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "info/FaqIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "info/Feedback.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "info/PromotionDetail.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "info/PromotionIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "info/ProtocolDetail.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "info/ProtocolList.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "info/RulesIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/Agreement.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/complaint/ComplaintDetail.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/complaint/ComplaintIndex.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/complaint/ComplaintSubmit.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/Gift.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/invite/InviteBalance.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/invite/InviteRecord.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "my/invite/InviteWithdraw.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/OrderDetails.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "my/Points.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/Privacy.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/Team.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/UserInfo.vue",
+      "hasLoading": false,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/vip/VipPointsGoodsInfo.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/vip/VipPointsMall.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "my/Xyb.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "MyOrders.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": true
+    },
+    {
+      "file": "OpenBox.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "shop/Advanced.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "shop/ClassGoodsList.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "shop/ConfirmOrder.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": true
+    },
+    {
+      "file": "shop/GoodsDetails.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "shop/PaySuccess.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "warehouse/PickOrder.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "warehouse/TransferLog.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "Warehouse.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "Welfare.vue",
+      "hasLoading": true,
+      "hasDisabled": false,
+      "hasRequesting": false
+    },
+    {
+      "file": "Withdraw.vue",
+      "hasLoading": true,
+      "hasDisabled": true,
+      "hasRequesting": true
+    }
+  ],
+  "retryPatterns": [
+    {
+      "file": "BoxDetail.vue",
+      "hasRequestId": true,
+      "hasSessionStorage": true,
+      "hasRetry": true
+    },
+    {
+      "file": "gameplay/PtDetails.vue",
+      "hasRequestId": true,
+      "hasSessionStorage": false,
+      "hasRetry": false
+    },
+    {
+      "file": "gameplay/WelfareChooseGift.vue",
+      "hasRequestId": false,
+      "hasSessionStorage": true,
+      "hasRetry": false
+    },
+    {
+      "file": "gameplay/WelfareCreateRoom.vue",
+      "hasRequestId": true,
+      "hasSessionStorage": true,
+      "hasRetry": true
+    },
+    {
+      "file": "gameplay/WelfareDetails.vue",
+      "hasRequestId": false,
+      "hasSessionStorage": false,
+      "hasRetry": true
+    },
+    {
+      "file": "gameplay/WelfarePoolDetail.vue",
+      "hasRequestId": true,
+      "hasSessionStorage": false,
+      "hasRetry": false
+    },
+    {
+      "file": "gameplay/YfsChangeBox.vue",
+      "hasRequestId": false,
+      "hasSessionStorage": true,
+      "hasRetry": false
+    },
+    {
+      "file": "OpenBox.vue",
+      "hasRequestId": false,
+      "hasSessionStorage": false,
+      "hasRetry": true
+    },
+    {
+      "file": "shop/ConfirmOrder.vue",
+      "hasRequestId": true,
+      "hasSessionStorage": true,
+      "hasRetry": true
+    },
+    {
+      "file": "Welfare.vue",
+      "hasRequestId": false,
+      "hasSessionStorage": false,
+      "hasRetry": true
+    },
+    {
+      "file": "Withdraw.vue",
+      "hasRequestId": true,
+      "hasSessionStorage": true,
+      "hasRetry": true
+    }
+  ],
+  "navigationPatterns": [
+    {
+      "file": "Address.vue",
+      "hasBack": true,
+      "hasRefresh": false
+    },
+    {
+      "file": "Balance.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "BoxDetail.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "Coupon.vue",
+      "hasBack": true,
+      "hasRefresh": false
+    },
+    {
+      "file": "features/AccountSecurity.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/AddressEdit.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/AddressIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/BalanceIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/ExchangeCenter.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/MessageIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/OnlineService.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/RealNameAuth.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/ReceiptIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/RechargeDetail.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/RechargeIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/TaskCenter.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "features/WithdrawalIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/DdpIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/DdpPrizeList.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/LordIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/LuckyBagIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/PtDetails.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/PtIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/PtRanking.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/RankingIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/RingIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/WelfareChooseGift.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/WelfareCreateRoom.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/WelfareDetails.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/WelfarePoolDetail.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/WelfarePoolIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/YfsChangeBox.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "gameplay/YfsList.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "home/CodeBonus.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "home/DailyBenefits.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "home/HotBox.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "home/NewsContent.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "home/WebView.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "home/WeekLimit.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "Home.vue",
+      "hasBack": false,
+      "hasRefresh": true
+    },
+    {
+      "file": "info/About.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "info/FaqIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "info/Feedback.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "info/PromotionDetail.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "info/PromotionIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "info/ProtocolDetail.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "info/ProtocolList.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "info/RulesIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "Invite.vue",
+      "hasBack": true,
+      "hasRefresh": false
+    },
+    {
+      "file": "my/Agreement.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/complaint/ComplaintDetail.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/complaint/ComplaintIndex.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/complaint/ComplaintPolicy.vue",
+      "hasBack": true,
+      "hasRefresh": false
+    },
+    {
+      "file": "my/complaint/ComplaintSubmit.vue",
+      "hasBack": true,
+      "hasRefresh": false
+    },
+    {
+      "file": "my/Gift.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/invite/InviteBalance.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/invite/InviteRecord.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/invite/InviteWithdraw.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/OrderDetails.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/Points.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/Privacy.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/SetUp.vue",
+      "hasBack": true,
+      "hasRefresh": false
+    },
+    {
+      "file": "my/Team.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/UserInfo.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/vip/VipPointsGoodsInfo.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/vip/VipPointsMall.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "my/Xyb.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "My.vue",
+      "hasBack": false,
+      "hasRefresh": true
+    },
+    {
+      "file": "MyOrders.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "OpenBox.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "payment/Result.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "shop/Advanced.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "shop/ClassGoodsList.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "shop/ConfirmOrder.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "shop/GoodsDetails.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "shop/PaySuccess.vue",
+      "hasBack": false,
+      "hasRefresh": true
+    },
+    {
+      "file": "Shop.vue",
+      "hasBack": false,
+      "hasRefresh": true
+    },
+    {
+      "file": "SignIn.vue",
+      "hasBack": true,
+      "hasRefresh": false
+    },
+    {
+      "file": "Vip.vue",
+      "hasBack": true,
+      "hasRefresh": false
+    },
+    {
+      "file": "warehouse/PickOrder.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "warehouse/TransferLog.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    },
+    {
+      "file": "Warehouse.vue",
+      "hasBack": false,
+      "hasRefresh": true
+    },
+    {
+      "file": "Welfare.vue",
+      "hasBack": false,
+      "hasRefresh": true
+    },
+    {
+      "file": "Withdraw.vue",
+      "hasBack": true,
+      "hasRefresh": true
+    }
+  ],
+  "errorPatterns": [
+    {
+      "file": "Balance.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "BoxDetail.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "features/AccountSecurity.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "features/AddressEdit.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "features/AddressIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "features/BalanceIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "features/ExchangeCenter.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "features/MessageIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "features/OnlineService.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "features/RealNameAuth.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "features/ReceiptIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "features/RechargeDetail.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "features/RechargeIndex.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "features/TaskCenter.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "features/WithdrawalIndex.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "gameplay/DdpIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/DdpPrizeList.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/LordIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/LuckyBagIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/PtDetails.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/PtIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/PtRanking.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/RankingIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/RingIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/WelfareChooseGift.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/WelfareCreateRoom.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/WelfareDetails.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/WelfarePoolDetail.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/WelfarePoolIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/YfsChangeBox.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "gameplay/YfsList.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "home/CodeBonus.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "home/DailyBenefits.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "home/HotBox.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "home/NewsContent.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "home/WebView.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "home/WeekLimit.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "Home.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "info/About.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "info/FaqIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "info/Feedback.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "info/PromotionDetail.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "info/PromotionIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "info/ProtocolDetail.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "info/ProtocolList.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "info/RulesIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "Login.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "my/Agreement.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/complaint/ComplaintDetail.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/complaint/ComplaintIndex.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/complaint/ComplaintSubmit.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "my/Gift.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/invite/InviteBalance.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "my/invite/InviteRecord.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/invite/InviteWithdraw.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "my/MyLogin.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "my/OrderDetails.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/Points.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "my/Privacy.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/Team.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/UserInfo.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "my/vip/VipPointsGoodsInfo.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/vip/VipPointsMall.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "my/Xyb.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "My.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "MyOrders.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "OpenBox.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "payment/Result.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "shop/Advanced.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "shop/ClassGoodsList.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "shop/ConfirmOrder.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "shop/GoodsDetails.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "shop/PaySuccess.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "Shop.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "warehouse/PickOrder.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "warehouse/TransferLog.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "Warehouse.vue",
+      "hasError": true,
+      "hasRetryButton": false
+    },
+    {
+      "file": "Welfare.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    },
+    {
+      "file": "Withdraw.vue",
+      "hasError": true,
+      "hasRetryButton": true
+    }
+  ],
+  "authPatterns": [
+    {
+      "file": "src/h5/src/utils/api.js",
+      "has401": true,
+      "hasTokenRemove": true
+    },
+    {
+      "file": "src/h5/src/utils/originalApi.js",
+      "has401": true,
+      "hasTokenRemove": true
+    },
+    {
+      "file": "BoxDetail.vue",
+      "hasAuthCheck": true
+    },
+    {
+      "file": "features/AccountSecurity.vue",
+      "hasAuthCheck": true
+    },
+    {
+      "file": "home/CodeBonus.vue",
+      "hasAuthCheck": true
+    },
+    {
+      "file": "Invite.vue",
+      "hasAuthCheck": true
+    },
+    {
+      "file": "Login.vue",
+      "hasAuthCheck": true
+    },
+    {
+      "file": "my/MyLogin.vue",
+      "hasAuthCheck": true
+    },
+    {
+      "file": "my/SetUp.vue",
+      "hasAuthCheck": true
+    },
+    {
+      "file": "My.vue",
+      "hasAuthCheck": true
+    },
+    {
+      "file": "Warehouse.vue",
+      "hasAuthCheck": true
+    }
+  ],
+  "a11yPatterns": [
+    {
+      "file": "BoxDetail.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/AddressEdit.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": false
+    },
+    {
+      "file": "features/AddressIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/BalanceIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/ExchangeCenter.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/MessageIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/RealNameAuth.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/ReceiptIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/RechargeDetail.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/RechargeIndex.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": false
+    },
+    {
+      "file": "features/TaskCenter.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "features/WithdrawalIndex.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/DdpIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/DdpPrizeList.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/LordIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/LuckyBagIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/PtDetails.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/PtIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/PtRanking.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/RankingIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/RingIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/WelfareChooseGift.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/WelfareCreateRoom.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/WelfareDetails.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/WelfarePoolDetail.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/WelfarePoolIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/YfsChangeBox.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "gameplay/YfsList.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "home/CodeBonus.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "home/DailyBenefits.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "home/HotBox.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "home/NewsContent.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "home/WebView.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "home/WeekLimit.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "Home.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "info/About.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "info/FaqIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "info/Feedback.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": false
+    },
+    {
+      "file": "info/PromotionDetail.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "info/PromotionIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "info/ProtocolDetail.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "info/ProtocolList.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "info/RulesIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "Login.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": false
+    },
+    {
+      "file": "my/Agreement.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/complaint/ComplaintDetail.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/complaint/ComplaintIndex.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/complaint/ComplaintSubmit.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": false
+    },
+    {
+      "file": "my/Gift.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/invite/InviteRecord.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/invite/InviteWithdraw.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": false
+    },
+    {
+      "file": "my/MyLogin.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": false
+    },
+    {
+      "file": "my/OrderDetails.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/Privacy.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/SetUp.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/Team.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/vip/VipPointsGoodsInfo.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "my/vip/VipPointsMall.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "MyOrders.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "OpenBox.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "shop/Advanced.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "shop/ClassGoodsList.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "shop/ConfirmOrder.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "shop/GoodsDetails.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "warehouse/PickOrder.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "warehouse/TransferLog.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "Warehouse.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "Welfare.vue",
+      "hasLabel": false,
+      "hasAria": false,
+      "hasErrorHint": true
+    },
+    {
+      "file": "Withdraw.vue",
+      "hasLabel": true,
+      "hasAria": false,
+      "hasErrorHint": true
+    }
+  ],
+  "safeAreaPatterns": [
+    {
+      "file": "features/AccountSecurity.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "features/AddressEdit.vue",
+      "hasSafeArea": false,
+      "hasPopup": true,
+      "hasTextOverflow": false
+    },
+    {
+      "file": "features/ExchangeCenter.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "features/MessageIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "features/OnlineService.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "features/ReceiptIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "features/RechargeIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "features/TaskCenter.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/DdpIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/DdpPrizeList.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/LordIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/LuckyBagIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/PtDetails.vue",
+      "hasSafeArea": true,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/PtRanking.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/RankingIndex.vue",
+      "hasSafeArea": true,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/RingIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/WelfareChooseGift.vue",
+      "hasSafeArea": true,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/WelfareCreateRoom.vue",
+      "hasSafeArea": true,
+      "hasPopup": false,
+      "hasTextOverflow": false
+    },
+    {
+      "file": "gameplay/WelfareDetails.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/WelfarePoolDetail.vue",
+      "hasSafeArea": true,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/WelfarePoolIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/YfsChangeBox.vue",
+      "hasSafeArea": true,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "gameplay/YfsList.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "home/CodeBonus.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "home/DailyBenefits.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "home/HotBox.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "home/NewsContent.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "home/WeekLimit.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "Home.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "info/About.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "info/FaqIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "info/Feedback.vue",
+      "hasSafeArea": false,
+      "hasPopup": true,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "info/PromotionDetail.vue",
+      "hasSafeArea": true,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "info/PromotionIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "info/ProtocolDetail.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "info/ProtocolList.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "info/RulesIndex.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "my/Agreement.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "my/complaint/ComplaintDetail.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "my/Gift.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "my/invite/InviteWithdraw.vue",
+      "hasSafeArea": false,
+      "hasPopup": true,
+      "hasTextOverflow": false
+    },
+    {
+      "file": "my/OrderDetails.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "my/SetUp.vue",
+      "hasSafeArea": false,
+      "hasPopup": true,
+      "hasTextOverflow": false
+    },
+    {
+      "file": "my/UserInfo.vue",
+      "hasSafeArea": false,
+      "hasPopup": true,
+      "hasTextOverflow": false
+    },
+    {
+      "file": "my/vip/VipPointsMall.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "MyOrders.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "shop/Advanced.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "shop/ClassGoodsList.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "shop/ConfirmOrder.vue",
+      "hasSafeArea": false,
+      "hasPopup": true,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "Shop.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "warehouse/PickOrder.vue",
+      "hasSafeArea": false,
+      "hasPopup": true,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "warehouse/TransferLog.vue",
+      "hasSafeArea": false,
+      "hasPopup": false,
+      "hasTextOverflow": true
+    },
+    {
+      "file": "Warehouse.vue",
+      "hasSafeArea": false,
+      "hasPopup": true,
+      "hasTextOverflow": false
+    }
+  ]
+}

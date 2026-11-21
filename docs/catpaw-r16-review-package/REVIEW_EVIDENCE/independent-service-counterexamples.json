@@ -1,0 +1,84 @@
+{
+  "local_only": true,
+  "synthetic_member": 28569,
+  "results": [
+    {
+      "name": "tower configured two levels can advance past maximum",
+      "actual": {
+        "configuredMax": 2,
+        "first": 2,
+        "second": 3
+      }
+    },
+    {
+      "name": "tower reward metadata is returned but asset not granted",
+      "actual": {
+        "reward": "integral",
+        "qty": 50,
+        "before": {
+          "balance": 100000,
+          "integral": 0
+        },
+        "after": {
+          "balance": 100000,
+          "integral": 0
+        },
+        "prizes": 1
+      }
+    },
+    {
+      "name": "same member cannot start another tower due to member-only primary key",
+      "actual": {
+        "box_id": 119,
+        "from_level": 1,
+        "to_level": 2,
+        "result": "up",
+        "consecutive_up": 1,
+        "consecutive_down": 0,
+        "drop_safety_triggered": 0,
+        "hidden_prize_triggered": 1,
+        "reward_type": "integral",
+        "reward_id": 1,
+        "reward_qty": 50,
+        "consecutive_bonus_triggered": true,
+        "rewards": [],
+        "best_level": 2,
+        "challenge_count": 1
+      }
+    },
+    {
+      "name": "negative count correction regression",
+      "actual": {
+        "rejected": true,
+        "code": 400
+      }
+    },
+    {
+      "name": "valid welfare participation result",
+      "actual": {
+        "requested": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "pool join creates participation without reward settlement",
+      "actual": {
+        "joined": {
+          "pool_id": 26,
+          "participant_id": 3,
+          "num": 1,
+          "status": 0,
+          "rewards": [],
+          "joined_count": 1,
+          "max_count": 10,
+          "remain_quota": 9
+        },
+        "prizes": 1,
+        "status": {
+          "status": 0,
+          "prize_id": null
+        }
+      }
+    }
+  ]
+}

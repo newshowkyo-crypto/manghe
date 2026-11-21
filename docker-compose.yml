@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DB_PATH=/app/data/v6max.db
+      - JWT_SECRET=${JWT_SECRET}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+  h5:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./src/h5/dist:/usr/share/nginx/html
+    depends_on:
+      - api

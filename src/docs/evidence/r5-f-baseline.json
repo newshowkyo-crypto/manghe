@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-11-08T07:10:56.783Z",
+  "h5": {
+    "pages": 67,
+    "files": 335,
+    "dom": 67,
+    "net": 67,
+    "shot": 67,
+    "viewport": 67,
+    "tokens": 67
+  },
+  "admin": {
+    "files": 9
+  },
+  "chunks": {
+    "files": 126
+  }
+}

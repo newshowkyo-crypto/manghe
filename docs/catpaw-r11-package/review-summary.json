@@ -1,0 +1,10 @@
+{
+  "overall": "FAIL",
+  "original_upper_tasks": 49,
+  "submitted_local_self_test_pass": 45,
+  "directly_rejected_parent_items": 5,
+  "other_local_items_not_fully_independently_confirmed": 40,
+  "external_groups": 3,
+  "review_executed": 1,
+  "note": "5是本轮列出的直接反例父项，不是全部未完成项或新增漏洞数；40待完整确认不代表全部功能不存在"
+}

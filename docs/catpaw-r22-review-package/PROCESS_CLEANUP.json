@@ -1,0 +1,30 @@
+{
+  "run_id": "codex-r22-20261111T032415Z",
+  "restored_pointer": {
+    "package_dir": "docs/catpaw-r15-package",
+    "task_source": "docs/catpaw-r15-package/TASKS.json",
+    "condition_source": "docs/catpaw-r15-package/CONDITIONS.json",
+    "enforce_fresh_test_run": true
+  },
+  "owned_api": {
+    "pid": 26328,
+    "stopped": true,
+    "unknownProcessesTouched": false
+  },
+  "audit_ports_free": [
+    4250,
+    6323,
+    6324
+  ],
+  "listeners_after": [],
+  "source_hash_unchanged": true,
+  "original_live_ledger_locks_unchanged": {
+    "TASKS.json": true,
+    "CONDITIONS.json": true,
+    "AUDIT_CLOSURES.json": true,
+    "TASK_BASELINE_LOCK.json": true,
+    "PACKAGE_BASELINE.json": true
+  },
+  "unknown_processes_stopped": false,
+  "audit_run_frozen": true
+}

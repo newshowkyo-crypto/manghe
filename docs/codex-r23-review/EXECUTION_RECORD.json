@@ -1,0 +1,29 @@
+{
+  "run_id": "codex-r23-20261111T045628Z",
+  "cwd": "E:\\逆向\\1",
+  "commands": [
+    {
+      "command": "scripts/codex-r23-setup.py",
+      "exit_code": 0
+    },
+    {
+      "command": "node src/api/migrate-v2.js --execute",
+      "DB_PATH": "E:\\逆向\\1\\docs\\evidence\\codex-r23-20261111T045628Z\\runtime.db",
+      "exit_code": 0,
+      "scope": "Owned new runtime only"
+    },
+    {
+      "command": "node scripts/codex-r23-payment.cjs",
+      "exit_code": 1,
+      "passed": 9,
+      "failed": 2
+    },
+    {
+      "command": "python scripts/codex-r23-migration.py",
+      "exit_code": 1,
+      "passed": 1,
+      "failed": 3,
+      "scope": "Separate new synthetic migration fixture"
+    }
+  ]
+}

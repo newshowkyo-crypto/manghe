@@ -1,0 +1,35 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFA933"/>
+      <stop offset="100%" style="stop-color:#FF7A45"/>
+    </linearGradient>
+    <linearGradient id="text" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#FFF5E6"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- 圆角背景 -->
+  <rect width="512" height="512" rx="102.4" fill="url(#bg)"/>
+  
+  <!-- 装饰圆 -->
+  <circle cx="384" cy="128" r="76.8" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="128" cy="384" r="51.2" fill="rgba(255,255,255,0.15)"/>
+  
+  <!-- V6MAX 文字 -->
+  <text x="50%" y="50%" 
+        font-family="Arial, sans-serif" 
+        font-size="204.8" 
+        font-weight="bold" 
+        fill="url(#text)" 
+        text-anchor="middle" 
+        dominant-baseline="central">
+    V6
+  </text>
+  
+  <!-- 底部装饰线 -->
+  <rect x="153.6" y="348.16" 
+        width="204.8" height="10.24" 
+        rx="5.12" fill="rgba(255,255,255,0.5)"/>
+</svg>

@@ -1,0 +1,132 @@
+{
+  "run_id": "codex-r16-20261110T041534Z",
+  "scope": "Local independent synthetic HTTP and service checks; not full 49-parent acceptance",
+  "passed": 3,
+  "failed": 4,
+  "checks": [
+    {
+      "id": "yfs-no-parameter-bypass",
+      "status": "FAIL",
+      "actual": {
+        "name": "Locked yfs batch does not prevent another actor order purchase",
+        "lockCode": 200,
+        "purchaseCode": 200,
+        "walletDebited": 2580,
+        "box": 115
+      }
+    },
+    {
+      "id": "yfs-changed-batch-idempotency",
+      "status": "FAIL",
+      "actual": {
+        "name": "same yfs request ID changed box-number parameter",
+        "first": 200,
+        "changed": 200,
+        "sameOrder": true
+      }
+    },
+    {
+      "id": "tower-configured-maximum",
+      "status": "FAIL",
+      "actual": {
+        "configuredMax": 2,
+        "first": 2,
+        "second": 3
+      }
+    },
+    {
+      "id": "tower-second-box-progress",
+      "status": "PASS",
+      "actual": {
+        "box_id": 119,
+        "from_level": 1,
+        "to_level": 2,
+        "result": "up",
+        "consecutive_up": 1,
+        "consecutive_down": 0,
+        "drop_safety_triggered": 0,
+        "hidden_prize_triggered": 1,
+        "reward_type": "integral",
+        "reward_id": 1,
+        "reward_qty": 50,
+        "consecutive_bonus_triggered": true,
+        "rewards": [],
+        "best_level": 2,
+        "challenge_count": 1
+      }
+    },
+    {
+      "id": "pool-negative-count-rejected",
+      "status": "PASS",
+      "actual": {
+        "rejected": true,
+        "code": 400
+      }
+    },
+    {
+      "id": "pool-no-candidates-atomic-rejection",
+      "status": "FAIL",
+      "actual": {
+        "note": "Candidate stock was exhausted by the preceding tower award; participation was nevertheless committed with status=0. No deferred settlement worker was exercised.",
+        "joined": {
+          "pool_id": 26,
+          "participant_id": 3,
+          "num": 1,
+          "status": 0,
+          "rewards": [],
+          "joined_count": 1,
+          "max_count": 10,
+          "remain_quota": 9
+        },
+        "prizes": 1,
+        "status": {
+          "status": 0,
+          "prize_id": null
+        }
+      }
+    },
+    {
+      "id": "pool-stocked-settlement-positive",
+      "status": "PASS",
+      "actual": {
+        "joined": {
+          "pool_id": 27,
+          "participant_id": 4,
+          "num": 2,
+          "status": 1,
+          "rewards": [
+            {
+              "goods_id": 1206,
+              "goods_name": "Codex stocked control",
+              "prize_record_id": 6869
+            },
+            {
+              "goods_id": 1206,
+              "goods_name": "Codex stocked control",
+              "prize_record_id": 6870
+            }
+          ],
+          "joined_count": 2,
+          "max_count": 10,
+          "remain_quota": 8
+        },
+        "prizeDelta": 2,
+        "stock": 8
+      }
+    }
+  ],
+  "excluded_observations": [
+    {
+      "source": "independent-http-counterexamples.json results[3]",
+      "reason": "Legacy order/create tower probe is not the current PtDetails path. Current component calls common/tower_challenge; do not claim current UI hits 501."
+    },
+    {
+      "source": "independent-service-counterexamples.json results[2].name",
+      "reason": "Inherited hypothesis label is obsolete. Actual second-box challenge succeeded; composite key correction is retained."
+    },
+    {
+      "source": "independent-service-counterexamples.json results[1]",
+      "reason": "Integral reward metadata observation requires original enum/contract review; not counted as a separately confirmed regression here."
+    }
+  ]
+}

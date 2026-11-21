@@ -1,0 +1,31 @@
+{
+  "scope": "documentation and sanitized local result evidence; no databases or credentials",
+  "files": {
+    "ADMIN_93.md": "a5aed80f943e4c687e8bb391022a3b54d836eaacba777532fa1bb62911c7be7c",
+    "AUDIT_R8.md": "7284e227ab3fc159f53f71786e380ab2dde2b9658633ec88a4070819743f6a48",
+    "BASE_CONSTRAINTS.md": "27b185047e9ba9cf6f281c3c69445ac437fe98405836ed9970914e6097ab771b",
+    "BASE_EXECUTION_GUIDE_R7.md": "651c07c61a8cad7e0fa19cf81ffc9221672b376f2883b31b1b59e59f84f68669",
+    "CHECKPOINT.md": "9bbf8a169b34d201ab830441797ffea51d6e905d8c68e6d4651edf6efd8ebbb3",
+    "cleanup.json": "6af501a303c5e3d39b832982ea0e6623190e9341e8d741e2f66781da89cefb07",
+    "CONSTRAINTS.md": "ccd6bf2b3c0b805d365d4c312ae471b23f95e2d6d1c5abdae16ad3a3350b13a2",
+    "draw-contract-results.json": "c51a4d2a110210c4a8fd165b6d8a72c8de24c65c06616a4e001ba3d020f1824a",
+    "GAMEPLAY_10.md": "155aa88524ac3493f3fab530ab5e8c269113616aaa7b5334918a3cd4f3517c01",
+    "GUIDE.md": "0ed5ee612004570a532bfd39a5ca1db5abb6cdfc1873facdd8edc482320f2e44",
+    "H5_67.md": "c2012b905048de472d9efe4b92792fbc7ec2e1095c416288f949212310983f4b",
+    "LOCAL_SCOPE.md": "cbab9bf1e604f4b5a9d364ec19665b0b032d623c9bd45b131bfbcaa7af6ed37b",
+    "LOOP.txt": "0ca32466c0ebae3ce38124f836810f22427a937c3f2359bc1edf82290ab6ef9e",
+    "ORIGINAL_FULL_SCOPE.md": "4b013f482a4603368e943cbc7f35d10c2265c0408462c6859940bae06725b5ff",
+    "pagination-results.json": "244f09a9d50fd93e03e48e40850e6e3e4b47981cfc7e2096a7cdee4c0f8e8cf6",
+    "README.md": "223f7c268632479df12b78ab5f6e2ba22df58560fedffde3a9debb375dbe7d8e",
+    "review-counts.json": "9ee27e1d6dee90c8b448bae6a41e9bbf4781d1a01b10b3d68509751a784ea9dd",
+    "runtime-first-results.json": "2a23105fb0cb5c4bfa1ce6cfe0125dc2542908019fcc349167b097bebce48e6b",
+    "runtime-results.json": "08e3dc188ddc04b6e716c9261830596b8f98dbb6da03e4a1ef9c815eb5004e6b",
+    "SELF_STATUS_SUMMARY.json": "b44d49cb73baf0cac71ce95beb11214e106b7677d905d5740f03cb1b186f7697",
+    "task-language-results.json": "05fdd1b2827a4e6dbd40c4241d7034cf74c1d21dcd6a9bd9327f52c4019c44c8",
+    "TASKS.json": "74d033db9c429179bdab49e53e1d9fac2c120703a6a83be3329591af9b5fb6d8",
+    "TASK_BASELINE_LOCK.json": "86910da4c4b0be871e36575b41465fc2e6a64bff7e2303a6bcec1d34f416e772",
+    "TASK_MATRIX.md": "bf7be3b670c8556ee467f4590edd22adb5f3f7ce6982f30634eff2be841108a3",
+    "validate_tasks.py": "1973d389374eef58fdcb4f06734275c8dd5a753de41a871f2625da5eaa45b63f",
+    "VERIFIED_SUBCASES.json": "1a21dc2461cda01d8c7724e78055d23e0769c95cb59695fcafd47d92eba79bc2"
+  }
+}

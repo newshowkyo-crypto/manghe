@@ -1,0 +1,15 @@
+{
+  "scope": "local rule parser unit check only; no service or account access",
+  "expected": "member read only; goods update only",
+  "parsed": {
+    "tables": [
+      "member",
+      "goods"
+    ],
+    "operations": [
+      "list",
+      "update"
+    ]
+  },
+  "losesTableOperationPairing": true
+}

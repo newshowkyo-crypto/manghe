@@ -1,0 +1,16 @@
+{
+  "run_id": "codex-r17-20261110T063233Z",
+  "source": "E:\\逆向\\1\\docs\\evidence\\r15-20261110T050130Z-e47cca\\runtime.db",
+  "source_sha256_before": "88499295bdca0cd0d8acd8d94f106783699b6f7ccaf59f836693485a62907e3c",
+  "source_sha256_after_backup": "88499295bdca0cd0d8acd8d94f106783699b6f7ccaf59f836693485a62907e3c",
+  "destination": "E:\\逆向\\1\\docs\\evidence\\codex-r17-20261110T063233Z\\runtime.db",
+  "destination_sha256_initial": "f5fdd343869e17d69ede0f18b6ce91ba64128edafbac3ec6c464914c53e30f89",
+  "consistent_backup": true,
+  "profile": "codex_r17",
+  "ports": {
+    "api": 3850,
+    "h5": 5923,
+    "admin": 5924
+  },
+  "integrity": "ok"
+}

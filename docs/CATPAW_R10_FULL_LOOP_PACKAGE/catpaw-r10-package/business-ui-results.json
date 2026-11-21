@@ -1,0 +1,290 @@
+[
+  {
+    "test": "independent bcrypt fixture normal login",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "BOX92 ten normal API draws",
+    "successful": 10,
+    "drawCodes": [
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      },
+      {
+        "create": 200,
+        "draw": 200
+      }
+    ],
+    "balanceDelta": 129000,
+    "lastPrizeId": 3154
+  },
+  {
+    "test": "normal redraw of versioned prize",
+    "code": 200,
+    "message": "重抽成功",
+    "before": {
+      "goods_id": 891,
+      "odds_id": 522,
+      "version_id": 49,
+      "redraw_count": 0
+    },
+    "after": {
+      "goods_id": 892,
+      "odds_id": 520,
+      "version_id": 49,
+      "redraw_count": 1
+    }
+  },
+  {
+    "test": "bounded normal redraw retry",
+    "attempt": 1,
+    "code": 400,
+    "state": {
+      "goods_id": 892,
+      "odds_id": 520,
+      "version_id": 49,
+      "redraw_count": 1
+    }
+  },
+  {
+    "test": "bounded normal redraw retry",
+    "attempt": 2,
+    "code": 400,
+    "state": {
+      "goods_id": 892,
+      "odds_id": 520,
+      "version_id": 49,
+      "redraw_count": 1
+    }
+  },
+  {
+    "test": "bounded normal redraw retry",
+    "attempt": 3,
+    "code": 400,
+    "state": {
+      "goods_id": 892,
+      "odds_id": 520,
+      "version_id": 49,
+      "redraw_count": 1
+    }
+  },
+  {
+    "test": "bounded normal redraw retry",
+    "attempt": 4,
+    "code": 400,
+    "state": {
+      "goods_id": 892,
+      "odds_id": 520,
+      "version_id": 49,
+      "redraw_count": 1
+    }
+  },
+  {
+    "test": "bounded normal redraw retry",
+    "attempt": 5,
+    "code": 400,
+    "state": {
+      "goods_id": 892,
+      "odds_id": 520,
+      "version_id": 49,
+      "redraw_count": 1
+    }
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r8_admin",
+    "loginCode": 200,
+    "listHttp": 403,
+    "listCode": 403
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r8_operator",
+    "loginCode": 200,
+    "listHttp": 200,
+    "listCode": 0
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r8_finance",
+    "loginCode": 200,
+    "listHttp": 403,
+    "listCode": 403
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r8_auditor",
+    "loginCode": 200,
+    "listHttp": 403,
+    "listCode": 403
+  },
+  {
+    "test": "same session after group change",
+    "http": 403,
+    "code": 403
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/config/tower",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/ranking/tower",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/ranking/index",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/common/get_present_list",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/config/welfare_pool",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/common/get_sys_bank",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/common/get_goods_list",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "production debug routes",
+    "http": 404,
+    "code": 404
+  },
+  {
+    "test": "prepare one owned safe prize via normal API",
+    "id": 3154,
+    "code": 200
+  },
+  {
+    "test": "browser login HTTP result",
+    "http": 200,
+    "code": 200,
+    "message": "登录成功"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser real login form",
+    "route": "/",
+    "inputs": [],
+    "body": "普通盲盒\n一番赏\n对对碰\n领主赏\n福袋\n擂台赏\n爬塔\n排行榜\n抽中啦\n热门\n全部\nCRUD����ä��\n¥9.90\n高达5元\n¥5.00\nPS5无限\n¥9.90\n【Lolita】是洛丽塔，它来了\n¥16.90\n可乐盲盒(测试)\n¥30.00\n获取所属盲盒标题失败\n¥0.00\n获取所属盲盒标题失败\n¥0.00\n获取所属盲盒标题失败\n¥0.00\n【测试】擂台\n¥1.00\n第二层\n¥1.00\n首页\n商城\n福利房\n仓库\n我的\n登录成功"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser warehouse initial",
+    "text": "仓库\n在库\n已兑换\n已发货\n保险柜\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独角兽\n普通\n价值 ¥40.00\n在库\n兑换积分\n发货\n放入保险柜\n转赠\nSD独角兽\n普",
+    "rpx": false,
+    "font": "13px",
+    "fsBase": "14px"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser safe tab",
+    "text": "仓库\n在库\n已兑换\n已发货\n保险柜\nAuditSafe-3154\n在保险柜中\n移出保险柜\n首页\n商城\n福利房\n仓库\n我的"
+  },
+  {
+    "test": "browser console error",
+    "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "test": "browser remove from safe box",
+    "prizeId": 3154,
+    "beforeVisible": 1,
+    "afterVisible": 0,
+    "inSafeBoxDb": 0,
+    "removedIdStillVisible": 1
+  },
+  {
+    "test": "runtime identity",
+    "port": 55615,
+    "pid": 67204,
+    "db": "E:\\逆向\\1\\docs\\audit-evidence-r10-20261109\\runtime.db",
+    "scope": "own copied fixture only; credentials never logged"
+  }
+]

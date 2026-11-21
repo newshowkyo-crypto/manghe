@@ -1,0 +1,42 @@
+{
+  "v01_total": 201,
+  "v01_passed": 201,
+  "passed_non_success_codes": 16,
+  "examples": [
+    {
+      "name": "H5-003 home/codeBonus 功能API",
+      "status": "PASS",
+      "detail": "code=404"
+    },
+    {
+      "name": "H5-011 home/openBox 功能API",
+      "status": "PASS",
+      "detail": "code=404"
+    },
+    {
+      "name": "H5-020 home/welfarePool/welfarePoolDetail 功能API",
+      "status": "PASS",
+      "detail": "code=404"
+    },
+    {
+      "name": "H5-023 login 功能API",
+      "status": "PASS",
+      "detail": "code=404"
+    },
+    {
+      "name": "H5-024 my/address/form 功能API",
+      "status": "PASS",
+      "detail": "code=404"
+    },
+    {
+      "name": "H5-029 my/complaint/detail 功能API",
+      "status": "PASS",
+      "detail": "code=404"
+    },
+    {
+      "name": "H5-032 my/complaint/submit 功能API",
+      "status": "PASS",
+      "detail": "code=404"
+    }
+  ]
+}

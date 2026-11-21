@@ -1,0 +1,494 @@
+{
+  "S00-C01": {
+    "parent": "S00",
+    "scope": "LOCAL"
+  },
+  "S00-C02": {
+    "parent": "S00",
+    "scope": "LOCAL"
+  },
+  "S01-C01": {
+    "parent": "S01",
+    "scope": "LOCAL"
+  },
+  "S01-C02": {
+    "parent": "S01",
+    "scope": "LOCAL"
+  },
+  "S01-C03": {
+    "parent": "S01",
+    "scope": "LOCAL"
+  },
+  "S02-C01": {
+    "parent": "S02",
+    "scope": "LOCAL"
+  },
+  "S02-C02": {
+    "parent": "S02",
+    "scope": "LOCAL"
+  },
+  "S02-C03": {
+    "parent": "S02",
+    "scope": "LOCAL"
+  },
+  "R6-P1-05-C01": {
+    "parent": "R6-P1-05",
+    "scope": "LOCAL"
+  },
+  "R6-P1-05-C02": {
+    "parent": "R6-P1-05",
+    "scope": "LOCAL"
+  },
+  "R6-P1-05-C03": {
+    "parent": "R6-P1-05",
+    "scope": "LOCAL"
+  },
+  "R6-P1-05-C04": {
+    "parent": "R6-P1-05",
+    "scope": "LOCAL"
+  },
+  "R6-P0-01-C01": {
+    "parent": "R6-P0-01",
+    "scope": "LOCAL"
+  },
+  "R6-P0-01-C02": {
+    "parent": "R6-P0-01",
+    "scope": "LOCAL"
+  },
+  "R6-P0-01-C03": {
+    "parent": "R6-P0-01",
+    "scope": "LOCAL"
+  },
+  "R6-P1-06-C01": {
+    "parent": "R6-P1-06",
+    "scope": "LOCAL"
+  },
+  "R6-P1-06-C02": {
+    "parent": "R6-P1-06",
+    "scope": "LOCAL"
+  },
+  "R6-P1-06-C03": {
+    "parent": "R6-P1-06",
+    "scope": "LOCAL"
+  },
+  "R6-P2-03-C01": {
+    "parent": "R6-P2-03",
+    "scope": "LOCAL"
+  },
+  "R6-P2-03-C02": {
+    "parent": "R6-P2-03",
+    "scope": "LOCAL"
+  },
+  "R6-P2-03-C03": {
+    "parent": "R6-P2-03",
+    "scope": "LOCAL"
+  },
+  "R6-P1-01-C01": {
+    "parent": "R6-P1-01",
+    "scope": "LOCAL"
+  },
+  "R6-P1-01-C02": {
+    "parent": "R6-P1-01",
+    "scope": "LOCAL"
+  },
+  "R6-P1-01-C03": {
+    "parent": "R6-P1-01",
+    "scope": "LOCAL"
+  },
+  "R6-P1-02-C01": {
+    "parent": "R6-P1-02",
+    "scope": "LOCAL"
+  },
+  "R6-P1-02-C02": {
+    "parent": "R6-P1-02",
+    "scope": "LOCAL"
+  },
+  "R6-P1-02-C03": {
+    "parent": "R6-P1-02",
+    "scope": "LOCAL"
+  },
+  "B01-C01": {
+    "parent": "B01",
+    "scope": "LOCAL"
+  },
+  "B01-C02": {
+    "parent": "B01",
+    "scope": "LOCAL"
+  },
+  "B01-C03": {
+    "parent": "B01",
+    "scope": "LOCAL"
+  },
+  "B01-C04": {
+    "parent": "B01",
+    "scope": "LOCAL"
+  },
+  "B01-C05": {
+    "parent": "B01",
+    "scope": "LOCAL"
+  },
+  "B02-C01": {
+    "parent": "B02",
+    "scope": "LOCAL"
+  },
+  "B02-C02": {
+    "parent": "B02",
+    "scope": "LOCAL"
+  },
+  "B02-C03": {
+    "parent": "B02",
+    "scope": "LOCAL"
+  },
+  "B03-C01": {
+    "parent": "B03",
+    "scope": "LOCAL"
+  },
+  "B03-C02": {
+    "parent": "B03",
+    "scope": "LOCAL"
+  },
+  "B03-C03": {
+    "parent": "B03",
+    "scope": "LOCAL"
+  },
+  "B04-C01": {
+    "parent": "B04",
+    "scope": "LOCAL"
+  },
+  "B04-C02": {
+    "parent": "B04",
+    "scope": "LOCAL"
+  },
+  "B04-C03": {
+    "parent": "B04",
+    "scope": "LOCAL"
+  },
+  "B05-C01": {
+    "parent": "B05",
+    "scope": "LOCAL"
+  },
+  "B05-C02": {
+    "parent": "B05",
+    "scope": "LOCAL"
+  },
+  "B05-C03": {
+    "parent": "B05",
+    "scope": "LOCAL"
+  },
+  "B05-C04": {
+    "parent": "B05",
+    "scope": "LOCAL"
+  },
+  "B05-C05": {
+    "parent": "B05",
+    "scope": "LOCAL"
+  },
+  "B06-C01": {
+    "parent": "B06",
+    "scope": "LOCAL"
+  },
+  "B06-C02": {
+    "parent": "B06",
+    "scope": "LOCAL"
+  },
+  "B06-C03": {
+    "parent": "B06",
+    "scope": "LOCAL"
+  },
+  "D01-C01": {
+    "parent": "D01",
+    "scope": "LOCAL"
+  },
+  "D01-C02": {
+    "parent": "D01",
+    "scope": "LOCAL"
+  },
+  "D01-C03": {
+    "parent": "D01",
+    "scope": "LOCAL"
+  },
+  "D02-C01": {
+    "parent": "D02",
+    "scope": "LOCAL"
+  },
+  "D02-C02": {
+    "parent": "D02",
+    "scope": "LOCAL"
+  },
+  "D02-C03": {
+    "parent": "D02",
+    "scope": "LOCAL"
+  },
+  "R6-P1-03-C01": {
+    "parent": "R6-P1-03",
+    "scope": "LOCAL"
+  },
+  "R6-P1-03-C02": {
+    "parent": "R6-P1-03",
+    "scope": "LOCAL"
+  },
+  "R6-P1-03-C03": {
+    "parent": "R6-P1-03",
+    "scope": "LOCAL"
+  },
+  "C01-C01": {
+    "parent": "C01",
+    "scope": "LOCAL"
+  },
+  "C01-C02": {
+    "parent": "C01",
+    "scope": "LOCAL"
+  },
+  "C02-C01": {
+    "parent": "C02",
+    "scope": "LOCAL"
+  },
+  "C02-C02": {
+    "parent": "C02",
+    "scope": "LOCAL"
+  },
+  "C03-C01": {
+    "parent": "C03",
+    "scope": "LOCAL"
+  },
+  "C03-C02": {
+    "parent": "C03",
+    "scope": "LOCAL"
+  },
+  "R6-P1-07-C01": {
+    "parent": "R6-P1-07",
+    "scope": "LOCAL"
+  },
+  "R6-P1-07-C02": {
+    "parent": "R6-P1-07",
+    "scope": "LOCAL"
+  },
+  "R6-P1-07-C03": {
+    "parent": "R6-P1-07",
+    "scope": "LOCAL"
+  },
+  "A01-C01": {
+    "parent": "A01",
+    "scope": "LOCAL"
+  },
+  "A01-C02": {
+    "parent": "A01",
+    "scope": "LOCAL"
+  },
+  "A01-C03": {
+    "parent": "A01",
+    "scope": "LOCAL"
+  },
+  "A02-C01": {
+    "parent": "A02",
+    "scope": "LOCAL"
+  },
+  "A02-C02": {
+    "parent": "A02",
+    "scope": "LOCAL"
+  },
+  "A02-C03": {
+    "parent": "A02",
+    "scope": "LOCAL"
+  },
+  "R6-P1-04-C01": {
+    "parent": "R6-P1-04",
+    "scope": "LOCAL"
+  },
+  "R6-P1-04-C02": {
+    "parent": "R6-P1-04",
+    "scope": "LOCAL"
+  },
+  "R6-P2-02-C01": {
+    "parent": "R6-P2-02",
+    "scope": "LOCAL"
+  },
+  "R6-P2-02-C02": {
+    "parent": "R6-P2-02",
+    "scope": "LOCAL"
+  },
+  "V01-C01": {
+    "parent": "V01",
+    "scope": "LOCAL"
+  },
+  "V01-C02": {
+    "parent": "V01",
+    "scope": "LOCAL"
+  },
+  "V01-C03": {
+    "parent": "V01",
+    "scope": "LOCAL"
+  },
+  "V02-C01": {
+    "parent": "V02",
+    "scope": "LOCAL"
+  },
+  "V02-C02": {
+    "parent": "V02",
+    "scope": "LOCAL"
+  },
+  "V03-C01": {
+    "parent": "V03",
+    "scope": "LOCAL"
+  },
+  "V03-C02": {
+    "parent": "V03",
+    "scope": "LOCAL"
+  },
+  "R6-P2-01-C01": {
+    "parent": "R6-P2-01",
+    "scope": "LOCAL"
+  },
+  "R6-P2-01-C02": {
+    "parent": "R6-P2-01",
+    "scope": "LOCAL"
+  },
+  "L01-C01": {
+    "parent": "L01",
+    "scope": "LOCAL"
+  },
+  "L01-C02": {
+    "parent": "L01",
+    "scope": "LOCAL"
+  },
+  "L02-C01": {
+    "parent": "L02",
+    "scope": "LOCAL"
+  },
+  "L02-C02": {
+    "parent": "L02",
+    "scope": "LOCAL"
+  },
+  "L03-C01": {
+    "parent": "L03",
+    "scope": "LOCAL"
+  },
+  "L03-C02": {
+    "parent": "L03",
+    "scope": "LOCAL"
+  },
+  "L04-C01": {
+    "parent": "L04",
+    "scope": "LOCAL"
+  },
+  "L04-C02": {
+    "parent": "L04",
+    "scope": "LOCAL"
+  },
+  "Q01-C01": {
+    "parent": "Q01",
+    "scope": "LOCAL"
+  },
+  "Q01-C02": {
+    "parent": "Q01",
+    "scope": "LOCAL"
+  },
+  "Q02-C01": {
+    "parent": "Q02",
+    "scope": "LOCAL"
+  },
+  "Q02-C02": {
+    "parent": "Q02",
+    "scope": "LOCAL"
+  },
+  "Q03-C01": {
+    "parent": "Q03",
+    "scope": "LOCAL"
+  },
+  "Q03-C02": {
+    "parent": "Q03",
+    "scope": "LOCAL"
+  },
+  "Q03-C03": {
+    "parent": "Q03",
+    "scope": "LOCAL"
+  },
+  "E01-C01": {
+    "parent": "E01",
+    "scope": "LOCAL"
+  },
+  "E01-C02": {
+    "parent": "E01",
+    "scope": "LOCAL"
+  },
+  "E01-C03": {
+    "parent": "E01",
+    "scope": "LOCAL"
+  },
+  "E02-C01": {
+    "parent": "E02",
+    "scope": "LOCAL"
+  },
+  "E02-C02": {
+    "parent": "E02",
+    "scope": "LOCAL"
+  },
+  "E03-C01": {
+    "parent": "E03",
+    "scope": "LOCAL"
+  },
+  "E03-C02": {
+    "parent": "E03",
+    "scope": "LOCAL"
+  },
+  "E04-C01": {
+    "parent": "E04",
+    "scope": "LOCAL"
+  },
+  "E04-C02": {
+    "parent": "E04",
+    "scope": "LOCAL"
+  },
+  "E05-C01": {
+    "parent": "E05",
+    "scope": "LOCAL"
+  },
+  "E05-C02": {
+    "parent": "E05",
+    "scope": "LOCAL"
+  },
+  "J01-C01": {
+    "parent": "J01",
+    "scope": "LOCAL"
+  },
+  "J01-C02": {
+    "parent": "J01",
+    "scope": "LOCAL"
+  },
+  "J02-C01": {
+    "parent": "J02",
+    "scope": "LOCAL"
+  },
+  "J02-C02": {
+    "parent": "J02",
+    "scope": "LOCAL"
+  },
+  "J03-C01": {
+    "parent": "J03",
+    "scope": "LOCAL"
+  },
+  "J03-C02": {
+    "parent": "J03",
+    "scope": "LOCAL"
+  },
+  "J03-C03": {
+    "parent": "J03",
+    "scope": "LOCAL"
+  },
+  "J04-C01": {
+    "parent": "J04",
+    "scope": "INDEPENDENT"
+  },
+  "X01-C01": {
+    "parent": "X01",
+    "scope": "EXTERNAL"
+  },
+  "X02-C01": {
+    "parent": "X02",
+    "scope": "EXTERNAL"
+  },
+  "X03-C01": {
+    "parent": "X03",
+    "scope": "EXTERNAL"
+  }
+}

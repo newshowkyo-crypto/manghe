@@ -1,0 +1,576 @@
+{
+  "note": "原31项返修验收全部保留，新增14项最新反例验收；UNRECONCILED是待核覆盖状态，不是把已实现功能清零。",
+  "issues": [
+    {
+      "id": "R19-01",
+      "category": "提货功能",
+      "parents": [
+        "V01",
+        "V02",
+        "S02"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "PICK-01",
+          "condition": "真实合成会员拥有至少101条可提奖品，第1/21/101条均按本人prize_id加载，不只查第一页20条；越权/缺失/失效明确拒绝。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PICK-02",
+          "condition": "首屏及后页从仓库选择→地址→提货→实际已注册仓库页→列表状态更新，刷新/返回保留正确结果，无空白路由。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PICK-03",
+          "condition": "本人/他人地址和奖品、保险柜/已转赠/已申请/已发货互斥；有效双主体跨进程竞争、同号重放/变参、故障回滚。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PICK-04",
+          "condition": "原适用运费/币种/取消/发货/收货完整履约，资金/库存/状态/流水一致；不能借本次两处修复跳过原履约条件。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R19-02",
+      "category": "玩法全条件及配置兼容",
+      "parents": [
+        "B01",
+        "R6-P1-02"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "GAME-01",
+          "condition": "goods奖品数量1/3、有限不足/无限-1、非法数量/缺奖品、顶层不重复发、幂等/有效竞争/故障/重启，保留已通过3件守恒。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "GAME-02",
+          "condition": "盘点所有本地存量及管理端允许的reward_type与含义；旧consecutive_up_bonus明确迁移/兼容，或在任何进度/资产写入前拒绝，不静默成功发0。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "GAME-03",
+          "condition": "GAMEPLAY_10原10行各有来源/资格费用次数保底/候选版本/状态/结算奖励库存流水/退出失败证据；福利房与福利池分别验，不互代。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "GAME-04",
+          "condition": "各玩法原客户端路径/参数/方法/响应与实际页面相连，正常/无资格/空候选/重试/有效竞争/回滚和必要真实浏览器。未知来源规则保留未验证并继续能确认项，不编造。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R19-03",
+      "category": "PWA安装更新与离线",
+      "parents": [
+        "E03"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "PWA-01",
+          "condition": "修产品导航fallback，在线首访/二次导航/深链/刷新返回真正应用壳；不得把所有导航送offline.html。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PWA-02",
+          "condition": "Service Worker/注册脚本真实提供且正确MIME，不能404/禁用或仅测试环境屏蔽SW后签PWA通过。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PWA-03",
+          "condition": "安装/版本更新激活与缓存淘汰/离线壳/断网恢复/失败重试实际浏览器证据。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PWA-04",
+          "condition": "私人API/钱包/订单/用户图片缓存边界、切账号/退出/清理、在线与离线隔离实际验证，不只扫描配置。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R19-04",
+      "category": "67/93业务动作、角色与视觉UX",
+      "parents": [
+        "V01",
+        "V02",
+        "V03",
+        "R6-P1-07",
+        "R6-P1-04",
+        "R6-P2-02",
+        "A01",
+        "A02"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "UI-01",
+          "condition": "H5_67全部原行，真实路由/别名/参数/实体/状态/API/正常空加载失败提交失效/网络和DB结果与截图；内容长度和返回码不是验收。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "UI-02",
+          "condition": "ADMIN_93全部原行按字段过滤排序分页/允许动作/专用业务工作流/实际DB与审计验证，不拿通用CRUD代所有动作。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "UI-03",
+          "condition": "四个新角色独立正常登录，分别验证真实资源/动作允许和拒绝、越权和字段范围及无副作用，不能仅查四份权限定义/页面是否有字。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "UI-04",
+          "condition": "实际记录并断言finalUrl/页面实体，不把登录页、错误页、空壳当目标页；修脚本结果对象字段映射与真实网络/DB断言。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "UI-05",
+          "condition": "有本地原证据时同实体状态/viewport/DPR/字体/locale做DOM样式/差图和金额测量；缺原图逐项限制，不造像素率。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "UI-06",
+          "condition": "360/390/430及1280/1440、焦点键盘label触控目标安全区长文案、重复提交/失效/错误恢复、暗色/动画/reduced-motion全部适用原条件。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R19-05",
+      "category": "九语三层语义与RTL",
+      "parents": [
+        "E01",
+        "L01",
+        "L02"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "I18N-01",
+          "condition": "递归统计全部叶键（不是124顶层命名空间），九语键/变量/复数/缺失/冗余逐项。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "I18N-02",
+          "condition": "长英文同文候选逐键品牌/代码例外有理由，待译/误译语义审校闭环，不能候选已分类record(true)。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "I18N-03",
+          "condition": "九语H5与Admin UI、业务字段、服务端错误和金额日期格式三层真实链，切换持久化/请求locale/长文案。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "I18N-04",
+          "condition": "阿语真实导航图标表格弹窗/数字金额双向混排与焦点布局，不能dir属性/rtl键>=0签过。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R19-06",
+      "category": "真实性能",
+      "parents": [
+        "Q03"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "PERF-01",
+          "condition": "同机器/代码fixture/浏览器viewport/DPR/网络/缓存冷热前后基线，保留原始样本及方法，不杜撰旧基线。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PERF-02",
+          "condition": "真实PerformanceObserver/web-vitals LCP；真实交互INP；有效CLS观察窗口；最大资源responseEnd不是LCP，null不是PASS。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PERF-03",
+          "condition": "请求数/全部传输与构建体积含图片、API成功样本P95/错误率/并发/实际服务PID资源，保护失败样本和最小有效样本门槛。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "PERF-04",
+          "condition": "原阈值逐条真实比较；环境无法测量则该原条件未验证，修测法或保留限制，不替代指标、不N/A冒通过。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R19-07",
+      "category": "恢复演练和全范围台账收口",
+      "parents": [
+        "J02",
+        "J03",
+        "S00",
+        "S02"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "REL-01",
+          "condition": "只新一致性库/完整空闲profile/实际run PID DB端口；自有停止必须核进程身份和启动实例，不只靠端口、PID文件或可复用命令行hash。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "REL-02",
+          "condition": "一致性备份恢复到全新目标；实际从恢复目标启动API/H5/Admin，核真实DB身份、同源API/媒体/JS/CSS和服务模式。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "REL-03",
+          "condition": "恢复前后订单/钱包/冻结/库存/奖品/流水/幂等/outbox一致；恢复目标同号重放不重复扣发、变参拒绝、不同号正常；存储失败/迁移回滚与重启。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "REL-04",
+          "condition": "原49父项/123条件/33TODO/67/93/10/12公开比较全部逐条件核已有实现与证据；未测/部分不签父项，不把7组当全范围替代。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "REL-05",
+          "condition": "动态统一自验/独立/外部口径、准确CHECKPOINT、唯一FINAL/五专项/证据索引/差异/清理；X01原会话X02素材X03供应商，J04独立。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R24-P0-01",
+      "category": "资金与幂等记录原子性",
+      "parents": [
+        "B05",
+        "A01",
+        "A02"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "FUNDS-01",
+          "condition": "批补在funds_idempotency插入故障时，余额/流水/幂等及适用审计全部回滚或事务内保留可恢复一致状态；不能先RELEASE资金后另起事务记幂等。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "FUNDS-02",
+          "condition": "解除故障后同号原参恢复总共只加一次，保留不可变原结果；重启后重放仍只一次。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "FUNDS-03",
+          "condition": "两API进程同号同参竞争只产生一笔，所有调用有明确稳定重放结果；同号变参跨进程竞争拒绝，唯一键不应将body_hash作为允许同号多笔的维度。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "FUNDS-04",
+          "condition": "不同ID同钱包并发调整应完整累加，事务内重读/原子更新防丢失；币种/余额/冻结/流水一致，审计或幂等故障回滚。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "FUNDS-05",
+          "condition": "严格正整数成员ID、内部SAVEPOINT标识符、批次成员去重与失败语义、合法request_id和完整规范化业务摘要，覆盖仲裁/批补/投诉补偿等原适用入口。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R24-P1-01",
+      "category": "历史币种证据与隔离",
+      "parents": [
+        "L03",
+        "E05",
+        "B05"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "MIG-01",
+          "condition": "历史订单/支付可信证据CNY、会员当前JPY时保留历史CNY，不能被当前钱包覆盖。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "MIG-02",
+          "condition": "没有历史币种来源时保留legacy_unverified或等价隔离状态；当前会员币种存在也不足以自动回填。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "MIG-03",
+          "condition": "CNY/JPY/三位币种与冲突来源/无效值/不同版本逐来源规则、优先级与置信度，未知隔离并阻止错误结算，不猜汇率或盲改金额。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "MIG-04",
+          "condition": "逐行来源/版本/hash/原字段/分类结论与dry-run计划可追溯；迁移/重复执行/恢复/回滚保留数据和资产，证据证明分类不是仅参考当前member。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    },
+    {
+      "id": "R24-P1-02",
+      "category": "迁移保护和交付schema全链",
+      "parents": [
+        "S01",
+        "J02",
+        "E05"
+      ],
+      "status": "OPEN",
+      "subconditions": [
+        {
+          "id": "SAFE-01",
+          "condition": "dry-run对不存在目标非零且不创建任何数据库文件，先只读fileMustExist打开；不能先new Database可写再另开只读连接。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "SAFE-02",
+          "condition": "已有目标dry-run无表/无版本表/有旧数据/有已迁移数据均不改schema/data/hash，不提前执行CREATE或进入写事务。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "SAFE-03",
+          "condition": "显式绝对目标/唯一合法模式、realpath与同inode/硬链接/主库与旧冻结run/实际受控新目标身份保护；危险拒绝用新合成替身，不实际向主库或其别名执行。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "SAFE-04",
+          "condition": "回滚保留原schema/索引/触发器/FK/NOT NULL/唯一约束和记录；原版本元数据不误删，有v2新增记录时明确有损回退处理并先备份。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        },
+        {
+          "id": "SAFE-05",
+          "condition": "从提交来源一致性副本实际执行受控版本迁移链，包含payment_log.currency和funds_idempotency等新表；幂等重复、失败回滚、部署恢复后真实服务DB及重放均可复现，不只手工修主库或临时seed表。",
+          "status": "UNRECONCILED",
+          "evidence_current": [],
+          "command_current": "",
+          "exit_code_current": null,
+          "actual_current": "",
+          "assertions": []
+        }
+      ]
+    }
+  ]
+}

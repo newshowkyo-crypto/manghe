@@ -1,0 +1,14 @@
+{
+  "total": 49,
+  "current_self_status": {
+    "SELF_TEST_PASS": 2,
+    "PARTIAL": 22,
+    "TODO": 21,
+    "CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "current_self_test_pass": 2,
+  "static_verified_not_business_pass": 0,
+  "scope": "handoff structure only; self-test evidence must still be reviewed by Codex"
+}

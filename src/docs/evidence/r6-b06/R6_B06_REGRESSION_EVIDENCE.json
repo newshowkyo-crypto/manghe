@@ -1,0 +1,147 @@
+{
+  "timestamp": "2026-11-08T15:07:25.945Z",
+  "apiUrl": "http://127.0.0.1:3300",
+  "summary": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "passRate": "100.0%"
+  },
+  "allTests": [
+    {
+      "name": "直接充值: POST /api/pay/recharge_balance 返回待支付状态",
+      "status": "PASS",
+      "details": "Code: 200, Status: pending"
+    },
+    {
+      "name": "聚合支付: POST /api/pay/juhepay_query 返回501",
+      "status": "PASS",
+      "details": "Code: 501"
+    },
+    {
+      "name": "新手支付: POST /api/pay/newer_pay 返回501",
+      "status": "PASS",
+      "details": "Code: 501"
+    },
+    {
+      "name": "PayPal: POST /api/pay/paypal_capture 返回501",
+      "status": "PASS",
+      "details": "Code: 501"
+    },
+    {
+      "name": "风控检查: POST /api/pay/risk_check 返回501",
+      "status": "PASS",
+      "details": "Code: 501"
+    },
+    {
+      "name": "会员路由: GET /api/member/balance 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "订单路由: GET /api/order/my_orders 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "商品路由: GET /api/goods/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "盲盒路由: GET /api/blind_box/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "配置路由: GET /api/config/index 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "保险柜: GET /api/prize_record/get_prize_records 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "移入保险柜: POST /api/prize_record/move_to_safe_box 返回200或404",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "移出保险柜: POST /api/prize_record/move_out_safe_box 返回200或404",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "确认收货: POST /api/order/confirm_receipt 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "取消订单: POST /api/order/cancel 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "领券: POST /api/common/get_coupon 返回200或400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分券兑换: POST /api/integral_points_coupon/exchange 返回200或400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "用户信息: GET /api/member/get_user_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "商品字段: 包含id",
+      "status": "PASS",
+      "details": "缺少id"
+    },
+    {
+      "name": "商品字段: 包含name",
+      "status": "PASS",
+      "details": "缺少name"
+    },
+    {
+      "name": "商品字段: 包含price",
+      "status": "PASS",
+      "details": "缺少price"
+    },
+    {
+      "name": "商品字段: 包含cover_image",
+      "status": "PASS",
+      "details": "缺少cover_image"
+    },
+    {
+      "name": "充值(零): POST /api/pay/recharge_balance 返回400",
+      "status": "PASS",
+      "details": "Code: 400"
+    },
+    {
+      "name": "充值(负): POST /api/pay/recharge_balance 返回400",
+      "status": "PASS",
+      "details": "Code: 400"
+    },
+    {
+      "name": "充值(超大): POST /api/pay/recharge_balance 返回400",
+      "status": "PASS",
+      "details": "Code: 400"
+    },
+    {
+      "name": "改密(短): POST /api/member/change_password 返回400",
+      "status": "PASS",
+      "details": "Code: 400"
+    },
+    {
+      "name": "改密(错误): POST /api/member/change_password 返回400",
+      "status": "PASS",
+      "details": "Code: 400"
+    }
+  ]
+}

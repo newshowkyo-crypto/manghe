@@ -1,0 +1,34 @@
+{
+  "task_count": 49,
+  "actual": {
+    "IN_PROGRESS": 3,
+    "PASS": 36,
+    "TODO": 6,
+    "NOT_APPLICABLE_CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "declared": {
+    "PASS": 6,
+    "IN_PROGRESS": 0,
+    "TODO": 5,
+    "NOT_APPLICABLE_CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2,
+    "STATIC_VERIFIED": 3
+  },
+  "locales": {
+    "pt-BR": {
+      "leaves": 2275,
+      "longEnglishMatches": 1177
+    },
+    "ko-KR": {
+      "leaves": 2275,
+      "longEnglishMatches": 1177
+    },
+    "ar-AE": {
+      "leaves": 2275,
+      "longEnglishMatches": 1177
+    }
+  }
+}

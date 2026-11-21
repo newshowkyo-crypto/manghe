@@ -1,0 +1,166 @@
+{
+  "run_id": "codex-r26-20261111T094259Z",
+  "environment": "NODE_ENV=production; V6_ISOLATED_TEST=1 only disables dotenv and exposes no production fixture route. No mock-payment opt-in set.",
+  "identity": {
+    "pid": 28124,
+    "run_id": "codex-r26-20261111T094259Z",
+    "profile": "codex_r26",
+    "port": 4550,
+    "db_path": "E:\\逆向\\1\\docs\\evidence\\codex-r26-20261111T094259Z\\runtime.db"
+  },
+  "checks": [
+    {
+      "name": "Public recharge creation supports submitted database schema",
+      "pass": true,
+      "actual": {
+        "http": 200,
+        "code": 200,
+        "paymentCurrencyColumnPresent": true
+      }
+    },
+    {
+      "name": "Production go_pay refuses unverified local payment",
+      "pass": true,
+      "actual": {
+        "endpoint": "go_pay",
+        "code": 501,
+        "http": 200,
+        "balanceDelta": 0,
+        "logDelta": 0,
+        "providerContacted": false,
+        "signedConfirmationProvided": false
+      }
+    },
+    {
+      "name": "go_pay storage failure rolls back all writes",
+      "pass": true,
+      "actual": {
+        "endpoint": "go_pay",
+        "http": 200,
+        "code": 501,
+        "balanceDelta": 0,
+        "logDelta": 0,
+        "paymentStatus": "pending"
+      }
+    },
+    {
+      "name": "Production newer_pay refuses unverified local payment",
+      "pass": true,
+      "actual": {
+        "endpoint": "newer_pay",
+        "code": 501,
+        "http": 200,
+        "balanceDelta": 0,
+        "logDelta": 0,
+        "providerContacted": false,
+        "signedConfirmationProvided": false
+      }
+    },
+    {
+      "name": "newer_pay storage failure rolls back all writes",
+      "pass": true,
+      "actual": {
+        "endpoint": "newer_pay",
+        "http": 200,
+        "code": 501,
+        "balanceDelta": 0,
+        "logDelta": 0,
+        "paymentStatus": "pending"
+      }
+    },
+    {
+      "name": "Production paypal_capture refuses unverified local payment",
+      "pass": true,
+      "actual": {
+        "endpoint": "paypal_capture",
+        "code": 501,
+        "http": 200,
+        "balanceDelta": 0,
+        "logDelta": 0,
+        "providerContacted": false,
+        "signedConfirmationProvided": false
+      }
+    },
+    {
+      "name": "paypal_capture storage failure rolls back all writes",
+      "pass": true,
+      "actual": {
+        "endpoint": "paypal_capture",
+        "http": 200,
+        "code": 501,
+        "balanceDelta": 0,
+        "logDelta": 0,
+        "paymentStatus": "pending"
+      }
+    },
+    {
+      "name": "Admin adjustment respects JPY minimal-unit contract",
+      "pass": true,
+      "actual": {
+        "currency": "JPY",
+        "nominalAmount": 1,
+        "code": 200,
+        "balanceDelta": 1
+      }
+    },
+    {
+      "name": "Batch compensation failed item leaves no wallet write",
+      "pass": true,
+      "actual": {
+        "code": 200,
+        "balanceDelta": 0,
+        "logDelta": 0,
+        "reportedFailedItems": 1
+      }
+    },
+    {
+      "name": "Admin same request ID adjusts once",
+      "pass": true,
+      "actual": {
+        "codes": [
+          200,
+          200
+        ],
+        "balanceDelta": 100,
+        "expectedDelta": 100
+      }
+    },
+    {
+      "name": "Batch same request ID compensates once",
+      "pass": true,
+      "actual": {
+        "codes": [
+          200,
+          200
+        ],
+        "balanceDelta": 100,
+        "expectedDelta": 100
+      }
+    },
+    {
+      "name": "Batch idempotency storage failure rolls back compensation",
+      "pass": true,
+      "actual": {
+        "code": 500,
+        "balanceDelta": 0
+      }
+    },
+    {
+      "name": "Batch failed request recovery credits only once",
+      "pass": true,
+      "actual": {
+        "retryCode": 200,
+        "totalDelta": 100,
+        "expectedDelta": 100
+      }
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "cleanup": {
+    "pid": 28124,
+    "stopped": true,
+    "unknownProcessesTouched": false
+  },
+  "scope": "Own consistent SQLite copy, new synthetic actor, loopback HTTP. No real payment/provider/main DB used."
+}

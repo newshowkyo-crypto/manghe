@@ -1,0 +1,136 @@
+import vue from '@vitejs/plugin-vue'
+import { VitePWA } from 'vite-plugin-pwa'
+import { defineConfig } from 'vite'
+import path from 'path'
+import fs from 'node:fs'
+
+const ports = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../config/ports.json'), 'utf8'))
+const group = ports[process.env.V6_PROFILE || 'dev']
+if (!group) throw new Error('Unknown V6_PROFILE')
+// Bundle chunks also live under /assets; only proxy project media directories.
+const proxy = Object.fromEntries(['/api', '/uploads', '^/assets/(?:admin|data|h5|images|placeholders|raw|runs|uploads)/'].map(prefix => [prefix, {
+  target: process.env.API_PROXY_TARGET || `http://127.0.0.1:${group.api}`,
+  changeOrigin: true,
+}]))
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    vue(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.svg', 'icons/*.svg', 'icons/*.png', 'offline.html'],
+      manifest: {
+        name: 'V6MAX',
+        short_name: 'V6MAX',
+        description: 'V6MAX - 盲盒娱乐应用',
+        theme_color: '#FFA933',
+        background_color: '#EAEEFF',
+        display: 'standalone',
+        orientation: 'portrait',
+        scope: '/',
+        start_url: '/',
+        icons: [
+          {
+            src: '/icons/icon-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+          {
+            src: '/icons/icon-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2,ttf,eot}'],
+        globIgnores: [
+          '**/assets/images/**',
+          // 不缓存私人页面
+          '**/My.vue',
+          '**/Balance.vue',
+          '**/Warehouse.vue',
+          '**/OpenBox.vue',
+        ],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/.*\.(png|jpg|jpeg|gif|webp|svg)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'images',
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 7 * 24 * 60 * 60,
+              },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/.*\.(woff|woff2|ttf|eot)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'fonts',
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 30 * 24 * 60 * 60,
+              },
+            },
+          },
+        ],
+        // R19-03: 导航 fallback 到 index.html（应用壳），而非 offline.html
+        // 离线时由客户端路由处理，显示应用内离线提示
+        navigateFallback: '/index.html',
+        navigateFallbackDenylist: [/\/api\//, /\/uploads\//, /\/assets\//],
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
+      },
+      devOptions: {
+        enabled: false,
+        type: 'module',
+      },
+    }),
+    // 排除 public/assets 大型图片目录
+    {
+      name: 'exclude-public-assets',
+      closeBundle() {
+        const assetsDir = path.resolve(__dirname, 'dist/assets/images');
+        if (fs.existsSync(assetsDir)) {
+          fs.rmSync(assetsDir, { recursive: true, force: true });
+          console.log('Removed large assets/images directory from build');
+        }
+      },
+    },
+  ],
+  server: {
+    port: group.h5,
+    strictPort: true,
+    proxy,
+  },
+  preview: { port: group.h5, strictPort: true, proxy },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/vue') || id.includes('node_modules/@vue')) return 'vendor-vue';
+          if (id.includes('node_modules/vant')) return 'vendor-vant';
+          if (id.includes('node_modules/axios')) return 'vendor-axios';
+          if (id.includes('node_modules/vue-i18n')) return 'vendor-i18n';
+          if (id.includes('node_modules/pinia')) return 'vendor-pinia';
+          return null;
+        },
+      },
+    },
+    chunkSizeWarningLimit: 1000,
+    reportCompressedSize: false,
+  },
+  // 保留public目录用于PWA图标和离线页面
+  publicDir: 'public',
+})

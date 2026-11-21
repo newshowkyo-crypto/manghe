@@ -1,0 +1,25 @@
+进入E:/逆向/1。继续作为Catpaw实现代理，不自签Codex PASS。
+
+首先完整读取：
+docs/CODEX_AUDIT_REPORT.md（R4）
+docs/POST_FUNCTION_OPTIMIZATION_PLAN.md
+docs/ASSET_COLLECTOR_REQUIREMENTS.md
+docs/ORIGINAL_REFERENCE.md
+docs/ACCEPTANCE_MATRIX_R3.md
+docs/CATPAW_LOOP_PROMPT.md中的持续循环与保护原证据规则。
+
+当前真实结论FAIL。先修新P0：/api/order/recharge无需支付可任意加余额；公开重置密码不校验验证码且明文存储。关掉伪成功支付/上传/风控实现。所有登录复用bcrypt+JWT，所有写业务入口统一鉴权、校验和对象归属。
+
+恢复被覆盖的/api/box/list、/api/box/detail；修originalApi只认code1而服务返回200的契约冲突；修新路由req.user未注入导致的500、odds_item字段错误及其他schema差异。禁止仅通过增加接口名来宣称覆盖。将blind_box/open转入共享Order/Draw服务，不能保留ORDER BY RANDOM和未校验count的旁路。
+
+先在隔离库启动API/H5/Admin完成本地真实浏览器链：登录→列表→详情→下单→扣款/流水→开奖/库存→仓库→兑换/保险柜/转赠/发货→收货，至少两用户和四后台角色逐步核对对象ID、权限、余额、库存和状态。C-10/G-11~14/D-08不依赖原版后台会话，不得继续标外部BLOCKED。
+
+修复原快照被原地改写的问题：保留原始证据与复刻新版本，提出可审查的新旧ID/历史订单归属迁移，禁止再盲目覆盖。候选元数据真正版本绑定，库存动态；金额最小单位真实持久化，提现/充值/兑换统一事务与日志。
+
+继续全量1489素材采集并验证，不停在19条演示；保留403状态、manifest、来源映射、真实派生和双运行证据。补93后台真实资源字段/动作，当前35项字段不符必须逐项清零或明确不适用。
+
+功能和安全门禁通过后，按POST_FUNCTION_OPTIMIZATION_PLAN.md依次做原版UI、UX状态和无障碍、代码服务层和性能、五语术语文案与布局。优化必须有基线、变更、量测、截图/录屏和回归。1360键对齐不等于页面使用，22/86翻译调用不是全量国际化。
+
+持续loop：选最高优先级失败项→真实修复→隔离集成/边界/故障/跨用户/并发→构建与浏览器→保存输出→更新验收矩阵→继续下一项。不删主库、素材、快照原件和失败证据，不猜凭据、不输出密钥，不在主库充值过测。测试失败必须非零退出；不能仅测表存在、函数存在和源码关键词。
+
+每批写CATPAW_BATCH_LOG。修正ACCEPTANCE_MATRIX_R3/FINAL_DELIVERY_REPORT中与真实输出不符的PASS。原版实时后台DOM/像素和支付供应商外部联调可独立待验，其他本地可做工作继续。全部可执行项完成后交Codex独立复审，不将测试全绿或优化完工自称全部复刻完成。

@@ -1,0 +1,60 @@
+{
+  "cwd": "E:\\逆向\\1",
+  "commands": [
+    {
+      "command": "D:/dev-tools/Python311/python.exe scripts/codex-r17-setup.py",
+      "exit_code": 0
+    },
+    {
+      "command": "node src/api/scripts/r13-verify-shop.cjs",
+      "env": {
+        "DB_PATH": "E:\\逆向\\1\\docs\\evidence\\codex-r17-20261110T063233Z\\runtime.db",
+        "RUN_ID": "codex-r17-20261110T063233Z",
+        "V6_PROFILE": "codex_r17",
+        "TEST_API_URL": "http://127.0.0.1:3850",
+        "R13_GUARDS": "1",
+        "R13_PRIZE": "1",
+        "R13_WITHDRAWAL": "1",
+        "R13_WITHDRAWAL_ALIASES": "1"
+      },
+      "exit_code": 1,
+      "actual": "85 PASS/2 FAIL, valid-yfs-lock fixture missing in legacy prize case"
+    },
+    {
+      "command": "node src/api/scripts/r13-verify-shop.cjs",
+      "env_difference": {
+        "R13_PRIZE": "0"
+      },
+      "exit_code": 1,
+      "actual": "Separate reduced scope attempt;86 PASS/1 FAIL, D-3 dedicated box501. Does not erase first failure."
+    },
+    {
+      "command": "node node_modules/vite/bin/vite.js build --outDir AUDIT/h5-dist",
+      "cwd": "src/h5",
+      "exit_code": 0
+    },
+    {
+      "command": "node node_modules/vite/bin/vite.js build --outDir AUDIT/admin-dist",
+      "cwd": "src/admin",
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/codex-r17-check.cjs",
+      "exit_code": 1,
+      "actual": "Final meaningful assertions5PASS3FAIL. Initial observation-only browser assertion replaced with real address/submit assertions; no product code changed."
+    },
+    {
+      "command": "node scripts/codex-r17-reward.cjs",
+      "exit_code": 1,
+      "actual": "Configured3, delivered1,stock decremented1"
+    },
+    {
+      "command": "D:/dev-tools/Python311/python.exe docs/catpaw-r15-package/validate_package.py --completion",
+      "exit_code": 0,
+      "actual": "Structure only, refreshed SELF_STATUS_SUMMARY per tool logic"
+    }
+  ],
+  "node": "C:/Users/Administrator/AppData/Local/hermes/node/node.exe",
+  "dangerous_deployment_script_executed": false,
+  "public_network_access": false
+}

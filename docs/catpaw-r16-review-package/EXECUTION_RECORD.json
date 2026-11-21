@@ -1,0 +1,54 @@
+{
+  "cwd": "E:\\逆向\\1",
+  "node": "C:/Users/Administrator/AppData/Local/hermes/node/node.exe",
+  "python": "D:/dev-tools/Python311/python.exe",
+  "commands": [
+    {
+      "command": "scripts/codex-r16-setup.py",
+      "exit_code": 0,
+      "actual": "Consistent readonly source backup + full profile registration"
+    },
+    {
+      "command": "src/api/scripts/r13-verify-shop.cjs",
+      "env": {
+        "DB_PATH": "E:\\逆向\\1\\docs\\evidence\\codex-r16-20261110T041534Z\\runtime.db",
+        "RUN_ID": "codex-r16-20261110T041534Z",
+        "V6_PROFILE": "codex_r16",
+        "TEST_API_URL": "http://127.0.0.1:3750",
+        "R13_GUARDS": "1",
+        "R13_OPEN": "1",
+        "R13_PRIZE": "1",
+        "R13_WITHDRAWAL": "1",
+        "R13_WITHDRAWAL_ALIASES": "1"
+      },
+      "exit_code": 0,
+      "actual": "138 PASS; selected HTTP/DB regression only"
+    },
+    {
+      "command": "scripts/codex-r16-http.cjs",
+      "exit_code": 0,
+      "actual": "Observation capture, not product PASS"
+    },
+    {
+      "command": "scripts/codex-r16-probes.cjs",
+      "first_exit_code": 1,
+      "exit_code_after_catching_expected_negative_rejection": 0,
+      "actual": "First capture halted on correctly rejected negative count; no assertion removed; final verdict separately asserts rejection"
+    },
+    {
+      "command": "scripts/codex-r16-verdict.cjs",
+      "exit_code": 1,
+      "actual": "3 PASS/4 FAIL"
+    },
+    {
+      "command": "docs/catpaw-r15-package/validate_package.py",
+      "exit_code": 0,
+      "actual": "Structural acceptance only; refreshes SELF_STATUS_SUMMARY"
+    },
+    {
+      "command": "docs/catpaw-r15-package/validate_package.py --completion",
+      "exit_code": 1,
+      "actual": "116 unfinished LOCAL conditions"
+    }
+  ]
+}

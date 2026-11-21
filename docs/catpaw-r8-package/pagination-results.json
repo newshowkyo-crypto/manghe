@@ -1,0 +1,12 @@
+{
+  "scope": "actual loader functions with synthetic independent pages",
+  "ordinary": {
+    "normal": 40,
+    "safe": 20
+  },
+  "safe": {
+    "normal": 40,
+    "safe": 40
+  },
+  "pass": true
+}

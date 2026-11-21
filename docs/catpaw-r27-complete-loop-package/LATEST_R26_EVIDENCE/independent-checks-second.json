@@ -1,0 +1,199 @@
+{
+  "run_id": "codex-r26-20261111T094259Z",
+  "scope": "Fresh isolated synthetic HTTP/service tests and current H5 build browser; not all 49-parent acceptance",
+  "passed": 5,
+  "failed": 4,
+  "checks": [
+    {
+      "name": "R16-01 omitted play_type cannot bypass lock",
+      "passed": true,
+      "actual": {
+        "box": 230,
+        "lockCode": 200,
+        "purchaseCode": 409,
+        "walletDelta": 0
+      }
+    },
+    {
+      "name": "R16-02 same request changed batch rejected",
+      "passed": true,
+      "actual": {
+        "first": 200,
+        "sameReplay": 200,
+        "changed": 409
+      }
+    },
+    {
+      "name": "R16-03 tower does not exceed configured maximum through actual HTTP",
+      "passed": true,
+      "actual": {
+        "first": {
+          "box_id": 231,
+          "from_level": 1,
+          "to_level": 2,
+          "result": "up",
+          "consecutive_up": 1,
+          "consecutive_down": 0,
+          "drop_safety_triggered": 0,
+          "hidden_prize_triggered": 0,
+          "reward_type": null,
+          "reward_id": null,
+          "reward_qty": 1,
+          "consecutive_bonus_triggered": false,
+          "rewards": [],
+          "best_level": 2,
+          "challenge_count": 1,
+          "max_level": 2,
+          "at_max_level": true
+        },
+        "second": {
+          "box_id": 231,
+          "from_level": 2,
+          "to_level": 2,
+          "result": "max_reached",
+          "consecutive_up": 0,
+          "consecutive_down": 0,
+          "drop_safety_triggered": 0,
+          "hidden_prize_triggered": 0,
+          "reward_type": null,
+          "reward_id": null,
+          "reward_qty": 1,
+          "consecutive_bonus_triggered": false,
+          "rewards": [],
+          "best_level": 2,
+          "challenge_count": 2,
+          "max_level": 2,
+          "at_max_level": true
+        }
+      }
+    },
+    {
+      "name": "R16-04 empty pool rejects without participation or accumulated value",
+      "passed": true,
+      "actual": {
+        "rejected": {
+          "code": 400
+        },
+        "participation": 0,
+        "current": 0
+      }
+    },
+    {
+      "name": "Pool stocked positive control grants two prizes",
+      "passed": true,
+      "actual": {
+        "rewardCount": 2,
+        "stock": 1
+      }
+    },
+    {
+      "name": "Current H5 pickup displays existing synthetic address",
+      "passed": false,
+      "actual": {
+        "fixtureAddressId": 556,
+        "clicked": false,
+        "bodyText": "",
+        "events": [
+          {
+            "url": "/api/member/my_address",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/order/get_prize_detail",
+            "http": 200,
+            "code": 200
+          }
+        ]
+      }
+    },
+    {
+      "name": "Current H5 pickup reaches actual submission after click",
+      "passed": false,
+      "actual": {
+        "clicked": false,
+        "events": [
+          {
+            "url": "/api/member/my_address",
+            "http": 200,
+            "code": 200
+          },
+          {
+            "url": "/api/order/get_prize_detail",
+            "http": 200,
+            "code": 200
+          }
+        ],
+        "note": "No API error alone is insufficient; the real submission must occur."
+      }
+    },
+    {
+      "name": "Current pickup actually reserves selected prize",
+      "passed": false,
+      "actual": {
+        "prizeId": 7676,
+        "status": 0,
+        "finalUrl": "http://127.0.0.1:6623/#/pages/warehouse/pickOrder?prize_id=7676",
+        "bodyText": ""
+      }
+    },
+    {
+      "name": "Pickup can load owned selected prize outside first20",
+      "passed": false,
+      "actual": {
+        "prizeId": 7656,
+        "body": ""
+      }
+    }
+  ],
+  "observations": [
+    {
+      "name": "actual owned service identity",
+      "identity": {
+        "pid": 27060,
+        "run_id": "codex-r26-20261111T094259Z",
+        "profile": "codex_r26",
+        "port": 4550,
+        "db_path": "E:\\逆向\\1\\docs\\evidence\\codex-r26-20261111T094259Z\\runtime.db"
+      }
+    },
+    {
+      "name": "Synthetic address precondition",
+      "http": 200,
+      "code": 200,
+      "dataIsArray": true,
+      "count": 1,
+      "fixtureAddressId": 556
+    },
+    {
+      "name": "Real browser pickup current build",
+      "clicked": false,
+      "bodyText": "",
+      "events": [
+        {
+          "url": "/api/member/my_address",
+          "http": 200,
+          "code": 200
+        },
+        {
+          "url": "/api/order/get_prize_detail",
+          "http": 200,
+          "code": 200
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "cleanup": [
+    {
+      "label": "h5-preview",
+      "pid": 12452,
+      "stopped": true
+    },
+    {
+      "label": "target-api",
+      "pid": 27060,
+      "stopped": true
+    }
+  ]
+}

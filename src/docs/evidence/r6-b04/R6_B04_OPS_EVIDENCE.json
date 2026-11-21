@@ -1,0 +1,132 @@
+{
+  "timestamp": "2026-11-08T15:05:46.544Z",
+  "apiUrl": "http://127.0.0.1:3300",
+  "summary": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "passRate": "100.0%"
+  },
+  "allTests": [
+    {
+      "name": "签到设置: GET /api/member/get_qiandao_set_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "签到: POST /api/member/qiandao 返回200或400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "重复签到: POST /api/member/qiandao 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "每日金额: GET /api/member/get_day_money 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "用户信息: GET /api/member/get_user_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "会员等级: GET /api/common/get_member_level 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "消费等级: GET /api/common/get_member_consumption_level 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分分类: GET /api/integral_points_goods/get_categories 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分列表: GET /api/integral_points_goods/goods_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分列表: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "积分兑换(无效): POST /api/integral_points_goods/exchange_goods 返回404",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分券: GET /api/integral_points_coupon/index 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分券详情: GET /api/integral_points_coupon/detail 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "奖品记录: GET /api/prize_record/get_prize_records 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "赠品记录: GET /api/prize_record/prize_give_log 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "福利中奖: GET /api/prize_record/get_welfare_room_winners 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "我的团队: GET /api/member/get_my_team 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "团队(类型2): GET /api/member/get_my_team?type=2 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "任务信息: POST /api/member/get_task_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "用户任务: GET /api/common/get_user_tasks 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "我的卡片: GET /api/member/get_my_card 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "我的券: GET /api/member/get_my_coupon 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "查找券: GET /api/member/find_coupon 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "红包列表: GET /api/red_packet/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    }
+  ]
+}

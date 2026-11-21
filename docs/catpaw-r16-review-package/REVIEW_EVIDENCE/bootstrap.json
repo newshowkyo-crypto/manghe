@@ -1,0 +1,16 @@
+{
+  "run_id": "codex-r16-20261110T041534Z",
+  "source": "E:\\逆向\\1\\docs\\evidence\\r15-20261110T035105Z-20a60b\\runtime.db",
+  "source_sha256_before": "6630049e4defdb8f70ab3f5fa809b6aec8374bbbd2d6d5d7d7391d10613e6316",
+  "source_sha256_after_backup": "6630049e4defdb8f70ab3f5fa809b6aec8374bbbd2d6d5d7d7391d10613e6316",
+  "destination": "E:\\逆向\\1\\docs\\evidence\\codex-r16-20261110T041534Z\\runtime.db",
+  "destination_sha256_initial": "6a51a87fdb2778fcbe79fca082bb9da0eef706403ad4fc31be0d5f4812a93fc3",
+  "consistent_backup": true,
+  "profile": "codex_r16",
+  "ports": {
+    "api": 3750,
+    "h5": 5823,
+    "admin": 5824
+  },
+  "purpose": "Independent read-only source backup; no source service stopped"
+}

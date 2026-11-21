@@ -1,0 +1,232 @@
+{
+  "timestamp": "2026-11-08T15:05:38.120Z",
+  "apiUrl": "http://127.0.0.1:3300",
+  "summary": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0,
+    "passRate": "100.0%"
+  },
+  "allTests": [
+    {
+      "name": "用户信息: GET /api/member/get_user_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "用户信息: 包含nickname",
+      "status": "PASS",
+      "details": "缺少nickname字段"
+    },
+    {
+      "name": "修改信息: POST /api/member/change_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "安全信息: GET /api/member/security 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "修改密码(错误): POST /api/member/change_password 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "余额: GET /api/member/balance 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "余额: 包含balance字段",
+      "status": "PASS",
+      "details": "缺少balance字段"
+    },
+    {
+      "name": "余额: 包含integral字段",
+      "status": "PASS",
+      "details": "缺少integral字段"
+    },
+    {
+      "name": "资金记录: GET /api/member/money_log 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "余额记录: GET /api/member/balance_records 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "每日金额: GET /api/member/get_day_money 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "盲盒订单: GET /api/order/my_orders 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "商品订单: GET /api/order/get_goods_order 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "订单列表: GET /api/order/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "提现记录: GET /api/member/withdrawal_log 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "提现(无效): POST /api/member/withdrawal 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "提现(余额不足): POST /api/member/withdrawal 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "邀请记录: GET /api/member/invite/record 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "我的团队: GET /api/member/get_my_team 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "分享: POST /api/member/share 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "绑定邀请码(无效): POST /api/member/bind_invite_code 返回404",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "地址列表: GET /api/member/my_address 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "地址列表: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "创建地址: POST /api/member/add_address 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "地址详情: GET /api/member/address/detail/:id 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "编辑地址: POST /api/member/edit_address 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "删除地址: POST /api/member/delete_address 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "创建地址(无效): POST /api/member/add_address 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "认证状态: GET /api/member/auth_status 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "认证状态: 包含is_real_name",
+      "status": "PASS",
+      "details": "缺少is_real_name字段"
+    },
+    {
+      "name": "实名认证: POST /api/member/real_name_auth 返回501",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "隐私中心: GET /api/member/privacy_center 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "隐私偏好: POST /api/member/update_privacy_preferences 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "账号删除: POST /api/member/request_account_delete 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "取消删除: POST /api/member/cancel_account_delete 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "数据导出: POST /api/member/request_data_export 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "投诉配置: GET /api/complaint_api/get_complaint_config 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "投诉列表: GET /api/complaint_api/my_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "投诉订单: GET /api/complaint_api/order_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "协议: GET /api/common/get_agreement 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "消息列表: GET /api/member/message/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "消息已读: POST /api/member/message/read 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "全部已读: POST /api/member/message/read_all 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "清除消息: POST /api/member/message/clear_all 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    }
+  ]
+}

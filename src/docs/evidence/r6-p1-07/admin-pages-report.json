@@ -1,0 +1,1278 @@
+{
+  "generated_at": "2026-11-09T09:47:38.068Z",
+  "menu_count": 93,
+  "categories": {
+    "index": 1,
+    "general": 14,
+    "compliance": 3,
+    "currency_manage": 3,
+    "blind_box": 1,
+    "blind_box.goods": 1,
+    "blind_box.buy": 1,
+    "blind_box.odds_group": 1,
+    "general.tower_levels": 1,
+    "blind_box.prize_record": 1,
+    "blind_box.prize_give_log": 1,
+    "ComplaintManage": 1,
+    "goods.order": 1,
+    "blind_box.order": 1,
+    "recharge": 1,
+    "goods.menu": 1,
+    "goods": 1,
+    "integral_points_goods": 1,
+    "integral_points_goods_category": 1,
+    "member": 1,
+    "member.level": 1,
+    "member.money_log": 1,
+    "member.withdrawal": 1,
+    "member.qiandao_log": 1,
+    "member.address": 1,
+    "member.bank": 1,
+    "member.popularize_log": 1,
+    "member.consumption_level": 1,
+    "statistics": 2,
+    "general.bank": 1,
+    "notice": 1,
+    "MemberTag": 2,
+    "sys_reward": 1,
+    "newer": 1,
+    "task": 1,
+    "cdkey": 1,
+    "card": 1,
+    "member.card": 1,
+    "general.qiandao_set": 1,
+    "red_packet": 1,
+    "upload_files": 1,
+    "front_button": 1,
+    "news.category": 1,
+    "news": 1,
+    "advert": 1,
+    "general.sys_data_del": 1,
+    "general.short_link": 1,
+    "blind_box_match_probability": 1,
+    "blind_box_match_win_record": 1,
+    "blind_box_match_guarantee_goods": 1,
+    "blind_box.lord_record": 1,
+    "Coupon": 1,
+    "integral_points_coupon": 1,
+    "coupon": 1,
+    "member.coupon": 1,
+    "rank": 2,
+    "welfare_room": 1,
+    "welfare_room_goods": 1,
+    "welfare_pool": 1,
+    "RiskAlert": 3,
+    "security_protect": 4,
+    "cooperation": 1,
+    "agreement": 1,
+    "AuthGroup": 1,
+    "admin": 1,
+    "AdminLog": 1,
+    "auth": 1,
+    "version_manager": 1
+  },
+  "action_coverage": {
+    "list": 60,
+    "filter": 64,
+    "sort": 60,
+    "pagination": 60,
+    "view": 33,
+    "create": 20,
+    "edit": 22,
+    "delete": 20,
+    "export": 4,
+    "save": 2
+  },
+  "api_coverage": {
+    "covered": 93,
+    "total": 93
+  },
+  "component_coverage": {
+    "covered": 31,
+    "total": 93
+  },
+  "pages": [
+    {
+      "name": "管理首页",
+      "url": "/admin/index/home",
+      "category": "index",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "基础参数配置",
+      "url": "/admin/general/website",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "海外改造总览",
+      "url": "/admin/general/overseas_overview",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "海外站点配置",
+      "url": "/admin/general/overseas",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "地区合规策略",
+      "url": "/admin/compliance/region_policy",
+      "category": "compliance",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "概率版本快照",
+      "url": "/admin/compliance/probability_version",
+      "category": "compliance",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "开奖记录审计",
+      "url": "/admin/compliance/draw_audit",
+      "category": "compliance",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "币种配置",
+      "url": "/admin/currency_manage/currency",
+      "category": "currency_manage",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "国家币种配置",
+      "url": "/admin/currency_manage/country",
+      "category": "currency_manage",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "汇率配置",
+      "url": "/admin/currency_manage/rate",
+      "category": "currency_manage",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "后台参数设置",
+      "url": "/admin/general/base",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "系统参数设置",
+      "url": "/admin/general/canshu",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "邮箱发信设置",
+      "url": "/admin/general/email_set",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "物流报价设置",
+      "url": "/admin/general/freight_set",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "图库存储配置",
+      "url": "/admin/general/upload",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "平台紧急维护",
+      "url": "/admin/general/weihu",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "盲盒列表",
+      "url": "/admin/blind_box/index",
+      "category": "blind_box",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "盲盒商品",
+      "url": "/admin/blind_box.goods/index",
+      "category": "blind_box.goods",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "购买方案",
+      "url": "/admin/blind_box.buy/index",
+      "category": "blind_box.buy",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "概率分组",
+      "url": "/admin/blind_box.odds_group/index",
+      "category": "blind_box.odds_group",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "爬塔配置",
+      "url": "/admin/general.tower_levels/index",
+      "category": "general.tower_levels",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "中奖记录",
+      "url": "/admin/blind_box.prize_record/index",
+      "category": "blind_box.prize_record",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "转增记录",
+      "url": "/admin/blind_box.prize_give_log/index",
+      "category": "blind_box.prize_give_log",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "投诉与售后",
+      "url": "/admin/ComplaintManage/index",
+      "category": "ComplaintManage",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "发货订单列表",
+      "url": "/admin/goods.order/index",
+      "category": "goods.order",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "盲盒订单列表",
+      "url": "/admin/blind_box.order/index",
+      "category": "blind_box.order",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "支付订单列表",
+      "url": "/admin/recharge/index",
+      "category": "recharge",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "分类列表",
+      "url": "/admin/goods.menu/index",
+      "category": "goods.menu",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "商品列表",
+      "url": "/admin/goods/index",
+      "category": "goods",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "专属商城管理",
+      "url": "/admin/integral_points_goods/index",
+      "category": "integral_points_goods",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "积分点商品分类",
+      "url": "/admin/integral_points_goods_category/index",
+      "category": "integral_points_goods_category",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "客户列表",
+      "url": "/admin/member/index",
+      "category": "member",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "客户级别",
+      "url": "/admin/member.level/index",
+      "category": "member.level",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "资金记录",
+      "url": "/admin/member.money_log/index",
+      "category": "member.money_log",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "提现列表",
+      "url": "/admin/member.withdrawal/index",
+      "category": "member.withdrawal",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "签到记录",
+      "url": "/admin/member.qiandao_log/index",
+      "category": "member.qiandao_log",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "收货地址",
+      "url": "/admin/member.address/index",
+      "category": "member.address",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "客户收款方式",
+      "url": "/admin/member.bank/index",
+      "category": "member.bank",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "合作团队战绩",
+      "url": "/admin/member.popularize_log/index",
+      "category": "member.popularize_log",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "消费等级管理",
+      "url": "/admin/member.consumption_level/index",
+      "category": "member.consumption_level",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "平台出赏总览",
+      "url": "/admin/statistics/overall_statistics",
+      "category": "statistics",
+      "actions": [
+        "view",
+        "filter",
+        "export"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "用户金额汇总",
+      "url": "/admin/statistics/user_game_summary",
+      "category": "statistics",
+      "actions": [
+        "view",
+        "filter",
+        "export"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "充值金额配置",
+      "url": "/admin/general/recharge_set",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "奖品转赠设置",
+      "url": "/admin/general/transfer_set",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "系统银行管理",
+      "url": "/admin/general.bank/index",
+      "category": "general.bank",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "消息列表",
+      "url": "/admin/notice/index",
+      "category": "notice",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "标签管理",
+      "url": "/admin/MemberTag/index",
+      "category": "MemberTag",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "标签看板",
+      "url": "/admin/MemberTag/dashboard",
+      "category": "MemberTag",
+      "actions": [
+        "view",
+        "filter",
+        "export"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "活动列表",
+      "url": "/admin/sys_reward/index",
+      "category": "sys_reward",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "一周限定",
+      "url": "/admin/newer/present",
+      "category": "newer",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "每日必领",
+      "url": "/admin/task/index",
+      "category": "task",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "兑换码列表",
+      "url": "/admin/cdkey/index",
+      "category": "cdkey",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "道具卡列表",
+      "url": "/admin/card/index",
+      "category": "card",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "客户道具卡",
+      "url": "/admin/member.card/index",
+      "category": "member.card",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "签到奖励设置",
+      "url": "/admin/general.qiandao_set/index",
+      "category": "general.qiandao_set",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "分销参数设置",
+      "url": "/admin/general/fenxiao_set",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "活码系统设置",
+      "url": "/admin/general/short_link_set",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "口令专属红包",
+      "url": "/admin/red_packet/index",
+      "category": "red_packet",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "上传文件管理",
+      "url": "/admin/upload_files/index",
+      "category": "upload_files",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "前端按钮配置",
+      "url": "/admin/front_button/index",
+      "category": "front_button",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "新闻公告分类",
+      "url": "/admin/news.category/index",
+      "category": "news.category",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "新闻公告列表",
+      "url": "/admin/news/index",
+      "category": "news",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "广告图片管理",
+      "url": "/admin/advert/index",
+      "category": "advert",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "系统数据清理",
+      "url": "/admin/general.sys_data_del/index",
+      "category": "general.sys_data_del",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "活码管理列表",
+      "url": "/admin/general.short_link/index",
+      "category": "general.short_link",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "对碰概率配置",
+      "url": "/admin/blind_box_match_probability/index",
+      "category": "blind_box_match_probability",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "对碰中奖记录",
+      "url": "/admin/blind_box_match_win_record/index",
+      "category": "blind_box_match_win_record",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "对碰次商品列表",
+      "url": "/admin/blind_box_match_guarantee_goods/index",
+      "category": "blind_box_match_guarantee_goods",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "领主记录",
+      "url": "/admin/blind_box.lord_record/index",
+      "category": "blind_box.lord_record",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "商城优惠券",
+      "url": "/admin/Coupon/shop_index",
+      "category": "Coupon",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "积分优惠券",
+      "url": "/admin/integral_points_coupon/index",
+      "category": "integral_points_coupon",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "优惠券列表",
+      "url": "/admin/coupon/index",
+      "category": "coupon",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "客户优惠券",
+      "url": "/admin/member.coupon/index",
+      "category": "member.coupon",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "发放记录",
+      "url": "/admin/rank/prize_log",
+      "category": "rank",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "日榜管理",
+      "url": "/admin/rank/rank_info_index",
+      "category": "rank",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "福利房管理",
+      "url": "/admin/welfare_room/index",
+      "category": "welfare_room",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "福利房商品",
+      "url": "/admin/welfare_room_goods/index",
+      "category": "welfare_room_goods",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "福利池管理",
+      "url": "/admin/welfare_pool/index",
+      "category": "welfare_pool",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "风控数据大屏",
+      "url": "/admin/RiskAlert/dashboard",
+      "category": "RiskAlert",
+      "actions": [
+        "view",
+        "filter",
+        "export"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "总控风险预警",
+      "url": "/admin/RiskAlert/index",
+      "category": "RiskAlert",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "总控预警设置",
+      "url": "/admin/RiskAlert/settings",
+      "category": "RiskAlert",
+      "actions": [
+        "view",
+        "edit",
+        "save"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "风控拦截机制",
+      "url": "/admin/security_protect/settings",
+      "category": "security_protect",
+      "actions": [
+        "view",
+        "edit",
+        "save"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "拦截日志",
+      "url": "/admin/security_protect/logs",
+      "category": "security_protect",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "支付风控日志",
+      "url": "/admin/security_protect/payment_risk_log",
+      "category": "security_protect",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": true
+    },
+    {
+      "name": "支付拒付日志",
+      "url": "/admin/security_protect/payment_chargeback_log",
+      "category": "security_protect",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "申请列表",
+      "url": "/admin/cooperation/index",
+      "category": "cooperation",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "协议列表",
+      "url": "/admin/agreement/index",
+      "category": "agreement",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "管理组设置",
+      "url": "/admin/AuthGroup/index",
+      "category": "AuthGroup",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "后台管理员",
+      "url": "/admin/admin/index",
+      "category": "admin",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "后台日志列表",
+      "url": "/admin/AdminLog/index",
+      "category": "AdminLog",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "后台权限管理",
+      "url": "/admin/auth/index",
+      "category": "auth",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "后台操作验证",
+      "url": "/admin/general/admin_safe_set",
+      "category": "general",
+      "actions": [
+        "view"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    },
+    {
+      "name": "版本管理",
+      "url": "/admin/version_manager/index",
+      "category": "version_manager",
+      "actions": [
+        "list",
+        "filter",
+        "sort",
+        "pagination"
+      ],
+      "hasApiRoute": true,
+      "hasComponent": false
+    }
+  ]
+}

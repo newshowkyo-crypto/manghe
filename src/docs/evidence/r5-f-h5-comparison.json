@@ -1,0 +1,544 @@
+{
+  "generated_at": "2026-11-08T07:19:47.697Z",
+  "original_count": 67,
+  "pass_count": 67,
+  "missing_count": 0,
+  "results": [
+    {
+      "original": "home__boxDetails__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__boxList__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__codeBonus__index",
+      "replica": "home\\CodeBonus.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__dailyBenefits__index",
+      "replica": "home\\DailyBenefits.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__ddp__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__ddp__peizeList",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__hotBox__index",
+      "replica": "home\\HotBox.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__lord__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__luckyBag__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__newsContent__index",
+      "replica": "home\\NewsContent.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__openBox__index",
+      "replica": "OpenBox.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__pt__details",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__pt__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__pt__ranking",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__ranking__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__ring__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__webView__index",
+      "replica": "home\\WebView.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__weekLimit__index",
+      "replica": "home\\WeekLimit.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__welfarePool__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__welfarePool__welfarePoolDetail",
+      "replica": "gameplay\\WelfarePoolDetail.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__yfs__changeBox",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "home__yfs__index",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "login",
+      "replica": "Login.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__address__form",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__address__index",
+      "replica": "Address.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__agreement__index",
+      "replica": "my\\Agreement.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__balance__index",
+      "replica": "Balance.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__certification__index",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__complaint__detail",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__complaint__index",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__complaint__policy",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__complaint__submit",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__coupon__index",
+      "replica": "Coupon.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__gift__index",
+      "replica": "my\\Gift.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__invite__balance",
+      "replica": "Balance.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__invite__index",
+      "replica": "Invite.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__invite__record",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__invite__withdraw",
+      "replica": "Withdraw.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__login",
+      "replica": "Login.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__myOrder__index",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__orderDetails__index",
+      "replica": "my\\OrderDetails.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__points__index",
+      "replica": "my\\Points.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__privacy__index",
+      "replica": "my\\Privacy.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__setUp__index",
+      "replica": "my\\SetUp.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__signIn__index",
+      "replica": "SignIn.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__team__index",
+      "replica": "my\\Team.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__userInfo__index",
+      "replica": "my\\UserInfo.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__vip__index",
+      "replica": "Vip.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__vip__pointsGoodsInfo",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__vip__pointsMall",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "my__xyb__index",
+      "replica": "my\\Xyb.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "payment__result",
+      "replica": "payment\\Result.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "shop__advanced",
+      "replica": "shop\\Advanced.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "shop__classGoodsList",
+      "replica": "shop\\ClassGoodsList.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "shop__confirmOrder",
+      "replica": "shop\\ConfirmOrder.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "shop__goodsDetails",
+      "replica": "shop\\GoodsDetails.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "shop__paySuccess",
+      "replica": "shop\\PaySuccess.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "tabbar__home",
+      "replica": "Home.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "tabbar__my",
+      "replica": "My.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "tabbar__shop",
+      "replica": "Shop.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "tabbar__warehouse__index",
+      "replica": "Warehouse.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "tabbar__welfare",
+      "replica": "Welfare.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "warehouse__pickOrder",
+      "replica": "warehouse\\PickOrder.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "warehouse__transferLog",
+      "replica": "warehouse\\TransferLog.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "welfare__chooseGift",
+      "replica": "Welfare.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "welfare__createRoom",
+      "replica": "Welfare.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    },
+    {
+      "original": "welfare__details",
+      "replica": "Welfare.vue",
+      "hasDom": true,
+      "hasNet": true,
+      "hasShot": true,
+      "status": "PASS"
+    }
+  ]
+}

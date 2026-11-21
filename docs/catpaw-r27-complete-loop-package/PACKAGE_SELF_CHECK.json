@@ -1,0 +1,33 @@
+{
+  "scope": "Package/tooling integrity only; not product acceptance",
+  "tests": [
+    {
+      "name": "Reject self-certifying closed/PASS assertion",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "Reject summary reference instead of command",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "Reject response string instead of evidence path",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "API_VERIFIED is not full row completion",
+      "result": "PASS_REJECTED"
+    }
+  ],
+  "ordinary_exit": 0,
+  "unfinished_completion_exit": 1,
+  "expected_nonzero": true,
+  "native_python_readonly_preflight": {
+    "exit_code": 0,
+    "no_database_or_config_written": true
+  },
+  "original_parents": 49,
+  "original_local_conditions": 119,
+  "additional_conditions": 53,
+  "rows": 170,
+  "public_comparisons": 12
+}

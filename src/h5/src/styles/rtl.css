@@ -1,0 +1,1874 @@
+/**
+ * RTL (Right-to-Left) 样式支持
+ * 用于阿拉伯语等从右到左书写的语言
+ */
+
+/* 全局RTL设置 */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* 导航栏RTL适配 */
+[dir="rtl"] .van-nav-bar__left {
+  right: 0;
+  left: auto;
+}
+
+[dir="rtl"] .van-nav-bar__right {
+  left: 0;
+  right: auto;
+}
+
+[dir="rtl"] .van-nav-bar__arrow {
+  transform: rotate(180deg);
+}
+
+/* 标签栏RTL适配 */
+[dir="rtl"] .van-tabbar {
+  direction: rtl;
+}
+
+/* 列表RTL适配 */
+[dir="rtl"] .van-list {
+  direction: rtl;
+}
+
+/* 卡片RTL适配 */
+[dir="rtl"] .van-card__content {
+  text-align: right;
+}
+
+/* 按钮RTL适配 */
+[dir="rtl"] .van-button--round {
+  border-radius: 999px;
+}
+
+/* 表单RTL适配 */
+[dir="rtl"] .van-field__label {
+  text-align: right;
+}
+
+[dir="rtl"] .van-field__control {
+  text-align: right;
+}
+
+/* 搜索框RTL适配 */
+[dir="rtl"] .van-search__content {
+  direction: rtl;
+}
+
+/* 标签RTL适配 */
+[dir="rtl"] .van-tag {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+/* 步骤条RTL适配 */
+[dir="rtl"] .van-step--horizontal:last-child .van-step__line {
+  right: 1em;
+  left: auto;
+}
+
+[dir="rtl"] .van-step--horizontal:first-child .van-step__line {
+  left: 1em;
+  right: auto;
+}
+
+/* 进度条RTL适配 */
+[dir="rtl"] .van-progress__portion {
+  left: auto;
+  right: 0;
+}
+
+/* 轮播图RTL适配 */
+[dir="rtl"] .van-swipe {
+  direction: ltr; /* 轮播图保持LTR */
+}
+
+/* 骨架屏RTL适配 */
+[dir="rtl"] .van-skeleton__row {
+  direction: rtl;
+}
+
+/* 下拉刷新RTL适配 */
+[dir="rtl"] .van-pull-refresh {
+  direction: rtl;
+}
+
+/* 弹出层RTL适配 */
+[dir="rtl"] .van-popup--bottom {
+  direction: rtl;
+}
+
+/* 操作面板RTL适配 */
+[dir="rtl"] .van-action-sheet {
+  direction: rtl;
+}
+
+/* 对话框RTL适配 */
+[dir="rtl"] .van-dialog {
+  direction: rtl;
+}
+
+/* 通知栏RTL适配 */
+[dir="rtl"] .van-notice-bar {
+  direction: rtl;
+}
+
+/* 单元格RTL适配 */
+[dir="rtl"] .van-cell__title {
+  text-align: right;
+}
+
+[dir="rtl"] .van-cell__value {
+  text-align: left;
+}
+
+/* 开关RTL适配 */
+[dir="rtl"] .van-switch {
+  transform: scaleX(-1);
+}
+
+/* 复选框/单选框RTL适配 */
+[dir="rtl"] .van-checkbox__icon,
+[dir="rtl"] .van-radio__icon {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
+/* 上传RTL适配 */
+[dir="rtl"] .van-uploader__preview {
+  margin: 0 0 8px 8px;
+}
+
+/* 步进器RTL适配 */
+[dir="rtl"] .van-stepper__minus {
+  border-radius: 0 4px 4px 0;
+}
+
+[dir="rtl"] .van-stepper__plus {
+  border-radius: 4px 0 0 4px;
+}
+
+/* 价格RTL适配 */
+[dir="rtl"] .price {
+  direction: rtl;
+  unicode-bidi: embed;
+}
+
+/* 文本对齐 */
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+[dir="rtl"] .text-center {
+  text-align: center;
+}
+
+/* 浮动方向 */
+[dir="rtl"] .float-left {
+  float: right;
+}
+
+[dir="rtl"] .float-right {
+  float: left;
+}
+
+/* 边距适配 */
+[dir="rtl"] .ml-1 { margin-left: 0; margin-right: 4px; }
+[dir="rtl"] .ml-2 { margin-left: 0; margin-right: 8px; }
+[dir="rtl"] .ml-3 { margin-left: 0; margin-right: 12px; }
+[dir="rtl"] .mr-1 { margin-right: 0; margin-left: 4px; }
+[dir="rtl"] .mr-2 { margin-right: 0; margin-left: 8px; }
+[dir="rtl"] .mr-3 { margin-right: 0; margin-left: 12px; }
+
+/* 内边距适配 */
+[dir="rtl"] .pl-1 { padding-left: 0; padding-right: 4px; }
+[dir="rtl"] .pl-2 { padding-left: 0; padding-right: 8px; }
+[dir="rtl"] .pl-3 { padding-left: 0; padding-right: 12px; }
+[dir="rtl"] .pr-1 { padding-right: 0; padding-left: 4px; }
+[dir="rtl"] .pr-2 { padding-right: 0; padding-left: 8px; }
+[dir="rtl"] .pr-3 { padding-right: 0; padding-left: 12px; }
+
+/* 边框圆角适配 */
+[dir="rtl"] .rounded-left {
+  border-radius: 4px 0 0 4px;
+}
+
+[dir="rtl"] .rounded-right {
+  border-radius: 0 4px 4px 0;
+}
+
+/* 箭头方向 */
+[dir="rtl"] .arrow-right {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .arrow-left {
+  transform: rotate(180deg);
+}
+
+/* 图标方向 */
+[dir="rtl"] .icon-rotate {
+  transform: scaleX(-1);
+}
+
+/* 加载动画 */
+[dir="rtl"] .van-loading {
+  direction: ltr;
+}
+
+/* 空状态 */
+[dir="rtl"] .van-empty {
+  direction: rtl;
+}
+
+/* 搜索结果 */
+[dir="rtl"] .search-result {
+  direction: rtl;
+}
+
+/* 表格 */
+[dir="rtl"] .van-table {
+  direction: rtl;
+}
+
+/* 日历 */
+[dir="rtl"] .van-calendar {
+  direction: rtl;
+}
+
+/* 联系人列表 */
+[dir="rtl"] .van-contact-list {
+  direction: rtl;
+}
+
+/* 联系人编辑 */
+[dir="rtl"] .van-contact-edit {
+  direction: rtl;
+}
+
+/* 地址编辑 */
+[dir="rtl"] .van-address-edit {
+  direction: rtl;
+}
+
+/* 地址列表 */
+[dir="rtl"] .van-address-list {
+  direction: rtl;
+}
+
+/* 签到 */
+[dir="rtl"] .sign-in {
+  direction: rtl;
+}
+
+/* 优惠券 */
+[dir="rtl"] .van-coupon-cell {
+  direction: rtl;
+}
+
+/* 红包 */
+[dir="rtl"] .red-packet {
+  direction: rtl;
+}
+
+/* 礼物 */
+[dir="rtl"] .gift {
+  direction: rtl;
+}
+
+/* 团队 */
+[dir="rtl"] .team {
+  direction: rtl;
+}
+
+/* 排行榜 */
+[dir="rtl"] .ranking {
+  direction: rtl;
+}
+
+/* 消息 */
+[dir="rtl"] .message {
+  direction: rtl;
+}
+
+/* 通知 */
+[dir="rtl"] .notification {
+  direction: rtl;
+}
+
+/* 设置 */
+[dir="rtl"] .settings {
+  direction: rtl;
+}
+
+/* 关于 */
+[dir="rtl"] .about {
+  direction: rtl;
+}
+
+/* 帮助 */
+[dir="rtl"] .help {
+  direction: rtl;
+}
+
+/* 反馈 */
+[dir="rtl"] .feedback {
+  direction: rtl;
+}
+
+/* 客服 */
+[dir="rtl"] .service {
+  direction: rtl;
+}
+
+/* 商城 */
+[dir="rtl"] .shop {
+  direction: rtl;
+}
+
+/* 购物车 */
+[dir="rtl"] .cart {
+  direction: rtl;
+}
+
+/* 订单 */
+[dir="rtl"] .order {
+  direction: rtl;
+}
+
+/* 物流 */
+[dir="rtl"] .logistics {
+  direction: rtl;
+}
+
+/* 售后 */
+[dir="rtl"] .after-sales {
+  direction: rtl;
+}
+
+/* 投诉 */
+[dir="rtl"] .complaint {
+  direction: rtl;
+}
+
+/* 协议 */
+[dir="rtl"] .agreement {
+  direction: rtl;
+}
+
+/* 隐私 */
+[dir="rtl"] .privacy {
+  direction: rtl;
+}
+
+/* 设置 */
+[dir="rtl"] .setup {
+  direction: rtl;
+}
+
+/* 会员 */
+[dir="rtl"] .vip {
+  direction: rtl;
+}
+
+/* 积分 */
+[dir="rtl"] .points {
+  direction: rtl;
+}
+
+/* 余额 */
+[dir="rtl"] .balance {
+  direction: rtl;
+}
+
+/* 提现 */
+[dir="rtl"] .withdraw {
+  direction: rtl;
+}
+
+/* 充值 */
+[dir="rtl"] .recharge {
+  direction: rtl;
+}
+
+/* 邀请 */
+[dir="rtl"] .invite {
+  direction: rtl;
+}
+
+/* 活动 */
+[dir="rtl"] .activity {
+  direction: rtl;
+}
+
+/* 任务 */
+[dir="rtl"] .task {
+  direction: rtl;
+}
+
+/* 奖励 */
+[dir="rtl"] .reward {
+  direction: rtl;
+}
+
+/* 福利 */
+[dir="rtl"] .welfare {
+  direction: rtl;
+}
+
+/* 盲盒 */
+[dir="rtl"] .blind-box {
+  direction: rtl;
+}
+
+/* 宝箱 */
+[dir="rtl"] .treasure-box {
+  direction: rtl;
+}
+
+/* 转盘 */
+[dir="rtl"] .wheel {
+  direction: rtl;
+}
+
+/* 老虎机 */
+[dir="rtl"] .slot-machine {
+  direction: rtl;
+}
+
+/* 刮刮卡 */
+[dir="rtl"] .scratch-card {
+  direction: rtl;
+}
+
+/* 大富翁 */
+[dir="rtl"] .monopoly {
+  direction: rtl;
+}
+
+/* 消消乐 */
+[dir="rtl"] .match-3 {
+  direction: rtl;
+}
+
+/* 跑酷 */
+[dir="rtl"] .parkour {
+  direction: rtl;
+}
+
+/* 答题 */
+[dir="rtl"] .quiz {
+  direction: rtl;
+}
+
+/* 抽奖 */
+[dir="rtl"] .lottery {
+  direction: rtl;
+}
+
+/* 秒杀 */
+[dir="rtl"] .seckill {
+  direction: rtl;
+}
+
+/* 拼团 */
+[dir="rtl"] .group-buy {
+  direction: rtl;
+}
+
+/* 砍价 */
+[dir="rtl"] .bargain {
+  direction: rtl;
+}
+
+/* 预售 */
+[dir="rtl"] .presale {
+  direction: rtl;
+}
+
+/* 预约 */
+[dir="rtl"] .reservation {
+  direction: rtl;
+}
+
+/* 积分商城 */
+[dir="rtl"] .points-mall {
+  direction: rtl;
+}
+
+/* 优惠券 */
+[dir="rtl"] .coupon {
+  direction: rtl;
+}
+
+/* 会员卡 */
+[dir="rtl"] .membership-card {
+  direction: rtl;
+}
+
+/* 储值卡 */
+[dir="rtl"] .stored-value-card {
+  direction: rtl;
+}
+
+/* 礼品卡 */
+[dir="rtl"] .gift-card {
+  direction: rtl;
+}
+
+/* 提货券 */
+[dir="rtl"] .pickup-voucher {
+  direction: rtl;
+}
+
+/* 兑换券 */
+[dir="rtl"] .exchange-voucher {
+  direction: rtl;
+}
+
+/* 折扣券 */
+[dir="rtl"] .discount-voucher {
+  direction: rtl;
+}
+
+/* 满减券 */
+[dir="rtl"] .full-reduction-voucher {
+  direction: rtl;
+}
+
+/* 随机券 */
+[dir="rtl"] .random-voucher {
+  direction: rtl;
+}
+
+/* 通用券 */
+[dir="rtl"] .general-voucher {
+  direction: rtl;
+}
+
+/* 品类券 */
+[dir="rtl"] .category-voucher {
+  direction: rtl;
+}
+
+/* 品牌券 */
+[dir="rtl"] .brand-voucher {
+  direction: rtl;
+}
+
+/* 店铺券 */
+[dir="rtl"] .shop-voucher {
+  direction: rtl;
+}
+
+/* 商品券 */
+[dir="rtl"] .goods-voucher {
+  direction: rtl;
+}
+
+/* 运费券 */
+[dir="rtl"] .freight-voucher {
+  direction: rtl;
+}
+
+/* 生日券 */
+[dir="rtl"] .birthday-voucher {
+  direction: rtl;
+}
+
+/* 新客券 */
+[dir="rtl"] .new-customer-voucher {
+  direction: rtl;
+}
+
+/* 会员券 */
+[dir="rtl"] .member-voucher {
+  direction: rtl;
+}
+
+/* 升级券 */
+[dir="rtl"] .upgrade-voucher {
+  direction: rtl;
+}
+
+/* 回归券 */
+[dir="rtl"] .return-voucher {
+  direction: rtl;
+}
+
+/* 补偿券 */
+[dir="rtl"] .compensation-voucher {
+  direction: rtl;
+}
+
+/* 道歉券 */
+[dir="rtl"] .apology-voucher {
+  direction: rtl;
+}
+
+/* 感谢券 */
+[dir="rtl"] .thanks-voucher {
+  direction: rtl;
+}
+
+/* 节日券 */
+[dir="rtl"] .festival-voucher {
+  direction: rtl;
+}
+
+/* 周年券 */
+[dir="rtl"] .anniversary-voucher {
+  direction: rtl;
+}
+
+/* 开业券 */
+[dir="rtl"] .opening-voucher {
+  direction: rtl;
+}
+
+/* 庆典券 */
+[dir="rtl"] .celebration-voucher {
+  direction: rtl;
+}
+
+/* 活动券 */
+[dir="rtl"] .activity-voucher {
+  direction: rtl;
+}
+
+/* 游戏券 */
+[dir="rtl"] .game-voucher {
+  direction: rtl;
+}
+
+/* 娱乐券 */
+[dir="rtl"] .entertainment-voucher {
+  direction: rtl;
+}
+
+/* 餐饮券 */
+[dir="rtl"] .dining-voucher {
+  direction: rtl;
+}
+
+/* 外卖券 */
+[dir="rtl"] .takeout-voucher {
+  direction: rtl;
+}
+
+/* 酒店券 */
+[dir="rtl"] .hotel-voucher {
+  direction: rtl;
+}
+
+/* 旅游券 */
+[dir="rtl"] .travel-voucher {
+  direction: rtl;
+}
+
+/* 机票券 */
+[dir="rtl"] .flight-voucher {
+  direction: rtl;
+}
+
+/* 火车票券 */
+[dir="rtl"] .train-voucher {
+  direction: rtl;
+}
+
+/* 汽车票券 */
+[dir="rtl"] .bus-voucher {
+  direction: rtl;
+}
+
+/* 电影票券 */
+[dir="rtl"] .movie-voucher {
+  direction: rtl;
+}
+
+/* 演出票券 */
+[dir="rtl"] .show-voucher {
+  direction: rtl;
+}
+
+/* 门票券 */
+[dir="rtl"] .ticket-voucher {
+  direction: rtl;
+}
+
+/* 景区券 */
+[dir="rtl"] .scenic-voucher {
+  direction: rtl;
+}
+
+/* 博物馆券 */
+[dir="rtl"] .museum-voucher {
+  direction: rtl;
+}
+
+/* 展览券 */
+[dir="rtl"] .exhibition-voucher {
+  direction: rtl;
+}
+
+/* 讲座券 */
+[dir="rtl"] .lecture-voucher {
+  direction: rtl;
+}
+
+/* 课程券 */
+[dir="rtl"] .course-voucher {
+  direction: rtl;
+}
+
+/* 培训券 */
+[dir="rtl"] .training-voucher {
+  direction: rtl;
+}
+
+/* 健身券 */
+[dir="rtl"] .fitness-voucher {
+  direction: rtl;
+}
+
+/* 美容券 */
+[dir="rtl"] .beauty-voucher {
+  direction: rtl;
+}
+
+/* 美发券 */
+[dir="rtl"] .hair-voucher {
+  direction: rtl;
+}
+
+/* 美甲券 */
+[dir="rtl"] .nail-voucher {
+  direction: rtl;
+}
+
+/* 按摩券 */
+[dir="rtl"] .massage-voucher {
+  direction: rtl;
+}
+
+/* SPA券 */
+[dir="rtl"] .spa-voucher {
+  direction: rtl;
+}
+
+/* 瑜伽券 */
+[dir="rtl"] .yoga-voucher {
+  direction: rtl;
+}
+
+/* 游泳券 */
+[dir="rtl"] .swimming-voucher {
+  direction: rtl;
+}
+
+/* 球类券 */
+[dir="rtl"] .ball-voucher {
+  direction: rtl;
+}
+
+/* 舞蹈券 */
+[dir="rtl"] .dance-voucher {
+  direction: rtl;
+}
+
+/* 音乐券 */
+[dir="rtl"] .music-voucher {
+  direction: rtl;
+}
+
+/* 绘画券 */
+[dir="rtl"] .painting-voucher {
+  direction: rtl;
+}
+
+/* 摄影券 */
+[dir="rtl"] .photography-voucher {
+  direction: rtl;
+}
+
+/* 手工券 */
+[dir="rtl"] .handcraft-voucher {
+  direction: rtl;
+}
+
+/* 烘焙券 */
+[dir="rtl"] .baking-voucher {
+  direction: rtl;
+}
+
+/* 烹饪券 */
+[dir="rtl"] .cooking-voucher {
+  direction: rtl;
+}
+
+/* 茶艺券 */
+[dir="rtl"] .tea-voucher {
+  direction: rtl;
+}
+
+/* 咖啡券 */
+[dir="rtl"] .coffee-voucher {
+  direction: rtl;
+}
+
+/* 酒吧券 */
+[dir="rtl"] .bar-voucher {
+  direction: rtl;
+}
+
+/* KTV券 */
+[dir="rtl"] .ktv-voucher {
+  direction: rtl;
+}
+
+/* 密室券 */
+[dir="rtl"] .escape-room-voucher {
+  direction: rtl;
+}
+
+/* 剧本杀券 */
+[dir="rtl"] .script-kill-voucher {
+  direction: rtl;
+}
+
+/* 桌游券 */
+[dir="rtl"] .board-game-voucher {
+  direction: rtl;
+}
+
+/* 棋牌券 */
+[dir="rtl"] .chess-voucher {
+  direction: rtl;
+}
+
+/* 电竞券 */
+[dir="rtl"] .esports-voucher {
+  direction: rtl;
+}
+
+/* 网咖券 */
+[dir="rtl"] .internet-cafe-voucher {
+  direction: rtl;
+}
+
+/* 书店券 */
+[dir="rtl"] .bookstore-voucher {
+  direction: rtl;
+}
+
+/* 文具券 */
+[dir="rtl"] .stationery-voucher {
+  direction: rtl;
+}
+
+/* 服装券 */
+[dir="rtl"] .clothing-voucher {
+  direction: rtl;
+}
+
+/* 鞋靴券 */
+[dir="rtl"] .shoes-voucher {
+  direction: rtl;
+}
+
+/* 箱包券 */
+[dir="rtl"] .bags-voucher {
+  direction: rtl;
+}
+
+/* 配饰券 */
+[dir="rtl"] .accessories-voucher {
+  direction: rtl;
+}
+
+/* 珠宝券 */
+[dir="rtl"] .jewelry-voucher {
+  direction: rtl;
+}
+
+/* 手表券 */
+[dir="rtl"] .watch-voucher {
+  direction: rtl;
+}
+
+/* 眼镜券 */
+[dir="rtl"] .glasses-voucher {
+  direction: rtl;
+}
+
+/* 化妆品券 */
+[dir="rtl"] .cosmetics-voucher {
+  direction: rtl;
+}
+
+/* 香水券 */
+[dir="rtl"] .perfume-voucher {
+  direction: rtl;
+}
+
+/* 护肤品券 */
+[dir="rtl"] .skincare-voucher {
+  direction: rtl;
+}
+
+/* 母婴券 */
+[dir="rtl"] .mother-baby-voucher {
+  direction: rtl;
+}
+
+/* 玩具券 */
+[dir="rtl"] .toy-voucher {
+  direction: rtl;
+}
+
+/* 宠物券 */
+[dir="rtl"] .pet-voucher {
+  direction: rtl;
+}
+
+/* 数码券 */
+[dir="rtl"] .digital-voucher {
+  direction: rtl;
+}
+
+/* 家电券 */
+[dir="rtl"] .appliance-voucher {
+  direction: rtl;
+}
+
+/* 家具券 */
+[dir="rtl"] .furniture-voucher {
+  direction: rtl;
+}
+
+/* 家装券 */
+[dir="rtl"] .home-decor-voucher {
+  direction: rtl;
+}
+
+/* 建材券 */
+[dir="rtl"] .building-materials-voucher {
+  direction: rtl;
+}
+
+/* 五金券 */
+[dir="rtl"] .hardware-voucher {
+  direction: rtl;
+}
+
+/* 汽车券 */
+[dir="rtl"] .car-voucher {
+  direction: rtl;
+}
+
+/* 车险券 */
+[dir="rtl"] .car-insurance-voucher {
+  direction: rtl;
+}
+
+/* 加油券 */
+[dir="rtl"] .fuel-voucher {
+  direction: rtl;
+}
+
+/* 洗车券 */
+[dir="rtl"] .car-wash-voucher {
+  direction: rtl;
+}
+
+/* 保养券 */
+[dir="rtl"] .maintenance-voucher {
+  direction: rtl;
+}
+
+/* 维修券 */
+[dir="rtl"] .repair-voucher {
+  direction: rtl;
+}
+
+/* 停车券 */
+[dir="rtl"] .parking-voucher {
+  direction: rtl;
+}
+
+/* 充电券 */
+[dir="rtl"] .charging-voucher {
+  direction: rtl;
+}
+
+/* 高速券 */
+[dir="rtl"] .highway-voucher {
+  direction: rtl;
+}
+
+/* ETC券 */
+[dir="rtl"] .etc-voucher {
+  direction: rtl;
+}
+
+/* 违章券 */
+[dir="rtl"] .violation-voucher {
+  direction: rtl;
+}
+
+/* 驾照券 */
+[dir="rtl"] .driving-license-voucher {
+  direction: rtl;
+}
+
+/* 学车券 */
+[dir="rtl"] .driving-school-voucher {
+  direction: rtl;
+}
+
+/* 体检券 */
+[dir="rtl"] .physical-examination-voucher {
+  direction: rtl;
+}
+
+/* 医疗券 */
+[dir="rtl"] .medical-voucher {
+  direction: rtl;
+}
+
+/* 齿科券 */
+[dir="rtl"] .dental-voucher {
+  direction: rtl;
+}
+
+/* 眼科券 */
+[dir="rtl"] .ophthalmology-voucher {
+  direction: rtl;
+}
+
+/* 中医券 */
+[dir="rtl"] .tcm-voucher {
+  direction: rtl;
+}
+
+/* 药店券 */
+[dir="rtl"] .pharmacy-voucher {
+  direction: rtl;
+}
+
+/* 保健品券 */
+[dir="rtl"] .health-products-voucher {
+  direction: rtl;
+}
+
+/* 医疗器械券 */
+[dir="rtl"] .medical-device-voucher {
+  direction: rtl;
+}
+
+/* 家政券 */
+[dir="rtl"] .housekeeping-voucher {
+  direction: rtl;
+}
+
+/* 保洁券 */
+[dir="rtl"] .cleaning-voucher {
+  direction: rtl;
+}
+
+/* 月嫂券 */
+[dir="rtl"] .maternity-matron-voucher {
+  direction: rtl;
+}
+
+/* 育儿嫂券 */
+[dir="rtl"] .childcare-voucher {
+  direction: rtl;
+}
+
+/* 保姆券 */
+[dir="rtl"] .nanny-voucher {
+  direction: rtl;
+}
+
+/* 护工券 */
+[dir="rtl"] .caregiver-voucher {
+  direction: rtl;
+}
+
+/* 搬家券 */
+[dir="rtl"] .moving-voucher {
+  direction: rtl;
+}
+
+/* 开锁券 */
+[dir="rtl"] .locksmith-voucher {
+  direction: rtl;
+}
+
+/* 管道疏通券 */
+[dir="rtl"] .plumbing-voucher {
+  direction: rtl;
+}
+
+/* 电工券 */
+[dir="rtl"] .electrician-voucher {
+  direction: rtl;
+}
+
+/* 水工券 */
+[dir="rtl"] .plumber-voucher {
+  direction: rtl;
+}
+
+/* 木工券 */
+[dir="rtl"] .carpenter-voucher {
+  direction: rtl;
+}
+
+/* 瓦工券 */
+[dir="rtl"] .bricklayer-voucher {
+  direction: rtl;
+}
+
+/* 油漆工券 */
+[dir="rtl"] .painter-voucher {
+  direction: rtl;
+}
+
+/* 装修券 */
+[dir="rtl"] .renovation-voucher {
+  direction: rtl;
+}
+
+/* 设计券 */
+[dir="rtl"] .design-voucher {
+  direction: rtl;
+}
+
+/* 监理券 */
+[dir="rtl"] .supervision-voucher {
+  direction: rtl;
+}
+
+/* 验房券 */
+[dir="rtl"] .house-inspection-voucher {
+  direction: rtl;
+}
+
+/* 甲醛检测券 */
+[dir="rtl"] .formaldehyde-testing-voucher {
+  direction: rtl;
+}
+
+/* 除甲醛券 */
+[dir="rtl"] .formaldehyde-removal-voucher {
+  direction: rtl;
+}
+
+/* 空气净化券 */
+[dir="rtl"] .air-purification-voucher {
+  direction: rtl;
+}
+
+/* 新风系统券 */
+[dir="rtl"] .fresh-air-system-voucher {
+  direction: rtl;
+}
+
+/* 净水器券 */
+[dir="rtl"] .water-purifier-voucher {
+  direction: rtl;
+}
+
+/* 软水机券 */
+[dir="rtl"] .water-softener-voucher {
+  direction: rtl;
+}
+
+/* 热水器券 */
+[dir="rtl"] .water-heater-voucher {
+  direction: rtl;
+}
+
+/* 燃气灶券 */
+[dir="rtl"] .gas-stove-voucher {
+  direction: rtl;
+}
+
+/* 油烟机券 */
+[dir="rtl"] .range-hood-voucher {
+  direction: rtl;
+}
+
+/* 消毒柜券 */
+[dir="rtl"] .disinfection-cabinet-voucher {
+  direction: rtl;
+}
+
+/* 洗碗机券 */
+[dir="rtl"] .dishwasher-voucher {
+  direction: rtl;
+}
+
+/* 烤箱券 */
+[dir="rtl"] .oven-voucher {
+  direction: rtl;
+}
+
+/* 微波炉券 */
+[dir="rtl"] .microwave-voucher {
+  direction: rtl;
+}
+
+/* 冰箱券 */
+[dir="rtl"] .refrigerator-voucher {
+  direction: rtl;
+}
+
+/* 洗衣机券 */
+[dir="rtl"] .washing-machine-voucher {
+  direction: rtl;
+}
+
+/* 空调券 */
+[dir="rtl"] .air-conditioner-voucher {
+  direction: rtl;
+}
+
+/* 电视券 */
+[dir="rtl"] .tv-voucher {
+  direction: rtl;
+}
+
+/* 音响券 */
+[dir="rtl"] .audio-voucher {
+  direction: rtl;
+}
+
+/* 投影券 */
+[dir="rtl"] .projector-voucher {
+  direction: rtl;
+}
+
+/* 相机券 */
+[dir="rtl"] .camera-voucher {
+  direction: rtl;
+}
+
+/* 镜头券 */
+[dir="rtl"] .lens-voucher {
+  direction: rtl;
+}
+
+/* 手机券 */
+[dir="rtl"] .phone-voucher {
+  direction: rtl;
+}
+
+/* 平板券 */
+[dir="rtl"] .tablet-voucher {
+  direction: rtl;
+}
+
+/* 电脑券 */
+[dir="rtl"] .computer-voucher {
+  direction: rtl;
+}
+
+/* 笔记本券 */
+[dir="rtl"] .laptop-voucher {
+  direction: rtl;
+}
+
+/* 显示器券 */
+[dir="rtl"] .monitor-voucher {
+  direction: rtl;
+}
+
+/* 键盘券 */
+[dir="rtl"] .keyboard-voucher {
+  direction: rtl;
+}
+
+/* 鼠标券 */
+[dir="rtl"] .mouse-voucher {
+  direction: rtl;
+}
+
+/* 耳机券 */
+[dir="rtl"] .headphone-voucher {
+  direction: rtl;
+}
+
+/* 音箱券 */
+[dir="rtl"] .speaker-voucher {
+  direction: rtl;
+}
+
+/* 路由器券 */
+[dir="rtl"] .router-voucher {
+  direction: rtl;
+}
+
+/* 交换机券 */
+[dir="rtl"] .switch-voucher {
+  direction: rtl;
+}
+
+/* 网卡券 */
+[dir="rtl"] .network-card-voucher {
+  direction: rtl;
+}
+
+/* 硬盘券 */
+[dir="rtl"] .hard-drive-voucher {
+  direction: rtl;
+}
+
+/* 内存券 */
+[dir="rtl"] .memory-voucher {
+  direction: rtl;
+}
+
+/* CPU券 */
+[dir="rtl"] .cpu-voucher {
+  direction: rtl;
+}
+
+/* 主板券 */
+[dir="rtl"] .motherboard-voucher {
+  direction: rtl;
+}
+
+/* 显卡券 */
+[dir="rtl"] .graphics-card-voucher {
+  direction: rtl;
+}
+
+/* 电源券 */
+[dir="rtl"] .power-supply-voucher {
+  direction: rtl;
+}
+
+/* 机箱券 */
+[dir="rtl"] .case-voucher {
+  direction: rtl;
+}
+
+/* 散热器券 */
+[dir="rtl"] .cooler-voucher {
+  direction: rtl;
+}
+
+/* 硅脂券 */
+[dir="rtl"] .thermal-paste-voucher {
+  direction: rtl;
+}
+
+/* 数据线券 */
+[dir="rtl"] .data-cable-voucher {
+  direction: rtl;
+}
+
+/* 充电器券 */
+[dir="rtl"] .charger-voucher {
+  direction: rtl;
+}
+
+/* 移动电源券 */
+[dir="rtl"] .power-bank-voucher {
+  direction: rtl;
+}
+
+/* 手机壳券 */
+[dir="rtl"] .phone-case-voucher {
+  direction: rtl;
+}
+
+/* 手机膜券 */
+[dir="rtl"] .screen-protector-voucher {
+  direction: rtl;
+}
+
+/* 支架券 */
+[dir="rtl"] .stand-voucher {
+  direction: rtl;
+}
+
+/* 车载券 */
+[dir="rtl"] .car-mount-voucher {
+  direction: rtl;
+}
+
+/* 自拍杆券 */
+[dir="rtl"] .selfie-stick-voucher {
+  direction: rtl;
+}
+
+/* 三脚架券 */
+[dir="rtl"] .tripod-voucher {
+  direction: rtl;
+}
+
+/* 稳定器券 */
+[dir="rtl"] .gimbal-voucher {
+  direction: rtl;
+}
+
+/* 麦克风券 */
+[dir="rtl"] .microphone-voucher {
+  direction: rtl;
+}
+
+/* 声卡券 */
+[dir="rtl"] .sound-card-voucher {
+  direction: rtl;
+}
+
+/* 采集卡券 */
+[dir="rtl"] .capture-card-voucher {
+  direction: rtl;
+}
+
+/* 游戏手柄券 */
+[dir="rtl"] .gamepad-voucher {
+  direction: rtl;
+}
+
+/* 游戏耳机券 */
+[dir="rtl"] .gaming-headset-voucher {
+  direction: rtl;
+}
+
+/* 游戏鼠标券 */
+[dir="rtl"] .gaming-mouse-voucher {
+  direction: rtl;
+}
+
+/* 游戏键盘券 */
+[dir="rtl"] .gaming-keyboard-voucher {
+  direction: rtl;
+}
+
+/* 游戏垫券 */
+[dir="rtl"] .mousepad-voucher {
+  direction: rtl;
+}
+
+/* VR券 */
+[dir="rtl"] .vr-voucher {
+  direction: rtl;
+}
+
+/* AR券 */
+[dir="rtl"] .ar-voucher {
+  direction: rtl;
+}
+
+/* 无人机券 */
+[dir="rtl"] .drone-voucher {
+  direction: rtl;
+}
+
+/* 机器人券 */
+[dir="rtl"] .robot-voucher {
+  direction: rtl;
+}
+
+/* 智能音箱券 */
+[dir="rtl"] .smart-speaker-voucher {
+  direction: rtl;
+}
+
+/* 智能手表券 */
+[dir="rtl"] .smartwatch-voucher {
+  direction: rtl;
+}
+
+/* 智能手环券 */
+[dir="rtl"] .smart-band-voucher {
+  direction: rtl;
+}
+
+/* 智能眼镜券 */
+[dir="rtl"] .smart-glasses-voucher {
+  direction: rtl;
+}
+
+/* 智能门锁券 */
+[dir="rtl"] .smart-lock-voucher {
+  direction: rtl;
+}
+
+/* 智能摄像头券 */
+[dir="rtl"] .smart-camera-voucher {
+  direction: rtl;
+}
+
+/* 智能传感器券 */
+[dir="rtl"] .smart-sensor-voucher {
+  direction: rtl;
+}
+
+/* 智能开关券 */
+[dir="rtl"] .smart-switch-voucher {
+  direction: rtl;
+}
+
+/* 智能插座券 */
+[dir="rtl"] .smart-plug-voucher {
+  direction: rtl;
+}
+
+/* 智能灯泡券 */
+[dir="rtl"] .smart-bulb-voucher {
+  direction: rtl;
+}
+
+/* 智能窗帘券 */
+[dir="rtl"] .smart-curtain-voucher {
+  direction: rtl;
+}
+
+/* 智能空调券 */
+[dir="rtl"] .smart-ac-voucher {
+  direction: rtl;
+}
+
+/* 智能冰箱券 */
+[dir="rtl"] .smart-fridge-voucher {
+  direction: rtl;
+}
+
+/* 智能洗衣机券 */
+[dir="rtl"] .smart-washer-voucher {
+  direction: rtl;
+}
+
+/* 智能扫地机券 */
+[dir="rtl"] .smart-vacuum-voucher {
+  direction: rtl;
+}
+
+/* 智能空气净化器券 */
+[dir="rtl"] .smart-air-purifier-voucher {
+  direction: rtl;
+}
+
+/* 智能加湿器券 */
+[dir="rtl"] .smart-humidifier-voucher {
+  direction: rtl;
+}
+
+/* 智能除湿机券 */
+[dir="rtl"] .smart-dehumidifier-voucher {
+  direction: rtl;
+}
+
+/* 智能取暖器券 */
+[dir="rtl"] .smart-heater-voucher {
+  direction: rtl;
+}
+
+/* 智能风扇券 */
+[dir="rtl"] .smart-fan-voucher {
+  direction: rtl;
+}
+
+/* 智能马桶券 */
+[dir="rtl"] .smart-toilet-voucher {
+  direction: rtl;
+}
+
+/* 智能淋浴券 */
+[dir="rtl"] .smart-shower-voucher {
+  direction: rtl;
+}
+
+/* 智能镜券 */
+[dir="rtl"] .smart-mirror-voucher {
+  direction: rtl;
+}
+
+/* 智能秤券 */
+[dir="rtl"] .smart-scale-voucher {
+  direction: rtl;
+}
+
+/* 智能血压计券 */
+[dir="rtl"] .smart-bp-monitor-voucher {
+  direction: rtl;
+}
+
+/* 智能血糖仪券 */
+[dir="rtl"] .smart-glucose-meter-voucher {
+  direction: rtl;
+}
+
+/* 智能体温计券 */
+[dir="rtl"] .smart-thermometer-voucher {
+  direction: rtl;
+}
+
+/* 智能心电仪券 */
+[dir="rtl"] .smart-ecg-monitor-voucher {
+  direction: rtl;
+}
+
+/* 智能血氧仪券 */
+[dir="rtl"] .smart-oximeter-voucher {
+  direction: rtl;
+}
+
+/* 智能睡眠监测券 */
+[dir="rtl"] .smart-sleep-monitor-voucher {
+  direction: rtl;
+}
+
+/* 智能体重秤券 */
+[dir="rtl"] .smart-body-scale-voucher {
+  direction: rtl;
+}
+
+/* 智能体脂秤券 */
+[dir="rtl"] .smart-body-fat-scale-voucher {
+  direction: rtl;
+}
+
+/* 智能运动手环券 */
+[dir="rtl"] .smart-fitness-band-voucher {
+  direction: rtl;
+}
+
+/* 智能跑鞋券 */
+[dir="rtl"] .smart-shoes-voucher {
+  direction: rtl;
+}
+
+/* 智能衣服券 */
+[dir="rtl"] .smart-clothing-voucher {
+  direction: rtl;
+}
+
+/* 智能帽子券 */
+[dir="rtl"] .smart-hat-voucher {
+  direction: rtl;
+}
+
+/* 智能背包券 */
+[dir="rtl"] .smart-backpack-voucher {
+  direction: rtl;
+}
+
+/* 智能行李箱券 */
+[dir="rtl"] .smart-luggage-voucher {
+  direction: rtl;
+}
+
+/* 智能雨伞券 */
+[dir="rtl"] .smart-umbrella-voucher {
+  direction: rtl;
+}
+
+/* 智能钥匙扣券 */
+[dir="rtl"] .smart-keychain-voucher {
+  direction: rtl;
+}
+
+/* 智能钱包券 */
+[dir="rtl"] .smart-wallet-voucher {
+  direction: rtl;
+}
+
+/* 智能卡券 */
+[dir="rtl"] .smart-card-voucher {
+  direction: rtl;
+}
+
+/* 智能标签券 */
+[dir="rtl"] .smart-tag-voucher {
+  direction: rtl;
+}
+
+/* 智能追踪器券 */
+[dir="rtl"] .smart-tracker-voucher {
+  direction: rtl;
+}
+
+/* 智能防丢器券 */
+[dir="rtl"] .smart-anti-loss-voucher {
+  direction: rtl;
+}
+
+/* 智能门禁券 */
+[dir="rtl"] .smart-access-control-voucher {
+  direction: rtl;
+}
+
+/* 智能门铃券 */
+[dir="rtl"] .smart-doorbell-voucher {
+  direction: rtl;
+}
+
+/* 智能猫眼券 */
+[dir="rtl"] .smart-peephole-voucher {
+  direction: rtl;
+}
+
+/* 智能烟雾报警器券 */
+[dir="rtl"] .smart-smoke-detector-voucher {
+  direction: rtl;
+}
+
+/* 智能燃气报警器券 */
+[dir="rtl"] .smart-gas-detector-voucher {
+  direction: rtl;
+}
+
+/* 智能水浸报警器券 */
+[dir="rtl"] .smart-water-leak-detector-voucher {
+  direction: rtl;
+}
+
+/* 智能温度传感器券 */
+[dir="rtl"] .smart-temp-sensor-voucher {
+  direction: rtl;
+}
+
+/* 智能湿度传感器券 */
+[dir="rtl"] .smart-humidity-sensor-voucher {
+  direction: rtl;
+}
+
+/* 智能光照传感器券 */
+[dir="rtl"] .smart-light-sensor-voucher {
+  direction: rtl;
+}
+
+/* 智能人体传感器券 */
+[dir="rtl"] .smart-motion-sensor-voucher {
+  direction: rtl;
+}
+
+/* 智能门窗传感器券 */
+[dir="rtl"] .smart-door-sensor-voucher {
+  direction: rtl;
+}
+
+/* 智能红外传感器券 */
+[dir="rtl"] .smart-ir-sensor-voucher {
+  direction: rtl;
+}
+
+/* 智能场景开关券 */
+[dir="rtl"] .smart-scene-switch-voucher {
+  direction: rtl;
+}
+
+/* 智能遥控器券 */
+[dir="rtl"] .smart-remote-voucher {
+  direction: rtl;
+}
+
+/* 智能网关券 */
+[dir="rtl"] .smart-gateway-voucher {
+  direction: rtl;
+}
+
+/* 智能中控券 */
+[dir="rtl"] .smart-hub-voucher {
+  direction: rtl;
+}
+
+/* 智能家庭影院券 */
+[dir="rtl"] .smart-home-theater-voucher {
+  direction: rtl;
+}
+
+/* 智能投影券 */
+[dir="rtl"] .smart-projector-voucher {
+  direction: rtl;
+}
+
+/* 智能激光电视券 */
+[dir="rtl"] .smart-laser-tv-voucher {
+  direction: rtl;
+}
+
+/* 智能微型投影券 */
+[dir="rtl"] .smart-mini-projector-voucher {
+  direction: rtl;
+}
+
+/* 智能便携投影券 */
+[dir="rtl"] .smart-portable-projector-voucher {
+  direction: rtl;
+}
+
+/* 智能户外投影券 */
+[dir="rtl"] .smart-outdoor-projector-voucher {
+  direction: rtl;
+}
+
+/* 智能车载投影券 */
+[dir="rtl"] .smart-car-projector-voucher {
+  direction: rtl;
+}
+
+/* 智能AR眼镜券 */
+[dir="rtl"] .smart-ar-glasses-voucher {
+  direction: rtl;
+}
+
+/* 智能MR眼镜券 */
+[dir="rtl"] .smart-mr-glasses-voucher {
+  direction: rtl;
+}
+
+/* 智能XR眼镜券 */
+[dir="rtl"] .smart-xr-glasses-voucher {
+  direction: rtl;
+}
+
+/* 智能全息投影券 */
+[dir="rtl"] .smart-hologram-voucher {
+  direction: rtl;
+}
+
+/* 智能全息屏券 */
+[dir="rtl"] .smart-holographic-display-voucher {
+  direction: rtl;
+}
+
+/* 智能透明屏券 */
+[dir="rtl"] .smart-transparent-display-voucher {
+  direction: rtl;
+}
+
+/* 智能柔性屏券 */
+[dir="rtl"] .smart-flexible-display-voucher {
+  direction: rtl;
+}
+
+/* 智能折叠屏券 */
+[dir="rtl"] .smart-foldable-display-voucher {
+  direction: rtl;
+}
+
+/* 智能卷轴屏券 */
+[dir="rtl"] .smart-rollable-display-voucher {
+  direction: rtl;
+}
+
+/* 智能卷轴屏券 */
+[dir="rtl"] .smart-rollable-display-voucher {
+  direction: rtl;
+}

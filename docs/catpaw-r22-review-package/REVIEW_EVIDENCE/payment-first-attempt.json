@@ -1,0 +1,28 @@
+{
+  "run_id": "codex-r22-20261111T032415Z",
+  "environment": "NODE_ENV=production; V6_ISOLATED_TEST=1 only disables dotenv and exposes no production fixture route. No mock-payment opt-in set.",
+  "identity": {
+    "pid": 18604,
+    "run_id": "codex-r22-20261111T032415Z",
+    "profile": "codex_r22",
+    "port": 4250,
+    "db_path": "E:\\逆向\\1\\docs\\evidence\\codex-r22-20261111T032415Z\\runtime.db"
+  },
+  "checks": [
+    {
+      "name": "Independent harness completed",
+      "pass": false,
+      "actual": {
+        "error": "Normal synthetic login failed"
+      }
+    }
+  ],
+  "passed": 0,
+  "failed": 1,
+  "cleanup": {
+    "pid": 18604,
+    "stopped": true,
+    "unknownProcessesTouched": false
+  },
+  "scope": "Own consistent SQLite copy, new synthetic actor, loopback HTTP. No real payment/provider/main DB used."
+}

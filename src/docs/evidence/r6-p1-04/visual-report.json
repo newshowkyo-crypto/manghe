@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-11-09T10:22:31.634Z",
+  "hasOriginalVisualEvidence": false,
+  "originalImageCount": 0,
+  "fontUsed": 74,
+  "colorUsed": 80,
+  "spacingUsed": 82,
+  "note": "原视觉证据缺失，无法完成原版 DOM/像素对照。固定保留：无法完成原版后台真实 DOM/像素对照，原因是有效后台会话缺失。"
+}

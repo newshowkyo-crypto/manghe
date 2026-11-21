@@ -1,0 +1,374 @@
+[
+  {
+    "name": "管理首页",
+    "url": "/admin/index/home"
+  },
+  {
+    "name": "基础参数配置",
+    "url": "/admin/general/website"
+  },
+  {
+    "name": "海外改造总览",
+    "url": "/admin/general/overseas_overview"
+  },
+  {
+    "name": "海外站点配置",
+    "url": "/admin/general/overseas"
+  },
+  {
+    "name": "地区合规策略",
+    "url": "/admin/compliance/region_policy"
+  },
+  {
+    "name": "概率版本快照",
+    "url": "/admin/compliance/probability_version"
+  },
+  {
+    "name": "开奖记录审计",
+    "url": "/admin/compliance/draw_audit"
+  },
+  {
+    "name": "币种配置",
+    "url": "/admin/currency_manage/currency"
+  },
+  {
+    "name": "国家币种配置",
+    "url": "/admin/currency_manage/country"
+  },
+  {
+    "name": "汇率配置",
+    "url": "/admin/currency_manage/rate"
+  },
+  {
+    "name": "后台参数设置",
+    "url": "/admin/general/base"
+  },
+  {
+    "name": "系统参数设置",
+    "url": "/admin/general/canshu"
+  },
+  {
+    "name": "邮箱发信设置",
+    "url": "/admin/general/email_set"
+  },
+  {
+    "name": "物流报价设置",
+    "url": "/admin/general/freight_set"
+  },
+  {
+    "name": "图库存储配置",
+    "url": "/admin/general/upload"
+  },
+  {
+    "name": "平台紧急维护",
+    "url": "/admin/general/weihu"
+  },
+  {
+    "name": "盲盒列表",
+    "url": "/admin/blind_box/index"
+  },
+  {
+    "name": "盲盒商品",
+    "url": "/admin/blind_box.goods/index"
+  },
+  {
+    "name": "购买方案",
+    "url": "/admin/blind_box.buy/index"
+  },
+  {
+    "name": "概率分组",
+    "url": "/admin/blind_box.odds_group/index"
+  },
+  {
+    "name": "爬塔配置",
+    "url": "/admin/general.tower_levels/index"
+  },
+  {
+    "name": "中奖记录",
+    "url": "/admin/blind_box.prize_record/index"
+  },
+  {
+    "name": "转增记录",
+    "url": "/admin/blind_box.prize_give_log/index"
+  },
+  {
+    "name": "投诉与售后",
+    "url": "/admin/ComplaintManage/index"
+  },
+  {
+    "name": "发货订单列表",
+    "url": "/admin/goods.order/index"
+  },
+  {
+    "name": "盲盒订单列表",
+    "url": "/admin/blind_box.order/index"
+  },
+  {
+    "name": "支付订单列表",
+    "url": "/admin/recharge/index"
+  },
+  {
+    "name": "分类列表",
+    "url": "/admin/goods.menu/index"
+  },
+  {
+    "name": "商品列表",
+    "url": "/admin/goods/index"
+  },
+  {
+    "name": "专属商城管理",
+    "url": "/admin/integral_points_goods/index"
+  },
+  {
+    "name": "积分点商品分类",
+    "url": "/admin/integral_points_goods_category/index"
+  },
+  {
+    "name": "客户列表",
+    "url": "/admin/member/index"
+  },
+  {
+    "name": "客户级别",
+    "url": "/admin/member.level/index"
+  },
+  {
+    "name": "资金记录",
+    "url": "/admin/member.money_log/index"
+  },
+  {
+    "name": "提现列表",
+    "url": "/admin/member.withdrawal/index"
+  },
+  {
+    "name": "签到记录",
+    "url": "/admin/member.qiandao_log/index"
+  },
+  {
+    "name": "收货地址",
+    "url": "/admin/member.address/index"
+  },
+  {
+    "name": "客户收款方式",
+    "url": "/admin/member.bank/index"
+  },
+  {
+    "name": "合作团队战绩",
+    "url": "/admin/member.popularize_log/index"
+  },
+  {
+    "name": "消费等级管理",
+    "url": "/admin/member.consumption_level/index"
+  },
+  {
+    "name": "平台出赏总览",
+    "url": "/admin/statistics/overall_statistics"
+  },
+  {
+    "name": "用户金额汇总",
+    "url": "/admin/statistics/user_game_summary"
+  },
+  {
+    "name": "充值金额配置",
+    "url": "/admin/general/recharge_set"
+  },
+  {
+    "name": "奖品转赠设置",
+    "url": "/admin/general/transfer_set"
+  },
+  {
+    "name": "系统银行管理",
+    "url": "/admin/general.bank/index"
+  },
+  {
+    "name": "消息列表",
+    "url": "/admin/notice/index"
+  },
+  {
+    "name": "标签管理",
+    "url": "/admin/MemberTag/index"
+  },
+  {
+    "name": "标签看板",
+    "url": "/admin/MemberTag/dashboard"
+  },
+  {
+    "name": "活动列表",
+    "url": "/admin/sys_reward/index"
+  },
+  {
+    "name": "一周限定",
+    "url": "/admin/newer/present"
+  },
+  {
+    "name": "每日必领",
+    "url": "/admin/task/index"
+  },
+  {
+    "name": "兑换码列表",
+    "url": "/admin/cdkey/index"
+  },
+  {
+    "name": "道具卡列表",
+    "url": "/admin/card/index"
+  },
+  {
+    "name": "客户道具卡",
+    "url": "/admin/member.card/index"
+  },
+  {
+    "name": "签到奖励设置",
+    "url": "/admin/general.qiandao_set/index"
+  },
+  {
+    "name": "分销参数设置",
+    "url": "/admin/general/fenxiao_set"
+  },
+  {
+    "name": "活码系统设置",
+    "url": "/admin/general/short_link_set"
+  },
+  {
+    "name": "口令专属红包",
+    "url": "/admin/red_packet/index"
+  },
+  {
+    "name": "上传文件管理",
+    "url": "/admin/upload_files/index"
+  },
+  {
+    "name": "前端按钮配置",
+    "url": "/admin/front_button/index"
+  },
+  {
+    "name": "新闻公告分类",
+    "url": "/admin/news.category/index"
+  },
+  {
+    "name": "新闻公告列表",
+    "url": "/admin/news/index"
+  },
+  {
+    "name": "广告图片管理",
+    "url": "/admin/advert/index"
+  },
+  {
+    "name": "系统数据清理",
+    "url": "/admin/general.sys_data_del/index"
+  },
+  {
+    "name": "活码管理列表",
+    "url": "/admin/general.short_link/index"
+  },
+  {
+    "name": "对碰概率配置",
+    "url": "/admin/blind_box_match_probability/index"
+  },
+  {
+    "name": "对碰中奖记录",
+    "url": "/admin/blind_box_match_win_record/index"
+  },
+  {
+    "name": "对碰次商品列表",
+    "url": "/admin/blind_box_match_guarantee_goods/index"
+  },
+  {
+    "name": "领主记录",
+    "url": "/admin/blind_box.lord_record/index"
+  },
+  {
+    "name": "商城优惠券",
+    "url": "/admin/Coupon/shop_index"
+  },
+  {
+    "name": "积分优惠券",
+    "url": "/admin/integral_points_coupon/index"
+  },
+  {
+    "name": "优惠券列表",
+    "url": "/admin/coupon/index"
+  },
+  {
+    "name": "客户优惠券",
+    "url": "/admin/member.coupon/index"
+  },
+  {
+    "name": "发放记录",
+    "url": "/admin/rank/prize_log"
+  },
+  {
+    "name": "日榜管理",
+    "url": "/admin/rank/rank_info_index"
+  },
+  {
+    "name": "福利房管理",
+    "url": "/admin/welfare_room/index"
+  },
+  {
+    "name": "福利房商品",
+    "url": "/admin/welfare_room_goods/index"
+  },
+  {
+    "name": "福利池管理",
+    "url": "/admin/welfare_pool/index"
+  },
+  {
+    "name": "风控数据大屏",
+    "url": "/admin/RiskAlert/dashboard"
+  },
+  {
+    "name": "总控风险预警",
+    "url": "/admin/RiskAlert/index"
+  },
+  {
+    "name": "总控预警设置",
+    "url": "/admin/RiskAlert/settings"
+  },
+  {
+    "name": "风控拦截机制",
+    "url": "/admin/security_protect/settings"
+  },
+  {
+    "name": "拦截日志",
+    "url": "/admin/security_protect/logs"
+  },
+  {
+    "name": "支付风控日志",
+    "url": "/admin/security_protect/payment_risk_log"
+  },
+  {
+    "name": "支付拒付日志",
+    "url": "/admin/security_protect/payment_chargeback_log"
+  },
+  {
+    "name": "申请列表",
+    "url": "/admin/cooperation/index"
+  },
+  {
+    "name": "协议列表",
+    "url": "/admin/agreement/index"
+  },
+  {
+    "name": "管理组设置",
+    "url": "/admin/AuthGroup/index"
+  },
+  {
+    "name": "后台管理员",
+    "url": "/admin/admin/index"
+  },
+  {
+    "name": "后台日志列表",
+    "url": "/admin/AdminLog/index"
+  },
+  {
+    "name": "后台权限管理",
+    "url": "/admin/auth/index"
+  },
+  {
+    "name": "后台操作验证",
+    "url": "/admin/general/admin_safe_set"
+  },
+  {
+    "name": "版本管理",
+    "url": "/admin/version_manager/index"
+  }
+]

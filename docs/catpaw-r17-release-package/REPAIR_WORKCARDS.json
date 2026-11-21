@@ -1,0 +1,78 @@
+{
+  "note": "Additional review issues; preserve all original49/67/93/10 and original acceptance. These six cards do not replace full remaining scope.",
+  "items": [
+    {
+      "id": "R17-P0-01",
+      "parents": [
+        "B01",
+        "V01"
+      ],
+      "title": "爬塔奖励数量与库存不守恒",
+      "source": "src/api/lib/gameplay-tower.js:330",
+      "evidence": "tower-reward-quantity.json",
+      "actual": "配置reward_qty=3，stock5→4，仅1 prize_record；奖励记录写3。",
+      "required": "按明确奖励单位真实发放全部配置数量并原子扣相同数量。覆盖1/3件、有限不足、无限-1、缺奖品、无效数量、顶层不重发、正常登录HTTP、双主体双进程竞争、同号重放变参、流水/审计/奖品/幂等故障全回滚与重启重放。查原费用/资格规则，不把修数量等同十玩法全验收。"
+    },
+    {
+      "id": "R17-P0-02",
+      "parents": [
+        "V01",
+        "V02",
+        "S02"
+      ],
+      "title": "真实提货链缺失",
+      "source": "src/h5/src/views/warehouse/PickOrder.vue:143",
+      "evidence": "independent-checks.json; pickup-current-build.png",
+      "actual": "API地址已返回1条，页面仍请选择地址；originalApi已解包数组而组件再次res.data导致丢数据；goodsList硬编码[]；POST /api/warehouse/pick_order返回404。",
+      "required": "接通真实仓库选择/本人奖品ID/数量和地址，统一客户端响应及字段，落实原路径兼容与提货状态机，空数据不能假提交。本人/他人地址奖品、保险柜/已转赠/已申请/已发货互斥、重复并发/幂等/失败回滚、运费币种、取消/发货/收货实际DB状态及真实浏览器全部适用原条件完成，不能仅补一个返回200接口。"
+    },
+    {
+      "id": "R17-P0-03",
+      "parents": [
+        "J02",
+        "J03"
+      ],
+      "title": "恢复工具仍可能停止未知进程",
+      "source": "src/api/scripts/r15-verify-p1-06-deployment.cjs:231",
+      "evidence": "Source audit only; deliberately not executed",
+      "actual": "netstat/findstr仅按端口搜PID后taskkill /F，无已创建子进程/实际DB/run所有权绑定；start-service对非dev强制test并读固定R15 run。",
+      "required": "先静态修工具保护。只停本轮确实创建且核PID/启动身份/run/DB/端口的进程；未知PID/不匹配端口非零退出且不写。完整空闲三端口profile，新一致性备份恢复到另一全新隔离DB，不覆盖活动库；真实构建产物三服务、同源API媒体JS/CSS、真实启停重放比较订单/钱包/库存/流水/幂等/outbox。建立独立生产运行入口，不把test+Vite preview当生产部署验收。"
+    },
+    {
+      "id": "R17-P1-01",
+      "parents": [
+        "V01",
+        "R6-P1-07",
+        "S02",
+        "R6-P1-04",
+        "R6-P2-02",
+        "V03"
+      ],
+      "title": "完整67/93/视觉与UX证据重做缺口",
+      "actual": "H5脚本仍放行400/401；后台四角色仍单adminToken查权限定义；视觉条件错误引用重抽31/32。",
+      "required": "原67/93每行真实实体动作、状态、网络/DB与浏览器逐项覆盖；四个新角色独立正常登录，测真实资源动作允许/拒绝和字段范围。原图同状态/viewport/DPR/字体/locale对照；无原证据逐项限制，不造像素率。不能用静态文件/返回码/脚本数量代业务；无需为凑93创建75个Vue。"
+    },
+    {
+      "id": "R17-P1-02",
+      "parents": [
+        "E01",
+        "L01",
+        "Q03"
+      ],
+      "title": "三层本地化与真实性能仍缺原条件",
+      "actual": "RTL键数>=0恒真，HTTP401语言探测不是浏览器语言切换；P95公开列表不是完整前后WebVitals。",
+      "required": "九语H5/Admin/UI/业务字段/服务错误语义与阿语导航/图标/表格/弹窗/金额混排真实链；逐键候选分类且待译必须闭环。相同机器fixture网络视口冷热条件前后LCP/真实交互INP/CLS/请求/全包体含图/API P95原始样本与错误率；有效样本不足或必要业务失败非零。保留已修API错误样本排除和服务PID内存测量。"
+    },
+    {
+      "id": "R17-P1-03",
+      "parents": [
+        "J01",
+        "S00",
+        "J03"
+      ],
+      "title": "回归前置与台账必须真实对应",
+      "actual": "奖品旧fixture不锁yfs即买，提现D-3选专用盒501；45PASS/119PASS中还有19/21、198/201、14/15与不相关证据。结构completion虽0不证明产品通过。",
+      "required": "按当前可信玩法契约建立有效正常/yfs前置和新合成奖品、保留所有断言重跑完整回归，不把501变warning或删D-3。逐条件核原acceptance/实际证据/源码run对象和退出码，失败/未测先记PARTIAL或FAIL并精确CHECKPOINT，不修改旧失败文件/independent_status/锁。福利房原规则不能拿福利池修复代签。"
+    }
+  ]
+}

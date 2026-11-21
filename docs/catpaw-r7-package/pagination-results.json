@@ -1,0 +1,8 @@
+{
+  "scope": "actual Warehouse loader executed with synthetic API pages",
+  "ordinaryCount": 40,
+  "ordinaryUnique": 40,
+  "safeCount": 40,
+  "safeUnique": 20,
+  "expectedSafeCountAfterOrdinaryLoadMore": 20
+}

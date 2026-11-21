@@ -1,0 +1,7 @@
+{
+  "database": "E:\\逆向\\1\\docs\\evidence\\r13-20261109-131855\\runtime.db",
+  "run_id": "r13-20261109-131855",
+  "sha256": "e01c51dc7a979e65f722bcc6eb236b28b37a56ef23a9a710eeeabf17d8b6c7d8",
+  "policy": "READ_ONLY_SOURCE_ONLY; create a fresh consistent backup before any write",
+  "evidence": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json"
+}

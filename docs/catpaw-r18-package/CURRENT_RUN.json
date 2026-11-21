@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED",
+  "run_id": "catpaw-r18-20261110T150000Z-7c31a9",
+  "evidence_dir": "E:\\逆向\\1\\docs\\evidence\\catpaw-r18-20261110T150000Z-7c31a9",
+  "database": "E:\\逆向\\1\\docs\\evidence\\catpaw-r18-20261110T150000Z-7c31a9\\runtime.db",
+  "profile": "catpaw_r18",
+  "ports": {
+    "api": 3950,
+    "h5": 6023,
+    "admin": 6024
+  },
+  "created_by": "catpaw-r18-local-self-verify"
+}

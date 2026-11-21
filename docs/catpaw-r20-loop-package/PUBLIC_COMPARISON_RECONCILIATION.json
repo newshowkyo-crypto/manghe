@@ -1,0 +1,205 @@
+{
+  "items": [
+    {
+      "id": "P13-COMP-01",
+      "parents": [
+        "E04",
+        "L03",
+        "L04"
+      ],
+      "condition": "Regional configuration consistency and server-enforced capabilities",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-02",
+      "parents": [
+        "L03",
+        "B05"
+      ],
+      "condition": "Three-decimal wallet and order units with actual transactions",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-03",
+      "parents": [
+        "B02",
+        "B05",
+        "A01"
+      ],
+      "condition": "Local payment lifecycle, signature, callback replay, refund and reconciliation; live providers X03",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-04",
+      "parents": [
+        "B03",
+        "R6-P1-06",
+        "R6-P2-03"
+      ],
+      "condition": "Local social-account adapter/binding and session lifecycle; live OAuth/SMS X03",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-05",
+      "parents": [
+        "B04",
+        "A01",
+        "Q01"
+      ],
+      "condition": "Local attribution event outbox, idempotency, retry and acknowledgement; live sends X03",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-06",
+      "parents": [
+        "B02",
+        "B05",
+        "R6-P1-01"
+      ],
+      "condition": "Merchandise fulfillment/refund distinct from prize fulfillment",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-07",
+      "parents": [
+        "B03",
+        "B04",
+        "A01"
+      ],
+      "condition": "Event-driven notification preferences, deduplication and retry; live delivery X03",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-08",
+      "parents": [
+        "B02",
+        "R6-P1-01"
+      ],
+      "condition": "Local shipment timeline adapter and out-of-order callbacks; live carrier X03",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": "X03",
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-09",
+      "parents": [
+        "A01",
+        "L03",
+        "Q03"
+      ],
+      "condition": "Reconcile operational metrics against currency-aware detail fixtures",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-10",
+      "parents": [
+        "R6-P1-06",
+        "A01"
+      ],
+      "condition": "Organizational and row-level permissions: compare target scope before implementation",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-11",
+      "parents": [
+        "C03",
+        "R6-P1-03",
+        "L01",
+        "E01"
+      ],
+      "condition": "Localized campaign images/buttons/business content, beyond locale keys",
+      "status": "UNRECONCILED",
+      "decision_reason": "",
+      "external_group": null,
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    },
+    {
+      "id": "P13-COMP-12",
+      "parents": [
+        "S02",
+        "E05"
+      ],
+      "condition": "Native App/mini-program/Java delivery differs from current stack; no framework replacement",
+      "status": "UNRECONCILED",
+      "decision_reason": "Native App/mini-program/Java delivery is a different technology stack from current Vue3+H5 implementation; no framework replacement in scope",
+      "external_group": null,
+      "evidence_current": [],
+      "command_current": "",
+      "exit_code_current": null,
+      "actual_current": "",
+      "assertions": []
+    }
+  ]
+}

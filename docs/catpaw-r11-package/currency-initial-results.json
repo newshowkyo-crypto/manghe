@@ -1,0 +1,47 @@
+[
+  {
+    "test": "isolated service identity",
+    "pid": 33368,
+    "port": 61782,
+    "db": "E:\\逆向\\1\\docs\\audit-evidence-r11-20261109\\runtime.db"
+  },
+  {
+    "test": "normal synthetic login",
+    "currency": "JPY",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "currency order conversion",
+    "currency": "JPY",
+    "code": 400,
+    "boxPriceCnyMinor": 12900,
+    "configuredCnyJpyRate": 20,
+    "expectedMinor": 2580,
+    "actualBalanceDelta": 0
+  },
+  {
+    "test": "JPY withdrawal unit consistency",
+    "requestedMajor": 100,
+    "expectedMinor": 100,
+    "code": 200,
+    "actualBalanceDelta": 10000,
+    "actualFreezeDelta": 10000,
+    "storedAmount": 10000
+  },
+  {
+    "test": "normal synthetic login",
+    "currency": "CNY",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "currency order conversion",
+    "currency": "CNY",
+    "code": 400,
+    "boxPriceCnyMinor": 12900,
+    "configuredCnyJpyRate": 20,
+    "expectedMinor": 12900,
+    "actualBalanceDelta": 0
+  }
+]

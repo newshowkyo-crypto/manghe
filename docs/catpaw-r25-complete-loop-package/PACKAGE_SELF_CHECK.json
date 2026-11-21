@@ -1,0 +1,32 @@
+{
+  "scope": "Tooling/structure gates ONLY; no product acceptance performed by this self-check",
+  "tests": [
+    {
+      "name": "Rejects generic PASS self-certification",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "Rejects report reference as execution command",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "Rejects missing original coverage row",
+      "result": "PASS_REJECTED"
+    }
+  ],
+  "ordinary_mode": {
+    "exit_code": 0,
+    "output": "{\"original_parents\": 49, \"rows_pending\": 170, \"row_cases_pending\": 1180, \"local_parent_reviews_pending\": 45, \"local_original_conditions_pending\": 119, \"additional_issue_subconditions_pending\": 45, \"public_comparisons_pending\": 12, \"scope\": \"Structure/evidence references and closure gates only, NOT product/independent acceptance\"}"
+  },
+  "unfinished_completion_gate": {
+    "exit_code": 1,
+    "expected_nonzero": true,
+    "output": "FAIL: Review issue still open: R19-01"
+  },
+  "native_python_readonly_preflight": {
+    "exit_code": 0,
+    "source": "docs/evidence/r15-20261110T135852Z-163407/runtime.db",
+    "no_database_or_config_written": true
+  },
+  "note": "UNRECONCILED requires checking existing implementation/evidence, not rewriting all product functionality. Structure checks cannot determine all business semantics."
+}

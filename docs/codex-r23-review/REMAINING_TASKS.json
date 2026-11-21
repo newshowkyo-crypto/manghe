@@ -1,0 +1,71 @@
+{
+  "verdict": "PARTIAL_FIXES_VERIFIED_NOT_COMPLETE",
+  "finance_pass": 9,
+  "finance_fail": 2,
+  "migration_pass": 1,
+  "migration_fail": 3,
+  "tested_new_failure_groups": 4,
+  "additional_static_guard_review_groups": 1,
+  "issues": [
+    {
+      "id": "R23-P0-01",
+      "parents": [
+        "B05",
+        "A01",
+        "A02"
+      ],
+      "status": "OPEN",
+      "title": "调账和批补同号重试重复加钱",
+      "actual": "新管理员正常登录，同一个request_id/同一body连续两次请求；arbitrate和batch_compensate均200/200，CNY钱包各+200而非+100。",
+      "required": "把主体/动作/规范化完整业务摘要/request_id的唯一约束、幂等结果与资金流水和适用审计放同事务；同号同参重放原结果、变参拒绝、新号新动作。批量每项SAVEPOINT保护保留，明确批次幂等与成员去重；正常/失败恢复/双进程竞争/重启/故障全核DB。仲裁、批补、投诉补偿等同类入口原验收均须核。"
+    },
+    {
+      "id": "R23-P1-01",
+      "parents": [
+        "E05",
+        "J02",
+        "S01"
+      ],
+      "status": "OPEN",
+      "title": "dry-run实际写入版本表",
+      "actual": "原本无schema_version的新合成迁移库，--dry-run exit0但新增该表，文件hash改变。",
+      "required": "真正只读预检，在只读连接中读元信息并生成计划，不做CREATE/ALTER/UPDATE；缺表也只报告。验证dry-run前后schema/data/hash不变、来源身份明示。"
+    },
+    {
+      "id": "R23-P1-02",
+      "parents": [
+        "L03",
+        "E05",
+        "B05"
+      ],
+      "status": "OPEN",
+      "title": "迁移将历史非CNY订单统一标CNY",
+      "actual": "带明确synthetic JPY来源信息的旧支付行，执行后currency=CNY。",
+      "required": "按历史订单/支付来源版本和可信币种证据分类回填；不能凭当前钱包币种推断所有历史币种，也不能无条件全CNY。未知币种隔离/legacy_unverified，写前拒绝错误结算，不盲改金额或假定1:1。CNY/JPY/三位币种和未知来源逐例。"
+    },
+    {
+      "id": "R23-P1-03",
+      "parents": [
+        "E05",
+        "J02"
+      ],
+      "status": "OPEN",
+      "title": "回滚丢索引触发器和约束",
+      "actual": "rollback重建支付表后既有索引/触发器消失，payment_method和payment_status的NOT NULL也丢失。",
+      "required": "保存原schema/索引/触发器/外键/约束并完整恢复，升级回滚均在明确目标和事务中；有v2新数据先备份并处理有损回退策略。回滚前后逐schema与记录/资产/幂等核对，不只表存在和行数。"
+    },
+    {
+      "id": "R23-P1-04",
+      "parents": [
+        "S01",
+        "J02",
+        "E05"
+      ],
+      "status": "SOURCE_REVIEW_REQUIRED",
+      "title": "迁移工具默认主库且缺写身份保护",
+      "actual": "migrate-v2.js在未给DB_PATH时回退database/v6max.db；无新run/路径/硬链接/真实目标身份保护，模式参数也未互斥校验。本轮未执行该危险默认路径。",
+      "required": "写迁移要求显式绝对目标/唯一模式、受控新run与非主库真实路径/别名硬链接保护、源/目标身份；默认无参数或危险目标非零且零写。只在自有新库验证这些拒绝，不通过主库实测。SAVEPOINT名字改内部生成并严格校验正整数ID，避免插值外部标识符。"
+    }
+  ],
+  "note": "Not a full remaining-parent count. 501 safely disables unimplemented payment handlers; it does not close original payment capability acceptance. Original49/123/33TODO/67/93/10/12 and external groups remain."
+}

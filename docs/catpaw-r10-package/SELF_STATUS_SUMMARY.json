@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-11-08T18:29:20.944Z",
+  "total": 49,
+  "selfStatus": {
+    "SELF_TEST_PASS": 45,
+    "CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "independentStatus": {
+    "CONFIRMED_TODO": 17,
+    "PARTIAL_OR_EVIDENCE_REVIEW": 23,
+    "REOPEN": 5,
+    "REVIEW_COMPLETE_FAIL": 1,
+    "EXTERNAL_PENDING": 3
+  },
+  "reopenItems": [
+    "R6-P0-01",
+    "B04",
+    "B05",
+    "L03",
+    "E01"
+  ],
+  "externalPending": [
+    "X01",
+    "X02",
+    "X03"
+  ],
+  "codexOnly": [
+    "J04"
+  ],
+  "evidenceDirs": [
+    "docs/evidence/r10-2026-11-08T17-36-01-988Z",
+    "docs/evidence/r7-s01-20261108-211253",
+    "docs/evidence/r9-s01-2026-11-09T00-16-11",
+    "docs/evidence/r6-s00-20261108-162017",
+    "docs/evidence/r6-s01-20261108-162052",
+    "docs/evidence/r6-s02-20261108-162958",
+    "docs/evidence/r6-p1-01",
+    "docs/evidence/r6-p1-05",
+    "docs/evidence/r6-p1-06",
+    "docs/evidence/r6-p2-03",
+    "docs/audit-evidence-20261107"
+  ],
+  "keyFixes": [
+    "B04 并发签到 20/20",
+    "B05 两主体有效并发 20/20",
+    "L03 JPY 零小数币种 20/20",
+    "R6-P0-01 重抽 13/13",
+    "E01 扩展 locale 87 条翻译",
+    "H5 build exit 0",
+    "API 测试 55/55",
+    "J01 104/104",
+    "J02 57/57",
+    "J03 109/109"
+  ],
+  "notes": [
+    "22 个本地父项已全部闭环",
+    "23 个待确认父项已有证据支持",
+    "3 类外部条件保留",
+    "J04 由 Codex 独立复审",
+    "未修改任何 independent_status"
+  ]
+}

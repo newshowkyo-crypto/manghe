@@ -1,0 +1,25 @@
+进入E:\逆向\1，完整执行docs/catpaw-r25-complete-loop-package/。你是Catpaw实现和自验代理，Codex负责后续独立复审。目标是“这次剩余问题＋全部原本地任务真正完成”，不是只修最新问题、某批或10组卡就报全完。
+
+先读README、AUDIT_R24、VERIFIED_PROGRESS、CONSTRAINTS、LOCAL_SCOPE、EXECUTION_GUIDE、LATEST_REPAIR_CARDS、WORKCARDS、PARENT_WORKCARDS、ISSUE_CLOSURES、SCOPE_RECONCILIATION、ROW_COVERAGE、PUBLIC_COMPARISON_RECONCILIATION、EVIDENCE_RULES、FINAL_DELIVERY_REQUIREMENTS、CHECKPOINT和COMMANDS，再读ORIGINAL_SCOPE_REFERENCE全部原指导/TASKS/CONDITIONS/原33TODO/67/93/10/12比较及reference/ORIGINAL_FULL_SCOPE、BASE_EXECUTION_GUIDE_R7与历史细节；历史远程步骤禁止执行，最新事实以R24独立证据为准。
+
+范围固定：原49父项/123条件（119本地、J04独立、3外部）、原33TODO、67前台/93后台/10玩法共170行、12公开比较，原31项返修验收与最新14项合并共45新增子条件。唯一活跃原台账仍docs/catpaw-r15-package/TASKS.json/CONDITIONS.json；本包覆盖记录是补充核验，不是第二份原任务源。原ID/acceptance/trace/independent_status/TASK_BASELINE_LOCK/PACKAGE_BASELINE和分母不变，允许追加适用子例不删原条件。UNRECONCILED只是待核覆盖，不是把已好功能清零。已有实现/有效证据先查再复用，补真实缺口，不从头重造或批量继承45/119PASS。
+
+已独立通过的修复保留：生产模拟支付501拒绝无写、JPY1→1、批补流水失败项SAVEPOINT零写、普通同号同参各只加一次、已有DB dry-run hash不变、已知JPY迁移正向、回滚恢复测试索引触发器NOT NULL；前轮提货后页/正确回仓库、goods3件守恒和锁箱/变参/塔顶/空池边界也保留。501是风险止损，不是支付本地完整能力或X03真实联调完成。
+
+最高优先R24-P0-01：批补每项RELEASE先提交钱，最后另起事务写幂等；幂等插入故障时500但钱包+100，恢复同号后累计200。资金/流水/批次幂等结果/适用审计必须真实同事务或完整可恢复协议，不能在末尾只包一条INSERT就称同事务。故障恢复同号只一笔；双API进程同参竞争、同号变参409、不同ID同钱包累加、故障/重启重放均核DB；唯一键不要以body_hash维度允许同号不同参数两笔。批次去重、目标权限、币种/精度/边界与内部SAVEPOINT标识符/严格正整数ID，仲裁批补投诉补偿各适用原条件全验。
+
+随后R24-P1-01/02：历史明确CNY/当前钱包JPY仍应CNY，历史未知即使member有币种也隔离，不能用当前member替历史来源。dry-run不存在目标不得创建文件，必须真正只读fileMustExist打开且缺失非零；已有目标全情形hash/schema/data无写。迁移显式绝对目标/唯一模式、realpath与inode/硬链接/主库及旧冻结run拒绝/受控新目标身份；用新合成替身测拒绝，不实际对主库别名执行。回滚保留原schema/索引触发器/FK/NOT NULL/唯一约束和版本元数据，有新v2数据时明确有损回退备份策略。正式部署迁移链含payment.currency、funds幂等等全部新schema，从提交来源新副本完整升级/重复/失败回滚/恢复目标真实服务身份及重放，不只手工修主库或seed表。
+
+先审所有写/迁移/恢复/清理/停止脚本，再按COMMANDS做只读预检和新readonly-backup一致性副本、新随机合成会员四后台角色正常登录、完整新API/H5/Admin端口profile；冲突换整组，核实际PID/run/DB/profile/端口与自建启动实例。所有旧runtime包括Codex库、主库、原图/快照/hash/旧证据只读；现有与未知进程不接管/重启/停止。只127.0.0.1，不读旧凭据/.env秘密/旧Cookie、不原站登录探查采集/私人第三方/真实资金供应商联调，不规避验证/拦截/系统策略，不生产发布。恢复到另一全新目标，结束只清理核实自有服务/浏览器/fixture。
+
+严格按EXECUTION_GUIDE批次0至7循环全部原条件：下一未关原条件或场景→读原acceptance和来源→核已有实现/真实可复用证据→最小补缺→正常/失败/有效双主体跨进程竞争/同参一次变参拒绝新号/故障恢复回滚/重启/必要真实浏览器→断言响应DB钱包冻结库存订单奖品流水幂等审计状态UI→保存实际命令cwd/非秘密环境/run PID DB/profile端口/代码构建hash/退出码/实体对象/原始HTTP DB浏览器性能迁移→更新唯一自验源、本包四份覆盖与CHECKPOINT→下一项。不能只完成最新14或全部45新增子例而漏原119/170行。
+
+继续全部原资金商城券运费售后履约、账号运营佣金冻结积分签到VIP、十玩法独立规则来源/资格费用次数保底锁箱队列/候选版本/结算退出与仓库分页保险柜转赠兑换重抽发货收货互斥；原53盒500奖品字段来源与不可变hash、素材字体音效活动和API/H5/Admin HTTP MIME解码语义、127collector完整流程；原93后台实际字段动作分页四角色权限专用工作流统计审批导出维护；67实体状态功能/视觉/UX/无障碍与多尺寸。普通CRUD/一张HTML200/非空快照/角色登录不能代全动作。
+
+九语递归叶键变量复数语义例外，原五语加四扩展H5/Admin/UI业务字段API错误三层真实切换与请求locale，阿语导航图标表格弹窗金额混排，不能用不限locale的日文白名单放过中文。原5币种/成交汇率快照/IANA日切跨日DST、国家/暗色五动画/reduced-motion/PWA真实接管安装更新离线隐私缓存/站点隔离/MySQL准备与可用本地实例演练。真实同条件前后LCP/真实交互INP/CLS及原始样本、API P95错误率/全部请求包体含图/服务资源；17932ms不可过2.5s，null/无样本不是0或PASS，HTTP/resourceEnd不代WebVitals。恢复目标实际启动三服务同源资源、资产订单库存流水幂等outbox一致及重启重放/迁移回滚。
+
+每SATISFIED必须全部适用条件实测，真实非空evidence_current、实际command_current/exit_code_current/actual_current和具体断言预期实值；禁止“预期PASS实际PASS”“completion=closed”“see FINAL_DELIVERY_REPORT.md”。部分先子例/PARTIAL，必要失败非零，不warning/skip/删断言/吞错误或改旧失败。ROW_COVERAGE正常/浏览器不能NA，其他不适用必须原来源证据，不能整行豁免。原图缺失逐行写限制不造像素率。
+
+X01原后台有效会话、X02原素材真实刷新、X03真实支付通知OAuth承运地域供应商，仅各对应原外部条件待验；J04独立不是第四外部。本地未完不能转BLOCKED，原父项夹真实外部条件保留PARTIAL并精确列本地已完/外部未验。固定保留“无法完成原版后台真实 DOM/像素对照，原因是有效后台会话缺失”。
+
+持续到全部适用本地原条件与新增反例/170行/12比较真闭环。上下文不足精确CHECKPOINT父子场景、源码、最后命令退出、run实体证据、失败原因和下一动作，下一轮从此续接，不造全完也不让Codex补开发。最终交唯一FINAL、五专项、原完整矩阵、四覆盖记录、原始证据索引、已知差异/外部3组/迁移性能恢复和真实清理；运行原validator及本包普通/--completion仅结构门槛，不证明业务或独立通过。全部本地真完成后称“本地自验交付，待Codex独立复审”。

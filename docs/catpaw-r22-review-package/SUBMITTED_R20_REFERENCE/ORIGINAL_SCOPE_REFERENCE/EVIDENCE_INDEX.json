@@ -1,0 +1,14 @@
+{
+  "audit_dir": "docs/evidence/codex-r15-20261109T132154Z",
+  "core": "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json",
+  "files": [
+    "docs/evidence/codex-r15-20261109T132154Z/actors-381e4c2d-95db-4194-93b9-690cdff85d85.json",
+    "docs/evidence/codex-r15-20261109T132154Z/bootstrap.json",
+    "docs/evidence/codex-r15-20261109T132154Z/independent-http-cleanup.json",
+    "docs/evidence/codex-r15-20261109T132154Z/independent-http-counterexamples.json",
+    "docs/evidence/codex-r15-20261109T132154Z/independent-service-counterexamples.json",
+    "docs/evidence/codex-r15-20261109T132154Z/submitted-conditions.json"
+  ],
+  "submitted_validator_exit": 0,
+  "scope": "Local independent subset/counterexamples; not exhaustive UI/visual/semantic audit"
+}

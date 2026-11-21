@@ -1,0 +1,21 @@
+进入 E:/逆向/1。你是Catpaw开发和自验代理，Codex负责独立复审。
+
+完整读取 docs/catpaw-r8-package/README.md、LOCAL_SCOPE.md、CONSTRAINTS.md、AUDIT_R8.md、TASKS.json、TASK_MATRIX.md、VERIFIED_SUBCASES.json、GUIDE.md、BASE_EXECUTION_GUIDE_R7.md、ORIGINAL_FULL_SCOPE.md及H5_67/ADMIN_93/GAMEPLAY_10细表。
+
+当前R8独立结论FAIL。保留原49项：本轮新增完整关闭上层任务0，6个明确子项通过；48上层项未闭环=45本地（15明确失败、30部分通过或证据不足）+3外部条件。不是48个新缺陷。不要重报已修的资源动作并集、跨列表重复追加、version_id误当重抽次数、两页金额显示、缺API默认放行等旧事实。
+
+立即按GUIDE持续实施全部剩余任务：
+1 正确bcrypt合成fixture、自动49行状态汇总、新一致性隔离副本及实际服务库身份；
+2 重抽最终等级odds_id非空/事务/资格费用策略、保险柜操作双侧刷新/失败页码回滚；
+3 主动启动自己的API/H5/Admin，完成全API/十玩法/商城账号运营/资金幂等状态回滚、历史数据版本、全素材CLI映射和93后台真实动作；
+4 67前台同状态视觉UX、全局有效CSS、九locale实际翻译和RTL、多币种/时区、暗色五动画/PWA/多站点；
+5 真实静态检查和性能前后量测，正确路径/一致性备份恢复与仅停自身PID的部署演练；
+6 完整UI链与必要回归、准确最终交付，交Codex复验。
+
+启动本地服务是你的工作，不是外部依赖，也不应只等Codex来跑。Codex验证BOX92×10成功使用的是自己的正确bcrypt副本，不代表你的交付fixture已修。重抽返回成功后odds_id被写NULL、保险柜DB移出但UI卡片未消失必须真实验证关闭。
+
+逐项循环：反例/前置→局部实现→正常及失败/重复回滚断言→实际命令/退出码/脱敏输出/对象金额状态/截图DB证据→更新self_status_current和细表→下一项。父项有任一原完成条件未满足不能全PASS；不要把13/24等部分失败标整批完成。使用包内状态校验脚本自动统计49行，不手写矛盾summary。
+
+只在本地项目、存量非敏感证据、缓存和127.0.0.1合成fixture工作。不访问原站/第三方私人系统、不读旧凭据、不处理验证码或规避工具限制。工具受限只停相应操作；其他本地继续。现有stop/restore/rollback不得试跑；先修保护后只在自己副本/进程演练。正式迁移和对外发布本轮只准备方案。
+
+维护CHECKPOINT.md的当前ID、实际run/PID/端口/DB身份、真实证据与下一条可执行命令。本地TODO/FAIL持续做，不停在计划或首批；会话受限写未完成续跑。X01/X02/X03精确登记，不扩大为本地BLOCKED，不自改独立FAIL。最终输出自验交付，待Codex独立复验。

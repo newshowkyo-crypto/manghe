@@ -1,0 +1,91 @@
+{
+  "verdict": "FAIL_NOT_COMPLETE_NOT_READY_FOR_PRODUCTION",
+  "priority_local_issue_groups": 6,
+  "independent_test_assertions_failed": 9,
+  "note": "6 repair groups are not6 original parent IDs or all remaining bugs. Original full scope must still be reconciled;48PASS is only a submitted claim.",
+  "issues": [
+    {
+      "id": "R22-P0-01",
+      "parents": [
+        "B05",
+        "R6-P2-03",
+        "B04"
+      ],
+      "title": "生产模式模拟支付直接到账",
+      "evidence": "payment-independent-results.json",
+      "actual": "go_pay/newer_pay/paypal_capture无支付方确认或签名，NODE_ENV=production本地实例仍各返回200、钱包+1000。",
+      "required": "普通会员不能发起到账确认；模拟器必须显式隔离且生产不可启用，真实到账只能由可信供应商确认或已验证签名/金额/币种/订单归属的事件进入同一事务。回调验签与幂等共用已存在的正确服务，不能新增另一条直接改余额路径。无供应商时停在pending，不伪造paid。"
+    },
+    {
+      "id": "R22-P0-02",
+      "parents": [
+        "B05",
+        "A01",
+        "A02"
+      ],
+      "title": "支付及补偿故障留下部分资金写入",
+      "evidence": "payment-independent-results.json",
+      "actual": "三支付入口money_log故障→500但钱包+1000且payment_status=paid；batch_compensate故障→200+failedItems1但钱包+100且无流水。",
+      "required": "钱包/支付状态/流水/幂等/审计适用项同事务；批量操作明确全批原子或每项SAVEPOINT原子，失败项不许有余额写入，不能catch后提交半笔。多层存储故障、恢复原号重放、跨入口同号/变参、有效双进程竞争、重启重放均核DB守恒。"
+    },
+    {
+      "id": "R22-P1-01",
+      "parents": [
+        "B05",
+        "L03",
+        "A01"
+      ],
+      "title": "后台调账硬编码CNY导致JPY放大100倍",
+      "evidence": "payment-independent-results.json",
+      "actual": "正常新超管登录后向JPY会员amount=1调账，code200而钱包+100；代码仲裁/批补toCents(amount,CNY)。",
+      "required": "明确定义后台amount币种/单位并按目标钱包币种转换或写前拒绝不支持币种。覆盖CNY/JPY和三位币种、混合币种批次、金额精度/越界/负数与冻结账本；调账/投诉补偿/批补/统计对账逐入口一致，原字段来源迁移不可盲改。"
+    },
+    {
+      "id": "R22-P1-02",
+      "parents": [
+        "S01",
+        "E05",
+        "J02"
+      ],
+      "title": "提交隔离库与新增充值代码不兼容",
+      "evidence": "payment-independent-results.json;payment-migration-api.log",
+      "actual": "从最新R15 CURRENT_RUN库只读backup后，recharge_balance返回500：payment_log无currency列。独立支付路径测试另建合成pending行，无表结构修改，也没有把该失败掩盖为PASS。",
+      "required": "提交并演练正式版本化迁移，保证新一致性副本从交付源升级后可运行新代码；从原版本到目标版本dry-run/备份/恢复/回滚，不能只修主库或测试脚本临时加列。ISOLATION文档宣称服务使用主库，代码hash为未展开命令文本，须用实际新run服务身份和真实hash更正。"
+    },
+    {
+      "id": "R22-P1-03",
+      "parents": [
+        "S00",
+        "J03",
+        "X01",
+        "X02",
+        "X03"
+      ],
+      "title": "48/49与外部组完成口径失真",
+      "actual": "新ACCEPTANCE_TASKS_R6把X01/02/03写PASS，但X01报告PARTIAL仍缺会话，X02 DEPENDENCY_REVIEW仍用占位，X03仅本地模拟；与唯一活跃R15/R20体系矛盾。",
+      "required": "旧R6表保留历史，恢复唯一活跃任务来源和真实自验/独立/外部三口径。X01原93内页DOM/像素仍待会话，X02占位不代真实原素材刷新，X03本地模拟不代真实供应商联调；J04独立而非第四外部。不能修改原ID/acceptance/trace/independent_status/锁或分母。"
+    },
+    {
+      "id": "R22-P1-04",
+      "parents": [
+        "B01",
+        "V01",
+        "R6-P1-07",
+        "E01",
+        "L01",
+        "Q03",
+        "J02",
+        "J03"
+      ],
+      "title": "原范围验收仍有未完成与错配证据",
+      "actual": "最新自验材料仍写Admin89/93另4人工、VIP开发中；H5脚本GET页面HTTP200即PASS；pool以ranking/index代验且lock400放行；现有WebVitals冷LCP17932ms标PASS、INP无条目标未验。",
+      "required": "保留真实进展，但原49/123/33TODO/67/93/10/12逐条件补齐：十玩法独立规则；全部93工作流与四后台角色；67实体动作/状态/视觉UX；九语H5/Admin业务/错误语义与RTL；真实WebVitals按原阈值；恢复目标资产级重放。原risk_check和freight_quote仍501，核其原适用条件继续实现或有来源的范围决议，不能止损当完成。"
+    }
+  ],
+  "external_groups": [
+    "X01",
+    "X02",
+    "X03"
+  ],
+  "codex_review": "J04 this round independent verdict FAIL; immutable independent fields not changed."
+}

@@ -1,0 +1,158 @@
+{
+  "original_parent_count": 49,
+  "items": [
+    {
+      "id": "P13-COMP-01",
+      "parents": [
+        "E04",
+        "L03",
+        "L04"
+      ],
+      "status": "TODO",
+      "condition": "Regional configuration consistency and server-enforced capabilities",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-02",
+      "parents": [
+        "L03",
+        "B05"
+      ],
+      "status": "IN_PROGRESS",
+      "condition": "Three-decimal wallet and order units with actual transactions",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-03",
+      "parents": [
+        "B02",
+        "B05",
+        "A01"
+      ],
+      "status": "TODO",
+      "condition": "Local payment lifecycle, signature, callback replay, refund and reconciliation; live providers X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-04",
+      "parents": [
+        "B03",
+        "R6-P1-06",
+        "R6-P2-03"
+      ],
+      "status": "TODO",
+      "condition": "Local social-account adapter/binding and session lifecycle; live OAuth/SMS X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-05",
+      "parents": [
+        "B04",
+        "A01",
+        "Q01"
+      ],
+      "status": "TODO",
+      "condition": "Local attribution event outbox, idempotency, retry and acknowledgement; live sends X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-06",
+      "parents": [
+        "B02",
+        "B05",
+        "R6-P1-01"
+      ],
+      "status": "TODO",
+      "condition": "Merchandise fulfillment/refund distinct from prize fulfillment",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-07",
+      "parents": [
+        "B03",
+        "B04",
+        "A01"
+      ],
+      "status": "TODO",
+      "condition": "Event-driven notification preferences, deduplication and retry; live delivery X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-08",
+      "parents": [
+        "B02",
+        "R6-P1-01"
+      ],
+      "status": "TODO",
+      "condition": "Local shipment timeline adapter and out-of-order callbacks; live carrier X03",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-09",
+      "parents": [
+        "A01",
+        "L03",
+        "Q03"
+      ],
+      "status": "TODO",
+      "condition": "Reconcile operational metrics against currency-aware detail fixtures",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-10",
+      "parents": [
+        "R6-P1-06",
+        "A01"
+      ],
+      "status": "SCOPE_REVIEW",
+      "condition": "Organizational and row-level permissions: compare target scope before implementation",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-11",
+      "parents": [
+        "C03",
+        "R6-P1-03",
+        "L01",
+        "E01"
+      ],
+      "status": "TODO",
+      "condition": "Localized campaign images/buttons/business content, beyond locale keys",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    },
+    {
+      "id": "P13-COMP-12",
+      "parents": [
+        "S02",
+        "E05"
+      ],
+      "status": "SCOPE_REVIEW",
+      "condition": "Native App/mini-program/Java delivery differs from current stack; no framework replacement",
+      "source": "https://www.huzhan.com/code/goods486478.html",
+      "source_type": "public marketing claim; not independently verified",
+      "local_reference": "PUBLIC_LISTING_GAP_REVIEW.md"
+    }
+  ]
+}

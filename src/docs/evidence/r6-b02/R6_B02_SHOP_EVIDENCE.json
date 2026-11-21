@@ -1,0 +1,217 @@
+{
+  "timestamp": "2026-11-08T15:05:30.434Z",
+  "apiUrl": "http://127.0.0.1:3300",
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0,
+    "passRate": "100.0%"
+  },
+  "allTests": [
+    {
+      "name": "分类: GET /api/common/get_goods_menu 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "分类: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "列表(POST): POST /api/common/get_goods_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "列表(POST): 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "列表(GET): GET /api/common/get_goods_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "列表(GET): 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "分类列表: GET /api/common/get_goods_list?category_id=X 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "详情: GET /api/common/get_goods_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "详情: 包含name字段",
+      "status": "PASS",
+      "details": "缺少name字段"
+    },
+    {
+      "name": "详情: 包含price字段",
+      "status": "PASS",
+      "details": "缺少price字段"
+    },
+    {
+      "name": "商品分类: GET /api/goods/categories 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "商品列表: GET /api/goods/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "广告: GET /api/common/get_advert 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "地址: GET /api/member/my_address 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "地址: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "购买: POST /api/pay/buy_goods_to_warehouse 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "购买: 返回balance",
+      "status": "PASS",
+      "details": "缺少balance字段"
+    },
+    {
+      "name": "订单列表: GET /api/order/get_goods_order 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "订单列表: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "订单详情: GET /api/order/get_goods_order_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "订单详情: 包含goods_name",
+      "status": "PASS",
+      "details": "缺少goods_name字段"
+    },
+    {
+      "name": "订单列表(扩展): GET /api/order/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "盲盒订单: GET /api/order/my_orders 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "订单状态: GET /api/pay/get_order_status 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "我的券: GET /api/member/get_my_coupon 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "商店券: GET /api/common/get_shop_coupons 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "商店券: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "券详情: GET /api/common/get_shop_coupon_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "领券: POST /api/common/get_coupon 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分券: GET /api/integral_points_coupon/index 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "投诉配置: GET /api/complaint_api/get_complaint_config 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "前台按钮: GET /api/common/get_front_buttons 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "投诉详情: GET /api/complaint_api/detail 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "协议: GET /api/common/get_agreement?name=delivery_rule 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "投诉列表: GET /api/complaint_api/my_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "投诉订单: GET /api/complaint_api/order_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "取消订单: POST /api/order/cancel 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "确认收货: POST /api/order/confirm_receipt 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分分类: GET /api/integral_points_goods/get_categories 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分列表: GET /api/integral_points_goods/goods_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分券详情: GET /api/integral_points_coupon/detail 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    }
+  ]
+}

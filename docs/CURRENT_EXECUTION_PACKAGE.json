@@ -1,0 +1,6 @@
+{
+  "package_dir": "docs/catpaw-r15-package",
+  "task_source": "docs/catpaw-r15-package/TASKS.json",
+  "condition_source": "docs/catpaw-r15-package/CONDITIONS.json",
+  "enforce_fresh_test_run": true
+}

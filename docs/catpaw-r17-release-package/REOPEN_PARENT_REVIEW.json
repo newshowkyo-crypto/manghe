@@ -1,0 +1,81 @@
+{
+  "scope": "Independent review findings, does not mutate original independent_status or implementation ledger",
+  "minimum_only": true,
+  "parents": [
+    {
+      "id": "S00",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "自验状态与实际证据矛盾，不能把未通过/不相关文件计完整PASS。"
+    },
+    {
+      "id": "S02",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "67/93覆盖证据自身含失败；提货动作漏掉实际提交接口。"
+    },
+    {
+      "id": "B01",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "独立复现爬塔奖励数量3实际1；四个边界修复不覆盖全部十玩法原规则。"
+    },
+    {
+      "id": "R6-P1-07",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "93后台证据19/21，单管理员查询权限定义不等于四角色实际授权/工作流。"
+    },
+    {
+      "id": "R6-P1-04",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "视觉比较条件引用重抽脚本31/32文件，无同状态截图/DOM/差图证明。"
+    },
+    {
+      "id": "R6-P2-02",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "颜色/布局/视口条件引用重抽结果，不能证明真实样式与多尺寸测量。"
+    },
+    {
+      "id": "V01",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "提货页合成地址返回正常但UI不显示，商品列表硬编码空，提交接口404。"
+    },
+    {
+      "id": "V02",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "真实点击提货提交仅提示选地址，未进入提交链；状态恢复/提交闭环不成立。"
+    },
+    {
+      "id": "V03",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "无障碍/对比/动效条件引用重抽文件，证据与条件不匹配。"
+    },
+    {
+      "id": "L01",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "业务错误/Admin/字段三层本地化未由普通键存在或未登录401证明。"
+    },
+    {
+      "id": "Q03",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "现文件只给API统计/包体，缺原要求同条件前后LCP/交互INP/CLS原始样本。"
+    },
+    {
+      "id": "E01",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "真实九语切换/三层语义/RTL布局不能由配置扫描或恒真rtlKeys.length>=0签通过。"
+    },
+    {
+      "id": "J01",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "本次完整回归退出1；奖品测试缺新锁箱前置，提现D-3选到专用玩法501；旧证据29/32。"
+    },
+    {
+      "id": "J02",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "部署脚本按端口taskkill且无所有权绑定；缺实际生产目标/全三服务/资产级重启重放验收。"
+    },
+    {
+      "id": "J03",
+      "review": "NOT_ACCEPTED_AS_FULL_PASS",
+      "reason": "唯一最终完成声明必须撤回/更正，119条件部分引用失败和不相关证据。"
+    }
+  ]
+}

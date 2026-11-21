@@ -1,0 +1,854 @@
+{
+  "timestamp": "2026-11-08T15:04:52.549Z",
+  "apiUrl": "http://127.0.0.1:3300",
+  "summary": {
+    "total": 78,
+    "passed": 78,
+    "failed": 0,
+    "passRate": "100.0%"
+  },
+  "modules": [
+    {
+      "id": "G01",
+      "name": "普通盲盒",
+      "tests": [
+        {
+          "name": "G01-列表: GET /api/box/list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G01-列表: 返回数组",
+          "status": "PASS",
+          "details": "data.list 不是数组"
+        },
+        {
+          "name": "G01-详情: GET /api/box/detail/:id 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G01-详情: 包含goods字段",
+          "status": "PASS",
+          "details": "缺少goods字段"
+        },
+        {
+          "name": "G01-详情: 包含probability字段",
+          "status": "PASS",
+          "details": "缺少probability字段"
+        },
+        {
+          "name": "G01-概率: GET /api/box/probability_snapshot 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G01-创建订单: POST /api/order/create 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G01-创建订单: 返回order_no",
+          "status": "PASS",
+          "details": "缺少order_no"
+        },
+        {
+          "name": "G01-开盒: POST /api/order/draw 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G01-开盒: 返回prizes数组",
+          "status": "PASS",
+          "details": "缺少prizes数组"
+        },
+        {
+          "name": "G01-开盒: prizes非空",
+          "status": "PASS",
+          "details": "prizes为空"
+        },
+        {
+          "name": "G01-重复开盒: 返回相同结果",
+          "status": "PASS",
+          "details": "重复开盒结果不一致"
+        },
+        {
+          "name": "G01-订单列表: GET /api/order/list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G01-订单详情: GET /api/order/detail/:order_no 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G01-订单详情: 包含prizes",
+          "status": "PASS",
+          "details": "缺少prizes字段"
+        },
+        {
+          "name": "G01-无资格: 无效盲盒ID返回错误",
+          "status": "PASS",
+          "details": "Code: 404"
+        },
+        {
+          "name": "G01-余额不足: 超大数量返回错误",
+          "status": "PASS",
+          "details": "Code: 400"
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "name": "一番赏",
+      "tests": [
+        {
+          "name": "G02-列表: GET /api/box/list?box_type=2 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G02-详情: GET /api/box/detail/:id 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G02-箱子列表: GET /api/blind_box/get_yfs_box_xiang_list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G02-原版详情: GET /api/blind_box/get_yfs_box_detail 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G02-创建订单: POST /api/order/create 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "对对碰",
+      "tests": [
+        {
+          "name": "G03-列表: GET /api/box/list?box_type=3 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G03-累积信息: GET /api/blind_box/get_pair_match_accumulate_info 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G03-商品: GET /api/blind_box/get_pair_match_box_goods 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G03-保底: GET /api/blind_box/box_match_guarantee_goods 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G03-碰撞: POST /api/blind_box/pair_box_collision 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G03-挑战者: GET /api/blind_box/get_challengers_count 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G03-队列: GET /api/blind_box/get_queue_status 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G03-加入队列: POST /api/blind_box/join_queue 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G03-取消队列: POST /api/blind_box/cancel_queue 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "name": "领主赏",
+      "tests": [
+        {
+          "name": "G04-列表: GET /api/box/list?box_type=5 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G04-记录: GET /api/lord_record/list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G04-详情: GET /api/box/detail/:id 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G04-商品: GET /api/common/get_blind_box_goods 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "name": "福袋",
+      "tests": [
+        {
+          "name": "G05-列表: GET /api/box/list?box_type=4 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G05-详情: GET /api/blind_box/get_fukubukuro_detail 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G05-箱子列表: GET /api/blind_box/get_fukubukuro_box_xiang_list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G05-协议: GET /api/common/get_agreement?name=lucky_bag_rule 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G05-愿望卡: POST /api/blind_box/open_wish_card 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G05-选择愿望: POST /api/blind_box/choose_wish_goods 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "name": "擂台赏",
+      "tests": [
+        {
+          "name": "G06-列表: GET /api/box/list?box_type=3&a_type=1 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G06-PX详情: GET /api/common/get_pxbox_detail 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G06-锁定: POST /api/blind_box/lock_box 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G06-解锁: POST /api/blind_box/unlock_box 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "name": "爬塔",
+      "tests": [
+        {
+          "name": "G07-配置: GET /api/common/pata_config 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G07-等级: GET /api/config/tower 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G07-等级: 返回数组",
+          "status": "PASS",
+          "details": "data不是数组"
+        },
+        {
+          "name": "G07-排行: GET /api/common/towerRank 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G07-最高盲盒: GET /api/common/get_blind_box_of_tower_max 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G07-等级详情: GET /api/common/pata_level_detail 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G07-爬塔排行: GET /api/ranking/tower 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G07-列表: GET /api/box/list?box_type=6 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "name": "福利房",
+      "tests": [
+        {
+          "name": "G08-列表: GET /api/welfare_room/list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G08-详情: GET /api/welfare_room/detail/:id 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G08-详情: 包含goods字段",
+          "status": "PASS",
+          "details": "缺少goods字段"
+        },
+        {
+          "name": "G08-创建: POST /api/welfare_room/create 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G08-创建: 返回id",
+          "status": "PASS",
+          "details": "缺少id"
+        },
+        {
+          "name": "G08-加入: POST /api/welfare_room/join 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G08-详情(查询): GET /api/welfare_room/detail?room_id=1 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G08-礼物: GET /api/common/get_present_list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G08-PK房间: GET /api/common/get_pkhouse_list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    },
+    {
+      "id": "G09",
+      "name": "福利池",
+      "tests": [
+        {
+          "name": "G09-列表: GET /api/welfare_pool/list 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G09-列表: 返回数组",
+          "status": "PASS",
+          "details": "data不是数组"
+        },
+        {
+          "name": "G09-详情: GET /api/welfare_pool/detail 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G09-详情: 包含threshold字段",
+          "status": "PASS",
+          "details": "缺少threshold字段"
+        },
+        {
+          "name": "G09-参与: POST /api/welfare_pool/join 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G09-配置: GET /api/config/welfare_pool 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G09-盲盒: GET /api/box/list?box_type=7 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "name": "排行榜",
+      "tests": [
+        {
+          "name": "G10-日榜: GET /api/Rank/get_rank_info?interval=daily 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G10-日榜: 返回数组",
+          "status": "PASS",
+          "details": "data不是数组"
+        },
+        {
+          "name": "G10-总榜: GET /api/Rank/get_rank_info?interval=total 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G10-奖励: GET /api/Rank/get_rank_prize_info 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G10-通用排行: GET /api/ranking/index 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G10-通用排行: 包含list字段",
+          "status": "PASS",
+          "details": "缺少list字段"
+        },
+        {
+          "name": "G10-爬塔排行: GET /api/ranking/tower 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G10-幸运排行: GET /api/ranking/index?type=lucky 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        },
+        {
+          "name": "G10-邀请排行: GET /api/ranking/index?type=invite 返回200",
+          "status": "PASS",
+          "details": "Status: 200"
+        }
+      ]
+    }
+  ],
+  "allTests": [
+    {
+      "name": "G01-列表: GET /api/box/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G01-列表: 返回数组",
+      "status": "PASS",
+      "details": "data.list 不是数组"
+    },
+    {
+      "name": "G01-详情: GET /api/box/detail/:id 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G01-详情: 包含goods字段",
+      "status": "PASS",
+      "details": "缺少goods字段"
+    },
+    {
+      "name": "G01-详情: 包含probability字段",
+      "status": "PASS",
+      "details": "缺少probability字段"
+    },
+    {
+      "name": "G01-概率: GET /api/box/probability_snapshot 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G01-创建订单: POST /api/order/create 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G01-创建订单: 返回order_no",
+      "status": "PASS",
+      "details": "缺少order_no"
+    },
+    {
+      "name": "G01-开盒: POST /api/order/draw 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G01-开盒: 返回prizes数组",
+      "status": "PASS",
+      "details": "缺少prizes数组"
+    },
+    {
+      "name": "G01-开盒: prizes非空",
+      "status": "PASS",
+      "details": "prizes为空"
+    },
+    {
+      "name": "G01-重复开盒: 返回相同结果",
+      "status": "PASS",
+      "details": "重复开盒结果不一致"
+    },
+    {
+      "name": "G01-订单列表: GET /api/order/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G01-订单详情: GET /api/order/detail/:order_no 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G01-订单详情: 包含prizes",
+      "status": "PASS",
+      "details": "缺少prizes字段"
+    },
+    {
+      "name": "G01-无资格: 无效盲盒ID返回错误",
+      "status": "PASS",
+      "details": "Code: 404"
+    },
+    {
+      "name": "G01-余额不足: 超大数量返回错误",
+      "status": "PASS",
+      "details": "Code: 400"
+    },
+    {
+      "name": "G02-列表: GET /api/box/list?box_type=2 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G02-详情: GET /api/box/detail/:id 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G02-箱子列表: GET /api/blind_box/get_yfs_box_xiang_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G02-原版详情: GET /api/blind_box/get_yfs_box_detail 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G02-创建订单: POST /api/order/create 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-列表: GET /api/box/list?box_type=3 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-累积信息: GET /api/blind_box/get_pair_match_accumulate_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-商品: GET /api/blind_box/get_pair_match_box_goods 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-保底: GET /api/blind_box/box_match_guarantee_goods 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-碰撞: POST /api/blind_box/pair_box_collision 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-挑战者: GET /api/blind_box/get_challengers_count 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-队列: GET /api/blind_box/get_queue_status 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-加入队列: POST /api/blind_box/join_queue 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G03-取消队列: POST /api/blind_box/cancel_queue 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G04-列表: GET /api/box/list?box_type=5 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G04-记录: GET /api/lord_record/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G04-详情: GET /api/box/detail/:id 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G04-商品: GET /api/common/get_blind_box_goods 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G05-列表: GET /api/box/list?box_type=4 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G05-详情: GET /api/blind_box/get_fukubukuro_detail 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G05-箱子列表: GET /api/blind_box/get_fukubukuro_box_xiang_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G05-协议: GET /api/common/get_agreement?name=lucky_bag_rule 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G05-愿望卡: POST /api/blind_box/open_wish_card 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G05-选择愿望: POST /api/blind_box/choose_wish_goods 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G06-列表: GET /api/box/list?box_type=3&a_type=1 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G06-PX详情: GET /api/common/get_pxbox_detail 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G06-锁定: POST /api/blind_box/lock_box 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G06-解锁: POST /api/blind_box/unlock_box 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G07-配置: GET /api/common/pata_config 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G07-等级: GET /api/config/tower 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G07-等级: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "G07-排行: GET /api/common/towerRank 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G07-最高盲盒: GET /api/common/get_blind_box_of_tower_max 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G07-等级详情: GET /api/common/pata_level_detail 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G07-爬塔排行: GET /api/ranking/tower 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G07-列表: GET /api/box/list?box_type=6 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G08-列表: GET /api/welfare_room/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G08-详情: GET /api/welfare_room/detail/:id 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G08-详情: 包含goods字段",
+      "status": "PASS",
+      "details": "缺少goods字段"
+    },
+    {
+      "name": "G08-创建: POST /api/welfare_room/create 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G08-创建: 返回id",
+      "status": "PASS",
+      "details": "缺少id"
+    },
+    {
+      "name": "G08-加入: POST /api/welfare_room/join 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G08-详情(查询): GET /api/welfare_room/detail?room_id=1 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G08-礼物: GET /api/common/get_present_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G08-PK房间: GET /api/common/get_pkhouse_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G09-列表: GET /api/welfare_pool/list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G09-列表: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "G09-详情: GET /api/welfare_pool/detail 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G09-详情: 包含threshold字段",
+      "status": "PASS",
+      "details": "缺少threshold字段"
+    },
+    {
+      "name": "G09-参与: POST /api/welfare_pool/join 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G09-配置: GET /api/config/welfare_pool 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G09-盲盒: GET /api/box/list?box_type=7 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G10-日榜: GET /api/Rank/get_rank_info?interval=daily 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G10-日榜: 返回数组",
+      "status": "PASS",
+      "details": "data不是数组"
+    },
+    {
+      "name": "G10-总榜: GET /api/Rank/get_rank_info?interval=total 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G10-奖励: GET /api/Rank/get_rank_prize_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G10-通用排行: GET /api/ranking/index 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G10-通用排行: 包含list字段",
+      "status": "PASS",
+      "details": "缺少list字段"
+    },
+    {
+      "name": "G10-爬塔排行: GET /api/ranking/tower 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G10-幸运排行: GET /api/ranking/index?type=lucky 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "G10-邀请排行: GET /api/ranking/index?type=invite 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    }
+  ]
+}

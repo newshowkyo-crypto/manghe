@@ -1,0 +1,68 @@
+进入 E:\逆向\1，负责实际修复和开发 V6MAX 复刻项目。
+
+先读取：
+- docs/CATPAW_EXECUTION_HANDOFF.md
+- docs/CODEX_AUDIT_REPORT.md
+- docs/ORIGINAL_REFERENCE.md
+- docs/CONTEXT.md
+- docs/PROGRESS.md
+- docs/PLAN_FULL.md
+- docs/ARCHITECTURE.md（如果不存在，先根据现有架构文档补齐，但不要跳过审查）
+
+Codex 本轮结论是 FAIL。不要继续堆新页面，先按 P0→P1→P2 修复。
+
+第一优先级 P0：
+1. 修复 src/api/routes/order.js 的 buy_count 校验：只允许正整数，设置最大批量；拒绝负数、0、小数、NaN、Infinity、字符串；异常输入不得改变余额、订单、奖品和资金日志。
+2. 将下单、扣款、资金日志放入同一 SQLite 事务；开奖、中奖记录、库存、销量、订单状态放入同一事务；写日志/写奖品失败必须整体回滚；余额条件更新防止透支。
+
+第二优先级 P1：
+3. 开奖必须绑定有效 probability_version_id、snapshot_hash、odds_group_id、odds_id；按实际生效版本执行 odds_item 等级加权→等级内奖品选择；无有效版本拒绝开奖。
+4. 修复 request_id 幂等隔离：绑定 member_id + 操作类型 + 请求摘要；同用户同请求重放返回同结果；跨用户不能拿到订单；同键不同 body 返回冲突；重复 draw 不重复发奖。
+5. 修复 H5 未解析的 van-* 组件。先保证登录、返回、Tab、购买、弹窗、数量控件和开盒按钮是真实可用组件。
+6. 建立原版 API 适配层。对照 docs/ORIGINAL_REFERENCE.md 和 src/probe/out/h5/*/net.json，兼容原版 /api/common/...、GET/POST、lang 参数、code/data 响应协议；不能只用自定义 /api/box/... 后宣称兼容。
+7. 后台实现核心 CRUD API：blind_box、blind_box_goods、odds_group、odds_item、member、goods、orders、sys_config；资源白名单、分页、筛选、新增、编辑、删除、状态切换、审计、权限。
+8. 统一 /assets 静态路径，验证 API、H5 dev、H5 dist、Admin dist 下的图片都返回 200 和正确 Content-Type。
+9. 将 vue-i18n 真正接入关键页面，清理硬编码文案，API 传 lang；抽检 5 语言的登录、首页、详情、下单、开盒、仓库、设置。
+
+第三优先级 P2：
+10. 修复 rpx 无效 CSS，确保 390px 下字号/圆角/间距符合原版。
+11. 修复 CRUD Engine 的响应式分页、枚举显示、导出、上传和错误态。
+12. 清理 group0 哨兵、测试盒和缺失概率数据，明确可售/不可售。
+13. 建立真实测试套件，修复 npm test 的 no test specified。
+14. 金额使用最小货币单位或明确 Decimal 策略，修复浮点误差。
+15. 限制 CORS、错误脱敏、JWT secret 缺失拒绝启动、富文本净化。
+
+不可破坏的约束：
+- 主数据库固定 E:\逆向\1\database\v6max.db，不得使用 src/database/v6max.db。
+- 概率模型固定 odds_group → odds_item（全局等级）→ blind_box_goods（具体奖品）。
+- 不得按盲盒复制 odds_item。
+- 不得删除 database、assets、src/probe/out、原始 JSON、截图和文档。
+- 不得输出或提交 cookie、密码、API key、支付密钥。
+- 不得用静态假数据长期替代真实 API。
+- 不得把构建成功当作复刻完成。
+
+每个任务必须记录：修改文件、数据库变更、API 变更、实际命令、实际输出、PASS/FAIL、遗留问题。
+
+基线命令：
+cd E:/逆向/1/src/h5 && npm run build
+cd ../admin && npm run build
+cd ../api && node scripts/e2e-draw.js 92 10
+curl http://localhost:3000/health
+
+修复后必须重新运行：
+- 正常下单/开盒
+- buy_count=-1/0/0.1/NaN/Infinity/字符串
+- 同用户同 request_id 重放
+- 跨用户相同 request_id
+- 同 request_id 不同 body
+- 日志故障回滚
+- 1000 次概率分布
+- 本地图片路径完整性
+- H5/Admin build
+
+更新：
+- docs/PROGRESS.md
+- docs/CONTEXT.md
+- docs/ARCHITECTURE.md（如仍不存在）
+
+完成第一批 P0/P1 后停止扩展页面，交给 Codex 重新审查。所有结论必须有真实终端输出，不得说“应该可以”。

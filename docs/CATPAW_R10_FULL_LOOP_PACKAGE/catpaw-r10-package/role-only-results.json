@@ -1,0 +1,93 @@
+[
+  {
+    "test": "independent bcrypt fixture normal login",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "BOX92 ten normal API draws",
+    "successful": 0,
+    "drawCodes": [],
+    "balanceDelta": 0
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r8_admin",
+    "loginCode": 200,
+    "listHttp": 200,
+    "listCode": 0
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r8_operator",
+    "loginCode": 200,
+    "listHttp": 200,
+    "listCode": 0
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r8_finance",
+    "loginCode": 200,
+    "listHttp": 403,
+    "listCode": 403
+  },
+  {
+    "test": "independent four role normal login/list",
+    "fixtureRole": "r8_auditor",
+    "loginCode": 200,
+    "listHttp": 403,
+    "listCode": 403
+  },
+  {
+    "test": "same session after group change",
+    "http": 403,
+    "code": 403
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/config/tower",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/ranking/tower",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/ranking/index",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/common/get_present_list",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/config/welfare_pool",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/common/get_sys_bank",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "prior page API error regression",
+    "path": "/api/common/get_goods_list",
+    "http": 200,
+    "code": 200
+  },
+  {
+    "test": "production debug routes",
+    "http": 404,
+    "code": 404
+  }
+]

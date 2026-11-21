@@ -1,0 +1,26 @@
+{
+  "parent": {
+    "UNRECONCILED": 45,
+    "CODEX_ONLY": 1,
+    "EXTERNAL_PENDING": 3
+  },
+  "original_local": {
+    "UNRECONCILED": 119
+  },
+  "new_conditions": {
+    "UNRECONCILED": 45
+  },
+  "rows": {
+    "API_VERIFIED": 170
+  },
+  "row_cases": {
+    "API_VERIFIED": 160,
+    "UNRECONCILED": 1020
+  },
+  "roles": {
+    "UNRECONCILED": 372
+  },
+  "public_comparison": {
+    "UNRECONCILED": 12
+  }
+}

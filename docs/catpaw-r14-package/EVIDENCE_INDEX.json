@@ -1,0 +1,44 @@
+{
+  "baseline_scope": {
+    "run_id": "r13-20261109-131855",
+    "status": "IN_PROGRESS_NOT_FINAL_DELIVERY",
+    "counts": {
+      "SELF_TEST_PASS": 2,
+      "PARTIAL": 22,
+      "TODO": 21,
+      "CODEX_ONLY": 1,
+      "BLOCKED": 1,
+      "DEPENDENCY_REVIEW": 2
+    },
+    "local_parents_not_closed": 43,
+    "last_successful_integration": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+    "scoped_checks": 271,
+    "actual_command": "PowerShell: $a=Get-Content docs/catpaw-r13-package/ACTIVE_RUN.json -Raw | ConvertFrom-Json; $env:DB_PATH=$a.database; $env:RUN_ID=$a.run_id; $env:TEST_API_URL='http://127.0.0.1:3440'; $env:R13_GUARDS='1'; $env:R13_OPEN='1'; $env:R13_ROOMS='1'; $env:R13_WITHDRAWAL_ALIASES='1'; $env:R13_PRIZE='1'; $env:R13_ADMIN='1'; $env:R13_WITHDRAWAL='1'; $env:R13_BROWSER='1'; $env:R13_ROOMS_BROWSER='1'; $env:R13_ADMIN_BROWSER='1'; $env:R13_WITHDRAWAL_BROWSER='1'; $env:R13_LOGIN='1'; $env:R13_DRAW_BROWSER='1'; $env:R13_GAME_TRUTH='1'; & C:/Users/Administrator/AppData/Local/hermes/node/node.exe src/api/scripts/r13-verify-shop.cjs",
+    "independent_fields_unchanged": true,
+    "lock_bytes_unchanged": true,
+    "note": "Scoped self-test examples are not original acceptance closure.",
+    "last_full_scoped_browser_integration": "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json"
+  },
+  "actual_files": [
+    "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-results.json",
+    "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-summary.json",
+    "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/shop-cleanup.json",
+    "docs/evidence/r13-20261109-131855/shop-attempt-1794207723107/source-hashes-at-start.json",
+    "docs/evidence/r13-20261109-131855/api-unit-current.log",
+    "docs/evidence/r13-20261109-131855/syntax-current.json",
+    "docs/evidence/r13-20261109-131855/expanded-guard-console.log",
+    "docs/evidence/r13-20261109-131855/expanded-write-test-inventory.json",
+    "docs/evidence/r13-20261109-131855/legacy-negative-guards-latest.json",
+    "docs/evidence/r13-20261109-131855/gameplay-public-call-contracts.json"
+  ],
+  "historical_first_run": "docs/evidence/r13-20261109-103231/IMPLEMENTATION_PROGRESS.md",
+  "note": "Local evidence references; ZIP intentionally excludes DBs/screenshots/secrets.",
+  "package_tool_check": {
+    "summary": "docs/evidence/r14-20261109T071702Z-de4049/shop-attempt-1794208622968/shop-summary.json",
+    "cleanup": "docs/evidence/r14-20261109T071702Z-de4049/shop-attempt-1794208622968/shop-cleanup.json",
+    "source_hashes": "docs/evidence/r14-20261109T071702Z-de4049/shop-attempt-1794208622968/source-hashes-at-start.json",
+    "command": "D:/dev-tools/Python311/python.exe docs/catpaw-r14-package/prepare_run.py; docs/catpaw-r14-package/run_regression.ps1 -CoreOnly",
+    "exit_code": 0,
+    "scope": "New profile/fixture/protection/core regression tooling; not remaining-task completion"
+  }
+}

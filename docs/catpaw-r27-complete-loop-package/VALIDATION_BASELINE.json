@@ -1,0 +1,3936 @@
+{
+  "parent_fields": {
+    "S00": {
+      "acceptance": "统一历史声明与当前入口、完整台账及分母，保留旧证据",
+      "trace": "R6-P1-08; R5-P1-07/08",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "S01": {
+      "acceptance": "新一致性隔离库、合成fixture、代码hash、实际服务库身份及端口日志",
+      "trace": "R5 A/C; PORT_ALLOCATION",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "S02": {
+      "acceptance": "67原H5/93原后台/额外实现视图/接口/来源/locale覆盖映射",
+      "trace": "R5 D/E/F; PLAN M1–M5",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-05": {
+      "acceptance": "所有写测试显式配置与主库保护，缺配置及断言失败非零，92×10 fixture正常",
+      "trace": "R5 A–D; R6脚本隔离",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P0-01": {
+      "acceptance": "重抽策略、两级概率、库存/资产/版本/hash/关联/审计、重复并发回滚；止损与完整实现分开",
+      "trace": "R5-P1-05; R5 C",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-06": {
+      "acceptance": "实时角色/组规则，四角色与降级改组禁用改密撤销行为正确",
+      "trace": "R5 A/C/D",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P2-03": {
+      "acceptance": "生产调试限制、会话失效、日志脱敏、上传和资源权限，历史来源关联另见D02",
+      "trace": "R5-P2-03",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-01": {
+      "acceptance": "保险柜同ID往返、真实分页>100条、转赠/地址/发货/收货UI与DB一致",
+      "trace": "R5-P1-03; R5 B",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-02": {
+      "acceptance": "API方法/路径/参数/响应契约逐项闭环，原8页错误及实际动作，无空200",
+      "trace": "R5-P1-04; 原net/spec API",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "B01": {
+      "acceptance": "十类玩法清单逐个按原证据完成规则/参与/开奖或排行/结算及退出",
+      "trace": "PLAN M2/M4; R5 B/C",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "B02": {
+      "acceptance": "商城分类详情/订单/券/支付结果/售后与真实数据状态一致",
+      "trace": "67页; PLAN M4",
+      "independent_status": "REOPEN"
+    },
+    "B03": {
+      "acceptance": "账号资料/资产/订单/提现/邀请/地址/认证/隐私/投诉/协议/设置全部动作与边界",
+      "trace": "67页; PLAN M4",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "B04": {
+      "acceptance": "签到/VIP/积分商城/礼物/团队/任务/奖励运营规则和产物",
+      "trace": "67页; PLAN M2/M4",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "B05": {
+      "acceptance": "全入口币种/整数最小单位守恒、幂等、状态、库存、重复并发故障回滚与重启",
+      "trace": "R5-P1-05/P2-02; R5 C",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "B06": {
+      "acceptance": "回归已关闭适配器/-1/命名路由/普通仓库/收货兑券/8字段/充值及改密原反例",
+      "trace": "R5-P1-01/02/03/04/05/06; 旧P0",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "D01": {
+      "acceptance": "500奖品53盒逐值/图片/等级/运营关联，额外实体来源，不仅ID齐全",
+      "trace": "R5 E; PLAN M1",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "D02": {
+      "acceptance": "源快照与新运行版本转换/关联、不可变hash与订单归属、已知组及玩法验证",
+      "trace": "R6-P2-03历史部分; R5 C",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P1-03": {
+      "acceptance": "全字段来源与发布映射：缺文件/错URL/远程按钮逐项；三服务解码及实体核验",
+      "trace": "R5 E; ASSET_COLLECTOR_REQUIREMENTS",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "C01": {
+      "acceptance": "可复用CLI/README/配置/dry-run/plan-apply/apply，发现来源和实体字段追溯",
+      "trace": "R5 E; PLAN M1",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "C02": {
+      "acceptance": "本地HTTP异常fixture、双运行缓存/下载计数、resume/损坏恢复、真实转码和派生验证",
+      "trace": "R5 E; collector规格",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "C03": {
+      "acceptance": "全素材状态口径、原图/去重/占位/失败分类；500逐条内容关联与字体音效动画等资源",
+      "trace": "R5 E; PLAN M1",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "R6-P1-07": {
+      "acceptance": "93页原菜单动作/字段/过滤排序分页/角色/数据证据，不以157抽检代替",
+      "trace": "R5-P1-06; R5 D",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "A01": {
+      "acceptance": "专用统计/版本差异/审计/报表/地区海外风控/权限树/审批投诉/富文本/标签看板真实工作流",
+      "trace": "PLAN 6.2/M3",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "A02": {
+      "acceptance": "素材管理、上传、导入导出/批量、维护/版本配置按实际允许动作核验",
+      "trace": "PLAN M1/M3",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "R6-P1-04": {
+      "acceptance": "撤回95%及错误配色，67页同状态原图/DOM/样式/差图逐项测量",
+      "trace": "R5 F/G; R5-P1-07",
+      "independent_status": "REOPEN"
+    },
+    "R6-P2-02": {
+      "acceptance": "有效CSS/rpx、实际组件令牌与原版布局；OpenBox/Warehouse金额一致",
+      "trace": "R5-P2-02; R5 G",
+      "independent_status": "REOPEN"
+    },
+    "V01": {
+      "acceptance": "67页功能/API/视觉/UX各维度证据，已有后台样本对照且范围准确",
+      "trace": "R5 F/G; ORIGINAL_REFERENCE",
+      "independent_status": "REOPEN"
+    },
+    "V02": {
+      "acceptance": "响应式、安全区/键盘、空加载错误提交成功/失效状态、重试返回与防重复",
+      "trace": "R5 G; PLAN M4",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "V03": {
+      "acceptance": "键盘焦点label/错误关联、点击目标、减弱动画/声音；原动画证据边界",
+      "trace": "R5 G; POST_FUNCTION_OPTIMIZATION",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "R6-P2-01": {
+      "acceptance": "原五语实际调用键/参数，boxDetails/Warehouse修复，实页无露键",
+      "trace": "R5-P2-01; R5 F",
+      "independent_status": "PARTIAL_VERIFIED"
+    },
+    "L01": {
+      "acceptance": "UI/业务字段/服务端错误/格式三层locale一致，全部页面含Admin硬编码清理",
+      "trace": "PLAN M1/M2/M3/M4; R5 G",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "L02": {
+      "acceptance": "五语术语与语义审校/参数复数长文案，核心UI链截图和请求lang",
+      "trace": "R5 G; POST_FUNCTION_OPTIMIZATION",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "L03": {
+      "acceptance": "至少5币种/国家绑定/汇率版本/零小数币种/舍入/历史成交及报表一致",
+      "trace": "PLAN 4.3/M5; R5-P2-02",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "L04": {
+      "acceptance": "UTC/IANA/跨日夏令时与站点活动日切；年龄地区规则本地验证",
+      "trace": "PLAN 4.4/M2/M5",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "Q01": {
+      "acceptance": "行为回归保护的服务/适配局部收敛，输入schema/状态/归属/错误统一",
+      "trace": "R5 G; PLAN M2",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "Q02": {
+      "acceptance": "必要静态检查实际运行、查询/索引/分页/字段审查、依赖与构建产物检查",
+      "trace": "R5 G; CODE优化旧声明",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "Q03": {
+      "acceptance": "同条件性能前后LCP/INP/CLS/请求/包体/API P95，样本与目标差异解释",
+      "trace": "PLAN M5; R5 G",
+      "independent_status": "REOPEN"
+    },
+    "E01": {
+      "acceptance": "四扩展locale es-ES/pt-BR/ko-KR/ar-AE加原五语、三层本地化与完整RTL",
+      "trace": "PLAN 4/M1/M5; 扩展单列",
+      "independent_status": "REOPEN"
+    },
+    "E02": {
+      "acceptance": "暗色模式及5动画配置/持久化/降级/结果一致，不改变原版默认",
+      "trace": "PLAN 3.2/M1/M4; 扩展",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "E03": {
+      "acceptance": "PWA安装/图标/更新/离线壳与缓存策略，不缓存私人资产、不伪交易",
+      "trace": "PLAN M4; 扩展",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "E04": {
+      "acceptance": "多站点/隔离/自动语言与手动覆盖、地区服务本地适配/fallback",
+      "trace": "PLAN 4/6.2/M2; 扩展",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "E05": {
+      "acceptance": "MySQL类型事务索引迁移评估/脚本/回滚，实测条件清楚，不切生产",
+      "trace": "PLAN D5; 扩展准备",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "J01": {
+      "acceptance": "隔离配置后双构建/相关测试/92×10/两会员四角色/各玩法及完整UI链最终回归",
+      "trace": "R5交付门槛; PLAN M5",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "J02": {
+      "acceptance": "部署包与同源代理/媒体、配置模板、健康启停、备份恢复迁移回滚本地演练",
+      "trace": "PLAN M5; 最终交付",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "J03": {
+      "acceptance": "准确重算矩阵、五专项报告与唯一FINAL交付/证据索引，已知差异和依赖齐全",
+      "trace": "R6-P1-08; R5 G",
+      "independent_status": "CONFIRMED_TODO"
+    },
+    "J04": {
+      "acceptance": "Codex独立复审PASS/CONDITIONAL PASS/FAIL及失败ID返修复验；Catpaw不填独立通过",
+      "trace": "R5独立复审; 最终验收",
+      "independent_status": "REVIEW_COMPLETE_FAIL"
+    },
+    "X01": {
+      "acceptance": "原后台93页完整真实DOM/像素对照；缺有效会话，本轮不尝试取得",
+      "trace": "R6报告明确限制",
+      "independent_status": "EXTERNAL_PENDING"
+    },
+    "X02": {
+      "acceptance": "受限原图/外部全来源刷新：逐资源条件与状态，本地缓存和占位继续",
+      "trace": "原素材规格; LOCAL_SCOPE",
+      "independent_status": "EXTERNAL_PENDING"
+    },
+    "X03": {
+      "acceptance": "支付/邮件短信/OAuth/地域/承运真实联调逐供应商记条件，本地模拟适配继续",
+      "trace": "PLAN M2/M5; LOCAL_SCOPE",
+      "independent_status": "EXTERNAL_PENDING"
+    }
+  },
+  "condition_fields": {
+    "S00-C01": {
+      "parent": "S00",
+      "scope": "LOCAL",
+      "condition": "保持49个原ID/acceptance/trace及独立状态，原33TODO和12公开页子项逐一可追溯；只保留一个当前入口与状态源。"
+    },
+    "S00-C02": {
+      "parent": "S00",
+      "scope": "LOCAL",
+      "condition": "动态重算自验/独立/外部三口径，所有旧全完声明标历史；持续更新CHECKPOINT，不用本批完成代替总目标。"
+    },
+    "S01-C01": {
+      "parent": "S01",
+      "scope": "LOCAL",
+      "condition": "新run目录、SQLite只读源backup一致性副本、源/目标hash、integrity与代码/构建hash；不写任何旧runtime。"
+    },
+    "S01-C02": {
+      "parent": "S01",
+      "scope": "LOCAL",
+      "condition": "新合成会员/两有效业务主体/四角色，bcrypt正常登录，身份由真实服务PID/run/DB/端口/profile和DB标识交叉核对。"
+    },
+    "S01-C03": {
+      "parent": "S01",
+      "scope": "LOCAL",
+      "condition": "完整登记端口组，三个端口全量查占用后启动；未知进程不停止，全部自有进程最后核实清理。"
+    },
+    "S02-C01": {
+      "parent": "S02",
+      "scope": "LOCAL",
+      "condition": "逐原67路由解析别名/参数到实际视图，记录额外86实现视图多对一/新增关系，不能替换分母。"
+    },
+    "S02-C02": {
+      "parent": "S02",
+      "scope": "LOCAL",
+      "condition": "逐原93菜单定位专用/通用组件、资源/动作/字段/权限与真实API；动态嵌套视图已改glob但必须真浏览器验证。"
+    },
+    "S02-C03": {
+      "parent": "S02",
+      "scope": "LOCAL",
+      "condition": "追踪组件/store/公共客户端的间接和动态调用、后端挂载/鉴权与源数据/素材/九locale；未解析项具体登记不等于缺实现。"
+    },
+    "R6-P1-05-C01": {
+      "parent": "R6-P1-05",
+      "scope": "LOCAL",
+      "condition": "清点src/api/scripts、tests、collector、根scripts、部署启停/备份恢复/迁移所有写入口，扩展现有74项清单。"
+    },
+    "R6-P1-05-C02": {
+      "parent": "R6-P1-05",
+      "scope": "LOCAL",
+      "condition": "缺DB/API/run、错误PID/证明/profile/端口、主库、相对路径、符号链接/硬链接均在写前非零退出。"
+    },
+    "R6-P1-05-C03": {
+      "parent": "R6-P1-05",
+      "scope": "LOCAL",
+      "condition": "真实受控服务与新fixture正向执行，不能仅靠包装；检查旧固定账户、HTTP字面量、删表/覆盖报告和错误仍exit0。"
+    },
+    "R6-P1-05-C04": {
+      "parent": "R6-P1-05",
+      "scope": "LOCAL",
+      "condition": "92×10与两有效主体fixture完整；旧业务脚本逐个审完再裸跑，不把222负向通过称全业务通过。"
+    },
+    "R6-P0-01-C01": {
+      "parent": "R6-P0-01",
+      "scope": "LOCAL",
+      "condition": "按原两级重抽规则核费用/次数/原奖归属、同盒同等级或原配置候选、版本/hash/审计；未知历史NULL不能当未重抽。"
+    },
+    "R6-P0-01-C02": {
+      "parent": "R6-P0-01",
+      "scope": "LOCAL",
+      "condition": "正常、重复、两有效主体/同奖真实竞争、无候选/限量/-1库存、审计/存储故障和恢复重试；逐奖库存及资产守恒。"
+    },
+    "R6-P0-01-C03": {
+      "parent": "R6-P0-01",
+      "scope": "LOCAL",
+      "condition": "关联本地原规则证据，保留已过双进程反例；止损措施与完整规则实现分别记录。"
+    },
+    "R6-P1-06-C01": {
+      "parent": "R6-P1-06",
+      "scope": "LOCAL",
+      "condition": "四角色逐资源/动作配对允许与拒绝，不以登录角色名或会员等级代替权限。"
+    },
+    "R6-P1-06-C02": {
+      "parent": "R6-P1-06",
+      "scope": "LOCAL",
+      "condition": "改组/规则降权/禁用/启用/改密/会话恢复后旧令牌持续失效；所有专用路由也校验实时权限。"
+    },
+    "R6-P1-06-C03": {
+      "parent": "R6-P1-06",
+      "scope": "LOCAL",
+      "condition": "93后台动作、上传/导入/导出/维护/审核全部覆盖；审计脱敏与拒绝无DB变更。"
+    },
+    "R6-P2-03-C01": {
+      "parent": "R6-P2-03",
+      "scope": "LOCAL",
+      "condition": "生产模式诊断限制、默认JWT密钥/配置校验、异常/审计/构建产物脱敏、用户/管理员会话边界。"
+    },
+    "R6-P2-03-C02": {
+      "parent": "R6-P2-03",
+      "scope": "LOCAL",
+      "condition": "保持登录失败/在途次数限制和共享IP保护；正常成功登录不耗尽失败额度，不因测试而放宽保护。"
+    },
+    "R6-P2-03-C03": {
+      "parent": "R6-P2-03",
+      "scope": "LOCAL",
+      "condition": "上传角色/格式魔数/实际解码/像素/体积/路径及访问边界，所有敏感配置不得返回旧秘密。"
+    },
+    "R6-P1-01-C01": {
+      "parent": "R6-P1-01",
+      "scope": "LOCAL",
+      "condition": "同一真实中奖ID保险柜往返；普通/保险柜分别分页，超过100无丢重并核UI列表。"
+    },
+    "R6-P1-01-C02": {
+      "parent": "R6-P1-01",
+      "scope": "LOCAL",
+      "condition": "同奖转赠竞争唯一所有人/流水、错误接收者/外人无变更；申请发货/收货按实际状态链。"
+    },
+    "R6-P1-01-C03": {
+      "parent": "R6-P1-01",
+      "scope": "LOCAL",
+      "condition": "同奖兑换、重抽、转赠、履约互斥与故障回滚；福利预约status5不得被其他资产动作消耗。"
+    },
+    "R6-P1-02-C01": {
+      "parent": "R6-P1-02",
+      "scope": "LOCAL",
+      "condition": "按原接口方法/路径/参数/响应与8个关键页面逐条做实际请求，不接受错误码200或字段名碰巧存在。"
+    },
+    "R6-P1-02-C02": {
+      "parent": "R6-P1-02",
+      "scope": "LOCAL",
+      "condition": "普通开盒原order_no契约与新原子购买契约已修；继续原支付确认、队列GET、福利房/池等具体差异。"
+    },
+    "R6-P1-02-C03": {
+      "parent": "R6-P1-02",
+      "scope": "LOCAL",
+      "condition": "动态ID别名、权限/归属、状态和存储故障均断言；未实现返回明确失败，不用空数组/null成功掩盖。"
+    },
+    "B01-C01": {
+      "parent": "B01",
+      "scope": "LOCAL",
+      "condition": "GAMEPLAY_10每行补规则来源、资格/费用/次数/保底/锁箱/队列、候选、参与/开奖或排行/结算/退出。"
+    },
+    "B01-C02": {
+      "parent": "B01",
+      "scope": "LOCAL",
+      "condition": "先修一番赏changeBox：原版选择箱号返回，不是调用不存在的order/exchange兑换奖品。"
+    },
+    "B01-C03": {
+      "parent": "B01",
+      "scope": "LOCAL",
+      "condition": "对对碰愿望/选卡/碰撞/累积保底，领主/擂台/爬塔各独立状态；不能套普通下单冒称实现。"
+    },
+    "B01-C04": {
+      "parent": "B01",
+      "scope": "LOCAL",
+      "condition": "福利房原版分配细则待本地证据确认；local_uniform_per_gift_v1仅显式模拟，默认关闭，不得宣称原版通过。"
+    },
+    "B01-C05": {
+      "parent": "B01",
+      "scope": "LOCAL",
+      "condition": "福利池资格/额度/次数/奖励结算与排行榜统计/奖励链；每类至少正常/无资格/空候选/重复竞争/回滚与浏览器。"
+    },
+    "B02-C01": {
+      "parent": "B02",
+      "scope": "LOCAL",
+      "condition": "保留已修商城199 CNY×2：CNY扣39800分、JPY汇率20扣7960日元，按记录单位和币种显示已付款。"
+    },
+    "B02-C02": {
+      "parent": "B02",
+      "scope": "LOCAL",
+      "condition": "券/运费/地址/售后/取消/退款/仓库/真实发货收货完整链，商品订单和奖品履约分开。"
+    },
+    "B02-C03": {
+      "parent": "B02",
+      "scope": "LOCAL",
+      "condition": "支付结果、返回/刷新/丢响应重试、全订单分页/筛选及错误状态UI/DB一致；历史混合单位逐行来源迁移及回滚。"
+    },
+    "B03-C01": {
+      "parent": "B03",
+      "scope": "LOCAL",
+      "condition": "账号注册/登录/改密/重置/绑定/解绑/注销/会话、资料和资产/佣金/邀请全动作。"
+    },
+    "B03-C02": {
+      "parent": "B03",
+      "scope": "LOCAL",
+      "condition": "本人银行卡绑定/解绑/默认/国家、提现仅本人银行卡；不得将佣金请求静默扣钱包。"
+    },
+    "B03-C03": {
+      "parent": "B03",
+      "scope": "LOCAL",
+      "condition": "地址CRUD/默认/外人拒绝；认证/隐私/投诉/协议/消息的本地状态与持久化；外部发送适配仅本地模拟。"
+    },
+    "B04-C01": {
+      "parent": "B04",
+      "scope": "LOCAL",
+      "condition": "签到/VIP/积分商城/兑换码/红包/邀请团队/佣金的资格、额度、重复请求和有效竞争。"
+    },
+    "B04-C02": {
+      "parent": "B04",
+      "scope": "LOCAL",
+      "condition": "奖励发放和消费、流水、库存同事务；日切/期限/次数/禁用和失败恢复；佣金累计与可提语义明确。"
+    },
+    "B04-C03": {
+      "parent": "B04",
+      "scope": "LOCAL",
+      "condition": "新增通知偏好/事件去重/重试和本地归因outbox，真实外发只归X03。"
+    },
+    "B05-C01": {
+      "parent": "B05",
+      "scope": "LOCAL",
+      "condition": "全部扣款/冻结/下单/开奖/购买/兑换/提现/退款/充值回调逐入口列币种与整数最小单位、余额/冻结桶、状态/幂等事务。"
+    },
+    "B05-C02": {
+      "parent": "B05",
+      "scope": "LOCAL",
+      "condition": "保留原提现30项与新两个入口的归属/精度/竞争/回滚修复；后台审核拒绝退回与审计同事务，通过状态3等外部打款。"
+    },
+    "B05-C03": {
+      "parent": "B05",
+      "scope": "LOCAL",
+      "condition": "真实重启后重放、同号变参、不同ID竞争、每个关键存储故障；钱包/冻结/库存/订单/流水/幂等和元数据逐项守恒。"
+    },
+    "B05-C04": {
+      "parent": "B05",
+      "scope": "LOCAL",
+      "condition": "继续佣金独立账本/银行卡生命周期、签名回调/退款/对账本地fixture；不要把明确拒绝或501止损签为完成。"
+    },
+    "B05-C05": {
+      "parent": "B05",
+      "scope": "LOCAL",
+      "condition": "历史商城/盲盒/提现未知来源用legacy_unverified，逐行判定dry-run迁移/备份/回滚，禁止全表除100。"
+    },
+    "B06-C01": {
+      "parent": "B06",
+      "scope": "LOCAL",
+      "condition": "逐回归原已关闭反例：金额不再二次放大、-1库存、动态ID、普通仓库、收货后券拒绝、8字段契约。"
+    },
+    "B06-C02": {
+      "parent": "B06",
+      "scope": "LOCAL",
+      "condition": "充值只创建pending不直接到账、用户不能伪造已支付/已收货；盲盒已付款意图不允许无退款假取消。"
+    },
+    "B06-C03": {
+      "parent": "B06",
+      "scope": "LOCAL",
+      "condition": "追加新发现问题回归清单，必要失败不能降warning/skip/删断言或exit0；无新变更不反复凑次数。"
+    },
+    "D01-C01": {
+      "parent": "D01",
+      "scope": "LOCAL",
+      "condition": "53盒500奖品按本地source_goods/admin_boxes/odds逐字段和值、图片/等级/概率/运营关系比较。"
+    },
+    "D01-C02": {
+      "parent": "D01",
+      "scope": "LOCAL",
+      "condition": "type与box_type源数据冲突逐盒解释，不能靠补插空盒凑十玩法；合成fixture不冒充原运营数据。"
+    },
+    "D01-C03": {
+      "parent": "D01",
+      "scope": "LOCAL",
+      "condition": "额外实体来源、变换、缺值/派生/占位和审计清单，保留原来源hash且只改新运行版本。"
+    },
+    "D02-C01": {
+      "parent": "D02",
+      "scope": "LOCAL",
+      "condition": "原快照到新运行版本转换与候选作用域、hash不可变、订单/奖品/审计关联和已知组/玩法。"
+    },
+    "D02-C02": {
+      "parent": "D02",
+      "scope": "LOCAL",
+      "condition": "新盲盒订单币种/源金额/汇率/舍入快照同事务，调汇率/改配置不重算历史；未知旧单不猜单位。"
+    },
+    "D02-C03": {
+      "parent": "D02",
+      "scope": "LOCAL",
+      "condition": "正常/旧版本/无版本/错盒/坏hash/缺字段/存储故障逐例，不能仅按表有行或ID相同通过。"
+    },
+    "R6-P1-03-C01": {
+      "parent": "R6-P1-03",
+      "scope": "LOCAL",
+      "condition": "逐素材URL字段映射、缺文件、远程按钮/背景/无前导斜杠引用，本地来源与派生/占位分开。"
+    },
+    "R6-P1-03-C02": {
+      "parent": "R6-P1-03",
+      "scope": "LOCAL",
+      "condition": "API/H5/Admin三服务实际HTTP、MIME、字节解码、hash与实体相符；200 HTML不是图片。"
+    },
+    "R6-P1-03-C03": {
+      "parent": "R6-P1-03",
+      "scope": "LOCAL",
+      "condition": "字体/音效/动画/按钮及本地locale活动图覆盖，原缺失资源归精确X02子项，本地fallback仍完成。"
+    },
+    "C01-C01": {
+      "parent": "C01",
+      "scope": "LOCAL",
+      "condition": "采集器discover/collect/verify/plan/apply/dry-run完整CLI与说明，所有网络目标强制127.0.0.1 fixture。"
+    },
+    "C01-C02": {
+      "parent": "C01",
+      "scope": "LOCAL",
+      "condition": "广告/背景/嵌套JSON/CSS/字体/音效/动画/chunk来源发现和明确范围；历史远程脚本不运行。"
+    },
+    "C02-C01": {
+      "parent": "C02",
+      "scope": "LOCAL",
+      "condition": "缓存双跑实际下载数/稳定引用、断点续跑、损坏恢复、中断、并发/限速/超限/坏格式。"
+    },
+    "C02-C02": {
+      "parent": "C02",
+      "scope": "LOCAL",
+      "condition": "重定向目标边界/回环fixture、HTTP失败、实际转码/尺寸/字节校验与非零错误；未执行原站刷新不写新采集。"
+    },
+    "C03-C01": {
+      "parent": "C03",
+      "scope": "LOCAL",
+      "condition": "来源→manifest→实体字段→原图/去重/派生→发布映射逐项可追溯，105非成功/223等历史口径重新解释。"
+    },
+    "C03-C02": {
+      "parent": "C03",
+      "scope": "LOCAL",
+      "condition": "应用映射/回滚仅新隔离DB和新输出目录，三服务真实HTTP解码，500主图不能代表全部素材。"
+    },
+    "R6-P1-07-C01": {
+      "parent": "R6-P1-07",
+      "scope": "LOCAL",
+      "condition": "原93菜单逐行具体工作流、字段、过滤/排序/分页、允许CRUD/批量/导入导出及四角色。"
+    },
+    "R6-P1-07-C02": {
+      "parent": "R6-P1-07",
+      "scope": "LOCAL",
+      "condition": "保留76资源CRUD与现商品/提现浏览器证据；所有嵌套专用视图真实加载，不能以通用引擎代签。"
+    },
+    "R6-P1-07-C03": {
+      "parent": "R6-P1-07",
+      "scope": "LOCAL",
+      "condition": "逐专用统计/审计/权限/地区/风控/投诉/标签/维护补动作和DB；无需机械新增75个Vue。"
+    },
+    "A01-C01": {
+      "parent": "A01",
+      "scope": "LOCAL",
+      "condition": "统计真实聚合对明细、币种分组和时区区间；版本差异/审计导出、地区风控和权限树。"
+    },
+    "A01-C02": {
+      "parent": "A01",
+      "scope": "LOCAL",
+      "condition": "合作审批/投诉流转/协议富文本/标签看板等专用状态与角色；提现审核保留实际链和待外部打款。"
+    },
+    "A01-C03": {
+      "parent": "A01",
+      "scope": "LOCAL",
+      "condition": "历史金额来源未知不混币求和，不用静态装饰图表或会员等级充管理员角色。"
+    },
+    "A02-C01": {
+      "parent": "A02",
+      "scope": "LOCAL",
+      "condition": "真实上传/本地素材管理、导入/全量分页导出/批量操作、维护/清理/配置动作，允许和拒绝边界。"
+    },
+    "A02-C02": {
+      "parent": "A02",
+      "scope": "LOCAL",
+      "condition": "文件/DB内容、记录数量/顺序/实际下载和故障回滚核实；不覆盖原素材或旧证据。"
+    },
+    "A02-C03": {
+      "parent": "A02",
+      "scope": "LOCAL",
+      "condition": "清理只在新fixture自己的输出，不运行未知目标stop/restore/rollback；原导出105和解码保护保留。"
+    },
+    "R6-P1-04-C01": {
+      "parent": "R6-P1-04",
+      "scope": "LOCAL",
+      "condition": "H5_67逐页同实体/状态/viewport/DPR/字体/locale图、DOM计算样式/网络与原图对比。"
+    },
+    "R6-P1-04-C02": {
+      "parent": "R6-P1-04",
+      "scope": "LOCAL",
+      "condition": "用差图/颜色/布局/字体/间距/金额测量；原证据为空写限制，不编造95%或像素一致率。"
+    },
+    "R6-P2-02-C01": {
+      "parent": "R6-P2-02",
+      "scope": "LOCAL",
+      "condition": "原主色#FFA933/背景#EAEEFF等由原DOM落实，有效CSS/rpx、图片裁切、Tab/布局与金额单位。"
+    },
+    "R6-P2-02-C02": {
+      "parent": "R6-P2-02",
+      "scope": "LOCAL",
+      "condition": "移动360/390/430与后台1280/1440、长文案/混排/安全区，实际测量而非token或文件存在。"
+    },
+    "V01-C01": {
+      "parent": "V01",
+      "scope": "LOCAL",
+      "condition": "67行各含路由/共享视图/参数/实体状态、真实API、正常与空/错/加载/过期/提交动作、DB结果和截图。"
+    },
+    "V01-C02": {
+      "parent": "V01",
+      "scope": "LOCAL",
+      "condition": "商城/普通开奖/福利模拟/提现当前链仅作子集，入口67截图不能代替全功能或视觉。"
+    },
+    "V01-C03": {
+      "parent": "V01",
+      "scope": "LOCAL",
+      "condition": "后台93本地功能另列；原后台全DOM/像素受X01限制不扩大成本地全部阻塞。"
+    },
+    "V02-C01": {
+      "parent": "V02",
+      "scope": "LOCAL",
+      "condition": "防重复提交、输入保存/丢响应同号重试、刷新/返回、失败恢复和登录过期状态。"
+    },
+    "V02-C02": {
+      "parent": "V02",
+      "scope": "LOCAL",
+      "condition": "键盘/焦点/label错误关联、约44px目标、长文本/弹窗/安全区和实际业务状态，不止截图。"
+    },
+    "V03-C01": {
+      "parent": "V03",
+      "scope": "LOCAL",
+      "condition": "可访问性与动效/声音偏好、reduced-motion降级、可读对比和不遮挡结果。"
+    },
+    "V03-C02": {
+      "parent": "V03",
+      "scope": "LOCAL",
+      "condition": "与原动画证据能比部分逐帧/状态，缺原证据标未验证；本地降级和无异常仍执行。"
+    },
+    "R6-P2-01-C01": {
+      "parent": "R6-P2-01",
+      "scope": "LOCAL",
+      "condition": "原五语九语扩展之前先扫页面/组件/store/API错误/格式化全部实际键、参数/命名空间/硬编码。"
+    },
+    "R6-P2-01-C02": {
+      "parent": "R6-P2-01",
+      "scope": "LOCAL",
+      "condition": "三层locale一致、持久化和请求lang、boxDetails/Warehouse露键反例；Admin同样纳入，不止H5。"
+    },
+    "L01-C01": {
+      "parent": "L01",
+      "scope": "LOCAL",
+      "condition": "UI/业务字段/服务端错误/数字日期金额格式三层统一，H5/Admin所有硬编码清理。"
+    },
+    "L01-C02": {
+      "parent": "L01",
+      "scope": "LOCAL",
+      "condition": "用稳定错误码映射本地化，原五语/九语键覆盖与实际调用匹配；不存在/回退/漏译单列。"
+    },
+    "L02-C01": {
+      "parent": "L02",
+      "scope": "LOCAL",
+      "condition": "原五语术语/语义、参数/复数、长文案/金额混排审校，例外同文有逐键理由。"
+    },
+    "L02-C02": {
+      "parent": "L02",
+      "scope": "LOCAL",
+      "condition": "核心业务真实浏览器切换并保存UI和请求lang；机器翻译/129术语检查不能代表完整语言质量。"
+    },
+    "L03-C01": {
+      "parent": "L03",
+      "scope": "LOCAL",
+      "condition": "至少原5币种及三位小数扩展、国家绑定、源价/钱包/报价/订单/奖品/提现/退款/报表统一单位。"
+    },
+    "L03-C02": {
+      "parent": "L03",
+      "scope": "LOCAL",
+      "condition": "有效汇率/版本/缺失/变更/舍入，CNY/JPY/KWD边界；历史按成交快照，混合单位分来源迁移回滚。"
+    },
+    "L04-C01": {
+      "parent": "L04",
+      "scope": "LOCAL",
+      "condition": "UTC持久化/IANA校验，跨日/夏令时边界、站点活动/签到/排行榜日切。"
+    },
+    "L04-C02": {
+      "parent": "L04",
+      "scope": "LOCAL",
+      "condition": "年龄/允许购买/仅浏览/禁止地区由本地配置fixture验证，不自行作法律推断或真实外部定位。"
+    },
+    "Q01-C01": {
+      "parent": "Q01",
+      "scope": "LOCAL",
+      "condition": "在行为回归下局部合并鉴权、输入schema、订单/资金/开奖/仓库，不能另造平行简化服务。"
+    },
+    "Q01-C02": {
+      "parent": "Q01",
+      "scope": "LOCAL",
+      "condition": "归属/状态/错误与事务统一，不大换框架/DB；必要失败可靠上抛和非零退出。"
+    },
+    "Q02-C01": {
+      "parent": "Q02",
+      "scope": "LOCAL",
+      "condition": "实际运行语法/静态/构建/现有必要测试；查询计划/索引/N+1/字段白名单/分页上限和依赖/产物检查。"
+    },
+    "Q02-C02": {
+      "parent": "Q02",
+      "scope": "LOCAL",
+      "condition": "184文件语法与55单元仅现子集，构建没有证明专用页正常，禁止再做这种替代。"
+    },
+    "Q03-C01": {
+      "parent": "Q03",
+      "scope": "LOCAL",
+      "condition": "同fixture/代码基线与优化后、viewport/浏览器/网络/设备/冷热缓存对照；保存原始样本和方法。"
+    },
+    "Q03-C02": {
+      "parent": "Q03",
+      "scope": "LOCAL",
+      "condition": "LCP/INP/CLS/请求数/全部传输包体含图/API P95，INP必须真实交互，空/不足样本失败。"
+    },
+    "Q03-C03": {
+      "parent": "Q03",
+      "scope": "LOCAL",
+      "condition": "基础2.5s/200ms/.1与历史更严目标分别评估，不拿本机单次快请求或构建时间宣称性能通过。"
+    },
+    "E01-C01": {
+      "parent": "E01",
+      "scope": "LOCAL",
+      "condition": "九语全部词条语义、业务内容/服务端错误/活动图及Admin，原五语也不能漏。"
+    },
+    "E01-C02": {
+      "parent": "E01",
+      "scope": "LOCAL",
+      "condition": "逐键处理约843种长英文候选，品牌/代码同文允许有理由，其余补译、参数和真实UI。"
+    },
+    "E01-C03": {
+      "parent": "E01",
+      "scope": "LOCAL",
+      "condition": "阿语dir/导航/图标/表格/弹窗/金额双向混排，不能一个rtl选择器冒充完成。"
+    },
+    "E02-C01": {
+      "parent": "E02",
+      "scope": "LOCAL",
+      "condition": "暗色手动/系统/持久化/对比，不改变默认原版基线。"
+    },
+    "E02-C02": {
+      "parent": "E02",
+      "scope": "LOCAL",
+      "condition": "flip/shake/wheel/lottery/burst五动画配置/真实选择/结果一致、减弱动画与声音偏好/失败降级。"
+    },
+    "E03-C01": {
+      "parent": "E03",
+      "scope": "LOCAL",
+      "condition": "manifest/图标/安装/更新/离线壳与缓存升级真实浏览器，SW被禁用应可正常运行。"
+    },
+    "E03-C02": {
+      "parent": "E03",
+      "scope": "LOCAL",
+      "condition": "个人信息/令牌/资产/订单不共享离线缓存；离线交易明确失败，不能显示伪成功。"
+    },
+    "E04-C01": {
+      "parent": "E04",
+      "scope": "LOCAL",
+      "condition": "多站点配置/租户隔离、自动locale/手动覆盖/fallback、币种/时区/地区一致且服务端强制。"
+    },
+    "E04-C02": {
+      "parent": "E04",
+      "scope": "LOCAL",
+      "condition": "本地地理服务适配和fallback，真实外部IP国家服务归X03，不伪造已接入。"
+    },
+    "E05-C01": {
+      "parent": "E05",
+      "scope": "LOCAL",
+      "condition": "当前含新资金元数据/福利表的MySQL类型/索引/事务/迁移/回滚评估和可审阅脚本。"
+    },
+    "E05-C02": {
+      "parent": "E05",
+      "scope": "LOCAL",
+      "condition": "有可用本地实例才真实迁移演练；没有就准确写未实测，SQLite模拟不写成已迁移，不本轮生产切换。"
+    },
+    "J01-C01": {
+      "parent": "J01",
+      "scope": "LOCAL",
+      "condition": "最终双构建及API/collector必要测试、新92×10/两会员四角色/十玩法和全业务UI链。"
+    },
+    "J01-C02": {
+      "parent": "J01",
+      "scope": "LOCAL",
+      "condition": "源与构建hash、实际PID/DB/端口/run、命令退出和断言对象/资产状态关联；271子例不能代替全部。"
+    },
+    "J02-C01": {
+      "parent": "J02",
+      "scope": "LOCAL",
+      "condition": "从部署包实际启动API/H5/Admin，验证同源API/媒体/JS/CSS、健康、冲突和身份保护。"
+    },
+    "J02-C02": {
+      "parent": "J02",
+      "scope": "LOCAL",
+      "condition": "仅自有进程启停、备份恢复/迁移回滚/重启重放，恢复后记录/资产一致；真实生产发布不执行。"
+    },
+    "J03-C01": {
+      "parent": "J03",
+      "scope": "LOCAL",
+      "condition": "唯一FINAL与五专项UI/UX/CODE/I18N/ASSET报告、49任务/67/93/10矩阵、证据索引与依赖/未测/已知差异。"
+    },
+    "J03-C02": {
+      "parent": "J03",
+      "scope": "LOCAL",
+      "condition": "动态计数、代码/来源hash、部署迁移回滚和自有进程清理记录；旧ZIP/清单不冒当前交付。"
+    },
+    "J03-C03": {
+      "parent": "J03",
+      "scope": "LOCAL",
+      "condition": "所有本地子条件闭环才称本地自验交付；有剩余则保存精确续跑点，不造全完、不让审查员补开发。"
+    },
+    "J04-C01": {
+      "parent": "J04",
+      "scope": "INDEPENDENT",
+      "condition": "独立审查者复核自验交付；本实现代理仅准备可重跑材料，不修改independent_status/锁或签独立通过。"
+    },
+    "X01-C01": {
+      "parent": "X01",
+      "scope": "EXTERNAL",
+      "condition": "仅登记有效原后台会话缺失对应的原版DOM/像素条件；不得尝试登录或获取会话，本地93功能继续。"
+    },
+    "X02-C01": {
+      "parent": "X02",
+      "scope": "EXTERNAL",
+      "condition": "仅登记原图/素材真实远程刷新及确实缺失来源；存量核验、fallback、三服务发布和fixture采集继续。"
+    },
+    "X03-C01": {
+      "parent": "X03",
+      "scope": "EXTERNAL",
+      "condition": "逐供应商登记支付/邮件短信/OAuth/归因/承运/地域服务真实外联条件，本地签名/回调/队列/失败/恢复适配继续。"
+    }
+  },
+  "issue_subconditions": {
+    "R19-01": {
+      "PICK-01": "真实合成会员拥有至少101条可提奖品，第1/21/101条均按本人prize_id加载，不只查第一页20条；越权/缺失/失效明确拒绝。",
+      "PICK-02": "首屏及后页从仓库选择→地址→提货→实际已注册仓库页→列表状态更新，刷新/返回保留正确结果，无空白路由。",
+      "PICK-03": "本人/他人地址和奖品、保险柜/已转赠/已申请/已发货互斥；有效双主体跨进程竞争、同号重放/变参、故障回滚。",
+      "PICK-04": "原适用运费/币种/取消/发货/收货完整履约，资金/库存/状态/流水一致；不能借本次两处修复跳过原履约条件。"
+    },
+    "R19-02": {
+      "GAME-01": "goods奖品数量1/3、有限不足/无限-1、非法数量/缺奖品、顶层不重复发、幂等/有效竞争/故障/重启，保留已通过3件守恒。",
+      "GAME-02": "盘点所有本地存量及管理端允许的reward_type与含义；旧consecutive_up_bonus明确迁移/兼容，或在任何进度/资产写入前拒绝，不静默成功发0。",
+      "GAME-03": "GAMEPLAY_10原10行各有来源/资格费用次数保底/候选版本/状态/结算奖励库存流水/退出失败证据；福利房与福利池分别验，不互代。",
+      "GAME-04": "各玩法原客户端路径/参数/方法/响应与实际页面相连，正常/无资格/空候选/重试/有效竞争/回滚和必要真实浏览器。未知来源规则保留未验证并继续能确认项，不编造。"
+    },
+    "R19-03": {
+      "PWA-01": "修产品导航fallback，在线首访/二次导航/深链/刷新返回真正应用壳；不得把所有导航送offline.html。",
+      "PWA-02": "Service Worker/注册脚本真实提供且正确MIME，不能404/禁用或仅测试环境屏蔽SW后签PWA通过。",
+      "PWA-03": "安装/版本更新激活与缓存淘汰/离线壳/断网恢复/失败重试实际浏览器证据。",
+      "PWA-04": "私人API/钱包/订单/用户图片缓存边界、切账号/退出/清理、在线与离线隔离实际验证，不只扫描配置。"
+    },
+    "R19-04": {
+      "UI-01": "H5_67全部原行，真实路由/别名/参数/实体/状态/API/正常空加载失败提交失效/网络和DB结果与截图；内容长度和返回码不是验收。",
+      "UI-02": "ADMIN_93全部原行按字段过滤排序分页/允许动作/专用业务工作流/实际DB与审计验证，不拿通用CRUD代所有动作。",
+      "UI-03": "四个新角色独立正常登录，分别验证真实资源/动作允许和拒绝、越权和字段范围及无副作用，不能仅查四份权限定义/页面是否有字。",
+      "UI-04": "实际记录并断言finalUrl/页面实体，不把登录页、错误页、空壳当目标页；修脚本结果对象字段映射与真实网络/DB断言。",
+      "UI-05": "有本地原证据时同实体状态/viewport/DPR/字体/locale做DOM样式/差图和金额测量；缺原图逐项限制，不造像素率。",
+      "UI-06": "360/390/430及1280/1440、焦点键盘label触控目标安全区长文案、重复提交/失效/错误恢复、暗色/动画/reduced-motion全部适用原条件。"
+    },
+    "R19-05": {
+      "I18N-01": "递归统计全部叶键（不是124顶层命名空间），九语键/变量/复数/缺失/冗余逐项。",
+      "I18N-02": "长英文同文候选逐键品牌/代码例外有理由，待译/误译语义审校闭环，不能候选已分类record(true)。",
+      "I18N-03": "九语H5与Admin UI、业务字段、服务端错误和金额日期格式三层真实链，切换持久化/请求locale/长文案。",
+      "I18N-04": "阿语真实导航图标表格弹窗/数字金额双向混排与焦点布局，不能dir属性/rtl键>=0签过。"
+    },
+    "R19-06": {
+      "PERF-01": "同机器/代码fixture/浏览器viewport/DPR/网络/缓存冷热前后基线，保留原始样本及方法，不杜撰旧基线。",
+      "PERF-02": "真实PerformanceObserver/web-vitals LCP；真实交互INP；有效CLS观察窗口；最大资源responseEnd不是LCP，null不是PASS。",
+      "PERF-03": "请求数/全部传输与构建体积含图片、API成功样本P95/错误率/并发/实际服务PID资源，保护失败样本和最小有效样本门槛。",
+      "PERF-04": "原阈值逐条真实比较；环境无法测量则该原条件未验证，修测法或保留限制，不替代指标、不N/A冒通过。"
+    },
+    "R19-07": {
+      "REL-01": "只新一致性库/完整空闲profile/实际run PID DB端口；自有停止必须核进程身份和启动实例，不只靠端口、PID文件或可复用命令行hash。",
+      "REL-02": "一致性备份恢复到全新目标；实际从恢复目标启动API/H5/Admin，核真实DB身份、同源API/媒体/JS/CSS和服务模式。",
+      "REL-03": "恢复前后订单/钱包/冻结/库存/奖品/流水/幂等/outbox一致；恢复目标同号重放不重复扣发、变参拒绝、不同号正常；存储失败/迁移回滚与重启。",
+      "REL-04": "原49父项/123条件/33TODO/67/93/10/12公开比较全部逐条件核已有实现与证据；未测/部分不签父项，不把7组当全范围替代。",
+      "REL-05": "动态统一自验/独立/外部口径、准确CHECKPOINT、唯一FINAL/五专项/证据索引/差异/清理；X01原会话X02素材X03供应商，J04独立。"
+    },
+    "R24-P0-01": {
+      "FUNDS-01": "批补在funds_idempotency插入故障时，余额/流水/幂等及适用审计全部回滚或事务内保留可恢复一致状态；不能先RELEASE资金后另起事务记幂等。",
+      "FUNDS-02": "解除故障后同号原参恢复总共只加一次，保留不可变原结果；重启后重放仍只一次。",
+      "FUNDS-03": "两API进程同号同参竞争只产生一笔，所有调用有明确稳定重放结果；同号变参跨进程竞争拒绝，唯一键不应将body_hash作为允许同号多笔的维度。",
+      "FUNDS-04": "不同ID同钱包并发调整应完整累加，事务内重读/原子更新防丢失；币种/余额/冻结/流水一致，审计或幂等故障回滚。",
+      "FUNDS-05": "严格正整数成员ID、内部SAVEPOINT标识符、批次成员去重与失败语义、合法request_id和完整规范化业务摘要，覆盖仲裁/批补/投诉补偿等原适用入口。"
+    },
+    "R24-P1-01": {
+      "MIG-01": "历史订单/支付可信证据CNY、会员当前JPY时保留历史CNY，不能被当前钱包覆盖。",
+      "MIG-02": "没有历史币种来源时保留legacy_unverified或等价隔离状态；当前会员币种存在也不足以自动回填。",
+      "MIG-03": "CNY/JPY/三位币种与冲突来源/无效值/不同版本逐来源规则、优先级与置信度，未知隔离并阻止错误结算，不猜汇率或盲改金额。",
+      "MIG-04": "逐行来源/版本/hash/原字段/分类结论与dry-run计划可追溯；迁移/重复执行/恢复/回滚保留数据和资产，证据证明分类不是仅参考当前member。"
+    },
+    "R24-P1-02": {
+      "SAFE-01": "dry-run对不存在目标非零且不创建任何数据库文件，先只读fileMustExist打开；不能先new Database可写再另开只读连接。",
+      "SAFE-02": "已有目标dry-run无表/无版本表/有旧数据/有已迁移数据均不改schema/data/hash，不提前执行CREATE或进入写事务。",
+      "SAFE-03": "显式绝对目标/唯一合法模式、realpath与同inode/硬链接/主库与旧冻结run/实际受控新目标身份保护；危险拒绝用新合成替身，不实际向主库或其别名执行。",
+      "SAFE-04": "回滚保留原schema/索引/触发器/FK/NOT NULL/唯一约束和记录；原版本元数据不误删，有v2新增记录时明确有损回退处理并先备份。",
+      "SAFE-05": "从提交来源一致性副本实际执行受控版本迁移链，包含payment_log.currency和funds_idempotency等新表；幂等重复、失败回滚、部署恢复后真实服务DB及重放均可复现，不只手工修主库或临时seed表。"
+    },
+    "R26-P0-01": {
+      "PROB-01": "按真实冻结版本中的odds_id/goods_ids建立稳定关联，兼容已有合法版本表示；不按可变等级名称或翻译文字替代稳定ID，不修改原快照/hash或硬补测试字段凑通过。",
+      "PROB-02": "有效合成正常盒真实10连购单/开奖，两API进程同号重放恰好10条唯一奖品、有限库存恰减10、余额只扣一次、版本/odds/hash/审计绑定正确，售后仓库接通。",
+      "PROB-03": "原CNY/JPY原子open正常/同参重放/变参/最后库存有效双主体竞争、各存储故障恢复与重启，核订单/资金/库存/奖品/流水/幂等。坏候选或不可售版本在扣款前拒绝；已付款开奖失败可恢复且不重复扣发。",
+      "PROB-04": "审查所有适用活跃版本与原来源转换，缺池/缺奖品/重复标题/不同locale/无库存/损坏版本有明确错误和零副作用；保留旧源/hash与runtime转换证据，不用统一重建48版本遮盖契约错误。"
+    },
+    "R26-P1-01": {
+      "FMT-01": "货币格式化按明确数值/币种/最小单位契约处理实际接口值（含合法数值字符串），拒绝或安全处理无效值，无toFixed类型异常；不能只用locale改账单币种/符号或全表金额盲除100。",
+      "FMT-02": "当前新构建真实浏览器加载本人第1/21/101条所选可提奖品，地址与商品正确展示，捕获console/pageerror无渲染异常，不能仅API业务200或HTML200签过。",
+      "FMT-03": "提货实际提交到apply_deliver并核DB状态0→2→发货收货、地址绑定和正确仓库路由/列表；越权/失效/互斥/重复/竞争/故障回滚等原适用条件保留。",
+      "FMT-04": "回归共用格式化函数全部适用调用点（余额/订单/详情/提现/后台及原67页），原5币种含JPY零小数和三位精度、九locale显示与持久交易币种一致，源码改动和真实页面金额对应。"
+    }
+  },
+  "public_ids": [
+    "P13-COMP-01",
+    "P13-COMP-02",
+    "P13-COMP-03",
+    "P13-COMP-04",
+    "P13-COMP-05",
+    "P13-COMP-06",
+    "P13-COMP-07",
+    "P13-COMP-08",
+    "P13-COMP-09",
+    "P13-COMP-10",
+    "P13-COMP-11",
+    "P13-COMP-12"
+  ],
+  "live_lock_sha256": "e8f886b648b5de9ceb9098552f64a9d86a618e7f430595bdb9645c749a4b0eee",
+  "live_baseline_sha256": "440acc4e174242df5241af5b4d1b9a72c93022c7faf8959f744716fc0aabc382",
+  "row_identities": {
+    "H5-001": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-001",
+        "home__boxDetails__index",
+        "/pages/home/boxDetails/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-002": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-002",
+        "home__boxList__index",
+        "/pages/home/boxList/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-003": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-003",
+        "home__codeBonus__index",
+        "/pages/home/codeBonus/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-004": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-004",
+        "home__dailyBenefits__index",
+        "/pages/home/dailyBenefits/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-005": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-005",
+        "home__ddp__index",
+        "/pages/home/ddp/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-006": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-006",
+        "home__ddp__peizeList",
+        "/pages/home/ddp/peizeList"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-007": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-007",
+        "home__hotBox__index",
+        "/pages/home/hotBox/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-008": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-008",
+        "home__lord__index",
+        "/pages/home/lord/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-009": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-009",
+        "home__luckyBag__index",
+        "/pages/home/luckyBag/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-010": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-010",
+        "home__newsContent__index",
+        "/pages/home/newsContent/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-011": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-011",
+        "home__openBox__index",
+        "/pages/home/openBox/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-012": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-012",
+        "home__pt__details",
+        "/pages/home/pt/details"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-013": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-013",
+        "home__pt__index",
+        "/pages/home/pt/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-014": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-014",
+        "home__pt__ranking",
+        "/pages/home/pt/ranking"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-015": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-015",
+        "home__ranking__index",
+        "/pages/home/ranking/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-016": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-016",
+        "home__ring__index",
+        "/pages/home/ring/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-017": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-017",
+        "home__webView__index",
+        "/pages/home/webView/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-018": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-018",
+        "home__weekLimit__index",
+        "/pages/home/weekLimit/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-019": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-019",
+        "home__welfarePool__index",
+        "/pages/home/welfarePool/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-020": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-020",
+        "home__welfarePool__welfarePoolDetail",
+        "/pages/home/welfarePool/welfarePoolDetail"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-021": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-021",
+        "home__yfs__changeBox",
+        "/pages/home/yfs/changeBox"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-022": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-022",
+        "home__yfs__index",
+        "/pages/home/yfs/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-023": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-023",
+        "login",
+        "/pages/login"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-024": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-024",
+        "my__address__form",
+        "/pages/my/address/form"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-025": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-025",
+        "my__address__index",
+        "/pages/my/address/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-026": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-026",
+        "my__agreement__index",
+        "/pages/my/agreement/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-027": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-027",
+        "my__balance__index",
+        "/pages/my/balance/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-028": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-028",
+        "my__certification__index",
+        "/pages/my/certification/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-029": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-029",
+        "my__complaint__detail",
+        "/pages/my/complaint/detail"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-030": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-030",
+        "my__complaint__index",
+        "/pages/my/complaint/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-031": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-031",
+        "my__complaint__policy",
+        "/pages/my/complaint/policy"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-032": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-032",
+        "my__complaint__submit",
+        "/pages/my/complaint/submit"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-033": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-033",
+        "my__coupon__index",
+        "/pages/my/coupon/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-034": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-034",
+        "my__gift__index",
+        "/pages/my/gift/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-035": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-035",
+        "my__invite__balance",
+        "/pages/my/invite/balance"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-036": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-036",
+        "my__invite__index",
+        "/pages/my/invite/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-037": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-037",
+        "my__invite__record",
+        "/pages/my/invite/record"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-038": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-038",
+        "my__invite__withdraw",
+        "/pages/my/invite/withdraw"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-039": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-039",
+        "my__login",
+        "/pages/my/login"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-040": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-040",
+        "my__myOrder__index",
+        "/pages/my/myOrder/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-041": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-041",
+        "my__orderDetails__index",
+        "/pages/my/orderDetails/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-042": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-042",
+        "my__points__index",
+        "/pages/my/points/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-043": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-043",
+        "my__privacy__index",
+        "/pages/my/privacy/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-044": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-044",
+        "my__setUp__index",
+        "/pages/my/setUp/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-045": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-045",
+        "my__signIn__index",
+        "/pages/my/signIn/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-046": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-046",
+        "my__team__index",
+        "/pages/my/team/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-047": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-047",
+        "my__userInfo__index",
+        "/pages/my/userInfo/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-048": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-048",
+        "my__vip__index",
+        "/pages/my/vip/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-049": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-049",
+        "my__vip__pointsGoodsInfo",
+        "/pages/my/vip/pointsGoodsInfo"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-050": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-050",
+        "my__vip__pointsMall",
+        "/pages/my/vip/pointsMall"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-051": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-051",
+        "my__xyb__index",
+        "/pages/my/xyb/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-052": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-052",
+        "payment__result",
+        "/pages/payment/result"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-053": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-053",
+        "shop__advanced",
+        "/pages/shop/advanced"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-054": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-054",
+        "shop__classGoodsList",
+        "/pages/shop/classGoodsList"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-055": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-055",
+        "shop__confirmOrder",
+        "/pages/shop/confirmOrder"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-056": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-056",
+        "shop__goodsDetails",
+        "/pages/shop/goodsDetails"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-057": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-057",
+        "shop__paySuccess",
+        "/pages/shop/paySuccess"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-058": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-058",
+        "tabbar__home",
+        "/pages/tabbar/home"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-059": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-059",
+        "tabbar__my",
+        "/pages/tabbar/my"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-060": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-060",
+        "tabbar__shop",
+        "/pages/tabbar/shop"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-061": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-061",
+        "tabbar__warehouse__index",
+        "/pages/tabbar/warehouse/index"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-062": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-062",
+        "tabbar__welfare",
+        "/pages/tabbar/welfare"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-063": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-063",
+        "warehouse__pickOrder",
+        "/pages/warehouse/pickOrder"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-064": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-064",
+        "warehouse__transferLog",
+        "/pages/warehouse/transferLog"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-065": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-065",
+        "welfare__chooseGift",
+        "/pages/welfare/chooseGift"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-066": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-066",
+        "welfare__createRoom",
+        "/pages/welfare/createRoom"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "H5-067": {
+      "catalog": "H5_67.md",
+      "original_identity": [
+        "H5-067",
+        "welfare__details",
+        "/pages/welfare/details"
+      ],
+      "cases": [
+        "normal",
+        "empty_loading_error",
+        "submit_success_or_readonly",
+        "expired_or_invalid",
+        "browser_navigation",
+        "db_or_network_result",
+        "visual_ux_accessibility"
+      ]
+    },
+    "ADM-001": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-001",
+        "管理首页",
+        "首页",
+        "/admin/index/home"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-002": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-002",
+        "系统设置（15）",
+        "基础参数配置",
+        "/admin/general/website"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-003": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-003",
+        "系统设置（15）",
+        "海外改造总览",
+        "/admin/general/overseas_overview"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-004": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-004",
+        "系统设置（15）",
+        "海外站点配置",
+        "/admin/general/overseas"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-005": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-005",
+        "系统设置（15）",
+        "地区合规策略",
+        "/admin/compliance/region_policy"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-006": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-006",
+        "系统设置（15）",
+        "概率版本快照",
+        "/admin/compliance/probability_version"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-007": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-007",
+        "系统设置（15）",
+        "开奖记录审计",
+        "/admin/compliance/draw_audit"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-008": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-008",
+        "系统设置（15）",
+        "币种配置",
+        "/admin/currency_manage/currency"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-009": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-009",
+        "系统设置（15）",
+        "国家币种配置",
+        "/admin/currency_manage/country"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-010": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-010",
+        "系统设置（15）",
+        "汇率配置",
+        "/admin/currency_manage/rate"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-011": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-011",
+        "系统设置（15）",
+        "后台参数设置",
+        "/admin/general/base"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-012": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-012",
+        "系统设置（15）",
+        "系统参数设置",
+        "/admin/general/canshu"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-013": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-013",
+        "系统设置（15）",
+        "邮箱发信设置",
+        "/admin/general/email_set"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-014": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-014",
+        "系统设置（15）",
+        "物流报价设置",
+        "/admin/general/freight_set"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-015": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-015",
+        "系统设置（15）",
+        "图库存储配置",
+        "/admin/general/upload"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-016": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-016",
+        "系统设置（15）",
+        "平台紧急维护",
+        "/admin/general/weihu"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-017": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-017",
+        "盲盒管理（5）",
+        "盲盒列表",
+        "/admin/blind_box/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-018": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-018",
+        "盲盒管理（5）",
+        "盲盒商品",
+        "/admin/blind_box.goods/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-019": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-019",
+        "盲盒管理（5）",
+        "购买方案",
+        "/admin/blind_box.buy/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-020": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-020",
+        "盲盒管理（5）",
+        "概率分组",
+        "/admin/blind_box.odds_group/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-021": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-021",
+        "盲盒管理（5）",
+        "爬塔配置",
+        "/admin/general.tower_levels/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-022": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-022",
+        "订单管理（6）",
+        "中奖记录",
+        "/admin/blind_box.prize_record/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-023": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-023",
+        "订单管理（6）",
+        "转增记录",
+        "/admin/blind_box.prize_give_log/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-024": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-024",
+        "订单管理（6）",
+        "投诉与售后",
+        "/admin/ComplaintManage/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-025": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-025",
+        "订单管理（6）",
+        "发货订单列表",
+        "/admin/goods.order/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-026": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-026",
+        "订单管理（6）",
+        "盲盒订单列表",
+        "/admin/blind_box.order/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-027": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-027",
+        "订单管理（6）",
+        "支付订单列表",
+        "/admin/recharge/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-028": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-028",
+        "商城管理（4）",
+        "分类列表",
+        "/admin/goods.menu/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-029": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-029",
+        "商城管理（4）",
+        "商品列表",
+        "/admin/goods/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-030": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-030",
+        "商城管理（4）",
+        "专属商城管理",
+        "/admin/integral_points_goods/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-031": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-031",
+        "商城管理（4）",
+        "积分点商品分类",
+        "/admin/integral_points_goods_category/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-032": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-032",
+        "客户管理（9）",
+        "客户列表",
+        "/admin/member/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-033": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-033",
+        "客户管理（9）",
+        "客户级别",
+        "/admin/member.level/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-034": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-034",
+        "客户管理（9）",
+        "资金记录",
+        "/admin/member.money_log/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-035": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-035",
+        "客户管理（9）",
+        "提现列表",
+        "/admin/member.withdrawal/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-036": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-036",
+        "客户管理（9）",
+        "签到记录",
+        "/admin/member.qiandao_log/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-037": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-037",
+        "客户管理（9）",
+        "收货地址",
+        "/admin/member.address/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-038": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-038",
+        "客户管理（9）",
+        "客户收款方式",
+        "/admin/member.bank/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-039": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-039",
+        "客户管理（9）",
+        "合作团队战绩",
+        "/admin/member.popularize_log/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-040": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-040",
+        "客户管理（9）",
+        "消费等级管理",
+        "/admin/member.consumption_level/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-041": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-041",
+        "数据报表（2）",
+        "平台出赏总览",
+        "/admin/statistics/overall_statistics"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-042": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-042",
+        "数据报表（2）",
+        "用户金额汇总",
+        "/admin/statistics/user_game_summary"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-043": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-043",
+        "交易配置（3）",
+        "充值金额配置",
+        "/admin/general/recharge_set"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-044": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-044",
+        "交易配置（3）",
+        "奖品转赠设置",
+        "/admin/general/transfer_set"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-045": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-045",
+        "交易配置（3）",
+        "系统银行管理",
+        "/admin/general.bank/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-046": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-046",
+        "消息管理（1）",
+        "消息列表",
+        "/admin/notice/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-047": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-047",
+        "用户标签（2）",
+        "标签管理",
+        "/admin/MemberTag/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-048": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-048",
+        "用户标签（2）",
+        "标签看板",
+        "/admin/MemberTag/dashboard"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-049": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-049",
+        "活动管理（6）",
+        "活动列表",
+        "/admin/sys_reward/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-050": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-050",
+        "活动管理（6）",
+        "一周限定",
+        "/admin/newer/present"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-051": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-051",
+        "活动管理（6）",
+        "每日必领",
+        "/admin/task/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-052": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-052",
+        "活动管理（6）",
+        "兑换码列表",
+        "/admin/cdkey/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-053": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-053",
+        "活动管理（6）",
+        "道具卡列表",
+        "/admin/card/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-054": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-054",
+        "活动管理（6）",
+        "客户道具卡",
+        "/admin/member.card/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-055": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-055",
+        "营销运营（4）",
+        "签到奖励设置",
+        "/admin/general.qiandao_set/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-056": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-056",
+        "营销运营（4）",
+        "分销参数设置",
+        "/admin/general/fenxiao_set"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-057": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-057",
+        "营销运营（4）",
+        "活码系统设置",
+        "/admin/general/short_link_set"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-058": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-058",
+        "营销运营（4）",
+        "口令专属红包",
+        "/admin/red_packet/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-059": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-059",
+        "网站运营（7）",
+        "上传文件管理",
+        "/admin/upload_files/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-060": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-060",
+        "网站运营（7）",
+        "前端按钮配置",
+        "/admin/front_button/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-061": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-061",
+        "网站运营（7）",
+        "新闻公告分类",
+        "/admin/news.category/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-062": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-062",
+        "网站运营（7）",
+        "新闻公告列表",
+        "/admin/news/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-063": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-063",
+        "网站运营（7）",
+        "广告图片管理",
+        "/admin/advert/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-064": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-064",
+        "网站运营（7）",
+        "系统数据清理",
+        "/admin/general.sys_data_del/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-065": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-065",
+        "网站运营（7）",
+        "活码管理列表",
+        "/admin/general.short_link/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-066": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-066",
+        "对对碰管理（3）",
+        "对碰概率配置",
+        "/admin/blind_box_match_probability/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-067": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-067",
+        "对对碰管理（3）",
+        "对碰中奖记录",
+        "/admin/blind_box_match_win_record/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-068": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-068",
+        "对对碰管理（3）",
+        "对碰次商品列表",
+        "/admin/blind_box_match_guarantee_goods/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-069": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-069",
+        "领主赏管理（1）",
+        "领主记录",
+        "/admin/blind_box.lord_record/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-070": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-070",
+        "优惠券管理（4）",
+        "商城优惠券",
+        "/admin/Coupon/shop_index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-071": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-071",
+        "优惠券管理（4）",
+        "积分优惠券",
+        "/admin/integral_points_coupon/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-072": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-072",
+        "优惠券管理（4）",
+        "优惠券列表",
+        "/admin/coupon/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-073": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-073",
+        "优惠券管理（4）",
+        "客户优惠券",
+        "/admin/member.coupon/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-074": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-074",
+        "排名榜管理（2）",
+        "发放记录",
+        "/admin/rank/prize_log"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-075": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-075",
+        "排名榜管理（2）",
+        "日榜管理",
+        "/admin/rank/rank_info_index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-076": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-076",
+        "福利房管理（3）",
+        "福利房管理",
+        "/admin/welfare_room/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-077": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-077",
+        "福利房管理（3）",
+        "福利房商品",
+        "/admin/welfare_room_goods/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-078": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-078",
+        "福利房管理（3）",
+        "福利池管理",
+        "/admin/welfare_pool/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-079": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-079",
+        "风控管理（7）",
+        "风控数据大屏",
+        "/admin/RiskAlert/dashboard"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-080": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-080",
+        "风控管理（7）",
+        "总控风险预警",
+        "/admin/RiskAlert/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-081": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-081",
+        "风控管理（7）",
+        "总控预警设置",
+        "/admin/RiskAlert/settings"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-082": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-082",
+        "风控管理（7）",
+        "风控拦截机制",
+        "/admin/security_protect/settings"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-083": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-083",
+        "风控管理（7）",
+        "拦截日志",
+        "/admin/security_protect/logs"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-084": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-084",
+        "风控管理（7）",
+        "支付风控日志",
+        "/admin/security_protect/payment_risk_log"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-085": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-085",
+        "风控管理（7）",
+        "支付拒付日志",
+        "/admin/security_protect/payment_chargeback_log"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-086": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-086",
+        "合作申请（1）",
+        "申请列表",
+        "/admin/cooperation/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-087": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-087",
+        "平台协议（1）",
+        "协议列表",
+        "/admin/agreement/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-088": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-088",
+        "管理权限（5）",
+        "管理组设置",
+        "/admin/AuthGroup/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-089": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-089",
+        "管理权限（5）",
+        "后台管理员",
+        "/admin/admin/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-090": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-090",
+        "管理权限（5）",
+        "后台日志列表",
+        "/admin/AdminLog/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-091": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-091",
+        "管理权限（5）",
+        "后台权限管理",
+        "/admin/AuthRule/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-092": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-092",
+        "管理权限（5）",
+        "后台操作验证",
+        "/admin/Login/safe_list"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "ADM-093": {
+      "catalog": "ADMIN_93.md",
+      "original_identity": [
+        "ADM-093",
+        "APP版本管理（1）",
+        "版本管理",
+        "/admin/app_version/index"
+      ],
+      "cases": [
+        "normal",
+        "filter_sort_pagination",
+        "allowed_action",
+        "denied_action",
+        "failure_rollback",
+        "browser_navigation",
+        "db_audit_result"
+      ]
+    },
+    "GAME-01": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-01",
+        "普通盲盒",
+        "boxList/boxDetails/openBox"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-02": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-02",
+        "一番赏",
+        "yfs/index/changeBox"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-03": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-03",
+        "对对碰",
+        "ddp/index/peizeList"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-04": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-04",
+        "领主赏",
+        "lord/index"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-05": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-05",
+        "福袋",
+        "luckyBag/index"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-06": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-06",
+        "擂台赏",
+        "ring/index"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-07": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-07",
+        "爬塔",
+        "pt/index/details/ranking"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-08": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-08",
+        "福利房",
+        "tabbar/welfare; welfare/createRoom/details/chooseGift"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-09": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-09",
+        "福利池",
+        "welfarePool/index/welfarePoolDetail"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    },
+    "GAME-10": {
+      "catalog": "GAMEPLAY_10.md",
+      "original_identity": [
+        "GAME-10",
+        "排行榜",
+        "ranking/index"
+      ],
+      "cases": [
+        "normal_rules_source",
+        "eligibility_cost_candidate",
+        "state_settlement_exit",
+        "duplicate_concurrent",
+        "failure_rollback_restart",
+        "browser_api_asset_result"
+      ]
+    }
+  }
+}

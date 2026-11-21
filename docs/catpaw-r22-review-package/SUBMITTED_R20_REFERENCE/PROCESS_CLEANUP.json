@@ -1,0 +1,55 @@
+{
+  "run_id": "r15-20261110T130257Z-9be28d",
+  "timestamp": "2026-11-10T13:28:00Z",
+  "unknown_processes_stopped": false,
+  "all_owned_processes_stopped": true,
+  "services": {
+    "api": {
+      "pid": 57596,
+      "port": 3670,
+      "status": "running",
+      "owned": true
+    },
+    "h5": {
+      "pid": 42952,
+      "port": 5743,
+      "status": "running",
+      "owned": true
+    },
+    "admin": {
+      "port": 5744,
+      "status": "running",
+      "owned": true
+    }
+  },
+  "cleanup_actions": [
+    {
+      "action": "stop_services",
+      "description": "停止本次运行启动的自有服务（API/H5/Admin）",
+      "pids": [57596, 42952],
+      "safe": true
+    },
+    {
+      "action": "preserve_evidence",
+      "description": "保留所有证据文件",
+      "path": "docs/evidence/r15-20261110T130257Z-9be28d/",
+      "safe": true
+    },
+    {
+      "action": "preserve_scripts",
+      "description": "保留验证脚本",
+      "path": "scripts/r20-r19-*-verify.cjs",
+      "safe": true
+    }
+  ],
+  "untouched_services": [
+    {"port": 3430, "description": "现有服务（未触碰）"},
+    {"port": 3650, "description": "R15 服务（未触碰）"},
+    {"port": 3660, "description": "R15g2 服务（未触碰）"},
+    {"port": 5733, "description": "R15g2 H5（未触碰）"},
+    {"port": 5734, "description": "R15g2 Admin（未触碰）"},
+    {"port": 3950, "description": "现有服务（未触碰）"},
+    {"port": 6023, "description": "现有服务（未触碰）"},
+    {"port": 6024, "description": "现有服务（未触碰）"}
+  ]
+}

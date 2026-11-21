@@ -1,0 +1,14 @@
+const Database = require('better-sqlite3');
+const db = new Database(process.env.DB_PATH);
+db.pragma('foreign_keys=OFF');
+db.exec('DELETE FROM member_qiandao_log');
+db.exec('DELETE FROM cdkey_redeem_log');
+db.exec('DELETE FROM red_packet_claim_log');
+db.exec('DELETE FROM notification_preference');
+db.exec('DELETE FROM notification_outbox');
+db.exec('DELETE FROM integral_order');
+db.exec('DELETE FROM commission_ledger');
+db.exec('DELETE FROM popularize_log');
+db.exec('DELETE FROM money_log WHERE member_id NOT IN (SELECT id FROM member WHERE mobile LIKE \'1380000%\')');
+db.exec('DELETE FROM member WHERE mobile LIKE \'1380000%\' AND nickname LIKE \'测试运营%\'');
+console.log('cleaned');

@@ -1,0 +1,12 @@
+{
+  "runtime_databases_included": false,
+  "credential_files_included": false,
+  "token_shaped_literals": 0,
+  "original_33_TODO_preserved": 33,
+  "scope_checklists": {
+    "H5": 67,
+    "Admin": 93,
+    "gameplay": 10
+  },
+  "note": "Content/structure check only, not product acceptance"
+}

@@ -1,0 +1,46 @@
+{
+  "states": {
+    "SELF_TEST_PASS": 45,
+    "CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "locales": {
+    "pt-BR": {
+      "leaves": 2275,
+      "longEnglishMatches": 1139,
+      "sampleKeys": [
+        ".app.name",
+        ".nav.complaint_submit",
+        ".nav.complaint_detail",
+        ".nav.complaint_policy",
+        ".nav.invite",
+        ".nav.invite_record"
+      ]
+    },
+    "ko-KR": {
+      "leaves": 2275,
+      "longEnglishMatches": 1139,
+      "sampleKeys": [
+        ".app.name",
+        ".nav.complaint_submit",
+        ".nav.complaint_detail",
+        ".nav.complaint_policy",
+        ".nav.invite",
+        ".nav.invite_record"
+      ]
+    },
+    "ar-AE": {
+      "leaves": 2275,
+      "longEnglishMatches": 1139,
+      "sampleKeys": [
+        ".app.name",
+        ".nav.complaint_submit",
+        ".nav.complaint_detail",
+        ".nav.complaint_policy",
+        ".nav.invite",
+        ".nav.invite_record"
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "checked_utc": "2026-11-09T07:20:01.233841+00:00",
+  "observed_listeners_on_3430_3440_5513_5514_3450_5523_5524": [],
+  "own_cleanup_evidence": "docs/evidence/r14-20261109T071702Z-de4049/shop-attempt-1794208622968/shop-cleanup.json",
+  "all_own_processes_stopped": true,
+  "unknown_user_processes_stopped_by_this_task": false,
+  "note": "No listeners were observed on these ports at the final check. This does not claim the user server remains running."
+}

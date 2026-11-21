@@ -1,0 +1,54 @@
+{
+  "run_id": "codex-r21-20261110T134521Z",
+  "root": "E:\\逆向\\1\\docs\\evidence\\codex-r21-20261110T134521Z",
+  "executions": [
+    {
+      "command": "scripts/codex-r21-setup.py",
+      "exit_code": 0
+    },
+    {
+      "command": "scripts/codex-r21-reward.cjs",
+      "exit_code": 0
+    },
+    {
+      "command": "src/api/scripts/r13-verify-shop.cjs",
+      "env_flags": [
+        "R13_GUARDS",
+        "R13_PRIZE",
+        "R13_WITHDRAWAL",
+        "R13_WITHDRAWAL_ALIASES",
+        "R13_OPEN",
+        "R14_BATCH1"
+      ],
+      "exit_code": 0,
+      "passed": 156
+    },
+    {
+      "command": "vite build --outDir AUDIT/h5-dist",
+      "exit_code": 0
+    },
+    {
+      "command": "vite build --outDir AUDIT/admin-dist",
+      "exit_code": 0
+    },
+    {
+      "command": "scripts/codex-r21-check.cjs",
+      "exit_code": 0,
+      "passed": 9
+    },
+    {
+      "command": "scripts/codex-r21-legacy.cjs",
+      "exit_code": 0
+    },
+    {
+      "command": "R15 validate_package.py --completion",
+      "exit_code": 0,
+      "scope": "Structure only"
+    },
+    {
+      "command": "R20 validate_loop.py --completion",
+      "exit_code": 0,
+      "scope": "Structure only"
+    }
+  ]
+}

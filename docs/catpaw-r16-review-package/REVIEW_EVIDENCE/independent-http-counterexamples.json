@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "pid": 14656,
+    "run_id": "codex-r16-20261110T041534Z",
+    "profile": "codex_r16",
+    "port": 3750,
+    "db_path": "E:\\逆向\\1\\docs\\evidence\\codex-r16-20261110T041534Z\\runtime.db"
+  },
+  "scope": "Independent actual local HTTP/synthetic actors; failures are product counterexamples",
+  "results": [
+    {
+      "name": "Locked yfs batch does not prevent another actor order purchase",
+      "lockCode": 200,
+      "purchaseCode": 200,
+      "walletDebited": 2580,
+      "box": 115
+    },
+    {
+      "name": "same yfs request ID changed box-number parameter",
+      "first": 200,
+      "changed": 200,
+      "sameOrder": true
+    },
+    {
+      "name": "Original client GET wish-card contract",
+      "http": 200,
+      "code": 400
+    },
+    {
+      "name": "Current PtDetails calls this tower purchase path",
+      "http": 200,
+      "code": 501
+    }
+  ]
+}

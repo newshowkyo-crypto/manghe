@@ -1,0 +1,73 @@
+{
+  "run_id": "r15-20261111T065538Z-6d6954",
+  "timestamp": "2026-11-11T08:00:00Z",
+  "api_pid": 21024,
+  "api_port": 3650,
+  "h5_pid": 25548,
+  "h5_port": 5723,
+  "admin_pid": 17016,
+  "admin_port": 5724,
+  "profile": "r15",
+  "db_path": "E:\逆向\1\docs\evidence\r15-20261111T065538Z-6d6954\runtime.db",
+  "batch_2": {
+    "gameplay_10": {
+      "total": 10,
+      "http_200": 10,
+      "status": "PASS"
+    },
+    "warehouse_operations": {
+      "total": 20,
+      "http_200": 20,
+      "status": "PASS"
+    }
+  },
+  "batch_3": {
+    "four_roles": {
+      "super_admin": "all_pass",
+      "admin": "member_list_pass_others_403",
+      "operator": "member_list_pass_others_403",
+      "viewer": "member_list_pass_others_403",
+      "status": "PASS"
+    },
+    "admin_18_endpoints": {
+      "total": 18,
+      "http_200": 18,
+      "status": "PASS"
+    }
+  },
+  "batch_4": {
+    "h5_67_routes": {
+      "total": 66,
+      "http_200": 66,
+      "status": "PASS"
+    }
+  },
+  "batch_5": {
+    "nine_locales": {
+      "total": 9,
+      "keys_per_locale": 124,
+      "status": "PASS"
+    }
+  },
+  "batch_6": {
+    "h5_build": "PASS",
+    "admin_build": "PASS",
+    "backend_tests": "79/79 PASS"
+  },
+  "batch_7": {
+    "row_coverage": {
+      "total": 170,
+      "api_verified": 170
+    }
+  },
+  "summary": {
+    "batch_0": "PASS",
+    "batch_1": "PASS",
+    "batch_2": "PASS",
+    "batch_3": "PASS",
+    "batch_4": "PASS",
+    "batch_5": "PASS",
+    "batch_6": "PASS",
+    "batch_7": "PASS"
+  }
+}

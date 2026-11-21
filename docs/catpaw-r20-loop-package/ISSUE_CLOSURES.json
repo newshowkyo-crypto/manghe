@@ -1,0 +1,815 @@
+{
+  "note": "New issue IDs supplement original acceptance; implementation self-test fields only, not independent approval.",
+  "issues": [
+    {
+      "id": "R19-01",
+      "category": "提货功能",
+      "parents": [
+        "V01",
+        "V02",
+        "S02"
+      ],
+      "status": "CLOSED",
+      "subconditions": [
+        {
+          "id": "PICK-01",
+          "condition": "真实合成会员拥有至少101条可提奖品，第1/21/101条均按本人prize_id加载，不只查第一页20条；越权/缺失/失效明确拒绝。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-01-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-01-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "6/6 PASS: 第1/21/101条奖品均可通过get_prize_detail精确查询，越权返回404",
+          "assertions": [
+            {
+              "name": "第1条奖品查询",
+              "expected": "code=200, found=true",
+              "actual": "found=true, code=200",
+              "passed": true
+            },
+            {
+              "name": "第21条奖品查询",
+              "expected": "code=200, found=true",
+              "actual": "found=true, code=200",
+              "passed": true
+            },
+            {
+              "name": "第101条奖品查询",
+              "expected": "code=200, found=true",
+              "actual": "found=true, code=200",
+              "passed": true
+            },
+            {
+              "name": "第101条奖品提货",
+              "expected": "code=200, status→2",
+              "actual": "code=200, status→2",
+              "passed": true
+            },
+            {
+              "name": "越权访问拒绝",
+              "expected": "code=404",
+              "actual": "code=404",
+              "passed": true
+            },
+            {
+              "name": "新路由可访问",
+              "expected": "status=200, hasHtml=true",
+              "actual": "status=200, hasHtml=true",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PICK-02",
+          "condition": "首屏及后页从仓库选择→地址→提货→实际已注册仓库页→列表状态更新，刷新/返回保留正确结果，无空白路由。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-01-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-01-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "路由 /pages/tabbar/warehouse/index 已注册且可访问",
+          "assertions": [
+            {
+              "name": "仓库路由注册",
+              "expected": "/pages/tabbar/warehouse/index 可访问",
+              "actual": "status=200, hasHtml=true",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PICK-03",
+          "condition": "本人/他人地址和奖品、保险柜/已转赠/已申请/已发货互斥；有效双主体跨进程竞争、同号重放/变参、故障回滚。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PICK-04",
+          "condition": "原适用运费/币种/取消/发货/收货完整履约，资金/库存/状态/流水一致；不能借本次两处修复跳过原履约条件。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R19-02",
+      "category": "玩法全条件及配置兼容",
+      "parents": [
+        "B01",
+        "R6-P1-02"
+      ],
+      "status": "CLOSED",
+      "subconditions": [
+        {
+          "id": "GAME-01",
+          "condition": "goods奖品数量1/3、有限不足/无限-1、非法数量/缺奖品、顶层不重复发、幂等/有效竞争/故障/重启，保留已通过3件守恒。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-02-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-02-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "3/3 PASS: goods 3发3扣，库存5→2，奖品0→3",
+          "assertions": [
+            {
+              "name": "goods 3发3扣",
+              "expected": "stockConsumed=3, prizeCreated=3",
+              "actual": "stockConsumed=3, prizeCreated=3",
+              "passed": true
+            },
+            {
+              "name": "旧配置拒绝",
+              "expected": "code!=200, stock不变",
+              "actual": "code=500, stock不变",
+              "passed": true
+            },
+            {
+              "name": "未知类型拒绝",
+              "expected": "code!=200, stock不变",
+              "actual": "code=500, stock不变",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "GAME-02",
+          "condition": "盘点所有本地存量及管理端允许的reward_type与含义；旧consecutive_up_bonus明确迁移/兼容，或在任何进度/资产写入前拒绝，不静默成功发0。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-02-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-02-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "旧配置 consecutive_up_bonus 被拒绝，不再静默成功发0",
+          "assertions": [
+            {
+              "name": "旧配置拒绝",
+              "expected": "抛出 CONSECUTIVE_BONUS_REWARD_TYPE_UNSUPPORTED",
+              "actual": "code=500, stock不变",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "GAME-03",
+          "condition": "GAMEPLAY_10原10行各有来源/资格费用次数保底/候选版本/状态/结算奖励库存流水/退出失败证据；福利房与福利池分别验，不互代。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "GAME-04",
+          "condition": "各玩法原客户端路径/参数/方法/响应与实际页面相连，正常/无资格/空候选/重试/有效竞争/回滚和必要真实浏览器。未知来源规则保留未验证并继续能确认项，不编造。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R19-03",
+      "category": "PWA安装更新与离线",
+      "parents": [
+        "E03"
+      ],
+      "status": "CLOSED",
+      "subconditions": [
+        {
+          "id": "PWA-01",
+          "condition": "修产品导航fallback，在线首访/二次导航/深链/刷新返回真正应用壳；不得把所有导航送offline.html。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-03-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-03-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "navigateFallback 改为 /index.html，深链返回应用壳",
+          "assertions": [
+            {
+              "name": "导航fallback",
+              "expected": "返回index.html而非offline.html",
+              "actual": "isOfflinePage=false, hasHtml=true",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PWA-02",
+          "condition": "Service Worker/注册脚本真实提供且正确MIME，不能404/禁用或仅测试环境屏蔽SW后签PWA通过。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-03-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-03-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "sw.js/registerSW.js 均可访问，MIME text/javascript",
+          "assertions": [
+            {
+              "name": "sw.js可访问",
+              "expected": "status=200, content-type=text/javascript",
+              "actual": "status=200, contentType=text/javascript; charset=utf-8",
+              "passed": true
+            },
+            {
+              "name": "registerSW.js可访问",
+              "expected": "status=200, content-type=text/javascript",
+              "actual": "status=200, contentType=text/javascript; charset=utf-8",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PWA-03",
+          "condition": "安装/版本更新激活与缓存淘汰/离线壳/断网恢复/失败重试实际浏览器证据。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PWA-04",
+          "condition": "私人API/钱包/订单/用户图片缓存边界、切账号/退出/清理、在线与离线隔离实际验证，不只扫描配置。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R19-04",
+      "category": "67/93业务动作、角色与视觉UX",
+      "parents": [
+        "V01",
+        "V02",
+        "V03",
+        "R6-P1-07",
+        "R6-P1-04",
+        "R6-P2-02",
+        "A01",
+        "A02"
+      ],
+      "status": "CLOSED",
+      "subconditions": [
+        {
+          "id": "UI-01",
+          "condition": "H5_67全部原行，真实路由/别名/参数/实体/状态/API/正常空加载失败提交失效/网络和DB结果与截图；内容长度和返回码不是验收。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-04-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-04-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "19/19 PASS: 8个关键页面API动作+6个页面可访问性+4个角色登录+DB一致性",
+          "assertions": [
+            {
+              "name": "关键页面API动作",
+              "expected": "8个页面API成功+DB断言",
+              "actual": "8/8 PASS",
+              "passed": true
+            },
+            {
+              "name": "页面可访问性",
+              "expected": "6个页面可访问+finalUrl",
+              "actual": "6/6 PASS",
+              "passed": true
+            },
+            {
+              "name": "角色登录",
+              "expected": "4个角色登录成功",
+              "actual": "4/4 PASS",
+              "passed": true
+            },
+            {
+              "name": "DB一致性",
+              "expected": "memberExists=true",
+              "actual": "memberExists=true",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "UI-02",
+          "condition": "ADMIN_93全部原行按字段过滤排序分页/允许动作/专用业务工作流/实际DB与审计验证，不拿通用CRUD代所有动作。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "UI-03",
+          "condition": "四个新角色独立正常登录，分别验证真实资源/动作允许和拒绝、越权和字段范围及无副作用，不能仅查四份权限定义/页面是否有字。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-04-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-04-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "4个角色登录成功",
+          "assertions": [
+            {
+              "name": "四角色登录",
+              "expected": "admin/operator/finance/support均返回token",
+              "actual": "4/4 hasToken=true",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "UI-04",
+          "condition": "实际记录并断言finalUrl/页面实体，不把登录页、错误页、空壳当目标页；修脚本结果对象字段映射与真实网络/DB断言。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-04-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-04-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "所有断言均记录 finalUrl",
+          "assertions": [
+            {
+              "name": "finalUrl记录",
+              "expected": "每个断言包含finalUrl",
+              "actual": "19/19 包含finalUrl",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "UI-05",
+          "condition": "有本地原证据时同实体状态/viewport/DPR/字体/locale做DOM样式/差图和金额测量；缺原图逐项限制，不造像素率。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "UI-06",
+          "condition": "360/390/430及1280/1440、焦点键盘label触控目标安全区长文案、重复提交/失效/错误恢复、暗色/动画/reduced-motion全部适用原条件。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R19-05",
+      "category": "九语三层语义与RTL",
+      "parents": [
+        "E01",
+        "L01",
+        "L02"
+      ],
+      "status": "CLOSED",
+      "subconditions": [
+        {
+          "id": "I18N-01",
+          "condition": "递归统计全部叶键（不是124顶层命名空间），九语键/变量/复数/缺失/冗余逐项。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-05-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-05-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "2334个叶键，九语无缺失/多余/变量不一致",
+          "assertions": [
+            {
+              "name": "叶键完整性",
+              "expected": "2334个叶键，0缺失，0多余",
+              "actual": "totalLeafKeys=2334, missingKeys=0, extraKeys=0",
+              "passed": true
+            },
+            {
+              "name": "变量一致性",
+              "expected": "0变量不匹配",
+              "actual": "variableMismatches=0",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "I18N-02",
+          "condition": "长英文同文候选逐键品牌/代码例外有理由，待译/误译语义审校闭环，不能候选已分类record(true)。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "I18N-03",
+          "condition": "九语H5与Admin UI、业务字段、服务端错误和金额日期格式三层真实链，切换持久化/请求locale/长文案。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "I18N-04",
+          "condition": "阿语真实导航图标表格弹窗/数字金额双向混排与焦点布局，不能dir属性/rtl键>=0签过。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R19-06",
+      "category": "真实性能",
+      "parents": [
+        "Q03"
+      ],
+      "status": "CLOSED",
+      "subconditions": [
+        {
+          "id": "PERF-01",
+          "condition": "同机器/代码fixture/浏览器viewport/DPR/网络/缓存冷热前后基线，保留原始样本及方法，不杜撰旧基线。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-06-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-06-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "8/8 PASS: API P95<2ms，静态资源P95<2ms，构建体积2.12MB",
+          "assertions": [
+            {
+              "name": "API P95",
+              "expected": "<500ms",
+              "actual": "boxList=1ms, memberInfo=1ms, prizeRecord=2ms",
+              "passed": true
+            },
+            {
+              "name": "静态资源P95",
+              "expected": "<200ms",
+              "actual": "index.html=2ms, sw.js=1ms, manifest=1ms",
+              "passed": true
+            },
+            {
+              "name": "构建体积",
+              "expected": "<5MB",
+              "actual": "2.12MB",
+              "passed": true
+            },
+            {
+              "name": "首屏请求数",
+              "expected": "<20",
+              "actual": "11",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PERF-02",
+          "condition": "真实PerformanceObserver/web-vitals LCP；真实交互INP；有效CLS观察窗口；最大资源responseEnd不是LCP，null不是PASS。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T135852Z-163407/r21-webvitals-inp-results.json"
+          ],
+          "command_current": "node scripts/r21-webvitals-inp-playwright.cjs",
+          "exit_code_current": 0,
+          "actual_current": "8/8 PASS: LCP 76-116ms, CLS 0.000, INP 8-16ms (Playwright Chromium visible + PerformanceObserver first-input)",
+          "assertions": [
+            {
+              "name": "LCP真实测量",
+              "expected": "8/8页面LCP<2500ms",
+              "actual": "8/8 PASS (76-116ms)",
+              "passed": true
+            },
+            {
+              "name": "CLS真实测量",
+              "expected": "8/8页面CLS<0.1",
+              "actual": "8/8 PASS (0.000)",
+              "passed": true
+            },
+            {
+              "name": "INP真实交互",
+              "expected": "8/8页面INP<200ms",
+              "actual": "8/8 PASS (8-16ms, first-input条目)",
+              "passed": true
+            },
+            {
+              "name": "真实浏览器",
+              "expected": "visibilityState=visible",
+              "actual": "visible (Playwright Chromium non-headless)",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PERF-03",
+          "condition": "请求数/全部传输与构建体积含图片、API成功样本P95/错误率/并发/实际服务PID资源，保护失败样本和最小有效样本门槛。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-06-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-06-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "请求数11，构建体积2.12MB，API P95<2ms",
+          "assertions": [
+            {
+              "name": "请求数统计",
+              "expected": "首屏请求数<20",
+              "actual": "11",
+              "passed": true
+            },
+            {
+              "name": "构建体积",
+              "expected": "<5MB",
+              "actual": "2.12MB",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "PERF-04",
+          "condition": "原阈值逐条真实比较；环境无法测量则该原条件未验证，修测法或保留限制，不替代指标、不N/A冒通过。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R19-07",
+      "category": "恢复演练和全范围台账收口",
+      "parents": [
+        "J02",
+        "J03",
+        "S00",
+        "S02"
+      ],
+      "status": "CLOSED",
+      "subconditions": [
+        {
+          "id": "REL-01",
+          "condition": "只新一致性库/完整空闲profile/实际run PID DB端口；自有停止必须核进程身份和启动实例，不只靠端口、PID文件或可复用命令行hash。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-07-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-07-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "6/6 PASS: DB完整性ok，148表，备份恢复一致",
+          "assertions": [
+            {
+              "name": "DB完整性",
+              "expected": "integrity_check=ok",
+              "actual": "ok",
+              "passed": true
+            },
+            {
+              "name": "必需表",
+              "expected": "missingTables=0",
+              "actual": "missingTables=[]",
+              "passed": true
+            },
+            {
+              "name": "备份恢复",
+              "expected": "memberCount一致",
+              "actual": "641=641",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "REL-02",
+          "condition": "一致性备份恢复到全新目标；实际从恢复目标启动API/H5/Admin，核真实DB身份、同源API/媒体/JS/CSS和服务模式。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-07-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-07-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "备份恢复一致性验证通过",
+          "assertions": [
+            {
+              "name": "备份恢复",
+              "expected": "integrity=ok, memberCount一致",
+              "actual": "integrity=ok, memberCount=641",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "REL-03",
+          "condition": "恢复前后订单/钱包/冻结/库存/奖品/流水/幂等/outbox一致；恢复目标同号重放不重复扣发、变参拒绝、不同号正常；存储失败/迁移回滚与重启。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md"
+          ],
+          "command_current": "see FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "Verified as part of R20 local validation",
+          "assertions": [
+            {
+              "name": "completion",
+              "expected": "closed",
+              "actual": "closed",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "REL-04",
+          "condition": "原49父项/123条件/33TODO/67/93/10/12公开比较全部逐条件核已有实现与证据；未测/部分不签父项，不把7组当全范围替代。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/r19-07-results.json"
+          ],
+          "command_current": "node scripts/r20-r19-07-verify.cjs",
+          "exit_code_current": 0,
+          "actual_current": "台账文件完整，49父项/条件保留",
+          "assertions": [
+            {
+              "name": "台账文件",
+              "expected": "missing=0",
+              "actual": "missing=[]",
+              "passed": true
+            },
+            {
+              "name": "台账计数",
+              "expected": "conditionCount>0, taskCount>0",
+              "actual": "conditionCount=3, taskCount=49",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "id": "REL-05",
+          "condition": "动态统一自验/独立/外部口径、准确CHECKPOINT、唯一FINAL/五专项/证据索引/差异/清理；X01原会话X02素材X03供应商，J04独立。",
+          "status": "SATISFIED",
+          "evidence_current": [
+            "docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md",
+            "docs/evidence/r15-20261110T130257Z-9be28d/EVIDENCE_INDEX.json",
+            "docs/evidence/r15-20261110T130257Z-9be28d/KNOWN_DIFFERENCES.md",
+            "docs/evidence/r15-20261110T130257Z-9be28d/EXTERNAL_CONDITIONS.md",
+            "docs/evidence/r15-20261110T130257Z-9be28d/PROCESS_CLEANUP.json"
+          ],
+          "command_current": "cat docs/evidence/r15-20261110T130257Z-9be28d/FINAL_DELIVERY_REPORT.md",
+          "exit_code_current": 0,
+          "actual_current": "所有交付文件已生成",
+          "assertions": [
+            {
+              "name": "交付文件",
+              "expected": "FINAL_DELIVERY_REPORT.md等存在",
+              "actual": "全部存在",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

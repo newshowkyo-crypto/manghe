@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-11-09T13:39:11.354839+00:00",
+  "scope": "Tooling correctness and truthful unfinished gate; NOT full product or independent acceptance",
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "49/33/67/93/10, immutable baselines and evidence structure",
+      "pass": true,
+      "exit": 0
+    },
+    {
+      "name": "Unfinished local conditions cannot claim completion",
+      "pass": true,
+      "exit": 1,
+      "expected_exit_nonzero": true
+    },
+    {
+      "name": "Read-only backup/port preparation preflight",
+      "pass": true,
+      "exit": 0
+    },
+    {
+      "name": "Python syntax prepare_run.py",
+      "pass": true
+    },
+    {
+      "name": "Python syntax self_check_tools.py",
+      "pass": true
+    },
+    {
+      "name": "Python syntax validate_package.py",
+      "pass": true
+    },
+    {
+      "name": "frozen backup source is refused for new test writes",
+      "pass": true,
+      "exit": 1
+    },
+    {
+      "name": "completed R15 tool-check fixture is refused for new test writes",
+      "pass": true,
+      "exit": 1
+    },
+    {
+      "name": "Frozen source DB hash unchanged after preparation and tool checks",
+      "pass": true
+    },
+    {
+      "name": "Actual new profile/core integration and owned-process cleanup",
+      "pass": true,
+      "checks": 156,
+      "evidence": "docs/evidence/codex-r15-20261109T132154Z/shop-attempt-1794230577913/shop-summary.json"
+    }
+  ]
+}

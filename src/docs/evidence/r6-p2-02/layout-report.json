@@ -1,0 +1,220 @@
+{
+  "generated_at": "2026-11-09T10:22:31.790Z",
+  "primaryUsed": 50,
+  "rpxUsed": 3,
+  "objectFitUsed": 36,
+  "responsivePatterns": [
+    {
+      "file": "BoxDetail.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "features/AddressIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "features/MessageIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "features/OnlineService.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "features/ReceiptIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "features/RechargeIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "features/TaskCenter.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/DdpIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/DdpPrizeList.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/LordIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/PtDetails.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/PtIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/PtRanking.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/RankingIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/RingIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/WelfareChooseGift.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/WelfarePoolDetail.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/WelfarePoolIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "gameplay/YfsChangeBox.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "home/CodeBonus.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "home/DailyBenefits.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "home/HotBox.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "home/NewsContent.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "home/WeekLimit.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "info/PromotionDetail.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "info/ProtocolDetail.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "info/ProtocolList.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "info/RulesIndex.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/Agreement.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/Gift.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/invite/InviteBalance.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/invite/InviteRecord.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/OrderDetails.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/Points.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/Team.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/vip/VipPointsGoodsInfo.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "my/Xyb.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "shop/Advanced.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "shop/ConfirmOrder.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "shop/GoodsDetails.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "warehouse/PickOrder.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    },
+    {
+      "file": "warehouse/TransferLog.vue",
+      "hasMediaQuery": true,
+      "hasResponsive": false
+    }
+  ],
+  "safeAreaUsed": 7,
+  "ellipsisUsed": 45
+}

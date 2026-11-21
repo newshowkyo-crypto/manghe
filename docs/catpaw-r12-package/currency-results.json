@@ -1,0 +1,115 @@
+[
+  {
+    "test": "delivered BOX92 stock precondition",
+    "goods": [
+      {
+        "stock": 98,
+        "count": 1
+      },
+      {
+        "stock": 99,
+        "count": 1
+      },
+      {
+        "stock": 100,
+        "count": 12
+      }
+    ]
+  },
+  {
+    "test": "isolated service identity",
+    "pid": 6192,
+    "port": 63557,
+    "db": "E:\\逆向\\1\\docs\\audit-evidence-r12-20261109\\runtime.db"
+  },
+  {
+    "test": "normal synthetic login",
+    "currency": "JPY",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "currency order conversion",
+    "currency": "JPY",
+    "code": 200,
+    "message": "订单创建成功",
+    "boxPriceCnyMinor": 12900,
+    "configuredCnyJpyRate": 20,
+    "expectedMinor": 2580,
+    "actualMinor": 2580,
+    "actualBalanceDelta": 2580
+  },
+  {
+    "test": "normal draw",
+    "currency": "JPY",
+    "code": 200,
+    "prizes": 1
+  },
+  {
+    "test": "JPY withdrawal unit consistency",
+    "requestedMajor": 100,
+    "expectedMinor": 100,
+    "code": 200,
+    "actualBalanceDelta": 100,
+    "actualFreezeDelta": 100,
+    "storedAmount": 100
+  },
+  {
+    "test": "withdrawal storage failure and same-request retry",
+    "scope": "own isolated fixture only; local storage fault injected",
+    "firstHttp": 200,
+    "firstCode": 500,
+    "retryHttp": 200,
+    "retryCode": 500,
+    "before": {
+      "member": {
+        "balance": 97320,
+        "freeze_balance": 100
+      },
+      "withdrawals": 1,
+      "logs": 1,
+      "idem": 0
+    },
+    "afterFirst": {
+      "member": {
+        "balance": 97220,
+        "freeze_balance": 200
+      },
+      "withdrawals": 2,
+      "logs": 2,
+      "idem": 0
+    },
+    "afterRetry": {
+      "member": {
+        "balance": 97120,
+        "freeze_balance": 300
+      },
+      "withdrawals": 3,
+      "logs": 3,
+      "idem": 0
+    }
+  },
+  {
+    "test": "normal synthetic login",
+    "currency": "CNY",
+    "code": 200,
+    "success": true
+  },
+  {
+    "test": "currency order conversion",
+    "currency": "CNY",
+    "code": 200,
+    "message": "订单创建成功",
+    "boxPriceCnyMinor": 12900,
+    "configuredCnyJpyRate": 20,
+    "expectedMinor": 12900,
+    "actualMinor": 12900,
+    "actualBalanceDelta": 12900
+  },
+  {
+    "test": "normal draw",
+    "currency": "CNY",
+    "code": 200,
+    "prizes": 1
+  }
+]

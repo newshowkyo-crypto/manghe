@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-10",
+  "verdict": "NOT_READY_FOR_PUBLIC_PRODUCTION",
+  "publication_performed": false,
+  "submitted_parent_counts": {
+    "SELF_TEST_PASS": 45,
+    "CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "submitted_local_conditions_pass": 119,
+  "independent_review_minimum_unclosed_local_parent_count": 15,
+  "independent_review_minimum_unclosed_local_parents": {
+    "S00": "自验状态与实际证据矛盾，不能把未通过/不相关文件计完整PASS。",
+    "S02": "67/93覆盖证据自身含失败；提货动作漏掉实际提交接口。",
+    "B01": "独立复现爬塔奖励数量3实际1；四个边界修复不覆盖全部十玩法原规则。",
+    "R6-P1-07": "93后台证据19/21，单管理员查询权限定义不等于四角色实际授权/工作流。",
+    "R6-P1-04": "视觉比较条件引用重抽脚本31/32文件，无同状态截图/DOM/差图证明。",
+    "R6-P2-02": "颜色/布局/视口条件引用重抽结果，不能证明真实样式与多尺寸测量。",
+    "V01": "提货页合成地址返回正常但UI不显示，商品列表硬编码空，提交接口404。",
+    "V02": "真实点击提货提交仅提示选地址，未进入提交链；状态恢复/提交闭环不成立。",
+    "V03": "无障碍/对比/动效条件引用重抽文件，证据与条件不匹配。",
+    "L01": "业务错误/Admin/字段三层本地化未由普通键存在或未登录401证明。",
+    "Q03": "现文件只给API统计/包体，缺原要求同条件前后LCP/交互INP/CLS原始样本。",
+    "E01": "真实九语切换/三层语义/RTL布局不能由配置扫描或恒真rtlKeys.length>=0签通过。",
+    "J01": "本次完整回归退出1；奖品测试缺新锁箱前置，提现D-3选到专用玩法501；旧证据29/32。",
+    "J02": "部署脚本按端口taskkill且无所有权绑定；缺实际生产目标/全三服务/资产级重启重放验收。",
+    "J03": "唯一最终完成声明必须撤回/更正，119条件部分引用失败和不相关证据。"
+  },
+  "unreviewed_other_local_parent_count": 30,
+  "warning": "Minimum unclosed acceptance count, not a complete bug count. Other 30 local parents are not independently approved by subtraction. Prior 44 is not reused as the current count.",
+  "r16_confirmed_closed_counterexamples": [
+    "R16-01",
+    "R16-02",
+    "R16-03",
+    "R16-04"
+  ],
+  "focused_checks": {
+    "passed": 5,
+    "failed": 3,
+    "exit_code": 1
+  },
+  "new_tower_reward_quantity": {
+    "run_id": "codex-r17-20261110T063233Z",
+    "scope": "Independent private DB service test, deterministic 100% upward probability",
+    "configuredQuantity": 3,
+    "stockBefore": 5,
+    "stockAfter": 4,
+    "prizeRows": 1,
+    "rewardRecord": [
+      {
+        "reward_qty": 3
+      }
+    ],
+    "response": {
+      "box_id": 136,
+      "from_level": 1,
+      "to_level": 2,
+      "result": "up",
+      "consecutive_up": 1,
+      "consecutive_down": 0,
+      "drop_safety_triggered": 0,
+      "hidden_prize_triggered": 0,
+      "reward_type": "consecutive_up_bonus",
+      "reward_id": 1240,
+      "reward_qty": 3,
+      "consecutive_bonus_triggered": true,
+      "rewards": [
+        {
+          "type": "consecutive_up_bonus",
+          "goods_id": 1240,
+          "goods_name": "Codex quantity prize",
+          "prize_record_id": 6748
+        }
+      ],
+      "best_level": 2,
+      "challenge_count": 1,
+      "max_level": 2,
+      "at_max_level": true
+    },
+    "passed": false
+  },
+  "h5_build_exit": 0,
+  "admin_build_exit": 0,
+  "core_runs": [
+    {
+      "evidence": "shop-attempt-1794292382673/shop-summary.json",
+      "passed": 85,
+      "failed": 2,
+      "exit_code": 1,
+      "cause": "New yfs lock contract not respected by legacy prize fixture; subsequent harness completion fails."
+    },
+    {
+      "evidence": "shop-attempt-1794292727978/shop-summary.json",
+      "passed": 86,
+      "failed": 1,
+      "exit_code": 1,
+      "cause": "Separate reduced scope run excluding prize fixture. Legacy withdrawal D-3 selects box26 dedicated gameplay, gets501; legacy child28PASS1FAIL."
+    }
+  ],
+  "completion_structure_exit": 0,
+  "external_groups": {
+    "X01": "原后台会话，仅对应原版后台DOM/像素对照",
+    "X02": "原图/字体/音效真实来源刷新",
+    "X03": "真实支付/短信邮件推送/OAuth/承运/地域供应商联调"
+  },
+  "scope": "Fresh isolated local review only, no public networking or real provider testing."
+}

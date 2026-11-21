@@ -1,0 +1,35 @@
+{
+  "scope": "Packaging/tooling self-check only; NOT product tests or independent approval",
+  "checks": [
+    {
+      "name": "original49/123/33TODO/67/93/10/12 and original immutable fields retained",
+      "result": "PASS"
+    },
+    {
+      "name": "validate_loop ordinary mode",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "validate_loop --completion refuses unfinished issues",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "native Python prepare_run --source R18 --preflight-only",
+      "exit_code": 0,
+      "result": "PASS",
+      "no_database_or_config_written": true
+    },
+    {
+      "name": "PowerShell script launcher not supported by host execution policy",
+      "result": "REMOVED_FROM_PACKAGE",
+      "resolution": "Use pre-existing native Python tool directly. No execution policy or security setting changed."
+    }
+  ],
+  "new_issue_groups": 7,
+  "new_issue_subconditions": 31,
+  "original_local_conditions_to_reconcile": 119,
+  "note": "UNRECONCILED is coverage audit status; not a claim that all original functionality is unimplemented."
+}

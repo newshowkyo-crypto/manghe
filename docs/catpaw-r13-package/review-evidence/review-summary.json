@@ -1,0 +1,14 @@
+{
+  "overall": "FAIL",
+  "original_upper_tasks": 49,
+  "submitted_self_test_pass": 12,
+  "submitted_TODO": 33,
+  "original_TODO_retained": 33,
+  "reopened_claimed_pass": 6,
+  "partially_verified_parent_items": 6,
+  "confirmed_not_fully_closed_local": 39,
+  "external_groups": 3,
+  "review_executed": 1,
+  "withdrawal_failure_retry_counterexample": "CLOSED",
+  "note": "39=33TODO+6重开；另6部分验证并非已签完整父项PASS，具体实现与已关子反例保留；J04不是第四类外部依赖"
+}

@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..'),s=JSON.parse(fs.readFileSync(path.join(root,'docs/codex-audit-r21-context/CURRENT_RUN.json'),'utf8'));
+Object.assign(process.env,{DB_PATH:s.database,RUN_ID:s.run_id,V6_PROFILE:s.profile});require('../src/api/lib/test-config').getWriteContext({api:false});
+const actors=require('../src/api/lib/fixture-actors').createActors(),Database=require('../src/api/node_modules/better-sqlite3'),db=new Database(s.database),tower=require('../src/api/lib/gameplay-tower');tower.ensureSchema(db);
+const box=Number(db.prepare("INSERT INTO blind_box(name,price,status,box_type,type,total_box_count) VALUES('Codex R21 quantity',100,1,'6',6,10)").run().lastInsertRowid);
+const goods=Number(db.prepare("INSERT INTO blind_box_goods(box_id,goods_name,rate,stock,status,prize_value) VALUES(?,'Codex quantity prize',100,5,1,100)").run(box).lastInsertRowid);
+for(const level of [1,2])db.prepare("INSERT INTO tower_level(box_id,blind_box_id,level_no,prob_up,prob_same,prob_down,reward_type,reward_id,reward_qty,consecutive_up_threshold) VALUES(?,?,?,100,0,0,'goods',?,3,1)").run(box,box,level,goods);
+const r=tower.challenge(db,actors.primary.id,box,{request_id:crypto.randomUUID()}),stock=db.prepare('SELECT stock FROM blind_box_goods WHERE id=?').get(goods).stock,prizes=db.prepare('SELECT COUNT(*) n FROM prize_record WHERE member_id=? AND box_id=?').get(actors.primary.id,box).n;
+const record=db.prepare('SELECT reward_qty FROM tower_reward_record WHERE member_id=? AND box_id=?').all(actors.primary.id,box);
+const report={run_id:s.run_id,scope:'Independent private DB service test, deterministic 100% upward probability',configuredQuantity:3,stockBefore:5,stockAfter:stock,prizeRows:prizes,rewardRecord:record,response:r,passed:stock===2 && prizes===3};
+fs.writeFileSync(path.join(s.evidence_dir,'tower-reward-goods-quantity.json'),JSON.stringify(report,null,2));db.close();console.log(JSON.stringify(report));process.exitCode=report.passed?0:1;

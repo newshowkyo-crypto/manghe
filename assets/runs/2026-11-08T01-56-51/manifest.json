@@ -1,0 +1,696 @@
+{
+  "schema_version": "2.0",
+  "run_id": "2026-11-08T02-02-45",
+  "updated_at": "2026-11-08T02:02:48.873Z",
+  "record_count": 19,
+  "stats": {
+    "total": 19,
+    "downloaded": 16,
+    "deduped": 3,
+    "placeholder": 0,
+    "forbidden": 0,
+    "not_found": 0,
+    "failed": 0,
+    "invalid_type": 0,
+    "invalid_url": 0,
+    "rate_limited": 0,
+    "html_response": 0,
+    "redirect": 0,
+    "unverified": 0,
+    "unique_content": 16
+  },
+  "records": [
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/919",
+      "entity_type": "goods",
+      "entity_id": 919,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/91c6e47944a3c4eefce3fd06b4f7a75c.jpg",
+      "blind_box_id": 91,
+      "goods_id": 527,
+      "odds_id": 457,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-919-goods_image-7fbc0771.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:46.348Z",
+      "content_sha256": "e65f243405711eb29a3f2bce7ff5998bbc9aea609134eb6d9b57dc24253b454e",
+      "detected_format": "image/jpeg",
+      "content_length": 87523,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-919-goods_image-7fbc0771-200w.webp",
+          "size": 5594
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-919-goods_image-7fbc0771-400w.webp",
+          "size": 13854
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-919-goods_image-7fbc0771-800w.webp",
+          "size": 31214
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/918",
+      "entity_type": "goods",
+      "entity_id": 918,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/fb9a50dbcaf92598f324e4c97d343b9c.jpg",
+      "blind_box_id": 91,
+      "goods_id": 529,
+      "odds_id": 458,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-918-goods_image-2e786c34.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:46.478Z",
+      "content_sha256": "886f88580e8dfe8627e33a90917b72f3e702276c36b1c60a5be82dbea134f02b",
+      "detected_format": "image/jpeg",
+      "content_length": 94668,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-918-goods_image-2e786c34-200w.webp",
+          "size": 6476
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-918-goods_image-2e786c34-400w.webp",
+          "size": 16428
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-918-goods_image-2e786c34-800w.webp",
+          "size": 38788
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/917",
+      "entity_type": "goods",
+      "entity_id": 917,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/fb9a50dbcaf92598f324e4c97d343b9c.jpg",
+      "blind_box_id": 91,
+      "goods_id": 529,
+      "odds_id": 459,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-918-goods_image-2e786c34.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:46.605Z",
+      "content_sha256": "886f88580e8dfe8627e33a90917b72f3e702276c36b1c60a5be82dbea134f02b",
+      "detected_format": "image/jpeg",
+      "content_length": 94668,
+      "content_type": "image/jpeg",
+      "status": "deduped",
+      "deduped_from": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-918-goods_image-2e786c34.jpg"
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/916",
+      "entity_type": "goods",
+      "entity_id": 916,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/d4c6aa8156c83986ffc0a52b5920a3b3.jpg",
+      "blind_box_id": 91,
+      "goods_id": 531,
+      "odds_id": 460,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-916-goods_image-340fba0a.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:46.669Z",
+      "content_sha256": "65d20f9718dbc5e4c8fe03ffb74ce8fdc4236abdf421ad97981f06ee492bec6a",
+      "detected_format": "image/jpeg",
+      "content_length": 111340,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-916-goods_image-340fba0a-200w.webp",
+          "size": 11258
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-916-goods_image-340fba0a-400w.webp",
+          "size": 28600
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-916-goods_image-340fba0a-800w.webp",
+          "size": 69206
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/915",
+      "entity_type": "goods",
+      "entity_id": 915,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/d4c6aa8156c83986ffc0a52b5920a3b3.jpg",
+      "blind_box_id": 91,
+      "goods_id": 531,
+      "odds_id": 461,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-916-goods_image-340fba0a.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:46.808Z",
+      "content_sha256": "65d20f9718dbc5e4c8fe03ffb74ce8fdc4236abdf421ad97981f06ee492bec6a",
+      "detected_format": "image/jpeg",
+      "content_length": 111340,
+      "content_type": "image/jpeg",
+      "status": "deduped",
+      "deduped_from": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-916-goods_image-340fba0a.jpg"
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/914",
+      "entity_type": "goods",
+      "entity_id": 914,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/573618a7d52376391309c42609dd6a5e.jpg",
+      "blind_box_id": 91,
+      "goods_id": 533,
+      "odds_id": 471,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-914-goods_image-58001e25.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:46.877Z",
+      "content_sha256": "44a4c31259814c3fe8cc92ed14e23d5917328275fb7de5d570638dcbe9673270",
+      "detected_format": "image/jpeg",
+      "content_length": 164637,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-914-goods_image-58001e25-200w.webp",
+          "size": 12086
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-914-goods_image-58001e25-400w.webp",
+          "size": 31394
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-914-goods_image-58001e25-800w.webp",
+          "size": 81328
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/913",
+      "entity_type": "goods",
+      "entity_id": 913,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/573618a7d52376391309c42609dd6a5e.jpg",
+      "blind_box_id": 91,
+      "goods_id": 533,
+      "odds_id": 472,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-914-goods_image-58001e25.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.025Z",
+      "content_sha256": "44a4c31259814c3fe8cc92ed14e23d5917328275fb7de5d570638dcbe9673270",
+      "detected_format": "image/jpeg",
+      "content_length": 164637,
+      "content_type": "image/jpeg",
+      "status": "deduped",
+      "deduped_from": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-914-goods_image-58001e25.jpg"
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/912",
+      "entity_type": "goods",
+      "entity_id": 912,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/93a4090afece48f019706c26d4ca4831.jpg",
+      "blind_box_id": 91,
+      "goods_id": 535,
+      "odds_id": 473,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-912-goods_image-1e479625.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.096Z",
+      "content_sha256": "0cb22cc352ca74c864fca415b5bbdf9297d5285e0141aad5951c561455eb5bba",
+      "detected_format": "image/jpeg",
+      "content_length": 107588,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-912-goods_image-1e479625-200w.webp",
+          "size": 7334
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-912-goods_image-1e479625-400w.webp",
+          "size": 20494
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/911",
+      "entity_type": "goods",
+      "entity_id": 911,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/b13c5da3531e20609fc899aac9b03c1a.jpg",
+      "blind_box_id": 91,
+      "goods_id": 537,
+      "odds_id": 475,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-911-goods_image-00c1ef89.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.197Z",
+      "content_sha256": "9ee31fecc35938b65b2940b5706fb7313ed09a96a1bb5236c026c7fa2f301317",
+      "detected_format": "image/jpeg",
+      "content_length": 94181,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-911-goods_image-00c1ef89-200w.webp",
+          "size": 5980
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-911-goods_image-00c1ef89-400w.webp",
+          "size": 15394
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-911-goods_image-00c1ef89-800w.webp",
+          "size": 36634
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/910",
+      "entity_type": "goods",
+      "entity_id": 910,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/3cc6b97e2cb398f1b3e722246f48e571.jpg",
+      "blind_box_id": 91,
+      "goods_id": 538,
+      "odds_id": 474,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-910-goods_image-34561074.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.339Z",
+      "content_sha256": "d7b824e2ec0ed6a1116769165cf0476e3c1698d9ccd2e410483c742dd5f7c7ba",
+      "detected_format": "image/jpeg",
+      "content_length": 92815,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-910-goods_image-34561074-200w.webp",
+          "size": 5628
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-910-goods_image-34561074-400w.webp",
+          "size": 16158
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/909",
+      "entity_type": "goods",
+      "entity_id": 909,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/5b62099a3a822771fc9e263a1a2ef9cb.jpg",
+      "blind_box_id": 91,
+      "goods_id": 540,
+      "odds_id": 476,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-909-goods_image-82f6e48f.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.425Z",
+      "content_sha256": "40a9fc34262a6e6e1b16f4c81d50b9a66f2dd446ec872b771f83418f4b802d3f",
+      "detected_format": "image/jpeg",
+      "content_length": 102213,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-909-goods_image-82f6e48f-200w.webp",
+          "size": 5560
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-909-goods_image-82f6e48f-400w.webp",
+          "size": 15534
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-909-goods_image-82f6e48f-800w.webp",
+          "size": 42660
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/908",
+      "entity_type": "goods",
+      "entity_id": 908,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/7544411d84dfe8d73e86d6cf1f161d5c.jpg",
+      "blind_box_id": 91,
+      "goods_id": 542,
+      "odds_id": 477,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-908-goods_image-50884026.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.550Z",
+      "content_sha256": "a6baf7d170f792a734d4a9512b02fb069283c5e0fba02eea77dd245601d28163",
+      "detected_format": "image/jpeg",
+      "content_length": 74157,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-908-goods_image-50884026-200w.webp",
+          "size": 5602
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-908-goods_image-50884026-400w.webp",
+          "size": 14916
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-908-goods_image-50884026-800w.webp",
+          "size": 36400
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/907",
+      "entity_type": "goods",
+      "entity_id": 907,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/3d127b83fc18763ee0d715b5f2faaaac.jpg",
+      "blind_box_id": 91,
+      "goods_id": 543,
+      "odds_id": 478,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-907-goods_image-d02b5353.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.692Z",
+      "content_sha256": "1acab4a082ef71f229c4c11446079435264700ef757fa761f3a59476d89c4ee5",
+      "detected_format": "image/jpeg",
+      "content_length": 110916,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-907-goods_image-d02b5353-200w.webp",
+          "size": 5924
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-907-goods_image-d02b5353-400w.webp",
+          "size": 15786
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-907-goods_image-d02b5353-800w.webp",
+          "size": 50532
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/906",
+      "entity_type": "goods",
+      "entity_id": 906,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/7fa909041adcf899f7e73c011dcf9660.jpg",
+      "blind_box_id": 91,
+      "goods_id": 545,
+      "odds_id": 479,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-906-goods_image-34e9d094.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.832Z",
+      "content_sha256": "1f7404a0c422c7486ae7800b9c083178b22ea0a8d41fd2d562a9535eca725269",
+      "detected_format": "image/jpeg",
+      "content_length": 80670,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-906-goods_image-34e9d094-200w.webp",
+          "size": 8660
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-906-goods_image-34e9d094-400w.webp",
+          "size": 25054
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-906-goods_image-34e9d094-800w.webp",
+          "size": 73776
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/905",
+      "entity_type": "goods",
+      "entity_id": 905,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/153db2c91084835fd387829e69c15d0f.jpg",
+      "blind_box_id": 91,
+      "goods_id": 546,
+      "odds_id": 487,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-905-goods_image-93f11255.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:47.969Z",
+      "content_sha256": "2ea70ac1243a173c221c825b51cbc1fd34826e970ca5d7db8f46b4c15b06aaf8",
+      "detected_format": "image/jpeg",
+      "content_length": 74873,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-905-goods_image-93f11255-200w.webp",
+          "size": 6842
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-905-goods_image-93f11255-400w.webp",
+          "size": 20714
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-905-goods_image-93f11255-800w.webp",
+          "size": 68002
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/904",
+      "entity_type": "goods",
+      "entity_id": 904,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/a1a5e03f0d24a80c10e535224cffe3e5.png",
+      "blind_box_id": 92,
+      "goods_id": 548,
+      "odds_id": 518,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-904-goods_image-80f0dbff.png",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:48.155Z",
+      "content_sha256": "eea1ef0a83329ef3f0605550f9699d3449d3a35f589c0db3c03805762142b2e2",
+      "detected_format": "image/png",
+      "content_length": 378019,
+      "content_type": "image/png",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-904-goods_image-80f0dbff-200w.webp",
+          "size": 4550
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-904-goods_image-80f0dbff-400w.webp",
+          "size": 12992
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-904-goods_image-80f0dbff-800w.webp",
+          "size": 33138
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/903",
+      "entity_type": "goods",
+      "entity_id": 903,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/a92b9b6264285a89f44ea676d9f52002.jpg",
+      "blind_box_id": 92,
+      "goods_id": 549,
+      "odds_id": 518,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-903-goods_image-dcd01ed4.jpg",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:48.271Z",
+      "content_sha256": "4033981a42de93ba29ca7a5c49afb623009835d44a747fddc497de3bed73113d",
+      "detected_format": "image/jpeg",
+      "content_length": 89124,
+      "content_type": "image/jpeg",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-903-goods_image-dcd01ed4-200w.webp",
+          "size": 8628
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-903-goods_image-dcd01ed4-400w.webp",
+          "size": 25758
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-903-goods_image-dcd01ed4-800w.webp",
+          "size": 83952
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/902",
+      "entity_type": "goods",
+      "entity_id": 902,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/eaeb84120176c28eb3443e16ec150594.png",
+      "blind_box_id": 92,
+      "goods_id": 550,
+      "odds_id": 518,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-902-goods_image-dfab648e.png",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:48.497Z",
+      "content_sha256": "d1876393c3450caa53ea0f976d982ebf2e0a83f354a6a9ae693c4b09978eb33e",
+      "detected_format": "image/png",
+      "content_length": 1426586,
+      "content_type": "image/png",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-902-goods_image-dfab648e-200w.webp",
+          "size": 6080
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-902-goods_image-dfab648e-400w.webp",
+          "size": 16236
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-902-goods_image-dfab648e-800w.webp",
+          "size": 41644
+        }
+      ]
+    },
+    {
+      "source_file": "source_goods.json",
+      "source_json_pointer": "/goods/901",
+      "entity_type": "goods",
+      "entity_id": 901,
+      "field": "goods_image",
+      "original_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/c1ca1a4db3a5b784e5917494922ad4e5.png",
+      "blind_box_id": 92,
+      "goods_id": 551,
+      "odds_id": 518,
+      "local_path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\downloads\\goods-901-goods_image-b56c00ca.png",
+      "attempts": 1,
+      "fetched_at": "2026-11-08T02:02:48.774Z",
+      "content_sha256": "4a240da0e031ddc4581844a2d9998700dd6f55ce5249354beb36ede1392b448c",
+      "detected_format": "image/png",
+      "content_length": 1086498,
+      "content_type": "image/png",
+      "status": "downloaded",
+      "derivatives": [
+        {
+          "width": 200,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-901-goods_image-b56c00ca-200w.webp",
+          "size": 7054
+        },
+        {
+          "width": 400,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-901-goods_image-b56c00ca-400w.webp",
+          "size": 18332
+        },
+        {
+          "width": 800,
+          "format": "webp",
+          "path": "E:\\逆向\\1\\assets\\runs\\2026-11-08T01-56-51\\derivatives\\goods-901-goods_image-b56c00ca-800w.webp",
+          "size": 46090
+        }
+      ]
+    }
+  ]
+}

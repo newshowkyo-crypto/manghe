@@ -1,0 +1,44 @@
+[
+  {
+    "id": "C01",
+    "parent": "R6-P1-06",
+    "status": "INDEPENDENT_PASS_LIMITED",
+    "assertion": "资源动作配对解析修复；37/37单测，四角色正常登录/列表抽检和改组旧会话403",
+    "limit": "改密/会话撤销、全部资源角色矩阵仍待验"
+  },
+  {
+    "id": "C02",
+    "parent": "R6-P1-01",
+    "status": "INDEPENDENT_PASS_LIMITED",
+    "assertion": "实际loader合成分页：普通翻页40/保险柜20，安全翻页后40/40，不再跨列表重复",
+    "limit": "真实操作后保险柜不刷新、失败页码回滚、全UI链未完成"
+  },
+  {
+    "id": "C03",
+    "parent": "R6-P0-01",
+    "status": "INDEPENDENT_PASS_LIMITED",
+    "assertion": "正常有version_id奖品可以重抽；redraw_count不再误用version_id",
+    "limit": "成功后odds_id为空，完整资格费用/审计/并发策略仍未完成"
+  },
+  {
+    "id": "C04",
+    "parent": "R6-P2-02",
+    "status": "INDEPENDENT_PASS_LIMITED",
+    "assertion": "OpenBox和Warehouse源码已同用/100显示，真实仓库能显示金额",
+    "limit": "未完成源单位语义/多币种/全入口守恒及全局CSS"
+  },
+  {
+    "id": "C05",
+    "parent": "R6-P1-05",
+    "status": "INDEPENDENT_PASS_LIMITED",
+    "assertion": "getApiUrl默认required=true，缺TEST_API_URL拒绝，e2e已要求DB_PATH",
+    "limit": "实际服务库身份核验、全脚本清单仍缺口"
+  },
+  {
+    "id": "C06",
+    "parent": "J01",
+    "status": "INDEPENDENT_PASS_LIMITED",
+    "assertion": "独立bcrypt fixture正常登录后BOX92连续10次下单开奖10/10，扣129000分；真实表单登录、仓库和保险柜初始加载通过",
+    "limit": "原交付fixture密码不兼容，未代替完整购买至履约UI链及全部玩法"
+  }
+]

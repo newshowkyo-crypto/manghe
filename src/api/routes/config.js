@@ -1,0 +1,99 @@
+const express = require('express');
+const { getDB } = require('../lib/db');
+
+const router = express.Router();
+
+// 配置首页
+router.get('/index', (req, res) => {
+  res.json({ code: 200, msg: 'success', data: { message: 'Config API' } });
+});
+
+// 系统配置
+router.get('/system', (req, res) => {
+  const db = getDB();
+  const configs = db.prepare('SELECT key, value FROM sys_config').all();
+  
+  const data = {};
+  configs.forEach(c => {
+    data[c.key] = c.value;
+  });
+  
+  res.json({ code: 200, data });
+});
+
+// 协议
+router.get('/agreement/:type', (req, res) => {
+  const db = getDB();
+  const agreement = db.prepare('SELECT * FROM agreement WHERE type = ?').get(req.params.type);
+  
+  if (!agreement) {
+    return res.json({ code: 404, msg: '协议不存在' });
+  }
+  
+  res.json({ code: 200, data: agreement });
+});
+
+// R6-P1-02: 爬塔配置
+router.get('/tower', (req, res) => {
+  const db = getDB();
+  // 查询 tower_level 表，获取所有塔层配置
+  const levels = db.prepare(`
+    SELECT tl.*, bb.title as box_name, bb.image as box_image, bb.price as box_price
+    FROM tower_level tl
+    LEFT JOIN blind_box bb ON tl.blind_box_id = bb.id
+    ORDER BY tl.level_no ASC
+  `).all();
+  
+  // 查询每个塔层的商品池
+  const result = levels.map(level => {
+    // blind_box_goods 表直接包含 goods_name 和 goods_image，没有 goods_id
+    const goods = db.prepare(`
+      SELECT bbg.*, bbg.goods_name as name, bbg.goods_image as cover_image
+      FROM blind_box_goods bbg
+      WHERE bbg.box_id = ? AND bbg.status = 1
+    `).all(level.blind_box_id);
+    
+    return {
+      ...level,
+      goods,
+      goods_count: goods.length,
+    };
+  });
+  
+  res.json({ code: 200, msg: 'success', data: result });
+});
+
+// R6-P1-02: 福利池配置
+router.get('/welfare_pool', (req, res) => {
+  const db = getDB();
+  const { page = 1, limit = 200 } = req.query;
+  
+  const pools = db.prepare(`
+    SELECT wp.*, bb.title as box_name, bb.image as box_image, bb.price as box_price
+    FROM welfare_pool wp
+    LEFT JOIN blind_box bb ON wp.box_id = bb.id
+    WHERE wp.status = 1
+    ORDER BY wp.id ASC
+    LIMIT ? OFFSET ?
+  `).all(limit, (page - 1) * limit);
+  
+  // 查询每个福利池的商品
+  const result = pools.map(pool => {
+    // blind_box_goods 表直接包含 goods_name 和 goods_image，没有 goods_id
+    const goods = db.prepare(`
+      SELECT bbg.*, bbg.goods_name as name, bbg.goods_image as cover_image
+      FROM blind_box_goods bbg
+      WHERE bbg.box_id = ? AND bbg.status = 1
+    `).all(pool.box_id);
+    
+    return {
+      ...pool,
+      goods,
+      goods_count: goods.length,
+    };
+  });
+  
+  res.json({ code: 200, msg: 'success', data: { list: result, config: {} } });
+});
+
+module.exports = router;

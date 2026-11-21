@@ -1,0 +1,14 @@
+{
+  "scope": "local build with synthetic read-only API responses; no business/auth validation",
+  "base": "http://127.0.0.1:59008",
+  "initial": {
+    "rpx": false,
+    "text": "普通盲盒\n一番赏\n对对碰\n领主赏\n福袋\n擂台赏\n爬塔\n排行榜\n抽中啦\n热门\n全部\n\n暂无数据\n\n首页\n商城\n福利房\n仓库\n我的",
+    "font": "13px"
+  },
+  "registered": true,
+  "reload": {
+    "text": "普通盲盒\n一番赏\n对对碰\n领主赏\n福袋\n擂台赏\n爬塔\n排行榜\n抽中啦\n热门\n全部\n\n暂无数据\n\n首页\n商城\n福利房\n仓库\n我的",
+    "controlled": true
+  }
+}

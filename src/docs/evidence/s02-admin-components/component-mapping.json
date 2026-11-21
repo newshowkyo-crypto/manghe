@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-11-09T10:00:58.312Z",
+  "menu_count": 93,
+  "component_types": {
+    "crud-engine": 63,
+    "dedicated": 1,
+    "config": 11,
+    "dashboard": 5,
+    "other": 13
+  },
+  "route_files": [
+    "address.js",
+    "admin-crud.js",
+    "admin-withdrawal.js",
+    "admin.js",
+    "auth.js",
+    "blind_box.js",
+    "box.js",
+    "common.js",
+    "complaint_api.js",
+    "compliance.js",
+    "config.js",
+    "goods.js",
+    "health.js",
+    "Identity.js",
+    "integral_points_coupon.js",
+    "integral_points_goods.js",
+    "login.js",
+    "lord_record.js",
+    "member-ext.js",
+    "member.js",
+    "operations.js",
+    "order-ext.js",
+    "order.js",
+    "original.js",
+    "pay.js",
+    "prizeRecord.js",
+    "prize_record.js",
+    "rank.js",
+    "ranking.js",
+    "red_packet.js",
+    "task.js",
+    "upload.js",
+    "welfare.js",
+    "welfare_pool.js",
+    "welfare_room.js"
+  ],
+  "crud_actions": [
+    "list",
+    "detail",
+    "create",
+    "update",
+    "delete",
+    "batchDelete",
+    "export"
+  ],
+  "dedicated_components": [
+    {
+      "name": "CrudEngine.vue",
+      "path": "src/admin/src/components/CrudEngine.vue"
+    },
+    {
+      "name": "Dashboard.vue",
+      "path": "src/admin/src/views/Dashboard.vue"
+    },
+    {
+      "name": "MemberList.vue",
+      "path": "src/admin/src/views/member/MemberList.vue"
+    },
+    {
+      "name": "Withdrawal.vue",
+      "path": "src/admin/src/views/member/Withdrawal.vue"
+    },
+    {
+      "name": "BoxList.vue",
+      "path": "src/admin/src/views/box/BoxList.vue"
+    },
+    {
+      "name": "BoxGoods.vue",
+      "path": "src/admin/src/views/box/BoxGoods.vue"
+    },
+    {
+      "name": "RiskDashboard.vue",
+      "path": "src/admin/src/views/risk/RiskDashboard.vue"
+    },
+    {
+      "name": "OverallStatistics.vue",
+      "path": "src/admin/src/views/statistics/OverallStatistics.vue"
+    },
+    {
+      "name": "UserGameSummary.vue",
+      "path": "src/admin/src/views/statistics/UserGameSummary.vue"
+    },
+    {
+      "name": "AuthManage.vue",
+      "path": "src/admin/src/views/system/AuthManage.vue"
+    },
+    {
+      "name": "ComplaintManage.vue",
+      "path": "src/admin/src/views/order/ComplaintManage.vue"
+    },
+    {
+      "name": "WebsiteConfig.vue",
+      "path": "src/admin/src/views/config/WebsiteConfig.vue"
+    },
+    {
+      "name": "DataClean.vue",
+      "path": "src/admin/src/views/config/DataClean.vue"
+    },
+    {
+      "name": "OverseasOverview.vue",
+      "path": "src/admin/src/views/config/OverseasOverview.vue"
+    },
+    {
+      "name": "ProbabilityVersion.vue",
+      "path": "src/admin/src/views/config/ProbabilityVersion.vue"
+    },
+    {
+      "name": "SecurityProtect.vue",
+      "path": "src/admin/src/views/config/SecurityProtect.vue"
+    },
+    {
+      "name": "TagDashboard.vue",
+      "path": "src/admin/src/views/member/TagDashboard.vue"
+    }
+  ]
+}

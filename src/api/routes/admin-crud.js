@@ -1,0 +1,440 @@
+/**
+ * 后台通用 CRUD 路由（安全版）
+ *
+ * R3-P1-05：扩展支持全部 93 页后台资源
+ * - 统一管理员鉴权（adminAuth）
+ * - RBAC 权限校验（requirePermission）
+ * - 资源白名单（显式允许的表）
+ * - 敏感字段过滤（filterSensitiveFields）
+ * - 审计日志（audit）
+ *
+ * 协议：{code:0,msg,count,data} 列表 / {code:200,msg,data} 操作
+ * 路径：/admin/<table>/<action>
+ */
+const express = require('express');
+const { getDB } = require('../lib/db');
+const { adminAuth, requirePermission, filterSensitiveFields, audit } = require('../middleware/admin-auth');
+
+const router = express.Router();
+
+// 排除系统表
+const EXCLUDED_TABLES = ['sqlite_sequence', 'admin_audit_log'];
+
+// 显式资源白名单（支持全部 93 页后台资源）
+const ALLOWED_TABLES = [
+  // 盲盒管理
+  'blind_box', 'blind_box_goods', 'blind_box_order', 'blind_box_buy',
+  'blind_box_lord_record', 'blind_box_match_guarantee_goods',
+  'blind_box_match_probability', 'blind_box_match_win_record',
+  'odds_group', 'odds_item', 'probability_version', 'prize_record', 'prize_give_log',
+  // 商品管理
+  'goods', 'goods_category', 'goods_menu', 'goods_order',
+  'integral_goods', 'integral_goods_category', 'integral_points_goods', 'integral_points_goods_category',
+  // 客户管理
+  'member', 'member_address', 'member_bank', 'member_card', 'member_coupon',
+  'member_level', 'member_consumption_level', 'member_tag', 'member_tag_rel',
+  'member_qiandao_log', 'money_log', 'popularize_log', 'withdrawal',
+  // 订单管理
+  'recharge_order', 'blind_box_order', 'goods_order',
+  // 营销管理
+  'coupon_template', 'coupon_shop', 'coupon_integral', 'coupon',
+  'card', 'cdkey', 'red_packet', 'sys_reward', 'task', 'newer_present',
+  // 系统管理
+  'sys_config', 'admin', 'admin_log', 'auth_group',
+  'front_button', 'advert', 'agreement', 'notice', 'news', 'news_category',
+  'short_link', 'upload_file', 'upload_files', 'app_version',
+  'currency', 'currency_rate', 'country_currency', 'exchange_rate',
+  'system_bank', 'version_manager',
+  'config_website', 'config_overseas', 'config_base', 'config_canshu',
+  'config_email', 'config_freight', 'config_upload', 'config_maintenance',
+  'config_recharge', 'config_transfer', 'config_qiandao', 'config_fenxiao',
+  'config_short_link', 'config_admin_safe',
+  // 福利管理
+  'welfare_pool', 'welfare_room', 'welfare_room_goods',
+  // 风控管理
+  'risk_alert', 'risk_settings', 'security_protect_log', 'security_protect_settings',
+  'security_log', 'payment_risk_log', 'payment_chargeback_log',
+  // 合规管理
+  'compliance_region', 'draw_audit',
+  // 投诉与售后
+  'complaint', 'complaint_reason', 'complaint_message',
+  // 其他
+  'tower_level', 'tower_levels', 'lord_record', 'ddp_guarantee_goods',
+  'ddp_probability', 'ddp_record', 'cooperation', 'cooperation_apply',
+  'buy_plan', 'qiandao_log', 'rank_info', 'rank_prize_log',
+  'consumption_level', 'idempotency_log',
+];
+
+// 允许写入的字段白名单（按表）
+const ALLOWED_FIELDS = {
+  blind_box: ['name', 'cover_image', 'desc_text', 'box_type', 'price', 'original_price', 'odds_group_id', 'buy_plan_id', 'stock', 'sales_count', 'status', 'sort', 'is_hot', 'is_new', 'extra_config'],
+  blind_box_goods: ['box_id', 'goods_name', 'goods_image', 'image', 'image_bg', 'lottery_bg', 'goods_level', 'rate', 'probability', 'demo_rate', 'star_rate', 'stock', 'prize_value', 'sort', 'is_guarantee', 'row_type', 'odds_group_id', 'probability_version_id', 'odds_title_text', 'odds_sort_text', 'status'],
+  blind_box_order: ['order_no', 'member_id', 'box_id', 'buy_count', 'unit_price', 'total_price', 'pay_type', 'coupon_id', 'coupon_discount', 'status', 'version_id', 'request_id', 'paid_at', 'drawn_at'],
+  blind_box_buy: ['box_id', 'name', 'price', 'quantity', 'status', 'sort'],
+  blind_box_lord_record: ['box_id', 'member_id', 'prize_id'],
+  blind_box_match_guarantee_goods: ['name', 'rate', 'status', 'sort'],
+  blind_box_match_probability: ['name', 'rate', 'status'],
+  blind_box_match_win_record: ['user_id', 'match_id', 'prize_name'],
+  odds_group: ['name', 'desc_text', 'status'],
+  odds_item: ['id', 'group_id', 'title', 'title_en', 'title_es', 'rate', 'demo_rate', 'star_rate', 'active_rate', 'rate_field', 'sort', 'image', 'image_bg', 'lottery_bg', 'status', 'update_time'],
+  probability_version: ['odds_group_id', 'version_code', 'snapshot_hash', 'snapshot_data', 'rate_sum', 'is_active'],
+  prize_record: ['order_no', 'member_id', 'box_id', 'goods_id', 'goods_name', 'goods_image', 'goods_level', 'prize_value', 'status', 'exchange_integral', 'from_give_id', 'version_id', 'odds_id', 'odds_group_id', 'snapshot_hash', 'rate_at_draw', 'in_safe_box', 'address_id', 'goods_source_type'],
+  prize_give_log: ['from_uid', 'to_uid', 'prize_id', 'note'],
+  goods: ['category_id', 'name', 'cover', 'images', 'price', 'original_price', 'stock', 'sales', 'desc_text', 'status', 'sort'],
+  goods_category: ['name', 'icon', 'sort', 'status', 'parent_id'],
+  goods_menu: ['name', 'parent_id', 'status', 'sort'],
+  goods_order: ['order_no', 'member_id', 'goods_id', 'qty', 'price', 'total', 'address_id', 'status', 'tracking_no'],
+  integral_goods: ['name', 'image', 'integral', 'stock', 'status', 'sort'],
+  integral_goods_category: ['name', 'status', 'sort'],
+  integral_points_goods: ['name', 'points', 'stock', 'status'],
+  integral_points_goods_category: ['name', 'status', 'sort'],
+  member: ['mobile', 'email', 'username', 'nickname', 'avatar', 'gender', 'level_id', 'star_level', 'balance', 'freeze_balance', 'integral', 'commission_income', 'invite_code', 'inviter_id', 'status', 'is_demo', 'register_ip', 'last_login_ip', 'last_login_at', 'country_code', 'currency_code'],
+  member_address: ['member_id', 'consignee', 'mobile', 'country', 'province', 'city', 'district', 'detail', 'postcode', 'is_default', 'name', 'phone'],
+  member_bank: ['member_id', 'bank_name', 'account_name', 'account_no', 'bank_code', 'country', 'is_default'],
+  member_card: ['member_id', 'card_id', 'quantity', 'status', 'used_at', 'expired_at', 'obtained_at'],
+  member_coupon: ['member_id', 'coupon_id', 'template_id', 'status', 'used_at', 'expired_at', 'obtained_at'],
+  member_level: ['name', 'min_consume', 'discount', 'threshold', 'benefits', 'status'],
+  member_consumption_level: ['name', 'threshold', 'rebate', 'status'],
+  member_tag: ['name', 'color', 'status'],
+  member_tag_rel: ['member_id', 'tag_id'],
+  member_qiandao_log: ['member_id', 'date', 'reward'],
+  money_log: ['member_id', 'type', 'amount', 'before_bal', 'after_bal', 'remark', 'ref_no'],
+  popularize_log: ['inviter_id', 'invitee_id', 'earn_amount'],
+  withdrawal: ['member_id', 'amount', 'bank_name', 'card_no', 'status'],
+  recharge_order: ['order_no', 'member_id', 'amount', 'currency', 'pay_channel', 'pay_status', 'pay_at', 'extra'],
+  coupon_template: ['name', 'type', 'value', 'min_amount', 'scope', 'total', 'per_limit', 'valid_days', 'start_at', 'end_at', 'status'],
+  coupon_shop: ['name', 'amount', 'threshold', 'status'],
+  coupon_integral: ['name', 'points', 'status'],
+  coupon: ['name', 'type', 'amount', 'status'],
+  card: ['name', 'type', 'status'],
+  cdkey: ['code', 'reward_type', 'reward_val', 'total', 'used', 'start_at', 'end_at'],
+  red_packet: ['code', 'amount', 'total', 'per_amount', 'used', 'start_at', 'end_at', 'status'],
+  sys_reward: ['name', 'type', 'config', 'start_at', 'end_at', 'status'],
+  task: ['name', 'reward', 'status'],
+  newer_present: ['name', 'reward', 'status'],
+  sys_config: ['key', 'value', 'group_name', 'label'],
+  admin: ['username', 'password', 'nickname', 'group_id', 'status', 'last_login'],
+  admin_log: ['admin_id', 'action', 'url', 'ip'],
+  auth_group: ['name', 'rules', 'status'],
+  front_button: ['key', 'label', 'icon', 'link', 'sort', 'status'],
+  advert: ['position', 'image', 'link', 'sort', 'status', 'start_at', 'end_at'],
+  agreement: ['type', 'title', 'content', 'name', 'keyword', 'title_en', 'title_es', 'content_en', 'content_es', 'sort', 'status'],
+  notice: ['title', 'content', 'type', 'member_id', 'is_read', 'status'],
+  news: ['title', 'content', 'category_id', 'status'],
+  news_category: ['name', 'status', 'sort'],
+  short_link: ['code', 'target_url', 'click_count', 'status'],
+  upload_file: ['filename', 'path', 'size'],
+  upload_files: ['name', 'path', 'size'],
+  app_version: ['platform', 'version', 'download_url', 'is_force', 'change_log'],
+  currency: ['code', 'name', 'symbol', 'status', 'sort'],
+  currency_rate: ['from_code', 'to_code', 'rate', 'updated_at'],
+  country_currency: ['country_code', 'country_name', 'currency_id', 'status'],
+  exchange_rate: ['from_currency', 'to_currency', 'rate'],
+  system_bank: ['name', 'code', 'status'],
+  version_manager: ['version', 'changelog', 'force', 'status'],
+  welfare_pool: ['name', 'threshold', 'current_val', 'status', 'pool_name', 'pool_name_en', 'pool_name_es', 'cover', 'image', 'box_id', 'daily_consumption', 'desc_text', 'desc_en', 'desc_es'],
+  welfare_room: ['name', 'password', 'status', 'member_id', 'creator_id', 'member_count'],
+  welfare_room_goods: ['room_id', 'goods_id', 'qty'],
+  risk_alert: ['type', 'level', 'member_id', 'content', 'is_read', 'status'],
+  risk_settings: ['key', 'value'],
+  security_protect_log: ['user_id', 'type', 'reason'],
+  security_protect_settings: ['key', 'value'],
+  security_log: ['user_id', 'type', 'reason'],
+  payment_risk_log: ['order_no', 'risk_type'],
+  payment_chargeback_log: ['order_no', 'reason'],
+  compliance_region: ['region_code', 'region_name', 'policy', 'status'],
+  draw_audit: ['box_id', 'user_id', 'prize_name', 'rate'],
+  complaint: ['member_id', 'order_no', 'type', 'content', 'images', 'status', 'reply', 'created_at', 'updated_at'],
+  complaint_reason: ['order_category', 'reason_text', 'reason_text_en', 'reason_text_es', 'sort', 'status'],
+  complaint_message: ['complaint_id', 'member_id', 'content', 'created_at'],
+  tower_level: ['level', 'name', 'pass_rate', 'reward', 'status', 'sort'],
+  tower_levels: ['level', 'name', 'pass_rate', 'reward', 'status', 'sort'],
+  lord_record: ['box_id', 'member_id', 'prize_id'],
+  ddp_guarantee_goods: ['goods_name', 'goods_image', 'sort'],
+  ddp_probability: ['box_id', 'win_rate', 'status'],
+  ddp_record: ['member_id', 'box_id', 'is_win', 'prize_id'],
+  cooperation: ['applicant', 'type', 'status'],
+  cooperation_apply: ['applicant', 'type', 'status'],
+  buy_plan: ['name', 'price', 'quantity', 'status'],
+  qiandao_log: ['user_id', 'day', 'reward'],
+  rank_info: ['user_id', 'rank', 'value', 'date'],
+  rank_prize_log: ['member_id', 'prize_type', 'prize_val', 'rank_date'],
+  consumption_level: ['name', 'threshold', 'rebate', 'status'],
+  idempotency_log: ['member_id', 'type', 'request_id', 'body_hash', 'result_json'],
+  // 配置表
+  config_website: ['key', 'value', 'group_name', 'label'],
+  config_overseas: ['key', 'value', 'group_name', 'label'],
+  config_base: ['key', 'value', 'group_name', 'label'],
+  config_canshu: ['key', 'value', 'group_name', 'label'],
+  config_email: ['key', 'value', 'group_name', 'label'],
+  config_freight: ['region', 'price'],
+  config_upload: ['key', 'value', 'group_name', 'label'],
+  config_maintenance: ['enabled', 'message'],
+  config_recharge: ['name', 'amount', 'bonus'],
+  config_transfer: ['key', 'value', 'group_name', 'label'],
+  config_qiandao: ['day', 'reward'],
+  config_fenxiao: ['key', 'value', 'group_name', 'label'],
+  config_short_link: ['key', 'value', 'group_name', 'label'],
+  config_admin_safe: ['key', 'value', 'group_name', 'label'],
+  compliance_region: ['region_code', 'region_name', 'policy', 'status'],
+};
+
+function getWritableFields(db, table) {
+  if (ALLOWED_FIELDS[table]) return ALLOWED_FIELDS[table];
+  // 对于未明确配置的表，允许所有字段（除了 id）
+  return getColumns(db,table).map(c=>c.name).filter(n=>n!=='id');
+}
+
+function filterFields(body, allowedFields) {
+  if (!allowedFields) {
+    // 未配置白名单时，允许所有字段（除了 id）
+    const filtered = {};
+    for (const key of Object.keys(body)) {
+      if (key !== 'id') {
+        filtered[key] = body[key];
+      }
+    }
+    return filtered;
+  }
+  
+  const filtered = {};
+  for (const key of Object.keys(body)) {
+    if (allowedFields.includes(key)) {
+      filtered[key] = body[key];
+    }
+  }
+  return filtered;
+}
+
+function isValidTable(table) {
+  return ALLOWED_TABLES.includes(table);
+}
+
+function getColumns(db, table) {
+  return db.prepare(`PRAGMA table_info(${table})`).all();
+}
+
+function buildWhere(query, columns) {
+  const where = [];
+  const params = [];
+  for (const col of columns) {
+    if (query[col.name] !== undefined && query[col.name] !== '') {
+      where.push(`${col.name} = ?`);
+      params.push(query[col.name]);
+    }
+  }
+  return { where: where.length ? 'WHERE ' + where.join(' AND ') : '', params };
+}
+
+// === 路由定义（全部需要管理员鉴权） ===
+
+router.get('/:table/capabilities',adminAuth,requirePermission('list'),(req,res)=>{
+  const table=req.params.table;
+  if(!isValidTable(table))return res.json({code:400,msg:'无效的表名',data:null});
+  const p=req.adminPermissions;
+  const operations=p.allResources && p.allActions?['list','detail','create','update','delete','batchDelete','batchUpdate','batchStatus','export','import']:[...(p.resources[table] || [])];
+  const readonly=require('../middleware/admin-auth').READONLY_TABLES.includes(table);
+  return res.json({code:200,data:{operations:readonly?operations.filter(x=>!['create','update','delete','batchDelete','batchUpdate','batchStatus','import'].includes(x)):operations,readonly}});
+});
+
+function listRows(req,res){
+  const {table}=req.params,db=getDB();
+  if(!isValidTable(table))return res.json({code:400,msg:'无效的表名',count:0,data:[]});
+  const columns=getColumns(db,table),{where,params}=buildWhere(req.query,columns);
+  const orderBy=req.query.order_by || 'id',direction=String(req.query.sort_order || 'DESC').toUpperCase();
+  if(!columns.some(c=>c.name===orderBy) || !['ASC','DESC'].includes(direction))return res.json({code:400,msg:'排序字段或方向不合法',data:null});
+  const page=Number(req.query.page || 1),limit=Number(req.query.limit || 20);
+  if(!Number.isSafeInteger(page) || page<1 || page>1000000 || !Number.isSafeInteger(limit) || limit<1 || limit>100)return res.json({code:400,msg:'分页不合法',data:null});
+  const list=db.prepare(`SELECT * FROM ${table} ${where} ORDER BY "${orderBy}" ${direction},id ${direction} LIMIT ? OFFSET ?`).all(...params,limit,(page-1)*limit);
+  const count=db.prepare(`SELECT COUNT(*) c FROM ${table} ${where}`).get(...params).c;
+  res.json({code:0,msg:'',count,data:filterSensitiveFields(list)});
+}
+router.get('/:table/export',adminAuth,requirePermission('export'),audit('export'),listRows);
+
+// 列表
+router.get('/:table/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  return listRows(req,res);
+
+});
+
+// 详情
+router.get('/:table/detail', adminAuth, requirePermission('detail'), audit('detail'), (req, res) => {
+  const { table } = req.params;
+  const db = getDB();
+  if (!isValidTable(table)) {
+    return res.json({ code: 400, msg: '无效的表名' });
+  }
+  const { id } = req.query;
+  if (!id) return res.json({ code: 400, msg: '缺少ID' });
+  const row = db.prepare(`SELECT * FROM ${table} WHERE id = ?`).get(id);
+  if (!row) return res.json({ code: 404, msg: '记录不存在' });
+  res.json({ code: 200, msg: '查询成功', data: filterSensitiveFields(row) });
+});
+
+// 创建
+router.post('/:table/create', adminAuth, requirePermission('create'), audit('create'), (req, res) => {
+  const { table } = req.params;
+  const db = getDB();
+  if (!isValidTable(table)) {
+    return res.json({ code: 400, msg: '无效的表名' });
+  }
+  const allowed = getWritableFields(db, table);
+  const body = filterFields(req.body, allowed);
+  if(table==='admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password))body.password=require('bcryptjs').hashSync(body.password,10);
+  const keys = Object.keys(body).filter(k => k !== 'id');
+  if (!keys.length) return res.json({ code: 400, msg: '数据为空或字段不允许' });
+  const cols = keys.join(', ');
+  const vals = keys.map(() => '?').join(', ');
+  const params = keys.map(k => body[k]);
+  const result = db.prepare(`INSERT INTO ${table} (${cols}) VALUES (${vals})`).run(...params);
+  res.json({ code: 200, msg: '创建成功', data: { id: result.lastInsertRowid } });
+});
+
+// 更新
+router.post('/:table/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const { table } = req.params;
+  const db = getDB();
+  if (!isValidTable(table)) {
+    return res.json({ code: 400, msg: '无效的表名' });
+  }
+  // H4: 汇率修改访问控制——仅 superadmin 可修改
+  if (table === 'currency_rate') {
+    const rules = req.adminPermissions;
+    if (!rules.allResources || !rules.allActions) {
+      return res.json({ code: 403, msg: '汇率修改需要超级管理员权限', data: null });
+    }
+  }
+  const { id, ...rawBody } = req.body;
+  if (!id) return res.json({ code: 400, msg: '缺少ID' });
+  const allowed = getWritableFields(db, table);
+  const body = filterFields(rawBody, allowed);
+  if(table==='admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password))body.password=require('bcryptjs').hashSync(body.password,10);
+  const keys = Object.keys(body).filter(k => k !== 'id');
+  if (!keys.length) return res.json({ code: 400, msg: '数据为空或字段不允许' });
+  let set = keys.map(k => `${k} = ?`).join(', ');
+  if(table==='admin' && keys.some(k=>['password','group_id','status'].includes(k)))set+=', session_version = session_version + 1';
+  const params = keys.map(k => body[k]);
+  // H4: 汇率修改审计——记录修改前后的值
+  const rateAudit = {};
+  if (table === 'currency_rate' && keys.includes('rate')) {
+    const before = db.prepare('SELECT * FROM currency_rate WHERE id=?').get(id);
+    if (before) {
+      rateAudit.before = { from_code: before.from_code, to_code: before.to_code, rate: before.rate };
+      rateAudit.after = { from_code: before.from_code, to_code: before.to_code, rate: body.rate };
+    }
+  }
+  const result = db.transaction(()=>{
+    const updated=db.prepare(`UPDATE ${table} SET ${set} WHERE id = ?`).run(...params,id);
+    if(updated.changes && table==='auth_group' && keys.includes('status'))db.prepare('UPDATE admin SET session_version=session_version+1 WHERE group_id=?').run(id);
+    // H4: 写入汇率修改审计日志
+    if (table === 'currency_rate' && updated.changes && rateAudit.before) {
+      db.prepare(`INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
+        VALUES (?, ?, 'currency_rate_change', 'currency_rate', ?, ?, ?, ?)`).run(
+        req.admin?.id || null, req.admin?.username || 'anonymous', String(id),
+        JSON.stringify(rateAudit), req.ip || req.connection?.remoteAddress,
+        req.headers['user-agent']?.substring(0, 500)
+      );
+    }
+    return updated;
+  }).immediate();
+  if (result.changes === 0) return res.json({ code: 404, msg: '记录不存在' });
+  res.json({ code: 200, msg: '更新成功', data: { id } });
+});
+
+// 删除
+router.post('/:table/delete', adminAuth, requirePermission('delete'), audit('delete'), (req, res) => {
+  const { table } = req.params;
+  const db = getDB();
+  if (!isValidTable(table)) {
+    return res.json({ code: 400, msg: '无效的表名' });
+  }
+  const { id } = req.body;
+  if (!id) return res.json({ code: 400, msg: '缺少ID' });
+  const result = db.prepare(`DELETE FROM ${table} WHERE id = ?`).run(id);
+  if (result.changes === 0) return res.json({ code: 404, msg: '记录不存在' });
+  res.json({ code: 200, msg: '删除成功' });
+});
+
+// 批量删除
+router.post('/:table/batchDelete', adminAuth, requirePermission('batchDelete'), audit('batchDelete'), (req, res) => {
+  const { table } = req.params;
+  const db = getDB();
+  if (!isValidTable(table)) {
+    return res.json({ code: 400, msg: '无效的表名' });
+  }
+  const { ids } = req.body;
+  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: '缺少ID列表' });
+  const placeholders = ids.map(() => '?').join(', ');
+  const result = db.prepare(`DELETE FROM ${table} WHERE id IN (${placeholders})`).run(...ids);
+  res.json({ code: 200, msg: `删除成功 ${result.changes} 条`, data: { deleted: result.changes } });
+});
+
+// 批量更新
+router.post('/:table/batchUpdate', adminAuth, requirePermission('update'), audit('batchUpdate'), (req, res) => {
+  const { table } = req.params;
+  const db = getDB();
+  if (!isValidTable(table)) return res.json({ code: 400, msg: '无效的表名' });
+  const { ids, data } = req.body;
+  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: '缺少ID列表' });
+  if (!data || typeof data !== 'object') return res.json({ code: 400, msg: '缺少更新数据' });
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
+  const updates = {};
+  for (const [k, v] of Object.entries(data)) {
+    if (columns.includes(k) && k !== 'id') updates[k] = v;
+  }
+  if (!Object.keys(updates).length) return res.json({ code: 400, msg: '没有可更新的字段' });
+  const setClause = Object.keys(updates).map(k => `${k} = ?`).join(', ');
+  const placeholders = ids.map(() => '?').join(', ');
+  const result = db.prepare(`UPDATE ${table} SET ${setClause} WHERE id IN (${placeholders})`).run(...Object.values(updates), ...ids);
+  res.json({ code: 200, msg: `更新成功 ${result.changes} 条`, data: { updated: result.changes } });
+});
+
+// 批量启用/禁用
+router.post('/:table/batchStatus', adminAuth, requirePermission('update'), audit('batchStatus'), (req, res) => {
+  const { table } = req.params;
+  const db = getDB();
+  if (!isValidTable(table)) return res.json({ code: 400, msg: '无效的表名' });
+  const { ids, status } = req.body;
+  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: '缺少ID列表' });
+  if (status !== 0 && status !== 1) return res.json({ code: 400, msg: '无效的状态值' });
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
+  if (!columns.includes('status')) return res.json({ code: 400, msg: '该表没有status字段' });
+  const placeholders = ids.map(() => '?').join(', ');
+  const result = db.prepare(`UPDATE ${table} SET status = ? WHERE id IN (${placeholders})`).run(status, ...ids);
+  res.json({ code: 200, msg: `状态更新成功 ${result.changes} 条`, data: { updated: result.changes } });
+});
+
+// 导入
+router.post('/:table/import', adminAuth, requirePermission('create'), audit('import'), (req, res) => {
+  const { table } = req.params;
+  const db = getDB();
+  if (!isValidTable(table)) return res.json({ code: 400, msg: '无效的表名' });
+  const { rows } = req.body;
+  if (!Array.isArray(rows) || !rows.length) return res.json({ code: 400, msg: '缺少导入数据' });
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
+  const insertable = columns.filter(c => c !== 'id');
+  let inserted = 0;
+  let failed = 0;
+  const errors = [];
+  db.transaction(() => {
+    for (const row of rows) {
+      try {
+        const data = {};
+        for (const k of insertable) {
+          if (row[k] !== undefined) data[k] = row[k];
+        }
+        const keys = Object.keys(data);
+        if (!keys.length) { failed++; continue; }
+        const placeholders = keys.map(() => '?').join(', ');
+        db.prepare(`INSERT INTO ${table} (${keys.join(',')}) VALUES (${placeholders})`).run(...Object.values(data));
+        inserted++;
+      } catch (e) {
+        failed++;
+        errors.push(e.message);
+      }
+    }
+  })();
+  res.json({ code: 200, msg: `导入完成：成功 ${inserted} 条，失败 ${failed} 条`, data: { inserted, failed, errors: errors.slice(0, 10) } });
+});
+
+module.exports = router;

@@ -1,0 +1,50 @@
+/**
+ * 原版 H5 red_packet 路由
+ * 使用 operations 模块：IMMEDIATE 事务、幂等、每用户限制、并发保护
+ */
+const express = require('express');
+const { getDB } = require('../lib/db');
+const operations = require('../lib/operations');
+
+const router = express.Router();
+
+operations.ensureSchema(getDB());
+const operationsHandler = operations.handler(getDB);
+
+// ==================== 红包列表 ====================
+router.get('/list', (req, res) => {
+  const { page = 1, limit = 20 } = req.query;
+  const db = getDB();
+  const packets = db.prepare('SELECT * FROM red_packet WHERE status = 1 ORDER BY id DESC LIMIT ? OFFSET ?')
+    .all(limit, (page - 1) * limit);
+  res.json({ code: 200, msg: 'success', data: packets });
+});
+
+// ==================== 红包信息 ====================
+router.get('/get_info', (req, res) => {
+  const { code } = req.query;
+  const db = getDB();
+  
+  const packet = db.prepare('SELECT * FROM red_packet WHERE code = ?').get(code);
+  if (!packet) {
+    return res.json({ code: 404, msg: '红包不存在', data: null });
+  }
+  
+  res.json({ code: 200, msg: 'success', data: packet });
+});
+
+// ==================== 红包日志 ====================
+router.get('/get_log', (req, res) => {
+  const memberId = req.user.id;
+  const { code } = req.query;
+  const db = getDB();
+  
+  const logs = db.prepare('SELECT * FROM red_packet_claim_log WHERE member_id = ? AND code = ?').all(memberId, code);
+  res.json({ code: 200, msg: 'success', data: logs });
+});
+
+// ==================== 使用红包码 ====================
+router.post('/use_code', operationsHandler.claimRedPacket);
+router.post('/claim', operationsHandler.claimRedPacket);
+
+module.exports = router;

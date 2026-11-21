@@ -1,0 +1,21 @@
+{
+  "overall": "FAIL",
+  "original_tasks": 49,
+  "newly_fully_closed_upper_tasks": 0,
+  "verified_limited_subcases": 6,
+  "remaining_upper_tasks": 48,
+  "local_remaining": 45,
+  "confirmed_failed_local": 15,
+  "partial_or_insufficient_evidence_local": 30,
+  "external_groups": 3,
+  "review_J04_executed": 1,
+  "submitted_actual_status_counts": {
+    "IN_PROGRESS": 3,
+    "PASS": 36,
+    "TODO": 6,
+    "NOT_APPLICABLE_CODEX_ONLY": 1,
+    "BLOCKED": 1,
+    "DEPENDENCY_REVIEW": 2
+  },
+  "note": "子项通过不等于上层任务完整关闭；不是48个新缺陷或工作量百分比"
+}

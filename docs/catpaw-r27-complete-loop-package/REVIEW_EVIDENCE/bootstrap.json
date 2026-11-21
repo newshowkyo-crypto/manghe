@@ -1,0 +1,16 @@
+{
+  "run_id": "codex-r19-20261110T121338Z",
+  "source": "E:\\逆向\\1\\docs\\evidence\\catpaw-r18-20261110T150000Z-7c31a9\\runtime.db",
+  "source_sha256_before": "61ed1faa95247674e4cd291a5eae1cd75eb744b3566581c7e12da6b856100bd1",
+  "source_sha256_after_backup": "61ed1faa95247674e4cd291a5eae1cd75eb744b3566581c7e12da6b856100bd1",
+  "destination": "E:\\逆向\\1\\docs\\evidence\\codex-r19-20261110T121338Z\\runtime.db",
+  "destination_sha256_initial": "ea0604051a4fe2beb97cbefe002147c633b53facd84c58a316ff78121a70f5e8",
+  "consistent_backup": true,
+  "profile": "codex_r19",
+  "ports": {
+    "api": 4050,
+    "h5": 6123,
+    "admin": 6124
+  },
+  "integrity": "ok"
+}

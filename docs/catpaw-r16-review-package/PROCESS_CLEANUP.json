@@ -1,0 +1,44 @@
+{
+  "restored_pointer": {
+    "package_dir": "docs/catpaw-r15-package",
+    "task_source": "docs/catpaw-r15-package/TASKS.json",
+    "condition_source": "docs/catpaw-r15-package/CONDITIONS.json",
+    "enforce_fresh_test_run": true
+  },
+  "audit_run_frozen": true,
+  "audit_ports_no_listeners": [
+    3750,
+    5823,
+    5824
+  ],
+  "user_listeners_unchanged": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5734,
+      "OwningProcess": 75148
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5733,
+      "OwningProcess": 38652
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 3660,
+      "OwningProcess": 38204
+    }
+  ],
+  "source_sha256_after_review": "6630049e4defdb8f70ab3f5fa809b6aec8374bbbd2d6d5d7d7391d10613e6316",
+  "source_sha256_matches_bootstrap": true,
+  "owned_http_pid_cleanup": {
+    "ownedPid": 14656,
+    "stopped": true,
+    "userProcessesTouched": false
+  },
+  "user_processes_stopped": false,
+  "immutable_ledger_bytes_unchanged": {
+    "TASKS.json": true,
+    "CONDITIONS.json": true,
+    "AUDIT_CLOSURES.json": true
+  }
+}

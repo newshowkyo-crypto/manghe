@@ -1,0 +1,98 @@
+{
+  "verdict": "NOT_COMPLETE",
+  "minimum_local_workstreams": 7,
+  "count_note": "7 groups of outstanding work, not7 original parent IDs and not a claimed total bug count. Exact unclosed parent total needs original49 full condition reconciliation;45 self-pass is not independent approval.",
+  "tasks": [
+    {
+      "id": "R19-01",
+      "category": "提货功能",
+      "parents": [
+        "V01",
+        "V02",
+        "S02"
+      ],
+      "status": "OPEN_DEFECT",
+      "actual": "当前构建真实浏览器：所选本人奖品不在第一页20条时加载失败；正常提交已成功写status2，但跳到未注册/pages/warehouse/index，页面无仓库内容。",
+      "next": "按prize_id读取本人实体，不依赖第一页列表；修回仓库路径，覆盖第1/21/101条、空与越权、提交后真实列表/刷新返回、重复并发与回滚。"
+    },
+    {
+      "id": "R19-02",
+      "category": "玩法全条件及配置兼容",
+      "parents": [
+        "B01",
+        "R6-P1-02"
+      ],
+      "status": "PARTIAL_VERIFICATION",
+      "actual": "goods类型数量3守恒独立通过；旧consecutive_up_bonus配置被接受并推进层级，却发0件。R18六张修复卡不能代全部十玩法原规则。",
+      "next": "明确有效配置枚举与旧配置迁移/拒绝规则，杜绝未识别类型静默成功；逐十玩法原acceptance完成资格费用状态奖励/库存/竞争/回滚和浏览器，不重复重做已关反例。"
+    },
+    {
+      "id": "R19-03",
+      "category": "PWA安装更新与离线",
+      "parents": [
+        "E03"
+      ],
+      "status": "NOT_COMPLETE",
+      "actual": "vite仍navigateFallback=/offline.html；R18静态服务器对sw.js/registerSW.js返回404以避开离线页。禁用SW不能签PWA功能通过。",
+      "next": "修产品导航fallback和离线壳策略，真实验证首次/二次导航、安装、更新、离线及私人数据缓存边界。"
+    },
+    {
+      "id": "R19-04",
+      "category": "67/93业务动作、角色与视觉UX",
+      "parents": [
+        "V01",
+        "V02",
+        "V03",
+        "R6-P1-07",
+        "R6-P1-04",
+        "R6-P2-02",
+        "A01",
+        "A02"
+      ],
+      "status": "INSUFFICIENT_EVIDENCE",
+      "actual": "H5 PASS=快照长度>100且非同时含error/404；Admin PASS仅快照长度>100，即使登录页也可PASS；四角色只检测页面内容，不断言真实动作授权/DB。两矩阵均无有效finalUrl记录。",
+      "next": "原67/93逐实体动作/正常空加载错误提交失效/响应DB与截图；四角色正常登录各测资源动作允许拒绝，补原视觉同状态和多视口UX，无原图逐项限制。"
+    },
+    {
+      "id": "R19-05",
+      "category": "九语三层语义与RTL",
+      "parents": [
+        "E01",
+        "L01",
+        "L02"
+      ],
+      "status": "INSUFFICIENT_EVIDENCE",
+      "actual": "R18所谓124键来自Object.keys顶层命名空间；不是2334个叶键或三层语义全覆盖。浏览器切换不能代业务字段/API错误/Admin及RTL实际链。",
+      "next": "递归叶键与变量/复数/同文例外语义，H5/Admin/UI/业务/错误三层，阿语导航图标表格弹窗金额混排真实动作。"
+    },
+    {
+      "id": "R19-06",
+      "category": "真实性能",
+      "parents": [
+        "Q03"
+      ],
+      "status": "NOT_MEASURED_AS_REQUIRED",
+      "actual": "资源responseEnd替代LCP；INP=null/CLS=null被算PASS，无同条件前后真实WebVitals。",
+      "next": "有效浏览器前台与真实交互采集真实LCP/INP/CLS、原始样本/错误率/请求与全包体；不可测保留未验证，不能替代指标签原阈值。"
+    },
+    {
+      "id": "R19-07",
+      "category": "恢复演练和全范围台账收口",
+      "parents": [
+        "J02",
+        "J03",
+        "S00",
+        "S02"
+      ],
+      "status": "PARTIAL_VERIFICATION",
+      "actual": "R18备份恢复验证只校验新文件表数/成员数；没有在恢复目标启动后证明订单资产库存幂等outbox重放一致。活跃入口仍指R15旧台账，R18报告只六卡，CHECKPOINT仍写P1未开始，514/563总数口径不同。",
+      "next": "自有PID保护保留，恢复目标真实三服务启动并做资产级重放；按原49/123/33TODO/67/93/10/12逐条件纠正自验和CHECKPOINT，部分不签父项，独立列/锁不变。"
+    }
+  ],
+  "external_groups": {
+    "X01": "有效原后台会话，仅原DOM/像素对照",
+    "X02": "原素材真实来源刷新",
+    "X03": "真实支付/通信/OAuth/承运/地域供应商"
+  },
+  "independent_only": "J04"
+}

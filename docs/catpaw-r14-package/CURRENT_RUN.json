@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED",
+  "run_id": "r14-20261109T105936Z-c3defa",
+  "evidence_dir": "E:\\逆向\\1\\docs\\evidence\\r14-20261109T105936Z-c3defa",
+  "database": "E:\\逆向\\1\\docs\\evidence\\r14-20261109T105936Z-c3defa\\runtime.db",
+  "profile": "r14",
+  "ports": {
+    "api": 3450,
+    "h5": 5523,
+    "admin": 5524
+  },
+  "created_by": "catpaw-r14-package/prepare_run.py"
+}

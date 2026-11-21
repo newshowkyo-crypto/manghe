@@ -1,0 +1,102 @@
+{
+  "timestamp": "2026-11-08T15:07:18.443Z",
+  "apiUrl": "http://127.0.0.1:3300",
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "passRate": "100.0%"
+  },
+  "allTests": [
+    {
+      "name": "初始余额: GET /api/member/balance 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "初始余额: balance是数字",
+      "status": "PASS",
+      "details": "Type: number"
+    },
+    {
+      "name": "重复签到: 余额不变",
+      "status": "PASS",
+      "details": "初始: 993441, 新: 993441, code: 400"
+    },
+    {
+      "name": "提现: 金额验证通过",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "签到幂等: 重复签到返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "领券幂等: 重复领取返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "CDK幂等: 无效CDK返回404",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "订单列表: GET /api/order/my_orders 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "商品列表: GET /api/common/get_goods_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "商品详情: GET /api/common/get_goods_info 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "积分商品: GET /api/integral_points_goods/goods_list 返回200",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "并发签到: 最多1个成功",
+      "status": "PASS",
+      "details": "成功数: 0"
+    },
+    {
+      "name": "并发提现: 最多1个成功",
+      "status": "PASS",
+      "details": "成功数: 0"
+    },
+    {
+      "name": "负数金额: POST /api/member/withdrawal 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "零金额: POST /api/member/withdrawal 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "超大金额: POST /api/member/withdrawal 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "非数字金额: POST /api/member/withdrawal 返回400",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "小数金额: POST /api/member/withdrawal 返回200或400",
+      "status": "PASS",
+      "details": "Status: 200"
+    }
+  ]
+}

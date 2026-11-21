@@ -1,0 +1,1315 @@
+{
+  "generated_at": "2026-11-08T07:06:50.732Z",
+  "total_changes": 187,
+  "changes": [
+    {
+      "goods_id": 919,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-919-goods_image-7fbc0771.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-919-goods_image-7fbc0771.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/91c6e47944a3c4eefce3fd06b4f7a75c.jpg",
+      "hash": "e65f243405711eb29a3f2bce7ff5998bbc9aea609134eb6d9b57dc24253b454e"
+    },
+    {
+      "goods_id": 918,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-918-goods_image-2e786c34.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-918-goods_image-2e786c34.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/fb9a50dbcaf92598f324e4c97d343b9c.jpg",
+      "hash": "886f88580e8dfe8627e33a90917b72f3e702276c36b1c60a5be82dbea134f02b"
+    },
+    {
+      "goods_id": 916,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-916-goods_image-340fba0a.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-916-goods_image-340fba0a.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/d4c6aa8156c83986ffc0a52b5920a3b3.jpg",
+      "hash": "65d20f9718dbc5e4c8fe03ffb74ce8fdc4236abdf421ad97981f06ee492bec6a"
+    },
+    {
+      "goods_id": 914,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-914-goods_image-58001e25.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-914-goods_image-58001e25.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/573618a7d52376391309c42609dd6a5e.jpg",
+      "hash": "44a4c31259814c3fe8cc92ed14e23d5917328275fb7de5d570638dcbe9673270"
+    },
+    {
+      "goods_id": 912,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-912-goods_image-1e479625.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-912-goods_image-1e479625.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/93a4090afece48f019706c26d4ca4831.jpg",
+      "hash": "0cb22cc352ca74c864fca415b5bbdf9297d5285e0141aad5951c561455eb5bba"
+    },
+    {
+      "goods_id": 911,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-911-goods_image-00c1ef89.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-911-goods_image-00c1ef89.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/b13c5da3531e20609fc899aac9b03c1a.jpg",
+      "hash": "9ee31fecc35938b65b2940b5706fb7313ed09a96a1bb5236c026c7fa2f301317"
+    },
+    {
+      "goods_id": 910,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-910-goods_image-34561074.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-910-goods_image-34561074.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/3cc6b97e2cb398f1b3e722246f48e571.jpg",
+      "hash": "d7b824e2ec0ed6a1116769165cf0476e3c1698d9ccd2e410483c742dd5f7c7ba"
+    },
+    {
+      "goods_id": 909,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-909-goods_image-82f6e48f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-909-goods_image-82f6e48f.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/5b62099a3a822771fc9e263a1a2ef9cb.jpg",
+      "hash": "40a9fc34262a6e6e1b16f4c81d50b9a66f2dd446ec872b771f83418f4b802d3f"
+    },
+    {
+      "goods_id": 908,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-908-goods_image-50884026.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-908-goods_image-50884026.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/7544411d84dfe8d73e86d6cf1f161d5c.jpg",
+      "hash": "a6baf7d170f792a734d4a9512b02fb069283c5e0fba02eea77dd245601d28163"
+    },
+    {
+      "goods_id": 907,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-907-goods_image-d02b5353.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-907-goods_image-d02b5353.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/3d127b83fc18763ee0d715b5f2faaaac.jpg",
+      "hash": "1acab4a082ef71f229c4c11446079435264700ef757fa761f3a59476d89c4ee5"
+    },
+    {
+      "goods_id": 906,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-906-goods_image-34e9d094.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-906-goods_image-34e9d094.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/7fa909041adcf899f7e73c011dcf9660.jpg",
+      "hash": "1f7404a0c422c7486ae7800b9c083178b22ea0a8d41fd2d562a9535eca725269"
+    },
+    {
+      "goods_id": 905,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-905-goods_image-93f11255.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-905-goods_image-93f11255.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/153db2c91084835fd387829e69c15d0f.jpg",
+      "hash": "2ea70ac1243a173c221c825b51cbc1fd34826e970ca5d7db8f46b4c15b06aaf8"
+    },
+    {
+      "goods_id": 904,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-904-goods_image-80f0dbff.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-904-goods_image-80f0dbff.png",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/a1a5e03f0d24a80c10e535224cffe3e5.png",
+      "hash": "eea1ef0a83329ef3f0605550f9699d3449d3a35f589c0db3c03805762142b2e2"
+    },
+    {
+      "goods_id": 903,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-903-goods_image-dcd01ed4.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-903-goods_image-dcd01ed4.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/a92b9b6264285a89f44ea676d9f52002.jpg",
+      "hash": "4033981a42de93ba29ca7a5c49afb623009835d44a747fddc497de3bed73113d"
+    },
+    {
+      "goods_id": 902,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-902-goods_image-dfab648e.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-902-goods_image-dfab648e.png",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/eaeb84120176c28eb3443e16ec150594.png",
+      "hash": "d1876393c3450caa53ea0f976d982ebf2e0a83f354a6a9ae693c4b09978eb33e"
+    },
+    {
+      "goods_id": 901,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-901-goods_image-b56c00ca.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-901-goods_image-b56c00ca.png",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/c1ca1a4db3a5b784e5917494922ad4e5.png",
+      "hash": "4a240da0e031ddc4581844a2d9998700dd6f55ce5249354beb36ede1392b448c"
+    },
+    {
+      "goods_id": 899,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-899-goods_image-0c1c431b.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-899-goods_image-0c1c431b.png",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/185d5105e1f7542309b92e78319f9a41.png",
+      "hash": "17dc1e03336c44cf8daee0899454d056085d050296816c9a78b1e2178883ae74"
+    },
+    {
+      "goods_id": 897,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-897-goods_image-097a38a0.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-897-goods_image-097a38a0.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/dfe1bd2fed5ac220fa87182bd8bde09f.jpg",
+      "hash": "4f46335e7c435ee902ef3a66d7f2d24b389fd58fad37aa99bb9eb79769fc2e2e"
+    },
+    {
+      "goods_id": 896,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-896-goods_image-42cf7663.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-896-goods_image-42cf7663.png",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/34bbd23fa587bb46d97186d8400ae2bf.png",
+      "hash": "fea62b6fa0384732453e9cf780cfd2738d3af180e57c6a41cdf9efaaa22bbc75"
+    },
+    {
+      "goods_id": 895,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-895-goods_image-e7075458.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-895-goods_image-e7075458.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/007d831f59b6b7a1cee518510afb81f1.jpg",
+      "hash": "3f9f8d87213a057a56011b87c0e418caff81d11caee1405d7b47b1a1e9a9ea27"
+    },
+    {
+      "goods_id": 894,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-894-goods_image-41f21415.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-894-goods_image-41f21415.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/0c99481082c270f517fccc3ab2a5e0bb.jpg",
+      "hash": "59b2a3a35debf6673902bae72e41d6efcad959f1190e9ceb77b045741c8c42d8"
+    },
+    {
+      "goods_id": 893,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-893-goods_image-558ae61c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-893-goods_image-558ae61c.jpg",
+      "source_url": "https://mhsc88.oss-cn-beijing.aliyuncs.com/uploads/20260519/1c793d4295d5a3df7ecf1b9bd6c6bfa7.jpg",
+      "hash": "a14a3fe5f95efcf2537197e1dae159016eb4898027482f922434929352713cb6"
+    },
+    {
+      "goods_id": 890,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-890-goods_image-74749950.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-890-goods_image-74749950.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/701d61f0cef43f9d4ef0714e004b263a.jpg",
+      "hash": "a30f854d8ea8586216cbd6a2d25b0e61f8a66900f0d3229b0449530358285218"
+    },
+    {
+      "goods_id": 889,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-889-goods_image-94cd660e.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-889-goods_image-94cd660e.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/93f4fd9918777f9f2a890c309aba3524.jpg",
+      "hash": "4df05e666bad21ce3f3bad5dc81ba0dac1d45f2efe734dc5460122ae775a9379"
+    },
+    {
+      "goods_id": 888,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-888-goods_image-25b96bd6.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-888-goods_image-25b96bd6.png",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/cf64ca75034e44404fc8d360e862d08c.png",
+      "hash": "1f4f836d04671bdce4a77218a92cc7facc0fdf45c3a2acd1b1550b0fcdc71e95"
+    },
+    {
+      "goods_id": 886,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-886-goods_image-9c3622df.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-886-goods_image-9c3622df.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/683b36afbac3ce4a9af7a9531c4d789a.jpg",
+      "hash": "a70cf5cac63546e8183e001007489469fd431ec9af1ae0c7ea2df7eeebb6f267"
+    },
+    {
+      "goods_id": 885,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-885-goods_image-67b18d82.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-885-goods_image-67b18d82.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/a3a072964abde891e1e355a4db25d492.jpg",
+      "hash": "0c585537bace6d5c8e7ba14b023f91fec70347104f73ec88ad16c8b1112d5f19"
+    },
+    {
+      "goods_id": 884,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-884-goods_image-8f74833f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-884-goods_image-8f74833f.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/eadbaf9620b40432ff090f377b08ccd2.jpg",
+      "hash": "3896ed0ae6439aa2943fe161667fc3db91ea9faf51a7a5e3a5cb78c41b03d4dd"
+    },
+    {
+      "goods_id": 883,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-883-goods_image-bfe02048.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-883-goods_image-bfe02048.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/5ccbef3bca26d7961a184796d835df26.jpg",
+      "hash": "3dff28410b2dffb449f3620851f995405ed17c04a0ae681b3b10ba27f9ccd743"
+    },
+    {
+      "goods_id": 882,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-882-goods_image-79828ea6.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-882-goods_image-79828ea6.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/44796ec0cb2ca21aed733370c6648ce0.jpg",
+      "hash": "27a1d83fd5212751767242da9297258d471a9c12f3185aaf82c15b4c71f67620"
+    },
+    {
+      "goods_id": 881,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-881-goods_image-a0a72cdc.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-881-goods_image-a0a72cdc.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/bf8ea8875655959e64bac535d5763208.jpg",
+      "hash": "9c9bc7405a5a49107850d993c6f3f3e49b93240d5e2de7875d85cdbd02f60860"
+    },
+    {
+      "goods_id": 871,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-871-goods_image-94008632.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-871-goods_image-94008632.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/8dde2096730ec9dc466a9a02ccd44721.jpg",
+      "hash": "bd2d79a09925c9ab4439eb9e391b73ad2a2758d219b30b86b963f64258449f8f"
+    },
+    {
+      "goods_id": 870,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-870-goods_image-d1f554ce.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-870-goods_image-d1f554ce.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/0a069ea1c3807b9ecced28274b720fba.jpg",
+      "hash": "b079320948910e3494fac14585113bac57fc1b47d3f9018f4a7ae85c15874fab"
+    },
+    {
+      "goods_id": 869,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-869-goods_image-b6ecae3b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-869-goods_image-b6ecae3b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/457d39fca6bd8ec2e2a680f4e0a08a40.jpg",
+      "hash": "d96ec85777d7fb8827e2f1379c4fb1be4d5a53cc7c2019579936b0888f70122e"
+    },
+    {
+      "goods_id": 868,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-868-goods_image-fa78be7b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-868-goods_image-fa78be7b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/8de15ed1fecfe92426e1da934df2be23.jpg",
+      "hash": "199a4d258574cb5ad0be2a42d1956d16e3c97ea35b5f631131843b8623271d75"
+    },
+    {
+      "goods_id": 867,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-867-goods_image-c83c3d8e.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-867-goods_image-c83c3d8e.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/668c0d68632deb1368a4132203fdfd64.jpg",
+      "hash": "1c2ae53da1c67cd099d2916c9ac325e20ad9165cb0c962c82cdb36a0f394fae1"
+    },
+    {
+      "goods_id": 866,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-866-goods_image-47396611.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-866-goods_image-47396611.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/9e60bad5bb83685d4527b000ae6d58c3.jpg",
+      "hash": "492f4136b751e0ac54a252e249e2f6b2b20e1dc036d370b77dd6f66afce6cfe6"
+    },
+    {
+      "goods_id": 865,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-865-goods_image-8c4d3500.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-865-goods_image-8c4d3500.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/6289f0d0295f7525e120bc75f65b9158.jpg",
+      "hash": "b35e16ced743501fa81bda25b9b85e29d0d0d4bcb6d3456cc5e0ea1287a8e23c"
+    },
+    {
+      "goods_id": 864,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-864-goods_image-e37254a5.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-864-goods_image-e37254a5.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/9ae66bfff864030829ac46754db25ae7.jpg",
+      "hash": "6125f3c625bc9199fb78ead6f5b7031490c9b7da2ee7cff2f7a2abcee3a8fa2e"
+    },
+    {
+      "goods_id": 863,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-863-goods_image-9e40383b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-863-goods_image-9e40383b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/af1a91024af0fa351e5803af1dac6fd9.jpg",
+      "hash": "07ad7ca763269bb82d8f6bc3015c9ffb66bce41f9d618b8428a9eb79425da363"
+    },
+    {
+      "goods_id": 862,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-862-goods_image-93cfe63e.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-862-goods_image-93cfe63e.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/75c9b379c4eb1e9edbbba0a4e7a4636d.jpg",
+      "hash": "0759118f6cc63b27b95e4beb8ca1549f9cac577e217ec78d308009bae5c801dc"
+    },
+    {
+      "goods_id": 861,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-861-goods_image-84454955.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-861-goods_image-84454955.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/6f67fa03679a910d6f2370c3e354de54.jpg",
+      "hash": "b5efabe72b181b1b54462b7d7ccd21fa76f2d029163f034290a3d4b6532855c4"
+    },
+    {
+      "goods_id": 860,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-860-goods_image-c345808e.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-860-goods_image-c345808e.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/84bb261a895c98a3b54882252154ffb6.jpg",
+      "hash": "f99eadb9c1f12340c0e9820c0636ec012e7ab430187c70c47159f84774a5c895"
+    },
+    {
+      "goods_id": 859,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-859-goods_image-12800bb1.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-859-goods_image-12800bb1.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/7460d51f6fbe542d5013b283e50e3e98.jpg",
+      "hash": "d6a6d4f074a1a16aff2f01a44542882026e355268aa802c38b17395e735b0f0d"
+    },
+    {
+      "goods_id": 858,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-858-goods_image-955628b7.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-858-goods_image-955628b7.png",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/fc1d16be60b644bd83d89a9caf6a62f4.png",
+      "hash": "68bce240d778ec2bf4d1c10d13a8c6e1f43356e6ab6948b483b32a7c341ba7f4"
+    },
+    {
+      "goods_id": 857,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-857-goods_image-9bfdbf34.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-857-goods_image-9bfdbf34.png",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/72bfdbc586fb457a58a853eb1cb9e2d4.png",
+      "hash": "7c246a92b4193ef83356cc962ab8c9a166d42cf564beeb0c72e4dde5428d3615"
+    },
+    {
+      "goods_id": 856,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-856-goods_image-6e12de67.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-856-goods_image-6e12de67.png",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/f70cc6991d8e561807b120eb594359c7.png",
+      "hash": "2de13d29a1ca3bba54090ef5a103f5825557feba29e2eca264dcd18cfc5dc6b8"
+    },
+    {
+      "goods_id": 855,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-855-goods_image-01afd1ac.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-855-goods_image-01afd1ac.png",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260428/7c0a320a999da668a5f053af91bf5216.png",
+      "hash": "898bf37fbb6b7314d0305f653de6d40468b04a6672a2a38391a709a3e351d3dd"
+    },
+    {
+      "goods_id": 854,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-854-goods_image-f278f3d5.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-854-goods_image-f278f3d5.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/2474cb919a0ee642c2f0cbb7e0a5f285.jpg",
+      "hash": "291d1137d9acce01d317ab9d16f9572a02ec4ec0172f426ebf9eed20d15e300c"
+    },
+    {
+      "goods_id": 853,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-853-goods_image-02ea6100.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-853-goods_image-02ea6100.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/13d6322eefefd2ee8c63af377635bcf2.jpg",
+      "hash": "d18fcf227e6ea28ae1232ce43e3865e712cdd087f4de4586e34f4954740a7e96"
+    },
+    {
+      "goods_id": 852,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-852-goods_image-e794740f.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-852-goods_image-e794740f.png",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251118/60de4546732ff871535911681221c5ae.png",
+      "hash": "cc45fe762c341a01bad52b69009b23a639880529a0c46ab3c9027c16b046f6df"
+    },
+    {
+      "goods_id": 851,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-851-goods_image-4ac1a305.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-851-goods_image-4ac1a305.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/95eda2b5f897bd280d1d17b240956b5f.jpg",
+      "hash": "8d15311039a7894ea73988581a38ec1509b222fdd8838b5968d9b5e38a477573"
+    },
+    {
+      "goods_id": 850,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-850-goods_image-55ae4771.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-850-goods_image-55ae4771.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251114/d28599aee0ba62e918a40e7f732bbd1a.jpg",
+      "hash": "3e63a0912c50f8b054d966f9a215a0922976c895bd087d682b5243f63702171f"
+    },
+    {
+      "goods_id": 849,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-849-goods_image-d903d433.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-849-goods_image-d903d433.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/6ca9c147ea3ef4c35ccaf1b20d21f058.jpg",
+      "hash": "be483d38793941becb864d4a4a7b292a8fe24c08720063d66dd14cc0db573e0e"
+    },
+    {
+      "goods_id": 848,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-848-goods_image-7e18904a.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-848-goods_image-7e18904a.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/984126ef4d7a6127dfb42a9a226e1b61.jpg",
+      "hash": "8e1ff2c564ab2fbcd7ccf13854352ead693cce74ebcab448ca332b9e776b0f01"
+    },
+    {
+      "goods_id": 846,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-846-goods_image-6325e79a.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-846-goods_image-6325e79a.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/7212ab8bf0f33e74a702770646603cf1.jpg",
+      "hash": "d96dcb25da234c25f32d3ecb6977774e4881fdb7bce19b85e570bdcb5a3c946b"
+    },
+    {
+      "goods_id": 844,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-844-goods_image-1f430bc0.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-844-goods_image-1f430bc0.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260419/eb29acb9d8e15bd60c52645271d437b0.jpg",
+      "hash": "eb24363375d60928901f3d946a33589e5e7dfd3f37b9ec9bdfd98426934a3a3a"
+    },
+    {
+      "goods_id": 840,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-840-goods_image-36d0a696.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-840-goods_image-36d0a696.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/f188770204b91cb84b4b3a998c3df8a7.jpg",
+      "hash": "b70d836bf5bb0260fe25d6ea5e54f9c2200d0e3ac1b51c7a7825c5973b160858"
+    },
+    {
+      "goods_id": 837,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-837-goods_image-34223b28.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-837-goods_image-34223b28.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/96eb26dbab74745854ce5e3f38ec0b74.jpg",
+      "hash": "c304e2a60e4a812d289db847b9eb8c0aadc7923177e6a1474c211ac6dcacf5bd"
+    },
+    {
+      "goods_id": 836,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-836-goods_image-b485d0f6.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-836-goods_image-b485d0f6.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/f592263ffab93044e4e420dfd1c51fca.jpg",
+      "hash": "350fb41b200967f1514e6df8ad4e66340dab81e3dfd2bf5f791f9328be8f8cbe"
+    },
+    {
+      "goods_id": 835,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-835-goods_image-72410082.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-835-goods_image-72410082.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20260412/81cefef8f9b381cb615a6025ab014e0c.jpg",
+      "hash": "6aeccf120f2018757f2b41d639423609d69a4b828d5a28a1bd1b565a586c9a97"
+    },
+    {
+      "goods_id": 834,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-834-goods_image-56322c93.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-834-goods_image-56322c93.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251112/69e24ea2adf16fc54f8c7c9369353426.jpg",
+      "hash": "ac69db241749bd35494be3edb685004a4f919c613caec7c7f06c1fdafa74a987"
+    },
+    {
+      "goods_id": 833,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-833-goods_image-3ad82408.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-833-goods_image-3ad82408.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251112/78c05f89bc55db285cf6837bc1bcae31.jpg",
+      "hash": "65ec60f83a877530b500c94380f09bb4774358ad766cc1b88975c43c7e197968"
+    },
+    {
+      "goods_id": 832,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-832-goods_image-8241d0c3.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-832-goods_image-8241d0c3.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251112/339cb4e622588c5fb955244df2dd0a0d.jpg",
+      "hash": "036ac3a2e4d6d5efaf9e4c91e34dacfec9dc5316a0e45246e47633238e6f812d"
+    },
+    {
+      "goods_id": 831,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-831-goods_image-51d54bcb.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-831-goods_image-51d54bcb.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251112/3d95bbe2c8f1da4280d45e9100862d76.jpg",
+      "hash": "2181a9141a31787fc5a9e5e3f0ef4cada5fb0c5ad0f84b6b0251ae0c2aefbcd9"
+    },
+    {
+      "goods_id": 830,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-830-goods_image-e2684921.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-830-goods_image-e2684921.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/5ab2dcdd8e443afde72ff7922ee6dbb7.jpg",
+      "hash": "e94425480055e2d1eb25210408b0cb2d997465dfe5e6e8c3c154a452a221633c"
+    },
+    {
+      "goods_id": 827,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-827-goods_image-7b9e69cb.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-827-goods_image-7b9e69cb.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/55ae0b69ec7efc10bf7a19c48ad5b14f.jpg",
+      "hash": "a2379356f7dc07ce7b4830c71baf1b633733ddddd6ff2620ff47499d34f1900f"
+    },
+    {
+      "goods_id": 826,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-826-goods_image-f5134c9b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-826-goods_image-f5134c9b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/bc18f4df58b2b323a11d827bc76687b8.jpg",
+      "hash": "234981eb6daa8ca01b66a79f526277fc75bee3c628447e3254eb59f483230011"
+    },
+    {
+      "goods_id": 798,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-798-goods_image-5bbdde5c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-798-goods_image-5bbdde5c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/c94ef9f34bfa681b3a2c9ea37deba6dc.jpg",
+      "hash": "36030453b5bb4deae6eb7b4e37f91ee0af033d5125603a6345d06cf811ba97bb"
+    },
+    {
+      "goods_id": 797,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-797-goods_image-0e1a766c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-797-goods_image-0e1a766c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/d7265ff8880ffdc6fec89dbce2c3fb5a.jpg",
+      "hash": "64dbc6b2d13474fe2804018e90915ee87dc1eaebc9e1a65d6bd73303f02b9ca3"
+    },
+    {
+      "goods_id": 795,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-795-goods_image-29390b29.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-795-goods_image-29390b29.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/a32f6df0cbe1c65fa6d7a33d0c5492bd.jpg",
+      "hash": "9b5afd077ce01b613ee767f62abb9eda9d3d357d71f2009be8d1020206935ea8"
+    },
+    {
+      "goods_id": 794,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-794-goods_image-c8bdede9.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-794-goods_image-c8bdede9.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/cd02dc54ae788b8e9f3caf6b7b00a5ba.jpg",
+      "hash": "74d2501232ff9bcf3533f39058b875e755b5d3695a1f7e7d85434cd7c910b299"
+    },
+    {
+      "goods_id": 793,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-793-goods_image-6810c16e.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-793-goods_image-6810c16e.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/8dcebb215a858292ea792b80b035e65c.jpg",
+      "hash": "d28bacdbd6c8af0906f97894eb4dd5481b8b295c57e1f6c45ce6669ddaf3b5ab"
+    },
+    {
+      "goods_id": 792,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-792-goods_image-4b829c8b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-792-goods_image-4b829c8b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/d0cb381b2e2d51f34bde68c45f4326d9.jpg",
+      "hash": "640dd5e9b79c22800b92c367a0c6375547800571f305857a8b9820d88facd517"
+    },
+    {
+      "goods_id": 789,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-789-goods_image-10c3f23a.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-789-goods_image-10c3f23a.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/e4a569072b0663fba3a9126973f74bc5.jpg",
+      "hash": "8411bfd2b994a6ada68e07bbe3f619631f67c8f6f3304ca33c5fbf3e6ba55a30"
+    },
+    {
+      "goods_id": 788,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-788-goods_image-41b2f8f0.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-788-goods_image-41b2f8f0.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/6f74369639e75fdb59df2bb25e2dcadd.jpg",
+      "hash": "7609ff9c449d68b720d20f8083d713c8fabb7d437939e853cd2ce480400a9552"
+    },
+    {
+      "goods_id": 783,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-783-goods_image-ef438669.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-783-goods_image-ef438669.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/c088b4b80f05877aebcd1d801c5f6a28.jpg",
+      "hash": "eda650d659cab8e20589d745ce06bd0caa16063ed56e235f611e6b6080c4ef1f"
+    },
+    {
+      "goods_id": 782,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-782-goods_image-f4c2dbf9.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-782-goods_image-f4c2dbf9.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/0992a4d7af4af2cef2dd216dcd57b96c.jpg",
+      "hash": "81e546e9e653e919faf4856f7475003c330581300767d674e71f58bd8184616f"
+    },
+    {
+      "goods_id": 781,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-781-goods_image-79b0c6b4.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-781-goods_image-79b0c6b4.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/a5cea3890122a6990d586434e4ad6e3c.jpg",
+      "hash": "6730f22be794ff25f2750f9aab04919e047419019ad42e2ae78e81fa410ea6ec"
+    },
+    {
+      "goods_id": 779,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-779-goods_image-bd27769d.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-779-goods_image-bd27769d.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/cb3a4bd575ed650698b0eef518a25b04.jpg",
+      "hash": "95f099f6af6fa7b4b282f4d18d5704adce6d3d4585aae1a54ab23512d73454a3"
+    },
+    {
+      "goods_id": 769,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-769-goods_image-7f54dd06.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-769-goods_image-7f54dd06.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/176018609a638aafdc4f9f36390724f2.jpg",
+      "hash": "dad5c6846dbe660b676d56d1048267c6d46ab32b9845f79a02c212cb51b63b37"
+    },
+    {
+      "goods_id": 768,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-768-goods_image-dc5bc2c7.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-768-goods_image-dc5bc2c7.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/c1d2460859d8f78ac4a066e5498a9684.jpg",
+      "hash": "dc1dd8acf706c513b0995fda80838c6ca1ff3c4b788a65ee89b8f6270fbb8d29"
+    },
+    {
+      "goods_id": 767,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-767-goods_image-d92e377c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-767-goods_image-d92e377c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/77b275aafb23ae3ea1f9fb4fb1d5d172.jpg",
+      "hash": "6f9e4ffd0c87ab3e3024bd2a407ec76e402ded3a91af14b4f74962ef4fb7fee3"
+    },
+    {
+      "goods_id": 766,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-766-goods_image-d356d6bd.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-766-goods_image-d356d6bd.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251114/6838a778bedb665b45a3aa34725f797c.jpg",
+      "hash": "90695c9395bf6510dd1ad9342bc502ac7026d40fd0bd0da3142d0d1a422c3c9a"
+    },
+    {
+      "goods_id": 744,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-744-goods_image-5a715e63.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-744-goods_image-5a715e63.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/c32054f92a1f605ed5675079f14b61c7.jpg",
+      "hash": "8e615d2fa850634613eafcbe86cb3ea7eb40b7c72ba603807127798685adc235"
+    },
+    {
+      "goods_id": 743,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-743-goods_image-a0e8b96b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-743-goods_image-a0e8b96b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/3e23ffa55f5ca8b540843f41531b4094.jpg",
+      "hash": "009a815d3fe93e1d90369c4e08733923fa213b835f4315311dc246af7bf7df78"
+    },
+    {
+      "goods_id": 742,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-742-goods_image-37d6b99e.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-742-goods_image-37d6b99e.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/2c8bbad76bac69698a6931f79085b610.jpg",
+      "hash": "4a90b0d8b53045535292663f6fe635ab934ae4f18ed0e72fd94683e022b22bfc"
+    },
+    {
+      "goods_id": 741,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-741-goods_image-a9a14126.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-741-goods_image-a9a14126.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/ec06f1db4149d7145fbb56421ae45451.jpg",
+      "hash": "d65fd6342bd9e8b406ef28fea1725fdafcc2d4f302218e739a32206211cc93a9"
+    },
+    {
+      "goods_id": 740,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-740-goods_image-0adeb6db.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-740-goods_image-0adeb6db.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/61c6ea5f1e3e9c5b04c49aab1db3868a.jpg",
+      "hash": "519294a1c9de89f0d604009121dd38b189838d7e9de827db994c0e8c92fd9a6d"
+    },
+    {
+      "goods_id": 728,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-728-goods_image-68a8f278.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-728-goods_image-68a8f278.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/77d1dbadb5d49a88609398547be3c025.jpg",
+      "hash": "b958188fd31a269f16e9162d53dc694a33c7824ba2337cc63e8e98ae8471cea1"
+    },
+    {
+      "goods_id": 727,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-727-goods_image-0443030a.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-727-goods_image-0443030a.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/0666eb80955365d71300ea0b6db4f72c.jpg",
+      "hash": "56ceb19301f0ab10d94050b22394f1d2d0fa19ed502af17eac47822a3960e1fd"
+    },
+    {
+      "goods_id": 717,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-717-goods_image-2bb79881.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-717-goods_image-2bb79881.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/ad356b3d732d2a155aa8e0b0f3e080f5.jpg",
+      "hash": "ce53d4421f341ab4f336134a35a78fc6569f48c87b655e4ddd46b176056ca34a"
+    },
+    {
+      "goods_id": 716,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-716-goods_image-5439ea37.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-716-goods_image-5439ea37.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/60dd972ab826ce0edabd574c93be65fd.jpg",
+      "hash": "3077e6f2b9570c8713f13609794494a6657f5bb4c7668fa8f03ab19402f93af2"
+    },
+    {
+      "goods_id": 715,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-715-goods_image-68485edf.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-715-goods_image-68485edf.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/0ab7c0ece897e82aa1c94c07057cc285.jpg",
+      "hash": "0032ceed82d009fd862c5dd379b2896ca3aa1e19a52655f120908fb5cdaa79d9"
+    },
+    {
+      "goods_id": 714,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-714-goods_image-7efbb4bb.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-714-goods_image-7efbb4bb.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/d6f0a0c89df5b93b3c39ee42aa8b89c2.jpg",
+      "hash": "c31cb30400b09651f7edd31666aaa792e7d08598024ef6671a4ab49eb924fb3f"
+    },
+    {
+      "goods_id": 713,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-713-goods_image-8f829f82.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-713-goods_image-8f829f82.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/ea1df6e89409e87d4c01bfc7b19ba2cb.jpg",
+      "hash": "4abc3f929c6823b52d50d7089465c8b1018cda3550b4097d76a8d04df5e3dac9"
+    },
+    {
+      "goods_id": 712,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-712-goods_image-ef1ea68d.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-712-goods_image-ef1ea68d.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/f7f09c3f067bfaa3a2b4305730a3fdbc.jpg",
+      "hash": "893ba6cf69a1d4a3c26b2d647b916cd079a1e1625bbc2d78d3d5eeb63c0d3b94"
+    },
+    {
+      "goods_id": 711,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-711-goods_image-35399fec.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-711-goods_image-35399fec.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/e5116c76647ca942c0819f5b31d77865.jpg",
+      "hash": "34c62e713c70f59873e0cdc229500d793154b3e5879b3bf54469ed2320ea40fa"
+    },
+    {
+      "goods_id": 710,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-710-goods_image-a93f58d1.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-710-goods_image-a93f58d1.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/76fdfbce1e7bd885d5939ecf309f2038.jpg",
+      "hash": "ef59051b4408642a9764b00a2d5a032123ec1df4e9f048073681d09a01c861c9"
+    },
+    {
+      "goods_id": 701,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-701-goods_image-b9272b51.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-701-goods_image-b9272b51.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251112/965aeb9184b17c74a537cd29a48e74fe.jpg",
+      "hash": "a63ac5d94acb486735f28c398cf150cf3bf5fedfc49118a3c4c3c97f14715d3e"
+    },
+    {
+      "goods_id": 700,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-700-goods_image-28d93183.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-700-goods_image-28d93183.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/a00aa984b2e6eb5df5faa06fa8922f46.jpg",
+      "hash": "51c0a1b2494fd0ccccee85e2f010d9eebdd4ccaa52f0de1850aefea7d0f1aa4e"
+    },
+    {
+      "goods_id": 689,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-689-goods_image-a7ec9675.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-689-goods_image-a7ec9675.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/79545e5670d49fe984d0bbf07905a100.jpg",
+      "hash": "939f9c34bc1fb6fc6095e8bbf805152ce5e7f4d62600d79d778de1b7ea799455"
+    },
+    {
+      "goods_id": 688,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-688-goods_image-3ff0a898.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-688-goods_image-3ff0a898.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/56a650a83063743b6374cabe3938ae85.jpg",
+      "hash": "e66f361987333dc163ecd15ee35177b48a6bc4df4553a88d0d5fd4589a877f28"
+    },
+    {
+      "goods_id": 687,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-687-goods_image-436059ee.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-687-goods_image-436059ee.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/55d369db0de7c9f77d547da65e8118d2.jpg",
+      "hash": "ade4e92f5ed5641016da797ccb44b0b59ebe6793a54101e34bf9ba0043fc3aa5"
+    },
+    {
+      "goods_id": 686,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-686-goods_image-42981a4d.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-686-goods_image-42981a4d.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/67e391c475ee461dd1e06ce12c982389.jpg",
+      "hash": "ae94774e1e3e96c5949143ba2ea41bec8f6772b5ad7580a643c32b0adaceed9f"
+    },
+    {
+      "goods_id": 685,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-685-goods_image-ab06cb51.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-685-goods_image-ab06cb51.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/8c1702a315e95c81a2c5f64c838f7ad6.jpg",
+      "hash": "4c19b98352d26cab848338047fc5c998b3efd7e40e511bbd00eb07799d2bcd84"
+    },
+    {
+      "goods_id": 683,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-683-goods_image-9dab7875.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-683-goods_image-9dab7875.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/7692e6f07f3a509c4b4c406883af904b.jpg",
+      "hash": "4a99375c49f57dce4e8463f9699a8ac2dbe3964a6693984509de77b73e37e6b0"
+    },
+    {
+      "goods_id": 682,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-682-goods_image-91ba154c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-682-goods_image-91ba154c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/c0663d4cf2e86a1a8b2ba480727f8060.jpg",
+      "hash": "9396737ab6b6c8668af0346db9b689419c4a31bf4b7ab8eacf084ecac4a909b3"
+    },
+    {
+      "goods_id": 592,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-592-goods_image-ba724735.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-592-goods_image-ba724735.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/6eee4bcafa5689790c4e24bc15299077.jpg",
+      "hash": "a2d76060bea08d57031095f5e27b73cafe5312080c53732f341869c37940855c"
+    },
+    {
+      "goods_id": 591,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-591-goods_image-d4115dd8.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-591-goods_image-d4115dd8.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/48203b2bf5d42d95e13c7b4a63de821a.jpg",
+      "hash": "f0e6f8109fd46dcab68b2ebe7914fa52213346ec5658b3dfabc00ec7d6e4d179"
+    },
+    {
+      "goods_id": 589,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-589-goods_image-9db9b1d9.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-589-goods_image-9db9b1d9.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/7acd3df055bdcd9efcf32bde64b22010.jpg",
+      "hash": "bd51b1dd1a040a6b2c6c113297c0abc8ab8834cb0fdf1b7e414dac663064e246"
+    },
+    {
+      "goods_id": 588,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-588-goods_image-06ea3799.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-588-goods_image-06ea3799.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/dac3b519eaec228ce7abc11ce34892c2.jpg",
+      "hash": "64dbb39b95d507a67f64a7390350c77edc56c6a96fc561047f8f1cc714dbf4f8"
+    },
+    {
+      "goods_id": 587,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-587-goods_image-3d732dbc.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-587-goods_image-3d732dbc.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/58783e6ce33a96e7f565dc4488416695.jpg",
+      "hash": "771179a867fe5c2cdef02997d6c1c8b8e34e59fd0ccacaa8680b43599fd52d54"
+    },
+    {
+      "goods_id": 586,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-586-goods_image-7c45e5be.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-586-goods_image-7c45e5be.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/69be504168ee4489274b1195014dc716.jpg",
+      "hash": "56bf636c2528a9357662c91788134d64e702d47344fa0aeb8968de4c3a0cf23e"
+    },
+    {
+      "goods_id": 585,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-585-goods_image-6b403aad.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-585-goods_image-6b403aad.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/01aeed6fbbaa56588548d83ee1e7a860.jpg",
+      "hash": "1e02cf0e71015c75b12ae4f6efce3579c58dde22641093949b046261baf61a88"
+    },
+    {
+      "goods_id": 584,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-584-goods_image-f2b8ca7b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-584-goods_image-f2b8ca7b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/a2a47525da9b7555db601f6aa60f8cb3.jpg",
+      "hash": "cae68ce287bf14c3582292c2f71f494ce5a038de03e3cb903623a618d897c7bf"
+    },
+    {
+      "goods_id": 583,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-583-goods_image-cfa7fa5c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-583-goods_image-cfa7fa5c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/ac39de974632c2529d4f6b9195ae29b8.jpg",
+      "hash": "e52f525c868341c96045b267b24b184a06264d9c7cc99eae7681636fdacd4ace"
+    },
+    {
+      "goods_id": 579,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-579-goods_image-408cdf1f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-579-goods_image-408cdf1f.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/76321fb93431b43ef087beded6476b56.jpg",
+      "hash": "e4ad1ece8738bfd770d8913210314de697863353385259668981a73831ea7676"
+    },
+    {
+      "goods_id": 578,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-578-goods_image-6c5e55e3.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-578-goods_image-6c5e55e3.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/f4ca689431c10964ff5f2f8221906f19.jpg",
+      "hash": "63d5d777f7861397e47d22ee5eb4e996ddab81200108e6c554d76984eed5bfe1"
+    },
+    {
+      "goods_id": 577,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-577-goods_image-2e0c7c2c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-577-goods_image-2e0c7c2c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/80df44d7adcf3236dfe38bbc08b41803.jpg",
+      "hash": "01e8853316190c8c8ed90c80f3de3edfa025c261c193d9d01d999268c1376d8b"
+    },
+    {
+      "goods_id": 576,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-576-goods_image-e1967a2c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-576-goods_image-e1967a2c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/5cb9012f3f4b91933dcac422814e2a95.jpg",
+      "hash": "a2e9fedfb869b503cde2c41ab576e3ac803d3caf05b739fbacb47e5666f1043f"
+    },
+    {
+      "goods_id": 574,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-574-goods_image-90114a82.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-574-goods_image-90114a82.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/848dbc787a1435b41d9f9e7d4faa6e19.jpg",
+      "hash": "eb14bd31b8c4f27afc47fb156b321a963011f9a3b4824dd53c613318f1c4a17c"
+    },
+    {
+      "goods_id": 572,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-572-goods_image-ea1bbc93.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-572-goods_image-ea1bbc93.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/a7773a5f829cc0a9ee35b9185cad6ee6.jpg",
+      "hash": "d07ee67d8180081b6515a633029e93f660a88ee6e17f820a8ca2926842cca89b"
+    },
+    {
+      "goods_id": 571,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-571-goods_image-02e56a92.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-571-goods_image-02e56a92.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/62de7ab2fbb2db830094fe1a19bd0377.jpg",
+      "hash": "0220e27daeed1b90ad7060dff294c7677621b0f1672b5ec0a3e09fae44689613"
+    },
+    {
+      "goods_id": 570,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-570-goods_image-f7e1d36c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-570-goods_image-f7e1d36c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/87ff3d36ffa48e383d55df37def27e42.jpg",
+      "hash": "154c01c763dff2dbbbff14df6036a1cfbf17c89922260cd7ae4ef6be55b00570"
+    },
+    {
+      "goods_id": 569,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-569-goods_image-39aa653f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-569-goods_image-39aa653f.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/ed87bffe84f53965ce398870a67a07bc.jpg",
+      "hash": "79a8ecb9a3099076494819ab8366e60561b299be67a3a3144beaffd5e1e33ecb"
+    },
+    {
+      "goods_id": 568,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-568-goods_image-a1742ad3.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-568-goods_image-a1742ad3.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/e832b15212b47460bf0769ec47b25500.jpg",
+      "hash": "d7c9c5c97ddac3d95273318d8665a9144ec769dd71514593a5e30a16c1fa88be"
+    },
+    {
+      "goods_id": 567,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-567-goods_image-8d55e28c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-567-goods_image-8d55e28c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/3aa9a5e60f5ac1970b9b2877fc335be8.jpg",
+      "hash": "aa034947cedeb923f9d84a320d982ed3b3fb69ed767db89083394d18d0b58fdc"
+    },
+    {
+      "goods_id": 566,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-566-goods_image-026d7669.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-566-goods_image-026d7669.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/f858b474b36a3215196e4352ed0783e9.jpg",
+      "hash": "48228238f385503adaa07d39106c1635222526254a7f6569156bec0252cc0bd7"
+    },
+    {
+      "goods_id": 565,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-565-goods_image-a179b529.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-565-goods_image-a179b529.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/03251a00ad537a7f2f5796cef49a53c6.jpg",
+      "hash": "f0a96a7a4cc25ee78a5a2341d03721dfbba924bc6fac521595a681cc0a5caa7f"
+    },
+    {
+      "goods_id": 564,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-564-goods_image-ee89b5db.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-564-goods_image-ee89b5db.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/df82c917b961287ec6e3b155dec5cec0.jpg",
+      "hash": "9986d5739392a3d6b6e1e10b96eebe8b5305f03f4fa6d2a559d3145a35e7530d"
+    },
+    {
+      "goods_id": 563,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-563-goods_image-b158c15f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-563-goods_image-b158c15f.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/a7d88367bcbdd791a4648fc76518d4ab.jpg",
+      "hash": "ea32eccef17244da9f18f1d94b23aefddb03fc7c9f6c4c828e71a4cfd581430a"
+    },
+    {
+      "goods_id": 562,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-562-goods_image-591c28f3.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-562-goods_image-591c28f3.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/db49a053c761e2d9b43319ae345cd770.jpg",
+      "hash": "edcf6238962584c4c2326cd1ebc34de81c17cca01f77a2dbd7015cd04f9fcb4e"
+    },
+    {
+      "goods_id": 561,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-561-goods_image-8cc5f61d.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-561-goods_image-8cc5f61d.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/aaa7382d4c30cb46fff887acaed6ce98.jpg",
+      "hash": "320460047a70dcfdcb4697af72122b5f39b05436302083cee7a21992c50c291a"
+    },
+    {
+      "goods_id": 560,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-560-goods_image-669921fc.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-560-goods_image-669921fc.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/6ffbcee43263ed418010e1dd90785c5e.jpg",
+      "hash": "9b8a9a8ba1392e47d23d99d060e59e7855e98c06062821c7cc269ec36ed17e22"
+    },
+    {
+      "goods_id": 559,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-559-goods_image-89937c72.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-559-goods_image-89937c72.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/222ecee554fb102e7883165198d02a02.jpg",
+      "hash": "ddc29a701037d18bc601e330b8eedc2ce3ada45b56a9818a203ea7c578d05b35"
+    },
+    {
+      "goods_id": 557,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-557-goods_image-a8b00ba5.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-557-goods_image-a8b00ba5.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/c6b60575a737999cdad6e8d11e653e3f.jpg",
+      "hash": "ee6150829a81d5bf5330fa3c13653760c5d58e42b92bc596f525ab0ca0202e46"
+    },
+    {
+      "goods_id": 556,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-556-goods_image-f4fd8228.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-556-goods_image-f4fd8228.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/021a624d113f66a0a562420e78379fbb.jpg",
+      "hash": "f8f58367e3a538c3f4b8af38ae1d24c46cee7ab718eb6347a9d39632cd40c3ae"
+    },
+    {
+      "goods_id": 548,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-548-goods_image-ca5f4c88.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-548-goods_image-ca5f4c88.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/31bbafdb607ceab7158ab3fd251a855f.jpg",
+      "hash": "8862a95d297b8e1e3f1d51e9fbaa8bc4c38636d9dcc05f3f849599dddaba56b0"
+    },
+    {
+      "goods_id": 545,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-545-goods_image-13df6ff0.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-545-goods_image-13df6ff0.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/f7d555329abfe86234a9af9d7276cd97.jpg",
+      "hash": "0415d9c8d29e44ca42db7f7b6d719dcffa47408fd12e421b1246163b29a76b04"
+    },
+    {
+      "goods_id": 544,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-544-goods_image-89d1393a.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-544-goods_image-89d1393a.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/57b85a58f7e56b813bff0d27d8358857.jpg",
+      "hash": "a25e11b5e294ee0cc4821c4a6289fbe46bc25e9b0d5ea5bcb3c283cebce6ad36"
+    },
+    {
+      "goods_id": 543,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-543-goods_image-1a59e019.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-543-goods_image-1a59e019.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/ac49bc7d36e8a6d46d0b68f6c85e6390.jpg",
+      "hash": "55587aef76cc63ad3ff217cdc3a85512ad661a2209625adadad720f867deac9f"
+    },
+    {
+      "goods_id": 542,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-542-goods_image-db296e7a.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-542-goods_image-db296e7a.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/ac1e0070a49da31d6bb19322a7fa866b.jpg",
+      "hash": "4321d674c58bd5fc531727a0b4103ecfcbe6f1483cb1940adf4b2c3ff2db1ab6"
+    },
+    {
+      "goods_id": 541,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-541-goods_image-e2796574.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-541-goods_image-e2796574.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/dcf5d91263cb3fa88f1b3a8f13cdd10f.jpg",
+      "hash": "92a5ec1dd5f5df5f1b922cd3dec85e2b98850336fde12ad3b7f9b9b1796ffc13"
+    },
+    {
+      "goods_id": 501,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-501-goods_image-9e97ae69.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-501-goods_image-9e97ae69.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251113/f45911674d28c29a6695f2502c2e0e21.jpg",
+      "hash": "2a82b7acb2e82ef3ea94e27ecd26ffc3ca9f88150502ed50729084648805231d"
+    },
+    {
+      "goods_id": 500,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-500-goods_image-9bf6cd6b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-500-goods_image-9bf6cd6b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/6ddd91dda0ee5e3fdc66f90f42cf2fd6.jpg",
+      "hash": "ddb2e00b99ff58a54355e3656e9273197f9bb68708769ea9638bddcc5fd8dd12"
+    },
+    {
+      "goods_id": 496,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-496-goods_image-3e8290f5.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-496-goods_image-3e8290f5.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/3a4765d503e58d7fe1666d5d0cdcaf34.jpg",
+      "hash": "42b433bc6aa8ca54a9ccfa9883b6b1c279a6791d029fcc9edf3ae59fc40a4a85"
+    },
+    {
+      "goods_id": 494,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-494-goods_image-fdef23b3.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-494-goods_image-fdef23b3.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/9e3fe360e32a40e8a556f7c3bf1753da.jpg",
+      "hash": "3972099a2d1fe2cb869f9beadf56d5a4df5cf09be22e49959f5a6625ac01958c"
+    },
+    {
+      "goods_id": 489,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-489-goods_image-b019ee2b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-489-goods_image-b019ee2b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/e614afa7681fb7ddfa629bda27272349.jpg",
+      "hash": "67b8cd6bd7796d97e7df2671f016e25e943fab7e6b0d71d705560878de90159d"
+    },
+    {
+      "goods_id": 478,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-478-goods_image-0eb3ee75.png",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-478-goods_image-0eb3ee75.png",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/7d2f79a8bacb942468700b5ddd42c299.png",
+      "hash": "a58f1b554a513c50bcf139637212e321bd63eba4e1f54941e27152aef3c143bf"
+    },
+    {
+      "goods_id": 469,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-469-goods_image-98f8b9c2.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-469-goods_image-98f8b9c2.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/84fc3d9dfb220f3a14ff28e2f30589cf.jpg",
+      "hash": "0de27c29444d5a4e205cdbdc45c74aad79ec38f40f4291fab43905a7ea30a64c"
+    },
+    {
+      "goods_id": 459,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-459-goods_image-4dd1f47b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-459-goods_image-4dd1f47b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/f7667c7454a2756c36b896c7c2ae912e.jpg",
+      "hash": "afe7d92c71879dc9cb47b18b225c6ee53790a57b18f0ed629fe5c314fed9a04e"
+    },
+    {
+      "goods_id": 458,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-458-goods_image-4b42078b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-458-goods_image-4b42078b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/efcbc10e9579df4869b413f492fbe117.jpg",
+      "hash": "e63c5909c3eca9168c0307960049d0adf1bc17f42a07a62de2b669645e50a4a1"
+    },
+    {
+      "goods_id": 457,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-457-goods_image-93379f69.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-457-goods_image-93379f69.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/2458a725e9b040d75a2223babfa2e89a.jpg",
+      "hash": "0327122d99b69aab472284130248c8194b567ef2473c0a7e673df058e0122575"
+    },
+    {
+      "goods_id": 455,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-455-goods_image-4456e142.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-455-goods_image-4456e142.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/c14a9628e8c52aadb54f18ded19bb97a.jpg",
+      "hash": "ec6a6626d92172955855f62e6c2a97b715b5f86317c028854983d1ea6bf20612"
+    },
+    {
+      "goods_id": 453,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-453-goods_image-1fbae919.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-453-goods_image-1fbae919.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/8aab7d45d7461cf2bc27069037882036.jpg",
+      "hash": "80c5f7640ba379342bf3283750c3644f53f6dbec3ebf94c4423f11c186853c28"
+    },
+    {
+      "goods_id": 448,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-448-goods_image-8042405f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-448-goods_image-8042405f.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/8ddbaf8cebe644317b8d74c808d56a85.jpg",
+      "hash": "44b2e98cfbd98e10a5e58231b637db9d1961db8f3bf606f62215b5f3b1fe5fa6"
+    },
+    {
+      "goods_id": 426,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-426-goods_image-9ac044cb.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-426-goods_image-9ac044cb.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/a41d622dba3c1f996f5a71004ff7fe64.jpg",
+      "hash": "a557bc5300cc2e0ab35f57c8e0f4b3a2ebbfc4abed282f036907d63cf8bcff6f"
+    },
+    {
+      "goods_id": 424,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-424-goods_image-b69e0d75.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-424-goods_image-b69e0d75.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/c256fef73c759f2017a48c0bda82e380.jpg",
+      "hash": "eb0412ef13c1a869cab59144ab1cfe21246ee57424df0b5b298f92b11575265b"
+    },
+    {
+      "goods_id": 418,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-418-goods_image-32166a30.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-418-goods_image-32166a30.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/7999f6d3a3d11a0f6ca4ef2102d692cc.jpg",
+      "hash": "b84059f10b4f48428973053ad26d0b96ad19b16b27df332803feac3d136b1827"
+    },
+    {
+      "goods_id": 414,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-414-goods_image-b4597bba.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-414-goods_image-b4597bba.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/936498c66f14dd705125f974aeebafab.jpg",
+      "hash": "4c6e817a4827de0783901d120d1b2a17b7ad52150ca65da5eb5a969d15c5a3fc"
+    },
+    {
+      "goods_id": 409,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-409-goods_image-0b1f4c48.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-409-goods_image-0b1f4c48.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/e9f5c16c2087b00c2f7c52641859e5d0.jpg",
+      "hash": "338a2aa3368edca0271fb1b11580e1fd83dbd2021409208f564178a888a85885"
+    },
+    {
+      "goods_id": 408,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-408-goods_image-5d799c60.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-408-goods_image-5d799c60.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/6f8ed971bf92102631652204245750c3.jpg",
+      "hash": "e10e70efce13f06e2bc47d8e63fabe58cc873c864d12ea9af22d73f136bb721d"
+    },
+    {
+      "goods_id": 407,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-407-goods_image-6adfb90e.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-407-goods_image-6adfb90e.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/95387568eb0d3d6d67ec9d417eaefded.jpg",
+      "hash": "858d588194bd5cc597a993615ce45100fd785d84ed1d677a7ec4d24845c9dee8"
+    },
+    {
+      "goods_id": 402,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-402-goods_image-3a06b4c2.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-402-goods_image-3a06b4c2.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/dee8e9762b26acb5d4bd3a11ee991959.jpg",
+      "hash": "220304189a5d9ded1ce394d199842a43473e0ffdc6f2249a4440e359c8f14eeb"
+    },
+    {
+      "goods_id": 398,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-398-goods_image-71dffdc4.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-398-goods_image-71dffdc4.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/da2f1648a00187f664e058b1b42a9c5e.jpg",
+      "hash": "f23125922a55649872736687cbd7822fe37ed61bdf86e6e4ac7890b5440036a0"
+    },
+    {
+      "goods_id": 379,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-379-goods_image-2fa15a81.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-379-goods_image-2fa15a81.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251112/ab5f90ab8cd411842a5d967d8c8becd6.jpg",
+      "hash": "8d46274e1e305121a9dd512f19dfa2e901942275fb1f9299d28fa2f5f180f656"
+    },
+    {
+      "goods_id": 359,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-359-goods_image-e6631623.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-359-goods_image-e6631623.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/8494b3bdc8d0c5e87bf1b92ee98b3153.jpg",
+      "hash": "10eb5a6ff02b99d9bfca4a46b68b13194801ffb159c9bd90ec2abe6c7b1181cd"
+    },
+    {
+      "goods_id": 357,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-357-goods_image-33a60948.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-357-goods_image-33a60948.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/df3d907acdad5e7525347a63dce47a93.jpg",
+      "hash": "3e48e184a6aaaf49517a4c4b13715acafcc29250b470396b9f86564ad49b78fb"
+    },
+    {
+      "goods_id": 356,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-356-goods_image-43fabe7b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-356-goods_image-43fabe7b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/a870e6f236939af6cfa31685ed2be208.jpg",
+      "hash": "d1fa39fa26a291d1d561c3b743825cfcb6531c80b52f7ad8b349fc72715a29a6"
+    },
+    {
+      "goods_id": 355,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-355-goods_image-0145aa13.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-355-goods_image-0145aa13.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/4eadb4e4b94757f28676b961ca279274.jpg",
+      "hash": "e77debb6b8ba778ddbb70404f772ccb4fcdcfe62fe4a9bee797861fc84322643"
+    },
+    {
+      "goods_id": 354,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-354-goods_image-53ca3a46.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-354-goods_image-53ca3a46.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/101990d8f2e72bb75c6cb517798ab4b2.jpg",
+      "hash": "4b55e493b8c7fe06b301ea307f3686faf5a3b670d74ea3e01f00b19875b040e7"
+    },
+    {
+      "goods_id": 352,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-352-goods_image-42c3e52f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-352-goods_image-42c3e52f.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/640c4ce047b1e6127d24c66e46848e82.jpg",
+      "hash": "2bcb66c620939a3e3a92a1b75b04c39c6899a67f6f58ff3dcd5af7e525af8b13"
+    },
+    {
+      "goods_id": 350,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-350-goods_image-5156962f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-350-goods_image-5156962f.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/927257df972666c95b7f543cafba9604.jpg",
+      "hash": "fdfad08f9155f4e4cdcaef8a4e2f0eced41dc03a2ed276310269a4f0e4e32134"
+    },
+    {
+      "goods_id": 347,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-347-goods_image-7622a0c4.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-347-goods_image-7622a0c4.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/12569f8cbe222a009aa9e56ca64a451d.jpg",
+      "hash": "507a6ad7141b0c32765c7db4015d11b666f07355716670a1fefa0bdda44df5e2"
+    },
+    {
+      "goods_id": 346,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-346-goods_image-df044eee.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-346-goods_image-df044eee.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/a9d3ad2bfecbe35c4be9db57eaf6cbeb.jpg",
+      "hash": "0fdce18106136cbd94ad2fd838e488566d259eac04ea788562da773664579016"
+    },
+    {
+      "goods_id": 343,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-343-goods_image-a4257a59.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-343-goods_image-a4257a59.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/9edf75acaa89cc4bb77ced57988c5511.jpg",
+      "hash": "08cc3d29d426c8413614a4f7c98bc09ff3256be333e66a05fe2318c1ab598713"
+    },
+    {
+      "goods_id": 336,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-336-goods_image-518130df.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-336-goods_image-518130df.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/7c12b32120d7126286f74b1d094faa7e.jpg",
+      "hash": "ae12a98802bb29d2ffde861fc275f821b1b481dee897826c4658bd10a252c62e"
+    },
+    {
+      "goods_id": 335,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-335-goods_image-740fd98c.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-335-goods_image-740fd98c.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/fa85bf8fbc7d2bd87f9044278c2111e0.jpg",
+      "hash": "979d3ad803e1944e95a5bce34d8c13a773572cf6d65ff023aa8c25a1f39c0002"
+    },
+    {
+      "goods_id": 302,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-302-goods_image-9e9a675f.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-302-goods_image-9e9a675f.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/79599cd2431d792be0ce9c672c061d66.jpg",
+      "hash": "2caf7965c4b693495981cf3b79e703a3a7c2e918af14ea9ee2da2c20b1a3e28f"
+    },
+    {
+      "goods_id": 298,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-298-goods_image-afc01dd7.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-298-goods_image-afc01dd7.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/52b323895730ee1ec9fda9f45465a25e.jpg",
+      "hash": "bb3a57ef50026cf38c472504bbb691a722d30444a3f7976653a4f5715952ad3c"
+    },
+    {
+      "goods_id": 294,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-294-goods_image-68fd377b.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-294-goods_image-68fd377b.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/8e047a257d5133757b2da8efef51eab5.jpg",
+      "hash": "0913ab06a9bd3ca85054eddd52ab4f6371c53119b4482ff9749f0d33e33f14e1"
+    },
+    {
+      "goods_id": 293,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-293-goods_image-722cb9c8.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-293-goods_image-722cb9c8.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/a5c59dfb2bbcb6a245e69d8903379d75.jpg",
+      "hash": "a2111bff7b9b2f2229f47296b05dd007697b4382d9d95e3001ba1360daef6174"
+    },
+    {
+      "goods_id": 290,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-290-goods_image-0f1ac471.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-290-goods_image-0f1ac471.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/872731b34a453c229c9c783dab50ac06.jpg",
+      "hash": "f1d93c58d7c1779c8035ba086ad9bcc274773f06d9916a65a3a953568086abb0"
+    },
+    {
+      "goods_id": 289,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-289-goods_image-7abde8ac.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-289-goods_image-7abde8ac.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/2ac45c948688a14f96dbfd2421e3bc06.jpg",
+      "hash": "cf82d8e0f7c824e636d25cc0828aa47316cb470b9957519994b6b6467c276dc2"
+    },
+    {
+      "goods_id": 284,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-284-goods_image-dd5d2492.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-284-goods_image-dd5d2492.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251110/136c55f47e1096766ca109a0220d4b55.jpg",
+      "hash": "af397047ce4ca93fb6e4da8e428ea10f2e1f191dde7ebfea412f65580d181467"
+    },
+    {
+      "goods_id": 273,
+      "old_path": "E:\\逆向\\1\\assets\\runs\\2026-11-07T21-00-39\\downloads\\goods-273-goods_image-8d748234.jpg",
+      "new_path": "E:\\逆向\\1\\assets\\runs\\r5-e-batch-v2\\downloads\\goods-273-goods_image-8d748234.jpg",
+      "source_url": "https://huixinyunmh.oss-cn-beijing.aliyuncs.com/uploads/20251111/21deebce94460f7746a5d27d86831e08.jpg",
+      "hash": "e7747c69c6e55cf3f84323be55825f27ef684cabe0273ca84e5483538c3ed8e1"
+    }
+  ]
+}

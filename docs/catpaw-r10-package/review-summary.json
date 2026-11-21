@@ -1,0 +1,12 @@
+{
+  "overall": "FAIL",
+  "original_tasks": 49,
+  "submitted_self_test_pass": 28,
+  "submitted_todo": 17,
+  "confirmed_local_not_closed": 22,
+  "reopened_self_test_pass": 5,
+  "other_claimed_pass_needing_full_independent_confirmation": 23,
+  "external_groups": 3,
+  "independent_review_executed": 1,
+  "note": "22=17原TODO+5需重开父项；23是部分验证或证据待完整复核，不能直接签通过或说全部没有实现"
+}
