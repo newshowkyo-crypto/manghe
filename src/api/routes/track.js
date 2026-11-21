@@ -21,6 +21,8 @@ router.get('/s/:slug', (req, res) => {
     const db = getDB();
     const link = db.prepare('SELECT * FROM track_link WHERE slug = ?').get(req.params.slug);
     // 归因先行（点短链即记 click，paused 也记）
+    // slug 归因标识（J30 按链接报表）：campaign 未设时记 slug
+    if (!req.query.campaign && !req.query.utm_campaign) req.query.campaign = req.params.slug;
     const captured = captureLanding(db, req, 'short_link');
     setCookies(res, captured.row);
     if (!link || link.status !== 'active') {

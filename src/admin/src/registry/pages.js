@@ -35,6 +35,9 @@ export const PAGES = [
   { path: '/mx/ev_audit', name: 'MX EV 审计', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
   { path: '/mx/campaign_admin', name: 'MX 活动管理', module: 'MX Management', type: 'custom', component: 'mx/MxCampaignAdmin' },
   { path: '/mx/agency_admin', name: 'MX 裂变佣金', module: 'MX Management', type: 'custom', component: 'mx/MxAgencyAdmin' },
+  { path: '/mx/track_settings', name: 'MX 追踪配置', module: 'MX Management', type: 'custom', component: 'mx/TrackSettings' },
+  { path: '/mx/track_links', name: 'MX 推广链接', module: 'MX Management', type: 'custom', component: 'mx/TrackLinks' },
+  { path: '/mx/track_reports', name: 'MX 归因报表', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Dashboard', module: 'Dashboard', type: 'dashboard', component: 'Dashboard' },
 
