@@ -40,6 +40,9 @@ router.get('/channels', authMiddleware, (req, res) => {
   }
 });
 
+// 在途单上限（D07：pending ≥3 拒建新单，防垃圾单刷库；30min 过期 job 自动腾位）
+const MAX_PENDING_ORDERS = 3;
+
 // POST /api/pay/mx/deposit_quote — 创建充值单并返回通道支付参数
 router.post('/deposit_quote', authMiddleware, (req, res) => {
   try {
@@ -51,6 +54,10 @@ router.post('/deposit_quote', authMiddleware, (req, res) => {
     const amount = Number(amount_mx);
     if (!Number.isInteger(amount) || amount <= 0) {
       return res.json({ code: 400, msg: 'amount_mx 须为正整数（MXN 分）', data: null });
+    }
+    const pendingCount = db.prepare("SELECT count(*) c FROM mxpay_order WHERE member_id = ? AND status = 'pending'").get(req.user.id).c;
+    if (pendingCount >= MAX_PENDING_ORDERS) {
+      return res.json({ code: 429, msg: 'ERR_TOO_MANY_PENDING: espere a que sus órdenes en curso expiren', data: null });
     }
     const payId = newPayId();
     let voucher;
