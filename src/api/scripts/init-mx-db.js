@@ -46,6 +46,15 @@ function main() {
     ).run('admin', bcrypt.hashSync('admin123456', 10), 'MX超级管理员', 1);
     console.log('[init-mx-db] 已创建管理员 admin / admin123456');
   }
+  // 权限组（adminAuth 实时校验 auth_group.status；空库下必须存在启用组）
+  const grp = db.prepare('SELECT * FROM auth_group WHERE id = 1').get();
+  if (!grp) {
+    db.prepare("INSERT INTO auth_group (id, name, rules, status) VALUES (1, 'MX超级管理员', '[\"*\"]', 1)").run();
+    console.log('[init-mx-db] 已创建权限组 1（MX超级管理员，全权限）');
+  } else if (grp.status !== 1) {
+    db.prepare('UPDATE auth_group SET status = 1 WHERE id = 1').run();
+    console.log('[init-mx-db] 权限组 1 已启用');
+  }
 
   const tables = db
     .prepare("SELECT count(*) c FROM sqlite_master WHERE type='table'")

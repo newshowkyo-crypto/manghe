@@ -29,6 +29,10 @@ const F = {
 
 // 93 页注册表
 export const PAGES = [
+  // ==================== MX Management（J18） ====================
+  { path: '/mx/channels', name: 'MX支付通道配置', module: 'MX Management', type: 'custom', component: 'mx/MxChannels' },
+  { path: '/mx/recycle_rates', name: 'MX回收率表', module: 'MX Management', type: 'custom', component: 'mx/MxRecycleRates' },
+  { path: '/mx/ev_audit', name: 'MX EV 审计', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Dashboard', module: 'Dashboard', type: 'dashboard', component: 'Dashboard' },
 

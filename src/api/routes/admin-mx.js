@@ -1,0 +1,194 @@
+// admin MX 后台第一批（任务卡 J18 / API规格 §8）
+// 挂载顺序：本路由注册于 admin-crud 之前——blind_box/blind_box_goods 的 create/update
+// 先过 EV 保存铁律守卫（红线 A2：EV<price 或 Σbps≠10000 → 422 拒绝），通过后 next() 交回 admin-crud 落库
+const express = require('express');
+const { getDB } = require('../lib/db');
+const { adminAuth, requirePermission, audit } = require('../middleware/admin-auth');
+const fair = require('../services/fair');
+const psp = require('../services/mx-psp');
+const cashoutLib = require('../lib/cashout');
+
+const router = express.Router();
+
+// ============ EV 保存铁律守卫（拦截 admin-crud 的盒子保存） ============
+function boxEVSnapshots(db) {
+  const boxes = db.prepare("SELECT id, name, price, extra_config FROM blind_box WHERE id >= 8001").all();
+  return boxes.map((b) => {
+    const mx = (() => { try { return JSON.parse(b.extra_config || '{}').mx || null; } catch { return null; } })();
+    const items = db.prepare("SELECT id, goods_name, mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1").all(b.id)
+      .map((r) => { try { return JSON.parse(r.mx_meta); } catch { return null; } })
+      .filter(Boolean);
+    return {
+      box_id: b.id, name: b.name,
+      price_cents: mx ? mx.price_cents : null,
+      ev: fair.validateBoxEV({ price: mx ? mx.price_cents : 1, items: items.map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents })) }),
+      items: items.map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents })),
+    };
+  });
+}
+
+// 校验某盒（合并本次保存的行）EV 是否仍 ≥ price
+function validateAfterSave(db, table, id, body) {
+  const mxOf = (row) => { try { return JSON.parse(row.mx_meta || '{}'); } catch { return null; } };
+  if (table === 'blind_box_goods') {
+    const row = db.prepare('SELECT box_id, status, mx_meta FROM blind_box_goods WHERE id = ?').get(id);
+    if (!row) return null;
+    const patchMx = body.mx_meta ? (() => { try { return JSON.parse(body.mx_meta); } catch { return mxOf(row); } })() : mxOf(row);
+    const others = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE box_id = ? AND id != ? AND status = 1').all(row.box_id, id)
+      .map((r) => mxOf(r)).filter(Boolean);
+    const items = [...others, patchMx].filter((m) => m && (row.status === 1 || body.status === undefined || body.status === 1))
+      .map((m) => ({ odds_bps: Number(m.odds_bps) || 0, value: Number(m.value_cents) || 0 }));
+    const box = db.prepare('SELECT extra_config FROM blind_box WHERE id = ?').get(row.box_id);
+    const price = (() => { try { return (JSON.parse(box.extra_config || '{}').mx || {}).price_cents || null; } catch { return null; } })();
+    if (!price || items.length === 0) return null;
+    return fair.validateBoxEV({ price, items });
+  }
+  if (table === 'blind_box') {
+    const row = db.prepare('SELECT extra_config FROM blind_box WHERE id = ?').get(id);
+    if (!row) return null;
+    const cfg = body.extra_config || row.extra_config;
+    const price = (() => { try { return (JSON.parse(cfg || '{}').mx || {}).price_cents || null; } catch { return null; } })();
+    const items = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1').all(id)
+      .map((r) => mxOf(r)).filter(Boolean)
+      .map((m) => ({ odds_bps: Number(m.odds_bps) || 0, value: Number(m.value_cents) || 0 }));
+    if (!price || items.length === 0) return null;
+    return fair.validateBoxEV({ price, items });
+  }
+  return null;
+}
+
+const GUARD_TABLES = ['blind_box', 'blind_box_goods'];
+const GUARD_ACTIONS = ['create', 'update', 'batchUpdate', 'batchStatus'];
+
+router.post('/:table/:action', adminAuth, (req, res, next) => {
+  const { table, action } = req.params;
+  if (!GUARD_TABLES.includes(table) || !GUARD_ACTIONS.includes(action)) return next();
+  const db = getDB();
+  // batch 形态：{ids:[], data:{}}；单行形态：{id, ...fields}
+  const ids = Array.isArray(req.body && req.body.ids) ? req.body.ids : (req.body && req.body.id ? [req.body.id] : []);
+  const patch = (req.body && req.body.data && Array.isArray(req.body.ids)) ? req.body.data : req.body;
+  if (!ids.length) return next();
+  for (const id of ids) {
+    const r = validateAfterSave(db, table, id, patch || {});
+    if (r && !r.ok) {
+      return res.json({ code: 422, msg: `ERR_EV_BELOW_PRICE: 保存被拒绝（红线 A2）— ${r.reasons.join('; ')}`, data: { box_evs: boxEVSnapshots(db).slice(0, 12) } });
+    }
+  }
+  return next();
+});
+
+// ============ /admin/mxpsp/channels 通道配置 ============
+const CHANNELS_KEY = 'mx_channels';
+
+router.get('/mxpsp/channels/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(CHANNELS_KEY);
+  let channels;
+  try { channels = row ? JSON.parse(row.value) : null; } catch { channels = null; }
+  if (!channels) {
+    channels = Object.entries(psp.CHANNELS).map(([name, def]) => ({ channel: name, enabled: true, min_mx: def.min, max_mx: def.max || null, deposit_only: name === 'oxxo' }));
+  }
+  return res.json({ code: 200, msg: 'success', data: { channels } });
+});
+
+router.post('/mxpsp/channels/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const { channels } = req.body || {};
+  if (!Array.isArray(channels)) return res.json({ code: 400, msg: 'channels 数组必填', data: null });
+  for (const c of channels) {
+    if (!psp.CHANNELS[c.channel]) return res.json({ code: 400, msg: `未知通道 ${c.channel}`, data: null });
+    if (c.max_mx && c.max_mx < psp.CHANNELS[c.channel].max) return res.json({ code: 422, msg: `${c.channel} 上限不得低于红线 MX$${psp.CHANNELS[c.channel].max / 100}`, data: null });
+  }
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
+    .run(CHANNELS_KEY, JSON.stringify(channels));
+  return res.json({ code: 200, msg: 'success', data: { channels } });
+});
+
+// ============ /admin/recycle/rates 回收率表（变更留痕） ============
+const RATES_KEY = 'recycle_rates';
+
+router.get('/recycle/rates/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
+  let rates;
+  try { rates = row ? JSON.parse(row.value) : null; } catch { rates = null; }
+  if (!rates) rates = { digital: 9200, dropship: 8500, stock: 8000, cash_direct: 10000 };
+  return res.json({ code: 200, msg: 'success', data: { rates } });
+});
+
+router.post('/recycle/rates/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const { rates } = req.body || {};
+  if (!rates || typeof rates !== 'object') return res.json({ code: 400, msg: 'rates 必填', data: null });
+  for (const [k, v] of Object.entries(rates)) {
+    if (!Number.isInteger(v) || v < 1000 || v > 10000) return res.json({ code: 422, msg: `${k} 回收率须为 1000..10000 bps`, data: null });
+  }
+  const before = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
+    .run(RATES_KEY, JSON.stringify(rates));
+  return res.json({ code: 200, msg: 'success', data: { rates, before: before ? before.value : null } });
+});
+
+// 刷新：把全局费率刷进全部 MX 商品 mx_meta.cashout_rate_bps（recycle.js 读取优先级：mx_meta > 全局）
+router.post('/recycle/rates/refresh', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
+  if (!row) return res.json({ code: 400, msg: '请先保存 rates', data: null });
+  const rates = JSON.parse(row.value);
+  const bgs = db.prepare('SELECT id, mx_meta FROM blind_box_goods WHERE mx_meta IS NOT NULL').all();
+  let updated = 0;
+  const tx = db.transaction(() => {
+    for (const bg of bgs) {
+      let mx; try { mx = JSON.parse(bg.mx_meta); } catch { continue; }
+      const key = mx.special === 'cash_direct' ? 'cash_direct' : (mx.fulfill_type || 'dropship');
+      if (rates[key] && mx.cashout_rate_bps !== rates[key]) {
+        mx.cashout_rate_bps = rates[key];
+        db.prepare('UPDATE blind_box_goods SET mx_meta = ? WHERE id = ?').run(JSON.stringify(mx), bg.id);
+        updated++;
+      }
+    }
+  });
+  tx();
+  return res.json({ code: 200, msg: 'success', data: { refreshed: updated } });
+});
+
+// ============ /admin/fair/audit EV 实时报告 ============
+router.get('/fair/audit', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const rows = boxEVSnapshots(db).map((b) => ({
+    box_id: b.box_id,
+    name: b.name,
+    price_mx: b.price_cents,
+    ev_mx: b.ev.ev,
+    delta: b.price_cents ? b.ev.ev - b.price_cents : null,
+    sum_bps: b.ev.sumBps,
+    verdict: b.ev.ok ? 'PASS' : `FAIL(${b.ev.reasons.join(';')})`,
+  }));
+  return res.json({ code: 200, msg: 'success', data: { boxes: rows } });
+});
+
+// ============ admin cashout 审核动作（J17 状态机对接） ============
+router.post('/cashout/:cashout_id/:action', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const { cashout_id, action } = req.params;
+  if (!['approved', 'paid', 'rejected'].includes(action)) return res.json({ code: 400, msg: 'action 须为 approved|paid|rejected', data: null });
+  try {
+    const row = cashoutLib.transition(db, cashout_id, action, { admin_id: req.admin && req.admin.id, note: (req.body || {}).note || null });
+    return res.json({ code: 200, msg: 'success', data: row });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    throw e;
+  }
+});
+
+// ============ admin cashout 队列 ============
+router.get('/cashout/queue', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const status = req.query.status || 'review';
+  const rows = db.prepare('SELECT * FROM cashout WHERE status = ? ORDER BY id DESC LIMIT 100').all(String(status));
+  return res.json({ code: 200, msg: 'success', data: { items: rows } });
+});
+
+module.exports = router;

@@ -153,6 +153,7 @@ app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 // 后台路由
 app.use('/admin', require('./routes/admin'));
 app.use('/admin/withdrawal',require('./routes/admin-withdrawal'));
+app.use('/admin', require('./routes/admin-mx'));  // MX 后台+EV保存守卫（J18，先于 admin-crud）
 app.use('/admin', require('./routes/admin-crud'));
 app.use('/admin', require('./routes/admin-operations'));
 // 注意：upload.js 是 H5 端上传路由，后台上传功能在 admin-crud.js 中实现
