@@ -30,15 +30,15 @@ const F = {
 // 93 页注册表
 export const PAGES = [
   // ==================== MX Management（J18） ====================
-  { path: '/mx/channels', name: 'MX支付通道配置', module: 'MX Management', type: 'custom', component: 'mx/MxChannels' },
+  { path: '/mx/channels', name: 'Canales de pago MX', module: 'MX Management', type: 'custom', component: 'mx/MxChannels' },
   { path: '/mx/recycle_rates', name: 'MXTasa de reciclaje表', module: 'MX Management', type: 'custom', component: 'mx/MxRecycleRates' },
-  { path: '/mx/ev_audit', name: 'MX EV 审计', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
-  { path: '/mx/campaign_admin', name: 'MX 活动管理', module: 'MX Management', type: 'custom', component: 'mx/MxCampaignAdmin' },
-  { path: '/mx/agency_admin', name: 'MX 裂变佣金', module: 'MX Management', type: 'custom', component: 'mx/MxAgencyAdmin' },
-  { path: '/mx/track_settings', name: 'MX 追踪配置', module: 'MX Management', type: 'custom', component: 'mx/TrackSettings' },
-  { path: '/mx/track_links', name: 'MX 推广链接', module: 'MX Management', type: 'custom', component: 'mx/TrackLinks' },
-  { path: '/mx/risk_rules', name: 'MX 风控', module: 'MX Management', type: 'custom', component: 'mx/RiskRules' },
-  { path: '/mx/track_reports', name: 'MX 归因报表', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
+  { path: '/mx/ev_audit', name: 'Auditoría EV MX', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
+  { path: '/mx/campaign_admin', name: 'Campañas MX', module: 'MX Management', type: 'custom', component: 'mx/MxCampaignAdmin' },
+  { path: '/mx/agency_admin', name: 'Comisiones de agencia MX', module: 'MX Management', type: 'custom', component: 'mx/MxAgencyAdmin' },
+  { path: '/mx/track_settings', name: 'Configuración de tracking MX', module: 'MX Management', type: 'custom', component: 'mx/TrackSettings' },
+  { path: '/mx/track_links', name: 'Enlaces promocionales MX', module: 'MX Management', type: 'custom', component: 'mx/TrackLinks' },
+  { path: '/mx/risk_rules', name: 'Riesgo MX', module: 'MX Management', type: 'custom', component: 'mx/RiskRules' },
+  { path: '/mx/track_reports', name: 'Reportes de atribución MX', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Dashboard', module: 'Dashboard', type: 'dashboard', component: 'Dashboard' },
 
@@ -233,7 +233,7 @@ export const PAGES = [
     { label: 'Stock', prop: 'stock', type: 'number', column: true, form: true, search: false },
     F.status, F.sort,
   ]},
-  { path: '/integral_points_goods', name: '专属商城管理', module: '商品', type: 'crud', table: 'integral_points_goods', fields: [
+  { path: '/integral_points_goods', name: 'Tienda de puntos管理', module: '商品', type: 'crud', table: 'integral_points_goods', fields: [
     { label: '商品名', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: 'Points', prop: 'points', type: 'number', column: true, form: true, search: false },
     { label: 'Stock', prop: 'stock', type: 'number', column: true, form: true, search: false },
