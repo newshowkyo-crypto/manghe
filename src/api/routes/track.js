@@ -93,6 +93,7 @@ router.post('/s2s/postback', (req, res) => {
 router.get('/api/track/region-policy', (req, res) => {
   const db = getDB();
   let country = (req.query.country || '').toString().toUpperCase();
+  if (!country && req.geoCountry) country = req.geoCountry;
   if (!country) {
     const auth = req.headers.authorization || '';
     if (auth.startsWith('Bearer ')) {

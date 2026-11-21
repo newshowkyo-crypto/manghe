@@ -66,6 +66,8 @@ app.use(cors((req, callback) => {
 const rateLimitMax = isProd ? 100 : 1000;
 app.use(createRateLimiter(60000, rateLimitMax));
 
+// GeoIP 简版中间件（K21：region-policy/channels/prizes 消费 req.geoCountry）
+app.use(require('./services/fx-sync').geoip);
 app.use(express.json({ limit: '10mb', verify: (req, res, buf) => {
   // MX PSP 回调 HMAC 需原始字节（J14）：仅对回调路径保留 rawBody，避免二次 parse 拿不到流
   if (req.url && req.url.startsWith('/api/callback/')) req.rawBody = buf;
@@ -186,6 +188,10 @@ if (process.env.MX_RECALL !== 'off') {
   const recallDb = db.getDB();
   const recallTimer = setInterval(() => { require('./lib/recall-sequence').sweep(recallDb).catch((e) => console.error('[recall]', e.message)); }, 3600000);
   recallTimer.unref && recallTimer.unref();
+}
+// 汇率同步（K21：每小时刷 MXN→USD，MOCK 写静态）
+if (process.env.MX_FX_SYNC !== 'off') {
+  require('./services/fx-sync').fx.start(db.getDB());
 }
 // 闪电窗推送（K16：每 5 分钟查窗开→push 订阅者）
 if (process.env.MX_FLASH_NOTIFY !== 'off') {
