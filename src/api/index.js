@@ -209,6 +209,15 @@ if (process.env.MX_CHANNEL_GUARD !== 'off') {
   const guardTimer = setInterval(() => { require('./lib/channel-guard').run(guardDb).catch((e) => console.error('[channel-guard]', e.message)); }, 3600000);
   guardTimer.unref && guardTimer.unref();
 }
+// 佣金解冻（D05：每 10 分钟扫 frozen 到期 → wallet.credit 入 balance 不可提池）
+if (process.env.MX_COMMISSION_UNLOCK !== 'off') {
+  const commissionDb = db.getDB();
+  const commissionTimer = setInterval(() => {
+    try { const r = require('./lib/agency').unlockDue(commissionDb); if (r.settled) console.log('[commission-unlock] settled:', r.settled, 'credited:', r.credited); }
+    catch (e) { console.error('[commission-unlock]', e.message); }
+  }, 600000);
+  commissionTimer.unref && commissionTimer.unref();
+}
 
 // 健康检查
 app.get('/health', (req, res) => {

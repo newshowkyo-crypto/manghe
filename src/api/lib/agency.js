@@ -118,19 +118,22 @@ function onNetDeposit(db, memberId, netAmount) {
  * @returns {settled: n, credited: 分}
  */
 function unlockDue(db) {
-  const due = db.prepare("SELECT id, member_id, commission FROM commission_ledger_mx WHERE status = 'frozen' AND unfreeze_at IS NOT NULL AND unfreeze_at <= ?")
-    .all(new Date().toISOString());
+  let settledCount = 0;
   let credited = 0;
+  // D05：SELECT 移入事务（读写一致）+ UPDATE 带 status='frozen' 乐观锁（防重入双发）
   const tx = db.transaction(() => {
+    const due = db.prepare("SELECT id, member_id, commission FROM commission_ledger_mx WHERE status = 'frozen' AND unfreeze_at IS NOT NULL AND unfreeze_at <= ?")
+      .all(new Date().toISOString());
     for (const row of due) {
       // pool: balance —— 佣金属赠送类，只进不可提池（红线 A1）；wallet 唯一入口（J15）
       wallet.credit(db, row.member_id, row.commission, 'balance', 'commission', 'commission_' + row.id);
-      db.prepare("UPDATE commission_ledger_mx SET status = 'settled' WHERE id = ?").run(row.id);
+      db.prepare("UPDATE commission_ledger_mx SET status = 'settled' WHERE id = ? AND status = 'frozen'").run(row.id);
+      settledCount++;
       credited += row.commission;
     }
   });
   tx();
-  return { settled: due.length, credited };
+  return { settled: settledCount, credited };
 }
 
 module.exports = { bindRelation, onNetDeposit, unlockDue, riskFlag, uplineIds, resolveReferrer, getConfig, setConfig };

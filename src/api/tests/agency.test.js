@@ -102,3 +102,20 @@ test('佣金只入 balance（unlockDue 代码断言）', () => {
   assert.ok(!/UPDATE\s+member\s+SET/.test(src.replace(/^s*\/\/.*$/gm, ''))); // agency 内无裸余额 UPDATE
   assert.ok(!/SET\s+prize_cash|INTO\s+prize_cash/.test(src)); // 佣金绝不写 prize_cash（红线 A1）
 });
+
+test('D05：unlockDue 幂等重入（二次调用 settled=0 不双发）+ 定时器接线存在', () => {
+  const db = seedMembers(memDb());
+  agency.onNetDeposit(db, 4, 100000);
+  db.prepare("UPDATE commission_ledger_mx SET unfreeze_at = datetime('now','-25 hours')").run();
+  const r1 = agency.unlockDue(db);
+  assert.strictEqual(r1.settled, 3);
+  const r2 = agency.unlockDue(db);
+  assert.strictEqual(r2.settled, 0, '已 settled 的行二次扫描不得再入账');
+  assert.strictEqual(r2.credited, 0);
+  const bal = db.prepare('SELECT balance_mx AS b FROM member WHERE id=3').get().b;
+  assert.strictEqual(bal, 30000, '余额只加一次');
+  // index.js 定时器接线（非手动触发路径存在）
+  const idx = fsMod.readFileSync(path.resolve(__dirname, '../index.js'), 'utf-8');
+  assert.ok(idx.includes('[commission-unlock]'), 'index.js 应有 commission-unlock 定时器日志前缀');
+  assert.ok(idx.includes("require('./lib/agency').unlockDue"), 'index.js 应调用 unlockDue');
+});
