@@ -1,0 +1,66 @@
+<template>
+  <div class="br-room">
+    <van-nav-bar title="Batalla Real" left-arrow @click-left="$router.back()" />
+    <div class="content" v-if="st">
+      <div class="quedan">QUEDAN {{ aliveCount }}</div>
+      <div class="pot">Premio: MX${{ (st.pool_cents / 100).toLocaleString('es-MX') }}</div>
+      <div class="round">Ronda {{ st.round }}</div>
+      <div class="elim-log">
+        <div v-for="(e, i) in st.eliminated_log" :key="i" class="elim-row" v-for-fix>
+          <span v-for="m in e.eliminated" :key="m">@user{{ m }} eliminado (Ronda {{ e.round }})</span>
+        </div>
+      </div>
+      <div class="players">
+        <div v-for="p in st.players" :key="p.member_id" class="pl" :class="{ dead: !p.alive }">
+          J{{ p.member_id }} · MX${{ (p.cum_cents / 100).toFixed(0) }}
+          <van-tag v-if="!p.alive" type="danger">ELIMINADO</van-tag>
+          <van-tag v-else-if="st.status === 'settled'" type="success">GANADOR</van-tag>
+        </div>
+      </div>
+      <van-button v-if="st.status === 'running'" type="danger" block :loading="loading" @click="nextRound">Siguiente ronda</van-button>
+      <div class="winner" v-if="st.status === 'settled'">🏆 ¡Sobreviviste la Batalla! Jugador {{ st.winner_member_id }}</div>
+    </div>
+    <van-loading v-else class="ld" />
+  </div>
+</template>
+
+<script>
+// BR 房间（任务卡 K15 / M22-A FOMO 七元素）：QUEDAN 大字/淘汰流/幸存徽章/观战+入场
+import api from '../../utils/api'
+
+export default {
+  name: 'BrRoom',
+  data() { return { st: null, loading: false } },
+  computed: { aliveCount() { return (this.st.players || []).filter((p) => p.alive).length } },
+  async mounted() { this.refresh() },
+  methods: {
+    fmt(cents) { return (Number(cents || 0) / 100).toLocaleString('es-MX') },
+    async refresh() {
+      try {
+        const r = await api.get(`/br/${this.$route.params.roomId}/state`)
+        this.st = r.data
+      } catch (e) { /* interceptor */ }
+    },
+    async nextRound() {
+      this.loading = true
+      try {
+        const r = await api.post(`/br/${this.$route.params.roomId}/round`)
+        if (r.code !== 200) showToast(r.msg)
+      } catch (e) { /* interceptor */ }
+      await this.refresh()
+      this.loading = false
+    },
+  },
+}
+</script>
+
+<style scoped>
+.content { padding: 14px; }
+.quedan { text-align: center; font-size: 34px; font-weight: 900; color: #ee0a24; }
+.pot, .round { text-align: center; font-weight: 700; color: #555; margin: 4px 0; }
+.elim-log { background: #1a1a2e; color: #ff6b6b; border-radius: 10px; padding: 10px; font-size: 12px; margin: 12px 0; max-height: 100px; overflow-y: auto; }
+.players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+.pl { background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; gap: 6px; align-items: center; }
+.pl.dead { opacity: .5; text-decoration: line-through; }
+.winner { background: #fff7e6; color: #b45309; border-radius: 10px; padding: 14px; text-align: center; font-weight: 800; }
+</style>

@@ -156,6 +156,7 @@ app.use(require('./routes/digital-redeem'));  // 数字品发码（J20）
 app.use(require('./routes/battle'));  // Battles/PVP（K07/K09）
 app.use(require('./routes/upgrade'));  // Upgrade 升级器（K08）
 app.use(require('./routes/push'));  // 推送订阅（K11）
+app.use(require('./routes/battle-royale'));  // 大逃杀 BR（K15/M22-A）
 app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 
 // 后台路由
