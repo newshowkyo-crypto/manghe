@@ -5,6 +5,7 @@ const { getDB } = require('../lib/db');
 const authMiddleware = require('../middleware/auth');
 const fair = require('../services/fair');
 const openService = require('../services/fair/open-service');
+const campaigns = require('../lib/campaigns');
 
 const router = express.Router();
 
@@ -48,12 +49,18 @@ router.get('/box/:id', (req, res) => {
 });
 
 // POST /api/fair/open — 开盒（主转化 FirstOpen 判定点，J31 接事件）
-router.post('/open', authMiddleware, (req, res) => {
+router.post('/open', authMiddleware, async (req, res) => {
   try {
     const db = getDB();
     if (!req.user || !req.user.id) return res.json({ code: 401, msg: '未登录', data: null });
     const { box_id, client_seed, count } = req.body || {};
     const r = openService.openBox(db, req.user.id, Number(box_id), client_seed, Number(count) || 1);
+    // 活动钩子（J27：首开券/连开倍率/回收再开/KOL 房；try/catch 不影响开盒响应）
+    try {
+      const boxPrice = Math.floor((r.spent || 0) / Math.max(1, (r.results || []).length));
+      await campaigns.onFirstOpen(db, req.user.id);
+      await campaigns.onOpen(db, req.user.id, Number(count) || 1, r.results || [], boxPrice, Number(box_id));
+    } catch (e) { console.error('[fair] campaign hooks:', e.message); }
     return res.json({
       code: 200, msg: 'success',
       data: {

@@ -94,6 +94,10 @@ async function handleCallback(db, req, res) {
     const event = wasFirstDeposit ? 'FirstDeposit' : 'Purchase';
     capi.emit(db, event, { click_id: attr && attr.click_id, member_id: order.member_id, value: net, currency: 'MXN' });
   } catch (e) { console.error('[callback] capi hook:', e.message); }
+  try {
+    const campaigns = require('../lib/campaigns');
+    await campaigns.onDepositPaid(db, order.member_id, net, wasFirstDeposit);
+  } catch (e) { console.error('[callback] campaign hook:', e.message); }
 
   return res.json({ code: 200, msg: 'success', data: { status: 'paid', credited: order.amount, bonus: bonusGranted, net } });
 }

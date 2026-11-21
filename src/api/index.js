@@ -151,6 +151,7 @@ app.use(require('./routes/cashout'));  // MX 出金（J17）
 app.use(require('./routes/shipping-mx'));  // MX 履约（J19）
 app.use(require('./routes/pwa-reward'));  // PWA 安装奖励（J23）
 app.use(require('./routes/popup-config'));  // 注册前弹窗配置（J25）
+app.use('/api/campaign', authMiddleware, require('./routes/campaign'));  // 用户侧活动（J27）
 app.use(require('./routes/digital-redeem'));  // 数字品发码（J20）
 app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 
