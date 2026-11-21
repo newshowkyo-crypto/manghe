@@ -2773,5 +2773,14 @@
   "col": {
     "title": "Historial de retiros",
     "clabe_tail": "CLABE"
+  },
+  "push": {
+    "title": "Notificaciones",
+    "note": "Activa las notificaciones para recibir alertas de lluvias de cajas y ventanas flash.",
+    "enable": "Activar notificaciones",
+    "later": "Ahora no",
+    "mock_note": "Notificaciones no configuradas en este entorno",
+    "denied": "Permiso denegado",
+    "ok": "Notificaciones activadas"
   }
 }

@@ -2763,5 +2763,14 @@
   "col": {
     "title": "Withdrawal history",
     "clabe_tail": "CLABE"
+  },
+  "push": {
+    "title": "Notifications",
+    "note": "Enable notifications for box rain and flash window alerts.",
+    "enable": "Enable notifications",
+    "later": "Not now",
+    "mock_note": "Not configured in this environment",
+    "denied": "Permission denied",
+    "ok": "Notifications enabled"
   }
 }

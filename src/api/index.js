@@ -155,6 +155,7 @@ app.use(require('./routes/campaign'));  // 用户侧活动（J27；路由内全�
 app.use(require('./routes/digital-redeem'));  // 数字品发码（J20）
 app.use(require('./routes/battle'));  // Battles/PVP（K07/K09）
 app.use(require('./routes/upgrade'));  // Upgrade 升级器（K08）
+app.use(require('./routes/push'));  // 推送订阅（K11）
 app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 
 // 后台路由
@@ -177,6 +178,12 @@ app.use('/admin/upload', require('./middleware/admin-auth').adminAuth, (req,res,
 // ROAS 心跳 job（J31：每小时扫 T+1h/24h/72h/168h 到点窗口）
 if (process.env.MX_ROAS_HEARTBEAT !== 'off') {
   require('./services/capi/roas-heartbeat').start(db.getDB());
+}
+// 追回序列（K11：每小时扫，MOCK 落日志）
+if (process.env.MX_RECALL !== 'off') {
+  const recallDb = db.getDB();
+  const recallTimer = setInterval(() => { require('./lib/recall-sequence').sweep(recallDb).catch((e) => console.error('[recall]', e.message)); }, 3600000);
+  recallTimer.unref && recallTimer.unref();
 }
 // 分渠道 CPA 守门（J32：每小时扫，超阈值自动暂停链接）
 if (process.env.MX_CHANNEL_GUARD !== 'off') {

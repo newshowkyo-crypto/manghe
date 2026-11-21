@@ -2763,5 +2763,14 @@
   "col": {
     "title": "Historial de retiros",
     "clabe_tail": "CLABE"
+  },
+  "push": {
+    "title": "Notificaciones",
+    "note": "Activa las notificaciones para recibir alertas de promociones.",
+    "enable": "Activar",
+    "later": "Ahora no",
+    "mock_note": "No configurado en este entorno",
+    "denied": "Permiso denegado",
+    "ok": "Activadas"
   }
 }
