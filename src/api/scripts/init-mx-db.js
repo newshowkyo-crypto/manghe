@@ -38,6 +38,10 @@ function main() {
   const r007 = run007(db);
   console.log('[init-mx-db] 007 迁移:', JSON.stringify(r007));
 
+  const run008 = require('../migrations/008_mx_shipping');
+  const r008 = run008(db);
+  console.log('[init-mx-db] 008 迁移:', JSON.stringify(r008));
+
   // 最小启动数据：超级管理员（密码仅存 bcrypt 哈希）
   const admin = db.prepare('SELECT id FROM admin WHERE username = ?').get('admin');
   if (!admin) {
