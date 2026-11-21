@@ -1,0 +1,38 @@
+// 码池预灌（任务卡 J20）：J06 全部 digital SKU × 200 码（MX-XXXX-XXXX，crypto 随机），幂等
+process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+const crypto = require('crypto');
+const { getDB, init } = require('../lib/db');
+
+const PER_SKU = 200;
+
+function codeStr() {
+  const seg = () => crypto.randomBytes(2).toString('hex').toUpperCase();
+  return `MX-${seg()}-${seg()}`;
+}
+
+function main() {
+  const db = init();
+  const rows = db.prepare('SELECT id, mx_meta FROM blind_box_goods WHERE status = 1 AND mx_meta IS NOT NULL').all()
+    .map((r) => ({ id: r.id, mx: JSON.parse(r.mx_meta) }))
+    .filter((r) => r.mx.fulfill_type === 'digital');
+  console.log(`[seed-digital-codes] digital SKU: ${rows.length}`);
+  const ins = db.prepare("INSERT INTO digital_code (goods_id, vendor, code, status) VALUES (?, 'seed_pool', ?, 'available')");
+  const cnt = db.prepare("SELECT count(*) c FROM digital_code WHERE goods_id = ? AND status = 'available'");
+  let inserted = 0;
+  const tx = db.transaction(() => {
+    for (const r of rows) {
+      const have = cnt.get(r.id).c;
+      const need = Math.max(0, PER_SKU - have); // 幂等：只补缺口
+      for (let i = 0; i < need; i++) {
+        inserted += ins.run(r.id, codeStr()).changes;
+      }
+    }
+  });
+  tx();
+  const total = db.prepare("SELECT count(*) c FROM digital_code WHERE status = 'available'").get().c;
+  console.log(`[seed-digital-codes] 新插 ${inserted}，码池 available=${total}（期望 ≥ ${rows.length}×${PER_SKU}）`);
+  if (total < rows.length * PER_SKU) { console.error('[seed-digital-codes] FAIL'); process.exit(1); }
+  console.log('[seed-digital-codes] OK');
+}
+
+main();
