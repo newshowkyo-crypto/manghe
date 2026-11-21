@@ -25,6 +25,10 @@ const routes = [
   { path: '/coupon', name: 'coupon', component: () => import('../views/Coupon.vue') },
   { path: '/vip', name: 'vip', component: () => import('../views/Vip.vue') },
 
+  // ==================== Fair 公示与验证（J07） ====================
+  { path: '/fair/box/:id', name: 'fairBoxOdds', component: () => import('../views/fair/BoxOdds.vue') },
+  { path: '/fair/verify', name: 'fairVerify', component: () => import('../views/fair/Verify.vue') },
+
   // ==================== 玩法页 ====================
   { path: '/gameplay/yfs', name: 'yfsList', component: () => import('../views/gameplay/YfsList.vue') },
   { path: '/gameplay/yfs/changeBox', name: 'yfsChangeBox', component: () => import('../views/gameplay/YfsChangeBox.vue') },

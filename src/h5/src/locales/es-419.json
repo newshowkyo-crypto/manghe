@@ -2656,5 +2656,33 @@
     "exchange_success": "Canje exitoso",
     "confirm_button": "Confirmar",
     "cancel_button": "Cancelar"
+  },
+  "fair": {
+    "title": "Probabilidades transparentes",
+    "subtitle": "Premios reales · Verificable con provably fair",
+    "box_price": "Precio de la caja",
+    "ev": "Valor esperado (EV)",
+    "item_name": "Premio",
+    "msrp": "Valor de mercado",
+    "odds": "Probabilidad",
+    "seed_hash": "Compromiso del servidor (SHA-256)",
+    "seed_hash_note": "Este hash se publica ANTES de cualquier apertura. Tras la rotación del servidor seed podrás recalcular cada tirada en la página de verificación.",
+    "guarantee": "Garantía",
+    "guarantee_desc": "Si tu caja alcanza el máximo de tiradas sin premio alto, la siguiente otorga el premio de mayor valor",
+    "verify_title": "Verificación provably fair",
+    "verify_input": "ID de apertura (open_id)",
+    "verify_btn": "Verificar",
+    "server_seed": "Server seed (revelado)",
+    "seed_retired_active": "Seed aún activa: el texto se revela tras la rotación (24 h o 10,000 aperturas)",
+    "client_seed": "Client seed (tuyo)",
+    "nonce": "Nonce",
+    "ticket": "Ticket (1..100,000,000)",
+    "hit": "Premio calculado",
+    "match": "Resultado coincide con el registro",
+    "match_ok": "✔ Verificado: la tirada es reproducible",
+    "match_fail": "✖ No coincide: contacta soporte",
+    "open_box": "Abrir esta caja",
+    "error_not_found": "No encontrado",
+    "back_home": "Volver al inicio"
   }
 }

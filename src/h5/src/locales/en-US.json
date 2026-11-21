@@ -2656,5 +2656,33 @@
     "exchange_success": "Exchange successful",
     "confirm_button": "Confirm",
     "cancel_button": "Cancel"
+  },
+  "fair": {
+    "title": "Transparent odds",
+    "subtitle": "Real prizes · Provably fair verifiable",
+    "box_price": "Box price",
+    "ev": "Expected value (EV)",
+    "item_name": "Prize",
+    "msrp": "Market value",
+    "odds": "Odds",
+    "seed_hash": "Server commitment (SHA-256)",
+    "seed_hash_note": "This hash is published BEFORE any draw. Once the server seed rotates you can recompute every draw on the verify page.",
+    "guarantee": "Guarantee",
+    "guarantee_desc": "If a box reaches the maximum number of draws without a top prize, the next one grants the highest-value prize",
+    "verify_title": "Provably fair verification",
+    "verify_input": "Open ID",
+    "verify_btn": "Verify",
+    "server_seed": "Server seed (revealed)",
+    "seed_retired_active": "Seed still active: the secret is revealed after rotation (24h or 10,000 draws)",
+    "client_seed": "Client seed (yours)",
+    "nonce": "Nonce",
+    "ticket": "Ticket (1..100,000,000)",
+    "hit": "Computed prize",
+    "match": "Result matches the record",
+    "match_ok": "✔ Verified: the draw is reproducible",
+    "match_fail": "✖ Mismatch: contact support",
+    "open_box": "Open this box",
+    "error_not_found": "Not found",
+    "back_home": "Back to home"
   }
 }

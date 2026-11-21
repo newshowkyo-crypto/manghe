@@ -1,0 +1,107 @@
+<template>
+  <div class="fair-odds">
+    <van-nav-bar :title="$t('fair.title')" left-arrow @click-left="$router.back()" />
+    <div v-if="error" class="error-box">
+      <van-empty :description="error" />
+      <van-button size="small" plain @click="$router.push('/')">{{ $t('fair.back_home') }}</van-button>
+    </div>
+    <div v-else-if="data" class="content">
+      <div class="hero">
+        <h2>{{ data.name }}</h2>
+        <p class="subtitle">{{ $t('fair.subtitle') }}</p>
+        <div class="price-row">
+          <span>{{ $t('fair.box_price') }}: <b>{{ fmt(data.price_mx) }}</b></span>
+          <span>{{ $t('fair.ev') }}: <b>{{ fmt(data.ev_mx) }}</b></span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>{{ $t('fair.item_name') }} / {{ $t('fair.odds') }}</h3>
+        <div class="odds-list">
+          <div v-for="it in data.items" :key="it.goods_id" class="odds-item">
+            <div class="odds-info">
+              <span class="name">{{ it.goods_name }}</span>
+              <van-tag :type="levelColor(it.fulfill_type)">{{ it.fulfill_type }}</van-tag>
+            </div>
+            <div class="odds-nums">
+              <span>{{ $t('fair.msrp') }}: {{ fmt(it.msrp_mx) }}</span>
+              <span class="pct">{{ pct(it.odds_bps) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-if="data.guarantee && data.guarantee.enabled" class="section guarantee">
+        <h3>{{ $t('fair.guarantee') }}</h3>
+        <p>{{ $t('fair.guarantee_desc') }} ({{ data.guarantee.max_draws }})</p>
+      </div>
+
+      <div class="section seed">
+        <h3>{{ $t('fair.seed_hash') }}</h3>
+        <code class="hash">{{ data.server_seed_hash }}</code>
+        <p class="note">{{ $t('fair.seed_hash_note') }}</p>
+        <van-button size="small" plain type="primary" to="/fair/verify">
+          {{ $t('fair.verify_title') }}
+        </van-button>
+      </div>
+
+      <div class="actions">
+        <van-button type="danger" block :to="`/box/${$route.params.id}`">{{ $t('fair.open_box') }}</van-button>
+      </div>
+    </div>
+    <van-loading v-else class="loading" />
+  </div>
+</template>
+
+<script>
+import api from '../../utils/api'
+
+export default {
+  name: 'FairBoxOdds',
+  data() {
+    return { data: null, error: '' }
+  },
+  async mounted() {
+    try {
+      const r = await api.get(`/fair/box/${this.$route.params.id}`)
+      if (r.code === 200) this.data = r.data
+      else this.error = r.msg || this.$t('fair.error_not_found')
+    } catch (e) {
+      this.error = this.$t('fair.error_not_found')
+    }
+  },
+  methods: {
+    fmt(cents) {
+      return 'MX$' + (Number(cents || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    },
+    pct(bps) {
+      return (Number(bps || 0) / 100).toFixed(2) + '%'
+    },
+    levelColor(t) {
+      return t === 'digital' ? 'success' : t === 'stock' ? 'danger' : 'warning'
+    },
+  },
+}
+</script>
+
+<style scoped>
+.fair-odds { min-height: 100vh; background: #f7f8fa; }
+.content { padding: 12px; }
+.hero { background: #fff; border-radius: 10px; padding: 14px; }
+.hero h2 { margin: 0 0 4px; font-size: 20px; }
+.subtitle { color: #ee0a24; font-weight: 600; margin: 0 0 8px; }
+.price-row { display: flex; gap: 16px; font-size: 14px; }
+.section { background: #fff; border-radius: 10px; padding: 14px; margin-top: 12px; }
+.section h3 { margin: 0 0 10px; font-size: 15px; }
+.odds-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f2f3f5; }
+.odds-item:last-child { border-bottom: none; }
+.odds-info { display: flex; gap: 8px; align-items: center; }
+.odds-nums { display: flex; gap: 12px; font-size: 13px; color: #646566; }
+.pct { color: #ee0a24; font-weight: 600; }
+.guarantee p { font-size: 13px; color: #646566; margin: 0; }
+.hash { word-break: break-all; font-size: 12px; background: #f2f3f5; padding: 8px; border-radius: 6px; display: block; }
+.note { font-size: 12px; color: #969799; }
+.loading { text-align: center; padding: 40px; }
+.actions { margin-top: 16px; padding-bottom: 24px; }
+.error-box { padding: 40px 16px; text-align: center; }
+</style>
