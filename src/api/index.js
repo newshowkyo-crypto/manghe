@@ -136,6 +136,7 @@ app.use('/api/lord_record', require('./routes/lord_record'));
 app.use('/api/Identity', authMiddleware, require('./routes/Identity'));
 app.use('/api/compliance', authMiddleware, require('./routes/compliance'));
 app.use('/api/fair', require('./routes/fair'));
+app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 
 // 后台路由
 app.use('/admin', require('./routes/admin'));
