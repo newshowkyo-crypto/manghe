@@ -57,6 +57,10 @@ test('signin same-day duplicate rejected', async () => {
 
 test('box_rain: 30 claim 20 slots, no oversell', async () => {
   const db = memDb();
+  // K14 资格前置：当日 ≥1 次开盒
+  for (let i = 1; i <= 30; i++) {
+    db.prepare(`INSERT INTO fair_open_record (open_id, member_id, box_id, server_seed_id, client_seed, nonce, ticket, goods_id, created_at) VALUES (?, ?, 8009, 1, 'c', ?, 5, 1, datetime('now'))`).run('O' + i, i, i);
+  }
   const results = await Promise.allSettled(
     Array.from({ length: 30 }, (_, i) => Promise.resolve().then(() => campaigns.modules.box_rain.claim({ db, memberId: i + 1 })))
   );
@@ -70,6 +74,7 @@ test('box_rain: 30 claim 20 slots, no oversell', async () => {
 
 test('box_rain same member re-claim rejected', async () => {
   const db = memDb();
+  db.prepare(`INSERT INTO fair_open_record (open_id, member_id, box_id, server_seed_id, client_seed, nonce, ticket, goods_id, created_at) VALUES ('O1', 1, 8009, 1, 'c', 1, 5, 1, datetime('now'))`).run();
   await campaigns.modules.box_rain.claim({ db, memberId: 1 });
   const r2 = await campaigns.modules.box_rain.claim({ db, memberId: 1 });
   assert.strictEqual(r2.reason, 'already_claimed');
