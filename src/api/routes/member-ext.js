@@ -598,4 +598,11 @@ router.get('/wallet', (req, res) => {
   });
 });
 
+// ==================== 注册后诱导时序（任务卡 J26）====================
+router.get('/onboarding_state', (req, res) => {
+  const { state } = require('../lib/onboarding-sequence');
+  return res.json({ code: 200, msg: 'success', data: state(getDB(), req.user.id) });
+});
+
+
 module.exports = router;

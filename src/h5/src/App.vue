@@ -3,6 +3,7 @@
   <PwaUpdatePrompt />
   <PwaInstallPrompt />
   <WelcomeStack />
+  <OnboardingHost />
 </template>
 
 <script setup>

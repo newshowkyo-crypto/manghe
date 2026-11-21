@@ -51,6 +51,13 @@ router.post('/register', (req, res) => {
   `).run(mobile, hashedPassword, newInviteCode, inviter_id, req.ip);
   
   const token = jwt.sign({ id: info.lastInsertRowid, mobile, auth_state:fingerprint('member',{id:info.lastInsertRowid,password:hashedPassword},JWT_SECRET) }, JWT_SECRET, { expiresIn: '7d' });
+  // 注册钩子（J10 裂变绑定 + J26 welcome 奖；try/catch 不阻塞注册）
+  try {
+    const agency = require('../lib/agency');
+    agency.bindRelation(db, info.lastInsertRowid, invite_code);
+    const { grantWelcome } = require('../lib/onboarding-sequence');
+    grantWelcome(db, info.lastInsertRowid);
+  } catch (e) { console.error('[register hooks]', e.message); }
   
   res.json({
     code: 200,
