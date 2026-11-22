@@ -18,7 +18,9 @@ function setupDb() {
   db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, mobile TEXT, balance REAL DEFAULT 0, status INTEGER DEFAULT 1, country_code TEXT DEFAULT 'MX')`);
   db.exec(`CREATE TABLE goods (id INTEGER PRIMARY KEY, name TEXT)`);
   db.exec(`CREATE TABLE prize_record (id INTEGER PRIMARY KEY, member_id INTEGER, status INTEGER DEFAULT 0)`);
+  db.exec(`CREATE TABLE track_settings (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)`); // E06：regionOpen 读取
   require('../migrations/003_mx_funds_prizes')(db); // mxpay_order 等
+  require('../migrations/019_mxpay_currency')(db); // E06：currency 列
   db.prepare("INSERT INTO member (id, mobile, status) VALUES (1, '18800007777', 1)").run();
   db.close();
 }
