@@ -48,6 +48,7 @@
             <el-option v-for="opt in fieldOptions[field]" :key="opt.value" :label="opt.label" :value="opt.value" />
           </el-select>
           <el-date-picker v-else-if="fieldTypes[field] === 'datetime'" v-model="formData[field]" type="datetime" />
+          <image-upload v-else-if="fieldTypes[field] === 'image'" v-model="formData[field]" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -62,6 +63,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import api from '../../utils/api'
+import ImageUpload from './ImageUpload.vue' // H01
 
 const props = defineProps({
   title: { type: String, required: true },

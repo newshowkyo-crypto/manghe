@@ -68,7 +68,7 @@ const ALLOWED_TABLES = [
 // 允许写入的字段白名单（按表）
 const ALLOWED_FIELDS = {
   blind_box: ['name', 'cover_image', 'desc_text', 'box_type', 'price', 'original_price', 'odds_group_id', 'buy_plan_id', 'stock', 'sales_count', 'status', 'sort', 'is_hot', 'is_new', 'extra_config'],
-  blind_box_goods: ['box_id', 'goods_name', 'goods_image', 'image', 'image_bg', 'lottery_bg', 'goods_level', 'rate', 'probability', 'demo_rate', 'star_rate', 'stock', 'prize_value', 'sort', 'is_guarantee', 'row_type', 'odds_group_id', 'probability_version_id', 'odds_title_text', 'odds_sort_text', 'status'],
+  blind_box_goods: ['box_id', 'goods_name', 'goods_image', 'image', 'image_bg', 'lottery_bg', 'goods_level', 'rate', 'probability', 'demo_rate', 'star_rate', 'stock', 'prize_value', 'sort', 'is_guarantee', 'row_type', 'odds_group_id', 'probability_version_id', 'odds_title_text', 'odds_sort_text', 'status', 'mx_meta'], // H03：MX 元数据（odds/value/cashout）后台可编辑
   blind_box_order: ['order_no', 'member_id', 'box_id', 'buy_count', 'unit_price', 'total_price', 'pay_type', 'coupon_id', 'coupon_discount', 'status', 'version_id', 'request_id', 'paid_at', 'drawn_at'],
   blind_box_buy: ['box_id', 'name', 'price', 'quantity', 'status', 'sort'],
   blind_box_lord_record: ['box_id', 'member_id', 'prize_id'],

@@ -482,9 +482,10 @@ const handleExport = async () => {
 // ImageUpload
 const handleImageChange = async (file, prop) => {
   try {
-    const formData = new FormData()
-    formData.append('file', file.raw)
-    const res = await api.post('/admin/upload/image', formData, {
+    // H01 修：局部 FormData 曾遮蔽外层表单对象 formData——上传成功却写不回表单
+    const fd = new FormData()
+    fd.append('file', file.raw)
+    const res = await api.post('/admin/upload/image', fd, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
     if (res.code === 200 && res.data?.url) {
