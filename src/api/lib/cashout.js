@@ -23,6 +23,20 @@ function setSettings(db, patch) {
 }
 
 // LFPIORPI（约束 B9）：UMA 值配置化（默认 2026 日值 108.57 MXN/UMA，年调）
+// E13：国别 AML——MX 沿用 UMA 换算；CO=SAGRILAFT/CL=UAF/PE=SBS 直接配本币 minor 阈值（初值 provisional:true 待合规复核）
+const AML_POLICY = {
+  MX: { mode: 'uma' },
+  CO: { mode: 'minor', kyc_threshold_minor: 4000000, id_image_threshold_minor: 8000000, uif_threshold_minor: 16000000 },
+  CL: { mode: 'minor', kyc_threshold_minor: 1000000, id_image_threshold_minor: 2500000, uif_threshold_minor: 5000000 },
+  PE: { mode: 'minor', kyc_threshold_minor: 200000, id_image_threshold_minor: 400000, uif_threshold_minor: 800000 },
+};
+function getAml(db, country) {
+  const cc = String(country || 'MX').toUpperCase();
+  const base = AML_POLICY[cc] || AML_POLICY.MX;
+  const row = db.prepare("SELECT value FROM track_settings WHERE key = ?").get(cc === 'MX' ? 'lfpiorpi' : 'aml_' + cc.toLowerCase());
+  if (row) { try { return { ...base, ...JSON.parse(row.value), provisional: cc !== 'MX' }; } catch { /* keep default */ } }
+  return { ...base, provisional: cc !== 'MX' };
+}
 function getUma(db) {
   const row = db.prepare("SELECT value FROM track_settings WHERE key = 'lfpiorpi'").get();
   let cfg = { uma_mxn: 108.57, id_image_threshold_uma: 325, uif_threshold_uma: 645 };
@@ -54,10 +68,17 @@ function getKyc(db, memberId) {
   return db.prepare('SELECT * FROM mx_kyc WHERE member_id = ?').get(memberId) || { status: 'none', id_image_url: null };
 }
 
-/** mock payout（真实 SPEI payout 联调期替换；Provider 形状留此） */
+/** mock payout（真实 payout 联调期替换；Provider 形状留此）——E14：按国 Provider 标识（spei_ref 字段名保留兼容） */
 function payout(db, cashoutRow) {
-  const speiRef = 'CX' + Date.now().toString(36).toUpperCase() + String(cashoutRow.id % 97).padStart(2, '0');
-  return { spei_ref: speiRef, provider: 'MOCK_STP', eta: '1-2h' };
+  const suffix = Date.now().toString(36).toUpperCase() + String(cashoutRow.id % 97).padStart(2, '0');
+  const byCountry = {
+    MX: { prefix: 'CX', provider: 'MOCK_STP' },
+    CO: { prefix: 'NEQ', provider: 'MOCK_NEQUI' },
+    CL: { prefix: 'TRF', provider: 'MOCK_TRANSFERENCIA' },
+    PE: { prefix: 'YAP', provider: 'MOCK_YAPE' },
+  };
+  const def = byCountry[String(cashoutRow.country || 'MX').toUpperCase()] || byCountry.MX;
+  return { spei_ref: def.prefix + suffix, provider: def.provider, eta: '1-2h' };
 }
 
 const ALLOWED_TRANSITIONS = { review: ['approved', 'rejected'], approved: ['paid', 'rejected'], paid: [], rejected: [] };
@@ -101,4 +122,4 @@ function transition(db, cashoutId, action, opts = {}) {
   return db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashoutId);
 }
 
-module.exports = { getSettings, setSettings, getUma, setUma, validateClabe, getKyc, transition, payout, ALLOWED_TRANSITIONS };
+module.exports = { getSettings, setSettings, getUma, setUma, getAml, validateClabe, getKyc, transition, payout, ALLOWED_TRANSITIONS };

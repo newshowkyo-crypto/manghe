@@ -49,25 +49,34 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
     if (acctErr) return res.json({ code: 422, msg: acctErr, data: null });
     if (!clabe_name || !String(clabe_name).trim()) return res.json({ code: 422, msg: 'ERR_BAD_NAME: 姓名必填', data: null });
 
-    // KYC 门槛（≥MX$2,000）
+    // KYC 门槛（E13：MX≥MX$2,000 沿用；其他国走 aml_<cc> minor 阈值）
+    const aml = cashoutLib.getAml(db, coCountry);
+    const kycThreshold = aml.mode === 'minor' ? aml.kyc_threshold_minor : settings.kyc_threshold_cents;
     let kycRequired = false;
-    if (amount >= settings.kyc_threshold_cents) {
+    if (amount >= kycThreshold) {
       const kyc = cashoutLib.getKyc(db, req.user.id);
       if (kyc.status !== 'approved') {
-        return res.json({ code: 423, msg: 'KYC_REQUIRED: requiere verificación de identidad para retiros ≥ MX$2,000', data: { kyc_status: kyc.status } });
+        return res.json({ code: 423, msg: 'KYC_REQUIRED: requiere verificación de identidad', data: { kyc_status: kyc.status } });
       }
       kycRequired = true;
     }
 
-    // LFPIORPI（约束 B9）
-    const uma = cashoutLib.getUma(db);
-    const idImageThreshold = Math.floor(uma.id_image_threshold_uma * uma.uma_mxn * 100);
-    const uifThreshold = Math.floor(uma.uif_threshold_uma * uma.uma_mxn * 100);
+    // AML 证件照/UIF（E13：MX=LFPIORPI UMA 换算逐字保留；其他国=minor 阈值，初值 provisional 待合规复核）
+    let idImageThreshold;
+    let uifThreshold;
+    if (aml.mode === 'uma') {
+      const uma = cashoutLib.getUma(db);
+      idImageThreshold = Math.floor(uma.id_image_threshold_uma * uma.uma_mxn * 100);
+      uifThreshold = Math.floor(uma.uif_threshold_uma * uma.uma_mxn * 100);
+    } else {
+      idImageThreshold = aml.id_image_threshold_minor;
+      uifThreshold = aml.uif_threshold_minor;
+    }
     let uifRequired = 0;
     if (amount > idImageThreshold) {
       const kyc = cashoutLib.getKyc(db, req.user.id);
       if (!kyc.id_image_url) {
-        return res.json({ code: 423, msg: 'LFPIORPI_ID_IMAGE: se requiere imagen de identificación (operación > 325 UMA)', data: { kyc_status: kyc.status } });
+        return res.json({ code: 423, msg: 'AML_ID_IMAGE: se requiere imagen de identificación', data: { kyc_status: kyc.status } });
       }
     }
     if (amount > uifThreshold) uifRequired = 1;
