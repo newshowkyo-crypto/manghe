@@ -1,13 +1,20 @@
 // 码池预灌（任务卡 J20）：J06 全部 digital SKU × 200 码（MX-XXXX-XXXX，crypto 随机），幂等
+// L07：生产环境拒绝执行——seed_pool 是联调假码，生产真实码走 scripts/import-digital-codes.js
 process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
 const crypto = require('crypto');
 const { getDB, init } = require('../lib/db');
+const guard = require('../lib/mock-guard');
 
 const PER_SKU = 200;
 
 function codeStr() {
   const seg = () => crypto.randomBytes(2).toString('hex').toUpperCase();
   return `MX-${seg()}-${seg()}`;
+}
+
+if (guard.isProd() && !guard.mockAllowedInProd()) {
+  console.error('[seed-digital-codes] FATAL: 生产环境禁止灌 seed_pool 假码；真实码请用 scripts/import-digital-codes.js --file codes.csv');
+  process.exit(1);
 }
 
 function main() {
