@@ -49,7 +49,9 @@ router.post('/register', async (req, res) => {
     INSERT INTO member (mobile, password, invite_code, inviter_id, register_ip)
     VALUES (?, ?, ?, ?, ?)
   `).run(mobile, hashedPassword, newInviteCode, inviter_id, req.ip);
-  
+  // E08：注册锁定币种（D-E1，country 由 ctry/geo 头/geoip 解析）
+  try { require('../lib/currency').applyMemberCurrency(db, info.lastInsertRowid, require('../lib/currency').countryFromReq(req)); } catch (e) { console.error('[register-currency]', e.message); }
+
   const token = jwt.sign({ id: info.lastInsertRowid, mobile, auth_state:fingerprint('member',{id:info.lastInsertRowid,password:hashedPassword},JWT_SECRET) }, JWT_SECRET, { expiresIn: '7d' });
   // 注册钩子（J10 裂变绑定 + J26 welcome 奖；try/catch 不阻塞注册）
   try {

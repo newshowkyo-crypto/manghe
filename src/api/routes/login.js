@@ -172,6 +172,8 @@ router.post('/account_register', (req, res) => {
     INSERT INTO member (mobile, email, username, password, invite_code, inviter_id, register_ip)
     VALUES (?, ?, ?, ?, ?, ?, ?)
   `).run(account, account, account, hashedPassword, newInviteCode, inviter_id, req.ip);
+  // E08：注册锁定币种（D-E1）
+  try { require('../lib/currency').applyMemberCurrency(db, result.lastInsertRowid, require('../lib/currency').countryFromReq(req)); } catch (e) { console.error('[register-currency]', e.message); }
   
   res.json({ code: 200, msg: '注册成功', data: { id: result.lastInsertRowid } });
 });
@@ -301,6 +303,8 @@ router.post('/email_password_register', (req, res) => {
     INSERT INTO member (email, password, invite_code, register_ip)
     VALUES (?, ?, ?, ?)
   `).run(email, hashedPassword, newInviteCode, req.ip);
+  // E08：注册锁定币种（D-E1）
+  try { require('../lib/currency').applyMemberCurrency(db, result.lastInsertRowid, require('../lib/currency').countryFromReq(req)); } catch (e) { console.error('[register-currency]', e.message); }
   
   res.json({ code: 200, msg: '注册成功', data: { id: result.lastInsertRowid } });
 });

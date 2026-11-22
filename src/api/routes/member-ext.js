@@ -583,9 +583,12 @@ router.get('/withdrawal_banks',(req,res)=>{
 // 实际挂载路径 /api/member/wallet（member-ext 挂载于 /api/member，见 index.js）；
 // 数据面 = lib/wallet.js（balance_mx 分 / prize_cash 分，唯一资金入口）
 router.get('/wallet', (req, res) => {
-  const m = getDB().prepare('SELECT balance_mx, prize_cash FROM member WHERE id = ?').get(req.user.id);
+  const m = getDB().prepare('SELECT balance_mx, prize_cash, currency_code FROM member WHERE id = ?').get(req.user.id);
   if (!m) return res.json({ code: 404, msg: '会员不存在', data: null });
   const kycThreshold = Number(process.env.MX_KYC_THRESHOLD_MX) || 200000; // MXN 分（MX$2,000）
+  const currency = require('../lib/currency');
+  const currencyCode = m.currency_code || 'MXN';
+  const def = currency.isSupported(currencyCode) ? currency.CURRENCIES[currencyCode] : currency.CURRENCIES.MXN;
   return res.json({
     code: 200, msg: 'success',
     data: {
@@ -594,6 +597,8 @@ router.get('/wallet', (req, res) => {
       prize_cash: m.prize_cash,
       prize_cash_withdrawable: m.prize_cash > 0,
       kyc_required_threshold_mx: kycThreshold,
+      currency: currencyCode,          // E08：余额计价币种（minor unit）
+      currency_symbol: def.symbol,     // 展示符号（MX$/COP$/CLP$/S/）
     },
   });
 });

@@ -50,4 +50,19 @@ function currencyForCountry(cc) {
   return COUNTRY_CURRENCY[String(cc || '').toUpperCase()] || null;
 }
 
-module.exports = { CURRENCIES, COUNTRY_CURRENCY, isSupported, toMinor, toMajor, formatMinor, currencyForCountry };
+/** 注册时锁定会员币种（E08/D-E1）：开放白名单国按映射，其余一律 MXN；锁定后不可改 */
+function applyMemberCurrency(db, memberId, country) {
+  const cc = String(country || '').toUpperCase();
+  const code = COUNTRY_CURRENCY[cc] || 'MXN';
+  db.prepare('UPDATE member SET currency_code = ? WHERE id = ?').run(code, memberId);
+  return code;
+}
+
+/** 从请求解析国别（与 attribution E03 同源优先级：ctry query > X-Geo-Country 头 > geoip 中间件 > MX） */
+function countryFromReq(req) {
+  const q = (req && req.query) || {};
+  const h = (req && req.headers) || {};
+  return String(q.ctry || h['x-geo-country'] || (req && req.geoCountry) || 'MX').toUpperCase();
+}
+
+module.exports = { CURRENCIES, COUNTRY_CURRENCY, isSupported, toMinor, toMajor, formatMinor, currencyForCountry, applyMemberCurrency, countryFromReq };
