@@ -5,7 +5,7 @@ const express = require('express');
 const crypto = require('crypto');
 const { getDB } = require('../lib/db');
 const authMiddleware = require('../middleware/auth');
-const threePL = require('../services/3pl-mock');
+const threePL = require('../services/3pl'); // L06：Provider 抽象（TPL_MODE=mock|estafeta；生产禁 mock 面单）
 
 const router = express.Router();
 
@@ -48,8 +48,8 @@ router.get('/api/prizes', authMiddleware, (req, res) => {
   return res.json({ code: 200, msg: 'success', data: { country, items } });
 });
 
-// POST /api/prize/shipping_request — 发货申请（MX 白名单 + 地址校验）
-router.post('/api/prize/shipping_request', authMiddleware, (req, res) => {
+// POST /api/prize/shipping_request — 发货申请（MX 白名单 + 地址校验；L06 面单创建 async 化）
+router.post('/api/prize/shipping_request', authMiddleware, async (req, res) => {
   try {
     const db = getDB();
     const { user_goods_id, address_id } = req.body || {};
@@ -77,7 +77,7 @@ router.post('/api/prize/shipping_request', authMiddleware, (req, res) => {
 
     const shippingId = 'S' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
     const carrier = 'estafeta'; // Estafeta 优先（DHL 备用，config 可切）
-    const label = threePL.createLabel(carrier);
+    const label = await threePL.createLabel(carrier); // L06：真实态 async（mock 同步值 await 兼容）；抛错→catch 回业务码
     db.prepare(`INSERT INTO mx_shipping
       (shipping_id, member_id, prize_record_id, address_id, carrier, label_no, fee, status, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, 'queued', datetime('now'), datetime('now'))`)
@@ -90,14 +90,14 @@ router.post('/api/prize/shipping_request', authMiddleware, (req, res) => {
   }
 });
 
-// GET /api/prize/shipping/:id/track — 轨迹（mock 每查询 +1 步）
-router.get('/api/prize/shipping/:id/track', authMiddleware, (req, res) => {
+// GET /api/prize/shipping/:id/track — 轨迹（mock 每查询 +1 步；estafeta 态本地不推步，webhook 联调期接）
+router.get('/api/prize/shipping/:id/track', authMiddleware, async (req, res) => {
   const db = getDB();
   const row = db.prepare('SELECT * FROM mx_shipping WHERE shipping_id = ? AND member_id = ?').get(req.params.id, req.user.id);
   if (!row) return res.json({ code: 404, msg: '发货单不存在', data: null });
   db.prepare("UPDATE mx_shipping SET status = ?, updated_at = datetime('now') WHERE id = ?").run(threePL.advance(row.status), row.id);
   const fresh = db.prepare('SELECT * FROM mx_shipping WHERE id = ?').get(row.id);
-  return res.json({ code: 200, msg: 'success', data: threePL.trackView(fresh) });
+  return res.json({ code: 200, msg: 'success', data: await threePL.trackView(fresh) }); // L06：真实态 async
 });
 
 module.exports = router;
