@@ -1,9 +1,10 @@
-// psp-gateway — 多国 PSP 聚合层（LOOP-E05 / D-E3 冻结决策）
-// Provider 注册表按国家路由：MX=mx-psp 适配器（SPEI/OXXO/card/usdt），CO/CL/PE=dLocal 聚合
+// psp-gateway — 多国 PSP 聚合层（LOOP-E05 / D-E3 冻结决策；编排版：PSP_<CC> env 路由，不锁定 dLocal）
+// Provider：mock=mx-psp 适配器（SPEI/OXXO/card/usdt，非生产）/ dlocal=dLocal 聚合 / generic=任意自有通道（D0）
 // 通道限额=本币 minor unit（E04 currency 校验量纲）；红线：无供应商确认绝不伪造 paid（回调必须走验签）
 const currency = require('../../lib/currency');
 const mxAdapter = require('./mx-adapter');
 const dlocal = require('./dlocal');
+const generic = require('./generic');
 
 // 各国可用通道与限额（minor unit；初值为运营占位，可在 track_settings 覆盖——E15 接配置）
 const CHANNELS_BY_COUNTRY = {
@@ -35,20 +36,46 @@ const CHANNELS_BY_COUNTRY = {
 
 const PROVIDERS_BY_COUNTRY = { MX: mxAdapter, CO: dlocal, CL: dlocal, PE: dlocal };
 
-// L04：MX 收款 Provider 切换（MX_PROVIDER=dlocal → MX 单走 dLocal 托管页；缺省 mock=mx-psp 模拟四通道）
-function mxProviderName() {
-  return process.env.MX_PROVIDER === 'dlocal' ? 'dlocal' : 'mock';
+// ==== PSP 编排层（多供应商可插拔，不锁定 dLocal）====
+// Provider 注册表：mock=mx-psp 模拟（非生产）/ dlocal=dLocal 聚合 / generic=任意自有通道
+//   （朋友的 D0 结算通道走 generic：填 GENERIC_PSP_BASE_URL/API_KEY/SECRET 即用）
+const PSP_MODULES = { mock: mxAdapter, dlocal, generic };
+const PSP_DEFAULTS = { MX: 'mock', CO: 'dlocal', CL: 'dlocal', PE: 'dlocal' };
+const PSP_NAMES = Object.keys(PSP_MODULES);
+
+/** 国别→PSP 编排解析：env PSP_<CC>=mock|dlocal|generic（缺省见 PSP_DEFAULTS）
+ *  兼容：MX_PROVIDER=dlocal 等价 PSP_MX=dlocal（LOOP-J L04 老 env，不破坏既有部署） */
+function resolvePsp(cc) {
+  const c = String(cc || '').toUpperCase();
+  const envVal = process.env['PSP_' + c];
+  // mock=mx-psp 模拟通道，仅对 MX 有意义；其余国配 mock 视为无效回落缺省
+  if (envVal && PSP_NAMES.includes(envVal) && (envVal !== 'mock' || c === 'MX')) return envVal;
+  if (c === 'MX' && process.env.MX_PROVIDER === 'dlocal') return 'dlocal';
+  return PSP_DEFAULTS[c] || null;
 }
-/** 按 cc 解析 Provider（MX 在 dlocal 模式下动态路由到 dLocal；其余按注册表） */
+
+function providerByName(name) {
+  return PSP_MODULES[name] || null;
+}
+
+/** 按 cc 解析 Provider 实例（编排路由；BR/AR 无缺省=未开放） */
 function providerFor(cc) {
-  if (cc === 'MX' && mxProviderName() === 'dlocal') return dlocal;
-  return PROVIDERS_BY_COUNTRY[cc] || null;
+  const name = resolvePsp(cc);
+  if (!name) return null;
+  return name === 'mock' ? (PROVIDERS_BY_COUNTRY[cc] || null) : providerByName(name);
 }
-/** 展示用通道表：MX dlocal 真实态剔除 usdt（真实收款不存在假地址链上通道，D-J1） */
+
+/** L04 兼容导出：MX 当前 Provider 名 */
+function mxProviderName() {
+  return resolvePsp('MX') || 'mock';
+}
+
+/** 展示用通道表：MX 走任一真实 Provider（dlocal/generic）时剔除 usdt（真实收款不存在假地址链上通道，D-J1） */
 function channelsForCountry(cc) {
   const list = (CHANNELS_BY_COUNTRY[String(cc || '').toUpperCase()] || []).slice();
-  if (String(cc).toUpperCase() === 'MX' && mxProviderName() === 'dlocal') {
-    return list.filter((c) => c.channel !== 'usdt');
+  const c = String(cc || '').toUpperCase();
+  if (c === 'MX' && resolvePsp('MX') !== 'mock' && resolvePsp('MX') !== null) {
+    return list.filter((ch) => ch.channel !== 'usdt');
   }
   return list;
 }
@@ -72,14 +99,14 @@ function checkLimit(country, channel, amountMinor) {
 }
 
 /** 创建充值单：返回通道凭证（含 country/currency/amount_minor）
- *  LOOP-I：async 化（dLocal 真实态需网络调用；mx-psp/其余同步返回值经 async 包装语义不变） */
+ *  LOOP-I：async 化（真实 Provider 需网络调用；mock 同步返回值经 async 包装语义不变） */
 async function createDeposit(country, channel, amountMinor, payId) {
   const cc = String(country || '').toUpperCase();
   const provider = providerFor(cc);
   if (!provider) { const e = new Error(`ERR_REGION_NOT_OPEN: ${country} 未开放`); e.code = 'ERR_REGION_NOT_OPEN'; e.businessCode = 422; throw e; }
-  // L04：MX dlocal 真实态禁 usdt（无真实链上收款，不得展示/受理）
-  if (cc === 'MX' && mxProviderName() === 'dlocal' && channel === 'usdt') {
-    const e = new Error('ERR_CHANNEL_UNAVAILABLE_REAL: MX 真实收款（dLocal）不提供 USDT 通道');
+  // L04（编排版）：MX 走任一真实 Provider 时禁 usdt（无真实链上收款，不得展示/受理）
+  if (cc === 'MX' && resolvePsp('MX') !== 'mock' && channel === 'usdt') {
+    const e = new Error(`ERR_CHANNEL_UNAVAILABLE_REAL: MX 真实收款（${resolvePsp('MX')}）不提供 USDT 通道`);
     e.code = 'ERR_CHANNEL_UNAVAILABLE_REAL'; e.businessCode = 422; throw e;
   }
   const def = checkLimit(cc, channel, amountMinor);
@@ -103,4 +130,18 @@ function verifySignature(country, headers) {
   return provider.verifySignature(headers);
 }
 
-module.exports = { CHANNELS_BY_COUNTRY, PROVIDERS_BY_COUNTRY, createDeposit, parseCallback, verifySignature, channelDef, checkLimit, channelsForCountry, mxProviderName };
+// ==== 按 Provider 名直取（回调端点用，不经国别编排）====
+function parseCallbackOf(name, raw) {
+  const provider = providerByName(name);
+  if (!provider) return { pay_id: null, provider_txn_id: null, status: null, currency: null, amount: null };
+  return provider.parseCallback(raw);
+}
+
+function verifySignatureOf(name, headers, rawBody) {
+  const provider = providerByName(name);
+  if (!provider || !provider.verifySignature) return false;
+  // generic 需要 rawBody 参与 HMAC；dlocal 只用头（多传忽略）
+  return provider.verifySignature(headers, rawBody);
+}
+
+module.exports = { CHANNELS_BY_COUNTRY, PROVIDERS_BY_COUNTRY, PSP_MODULES, PSP_DEFAULTS, resolvePsp, createDeposit, parseCallback, verifySignature, parseCallbackOf, verifySignatureOf, channelDef, checkLimit, channelsForCountry, mxProviderName };

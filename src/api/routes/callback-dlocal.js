@@ -1,8 +1,9 @@
-// /api/callback/dlocal（LOOP-E07 / D-E3；D01 原子骨架照抄）
-// 验签 401（dLocal 头规范，timingSafeEqual）→ 原子入账事务：占位（provider_txn_id，仅 pending/expired）
+// /api/callback/dlocal · /api/callback/generic（LOOP-E07 / D-E3；D01 原子骨架；编排版泛化）
+// 验签 401（按 Provider 规范，timingSafeEqual）→ 原子入账事务：占位（provider_txn_id，仅 pending/expired）
 //   → 金额+币种核对不符标 failed → 首充赠送（engine.grant savepoint）→ 本金 credit（wallet 唯一入口）
 //   —— 任一步抛错整体回滚（订单回 pending，重推自愈）；dup 不重复入账
 // 钩子链（事务外，try/catch 不回滚入账）：agency.onNetDeposit + capi.emit + campaigns.onDepositPaid
+// 编排版：入账逻辑一份，按 Provider 名验签/解析（dLocal=规范头四段；generic=HMAC rawBody）
 const express = require('express');
 const { getDB } = require('../lib/db');
 const gateway = require('../services/psp-gateway');
@@ -14,23 +15,25 @@ const wallet = require('../lib/wallet');
 const router = express.Router();
 
 // 原始体由 index.js 全局 express.json verify 钩子捕获（仅 /api/callback/ 前缀）
-router.post('/api/callback/dlocal', (req, res) => {
-  handleCallback(getDB(), req, res).catch((e) => {
-    console.error('[callback/dlocal]', e.message);
-    res.json({ code: 500, msg: 'Error interno del servidor', data: null });
+function mount(path, providerName) {
+  router.post(path, (req, res) => {
+    handleCallback(getDB(), req, res, providerName).catch((e) => {
+      console.error('[callback/' + providerName + ']', e.message);
+      res.json({ code: 500, msg: 'Error interno del servidor', data: null });
+    });
   });
-});
+}
+mount('/api/callback/dlocal', 'dlocal');
+mount('/api/callback/generic', 'generic'); // 自有/D0 通道回调端点（GENERIC_PSP_SECRET 验签）
 
-async function handleCallback(db, req, res) {
+async function handleCallback(db, req, res, providerName = 'dlocal') {
   const raw = (req.rawBody || Buffer.from('')).toString('utf-8');
-  // 1. 验签：失败 401，不进任何事务
-  //    L04：'CO' 仅作 dLocal Provider 选择器（验签/解析与国别无关，按 dLocal 规范头验证）；
-  //    MX 单在 MX_PROVIDER=dlocal 时同样落此端点（订单自身 currency/amount 做核对）
-  if (!gateway.verifySignature('CO', req.headers || {})) {
+  // 1. 验签：失败 401，不进任何事务（订单自身 currency/amount 做核对，与国别无关）
+  if (!gateway.verifySignatureOf(providerName, req.headers || {}, raw)) {
     return res.status(401).json({ code: 401, msg: 'invalid signature', data: null });
   }
-  // 2. 解析（dLocal JSON → 同构五字段）
-  const parsed = gateway.parseCallback('CO', raw);
+  // 2. 解析（Provider JSON → 同构五字段）
+  const parsed = gateway.parseCallbackOf(providerName, raw);
   if (!parsed.pay_id || !parsed.provider_txn_id) {
     return res.json({ code: 400, msg: '缺少 pay_id/provider_txn_id', data: null });
   }

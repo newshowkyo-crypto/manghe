@@ -58,11 +58,24 @@ function buildItems(db, { escapeHatch = null } = {}) {
   items.push(['登录通道（验证码登录可达+微信扫码）', loginSrc.includes("'/sms_login'") && loginSrc.includes("'/send_sms'") && !loginSrc.includes("短信发送未实现"),
     '验证码端点已就绪（恒 ✔）；微信扫码需开放平台凭证后接入（当前 Pronto 占位）']);
 
-  // ---- L09 新增 5 项（MOCK 态如实 ✘） ----
-  // 8. MX 真实收款（dLocal 通道）：MX_PROVIDER=dlocal + 凭证齐 + DLOCAL_MOCK=off
-  const dlocalCfg = require('../services/psp-gateway/dlocal').config();
-  items.push(['MX 真实收款（dLocal 通道，非模拟适配器）', process.env.MX_PROVIDER === 'dlocal' && dlocalCfg.realReady && process.env.DLOCAL_MOCK === 'off',
-    '设 MX_PROVIDER=dlocal + DLOCAL_LOGIN/TRANS_KEY/SECRET + DLOCAL_MOCK=off（沙箱联调后开流量；缺省 MX 走模拟适配器，生产被 L03 mock-guard 拒）']);
+  // ---- L09 新增 5 项（MOCK 态如实 ✘；编排版）----
+  // 8. MX 真实收款：PSP_MX 编排解析到任一真实 Provider 且其凭证齐（dlocal / generic=D0 自有通道）
+  try {
+    const gateway = require('../services/psp-gateway');
+    const mxPsp = gateway.resolvePsp('MX');
+    let mxRealOk = false;
+    let mxHint = '设 PSP_MX=dlocal（+DLOCAL_* 凭证）或 PSP_MX=generic（+GENERIC_PSP_BASE_URL/API_KEY/SECRET，自有/D0 通道）——沙箱联调后开流量；缺省 MX 走模拟适配器，生产被 L03 mock-guard 拒';
+    if (mxPsp === 'dlocal') {
+      const c = require('../services/psp-gateway/dlocal').config();
+      mxRealOk = c.realReady && process.env.DLOCAL_MOCK === 'off';
+      mxHint += '（当前 PSP_MX=dlocal：DLOCAL_MOCK=' + (process.env.DLOCAL_MOCK || 'on') + '，realReady=' + c.realReady + '）';
+    } else if (mxPsp === 'generic') {
+      const c = require('../services/psp-gateway/generic').config();
+      mxRealOk = c.realReady;
+      mxHint += '（当前 PSP_MX=generic：realReady=' + c.realReady + '，差 ' + ['baseUrl', 'apiKey', 'secret'].filter((k) => !c[k]).join('/') + '）';
+    }
+    items.push(['MX 真实收款（编排 Provider=' + (mxPsp || 'none') + '，非模拟适配器）', mxRealOk, mxHint]);
+  } catch (e) { items.push(['MX 真实收款', false, e.message]); }
 
   // 9. 回调验签密钥安全（复用 L03 mock-guard 判定，不重复实现）
   items.push(['回调验签密钥安全（MX_PSP_SECRET ≥32 位强随机）', !require('../lib/mock-guard').pspSecretUnsafe(),
