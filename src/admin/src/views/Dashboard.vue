@@ -28,6 +28,22 @@
       </el-col>
     </el-row>
 
+    <!-- H04：可视化（echarts 趋势 + 国别饼图） -->
+    <el-row :gutter="20" style="margin-top: 20px">
+      <el-col :span="14">
+        <el-card shadow="hover">
+          <template #header>Tendencia 7 días（Recarga / Registro / Apertura）</template>
+          <div ref="trendChart" style="height: 320px" />
+        </el-card>
+      </el-col>
+      <el-col :span="10">
+        <el-card shadow="hover">
+          <template #header>Recarga por país（USD）</template>
+          <div ref="countryChart" style="height: 320px" />
+        </el-card>
+      </el-col>
+    </el-row>
+
     <el-row :gutter="20" style="margin-top: 20px">
       <el-col :span="6">
         <el-card shadow="hover">
@@ -57,6 +73,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import * as echarts from 'echarts'
 import api from '../utils/api'
 
 const stats = ref({
@@ -82,7 +99,44 @@ onMounted(async () => {
   } catch (e) {
     // 保持默认值
   }
+  await renderCharts()
 })
+
+// H04：趋势线 + 国别饼图（echarts；数据源 /admin/stats/daily 与 /admin/track/reports）
+const trendChart = ref(null)
+const countryChart = ref(null)
+
+async function renderCharts() {
+  try {
+    const daily = await api.get('/stats/daily', { params: { days: 7 } })
+    if (daily.code === 200) {
+      const d = daily.data
+      const tc = echarts.init(trendChart.value)
+      tc.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { data: ['Recarga (MXN)', 'Registros', 'Aperturas'] },
+        grid: { left: 60, right: 20, top: 40, bottom: 30 },
+        xAxis: { type: 'category', data: d.days },
+        yAxis: { type: 'value' },
+        series: [
+          { name: 'Recarga (MXN)', type: 'line', smooth: true, data: d.days.map((k) => d.deposits[k] || 0) },
+          { name: 'Registros', type: 'line', smooth: true, data: d.days.map((k) => d.registers[k] || 0) },
+          { name: 'Aperturas', type: 'line', smooth: true, data: d.days.map((k) => d.opens[k] || 0) },
+        ],
+      })
+    }
+    const rep = await api.get('/track/reports')
+    if (rep.code === 200) {
+      const rows = (rep.data.by_country_deposits || []).filter((r) => r.usd !== null && r.usd !== undefined)
+      const cc = echarts.init(countryChart.value)
+      cc.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: USD {c} ({d}%)' },
+        legend: { bottom: 0 },
+        series: [{ type: 'pie', radius: ['40%', '65%'], data: rows.map((r) => ({ name: r.country, value: r.usd })) }],
+      })
+    }
+  } catch (e) { /* 图表数据失败不阻断面板 */ }
+}
 </script>
 
 <style scoped>

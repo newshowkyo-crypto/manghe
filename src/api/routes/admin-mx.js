@@ -214,6 +214,19 @@ router.post('/region/config', adminAuth, requirePermission('update'), audit('upd
 });
 
 // ============ 商品 mx_meta 编辑（H03 / LOOP-G） ============
+// H04：7 日趋势（充值/注册/开盒三序列；adminAuth）
+router.get('/stats/daily', adminAuth, requirePermission('list'), (req, res) => {
+  const days = Math.min(30, Math.max(1, Number(req.query.days) || 7));
+  const db = getDB();
+  const dayList = [];
+  for (let i = days - 1; i >= 0; i--) dayList.push(new Date(Date.now() - i * 86400000).toISOString().slice(0, 10));
+  const q = (sql) => { const m = {}; for (const d of dayList) m[d] = sql(d); return m; };
+  const deposits = q((d) => db.prepare("SELECT COALESCE(SUM(amount),0) s FROM mxpay_order WHERE status='paid' AND date(created_at)=?").get(d).s);
+  const registers = q((d) => db.prepare('SELECT count(*) c FROM member WHERE date(created_at)=?').get(d).c);
+  const opens = q((d) => db.prepare('SELECT count(*) c FROM fair_open_record WHERE date(created_at)=?').get(d).c);
+  return res.json({ code: 200, msg: 'success', data: { days: dayList, deposits, registers, opens } });
+});
+
 router.get('/boxes_lite', adminAuth, requirePermission('list'), (req, res) => {
   const boxes = getDB().prepare('SELECT id, name FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id').all();
   return res.json({ code: 200, msg: 'success', data: { boxes } });
