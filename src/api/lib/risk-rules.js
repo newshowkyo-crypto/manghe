@@ -10,6 +10,42 @@ function thresholds(db) {
   } catch { return def; } // 表缺失（独立夹具）走默认
 }
 
+/** E17：按国阈值覆盖（track_settings.risk_country={"CO":{"register_threshold":2}}；缺省继承全局 riskFlagBase 阈值 3） */
+function countryThresholds(db, country) {
+  const cc = String(country || 'MX').toUpperCase();
+  try {
+    const row = db.prepare("SELECT value FROM track_settings WHERE key = 'risk_country'").get();
+    if (row) {
+      const ov = JSON.parse(row.value)[cc];
+      if (ov) return { country: cc, ...ov };
+    }
+  } catch { /* 默认 */ }
+  return { country: cc };
+}
+
+/** E17 新规则（默认 off，admin 可开）：同国多 IP 充值（同会员当日 ≥N 个不同 IP 充值成功） */
+function ruleSameCountryMultiIp(db, memberId) {
+  const th = thresholds(db);
+  if (!th.same_country_multi_ip) return null;
+  const n = Number(th.same_country_multi_ip) || 3;
+  const cnt = db.prepare("SELECT COUNT(DISTINCT a.ip) c FROM mxpay_order o JOIN attribution a ON a.member_id = o.member_id WHERE o.member_id = ? AND o.status = 'paid' AND a.ip IS NOT NULL AND date(o.created_at) = date('now')").get(memberId).c;
+  if (cnt >= n) return { rule: 'SAME_COUNTRY_MULTI_IP_DEPOSIT', severity: 'warning', detail: `distinct_ips=${cnt} >= ${n}（同日多 IP 充值，人工审）` };
+  return null;
+}
+
+/** E17 新规则（默认 off）：出金请求 IP 国≠注册国 */
+function ruleCrossCountryWithdraw(db, memberId, country) {
+  const th = thresholds(db);
+  if (!th.cross_country_withdraw) return null;
+  const m = db.prepare('SELECT country_code FROM member WHERE id = ?').get(memberId);
+  const regCountry = String((m && m.country_code) || 'MX').toUpperCase();
+  const reqCountry = String(country || '').toUpperCase();
+  if (reqCountry && regCountry && reqCountry !== regCountry) {
+    return { rule: 'CROSS_COUNTRY_WITHDRAW', severity: 'warning', detail: `register=${regCountry} request_ip=${reqCountry}（出金 IP 国别不符，人工审）` };
+  }
+  return null;
+}
+
 /** 规则1：新号首提比例（注册≤7d 且 首提/净充值 > 阈值） */
 function ruleFirstWithdraw(db, memberId) {
   const th = thresholds(db);
@@ -61,10 +97,11 @@ function ruleRecycleAbnormal(db, memberId) {
   return null;
 }
 
-/** 评估会员 → 告警写 risk_alert（legacy 表）；幂等（同 rule+会员+当日只写一次） */
-function evaluate(db, memberId) {
+/** 评估会员 → 告警写 risk_alert（legacy 表）；幂等（同 rule+会员+当日只写一次）
+ * E17：country 可选（出金链路传请求 IP 国别触发 CROSS_COUNTRY_WITHDRAW） */
+function evaluate(db, memberId, country) {
   const alerts = [];
-  for (const fn of [ruleFirstWithdraw, ruleSameSourceGraph, ruleRecycleAbnormal]) {
+  for (const fn of [ruleFirstWithdraw, ruleSameSourceGraph, ruleRecycleAbnormal, ruleSameCountryMultiIp, (d, m) => ruleCrossCountryWithdraw(d, m, country)]) {
     const a = fn(db, memberId);
     if (!a) continue;
     const dayKey = new Date().toISOString().slice(0, 10);
@@ -80,4 +117,4 @@ function evaluate(db, memberId) {
   return alerts;
 }
 
-module.exports = { evaluate, thresholds, ruleFirstWithdraw, ruleSameSourceGraph, ruleRecycleAbnormal };
+module.exports = { evaluate, thresholds, countryThresholds, ruleFirstWithdraw, ruleSameSourceGraph, ruleRecycleAbnormal, ruleSameCountryMultiIp, ruleCrossCountryWithdraw };
