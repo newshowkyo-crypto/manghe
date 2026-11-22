@@ -23,7 +23,7 @@ const baseKeys = new Set(flatKeys(base));
 
 // 1) 五语 key 集一致
 const issues = [];
-for (const lang of ['zh-CN', 'zh-TW', 'en-US', 'es-419', 'pt-BR', 'ko-KR', 'ja-JP', 'ar-AE', 'es-ES']) {
+for (const lang of ['zh-CN', 'zh-TW', 'en-US', 'es-419', 'es-CO', 'es-CL', 'es-PE', 'pt-BR', 'ko-KR', 'ja-JP', 'ar-AE', 'es-ES']) { // E16：三国变体入清单
   const p = path.join(LOC_DIR, lang + '.json');
   if (!fs.existsSync(p)) continue;
   const j = JSON.parse(fs.readFileSync(p, 'utf-8'));

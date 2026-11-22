@@ -7,6 +7,9 @@ const zhCN = localeModules['../locales/zh-CN.json']
 const zhTW = localeModules['../locales/zh-TW.json']
 const enUS = localeModules['../locales/en-US.json']
 const es419 = localeModules['../locales/es-419.json']
+const esCO = localeModules['../locales/es-CO.json']
+const esCL = localeModules['../locales/es-CL.json']
+const esPE = localeModules['../locales/es-PE.json']
 const esMX = localeModules['../locales/es-MX.json']
 const jaJP = localeModules['../locales/ja-JP.json']
 const esES = localeModules['../locales/es-ES.json']
@@ -31,7 +34,7 @@ export const LOCALES = [
 const STORAGE_KEY = 'v6_locale'
 
 // E02：国别→语言映射（开放白名单国家；D-E5）。MX 用户 es-MX 零变化；其余开放国 es-419 拉美通用
-export const COUNTRY_LOCALE = { MX: 'es-MX', CO: 'es-419', CL: 'es-419', PE: 'es-419' }
+export const COUNTRY_LOCALE = { MX: 'es-MX', CO: 'es-CO', CL: 'es-CL', PE: 'es-PE' } // E16：国别变体（es-419 保留为未列拉美国兜底）
 const GEO_KEY = 'v6_geo_country'
 
 export function localeForCountry(cc) {
@@ -66,6 +69,9 @@ export const i18n = createI18n({
     'zh-TW': zhTW,
     'en-US': enUS,
     'es-419': es419,
+    'es-CO': esCO,
+    'es-CL': esCL,
+    'es-PE': esPE,
     'es-MX': esMX,
     'ja-JP': jaJP,
     'es-ES': esES,
