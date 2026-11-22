@@ -2704,7 +2704,9 @@
     "check_status": "Check deposit status",
     "status": "Status",
     "card_pending": "Card verification in progress (mock 3DS)",
-    "foreign_note": "Your region currently supports card & USDT only (USD-denominated)"
+    "foreign_note": "Your region currently supports card & USDT only (USD-denominated)",
+    "pay_now": "Pay now",
+    "reference": "Reference"
   },
   "fo": {
     "title": "Open result",
@@ -2762,7 +2764,13 @@
     "err_clabe": "Invalid CLABE",
     "err_name": "Enter holder name",
     "success": "Request sent — review in 1-2h",
-    "kyc_required": "Identity verification required (≥MX$2,000)"
+    "kyc_required": "Identity verification required (≥MX$2,000)",
+    "account_nequi": "Nequi phone",
+    "account_rut": "RUT",
+    "account_cci": "CCI account",
+    "account_hint_COP": "Make sure the payout account is your own",
+    "account_hint_CLP": "Make sure the payout account is your own",
+    "account_hint_PEN": "Make sure the payout account is your own"
   },
   "mxpool": {
     "open_label": "Open-box balance",
@@ -2776,7 +2784,12 @@
   },
   "col": {
     "title": "Withdrawal history",
-    "clabe_tail": "CLABE"
+    "clabe_tail": "CLABE",
+    "provider_spei": "SPEI transfer",
+    "provider_nequi": "Nequi",
+    "provider_transferencia": "Bank transfer",
+    "provider_yape": "Yape",
+    "provider_ref": "Reference"
   },
   "push": {
     "title": "Notifications",

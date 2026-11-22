@@ -2676,6 +2676,23 @@
     "region_sub": "Estamos preparando sua região. Em breve."
   },
   "paymx": {
-    "foreign_note": "Sua região usa canais em USD (cartão / USDT)"
+    "foreign_note": "Sua região usa canais em USD (cartão / USDT)",
+    "pay_now": "Pagar agora",
+    "reference": "Referência"
+  },
+  "co": {
+    "account_nequi": "Celular Nequi",
+    "account_rut": "RUT",
+    "account_cci": "CCI",
+    "account_hint_COP": "Confirme que a conta de destino é sua",
+    "account_hint_CLP": "Confirme que a conta de destino é sua",
+    "account_hint_PEN": "Confirme que a conta de destino é sua"
+  },
+  "col": {
+    "provider_spei": "Transferência SPEI",
+    "provider_nequi": "Nequi",
+    "provider_transferencia": "Transferência bancária",
+    "provider_yape": "Yape",
+    "provider_ref": "Referência"
   }
 }

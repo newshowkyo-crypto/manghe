@@ -2674,6 +2674,23 @@
     "region_sub": "準備中です。もう少しお待ちください"
   },
   "paymx": {
-    "foreign_note": "お住まいの地域では現在カードとUSDT（USD建て）のみ利用可能です"
+    "foreign_note": "お住まいの地域では現在カードとUSDT（USD建て）のみ利用可能です",
+    "pay_now": "今すぐ支払う",
+    "reference": "リファレンス"
+  },
+  "co": {
+    "account_nequi": "Nequi 電話番号",
+    "account_rut": "RUT",
+    "account_cci": "CCI 口座",
+    "account_hint_COP": "受け取り口座が本人名義か確認してください",
+    "account_hint_CLP": "受け取り口座が本人名義か確認してください",
+    "account_hint_PEN": "受け取り口座が本人名義か確認してください"
+  },
+  "col": {
+    "provider_spei": "SPEI 送金",
+    "provider_nequi": "Nequi",
+    "provider_transferencia": "銀行送金",
+    "provider_yape": "Yape",
+    "provider_ref": "リファレンス"
   }
 }

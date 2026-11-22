@@ -2674,6 +2674,23 @@
     "region_sub": "该区域正在准备中，敬请期待"
   },
   "paymx": {
-    "foreign_note": "你所在的地区暂支持卡支付与 USDT，金额以美元计价"
+    "foreign_note": "你所在的地区暂支持卡支付与 USDT，金额以美元计价",
+    "pay_now": "立即支付",
+    "reference": "支付参考号"
+  },
+  "co": {
+    "account_nequi": "Nequi 手机号",
+    "account_rut": "RUT",
+    "account_cci": "CCI 账户",
+    "account_hint_COP": "请确认收款账户为本人账户",
+    "account_hint_CLP": "请确认收款账户为本人账户",
+    "account_hint_PEN": "请确认收款账户为本人账户"
+  },
+  "col": {
+    "provider_spei": "SPEI 转账",
+    "provider_nequi": "Nequi",
+    "provider_transferencia": "银行转账",
+    "provider_yape": "Yape",
+    "provider_ref": "参考号"
   }
 }

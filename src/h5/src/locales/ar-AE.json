@@ -2676,6 +2676,23 @@
     "region_sub": "نحضر منطقتك. قريباً"
   },
   "paymx": {
-    "foreign_note": "يدعم منطقتك حالياً البطاقة وUSDT بالدولار فقط"
+    "foreign_note": "يدعم منطقتك حالياً البطاقة وUSDT بالدولار فقط",
+    "pay_now": "ادفع الآن",
+    "reference": "المرجع"
+  },
+  "co": {
+    "account_nequi": "هاتف Nequi",
+    "account_rut": "RUT",
+    "account_cci": "حساب CCI",
+    "account_hint_COP": "تأكد أن حساب الاستلام حسابك",
+    "account_hint_CLP": "تأكد أن حساب الاستلام حسابك",
+    "account_hint_PEN": "تأكد أن حساب الاستلام حسابك"
+  },
+  "col": {
+    "provider_spei": "تحويل SPEI",
+    "provider_nequi": "Nequi",
+    "provider_transferencia": "تحويل بنكي",
+    "provider_yape": "Yape",
+    "provider_ref": "المرجع"
   }
 }

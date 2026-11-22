@@ -2676,6 +2676,23 @@
     "region_sub": "준비 중입니다. 조금만 기다려 주세요"
   },
   "paymx": {
-    "foreign_note": "현재 지역에서는 카드/USDT(USD 표시) 결제만 가능합니다"
+    "foreign_note": "현재 지역에서는 카드/USDT(USD 표시) 결제만 가능합니다",
+    "pay_now": "지금 결제하기",
+    "reference": "참조번호"
+  },
+  "co": {
+    "account_nequi": "Nequi 휴대폰 번호",
+    "account_rut": "RUT",
+    "account_cci": "CCI 계좌",
+    "account_hint_COP": "수취 계좌가 본인 명의인지 확인하세요",
+    "account_hint_CLP": "수취 계좌가 본인 명의인지 확인하세요",
+    "account_hint_PEN": "수취 계좌가 본인 명의인지 확인하세요"
+  },
+  "col": {
+    "provider_spei": "SPEI 송금",
+    "provider_nequi": "Nequi",
+    "provider_transferencia": "은행 이체",
+    "provider_yape": "Yape",
+    "provider_ref": "참조번호"
   }
 }

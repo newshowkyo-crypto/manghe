@@ -2704,7 +2704,9 @@
     "check_status": "Consultar estado del depósito",
     "status": "Estado",
     "card_pending": "Verificación de tarjeta en proceso (mock 3DS)",
-    "foreign_note": "Tu región usa canales en USD (tarjeta / USDT). Pronto habrá pago local."
+    "foreign_note": "Tu región usa canales en USD (tarjeta / USDT). Pronto habrá pago local.",
+    "pay_now": "Pagar ahora",
+    "reference": "Referencia"
   },
   "fo": {
     "title": "Resultado de apertura",
@@ -2762,7 +2764,13 @@
     "err_clabe": "CLABE inválida",
     "err_name": "Ingresa el titular",
     "success": "Solicitud enviada",
-    "kyc_required": "KYC requerido"
+    "kyc_required": "KYC requerido",
+    "account_nequi": "Celular Nequi",
+    "account_rut": "RUT",
+    "account_cci": "CCI",
+    "account_hint_COP": "Verifica que la cuenta de destino sea tuya",
+    "account_hint_CLP": "Verifica que la cuenta de destino sea tuya",
+    "account_hint_PEN": "Verifica que la cuenta de destino sea tuya"
   },
   "mxpool": {
     "open_label": "Saldo para abrir",
@@ -2776,7 +2784,12 @@
   },
   "col": {
     "title": "Historial de retiros",
-    "clabe_tail": "CLABE"
+    "clabe_tail": "CLABE",
+    "provider_spei": "Transferencia SPEI",
+    "provider_nequi": "Nequi",
+    "provider_transferencia": "Transferencia bancaria",
+    "provider_yape": "Yape",
+    "provider_ref": "Referencia"
   },
   "push": {
     "title": "Notificaciones",

@@ -8,7 +8,7 @@
       <!-- E03：非 MX 用户提示（通道只剩 card/usdt 时展示） -->
       <div class="foreign-note" v-if="channels.length && !channels.find((c) => c.channel === 'spei')">{{ $t('paymx.foreign_note') }}</div>
       <div class="chips">
-        <div v-for="c in channels" :key="c.channel" class="chip" :class="{ active: c.channel === channel }" @click="channel = c.channel">
+        <div v-for="c in channels" :key="c.channel" class="chip" :class="{ active: c.channel === channel }" @click="switchChannel(c.channel)">
           <span class="chip-name">{{ channelLabel(c.channel) }}</span>
           <span class="chip-limit">{{ limitText(c) }}</span>
         </div>
@@ -20,7 +20,7 @@
           {{ fmt(a) }}
         </div>
       </div>
-      <div class="usd-hint" v-if="usdRate">{{ $t('paymx.usd_hint') }} ≈ USD {{ (amountFen / 100 / usdRate).toFixed(2) }}</div>
+      <div class="usd-hint" v-if="usdRate">{{ $t('paymx.usd_hint') }} ≈ USD {{ usdOf(amountFen) }}</div>
 
       <van-button type="danger" block class="btn" :loading="loading" @click="createQuote">
         {{ $t('paymx.continue') }}
@@ -60,6 +60,15 @@
       <div class="vrow"><span>Red</span><b>{{ voucher.usdt.network }}</b></div>
     </div>
 
+    <!-- dLocal 凭证（F01：CO/CL/PE 托管页跳转） -->
+    <div class="section voucher" v-if="voucher && voucher.provider === 'dlocal'">
+      <h3>{{ dlocalMethodLabel }}</h3>
+      <div class="vrow"><span>{{ $t('paymx.reference') }}</span><b>{{ voucher.reference }}</b></div>
+      <div class="vrow"><span>{{ $t('paymx.amount') }}</span><b>{{ fmtMinor(voucher.currency, voucher.amount_minor) }}</b></div>
+      <countdown :until="dlocalUntil" />
+      <van-button type="primary" block class="btn" @click="goPay">{{ $t('paymx.pay_now') }}</van-button>
+    </div>
+
     <!-- 状态轮询 -->
     <div class="section" v-if="payId">
       <van-button block plain type="primary" :loading="polling" @click="checkStatus">
@@ -75,6 +84,7 @@
 import { showToast } from 'vant'
 import api from '../../utils/api'
 import Countdown from '../../components/Countdown.vue'
+import { formatMinor, CURRENCIES } from '../../utils/money' // F01/F02：币种感知金额
 
 export default {
   name: 'PayMx',
@@ -82,8 +92,9 @@ export default {
   data() {
     return {
       channels: [], usdRate: null,
-      channel: 'spei', amounts: [10000, 20000, 30000, 50000, 100000],
+      channel: 'spei', amounts: [10000, 20000, 30000, 50000, 100000], // MXN 既有静态档（MX 零回归）
       amountFen: 20000,
+      dlocalUntil: 0,
       voucher: null, payId: null, statusText: '', polling: false, loading: false,
     }
   },
@@ -93,15 +104,51 @@ export default {
       this.channels = (r.data.channels || []).filter((c) => c.channel !== undefined)
       this.usdRate = r.data.usd_rate
       if (this.channels.length && !this.channels.find((c) => c.channel === this.channel)) this.channel = this.channels[0].channel
+      this.regenAmounts() // F01：非 MXN 档位按通道 min 生成
     } catch (e) { /* interceptor */ }
   },
+  computed: {
+    currentChannelDef() { return (this.channels || []).find((c) => c.channel === this.channel) || null },
+    dlocalMethodLabel() {
+      const map = { pse: 'PSE', nequi: 'Nequi', webpay: 'Webpay', servipag: 'Servipag', yape: 'Yape', plin: 'PLIN', card: 'Tarjeta', usdt: 'USDT TRC20' }
+      return map[this.voucher && this.voucher.channel] || this.$t('paymx.title')
+    },
+    currentCurrency() {
+      const def = this.currentChannelDef
+      return (def && def.currency) || (this.voucher && this.voucher.currency) || 'MXN'
+    },
+  },
   methods: {
-    fmt(fen) { return 'MX$' + (Number(fen || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 }) },
+    // F02：币种感知金额（接口 currency 优先 → MXN 兜底；MXN 输出与旧 fmt 逐字节一致）
+    fmt(fen) { return formatMinor(this.currentCurrency, fen) },
+    fmtMinor(cur, minor) { return formatMinor(cur || 'MXN', minor) },
+    usdOf(minor) {
+      const cur = this.currentCurrency
+      const def = CURRENCIES[cur] || CURRENCIES.MXN
+      const major = def.minor === 0 ? minor : minor / 100
+      return (major / this.usdRate).toFixed(2)
+    },
+    regenAmounts() {
+      // F01：非 MXN 按通道 min×[1,2,3,5,10] 生成档位（max 裁剪）；MXN 静态档零回归
+      const def = this.currentChannelDef
+      if (!def || !def.currency || def.currency === 'MXN') { this.amounts = [10000, 20000, 30000, 50000, 100000]; return }
+      const mult = [1, 2, 3, 5, 10]
+      let list = mult.map((m) => def.min * m)
+      if (def.max) list = list.filter((v) => v <= def.max)
+      if (!list.length) list = [def.min]
+      this.amounts = list
+      if (!this.amounts.includes(this.amountFen)) this.amountFen = this.amounts[0]
+    },
+    goPay() { if (this.voucher && this.voucher.redirect_url) window.location.href = this.voucher.redirect_url },
     channelLabel(c) {
-      const map = { spei: 'SPEI', oxxo: 'OXXO efectivo', card: 'Tarjeta', usdt: 'USDT TRC20' }
+      const map = { spei: 'SPEI', oxxo: 'OXXO efectivo', card: 'Tarjeta', usdt: 'USDT TRC20', pse: 'PSE', nequi: 'Nequi', webpay: 'Webpay', servipag: 'Servipag', yape: 'Yape', plin: 'PLIN' }
       return map[c] || c
     },
     limitText(c) { return c.max_mx ? `≤ ${this.fmt(c.max_mx)}` : '—' },
+    switchChannel(ch) {
+      this.channel = ch
+      this.regenAmounts()
+    },
     async createQuote() {
       this.loading = true
       try {
