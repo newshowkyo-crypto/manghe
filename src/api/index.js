@@ -29,6 +29,12 @@ if (!portGroup) throw new Error('Unknown V6_PROFILE');
 const PORT = Number(process.env.PORT === undefined ? portGroup.api : process.env.PORT);
 if(!Number.isInteger(PORT) || PORT<0 || PORT>65535)throw new Error('Invalid API port');
 const isProd = process.env.NODE_ENV === 'production';
+// L03：启动自检——生产环境回调验签密钥不安全 → FATAL 拒绝启动（宁可起不来也不裸奔收回调）
+// 逃生门 ALLOW_MOCK_IN_PROD=1（预发联调）放行启动，commercial-readiness 会对此亮 ✘（L09）
+if (isProd && !require('./lib/mock-guard').mockAllowedInProd() && require('./lib/mock-guard').pspSecretUnsafe()) {
+  console.error('[FATAL] NODE_ENV=production 但 MX_PSP_SECRET 未配置/为 dev 默认值/不足 32 位；配置 ≥32 位强随机密钥后重启');
+  process.exit(1);
+}
 
 // 安全响应头
 app.use((req, res, next) => {

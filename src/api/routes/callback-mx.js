@@ -25,8 +25,16 @@ router.post('/api/callback/mxpsp', (req, res) => {
 async function handleCallback(db, req, res) {
   const raw = (req.rawBody || Buffer.from('')).toString('utf-8');
   // 1. 验签：失败 401，不进任何事务
+  //    L03：生产环境密钥不安全时 getSecret 抛错 → 5xx 拒绝服务，绝不带病验签入账
   const sig = req.headers['x-signature'] || '';
-  if (!sign.verify(psp.getSecret(), raw, sig)) {
+  let secret;
+  try {
+    secret = psp.getSecret();
+  } catch (e) {
+    console.error('[callback/mxpsp]', e.message);
+    return res.status(503).json({ code: 503, msg: 'payment verification unavailable', data: null });
+  }
+  if (!sign.verify(secret, raw, sig)) {
     return res.status(401).json({ code: 401, msg: 'invalid signature', data: null });
   }
   // 2. 解析（各通道 parseCallback 同构）

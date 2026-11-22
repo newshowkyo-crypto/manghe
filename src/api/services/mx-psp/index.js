@@ -45,6 +45,14 @@ function createDeposit(payId, channel, amountFen) {
 }
 
 function getSecret() {
+  const guard = require('../../lib/mock-guard'); // L03：生产密钥强制（延迟 require 避免循环依赖；注意本文件在 services/mx-psp/ 下，须 ../../）
+  // 逃生门语义与 assertRealOrNonProd 一致：ALLOW_MOCK_IN_PROD=1（预发）放行，readiness 单独亮 ✘
+  if (guard.isProd() && !guard.mockAllowedInProd() && guard.pspSecretUnsafe()) {
+    const e = new Error('ERR_PSP_SECRET_UNSAFE: 生产环境 MX_PSP_SECRET 未配置/为 dev 默认值/不足 32 位，回调验签拒绝工作');
+    e.code = 'ERR_PSP_SECRET_UNSAFE';
+    e.businessCode = 500;
+    throw e;
+  }
   return process.env.MX_PSP_SECRET || 'dev-mx-psp-secret'; // 联调期换真实密钥（.env 配置）
 }
 
