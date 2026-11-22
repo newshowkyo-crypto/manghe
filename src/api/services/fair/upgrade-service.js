@@ -13,30 +13,40 @@ function getPrize(db, prizeId, memberId) {
   let mx = null;
   try { mx = bg && bg.mx_meta ? JSON.parse(bg.mx_meta) : null; } catch { mx = null; }
   if (!mx) { const e = new Error('ERR_NO_MX_META'); e.businessCode = 422; throw e; }
-  return { prize: p, valueCents: Number(mx.value_cents) || 0 };
+  // E09：价值取 prize.value_basis（开盒时已按会员币种落库；MX 行=mx.value_cents 等值，零变化）
+  const valueCents = Number(p.value_basis) || Number(mx.value_cents) || 0;
+  return { prize: p, valueCents };
 }
 
-function targets(db, stakeCents) {
-  // 目标候选：价值 ≥ 1.05×stake 的 MX 物品（跨盒全池），升序取 5 档
+function targets(db, stakeCents, country) {
+  // 目标候选：价值 ≥ 1.05×stake（跨盒全池），升序取 5 档
+  // E09：非 MX 按国别定价表覆盖候选价值（缺行换算兜底），返回行 mx.value_cents=会员币种
+  const cc = String(country || 'MX').toUpperCase();
+  const pricing = require('../../lib/pricing');
   const rows = db.prepare('SELECT id, goods_name, goods_level, mx_meta FROM blind_box_goods WHERE status = 1 AND mx_meta IS NOT NULL').all()
     .map((r) => { try { return { bg_id: r.id, name: r.goods_name, level: r.goods_level, mx: JSON.parse(r.mx_meta) }; } catch { return null; } })
-    .filter((r) => r && r.mx.value_cents >= stakeCents * 1.05)
+    .filter(Boolean);
+  if (cc !== 'MX') {
+    const ov = pricing.goodsOverride(db, null, cc) || new Map();
+    for (const r of rows) r.mx = { ...r.mx, value_cents: ov.has(r.bg_id) ? ov.get(r.bg_id) : pricing.convertFromMx(cc, r.mx.value_cents) };
+  }
+  return rows
+    .filter((r) => r.mx.value_cents >= stakeCents * 1.05)
     .sort((a, b) => a.mx.value_cents - b.mx.value_cents)
     .slice(0, 5);
-  return rows;
 }
 
-function quote(db, prizeId, memberId, targetBgId) {
+function quote(db, prizeId, memberId, targetBgId, country) {
   const { valueCents } = getPrize(db, prizeId, memberId);
-  const t = targets(db, valueCents).find((x) => x.bg_id === targetBgId);
+  const t = targets(db, valueCents, country).find((x) => x.bg_id === targetBgId);
   if (!t) { const e = new Error('ERR_TARGET_INVALID'); e.businessCode = 422; throw e; }
   const chance = upgrade.upgradeChance(valueCents, t.mx.value_cents);
   return { stake_cents: valueCents, target_bg_id: t.bg_id, target_name: t.name, target_value_cents: t.mx.value_cents, chance_bps: Math.round(chance * 10000) };
 }
 
 /** 结算（事务）：锁定原品→roll→win 换目标品（status=0 新持有）/失败失去原品；record 落审计 */
-function roll(db, memberId, prizeId, targetBgId, clientSeed) {
-  const q = quote(db, prizeId, memberId, targetBgId);
+function roll(db, memberId, prizeId, targetBgId, clientSeed, country) {
+  const q = quote(db, prizeId, memberId, targetBgId, country);
   const { prize, valueCents } = getPrize(db, prizeId, memberId);
   const seed = ensureActiveSeed(db);
   const nonce = db.prepare('SELECT count(*) c FROM fair_open_record WHERE server_seed_id = ?').get(seed.id).c + 1;

@@ -20,6 +20,7 @@ function memDb() {
   require('../migrations/010_mx_upgrade')(db);
   require('../migrations/014_mx_push')(db);
   require('../migrations/015_mx_br')(db);
+  require('../migrations/021_country_price')(db); // E09：房间 country 列（须在 015 建表后跑）
   db.prepare(`INSERT INTO fair_seed (server_seed, seed_hash, status, created_at) VALUES ('trn-seed-01', 'h', 'active', datetime('now'))`).run();
   db.prepare(`INSERT INTO blind_box (id, name, price, status) VALUES (8001, 'Caja', 299, 1)`).run();
   db.prepare(`INSERT INTO blind_box_goods (id, box_id, goods_name, goods_image, goods_level, status, mx_meta) VALUES (1, 8001, 'A', null, 'SR', 1, '{"odds_bps":5000,"value_cents":10000}')`).run();

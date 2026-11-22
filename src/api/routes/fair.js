@@ -58,7 +58,8 @@ router.post('/open', authMiddleware, async (req, res) => {
     const { box_id, client_seed, count } = req.body || {};
     // run 盒占号（K10 / M22-B）：占不到号 422（在扣款事务前，幂等）
     const runClaim = require('../services/fair/box-run').occupyRun(db, Number(box_id), req.user.id);
-    const r = openService.openBox(db, req.user.id, Number(box_id), client_seed, Number(count) || 1);
+    const pricing = require('../lib/pricing');
+    const r = openService.openBox(db, req.user.id, Number(box_id), client_seed, Number(count) || 1, pricing.countryOf(db, req.user.id)); // E09 会员币种开盒
     // Last One 特别奖（占到最后一个号）
     if (runClaim.last_one) {
       try { require('../services/fair/box-run').grantLastOne(db, req.user.id, Number(box_id), r.results[0].open_id); } catch (e) { console.error('[fair] last_one:', e.message); }
@@ -73,7 +74,7 @@ router.post('/open', authMiddleware, async (req, res) => {
       // FirstOpen 主转化（J31：首次成功开盒 → emit；value=盒价，不可关改名）
       if (db.prepare('SELECT count(*) c FROM fair_open_record WHERE member_id = ?').get(req.user.id).c === (r.results || []).length) {
         const attr = db.prepare('SELECT click_id FROM attribution WHERE member_id = ? ORDER BY id DESC LIMIT 1').get(req.user.id);
-        await capi.emit(db, 'FirstOpen', { click_id: attr && attr.click_id, member_id: req.user.id, value: boxPrice, currency: 'MXN' });
+        await capi.emit(db, 'FirstOpen', { click_id: attr && attr.click_id, member_id: req.user.id, value: boxPrice, currency: (require('../lib/currency').currencyForCountry(pricing.countryOf(db, req.user.id)) || 'MXN') });
       }
     } catch (e) { console.error('[fair] campaign hooks:', e.message); }
     return res.json({
@@ -148,20 +149,24 @@ router.get('/run/:box_id', (req, res) => {
 router.get('/list', (req, res) => {
   try {
     const db = getDB();
+    const pricing = require('../lib/pricing');
+    const country = require('../lib/currency').countryFromReq(req); // E09：ctry/geo 头/geoip，缺省 MX
     const boxes = db.prepare('SELECT id, name, cover_image, price, extra_config FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id').all();
     const data = [];
     for (const b of boxes) {
       let mx = null;
       try { mx = (JSON.parse(b.extra_config || '{}').mx) || null; } catch { mx = null; }
       if (!mx || !mx.price_cents) { console.error('[fair/list] skip no-mx box', b.id); continue; }
-      const items = openService.loadMxItems(db, b.id)
-        .map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents }));
-      const evr = fair.validateBoxEV({ price: mx.price_cents, items });
+      const priced = pricing.applyBox(db, b.id, country, { priceCents: mx.price_cents, items: openService.loadMxItems(db, b.id) });
+      if (country !== 'MX' && priced.priceCents === null) continue; // 未上架国跳过（与 no-mx 同语义）
+      const items = priced.items.map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents }));
+      const evr = fair.validateBoxEV({ price: priced.priceCents, items });
       if (!evr.ok) { console.error('[fair/list] skip invalid box', b.id, evr.reasons.join(';')); continue; }
       data.push({
         id: b.id,
         name: b.name,
-        price_cents: mx.price_cents,
+        price_cents: priced.priceCents,
+        currency: require('../lib/currency').currencyForCountry(country) || 'MXN',
         cover: b.cover_image || null,
         age_affinity: mx.age_affinity || 'all', // K06 未写则默认 all（K15/K17 不依赖此字段过滤）
         ev_cents: evr.ev,

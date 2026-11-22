@@ -7,15 +7,29 @@ const battle = require('./battle');
 const wallet = require('../../lib/wallet');
 const { ensureActiveSeed } = require('./open-service');
 
-function loadMxBox(db, boxId) {
+function loadMxBox(db, boxId, country) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(boxId);
   if (!box) { const e = new Error('盒子不存在'); e.businessCode = 404; throw e; }
   let mx = null;
   try { mx = (JSON.parse(box.extra_config || '{}').mx) || null; } catch { mx = null; }
   if (!mx || !mx.price_cents) { const e = new Error('ERR_NOT_MX_BOX'); e.businessCode = 422; throw e; }
+  // E09：国别定价（房间币种锁=创建者国别；MX 原样）
+  const pricing = require('../../lib/pricing');
+  const cc = String(country || 'MX').toUpperCase();
+  if (cc !== 'MX') {
+    const priced = pricing.boxPrice(db, boxId, cc);
+    if (priced) mx = { ...mx, price_cents: priced };
+  }
   const items = db.prepare('SELECT id, goods_name, goods_level, mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1 AND mx_meta IS NOT NULL').all(boxId)
     .map((r) => { try { return { bg_id: r.id, goods_name: r.goods_name, level: r.goods_level, mx: JSON.parse(r.mx_meta) }; } catch { return null; } })
     .filter(Boolean);
+  {
+    const cc = String(country || 'MX').toUpperCase();
+    if (cc !== 'MX') {
+      const ov = pricing.goodsOverride(db, boxId, cc);
+      for (const i of items) i.mx = { ...i.mx, value_cents: ov && ov.has(i.bg_id) ? ov.get(i.bg_id) : pricing.convertFromMx(cc, i.mx.value_cents) };
+    }
+  }
   const sumBps = items.reduce((s, i) => s + (i.mx.odds_bps || 0), 0);
   if (sumBps !== 10000) { const e = new Error('ERR_ODDS_SUM'); e.businessCode = 422; throw e; }
   // loot-table 形态（valueUsd 字段名沿用内核语义，单位=分）
@@ -26,17 +40,18 @@ function loadMxBox(db, boxId) {
   return { box, mx, items, table };
 }
 
-function createRoom(db, memberId, boxId, rounds) {
+function createRoom(db, memberId, boxId, rounds, country) {
   if (![1, 3, 4].includes(rounds)) { const e = new Error('rounds 仅支持 1/3/4'); e.businessCode = 422; throw e; }
-  const { mx } = loadMxBox(db, boxId);
+  const cc = String(country || 'MX').toUpperCase();
+  const { mx } = loadMxBox(db, boxId, cc);
   const fee = mx.price_cents * rounds;
   // 同时最多 1 场进行中（waiting/running）
   const active = db.prepare("SELECT count(*) c FROM mx_battle_room r JOIN mx_battle_entry e ON e.room_id = r.room_id WHERE e.member_id = ? AND r.status IN ('waiting','running')").get(memberId).c;
   if (active >= 1) { const e = new Error('ERR_BATTLE_ACTIVE: 已有进行中对战'); e.businessCode = 422; throw e; }
   const seed = ensureActiveSeed(db);
   const roomId = 'B' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
-  db.prepare(`INSERT INTO mx_battle_room (room_id, box_id, rounds, entry_fee_cents, server_seed_id, status, created_at)
-              VALUES (?, ?, ?, ?, ?, 'waiting', datetime('now'))`).run(roomId, boxId, rounds, fee, seed.id);
+  db.prepare(`INSERT INTO mx_battle_room (room_id, box_id, rounds, entry_fee_cents, server_seed_id, status, country, created_at)
+              VALUES (?, ?, ?, ?, ?, 'waiting', ?, datetime('now'))`).run(roomId, boxId, rounds, fee, seed.id, cc);
   const j = joinRoom(db, memberId, roomId);
   return { ...j, entry_fee_cents: fee, rounds };
 }
@@ -64,7 +79,7 @@ function settle(db, roomId) {
   const room = db.prepare('SELECT * FROM mx_battle_room WHERE room_id = ?').get(roomId);
   const entries = db.prepare('SELECT * FROM mx_battle_entry WHERE room_id = ? ORDER BY id').all(roomId);
   if (entries.length !== 2) { const e = new Error('ERR_NEED_TWO'); e.businessCode = 422; throw e; }
-  const { table, items } = loadMxBox(db, room.box_id);
+  const { table, items } = loadMxBox(db, room.box_id, room.country);
   const seedRow = db.prepare('SELECT * FROM fair_seed WHERE id = ?').get(room.server_seed_id);
   const result = battle.simulateBattle({
     serverSeed: seedRow.server_seed,

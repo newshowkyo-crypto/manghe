@@ -7,24 +7,34 @@ const fair = require('./index');
 const wallet = require('../../lib/wallet');
 const { ensureActiveSeed, loadMxItems } = require('./open-service');
 
-function loadBrBox(db, boxId) {
+function loadBrBox(db, boxId, country) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(boxId);
   const items = loadMxItems(db, boxId);
   if (!box || !items.length) { const e = new Error('ERR_BOX_INVALID'); e.businessCode = 422; throw e; }
+  // E09：国别定价（MX 原样；CO/CL/PE 盒价表价+品价覆盖，缺行换算兜底保 odds 完整）
+  const pricing = require('../../lib/pricing');
+  const cc = String(country || 'MX').toUpperCase();
+  let priceCents = Math.round((box.price || 0) * 100);
+  try { const mx = (JSON.parse(box.extra_config || '{}').mx || {}); if (mx.price_cents) priceCents = mx.price_cents; } catch { /* fallback */ }
+  if (cc !== 'MX') {
+    const priced = pricing.boxPrice(db, boxId, cc);
+    if (priced) priceCents = priced;
+    const ov = pricing.goodsOverride(db, boxId, cc);
+    for (const i of items) i.value_cents = ov && ov.has(i.bg_id) ? ov.get(i.bg_id) : pricing.convertFromMx(cc, i.value_cents);
+  }
   const table = {
     id: 'br-' + boxId, version: 1, createdAt: new Date().toISOString(), note: '',
     items: items.map((i) => ({ id: String(i.bg_id), name: i.goods_name, rarity: i.level || 'SR', weight: i.odds_bps, valueUsd: i.value_cents })),
   };
   const ranges = fair.buildRanges(table.items);
-  let priceCents = Math.round((box.price || 0) * 100);
-  try { const mx = (JSON.parse(box.extra_config || '{}').mx || {}); if (mx.price_cents) priceCents = mx.price_cents; } catch { /* fallback */ }
   return { box, items, table, ranges, mx: { price_cents: priceCents } };
 }
 
 /** 建房（enrolling；报名费=盒价）。D02：扣款+建房+占号同事务（任一步失败整体回滚，杜绝钱扣号未占） */
-function createRoom(db, memberId, boxId, n) {
+function createRoom(db, memberId, boxId, n, country) {
   if (![8, 16, 32, 64].includes(n)) { const e = new Error('N 仅支持 8/16/32/64'); e.businessCode = 422; throw e; }
-  const { mx } = loadBrBox(db, boxId);
+  const cc = String(country || 'MX').toUpperCase();
+  const { mx } = loadBrBox(db, boxId, cc);
   const active = db.prepare(`SELECT count(*) c FROM mx_br_room r JOIN mx_br_entry e ON e.room_id = r.room_id
     WHERE e.member_id = ? AND r.status IN ('enrolling','running')`).get(memberId).c;
   if (active >= 2) { const e = new Error('ERR_BR_LIMIT: 同时最多 2 场'); e.businessCode = 422; throw e; }
@@ -33,9 +43,9 @@ function createRoom(db, memberId, boxId, n) {
     const seed = ensureActiveSeed(db);
     const roomId = 'BR' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
     wallet.debit(db, memberId, mx.price_cents, 'balance', 'fair_open', 'br:' + roomId);
-    db.prepare(`INSERT INTO mx_br_room (room_id, box_id, n_players, entry_fee_cents, server_seed_id, pool_cents, commission_cents, status, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, 'enrolling', datetime('now'))`)
-      .run(roomId, boxId, n, mx.price_cents, seed.id, mx.price_cents, Math.floor(mx.price_cents * 0.15));
+    db.prepare(`INSERT INTO mx_br_room (room_id, box_id, n_players, entry_fee_cents, server_seed_id, pool_cents, commission_cents, status, country, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, 'enrolling', ?, datetime('now'))`)
+      .run(roomId, boxId, n, mx.price_cents, seed.id, mx.price_cents, Math.floor(mx.price_cents * 0.15), cc);
     db.prepare("INSERT INTO mx_br_entry (room_id, member_id, client_seed, alive) VALUES (?, ?, ?, 1)")
       .run(roomId, memberId, crypto.randomBytes(8).toString('hex'));
     lastResult = { room_id: roomId, entry_fee_cents: mx.price_cents, n, need: n - 1 };
@@ -48,16 +58,17 @@ function createRoom(db, memberId, boxId, n) {
 function joinRoom(db, memberId, roomId) {
   const room = db.prepare('SELECT * FROM mx_br_room WHERE room_id = ?').get(roomId);
   if (!room || room.status !== 'enrolling') { const e = new Error('ERR_ROOM_NOT_JOINABLE'); e.businessCode = 422; throw e; }
-  const { mx } = loadBrBox(db, room.box_id);
+  // E09：房间币种锁——入场费按房间 entry_fee_cents（创建者币种），跨币参战同额扣款
   let lastResult = null;
   const tx = db.transaction(() => {
     const dup = db.prepare('SELECT id FROM mx_br_entry WHERE room_id = ? AND member_id = ?').get(roomId, memberId);
     if (dup) { const e = new Error('ERR_ALREADY_JOINED'); e.code = 'ERR_ALREADY_JOINED'; e.businessCode = 409; throw e; }
-    wallet.debit(db, memberId, mx.price_cents, 'balance', 'fair_open', 'br:' + roomId);
+    const fee = room.entry_fee_cents;
+    wallet.debit(db, memberId, fee, 'balance', 'fair_open', 'br:' + roomId);
     db.prepare("INSERT INTO mx_br_entry (room_id, member_id, client_seed, alive) VALUES (?, ?, ?, 1)")
       .run(roomId, memberId, crypto.randomBytes(8).toString('hex'));
     db.prepare("UPDATE mx_br_room SET pool_cents = pool_cents + ?, commission_cents = commission_cents + ? WHERE room_id = ?")
-      .run(mx.price_cents, Math.floor(mx.price_cents * 0.15), roomId);
+      .run(fee, Math.floor(fee * 0.15), roomId);
     const count = db.prepare('SELECT count(*) c FROM mx_br_entry WHERE room_id = ?').get(roomId).c;
     if (count === room.n_players) {
       db.prepare("UPDATE mx_br_room SET status = 'running' WHERE room_id = ?").run(roomId);
@@ -74,7 +85,7 @@ function playRound(db, roomId) {
   if (room.status !== 'running') { const e = new Error('ERR_NOT_RUNNING'); e.businessCode = 422; throw e; }
   const alive = db.prepare('SELECT * FROM mx_br_entry WHERE room_id = ? AND alive = 1 ORDER BY id').all(roomId);
   if (alive.length <= 1) { const e = new Error('ERR_ALREADY_ENDED'); e.businessCode = 422; throw e; }
-  const { table, ranges, items } = loadBrBox(db, room.box_id);
+  const { table, ranges, items } = loadBrBox(db, room.box_id, room.country);
   const seedRow = db.prepare('SELECT * FROM fair_seed WHERE id = ?').get(room.server_seed_id);
   const roundNo = room.round + 1;
   const nonceBase = db.prepare('SELECT count(*) c FROM mx_br_round WHERE room_id = ?').get(roomId).c * alive.length;

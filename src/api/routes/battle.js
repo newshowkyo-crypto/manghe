@@ -10,7 +10,8 @@ router.post('/api/battle/create', authMiddleware, (req, res) => {
   try {
     const db = getDB();
     const { box_id, rounds } = req.body || {};
-    const r = battleService.createRoom(db, req.user.id, Number(box_id), Number(rounds) || 3);
+    const pricing = require('../lib/pricing');
+    const r = battleService.createRoom(db, req.user.id, Number(box_id), Number(rounds) || 3, pricing.countryOf(db, req.user.id)); // E09 房间币种锁
     return res.json({ code: 200, msg: 'success', data: r });
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
@@ -44,7 +45,8 @@ const pvp = require('../services/fair/pvp');
 router.post('/api/battle/pvp/create', authMiddleware, (req, res) => {
   try {
     const db = getDB();
-    const r = pvp.createRoom(db, req.user.id, Number((req.body || {}).box_id) || 8009);
+    const pricing = require('../lib/pricing');
+    const r = pvp.createRoom(db, req.user.id, Number((req.body || {}).box_id) || 8009, pricing.countryOf(db, req.user.id));
     return res.json({ code: 200, msg: 'success', data: r });
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });

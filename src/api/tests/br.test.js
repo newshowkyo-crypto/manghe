@@ -19,6 +19,7 @@ function memDb(seed) {
   require('../migrations/010_mx_upgrade')(db);
   require('../migrations/014_mx_push')(db);
   require('../migrations/015_mx_br')(db);
+  require('../migrations/021_country_price')(db); // E09：房间 country 列+定价表
   db.prepare(`INSERT INTO fair_seed (server_seed, seed_hash, status, created_at) VALUES (?, 'h', 'active', datetime('now'))`).run(seed || 'br-seed-01');
   db.prepare(`INSERT INTO blind_box (id, name, price, status, extra_config) VALUES (8001, 'Caja Gamer', 299, 1, '{"mx":{"price_cents":10000}}')`).run();
   db.prepare(`INSERT INTO blind_box_goods (id, box_id, goods_name, goods_image, goods_level, status, mx_meta) VALUES (1, 8001, 'A', null, 'SR', 1, '{"odds_bps":5000,"value_cents":10000,"fulfill_type":"digital","cashout_rate_bps":9200}')`).run();

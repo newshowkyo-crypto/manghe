@@ -16,6 +16,7 @@ function memDb() {
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
   require('../migrations/003_mx_funds_prizes')(db);
   require('../migrations/009_mx_battle')(db);
+  require('../migrations/021_country_price')(db); // E09：房间 country 列+定价表
   db.prepare(`INSERT INTO fair_seed (server_seed, seed_hash, status, created_at) VALUES ('pvp-seed-01', 'h', 'active', datetime('now'))`).run();
   db.prepare(`INSERT INTO blind_box (id, name, price, status) VALUES (8009, 'Caja PVP', 99, 1)`).run();
   db.prepare(`INSERT INTO blind_box_goods (id, box_id, goods_name, goods_level, status, mx_meta) VALUES (1, 8009, 'Item A', 'SR', 1, '{"odds_bps":5000,"value_cents":10000,"fulfill_type":"digital","cashout_rate_bps":9200}')`).run();

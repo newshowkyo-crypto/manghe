@@ -112,7 +112,7 @@ function applyGuarantee(db, memberId, boxId, mxcfg, items, forcedTicket) {
  * 开盒主流程（一盒一事务）
  * @returns {results:[{nonce,ticket,goods_id,goods_name,value_cents,guaranteed}], seed, spent}
  */
-function openBox(db, memberId, boxId, clientSeed, count) {
+function openBox(db, memberId, boxId, clientSeed, count, country) {
   if (!clientSeed || typeof clientSeed !== 'string' || clientSeed.length > 128) {
     throw codedError('ERR_CLIENT_SEED', 'client_seed 必填（≤128 字符）');
   }
@@ -123,11 +123,15 @@ function openBox(db, memberId, boxId, clientSeed, count) {
   const mx = mxBoxConfig(box);
   if (!mx || !mx.price_cents) throw codedError('ERR_NOT_MX_BOX', '盒子未配置 MX fair 参数');
 
-  const items = loadMxItems(db, boxId);
-  const evr = fair.validateBoxEV({ price: mx.price_cents, items: items.map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents })) });
+  // E09：国别定价（MX 原样零变化；CO/CL/PE 走 country_price/goods_price，EV 按本国币口径校验）
+  const pricing = require('../../lib/pricing');
+  const cc = String(country || 'MX').toUpperCase();
+  const priced = pricing.applyBox(db, boxId, cc, { priceCents: mx.price_cents, items: loadMxItems(db, boxId) });
+  const items = priced.items;
+  const evr = fair.validateBoxEV({ price: priced.priceCents, items: items.map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents })) });
   if (!evr.ok) throw codedError('ERR_EV_INVALID', evr.reasons.join('; '));
 
-  const spent = mx.price_cents * count;
+  const spent = priced.priceCents * count;
   const seed = ensureActiveSeed(db);
 
   const tx = db.transaction(() => {

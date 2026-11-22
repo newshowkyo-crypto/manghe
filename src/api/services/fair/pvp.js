@@ -7,10 +7,17 @@ const { ensureActiveSeed, loadMxItems } = require('./open-service');
 
 const ENTRY_CENTS = 10000; // MX$100 固定档（配置化留 admin）
 
-function loadBox(db, boxId) {
+function loadBox(db, boxId, country) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(boxId);
   const items = loadMxItems(db, boxId);
   if (!box || !items.length) { const e = new Error('ERR_BOX_INVALID'); e.businessCode = 422; throw e; }
+  // E09：国别定价（MX 原样；非 MX 品价覆盖，缺行换算兜底保 odds 完整）
+  const cc = String(country || 'MX').toUpperCase();
+  if (cc !== 'MX') {
+    const pricing = require('../../lib/pricing');
+    const ov = pricing.goodsOverride(db, boxId, cc);
+    for (const i of items) i.value_cents = ov && ov.has(i.bg_id) ? ov.get(i.bg_id) : pricing.convertFromMx(cc, i.value_cents);
+  }
   const table = {
     id: 'pvp-' + boxId, version: 1, createdAt: new Date().toISOString(), note: '',
     items: items.map((i) => ({ id: String(i.bg_id), name: i.goods_name, rarity: i.level || 'SR', weight: i.odds_bps, valueUsd: i.value_cents })),
@@ -18,17 +25,18 @@ function loadBox(db, boxId) {
   return { box, items, table };
 }
 
-function createRoom(db, memberId, boxId) {
+function createRoom(db, memberId, boxId, country) {
   const active = db.prepare(`SELECT count(*) c FROM mx_battle_room r JOIN mx_battle_entry e ON e.room_id = r.room_id
     WHERE e.member_id = ? AND r.status IN ('waiting','running') AND r.room_id LIKE 'PVP-%'`).get(memberId).c;
   if (active >= 1) { const e = new Error('ERR_BATTLE_ACTIVE: 已有进行中 PVP'); e.businessCode = 422; throw e; }
-  const { table } = loadBox(db, boxId);
+  const cc = String(country || 'MX').toUpperCase();
+  const { table } = loadBox(db, boxId, cc);
   void table;
   const seed = ensureActiveSeed(db);
   const roomId = 'PVP-' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
   wallet.debit(db, memberId, ENTRY_CENTS, 'balance', 'fair_open', 'pvp:' + roomId);
-  db.prepare(`INSERT INTO mx_battle_room (room_id, box_id, rounds, entry_fee_cents, server_seed_id, status, created_at)
-              VALUES (?, ?, 1, ?, ?, 'waiting', datetime('now'))`).run(roomId, boxId, ENTRY_CENTS, seed.id);
+  db.prepare(`INSERT INTO mx_battle_room (room_id, box_id, rounds, entry_fee_cents, server_seed_id, status, country, created_at)
+              VALUES (?, ?, 1, ?, ?, 'waiting', ?, datetime('now'))`).run(roomId, boxId, ENTRY_CENTS, seed.id, cc);
   db.prepare("INSERT INTO mx_battle_entry (room_id, member_id, client_seed, total_cents) VALUES (?, ?, ?, 0)")
     .run(roomId, memberId, crypto.randomBytes(8).toString('hex'));
   return { room_id: roomId, entry_fee_cents: ENTRY_CENTS };
@@ -51,7 +59,7 @@ function settle(db, roomId) {
   const room = db.prepare('SELECT * FROM mx_battle_room WHERE room_id = ?').get(roomId);
   const entries = db.prepare('SELECT * FROM mx_battle_entry WHERE room_id = ? ORDER BY id').all(roomId);
   if (entries.length !== 2) { const e = new Error('ERR_NEED_TWO'); e.businessCode = 422; throw e; }
-  const { table, items } = loadBox(db, room.box_id);
+  const { table, items } = loadBox(db, room.box_id, room.country);
   const seedRow = db.prepare('SELECT * FROM fair_seed WHERE id = ?').get(room.server_seed_id);
   const ranges = require('./loot-table').buildRanges(table.items);
   const itemsById = {}; for (const i of table.items) itemsById[i.id] = i;

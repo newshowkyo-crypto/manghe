@@ -17,7 +17,8 @@ router.get('/api/br/list', (req, res) => {
 router.post('/api/br/create', authMiddleware, (req, res) => {
   try {
     const db = getDB();
-    const r = br.createRoom(db, req.user.id, Number((req.body || {}).box_id) || 8001, Number((req.body || {}).n) || 8);
+    const pricing = require('../lib/pricing');
+    const r = br.createRoom(db, req.user.id, Number((req.body || {}).box_id) || 8001, Number((req.body || {}).n) || 8, pricing.countryOf(db, req.user.id)); // E09 房间币种锁
     return res.json({ code: 200, msg: 'success', data: r });
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
