@@ -64,8 +64,9 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
     // AML 证件照/UIF（E13：MX=LFPIORPI UMA 换算逐字保留；其他国=minor 阈值，初值 provisional 待合规复核）
     let idImageThreshold;
     let uifThreshold;
+    let uma = null; // E12 修：uma_snapshot 落列引用（非 MX 国存 0）
     if (aml.mode === 'uma') {
-      const uma = cashoutLib.getUma(db);
+      uma = cashoutLib.getUma(db);
       idImageThreshold = Math.floor(uma.id_image_threshold_uma * uma.uma_mxn * 100);
       uifThreshold = Math.floor(uma.uif_threshold_uma * uma.uma_mxn * 100);
     } else {
@@ -98,7 +99,7 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
       db.prepare(`INSERT INTO cashout
         (cashout_id, member_id, amount, fee, clabe, clabe_name, status, kyc_ok, uif_report_required, uma_snapshot, first_boost, country, currency, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, 'review', ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))`)
-        .run(cashoutId, req.user.id, amount, fee, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, uma.uma_mxn, firstBoost, coCountry, (mC && mC.currency_code) || 'MXN');
+        .run(cashoutId, req.user.id, amount, fee, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, aml.mode === 'uma' ? uma.uma_mxn : 0, firstBoost, coCountry, (mC && mC.currency_code) || 'MXN');
     });
     tx();
     return res.json({
