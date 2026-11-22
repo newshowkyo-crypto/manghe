@@ -63,13 +63,9 @@ function main() {
   console.log('[init-mx-db] 016 迁移:', JSON.stringify(r016));
 
   // 最小启动数据：超级管理员（密码仅存 bcrypt 哈希）
-  const admin = db.prepare('SELECT id FROM admin WHERE username = ?').get('admin');
-  if (!admin) {
-    db.prepare(
-      'INSERT INTO admin (username, password, nickname, group_id, status) VALUES (?,?,?,?,1)'
-    ).run('admin', bcrypt.hashSync('admin123456', 10), 'MX超级管理员', 1);
-    console.log('[init-mx-db] 已创建管理员 admin / admin123456');
-  }
+  // I01：口令策略抽至 scripts/lib/admin-password.js（env 解析+创建/重置决策，可测）
+  const adminPwd = require('./lib/admin-password').applyAdminPassword(db, 'admin');
+  console.log('[init-mx-db] 管理员 admin:', adminPwd.action, '—', adminPwd.note);
   // 权限组（adminAuth 实时校验 auth_group.status；空库下必须存在启用组）
   const grp = db.prepare('SELECT * FROM auth_group WHERE id = 1').get();
   if (!grp) {
