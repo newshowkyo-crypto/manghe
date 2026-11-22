@@ -9,7 +9,7 @@
           <van-tag :type="tagType(it.status)">{{ statusText(it.status) }}</van-tag>
         </div>
         <div class="l-sub">{{ $t('co.fee') }}: {{ fmt(it.fee) }} · {{ $t('col.clabe_tail') }} {{ it.clabe_tail }}</div>
-        <div class="l-sub" v-if="it.spei_ref">SPEI: {{ it.spei_ref }}</div>
+        <div class="l-sub" v-if="it.spei_ref">{{ providerLabel(it.spei_ref) }}: {{ it.spei_ref }}</div>
         <div class="l-sub time">{{ it.created_at }}</div>
       </div>
     </div>
@@ -25,7 +25,13 @@ export default {
   data() { return { items: [], loading: false } },
   async mounted() { this.load() },
   methods: {
-    fmt(cents) { return 'MX$' + (Number(cents || 0) / 100).toFixed(2) },
+    // F04：ref 前缀→通道标签（CX=SPEI/NEQ=Nequi/TRF=Transferencia/YAP=Yape；未知=Ref）
+    providerLabel(ref) {
+      const pre = String(ref || '').slice(0, 3)
+      const map = { CX: this.$t('col.provider_spei'), NEQ: this.$t('col.provider_nequi'), TRF: this.$t('col.provider_transferencia'), YAP: this.$t('col.provider_yape') }
+      return map[pre] || this.$t('col.provider_ref')
+    },
+    fmt(cents) { return fmtMinor(cents) },
     tagType(s) { return { review: 'warning', approved: 'primary', paid: 'success', rejected: 'danger' }[s] || 'default' },
     statusText(s) {
       return { review: 'En revisión', approved: 'Aprobado', paid: 'Pagado', rejected: 'Rechazado' }[s] || s
