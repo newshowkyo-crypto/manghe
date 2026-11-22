@@ -248,8 +248,25 @@ function finish() {
   fs.writeFileSync(path.join(__dirname, '../../../../docs/reports/e2e-smoke.txt'),
     `# e2e-smoke ${new Date().toISOString()}\n` + results.map((r) => (r.pass ? 'PASS' : 'FAIL') + ' ' + r.name + (r.detail ? ' — ' + r.detail : '')).join('\n'));
   if (serverProc) { try { serverProc.kill(); } catch { /* ignore */ } }
-  require('child_process').execSync('taskkill /F /IM node.exe >nul 2>&1', { stdio: 'ignore', shell: 'cmd.exe' });
+  cleanupOrphanListeners();
   process.exit(results.every((r) => r.pass) ? 0 : 1);
+}
+
+// L02 前安全修复（原 L10 第 1 项提前）：全局 taskkill /IM node.exe 会整机杀 node，
+// 本机另有 Tabbit/WorkBuddy/Codex 等第三方 node 进程。改为只清理 3000/5173 端口上
+// 非本进程的残留监听者（e2e 自身 server 已由 serverProc.kill() 结束；残留=崩溃孤儿）。
+function cleanupOrphanListeners() {
+  const { execSync } = require('child_process');
+  let out = '';
+  try { out = execSync('netstat -ano -p tcp', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], shell: 'cmd.exe' }); } catch { return; }
+  const pids = new Set();
+  for (const line of out.split('\n')) {
+    const m = line.match(/\sTCP\s+\S+:(3000|5173)\s+\S+\s+LISTENING\s+(\d+)\s*$/i);
+    if (m && Number(m[2]) !== process.pid) pids.add(Number(m[2]));
+  }
+  for (const pid of pids) {
+    try { process.kill(pid); console.log(`[e2e] 清理残留监听进程 pid=${pid}`); } catch { /* 已退出 */ }
+  }
 }
 
 main().catch((e) => { console.error('[e2e] FATAL', e.message); assert('FATAL', false, e.message); finish(); });
