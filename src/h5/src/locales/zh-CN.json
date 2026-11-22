@@ -2668,5 +2668,9 @@
   },
   "trn": {
     "next": "下一场：周六 20:00"
+  },
+  "maintenance": {
+    "region_title": "所在地区暂未开放",
+    "region_sub": "该区域正在准备中，敬请期待"
   }
 }

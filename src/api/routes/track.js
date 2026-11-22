@@ -87,9 +87,11 @@ router.post('/s2s/postback', (req, res) => {
 });
 
 
-// ==================== 区域策略（J21 / 约束 B11 巴西隔离）====================
+// ==================== 区域策略（J21 / 约束 B11 巴西隔离；E01 开放白名单多国化）====================
 // GET /api/track/region-policy?country=XX（匿名可达；track 挂载无鉴权）
-// 维护名单走 track_settings.region_policy：{maintenance:['BR']}
+// 名单走 track_settings.region_policy：{maintenance:[], open:['MX','CO','CL','PE']}
+// open 缺省=仅 MX（兼容旧行为）；BR/AR 代码级硬拦截（配置误塞进 open 也拒——LOOP-E 红线 5）
+const REGION_HARD_BLOCKED = ['BR', 'AR'];
 router.get('/api/track/region-policy', (req, res) => {
   const db = getDB();
   let country = (req.query.country || '').toString().toUpperCase();
@@ -106,10 +108,14 @@ router.get('/api/track/region-policy', (req, res) => {
     }
   }
   const row = db.prepare("SELECT value FROM track_settings WHERE key = 'region_policy'").get();
-  let policy = { maintenance: ['BR'] };
+  let policy = { maintenance: [], open: ['MX'] };
   if (row) { try { policy = { ...policy, ...JSON.parse(row.value) }; } catch { /* default */ } }
   const region = country || 'MX';
-  return res.json({ code: 200, msg: 'success', data: { region, maintenance: (policy.maintenance || []).includes(region) } });
+  // 硬拦截优先：BR/AR 恒为维护态，即使被误配进 open（wbs-e 红线 5）
+  const open = (policy.open || []).filter((c) => !REGION_HARD_BLOCKED.includes(c));
+  const hardBlocked = REGION_HARD_BLOCKED.includes(region);
+  const maintenance = hardBlocked || (policy.maintenance || []).includes(region) || !open.includes(region);
+  return res.json({ code: 200, msg: 'success', data: { region, maintenance, open, region_open: open.includes(region) && !hardBlocked } });
 });
 
 

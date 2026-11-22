@@ -191,7 +191,8 @@ router.beforeEach(async (to, from, next) => {
       const r = await api.get('/api/track/region-policy' + (force ? '?country=' + force : ''))
       _regionPolicy = r.data
     }
-    if (_regionPolicy && _regionPolicy.maintenance) return next('/maintenance-br')
+    // E01：维护态=API 标记 maintenance，或 region_open===false（不在开放白名单；旧 API 无该字段时 undefined 不触发兜底放行）
+    if (_regionPolicy && (_regionPolicy.maintenance || _regionPolicy.region_open === false)) return next('/maintenance-br')
   } catch (e) { /* 策略接口失败不阻断访问 */ }
   next()
 })

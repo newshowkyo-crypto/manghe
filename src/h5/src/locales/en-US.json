@@ -2788,5 +2788,9 @@
   },
   "trn": {
     "next": "Next tournament: Saturday 20:00"
+  },
+  "maintenance": {
+    "region_title": "Not available in your region yet",
+    "region_sub": "This region is being prepared. Stay tuned."
   }
 }

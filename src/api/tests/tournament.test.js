@@ -39,8 +39,16 @@ function forceWindow(db) {
 
 test('窗口外报名 422 / override 后成功且 TRN 前缀', async () => {
   const db = memDb();
-  // 当前真时钟大概率不在周六 20-23 → 窗口外报名被拒（若恰好周六晚跑测试，跳过该断言）
+  // 时间敏感（signin 同类坑）：墨城周六 20-23 真实窗口内跑测试时，窗口外断言段整体跳过
+  // （否则 try 内 enroll 已成功占周名额，override 段必撞 ERR_ALREADY_ENROLLED_WEEK）
   const realWindow = tournament.isTournamentWindow();
+  if (realWindow) {
+    forceWindow(db);
+    const r = tournament.enroll(db, 1, 8001);
+    assert.strictEqual(r.n, 16);
+    assert.ok(r.room_id.startsWith('TRN-'));
+    return;
+  }
   try {
     tournament.enroll(db, 1, 8001);
     assert.strictEqual(realWindow, true, '窗口外报名竟成功');

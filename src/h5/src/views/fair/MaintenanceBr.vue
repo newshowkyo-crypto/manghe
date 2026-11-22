@@ -2,11 +2,12 @@
   <div class="maintenance-br">
     <div class="box">
       <div class="icon">🛠️</div>
-      <h1>Estamos trabajando en tu región</h1>
-      <p class="sub">Sitio en mantenimiento para Brasil. Pronto volveremos con novedades.</p>
+      <!-- E01：通用维护文案（任意未开放国家）；BR 保留专属双语告知 -->
+      <h1>{{ t.region_title }}</h1>
+      <p class="sub">{{ t.region_sub }}</p>
       <hr />
-      <h2>Estamos trabalhando na sua região</h2>
-      <p class="sub">Site em manutenção para o Brasil. Em breve voltaremos com novidades.</p>
+      <h2>Estamos trabajando en tu región</h2>
+      <p class="sub">Sitio en mantenimiento para Brasil. Pronto volveremos con novedades.</p>
       <el-button v-if="false" />
       <van-button plain type="primary" class="btn" to="/">{{ es.back_home }}</van-button>
     </div>
@@ -14,13 +15,19 @@
 </template>
 
 <script>
-// 巴西维护页（任务卡 J21 / 约束 B11：不投放、不做 pt-BR 引流页；仅维护告知）
+// 区域维护页（J21 巴西隔离 / E01 开放白名单：未开放国家统一落此页）
 import { i18n } from '../../utils/i18n'
 
 export default {
   name: 'MaintenanceBr',
   computed: {
     es() { return { back_home: i18n.global.t('fair.back_home') } },
+    t() {
+      return {
+        region_title: i18n.global.t('maintenance.region_title'),
+        region_sub: i18n.global.t('maintenance.region_sub'),
+      }
+    },
   },
 }
 </script>

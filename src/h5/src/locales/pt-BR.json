@@ -2670,5 +2670,9 @@
   },
   "trn": {
     "next": "Próximo torneio: sábado 20:00"
+  },
+  "maintenance": {
+    "region_title": "Em manutenção na sua região",
+    "region_sub": "Estamos preparando sua região. Em breve."
   }
 }
