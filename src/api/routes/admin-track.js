@@ -142,11 +142,25 @@ router.get('/track/reports', adminAuth, requirePermission('list'), audit('list')
     SUM(CASE WHEN member_id IS NOT NULL THEN 1 ELSE 0 END) registered
     FROM attribution WHERE date(created_at) BETWEEN ? AND ?
     GROUP BY country ORDER BY clicks DESC LIMIT 50`).all(from, to);
+  // E10：按国充值金额（本币分列 + USD 折算；无汇率行 fx_missing 计数，D-E4 报表专用）
+  const fx = require('../services/fx-sync').fx;
+  const currencyLib = require('../lib/currency');
+  const byCountryDeposits = db.prepare(`SELECT COALESCE(m.country_code, 'MX') AS country, o.currency,
+    COUNT(*) orders, COALESCE(SUM(o.amount), 0) total_minor
+    FROM mxpay_order o JOIN member m ON m.id = o.member_id
+    WHERE o.status = 'paid' AND date(o.created_at) BETWEEN ? AND ?
+    GROUP BY country, o.currency ORDER BY total_minor DESC LIMIT 50`).all(from, to);
+  let fxMissing = 0;
+  for (const r of byCountryDeposits) {
+    const usd = fx.toUsd(db, r.currency || 'MXN', r.total_minor);
+    if (usd === null) { fxMissing++; r.usd = null; } else r.usd = Math.round(usd * 100) / 100;
+    void currencyLib;
+  }
   const byKol = db.prepare(`SELECT k.code, k.alias, k.rate_bps, k.status,
     (SELECT count(*) FROM attribution a WHERE a.ref_code = k.code AND date(a.created_at) BETWEEN ? AND ?) registers,
     (SELECT COALESCE(SUM(base_amount),0) FROM commission_ledger_mx c WHERE c.member_id = k.owner_member_id) commissions_mx
     FROM kol_code k ORDER BY registers DESC LIMIT 100`).all(from, to);
-  return res.json({ code: 200, msg: 'success', data: { by_link: byLink, by_channel: byChannel, by_country: byCountry, by_kol: byKol } });
+  return res.json({ code: 200, msg: 'success', data: { by_link: byLink, by_channel: byChannel, by_country: byCountry, by_country_deposits: byCountryDeposits, fx_missing: fxMissing, by_kol: byKol } });
 });
 
 router.get('/track/reports.csv', adminAuth, requirePermission('export'), audit('export'), (req, res) => {

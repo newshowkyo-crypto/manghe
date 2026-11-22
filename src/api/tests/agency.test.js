@@ -13,7 +13,7 @@ function memDb() {
   // 最小 member 表（测试内建，避免拉整个 schema）
   db.exec(`CREATE TABLE member (
     id INTEGER PRIMARY KEY, mobile TEXT, invite_code TEXT UNIQUE,
-    balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT)`);
+    balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, status INTEGER DEFAULT 1, currency_code TEXT DEFAULT 'MXN', updated_at TEXT)`);
   return db;
 }
 
@@ -97,7 +97,7 @@ test('同 device_fp 当日注册 ≥3 → 第 4 号佣金 cancelled', () => {
 test('佣金只入 balance（unlockDue 代码断言）', () => {
   // 静态断言：unlockDue 的入账语句只动 member.balance（pool: balance）
   const src = fsMod.readFileSync(path.resolve(__dirname, '../lib/agency.js'), 'utf-8');
-  assert.ok(src.includes("wallet.credit(db, row.member_id, row.commission, 'balance', 'commission'")); // J15 wallet 唯一入口
+  assert.ok(src.includes("wallet.credit(db, row.member_id, amount, 'balance', 'commission'")); // J15 wallet 唯一入口（E10 跨币折算后 amount）
   assert.ok(src.includes('pool: balance'));
   assert.ok(!/UPDATE\s+member\s+SET/.test(src.replace(/^s*\/\/.*$/gm, ''))); // agency 内无裸余额 UPDATE
   assert.ok(!/SET\s+prize_cash|INTO\s+prize_cash/.test(src)); // 佣金绝不写 prize_cash（红线 A1）

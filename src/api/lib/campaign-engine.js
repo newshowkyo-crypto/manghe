@@ -102,21 +102,27 @@ function grant(db, key, memberId, amount, opts = {}) {
   if (!c) return { ok: false, reason: 'no_config' };
   if (opts.pool && opts.pool !== 'balance') return { ok: false, reason: 'FORBIDDEN_POOL: 只允许 balance（红线 A1）' };
   if (!isEnabled(db, key)) return { ok: false, reason: 'disabled_or_budget' };
+  // E10：国别金额覆盖（config.amounts_by_country={CO:6000,...}；无配置=现值全国家通用）
+  let grantAmount = amount;
+  const byCountry = c.config && c.config.amounts_by_country;
+  if (opts.country && byCountry && Object.prototype.hasOwnProperty.call(byCountry, opts.country)) {
+    grantAmount = byCountry[opts.country];
+  }
   const left = budgetLeft(db, key);
-  if (left !== Infinity && amount > left) {
+  if (left !== Infinity && grantAmount > left) {
     // 预算耗尽 → 自动停（运营红线：EV 失控防护）
     db.prepare("UPDATE campaign_config SET enabled = 0, updated_at = datetime('now') WHERE key = ?").run(key);
     return { ok: false, reason: 'budget_exhausted_auto_stopped' };
   }
   const tx = db.transaction(() => {
     // pool: balance —— 活动赠送只进不可提池（红线 A1）；wallet 唯一入口（J15）
-    wallet.credit(db, memberId, amount, 'balance', 'campaign_grant', key);
-    db.prepare("UPDATE campaign_config SET budget_used = budget_used + ?, updated_at = datetime('now') WHERE key = ?").run(amount, key);
+    wallet.credit(db, memberId, grantAmount, 'balance', 'campaign_grant', key);
+    db.prepare("UPDATE campaign_config SET budget_used = budget_used + ?, updated_at = datetime('now') WHERE key = ?").run(grantAmount, key);
     db.prepare("INSERT INTO campaign_reward_log (config_key, member_id, amount, pool, biz_ref, created_at) VALUES (?, ?, ?, 'balance', ?, datetime('now'))")
-      .run(key, memberId, amount, opts.bizRef || null);
+      .run(key, memberId, grantAmount, opts.bizRef || null);
   });
   tx();
-  return { ok: true, granted: amount };
+  return { ok: true, granted: grantAmount };
 }
 
 /** 当日该活动已发总额（贴纸/榜单用） */

@@ -94,7 +94,7 @@ async function handleCallback(db, req, res) {
 
   // 6. 钩子链（事务外：失败只记日志，不回滚已入账资金）
   try {
-    agency.onNetDeposit(db, order.member_id, result.net);
+    agency.onNetDeposit(db, order.member_id, result.net, order.currency || 'MXN'); // E10：佣金按下级充值币种记账
   } catch (e) { console.error('[callback/dlocal] agency hook:', e.message); }
   try {
     const attr = db.prepare('SELECT click_id FROM attribution WHERE member_id = ? ORDER BY id DESC LIMIT 1').get(order.member_id);

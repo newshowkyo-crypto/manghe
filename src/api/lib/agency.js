@@ -91,8 +91,10 @@ function riskFlag(db, memberId) {
  * 充值入账钩子（J14 调用）：按净额给 3 级上级记 frozen 佣金；被标记账号的佣金直接 cancelled
  * @param netAmount 净充值（MXN 分，扣赠送后）
  */
-function onNetDeposit(db, memberId, netAmount) {
+function onNetDeposit(db, memberId, netAmount, currency) {
   if (!netAmount || netAmount <= 0) return [];
+  // E10：佣金按下级充值币种记账（bps 不变；跨币解冻时按 seed 汇率折上级币种 floor）
+  const cur = String(currency || 'MXN').toUpperCase();
   const cfg = getConfig(db);
   const flagged = riskFlag(db, memberId);
   const uplines = uplineIds(db, memberId);
@@ -103,11 +105,11 @@ function onNetDeposit(db, memberId, netAmount) {
     const commission = Math.floor((netAmount * rateBps) / 10000); // 商户利：向下取整
     const status = flagged.flagged ? 'cancelled' : 'frozen';
     const info = db.prepare(`INSERT INTO commission_ledger_mx
-      (member_id, from_member_id, base_amount, rate_bps, commission, status, unfreeze_at, cancel_reason, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`)
+      (member_id, from_member_id, base_amount, rate_bps, commission, status, unfreeze_at, cancel_reason, currency, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`)
       .run(upId, memberId, netAmount, rateBps, commission, status,
         status === 'frozen' ? new Date(Date.now() + cfg.freeze_hours * 3600 * 1000).toISOString() : null,
-        flagged.flagged ? flagged.reason : null);
+        flagged.flagged ? flagged.reason : null, cur);
     rows.push({ id: info.lastInsertRowid, member_id: upId, level: i + 1, rate_bps: rateBps, commission, status });
   });
   return rows;
@@ -122,18 +124,36 @@ function unlockDue(db) {
   let credited = 0;
   // D05：SELECT 移入事务（读写一致）+ UPDATE 带 status='frozen' 乐观锁（防重入双发）
   const tx = db.transaction(() => {
-    const due = db.prepare("SELECT id, member_id, commission FROM commission_ledger_mx WHERE status = 'frozen' AND unfreeze_at IS NOT NULL AND unfreeze_at <= ?")
+    const due = db.prepare("SELECT id, member_id, commission, currency FROM commission_ledger_mx WHERE status = 'frozen' AND unfreeze_at IS NOT NULL AND unfreeze_at <= ?")
       .all(new Date().toISOString());
     for (const row of due) {
+      // E10：跨币解冻——台账币种≠会员币种时按 seed 汇率折算 floor（汇率只此一处进结算，口径见 D-E4 备注：
+      // 佣金跨币结算允许用参考汇率，误差平台吸收；amounts 单位=各自 minor）
+      let amount = row.commission;
+      const ledgerCur = String(row.currency || 'MXN').toUpperCase();
+      const m = db.prepare('SELECT currency_code FROM member WHERE id = ?').get(row.member_id);
+      const memberCur = String((m && m.currency_code) || 'MXN').toUpperCase();
+      if (ledgerCur !== memberCur) amount = convertCurrency(db, ledgerCur, memberCur, row.commission);
       // pool: balance —— 佣金属赠送类，只进不可提池（红线 A1）；wallet 唯一入口（J15）
-      wallet.credit(db, row.member_id, row.commission, 'balance', 'commission', 'commission_' + row.id);
+      wallet.credit(db, row.member_id, amount, 'balance', 'commission', 'commission_' + row.id);
       db.prepare("UPDATE commission_ledger_mx SET status = 'settled' WHERE id = ? AND status = 'frozen'").run(row.id);
       settledCount++;
-      credited += row.commission;
+      credited += amount;
     }
   });
   tx();
   return { settled: settledCount, credited };
+}
+
+/** 台账币 minor → 会员币 minor（seed 汇率；无汇率行=1:1 兜底并记日志，防挂死） */
+function convertCurrency(db, fromCur, toCur, minor) {
+  const fx = require('../services/fx-sync').fx;
+  const fromUsd = fx.latest(db, fromCur);
+  const toUsd = fx.latest(db, toCur);
+  if (!fromUsd || !toUsd) { console.error('[commission-unlock] fx_missing', fromCur, '->', toCur); return minor; }
+  const currency = require('./currency');
+  const usd = currency.toMajor(fromCur, minor) / fromUsd;
+  return Math.floor(usd * toUsd * (currency.CURRENCIES[toCur].minor === 0 ? 1 : 100));
 }
 
 module.exports = { bindRelation, onNetDeposit, unlockDue, riskFlag, uplineIds, resolveReferrer, getConfig, setConfig };

@@ -95,6 +95,7 @@ CREATE TABLE IF NOT EXISTS commission_ledger_mx (
   status        TEXT DEFAULT 'frozen', -- frozen|settled|cancelled
   unfreeze_at   TEXT,                  -- T+24h
   cancel_reason TEXT,
+  currency      TEXT DEFAULT 'MXN',  -- E10 佣金记账币种（下级充值币种；存量库走 022 ALTER）
   created_at    TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_comm_member ON commission_ledger_mx(member_id, status);
