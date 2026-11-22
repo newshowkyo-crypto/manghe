@@ -156,7 +156,9 @@ app.use('/api/Identity', authMiddleware, require('./routes/Identity'));
 app.use('/api/compliance', authMiddleware, require('./routes/compliance'));
 app.use('/api/fair', require('./routes/fair'));
 app.use('/api/pay/mx', authMiddleware, require('./routes/pay-mx'));  // MX 支付（J13）
-app.use(require('./routes/callback-mx'));  // MX 回调+过期 job（J14）
+const mxCallback = require('./routes/callback-mx');
+app.use(mxCallback);  // MX 回调（J14）
+mxCallback.setupJobs(require('./lib/db').getDB()); // MX 过期 + OXXO 挽留 job（J14/L08；此前过期 job 未接线，一并修复）
 app.use(require('./routes/callback-dlocal'));  // dLocal 多国回调（E07；rawBody 前缀已覆盖 /api/callback/）
 app.use(require('./routes/recycle-mx'));  // MX 回购（J16）
 app.use(require('./routes/cashout'));  // MX 出金（J17）

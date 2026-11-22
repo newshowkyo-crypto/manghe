@@ -125,6 +125,68 @@ function startExpiryJob(db) {
   return setInterval(tick, 60000);
 }
 
+// ---- L08：OXXO 未付挽留（过期前提醒一次；不发钱不送奖励——红线 1） ----
+// 窗口：track_settings key='mxpay' JSON 的 reminder_window_hours（默认 2；券寿命 30 分钟，
+//       默认窗口下实际效果=出券后首个 tick 提醒一次；运营可配小如 0.25 收窄）
+// 扫描：channel='oxxo' AND pending AND reminded_at IS NULL AND expires_at ∈ (now, now+窗口]
+// 提醒：push 服务（MOCK 态只落 track_event_log 不外发）；无论推送成败都写 reminded_at
+//       （一次性提醒，避免失败重推风暴；无订阅会员同样标记防反复扫）
+const pushSvc = require('../services/push');
+
+function reminderWindowHours(db) {
+  const row = db.prepare("SELECT value FROM track_settings WHERE key = 'mxpay'").get();
+  if (row) {
+    try {
+      const c = JSON.parse(row.value);
+      if (Number(c.reminder_window_hours) > 0) return Number(c.reminder_window_hours);
+    } catch { /* 默认 */ }
+  }
+  return 2;
+}
+
+function runOxxoReminderTick(db) {
+  const hours = reminderWindowHours(db);
+  const rows = db.prepare(`
+    SELECT pay_id, member_id, expires_at,
+           CAST((julianday(expires_at) - julianday('now')) * 1440 AS INTEGER) AS mins_left
+    FROM mxpay_order
+    WHERE channel = 'oxxo' AND status = 'pending' AND reminded_at IS NULL
+      AND expires_at IS NOT NULL AND expires_at > datetime('now')
+      AND (julianday(expires_at) - julianday('now')) * 24 <= ?`).all(hours);
+  let sent = 0;
+  for (const o of rows) {
+    const mins = Math.max(1, o.mins_left || 1);
+    const tail = String(o.pay_id || '').slice(-4).toUpperCase();
+    pushSvc.send(db, o.member_id, {
+      title: 'Pago OXXO pendiente',
+      body: `Tu folio OXXO ••${tail} expira en ~${mins} min. Págalo en tienda a tiempo o genera uno nuevo.`,
+    }).catch(() => {});
+    db.prepare("UPDATE mxpay_order SET reminded_at = datetime('now') WHERE pay_id = ? AND reminded_at IS NULL").run(o.pay_id);
+    sent++;
+  }
+  if (sent) console.log('[oxxo-reminder] reminded:', sent);
+  return sent;
+}
+
+function startOxxoReminderJob(db) {
+  const tick = () => { try { runOxxoReminderTick(db); } catch (e) { console.error('[oxxo-reminder]', e.message); } };
+  tick();
+  return setInterval(tick, 300000); // 5 分钟
+}
+
+let jobsStarted = false;
+/** job 接线（index.js 挂载本 router 后调用一次；幂等）。
+ *  L08 修正：startExpiryJob 此前仅测试在调、生产从未启动（接线缺口），一并在此启动 */
+function setupJobs(db) {
+  if (jobsStarted) return;
+  jobsStarted = true;
+  startExpiryJob(db);
+  startOxxoReminderJob(db);
+}
+
 module.exports = router;
 module.exports.handleCallback = handleCallback;
 module.exports.startExpiryJob = startExpiryJob;
+module.exports.runOxxoReminderTick = runOxxoReminderTick;
+module.exports.startOxxoReminderJob = startOxxoReminderJob;
+module.exports.setupJobs = setupJobs;

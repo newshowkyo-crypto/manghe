@@ -14,4 +14,7 @@ DROP TABLE IF EXISTS member;
 DROP TABLE IF EXISTS blind_box_order_mysql;
 DROP TABLE IF EXISTS member_mysql;
 
+-- 回滚 025_mxpay_reminded_at（L08：OXXO 挽留提醒标记列）
+ALTER TABLE mxpay_order DROP COLUMN reminded_at;
+
 -- 回滚完成
