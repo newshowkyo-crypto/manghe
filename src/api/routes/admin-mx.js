@@ -213,6 +213,75 @@ router.post('/region/config', adminAuth, requirePermission('update'), audit('upd
   return res.json({ code: 200, msg: 'success', data: { region_policy: rp && JSON.parse(rp.value), cashout_country: cco && JSON.parse(cco.value) } });
 });
 
+// ============ 商品 mx_meta 编辑（H03 / LOOP-G） ============
+router.get('/boxes_lite', adminAuth, requirePermission('list'), (req, res) => {
+  const boxes = getDB().prepare('SELECT id, name FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id').all();
+  return res.json({ code: 200, msg: 'success', data: { boxes } });
+});
+
+// GET /admin/boxmeta/:boxId：盒+品列表（解析 mx_meta）+ EV 快照
+// POST /admin/boxmeta/:boxId：批量保存——服务端守卫 Σodds=10000、EV≥price 本国币、非负整数（红线：运营可改不可改坏）
+router.get('/boxmeta/:boxId', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const boxId = Number(req.params.boxId);
+  const box = db.prepare('SELECT id, name, price, extra_config, status FROM blind_box WHERE id = ?').get(boxId);
+  if (!box) return res.json({ code: 404, msg: 'Caja no encontrada', data: null });
+  let mx = {};
+  try { mx = JSON.parse(box.extra_config || '{}').mx || {}; } catch { mx = {}; }
+  const price = mx.price_cents || Math.round((box.price || 0) * 100);
+  const items = db.prepare('SELECT id, goods_name, goods_level, status, mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1 AND mx_meta IS NOT NULL').all(boxId)
+    .map((r) => { try { return { bg_id: r.id, goods_name: r.goods_name, goods_level: r.goods_level, status: r.status, mx: JSON.parse(r.mx_meta) }; } catch { return null; } })
+    .filter(Boolean);
+  const fair = require('../services/fair');
+  const evr = fair.validateBoxEV({ price, items: items.map((i) => ({ odds_bps: i.mx.odds_bps || 0, value: i.mx.value_cents || 0 })) });
+  return res.json({ code: 200, msg: 'success', data: { box_id: boxId, name: box.name, price_cents: price, items, ev: evr } });
+});
+
+router.post('/boxmeta/:boxId', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const boxId = Number(req.params.boxId);
+  const { price_cents, items } = req.body || {};
+  const box = db.prepare('SELECT id, price, extra_config FROM blind_box WHERE id = ?').get(boxId);
+  if (!box) return res.json({ code: 404, msg: 'Caja no encontrada', data: null });
+  if (!Number.isInteger(price_cents) || price_cents <= 0) return res.json({ code: 422, msg: 'ERR_BAD_PRICE: price_cents 须为正整数', data: null });
+  if (!Array.isArray(items) || !items.length) return res.json({ code: 422, msg: 'ERR_BAD_ITEMS: items 必填', data: null });
+  for (const it of items) {
+    if (!Number.isInteger(it.bg_id)) return res.json({ code: 422, msg: 'ERR_BAD_ITEM: bg_id 非法', data: null });
+    for (const k of ['odds_bps', 'value_cents', 'cashout_rate_bps']) {
+      if (it[k] !== undefined && (!Number.isInteger(it[k]) || it[k] < 0)) return res.json({ code: 422, msg: `ERR_BAD_${k}: 须为非负整数`, data: null });
+    }
+    if (it.fulfill_type && !['digital', 'stock', 'dropship'].includes(it.fulfill_type)) return res.json({ code: 422, msg: 'ERR_BAD_FULFILL: fulfill_type 非法', data: null });
+  }
+  // EV 守卫（红线：Σodds=10000、EV≥price 本国币口径——复用 fair 内核同款）
+  const fair = require('../services/fair');
+  const evr = fair.validateBoxEV({ price: price_cents, items: items.map((i) => ({ odds_bps: it0(i, 'odds_bps'), value: it0(i, 'value_cents') })) });
+  function it0(o, k) { return Number(o[k]) || 0; }
+  if (!evr.ok) return res.json({ code: 422, msg: 'ERR_EV_INVALID: ' + evr.reasons.join('; '), data: null });
+  // 落库：extra_config.mx.price_cents + 各品 mx_meta（保留其他 mx 键合并写入）
+  const tx = db.transaction(() => {
+    let cfg = {};
+    try { cfg = JSON.parse(box.extra_config || '{}'); } catch { cfg = {}; }
+    cfg.mx = { ...(cfg.mx || {}), price_cents };
+    db.prepare("UPDATE blind_box SET extra_config = ?, updated_at = datetime('now') WHERE id = ?").run(JSON.stringify(cfg), boxId);
+    const upd = db.prepare('UPDATE blind_box_goods SET mx_meta = ? WHERE id = ?');
+    for (const it of items) {
+      const cur = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE id = ?').get(it.bg_id);
+      if (!cur) continue;
+      let mx = {};
+      try { mx = JSON.parse(cur.mx_meta || '{}'); } catch { mx = {}; }
+      mx = { ...mx };
+      if (it.odds_bps !== undefined) mx.odds_bps = it.odds_bps;
+      if (it.value_cents !== undefined) mx.value_cents = it.value_cents;
+      if (it.cashout_rate_bps !== undefined) mx.cashout_rate_bps = it.cashout_rate_bps;
+      if (it.fulfill_type !== undefined) mx.fulfill_type = it.fulfill_type;
+      upd.run(JSON.stringify(mx), it.bg_id);
+    }
+  });
+  tx();
+  const evAfter = fair.validateBoxEV({ price: price_cents, items: items.map((i) => ({ odds_bps: Number(i.odds_bps) || 0, value: Number(i.value_cents) || 0 })) });
+  return res.json({ code: 200, msg: 'success', data: { saved: true, ev: evAfter } });
+});
+
 // ============ banner 管理（H02） ============
 router.get('/banners', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
   const row = getDB().prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();

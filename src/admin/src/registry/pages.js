@@ -40,6 +40,7 @@ export const PAGES = [
   { path: '/mx/creative', name: 'Generador de creativos MX', module: 'MX Management', type: 'custom', component: 'mx/CreativeStudio' },
   { path: '/mx/region_overview', name: 'Regiones y Monedas', module: 'MX Management', type: 'custom', component: 'mx/RegionOverview' },
   { path: '/mx/banner_config', name: 'Banners Home', module: 'MX Management', type: 'custom', component: 'mx/BannerConfig' },
+  { path: '/mx/box_meta', name: 'Meta de productos MX', module: 'MX Management', type: 'custom', component: 'mx/MxBoxMeta' },
   { path: '/mx/risk_rules', name: 'Riesgo MX', module: 'MX Management', type: 'custom', component: 'mx/RiskRules' },
   { path: '/mx/track_reports', name: 'Reportes de atribución MX', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
   // ==================== Dashboard ====================
