@@ -4,6 +4,8 @@
 // 红线：无真实供应商确认绝不伪造 paid——真实回调必须走 verifySignature（E07 端点）
 const crypto = require('crypto');
 const currency = require('../../../lib/currency');
+const client = require('./client');
+const { HOSTS } = require('./client');
 
 function config() {
   const login = process.env.DLOCAL_LOGIN || '';
@@ -18,21 +20,37 @@ function newReference() {
   return 'DL' + Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
 }
 
-/** 创建充值单（sandbox MOCK：生成托管页 URL 形状凭证） */
-function createDeposit(payId, channel, amountMinor, country) {
+/** 创建充值单——双态（LOOP-I 预接线）：
+ *  MOCK（缺省）：同步生成托管页 URL 形状凭证（现行为，零回归）
+ *  真实态（DLOCAL_MOCK=off 且凭证齐）：async 走 client.createPayment（dLocal API 2.1）
+ *  调用方（psp-gateway.createDeposit）已 async 化：真实态 await、MOCK 态直接返回（thenable 兼容由网关层处理） */
+async function createDeposit(payId, channel, amountMinor, country, callbackUrl) {
   const cfg = config();
   const cc = String(country).toUpperCase();
   const currencyCode = currency.currencyForCountry(cc);
   const reference = newReference();
-  if (cfg.mock) console.log(`[dlocal-mock] createDeposit ${cc}/${channel} amount=${amountMinor} pay=${payId}`);
-  const host = cfg.mock ? 'https://sandbox.dlocal.com' : 'https://api.dlocal.com';
+  if (cfg.mock) {
+    if (!cfg.realReady) console.log(`[dlocal-mock] createDeposit ${cc}/${channel} amount=${amountMinor} pay=${payId}`);
+    const host = HOSTS.sandbox;
+    return {
+      provider: 'dlocal', mock: true,
+      redirect_url: `${host}/pay?ref=${reference}&pid=${encodeURIComponent(payId)}&c=${cc.toLowerCase()}`,
+      reference, method: channel, expires_in: 1800,
+    };
+  }
+  // 真实态：minor→major（dLocal 收 major 小数；COP/CLP 由 dLocal 侧按币种处理小数位）
+  const major = currency.toMajor(currencyCode, amountMinor);
+  const sandbox = process.env.DLOCAL_SANDBOX === 'on'; // 生产先沙箱联调
+  const pay = await client.createPayment(cfg, {
+    payId, country: cc, currencyCode, amountMajor: major, method: channel,
+    callbackUrl: callbackUrl || `${process.env.PUBLIC_BASE_URL || ''}/api/callback/dlocal`,
+  }, sandbox);
+  console.log(`[dlocal] payment created pay=${payId} id=${pay.id || pay.payment_id} status=${pay.status}`);
   return {
-    provider: 'dlocal',
-    mock: cfg.mock,
-    redirect_url: `${host}/pay?ref=${reference}&pid=${encodeURIComponent(payId)}&c=${cc.toLowerCase()}`,
-    reference,
-    method: channel,
-    expires_in: 1800,
+    provider: 'dlocal', mock: false,
+    payment_id: pay.id || pay.payment_id,
+    redirect_url: pay.redirect_url,
+    reference, method: channel, expires_in: 1800,
   };
 }
 

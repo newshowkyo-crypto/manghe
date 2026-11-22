@@ -55,7 +55,7 @@ router.get('/channels', authMiddleware, (req, res) => {
 const MAX_PENDING_ORDERS = 3;
 
 // POST /api/pay/mx/deposit_quote — 创建充值单并返回通道支付参数
-router.post('/deposit_quote', authMiddleware, (req, res) => {
+router.post('/deposit_quote', authMiddleware, async (req, res) => {
   try {
     const db = getDB();
     const { channel, amount_mx } = req.body || {};
@@ -79,7 +79,7 @@ router.post('/deposit_quote', authMiddleware, (req, res) => {
     const payId = newPayId();
     let voucher;
     try {
-      voucher = gateway.createDeposit(country, channel, amount, payId);
+      voucher = await gateway.createDeposit(country, channel, amount, payId);
     } catch (e) {
       if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
       throw e;

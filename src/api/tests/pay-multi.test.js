@@ -30,17 +30,19 @@ function setupDb() {
   return db;
 }
 
+// LOOP-I：deposit_quote 已 async——call 变 async（quote 用 await；channels 同步兼容）
 function call(routePath, method, body, userId) {
   const layer = ROUTER.stack.find((l) => l.route && l.route.path === routePath && l.route.methods[method]);
   const handle = layer.route.stack[layer.route.stack.length - 1].handle;
   let out = null;
-  handle({ body, query: {}, user: { id: userId }, headers: {} }, { json: (b) => { out = b; } });
+  const maybe = handle({ body, query: {}, user: { id: userId }, headers: {} }, { json: (b) => { out = b; } });
+  if (maybe && typeof maybe.then === 'function') return maybe.then(() => out);
   return out;
 }
 
-test('E06：MX 回归——MXN 凭证不变', () => {
+test('E06：MX 回归——MXN 凭证不变', async () => {
   setupDb();
-  const r = call('/deposit_quote', 'post', { channel: 'spei', amount_mx: 100000 }, 1);
+  const r = await call('/deposit_quote', 'post', { channel: 'spei', amount_mx: 100000 }, 1);
   assert.strictEqual(r.code, 200);
   assert.strictEqual(r.data.currency, 'MXN');
   assert.strictEqual(r.data.country, 'MX');
@@ -50,33 +52,33 @@ test('E06：MX 回归——MXN 凭证不变', () => {
   assert.strictEqual(row.country_code, 'MX');
 });
 
-test('E06：CO/CL/PE 凭证本币（COP 整数/CLP/PEN）', () => {
-  const rCO = call('/deposit_quote', 'post', { channel: 'pse', amount_mx: 15000000 }, 2);
+test('E06：CO/CL/PE 凭证本币（COP 整数/CLP/PEN）', async () => {
+  const rCO = await call('/deposit_quote', 'post', { channel: 'pse', amount_mx: 15000000 }, 2);
   assert.strictEqual(rCO.code, 200);
   assert.strictEqual(rCO.data.currency, 'COP');
   assert.strictEqual(rCO.data.amount_minor, 15000000);
   assert.ok(rCO.data.redirect_url, 'dLocal 凭证形状');
-  const rCL = call('/deposit_quote', 'post', { channel: 'webpay', amount_mx: 30000 }, 3);
+  const rCL = await call('/deposit_quote', 'post', { channel: 'webpay', amount_mx: 30000 }, 3);
   assert.strictEqual(rCL.data.currency, 'CLP');
-  const rPE = call('/deposit_quote', 'post', { channel: 'yape', amount_mx: 2000 }, 4);
+  const rPE = await call('/deposit_quote', 'post', { channel: 'yape', amount_mx: 2000 }, 4);
   assert.strictEqual(rPE.data.currency, 'PEN');
 });
 
-test('E06：未开放国家 422；错误通道/超限 422；429 上限非 MX 生效', () => {
-  const r = call('/deposit_quote', 'post', { channel: 'card', amount_mx: 100000 }, 5);
+test('E06：未开放国家 422；错误通道/超限 422；429 上限非 MX 生效', async () => {
+  const r = await call('/deposit_quote', 'post', { channel: 'card', amount_mx: 100000 }, 5);
   assert.strictEqual(r.code, 422);
   assert.ok(/ERR_REGION_NOT_OPEN/.test(r.msg), 'US 未开放');
-  const bad = call('/deposit_quote', 'post', { channel: 'spei', amount_mx: 100000 }, 2);
+  const bad = await call('/deposit_quote', 'post', { channel: 'spei', amount_mx: 100000 }, 2);
   assert.strictEqual(bad.code, 422, 'CO 无 spei 通道');
-  const over = call('/deposit_quote', 'post', { channel: 'nequi', amount_mx: 2500000 }, 2);
+  const over = await call('/deposit_quote', 'post', { channel: 'nequi', amount_mx: 2500000 }, 2);
   assert.strictEqual(over.code, 422, 'nequi 超 2000000 上限');
   // CO 用户连建 3 单后第 4 单 429（D07 上限跨国生效）
   getDB().prepare("DELETE FROM mxpay_order WHERE member_id=2").run();
   for (let i = 0; i < 3; i++) {
-    const ok = call('/deposit_quote', 'post', { channel: 'pse', amount_mx: 15000000 }, 2);
+    const ok = await call('/deposit_quote', 'post', { channel: 'pse', amount_mx: 15000000 }, 2);
     assert.strictEqual(ok.code, 200);
   }
-  const r429 = call('/deposit_quote', 'post', { channel: 'pse', amount_mx: 15000000 }, 2);
+  const r429 = await call('/deposit_quote', 'post', { channel: 'pse', amount_mx: 15000000 }, 2);
   assert.strictEqual(r429.code, 429);
   assert.ok(/ERR_TOO_MANY_PENDING/.test(r429.msg));
 });

@@ -14,14 +14,14 @@ test('E05：四国通道注册表正确', () => {
   assert.strictEqual(gateway.PROVIDERS_BY_COUNTRY.CO.name, 'dlocal');
 });
 
-test('E05：createDeposit 凭证含 country/currency/amount_minor（CO COP 整数量纲）', () => {
-  const v = gateway.createDeposit('CO', 'pse', 15000000, 'PTESTCO1');
+test('E05：createDeposit 凭证含 country/currency/amount_minor（CO COP 整数量纲）', async () => {
+  const v = await gateway.createDeposit('CO', 'pse', 15000000, 'PTESTCO1');
   assert.strictEqual(v.country, 'CO');
   assert.strictEqual(v.currency, 'COP');
   assert.strictEqual(v.amount_minor, 15000000);
   assert.strictEqual(v.provider, 'dlocal');
   assert.ok(v.redirect_url.includes('co'));
-  const mx = gateway.createDeposit('MX', 'spei', 100000, 'PTESTMX1');
+  const mx = await gateway.createDeposit('MX', 'spei', 100000, 'PTESTMX1');
   assert.strictEqual(mx.currency, 'MXN');
   assert.ok(mx.spei, 'MX 走原 mx-psp 凭证形状');
 });
@@ -31,8 +31,8 @@ test('E05：限额按 minor unit 校验（COP 带 0.5 小数拒、超限拒）',
   assert.throws(() => gateway.checkLimit('CO', 'pse', 21000000), /ERR_AMOUNT_MAX/);
   assert.throws(() => gateway.checkLimit('CO', 'nequi', 2500000), /ERR_AMOUNT_MAX/, 'nequi 上限 2000000');
   assert.throws(() => gateway.checkLimit('CO', 'metrovou', 5000), /ERR_BAD_CHANNEL/);
-  assert.throws(() => gateway.createDeposit('BR', 'card', 1000, 'X'), /ERR_REGION_NOT_OPEN/, 'BR 未开放');
-  assert.throws(() => gateway.createDeposit('AR', 'card', 1000, 'X'), /ERR_REGION_NOT_OPEN/, 'AR 排除');
+  assert.rejects(async () => await gateway.createDeposit('BR', 'card', 1000, 'X'), /ERR_REGION_NOT_OPEN/, 'BR 未开放');
+  assert.rejects(async () => await gateway.createDeposit('AR', 'card', 1000, 'X'), /ERR_REGION_NOT_OPEN/, 'AR 排除');
 });
 
 test('E05：dLocal 验签三态（正确/错误/缺头）', () => {

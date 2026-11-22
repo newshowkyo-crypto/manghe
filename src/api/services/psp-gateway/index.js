@@ -53,13 +53,14 @@ function checkLimit(country, channel, amountMinor) {
   return def;
 }
 
-/** 创建充值单：返回通道凭证（含 country/currency/amount_minor） */
-function createDeposit(country, channel, amountMinor, payId) {
+/** 创建充值单：返回通道凭证（含 country/currency/amount_minor）
+ *  LOOP-I：async 化（dLocal 真实态需网络调用；mx-psp/其余同步返回值经 async 包装语义不变） */
+async function createDeposit(country, channel, amountMinor, payId) {
   const cc = String(country || '').toUpperCase();
   const provider = PROVIDERS_BY_COUNTRY[cc];
   if (!provider) { const e = new Error(`ERR_REGION_NOT_OPEN: ${country} 未开放`); e.code = 'ERR_REGION_NOT_OPEN'; e.businessCode = 422; throw e; }
   const def = checkLimit(cc, channel, amountMinor);
-  const voucher = provider.createDeposit(payId, channel, amountMinor, cc);
+  const voucher = await provider.createDeposit(payId, channel, amountMinor, cc);
   return { country: cc, currency: currency.currencyForCountry(cc), channel, amount_minor: amountMinor, deposit_only: def.deposit_only, ...voucher };
 }
 

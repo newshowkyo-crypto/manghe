@@ -4,7 +4,7 @@ const mxpsp = require('../mx-psp');
 
 module.exports = {
   name: 'mx-psp',
-  createDeposit(payId, channel, amountMinor, country) {
+  async createDeposit(payId, channel, amountMinor, country) {
     void country; // MX 通道仅 MX
     return mxpsp.createDeposit(payId, channel, amountMinor);
   },

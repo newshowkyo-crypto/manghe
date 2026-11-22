@@ -14,8 +14,16 @@ const fx = {
         try {
           const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
           const j = await resp.json();
-          const usdPerUnit = j && j.rates && j.rates.USD ? j.rates.USD : null; // 1 本币=?USD（exchangerate.host 形状）
-          if (usdPerUnit) { rate = 1 / usdPerUnit; source = 'fx_api'; }
+          // 形状自适应（LOOP-I J3）：
+          //  A) base=本币（exchangerate.host）：j.rates.USD = 1 本币兑 USD → rate = 1/x
+          //  B) base=USD（open.er-api.com / keyless）：j.rates[CODE] = 1 USD 兑本币 → rate = x（推荐，一个 URL 刷四币）
+          if (j && j.rates && typeof j.rates[code] === 'number' && j.base_code === 'USD') {
+            rate = j.rates[code]; source = 'fx_api_usd_base';
+          } else if (j && j.rates && j.rates.USD) {
+            rate = 1 / j.rates.USD; source = 'fx_api';
+          } else {
+            source = 'fx_unknown_shape';
+          }
         } catch (e) { source = 'failed_keep_old'; }
       }
       const existing = db.prepare('SELECT rate FROM currency_rate WHERE from_code = ? AND to_code = ? ORDER BY id DESC LIMIT 1').get(code, 'USD');
