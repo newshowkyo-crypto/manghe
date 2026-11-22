@@ -2,6 +2,7 @@
 // 用法：node scripts/wiring-check.js（前导 MX_DB_PATH + node PATH）
 const { execSync, spawn } = require('child_process');
 process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'wiring-check'); // I02：主库保护
 const fs = require('fs');
 const path = require('path');
 

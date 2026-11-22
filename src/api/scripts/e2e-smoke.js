@@ -1,6 +1,7 @@
 // e2e 全链路冒烟（任务卡 J33 / W5）：自含——起服务→造数→12 组断言→报告→杀进程
 // 用法：node scripts/e2e-smoke.js（须先 export MX_DB_PATH=…/blindbox-mx.db；跑前无残留 node 进程/fixture）
 process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'e2e-smoke'); // I02：主库保护
 const { spawn } = require('child_process');
 const path = require('path');
 const crypto = require('crypto');

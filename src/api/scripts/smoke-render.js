@@ -2,6 +2,7 @@
 // 用法：node scripts/smoke-render.js（前导 MX_DB_PATH；自动杀残留 node）
 const { spawn, execSync } = require('child_process');
 process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'smoke-render'); // I02：主库保护
 
 const results = [];
 let apiProc = null, h5Proc = null;
