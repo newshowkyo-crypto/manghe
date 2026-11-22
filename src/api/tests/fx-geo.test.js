@@ -20,21 +20,24 @@ test('fx MOCK：无 FX_URL 写静态 18.5（幂等 upsert）', async () => {
   assert.strictEqual(rows[0].rate, 18.5);
 });
 
-test('geoip：X-Geo-Country 头优先 → 段表 → 默认 MX', () => {
+test('geoip：X-Geo-Country 头优先 → 默认 MX（L02：整 /8 前缀表已废弃，201.x 不再判 BR）', () => {
   const mkReq = (headers, ip) => ({ headers, ip });
   const res = {}; const next = () => { res.called = true; };
   const r1 = mkReq({ 'x-geo-country': 'PE' }, '1.2.3.4');
   geoip(r1, res, next);
   assert.strictEqual(r1.geoCountry, 'PE');
   assert.strictEqual(res.called, true);
-  const r2 = mkReq({}, '201.45.6.7'); // BR 段
+  const r2 = mkReq({}, '201.45.6.7'); // 旧版误判 BR 的段；L02 后默认 MX
   geoip(r2, res, next);
-  assert.strictEqual(r2.geoCountry, 'BR');
-  const r3 = mkReq({}, '88.99.1.2'); // 未命中段表
+  assert.strictEqual(r2.geoCountry, 'MX');
+  const r3 = mkReq({ 'x-geo-country': 'BR' }, '1.2.3.4'); // BR 拦截改走注入头（红线不变）
   geoip(r3, res, next);
-  assert.strictEqual(r3.geoCountry, 'MX');
+  assert.strictEqual(r3.geoCountry, 'BR');
+  const r4 = mkReq({}, '88.99.1.2');
+  geoip(r4, res, next);
+  assert.strictEqual(r4.geoCountry, 'MX');
 });
 
-test('IP_TABLE 覆盖 BR 主要段', () => {
-  assert.ok(IP_TABLE.some((r) => r.country === 'BR'));
+test('L02：IP_TABLE 整 /8 前缀表已废弃清空（Telmex AS8151 用户不再被误判 BR）', () => {
+  assert.strictEqual(IP_TABLE.length, 0);
 });

@@ -1,6 +1,7 @@
-// 汇率定时同步 + GeoIP（任务卡 K21 / 联调预备；E04 多币种扩展）
+// 汇率定时同步 + GeoIP（任务卡 K21 / 联调预备；E04 多币种扩展；L02 GeoIP 修正）
 // fx：每小时刷 currency_rate 各币→USD；源 env FX_URL 可配，MOCK（无 env）写静态参考值
 // 汇率职责收窄（D-E4）：只用于 admin 报表折 USD 与 channels USD 旁注——绝不进定价/入账/结算
+const fs = require('fs');
 const MOCK_RATES = { MXN: 18.5, COP: 3950, CLP: 950, PEN: 3.75 }; // 本币→1 USD 的汇率（1 USD = X 本币）
 const fx = {
   MOCK_RATES,
@@ -56,22 +57,61 @@ const fx = {
   },
 };
 
-// GeoIP 简版中间件：X-Geo-Country 头优先 → 内置段表（简版示例）→ 默认 MX
-const IP_TABLE = [
-  { prefix: '201.', country: 'BR' },
-  { prefix: '187.', country: 'BR' },
-  { prefix: '189.', country: 'BR' },
-  { prefix: '2804:', country: 'BR' },
-];
+// GeoIP 中间件（L02 修正）：X-Geo-Country 头优先（nginx/CDN 注入）→ 可选精确 CIDR 文件 → 默认 MX
+// 旧实现按整 /8 前缀猜国别（201./187./189. 判 BR）已删除：这些段被拉美多国运营商分割持有，
+// Telmex（AS8151，墨西哥最大 ISP）约 98% 的 IPv4 段落其中（RIPEstat 2026-11-22 核对），
+// 会把墨西哥用户误判成 BR 触发硬拦截页。2804:（v6）同样无法整段确权，一并删除。
+// 合规红线不变：BR 访客靠「反代注入 X-Geo-Country: BR」或 GEOIP_CIDR_FILE 精确段拦截（region-policy 消费 geoCountry）。
+const IP_TABLE = []; // deprecated：整 /8 前缀表已废弃（L02），保留空导出兼容旧 require
+let CIDR_CACHE = { file: null, table: [] };
+function loadCidrTable() {
+  const f = process.env.GEOIP_CIDR_FILE || '';
+  if (f === CIDR_CACHE.file) return CIDR_CACHE.table;
+  const table = [];
+  if (f) {
+    try {
+      const raw = JSON.parse(fs.readFileSync(f, 'utf8'));
+      for (const r of Array.isArray(raw) ? raw : []) {
+        if (r && r.cidr && r.country) table.push({ cidr: String(r.cidr), country: String(r.country).toUpperCase() });
+      }
+    } catch (e) { console.error('[geoip] GEOIP_CIDR_FILE 读取失败:', e.message); }
+  }
+  CIDR_CACHE = { file: f, table };
+  return table;
+}
+function _resetCidrCache() { CIDR_CACHE = { file: null, table: [] }; }
+
+function v4ToInt(ip) {
+  const m = String(ip).match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return null;
+  return ((+m[1] << 24) | (+m[2] << 16) | (+m[3] << 8) | +m[4]) >>> 0;
+}
+/** 精确 CIDR 匹配（IPv4 位运算；IPv6 仅前缀字面）。未命中返回 null */
+function matchCidr(ip, table) {
+  const t = table || loadCidrTable();
+  for (const r of t) {
+    if (r.cidr.includes(':')) {
+      if (String(ip || '').toLowerCase().startsWith(r.cidr.toLowerCase().split('/')[0])) return r.country;
+      continue;
+    }
+    const slash = r.cidr.indexOf('/');
+    const net = slash === -1 ? r.cidr : r.cidr.slice(0, slash);
+    const a = v4ToInt(ip); const b = v4ToInt(net);
+    if (a === null || b === null) continue;
+    const n = Math.min(slash === -1 ? 32 : parseInt(r.cidr.slice(slash + 1), 10) || 0, 32);
+    const mask = n === 0 ? 0 : (0xFFFFFFFF << (32 - n)) >>> 0;
+    if ((a & mask) === (b & mask)) return r.country;
+  }
+  return null;
+}
 function geoip(req, res, next) {
   let country = req.headers['x-geo-country'] || null;
   if (!country) {
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || '';
-    const hit = IP_TABLE.find((r) => ip.startsWith(r.prefix));
-    country = hit ? hit.country : 'MX';
+    country = matchCidr(ip) || 'MX';
   }
   req.geoCountry = String(country).toUpperCase();
   next();
 }
 
-module.exports = { fx, geoip, IP_TABLE };
+module.exports = { fx, geoip, IP_TABLE, matchCidr, loadCidrTable, _resetCidrCache };
