@@ -35,6 +35,24 @@ const CHANNELS_BY_COUNTRY = {
 
 const PROVIDERS_BY_COUNTRY = { MX: mxAdapter, CO: dlocal, CL: dlocal, PE: dlocal };
 
+// L04：MX 收款 Provider 切换（MX_PROVIDER=dlocal → MX 单走 dLocal 托管页；缺省 mock=mx-psp 模拟四通道）
+function mxProviderName() {
+  return process.env.MX_PROVIDER === 'dlocal' ? 'dlocal' : 'mock';
+}
+/** 按 cc 解析 Provider（MX 在 dlocal 模式下动态路由到 dLocal；其余按注册表） */
+function providerFor(cc) {
+  if (cc === 'MX' && mxProviderName() === 'dlocal') return dlocal;
+  return PROVIDERS_BY_COUNTRY[cc] || null;
+}
+/** 展示用通道表：MX dlocal 真实态剔除 usdt（真实收款不存在假地址链上通道，D-J1） */
+function channelsForCountry(cc) {
+  const list = (CHANNELS_BY_COUNTRY[String(cc || '').toUpperCase()] || []).slice();
+  if (String(cc).toUpperCase() === 'MX' && mxProviderName() === 'dlocal') {
+    return list.filter((c) => c.channel !== 'usdt');
+  }
+  return list;
+}
+
 function channelDef(country, channel) {
   const list = CHANNELS_BY_COUNTRY[String(country || '').toUpperCase()] || [];
   const def = list.find((c) => c.channel === channel);
@@ -57,8 +75,13 @@ function checkLimit(country, channel, amountMinor) {
  *  LOOP-I：async 化（dLocal 真实态需网络调用；mx-psp/其余同步返回值经 async 包装语义不变） */
 async function createDeposit(country, channel, amountMinor, payId) {
   const cc = String(country || '').toUpperCase();
-  const provider = PROVIDERS_BY_COUNTRY[cc];
+  const provider = providerFor(cc);
   if (!provider) { const e = new Error(`ERR_REGION_NOT_OPEN: ${country} 未开放`); e.code = 'ERR_REGION_NOT_OPEN'; e.businessCode = 422; throw e; }
+  // L04：MX dlocal 真实态禁 usdt（无真实链上收款，不得展示/受理）
+  if (cc === 'MX' && mxProviderName() === 'dlocal' && channel === 'usdt') {
+    const e = new Error('ERR_CHANNEL_UNAVAILABLE_REAL: MX 真实收款（dLocal）不提供 USDT 通道');
+    e.code = 'ERR_CHANNEL_UNAVAILABLE_REAL'; e.businessCode = 422; throw e;
+  }
   const def = checkLimit(cc, channel, amountMinor);
   const voucher = await provider.createDeposit(payId, channel, amountMinor, cc);
   return { country: cc, currency: currency.currencyForCountry(cc), channel, amount_minor: amountMinor, deposit_only: def.deposit_only, ...voucher };
@@ -67,7 +90,7 @@ async function createDeposit(country, channel, amountMinor, payId) {
 /** 回调解析（各国同构：pay_id/provider_txn_id/status/currency/amount） */
 function parseCallback(country, raw) {
   const cc = String(country || '').toUpperCase();
-  const provider = PROVIDERS_BY_COUNTRY[cc];
+  const provider = providerFor(cc);
   if (!provider) { const e = new Error(`ERR_REGION_NOT_OPEN: ${country} 未开放`); e.code = 'ERR_REGION_NOT_OPEN'; e.businessCode = 422; throw e; }
   return provider.parseCallback(raw);
 }
@@ -75,9 +98,9 @@ function parseCallback(country, raw) {
 /** 回调验签（转发到对应 Provider 的 verifySignature） */
 function verifySignature(country, headers) {
   const cc = String(country || '').toUpperCase();
-  const provider = PROVIDERS_BY_COUNTRY[cc];
+  const provider = providerFor(cc);
   if (!provider || !provider.verifySignature) return false;
   return provider.verifySignature(headers);
 }
 
-module.exports = { CHANNELS_BY_COUNTRY, PROVIDERS_BY_COUNTRY, createDeposit, parseCallback, verifySignature, channelDef, checkLimit };
+module.exports = { CHANNELS_BY_COUNTRY, PROVIDERS_BY_COUNTRY, createDeposit, parseCallback, verifySignature, channelDef, checkLimit, channelsForCountry, mxProviderName };

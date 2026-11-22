@@ -36,7 +36,7 @@ router.get('/channels', authMiddleware, (req, res) => {
     // USD 参考价（fx.latest 本币→USD；无汇率则 null → H5 隐藏旁注，J22/E04）
     let usdRate = null;
     try { usdRate = fx.latest(db, currencyCode); } catch { /* 隐藏 */ }
-    const channels = (gateway.CHANNELS_BY_COUNTRY[country] || gateway.CHANNELS_BY_COUNTRY.MX)
+    const channels = (gateway.channelsForCountry(country) || gateway.channelsForCountry('MX'))
       .map((def) => ({
         channel: def.channel,
         min_mx: def.min,   // 语义=本币 minor unit（E06 起泛化；字段名保留兼容）

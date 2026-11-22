@@ -24,6 +24,8 @@ router.post('/api/callback/dlocal', (req, res) => {
 async function handleCallback(db, req, res) {
   const raw = (req.rawBody || Buffer.from('')).toString('utf-8');
   // 1. 验签：失败 401，不进任何事务
+  //    L04：'CO' 仅作 dLocal Provider 选择器（验签/解析与国别无关，按 dLocal 规范头验证）；
+  //    MX 单在 MX_PROVIDER=dlocal 时同样落此端点（订单自身 currency/amount 做核对）
   if (!gateway.verifySignature('CO', req.headers || {})) {
     return res.status(401).json({ code: 401, msg: 'invalid signature', data: null });
   }
