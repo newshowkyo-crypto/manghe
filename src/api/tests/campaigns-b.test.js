@@ -107,3 +107,15 @@ test('double_hours: slot grant with cap', async () => {
   assert.strictEqual(r.granted, 20000);
   assert.strictEqual(db.prepare('SELECT balance_mx FROM member WHERE id=1').get().balance_mx, 20000);
 });
+
+test('signin 连击跨时段稳定：昨日 00:01Z / 23:59Z 签到，今日任意时刻 streak 均续接（终审回归）', async () => {
+  // J28 缺陷：毫秒差算法在 UTC 午前把「昨日 12:00Z 后签到」误判 gap=0 清零——改日历日差后两个极端锚点都应为 streak 2
+  for (const anchor of ['T00:01:00.000Z', 'T23:59:00.000Z']) {
+    const db = memDb();
+    const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    db.prepare(`INSERT INTO campaign_participation (config_key, member_id, device_fp, joined_at) VALUES ('signin_ladder', 3, NULL, ?)`).run(y + anchor);
+    db.prepare(`INSERT INTO campaign_reward_log (config_key, member_id, amount, pool, biz_ref, created_at) VALUES ('signin_ladder', 3, 0, 'balance', ?, ?)`).run('signin:' + y, y + anchor);
+    const r = await campaigns.modules.signin_ladder.handler({ db, memberId: 3 });
+    assert.strictEqual(r.streak, 2, `昨日 ${anchor} 签到今日应续接为 2（日历日差）`);
+  }
+});

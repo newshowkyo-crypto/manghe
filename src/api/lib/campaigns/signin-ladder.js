@@ -21,9 +21,12 @@ async function handler(ctx) {
   const last = db.prepare("SELECT joined_at FROM campaign_participation WHERE config_key = 'signin_ladder' AND member_id = ? ORDER BY id DESC LIMIT 1").get(memberId);
   if (last && last.joined_at.slice(0, 10) === today) return { ok: false, reason: 'already_today' };
   // 连击判定：昨日有签 → streak+1；否则清零
+  // gapDays 用日历日差（UTC 日期相减），不用毫秒差——毫秒差在 UTC 午前时段会把
+  // 「昨天 12:00Z 后签到」误判 gap=0 清零连击（J28 缺陷，LOOP-D 终审白天复跑抓到）
   let streak = 1;
   if (last) {
-    const gapDays = Math.floor((Date.now() - parseDbTime(last.joined_at).getTime()) / DAY_MS);
+    const lastDay = parseDbTime(last.joined_at).toISOString().slice(0, 10);
+    const gapDays = Math.round((new Date(today + 'T00:00:00Z') - new Date(lastDay + 'T00:00:00Z')) / DAY_MS);
     const prev = db.prepare("SELECT count(*) c FROM campaign_reward_log WHERE config_key = 'signin_ladder' AND member_id = ? AND biz_ref LIKE 'signin:%'").get(memberId).c;
     streak = gapDays === 1 ? (prev % days) + 1 : 1;
   }
