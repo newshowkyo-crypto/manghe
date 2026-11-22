@@ -2674,5 +2674,8 @@
   "maintenance": {
     "region_title": "해당 지역은 아직 이용할 수 없습니다",
     "region_sub": "준비 중입니다. 조금만 기다려 주세요"
+  },
+  "paymx": {
+    "foreign_note": "현재 지역에서는 카드/USDT(USD 표시) 결제만 가능합니다"
   }
 }

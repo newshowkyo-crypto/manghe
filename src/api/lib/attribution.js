@@ -42,6 +42,8 @@ function extractAttribution(req, landing) {
     ip: (h['x-forwarded-for'] ? String(h['x-forwarded-for']).split(',')[0].trim() : null) || req.ip || null,
     ua: h['user-agent'] || null,
     device_fp: q.device_fp || h['x-device-fp'] || null,
+    // E03：国别维度（ctry query 优先 → X-Geo-Country 头 → geoip 中间件 → MX 兜底）
+    country: String(q.ctry || h['x-geo-country'] || req.geoCountry || 'MX').toUpperCase(),
     landing: landing || 'main',
   };
 }
@@ -53,9 +55,9 @@ function captureLanding(db, req, landing) {
   if (exist) return { row: exist, fresh: false };
   db.prepare(`INSERT INTO attribution
     (click_id, ref_code, campaign, ad_id, zone, creative, ttclid, fbclid, gclid,
-     utm_source, utm_medium, ip, ua, device_fp, member_id, landing, created_at)
+     utm_source, utm_medium, ip, ua, device_fp, member_id, landing, country, created_at)
     VALUES (@click_id, @ref_code, @campaign, @ad_id, @zone, @creative, @ttclid, @fbclid, @gclid,
-     @utm_source, @utm_medium, @ip, @ua, @device_fp, NULL, @landing, datetime('now'))`).run(a);
+     @utm_source, @utm_medium, @ip, @ua, @device_fp, NULL, @landing, @country, datetime('now'))`).run(a);
   return { row: db.prepare('SELECT * FROM attribution WHERE click_id = ?').get(a.click_id), fresh: true };
 }
 

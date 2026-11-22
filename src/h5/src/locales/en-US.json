@@ -2703,7 +2703,8 @@
     "continue": "Continue",
     "check_status": "Check deposit status",
     "status": "Status",
-    "card_pending": "Card verification in progress (mock 3DS)"
+    "card_pending": "Card verification in progress (mock 3DS)",
+    "foreign_note": "Your region currently supports card & USDT only (USD-denominated)"
   },
   "fo": {
     "title": "Open result",

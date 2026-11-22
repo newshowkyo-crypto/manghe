@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS attribution (
   device_fp   TEXT,
   member_id   INTEGER,
   landing     TEXT,               -- store|store_click|main|short_link
+  country     TEXT,               -- E03 投流国别（ctry query/X-Geo-Country/geoip，MX 兜底；存量库走 018 ALTER）
   created_at  TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_attr_member ON attribution(member_id);

@@ -2703,7 +2703,8 @@
     "continue": "Continuar",
     "check_status": "Consultar estado del depósito",
     "status": "Estado",
-    "card_pending": "Verificación de tarjeta en proceso (mock 3DS)"
+    "card_pending": "Verificación de tarjeta en proceso (mock 3DS)",
+    "foreign_note": "Tu región usa canales en USD (tarjeta / USDT). Pronto habrá pago local."
   },
   "fo": {
     "title": "Resultado de apertura",

@@ -34,6 +34,8 @@ router.get('/s/:slug', (req, res) => {
       for (const [k, v] of Object.entries(req.query)) {
         if (!targetUrl.searchParams.has(k) && v) targetUrl.searchParams.set(k, String(v));
       }
+      // E03：国别透传（query ctry 缺省时以捕获值兜底）
+      if (!targetUrl.searchParams.has('ctry')) targetUrl.searchParams.set('ctry', captured.row.country || 'MX');
       const merged = targetUrl.toString().replace(/^http:\/\/merge\.invalid/, '');
       return res.redirect(302, merged);
     } catch (e) {
@@ -131,6 +133,8 @@ router.get('/api/track/storeclick', (req, res) => {
     if (req.query[k]) qs.set(k, req.query[k]);
   }
   qs.set('click_id', captured.row.click_id); // 主站入口统一带 click_id（红线 11：原值透传不重建）
+  // E03：国别透传（主站 router 守卫/i18n 优先读 ctry，避免仅靠 geo 头）
+  qs.set('ctry', captured.row.country || req.geoCountry || 'MX');
   return res.redirect(302, '/main/home?' + qs.toString());
 });
 

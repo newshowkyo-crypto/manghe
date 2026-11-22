@@ -2672,5 +2672,8 @@
   "maintenance": {
     "region_title": "所在地區暫未開放",
     "region_sub": "該區域正在準備中，敬請期待"
+  },
+  "paymx": {
+    "foreign_note": "你所在地區暫支援卡支付與 USDT，金額以美元計價"
   }
 }

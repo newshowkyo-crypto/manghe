@@ -2674,5 +2674,8 @@
   "maintenance": {
     "region_title": "Em manutenção na sua região",
     "region_sub": "Estamos preparando sua região. Em breve."
+  },
+  "paymx": {
+    "foreign_note": "Sua região usa canais em USD (cartão / USDT)"
   }
 }

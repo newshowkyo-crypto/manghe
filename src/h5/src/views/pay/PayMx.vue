@@ -5,6 +5,8 @@
     <!-- 通道选择 -->
     <div class="section" v-if="!voucher">
       <div class="section-title">{{ $t('paymx.pick_channel') }}</div>
+      <!-- E03：非 MX 用户提示（通道只剩 card/usdt 时展示） -->
+      <div class="foreign-note" v-if="channels.length && !channels.find((c) => c.channel === 'spei')">{{ $t('paymx.foreign_note') }}</div>
       <div class="chips">
         <div v-for="c in channels" :key="c.channel" class="chip" :class="{ active: c.channel === channel }" @click="channel = c.channel">
           <span class="chip-name">{{ channelLabel(c.channel) }}</span>
@@ -145,6 +147,7 @@ export default {
 .amount { border: 1px solid #e5e6eb; border-radius: 8px; padding: 10px 14px; font-weight: 600; }
 .amount.active { border-color: #ee0a24; background: #fff1f1; color: #ee0a24; }
 .usd-hint { color: #1989fa; font-size: 12px; margin: 10px 0; }
+.foreign-note { color: #ff976a; font-size: 12px; margin: 8px 0; }
 .btn { margin-top: 14px; }
 .voucher h3 { margin: 0 0 10px; }
 .vrow { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; gap: 12px; }

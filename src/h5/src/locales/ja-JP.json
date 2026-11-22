@@ -2672,5 +2672,8 @@
   "maintenance": {
     "region_title": "お住まいの地域ではまだ利用できません",
     "region_sub": "準備中です。もう少しお待ちください"
+  },
+  "paymx": {
+    "foreign_note": "お住まいの地域では現在カードとUSDT（USD建て）のみ利用可能です"
   }
 }

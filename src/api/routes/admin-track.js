@@ -137,11 +137,16 @@ router.get('/track/reports', adminAuth, requirePermission('list'), audit('list')
     SUM(CASE WHEN member_id IS NOT NULL THEN 1 ELSE 0 END) registered
     FROM attribution WHERE date(created_at) BETWEEN ? AND ?
     GROUP BY channel ORDER BY clicks DESC LIMIT 50`).all(from, to);
+  // E03：国别维度汇总（投流分国报表；存量 NULL 行按 MX 计）
+  const byCountry = db.prepare(`SELECT COALESCE(country, 'MX') AS country, count(*) clicks,
+    SUM(CASE WHEN member_id IS NOT NULL THEN 1 ELSE 0 END) registered
+    FROM attribution WHERE date(created_at) BETWEEN ? AND ?
+    GROUP BY country ORDER BY clicks DESC LIMIT 50`).all(from, to);
   const byKol = db.prepare(`SELECT k.code, k.alias, k.rate_bps, k.status,
     (SELECT count(*) FROM attribution a WHERE a.ref_code = k.code AND date(a.created_at) BETWEEN ? AND ?) registers,
     (SELECT COALESCE(SUM(base_amount),0) FROM commission_ledger_mx c WHERE c.member_id = k.owner_member_id) commissions_mx
     FROM kol_code k ORDER BY registers DESC LIMIT 100`).all(from, to);
-  return res.json({ code: 200, msg: 'success', data: { by_link: byLink, by_channel: byChannel, by_kol: byKol } });
+  return res.json({ code: 200, msg: 'success', data: { by_link: byLink, by_channel: byChannel, by_country: byCountry, by_kol: byKol } });
 });
 
 router.get('/track/reports.csv', adminAuth, requirePermission('export'), audit('export'), (req, res) => {
