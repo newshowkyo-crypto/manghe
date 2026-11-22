@@ -190,6 +190,13 @@ router.beforeEach(async (to, from, next) => {
       const force = new URLSearchParams(window.location.search).get('force_region') || ''
       const r = await api.get('/api/track/region-policy' + (force ? '?country=' + force : ''))
       _regionPolicy = r.data
+      // E02：geo 国别落 storage 供 detectLocale 首访后联动（无手动偏好才切换）
+      try {
+        const { localeForCountry, i18n } = await import('../utils/i18n')
+        localStorage.setItem('v6_geo_country', _regionPolicy.region || 'MX')
+        const saved = localStorage.getItem('v6_locale')
+        if (!saved && _regionPolicy.region) i18n.global.locale.value = localeForCountry(_regionPolicy.region)
+      } catch (e) { /* 语言联动失败不阻断 */ }
     }
     // E01：维护态=API 标记 maintenance，或 region_open===false（不在开放白名单；旧 API 无该字段时 undefined 不触发兜底放行）
     if (_regionPolicy && (_regionPolicy.maintenance || _regionPolicy.region_open === false)) return next('/maintenance-br')

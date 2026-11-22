@@ -30,12 +30,25 @@ export const LOCALES = [
 
 const STORAGE_KEY = 'v6_locale'
 
+// E02：国别→语言映射（开放白名单国家；D-E5）。MX 用户 es-MX 零变化；其余开放国 es-419 拉美通用
+export const COUNTRY_LOCALE = { MX: 'es-MX', CO: 'es-419', CL: 'es-419', PE: 'es-419' }
+const GEO_KEY = 'v6_geo_country'
+
+export function localeForCountry(cc) {
+  return COUNTRY_LOCALE[String(cc || '').toUpperCase()] || 'es-MX'
+}
+
 function detectLocale() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved && LOCALES.some(l => l.value === saved)) return saved
   } catch (e) { /* ignore */ }
-  // C05：MX 站成品化——所有无偏好用户强制 es-MX（含 zh 浏览器，杜绝本次审查实测的中文界面）
+  // E02：无手动偏好时按 geo 国别映射（router 守卫取回 region-policy 后写入）
+  try {
+    const geo = localStorage.getItem(GEO_KEY)
+    if (geo) return localeForCountry(geo)
+  } catch (e) { /* ignore */ }
+  // C05：MX 站成品化——无任何国别信息时维持 es-MX（MX 用户零变化）
   return 'es-MX'
 }
 

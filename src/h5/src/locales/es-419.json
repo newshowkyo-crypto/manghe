@@ -2792,5 +2792,15 @@
   "maintenance": {
     "region_title": "En mantenimiento en tu región",
     "region_sub": "Estamos preparando tu región. Muy pronto."
+  },
+  "mx_brand": {
+    "caja_misteriosa": "Caja misteriosa",
+    "premios_reales": "Premios reales",
+    "saldo_no_retirable": "Saldo no retirable",
+    "canjeable_por_saldo": "Canjeable por saldo",
+    "probabilidades_transparentes": "Probabilidades transparentes",
+    "abrir_caja": "Abrir caja",
+    "recargar": "Recargar",
+    "retirar_spei": "Retirar vía SPEI"
   }
 }
