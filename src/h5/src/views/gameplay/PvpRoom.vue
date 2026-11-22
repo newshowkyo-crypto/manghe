@@ -22,6 +22,7 @@
 // PVP 拆红包页（任务卡 K09 / M19#7）
 import api from '../../utils/api'
 import { showToast } from 'vant'
+import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 
 export default {
   name: 'PvpRoom',

@@ -87,6 +87,7 @@ import { showToast, showDialog } from 'vant'
 import api from '../utils/api'
 import { useUserStore } from '../stores/user'
 import {useI18n} from 'vue-i18n'
+import { fmtMinor } from '../utils/money' // L01：补 F02 漏导入（MX 购买栏 fmtMx 用到，缺失会白屏）
 const {t}=useI18n()
 
 const route = useRoute()

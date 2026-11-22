@@ -24,6 +24,7 @@
 import api from '../../utils/api'
 import originalApi from '../../utils/originalApi'
 import { showToast } from 'vant'
+import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 
 export default {
   name: 'ShipDialog',

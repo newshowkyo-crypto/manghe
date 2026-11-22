@@ -61,6 +61,7 @@
 
 <script>
 import api from '../../utils/api'
+import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 
 export default {
   name: 'FairBoxOdds',

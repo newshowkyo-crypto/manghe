@@ -30,6 +30,7 @@
 // MX 开盒结果页（任务卡 K02 / M18 特效）：confetti + 音效（静音记忆）+ 分享 + 逐项复算链接
 import api from '../../utils/api'
 import { showToast } from 'vant'
+import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 
 export default {
   name: 'FairOpenPage',

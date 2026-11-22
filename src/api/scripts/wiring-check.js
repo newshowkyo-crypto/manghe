@@ -53,6 +53,10 @@ async function main() {
   check('router→/campaign/signin', has('router/index.js', '/campaign/signin'));
   check('Invite→invite_summary', has('views/Invite.vue', 'invite_summary'));
 
+  console.log('[wiring] 3.5 L01 h5-ref-check…');
+  const ref = require('./h5-ref-check').check();
+  check('L01 h5 未导入引用 = 0', ref.problems.length === 0, ref.problems.slice(0, 5).join('; '));
+
   console.log('[wiring] 4. 动态契约（起 API）…');
   const proc = spawn('node', ['index.js'], { cwd: path.join(REPO, 'base/src/api'), stdio: 'ignore', env: process.env });
   await new Promise((r) => setTimeout(r, 5000));

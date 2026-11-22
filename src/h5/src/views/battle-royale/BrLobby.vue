@@ -23,6 +23,7 @@
 <script>
 // BR 大厅（任务卡 K15 / M22-A）：QUEDAN 倒数 + 奖池实时 + 房列表（观战=点开未满房）
 import api from '../../utils/api'
+import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 
 export default {
   name: 'BrLobby',
