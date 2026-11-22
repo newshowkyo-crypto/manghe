@@ -44,13 +44,13 @@ router.post('/register', async (req, res) => {
   // 生成邀请码
   const newInviteCode = 'INV' + Date.now().toString(36).toUpperCase();
   
-  // 插入用户
+  // 插入用户（E08/E11：country_code+currency_code 注册锁定，country 由 ctry/geo 头/geoip 解析）
+  const regCountry = require('../lib/currency').countryFromReq(req);
   const info = db.prepare(`
-    INSERT INTO member (mobile, password, invite_code, inviter_id, register_ip)
-    VALUES (?, ?, ?, ?, ?)
-  `).run(mobile, hashedPassword, newInviteCode, inviter_id, req.ip);
-  // E08：注册锁定币种（D-E1，country 由 ctry/geo 头/geoip 解析）
-  try { require('../lib/currency').applyMemberCurrency(db, info.lastInsertRowid, require('../lib/currency').countryFromReq(req)); } catch (e) { console.error('[register-currency]', e.message); }
+    INSERT INTO member (mobile, password, invite_code, inviter_id, register_ip, country_code)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `).run(mobile, hashedPassword, newInviteCode, inviter_id, req.ip, regCountry);
+  try { require('../lib/currency').applyMemberCurrency(db, info.lastInsertRowid, regCountry); } catch (e) { console.error('[register-currency]', e.message); }
 
   const token = jwt.sign({ id: info.lastInsertRowid, mobile, auth_state:fingerprint('member',{id:info.lastInsertRowid,password:hashedPassword},JWT_SECRET) }, JWT_SECRET, { expiresIn: '7d' });
   // 注册钩子（J10 裂变绑定 + J26 welcome 奖；try/catch 不阻塞注册）

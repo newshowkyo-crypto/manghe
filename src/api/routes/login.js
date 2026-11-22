@@ -168,12 +168,12 @@ router.post('/account_register', (req, res) => {
     if (inviter) inviter_id = inviter.id;
   }
   
+  const regCountry = require('../lib/currency').countryFromReq(req);
   const result = db.prepare(`
-    INSERT INTO member (mobile, email, username, password, invite_code, inviter_id, register_ip)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-  `).run(account, account, account, hashedPassword, newInviteCode, inviter_id, req.ip);
-  // E08：注册锁定币种（D-E1）
-  try { require('../lib/currency').applyMemberCurrency(db, result.lastInsertRowid, require('../lib/currency').countryFromReq(req)); } catch (e) { console.error('[register-currency]', e.message); }
+    INSERT INTO member (mobile, email, username, password, invite_code, inviter_id, register_ip, country_code)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(account, account, account, hashedPassword, newInviteCode, inviter_id, req.ip, regCountry);
+  try { require('../lib/currency').applyMemberCurrency(db, result.lastInsertRowid, regCountry); } catch (e) { console.error('[register-currency]', e.message); }
   
   res.json({ code: 200, msg: '注册成功', data: { id: result.lastInsertRowid } });
 });
@@ -299,12 +299,12 @@ router.post('/email_password_register', (req, res) => {
   // 生成邀请码
   const newInviteCode = 'INV' + Date.now().toString(36).toUpperCase();
   
+  const regCountry = require('../lib/currency').countryFromReq(req);
   const result = db.prepare(`
-    INSERT INTO member (email, password, invite_code, register_ip)
-    VALUES (?, ?, ?, ?)
-  `).run(email, hashedPassword, newInviteCode, req.ip);
-  // E08：注册锁定币种（D-E1）
-  try { require('../lib/currency').applyMemberCurrency(db, result.lastInsertRowid, require('../lib/currency').countryFromReq(req)); } catch (e) { console.error('[register-currency]', e.message); }
+    INSERT INTO member (email, password, invite_code, register_ip, country_code)
+    VALUES (?, ?, ?, ?, ?)
+  `).run(email, hashedPassword, newInviteCode, req.ip, regCountry);
+  try { require('../lib/currency').applyMemberCurrency(db, result.lastInsertRowid, regCountry); } catch (e) { console.error('[register-currency]', e.message); }
   
   res.json({ code: 200, msg: '注册成功', data: { id: result.lastInsertRowid } });
 });

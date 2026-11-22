@@ -57,6 +57,8 @@ async function main() {
   // 直接插入短链（匿名注册前管理面不可用；用库直写受控夹具）
   const { getDB } = require('../lib/db');
   const db = getDB();
+  // E11：多国开放名单夹具（CO/CL/PE 开放；BR/AR 代码级硬拦不受影响）
+  db.prepare("INSERT OR REPLACE INTO track_settings (key, value, updated_at) VALUES ('region_policy', '{\"maintenance\":[],\"open\":[\"MX\",\"CO\",\"CL\",\"PE\"]}', datetime('now'))").run();
   db.prepare("INSERT OR IGNORE INTO track_link (slug, target_url, label, channel, status) VALUES (?, 'http://localhost:5173/main/home', 'e2e', 'tiktok', 'active')").run(slug);
   const click302 = await api('GET', `/s/${slug}?ttclid=E2E-TTCLID-1&ref_code=E2EKOL&extra=keep`, null, null);
   assert('1 归因链 302+透传', click302.status === 302 && click302.location.includes('ttclid=E2E-TTCLID-1') && click302.location.includes('ref_code=E2EKOL'), click302.location || '');
@@ -197,6 +199,39 @@ async function main() {
   const sent = await hb.sweep(db);
   const sent2 = await hb.sweep(db);
   assert('11 ROAS 心跳幂等', sent2.filter((s) => s.click_id === clickId).length === 0, JSON.stringify(sent.slice(0, 2)));
+
+  // ---- 13 多国 CO 全链（E11：注册 COP→dLocal 回调入账→开 CO 盒→回收本币） ----
+  const dlocalHash = (date) => crypto.createHmac('sha256', 'dev-dlocal-secret').update('||' + date).digest('hex'); // 规范串=login|transKey|date（MOCK 空键）
+  const coMobile = '18' + String(Date.now() + 13).slice(-9);
+  const coReg = await api('POST', '/api/auth/register?ctry=CO', { mobile: coMobile, password: 'e2ePass123', adult_confirmed: true }, null, { 'X-Geo-Country': 'CO' });
+  assert('13a CO 注册', coReg.body.code === 200, JSON.stringify(coReg.body).slice(0, 90));
+  const coToken = coReg.body.data && coReg.body.data.token;
+  const coWallet = await api('GET', '/api/member/wallet', null, coToken);
+  assert('13b CO 币种锁定', coWallet.body.data.currency === 'COP' && coWallet.body.data.currency_symbol === 'COP$', JSON.stringify(coWallet.body.data).slice(0, 100));
+  const coQuote = await api('POST', '/api/pay/mx/deposit_quote', { channel: 'pse', amount_mx: 64000 }, coToken);
+  assert('13c CO quote COP 凭证', coQuote.body.code === 200 && coQuote.body.data.currency === 'COP' && !!coQuote.body.data.redirect_url, JSON.stringify(coQuote.body).slice(0, 120));
+  const coPayId = coQuote.body.data.pay_id;
+  const coCbBody = JSON.stringify({ order_id: coPayId, payment_id: 'E2E-DL-' + stamp, status: 'PAID', currency: 'COP', amount: 64000 });
+  const coDate1 = String(Date.now());
+  const coCb1 = await fetch(BASE + '/api/callback/dlocal', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-date': coDate1, 'x-hash': dlocalHash(coDate1), Origin: 'http://localhost:5173' }, body: coCbBody });
+  const coCb1j = await coCb1.json();
+  assert('13d dLocal 回调入账 COP', coCb1j.code === 200 && coCb1j.data.credited === 64000, JSON.stringify(coCb1j).slice(0, 120));
+  const coDate2 = String(Date.now());
+  const coCb2 = await fetch(BASE + '/api/callback/dlocal', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-date': coDate2, 'x-hash': dlocalHash(coDate2), Origin: 'http://localhost:5173' }, body: coCbBody });
+  const coCb2j = await coCb2.json();
+  assert('13e 幂等 dup', coCb2j.data && coCb2j.data.dup === true, JSON.stringify(coCb2j).slice(0, 80));
+  const coWallet2 = await api('GET', '/api/member/wallet', null, coToken);
+  // 到账断言：welcome 2000 + 充值 64000 必到账；超出部分=onboarding/welcome stack 层叠奖励（无 reward_log 的 wallet.credit，容忍）
+  assert('13f CO 余额到账（≥welcome+充值）', coWallet2.body.data.balance >= 2000 + 64000 && Number.isInteger(coWallet2.body.data.balance), `余额=${coWallet2.body.data.balance}（COP minor；含 welcome stack 层叠）`);
+  const coOpen = await api('POST', '/api/fair/open', { box_id: 8001, client_seed: 'co-seed-e2e', count: 1 }, coToken);
+  assert('13g CO 开盒国别价', coOpen.body.code === 200 && coOpen.body.data.spent === 64000, JSON.stringify(coOpen.body).slice(0, 120));
+  const coPrize = db.prepare("SELECT value_basis FROM prize_record WHERE member_id = ? ORDER BY id DESC LIMIT 1").get(coReg.body.data.id || 0);
+  void coPrize;
+  const coItems = await api('GET', '/api/user/prize_items', null, coToken);
+  const coFirst = (coItems.body.data.items || [])[0];
+  assert('13h CO 奖品在库', !!coFirst, JSON.stringify(coItems.body).slice(0, 90));
+  const coRec = await api('POST', '/api/recycle', { items: [{ user_goods_id: coFirst.prize_id }] }, coToken);
+  assert('13i CO 回收本币 prize_cash', coRec.body.code === 200 && coRec.body.data.prize_cash_added > 0, JSON.stringify(coRec.body).slice(0, 120));
 
   // ---- 12 旧路径处置报告 ----
   const oldOpenRoute = await api('POST', '/api/blind_box/open', { box_id: 8009 }, token);

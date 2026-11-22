@@ -71,6 +71,23 @@ async function main() {
       check('登录契约', false, 'login 失败');
     }
   }
+  // ---- E11 多国接线扩项（静态+活体） ----
+  try {
+    const gateway = require('../services/psp-gateway');
+    check('E11 psp-gateway 四国通道注册', ['MX','CO','CL','PE'].every((c) => (gateway.CHANNELS_BY_COUNTRY[c] || []).length === 4));
+    check('E11 psp-gateway BR/AR 未开放', !gateway.PROVIDERS_BY_COUNTRY.BR && !gateway.PROVIDERS_BY_COUNTRY.AR);
+    const dlocal = require('../services/psp-gateway/dlocal');
+    check('E11 dLocal MOCK 态缺省', dlocal.config().mock === true);
+    const cur = require('../lib/currency');
+    check('E11 currency 四国映射', cur.currencyForCountry('CO') === 'COP' && cur.currencyForCountry('CL') === 'CLP' && cur.currencyForCountry('PE') === 'PEN' && cur.currencyForCountry('AR') === null);
+    const pricing = require('../lib/pricing');
+    check('E11 pricing 模块加载', typeof pricing.applyBox === 'function' && typeof pricing.countryOf === 'function');
+    check('E11 callback-dlocal 挂载', fs.existsSync(path.join(__dirname, '../routes/callback-dlocal.js')));
+    check('E11 migrations 018-022 齐', ['018_attribution_country','019_mxpay_currency','020_member_currency','021_country_price','022_commission_currency'].every((m) => fs.existsSync(path.join(__dirname, '../migrations', m + '.js'))));
+    check('E11 country_price 主库 seed', (() => { try { const { getDB } = require('../lib/db'); const n = getDB().prepare('SELECT count(*) c FROM country_price').get().c; return n >= 36; } catch (e) { return false; } })());
+  } catch (e) {
+    check('E11 多国接线扩项', false, e.message);
+  }
   try { proc.kill(); } catch { /* ignore */ }
 
   fs.writeFileSync(path.join(REPO, 'docs/reports/LOOP-B/wiring-check.txt'),
