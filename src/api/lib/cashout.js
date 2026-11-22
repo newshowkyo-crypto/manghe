@@ -68,17 +68,10 @@ function getKyc(db, memberId) {
   return db.prepare('SELECT * FROM mx_kyc WHERE member_id = ?').get(memberId) || { status: 'none', id_image_url: null };
 }
 
-/** mock payout（真实 payout 联调期替换；Provider 形状留此）——E14：按国 Provider 标识（spei_ref 字段名保留兼容） */
+/** 出金打款（L05 Provider 抽象）：PAYOUT_MODE=mock|real 分发到 services/payout；
+ *  mock 原样迁入 services/payout/mock.js（spei_ref 形状不变），生产由 mock-guard 拦截 */
 function payout(db, cashoutRow) {
-  const suffix = Date.now().toString(36).toUpperCase() + String(cashoutRow.id % 97).padStart(2, '0');
-  const byCountry = {
-    MX: { prefix: 'CX', provider: 'MOCK_STP' },
-    CO: { prefix: 'NEQ', provider: 'MOCK_NEQUI' },
-    CL: { prefix: 'TRF', provider: 'MOCK_TRANSFERENCIA' },
-    PE: { prefix: 'YAP', provider: 'MOCK_YAPE' },
-  };
-  const def = byCountry[String(cashoutRow.country || 'MX').toUpperCase()] || byCountry.MX;
-  return { spei_ref: def.prefix + suffix, provider: def.provider, eta: '1-2h' };
+  return require('../services/payout').payout(db, cashoutRow);
 }
 
 const ALLOWED_TRANSITIONS = { review: ['approved', 'rejected'], approved: ['paid', 'rejected'], paid: [], rejected: [] };
