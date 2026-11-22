@@ -166,7 +166,7 @@
     "confirm_password_placeholder": "Repeat password",
     "code": "Verification code",
     "code_placeholder": "Code",
-    "send_code": "Code",
+    "send_code": "Send code",
     "resend_after": "Resend in {seconds}s",
     "email_code_get": "Get code",
     "email_code_get_register": "Signup code",
@@ -230,7 +230,12 @@
     "tip_email_reset": "Reset your password via email verification code",
     "invite_code": "Invite Code",
     "invite_code_placeholder": "Optional",
-    "phone_password_required": "Please enter phone number and password"
+    "phone_password_required": "Please enter phone number and password",
+    "tab_sms": "SMS Code",
+    "tab_password": "Password",
+    "tab_wechat": "WeChat Scan",
+    "sms_code": "Code",
+    "adult_confirm": "I am 18+ and accept the terms"
   },
   "payment": {
     "modal_title": "Choose payment method",

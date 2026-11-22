@@ -167,7 +167,7 @@
     "confirm_password_placeholder": "كرر كلمة المرور",
     "code": "رمز التحقق",
     "code_placeholder": "الرمز",
-    "send_code": "الرمز",
+    "send_code": "إرسال الرمز",
     "resend_after": "إعادة الإرسال خلال {seconds} ثانية",
     "email_code_get": "الحصول على الرمز",
     "email_code_get_register": "رمز التسجيل",
@@ -232,7 +232,12 @@
     "tip_email_reset": "إعادة تعيين كلمة المرور عبر رمز التحقق عبر البريد الإلكتروني",
     "invite_code": "رمز الدعوة",
     "invite_code_placeholder": "اختياري",
-    "phone_password_required": "الرجاء إدخال رقم الهاتف وكلمة المرور"
+    "phone_password_required": "الرجاء إدخال رقم الهاتف وكلمة المرور",
+    "tab_sms": "رمز SMS",
+    "tab_password": "كلمة المرور",
+    "tab_wechat": "WeChat QR",
+    "sms_code": "الرمز",
+    "adult_confirm": "أنا فوق 18 سنة وأوافق على الشروط"
   },
   "payment": {
     "modal_title": "اختر طريقة الدفع",

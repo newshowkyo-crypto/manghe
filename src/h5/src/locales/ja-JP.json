@@ -167,7 +167,7 @@
     "confirm_password_placeholder": "もう一度パスワードを入力",
     "code": "認証コード",
     "code_placeholder": "認証コードを入力",
-    "send_code": "認証コードを入力",
+    "send_code": "コード送信",
     "resend_after": "{seconds}秒後に再送",
     "email_code_get": "認証コードを取得",
     "email_code_get_register": "登録用認証コードを入力",
@@ -232,7 +232,12 @@
     "tip_email_reset": "メール認証コードでパスワードをリセット",
     "invite_code": "招待コード",
     "invite_code_placeholder": "任意",
-    "phone_password_required": "電話番号とパスワードを入力してください"
+    "phone_password_required": "電話番号とパスワードを入力してください",
+    "tab_sms": "SMS コード",
+    "tab_password": "パスワード",
+    "tab_wechat": "WeChat QR",
+    "sms_code": "コード",
+    "adult_confirm": "18 歳以上で規約に同意します"
   },
   "payment": {
     "modal_title": "支払方法を選択",

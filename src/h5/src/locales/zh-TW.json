@@ -167,7 +167,7 @@
     "confirm_password_placeholder": "請再次輸入密碼",
     "code": "驗證碼",
     "code_placeholder": "請輸入驗證碼",
-    "send_code": "請輸入驗證碼",
+    "send_code": "發送驗證碼",
     "resend_after": "{seconds} 秒後重新發送",
     "email_code_get": "取得驗證碼",
     "email_code_get_register": "請輸入註冊驗證碼",
@@ -232,7 +232,12 @@
     "tip_email_reset": "透過電子郵件驗證碼重置密碼",
     "invite_code": "邀請碼",
     "invite_code_placeholder": "選填",
-    "phone_password_required": "請填寫手機號和密碼"
+    "phone_password_required": "請填寫手機號和密碼",
+    "tab_sms": "驗證碼登入",
+    "tab_password": "帳密登入",
+    "tab_wechat": "微信掃碼",
+    "sms_code": "驗證碼",
+    "adult_confirm": "我已滿 18 歲並同意相關條款"
   },
   "payment": {
     "modal_title": "請選擇付款方式",

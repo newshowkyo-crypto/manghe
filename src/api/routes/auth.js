@@ -19,6 +19,14 @@ router.post('/register', async (req, res) => {
     return res.json({ code: 400, msg: '手机号和密码不能为空' });
   }
   // 约束 B8：18+ 门——注册必须显式声明已满 18 岁
+  // H05：mobile+code 注册（验证码注册路径——账密注册并存；有 code 时强校验）
+  const { sms_code } = req.body || {};
+  if (sms_code) {
+    const row = db.prepare("SELECT * FROM sms_code_log WHERE mobile = ? AND purpose = 'login' ORDER BY id DESC LIMIT 1").get(String(mobile || '').trim());
+    const hash = sms_code && require('crypto').createHash('sha256').update(String(sms_code) + '|' + String(mobile || '').trim()).digest('hex');
+    if (!row || row.used || row.code_hash !== hash) return res.json({ code: 422, msg: 'ERR_CODE_WRONG', data: null });
+    db.prepare('UPDATE sms_code_log SET used = 1 WHERE id = ?').run(row.id);
+  }
   if (adult_confirmed !== true) {
     return res.json({ code: 422, msg: 'Debes confirmar que tienes 18+ años', data: null });
   }

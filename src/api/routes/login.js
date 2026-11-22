@@ -414,9 +414,70 @@ router.post('/send_email_code', (req, res) => {
   res.json({ code: 200, msg: '验证码已发送', data: null });
 });
 
-// ==================== 发送短信（未实现） ====================
+// ==================== 发送短信（H05：通道抽象+频控+hash 落库） ====================
 router.post('/send_sms', (req, res) => {
-  res.json({ code: 501, msg: '短信发送未实现', data: null });
+  try {
+    const db = getDB();
+    const mobile = String((req.body || {}).mobile || '').trim();
+    if (!/^1\d{10}$/.test(mobile) && !/^\+?5?2?1?\d{10,11}$/.test(mobile.replace(/\s/g, ''))) {
+      return res.json({ code: 422, msg: 'ERR_BAD_MOBILE', data: null });
+    }
+    const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || '';
+    const now = Date.now();
+    // 频控：同手机号 60s 内 1 条 / 24h 内 10 条
+    const last = db.prepare("SELECT created_at FROM sms_code_log WHERE mobile = ? ORDER BY id DESC LIMIT 1").get(mobile);
+    if (last) {
+      const age = now - new Date(last.created_at.includes('T') ? last.created_at : last.created_at.replace(' ', 'T') + 'Z').getTime();
+      if (age < 60000) return res.json({ code: 429, msg: 'ERR_SMS_COOLDOWN: espere 60s', data: null });
+    }
+    const dayCount = db.prepare("SELECT count(*) c FROM sms_code_log WHERE mobile = ? AND created_at >= datetime('now', '-1 day')").get(mobile).c;
+    if (dayCount >= 10) return res.json({ code: 429, msg: 'ERR_SMS_DAILY_LIMIT', data: null });
+    const sms = require('../services/sms');
+    const cfg = sms.config();
+    const code = sms.generateCode();
+    const codeHash = crypto.createHash('sha256').update(code + '|' + mobile).digest('hex');
+    const expires = new Date(now + 10 * 60 * 1000).toISOString();
+    db.prepare(`INSERT INTO sms_code_log (mobile, code_hash, purpose, expires_at, ip, created_at)
+                VALUES (?, ?, 'login', ?, ?, datetime('now'))`).run(mobile, codeHash, expires, ip);
+    sms.send(mobile, code).catch((e) => console.error('[send_sms]', e.message));
+    // MOCK 态回显（仅 SMS_PROVIDER=mock；真实通道绝不回显——MOCK 纪律）
+    if (cfg.mock) return res.json({ code: 200, msg: 'success', data: { mock_code: code, mock: true } });
+    return res.json({ code: 200, msg: 'Código enviado', data: null });
+  } catch (e) {
+    console.error('[send_sms]', e.message);
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
+  }
+});
+
+// ==================== 验证码登录（H05） ====================
+router.post('/sms_login', (req, res) => {
+  try {
+    const db = getDB();
+    const { mobile, code, adult_confirmed } = req.body || {};
+    const m = String(mobile || '').trim();
+    if (!m || !code) return res.json({ code: 422, msg: 'ERR_PARAMS', data: null });
+    if (adult_confirmed !== true) return res.json({ code: 422, msg: 'ERR_ADULT_REQUIRED: confirma ser mayor de 18 años', data: null });
+    const row = db.prepare("SELECT * FROM sms_code_log WHERE mobile = ? AND purpose = 'login' ORDER BY id DESC LIMIT 1").get(m);
+    if (!row || row.used) return res.json({ code: 422, msg: 'ERR_CODE_INVALID', data: null });
+    if (row.attempts >= 5) return res.json({ code: 422, msg: 'ERR_CODE_LOCKED', data: null });
+    if (new Date(row.expires_at.includes('T') ? row.expires_at : row.expires_at.replace(' ', 'T') + 'Z').getTime() < Date.now()) {
+      return res.json({ code: 422, msg: 'ERR_CODE_EXPIRED', data: null });
+    }
+    const hash = crypto.createHash('sha256').update(String(code) + '|' + m).digest('hex');
+    if (hash !== row.code_hash) {
+      db.prepare('UPDATE sms_code_log SET attempts = attempts + 1 WHERE id = ?').run(row.id);
+      return res.json({ code: 422, msg: 'ERR_CODE_WRONG', data: null });
+    }
+    db.prepare('UPDATE sms_code_log SET used = 1 WHERE id = ?').run(row.id); // 单次消费（原子）
+    const member = db.prepare('SELECT * FROM member WHERE mobile = ?').get(m);
+    if (!member) return res.json({ code: 422, msg: 'ERR_NOT_REGISTERED: registra una cuenta primero', data: null });
+    if (member.status !== 1) return res.json({ code: 403, msg: 'Cuenta deshabilitada', data: null });
+    const token = jwt.sign({ id: member.id, mobile: m, auth_state: require('../lib/session-state').fingerprint('member', { id: member.id, password: member.password }, JWT_SECRET) }, JWT_SECRET, { expiresIn: '7d' }); // H05：对齐既有签发形状
+    return res.json({ code: 200, msg: 'success', data: { token, id: member.id, mobile: m } });
+  } catch (e) {
+    console.error('[sms_login]', e.message);
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
+  }
 });
 
 module.exports = router;

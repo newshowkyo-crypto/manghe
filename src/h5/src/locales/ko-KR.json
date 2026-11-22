@@ -167,7 +167,7 @@
     "confirm_password_placeholder": "비밀번호 반복",
     "code": "인증 코드",
     "code_placeholder": "코드",
-    "send_code": "코드",
+    "send_code": "코드 전송",
     "resend_after": "{seconds}초 후 재전송",
     "email_code_get": "코드 받기",
     "email_code_get_register": "가입 코드",
@@ -232,7 +232,12 @@
     "tip_email_reset": "이메일 인증 코드로 비밀번호 재설정",
     "invite_code": "초대 코드",
     "invite_code_placeholder": "선택",
-    "phone_password_required": "전화번호와 비밀번호를 입력하세요"
+    "phone_password_required": "전화번호와 비밀번호를 입력하세요",
+    "tab_sms": "SMS 인증",
+    "tab_password": "비밀번호",
+    "tab_wechat": "WeChat QR",
+    "sms_code": "코드",
+    "adult_confirm": "18세 이상이며 약관에 동의합니다"
   },
   "payment": {
     "modal_title": "결제 방법 선택",

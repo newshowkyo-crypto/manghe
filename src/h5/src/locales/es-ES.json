@@ -167,7 +167,7 @@
     "confirm_password_placeholder": "Repite la clave",
     "code": "Código de verificación",
     "code_placeholder": "Código",
-    "send_code": "Código",
+    "send_code": "Enviar código",
     "resend_after": "Reenviar en {seconds}s",
     "email_code_get": "Código",
     "email_code_get_register": "Código",
@@ -232,7 +232,12 @@
     "tip_email_reset": "Restablece tu clave con un código por email",
     "invite_code": "Código de Invitación",
     "invite_code_placeholder": "Opcional",
-    "phone_password_required": "Ingrese número de teléfono y contraseña"
+    "phone_password_required": "Ingrese número de teléfono y contraseña",
+    "tab_sms": "Código SMS",
+    "tab_password": "Contraseña",
+    "tab_wechat": "WeChat QR",
+    "sms_code": "Código",
+    "adult_confirm": "Soy mayor de 18 años y acepto los términos"
   },
   "payment": {
     "modal_title": "Elige método de pago",

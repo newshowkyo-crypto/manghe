@@ -167,7 +167,7 @@
     "confirm_password_placeholder": "Repetir senha",
     "code": "Código de verificação",
     "code_placeholder": "Código",
-    "send_code": "Código",
+    "send_code": "Enviar código",
     "resend_after": "Reenviar em {seconds}s",
     "email_code_get": "Obter código",
     "email_code_get_register": "Código de cadastro",
@@ -232,7 +232,12 @@
     "tip_email_reset": "Redefinir sua senha via código de verificação do e-mail",
     "invite_code": "Código de convite",
     "invite_code_placeholder": "Opcional",
-    "phone_password_required": "Digite número de telefone e senha"
+    "phone_password_required": "Digite número de telefone e senha",
+    "tab_sms": "Código SMS",
+    "tab_password": "Senha",
+    "tab_wechat": "WeChat QR",
+    "sms_code": "Código",
+    "adult_confirm": "Sou maior de 18 anos e aceito os termos"
   },
   "payment": {
     "modal_title": "Escolher método de pagamento",
