@@ -38,6 +38,8 @@ export const PAGES = [
   { path: '/mx/track_settings', name: 'Configuración de tracking MX', module: 'MX Management', type: 'custom', component: 'mx/TrackSettings' },
   { path: '/mx/track_links', name: 'Enlaces promocionales MX', module: 'MX Management', type: 'custom', component: 'mx/TrackLinks' },
   { path: '/mx/creative', name: 'Generador de creativos MX', module: 'MX Management', type: 'custom', component: 'mx/CreativeStudio' },
+  { path: '/mx/region_overview', name: 'Regiones y Monedas', module: 'MX Management', type: 'custom', component: 'mx/RegionOverview' },
+  { path: '/mx/banner_config', name: 'Banners Home', module: 'MX Management', type: 'custom', component: 'mx/BannerConfig' },
   { path: '/mx/risk_rules', name: 'Riesgo MX', module: 'MX Management', type: 'custom', component: 'mx/RiskRules' },
   { path: '/mx/track_reports', name: 'Reportes de atribución MX', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
   // ==================== Dashboard ====================
@@ -140,7 +142,29 @@ export const PAGES = [
 
   // ==================== Cajas misteriosas ====================
   { path: '/box/list', name: 'Blind Box List', module: 'Blind Box Management', type: 'custom', component: 'box/BoxList' },
+  { path: '/box/list_crud', name: '盲盒管理（Cajas）', module: 'Blind Box Management', type: 'crud', table: 'blind_box', fields: [
+    { label: 'ID', prop: 'id', type: 'number', column: true, form: false },
+    { label: '名称', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '封面', prop: 'cover_image', type: 'image', column: true, form: true },
+    { label: '价格(元)', prop: 'price', type: 'number', column: true, form: true },
+    { label: '库存', prop: 'stock', type: 'number', column: true, form: true },
+    { label: '状态', prop: 'status', type: 'switch', column: true, form: true },
+    { label: '排序', prop: 'sort', type: 'number', column: true, form: true },
+    { label: 'extra_config(mx配置JSON)', prop: 'extra_config', type: 'textarea', form: true },
+  ] },
   { path: '/box/goods', name: '盲盒商品', module: 'Blind Box Management', type: 'custom', component: 'box/BoxGoods' },
+  { path: '/box/goods_crud', name: '盲盒商品管理（Productos）', module: 'Blind Box Management', type: 'crud', table: 'blind_box_goods', fields: [
+    { label: 'ID', prop: 'id', type: 'number', column: true, form: false },
+    { label: '盒ID', prop: 'box_id', type: 'number', column: true, form: true, search: true },
+    { label: '品名', prop: 'goods_name', type: 'text', column: true, form: true, search: true },
+    { label: '商品图', prop: 'goods_image', type: 'image', column: true, form: true },
+    { label: '等级', prop: 'goods_level', type: 'text', column: true, form: true },
+    { label: '库存', prop: 'stock', type: 'number', column: true, form: true },
+    { label: '价值(元)', prop: 'prize_value', type: 'number', column: true, form: true },
+    { label: 'mx_meta(JSON)', prop: 'mx_meta', type: 'textarea', form: true },
+    { label: '状态', prop: 'status', type: 'switch', column: true, form: true },
+    { label: '排序', prop: 'sort', type: 'number', column: true, form: true },
+  ] },
   { path: '/box/buy', name: '购买方案', module: 'Blind Box Management', type: 'crud', table: 'blind_box_buy', fields: [
     { label: '盲盒ID', prop: 'box_id', type: 'number', column: true, form: true, search: true },
     { label: '方案Name', prop: 'name', type: 'text', column: true, form: true, search: true },

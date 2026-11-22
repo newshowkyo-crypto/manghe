@@ -25,6 +25,27 @@
         <el-table-column prop="registered" label="注册" width="90" />
       </el-table>
 
+      <h4>按国别（F05：投流分国）</h4>
+      <el-table :data="r.by_country || []" size="small" style="margin-bottom: 16px">
+        <el-table-column prop="country" label="País" width="90" />
+        <el-table-column prop="clicks" label="Clics" width="90" />
+        <el-table-column prop="registered" label="Registros" width="100" />
+      </el-table>
+
+      <h4>充值按国（USD 折算；FX pendiente=无汇率行）</h4>
+      <el-table :data="r.by_country_deposits || []" size="small" style="margin-bottom: 16px">
+        <el-table-column prop="country" label="País" width="80" />
+        <el-table-column prop="currency" label="Moneda" width="90" />
+        <el-table-column prop="orders" label="Órdenes" width="100" />
+        <el-table-column prop="total_minor" label="Total (minor)" width="130" />
+        <el-table-column label="USD" width="120">
+          <template #default="{ row }">
+            <span v-if="row.usd !== null && row.usd !== undefined">USD {{ row.usd }}</span>
+            <el-tag v-else type="warning" size="small">FX pendiente</el-tag>
+          </template>
+        </el-table-column>
+      </el-table>
+
       <h4>按 KOL 码</h4>
       <el-table :data="r.by_kol" size="small">
         <el-table-column prop="code" label="码" width="120" />

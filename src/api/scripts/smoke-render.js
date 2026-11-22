@@ -55,6 +55,10 @@ async function main() {
   check('无Origin fair/list 12盒', fl && fl.data && fl.data.boxes.length === 12, JSON.stringify(fl && { n: fl.data.boxes.length }));
   const coversOk = fl && fl.data.boxes.every((b) => b.cover && !b.cover.includes('null'));
   check('fair/list cover 全非 null（素材闭环）', coversOk);
+  // F06：ctry=CO 国别价形态（MX 默认无 currency 字段=MXN 语义；CO 显带 currency=COP）
+  const flCO = await fetch('http://localhost:5173/api/fair/list?ctry=CO').then((r) => r.json()).catch(() => null);
+  const coBox = flCO && flCO.data && (flCO.data.boxes || []).find((b) => b.id === 8001);
+  check('F06 fair/list?ctry=CO 国别价', coBox && coBox.currency === 'COP' && coBox.price_cents === 64000, JSON.stringify(coBox && { currency: coBox.currency, price: coBox.price_cents }));
 
   // 2. 逐页 vite transform
   let okPages = 0;
