@@ -9,6 +9,7 @@ import { initTheme } from './utils/theme'
 import { initAnimations } from './utils/animations'
 import { initSite } from './utils/sites'
 import { initRegionAdapter } from './utils/region-adapter'
+import { initLandingPixel } from './utils/pixel-boot'
 import currencyPlugin from './utils/currencyPlugin'
 import PwaUpdatePrompt from './components/PwaUpdatePrompt.vue'
 import PwaInstallPrompt from './components/PwaInstallPrompt.vue'
@@ -41,6 +42,9 @@ initTheme()
 
 // 初始化动画配置（减少动画降级支持）
 initAnimations()
+
+// 落地像素加载（归因编排 026）：投放系统 ?adType=&pixel_ID= → 动态注入 fb/tt 浏览器像素
+initLandingPixel()
 
 // 注册 PWA 组件
 app.component('PwaUpdatePrompt', PwaUpdatePrompt)

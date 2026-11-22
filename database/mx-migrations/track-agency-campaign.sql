@@ -22,6 +22,10 @@ CREATE TABLE IF NOT EXISTS attribution (
   member_id   INTEGER,
   landing     TEXT,               -- store|store_click|main|short_link
   country     TEXT,               -- E03 投流国别（ctry query/X-Geo-Country/geoip，MX 兜底；存量库走 018 ALTER）
+  pixel_id    TEXT,               -- 归因编排 026：投放系统点击级像素/转化 ID（?pixel_ID=；存量库走 026 ALTER）
+  ad_type     TEXT,               -- 026：投放平台类型（?adType= facebook/tiktok/google/…）
+  random_click TEXT,              -- 026：投放系统点击归因串（?random=，回传宏 {random}）
+  callback_url TEXT,              -- 026：联盟回传 URL（?callback=，转化时调用）
   created_at  TEXT DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_attr_member ON attribution(member_id);

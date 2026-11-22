@@ -70,6 +70,26 @@ async function emit(db, event, ctx = {}) {
   const dup = db.prepare('SELECT id FROM track_event_log WHERE event_id = ?').get(eventId);
   if (dup) return { event_id: eventId, dispatched: [], deduped: true };
 
+  // 归因编排（026）：点击级平台参数（click_id → attribution 行：pixel_id/ad_type/callback_url）
+  // 投放系统链接形态 ?pixel_ID=&adType=&random=&callback= —— 多 BM 并投时每链接像素不同，
+  // adType 指定则只回传对应平台；callback 存在则走联盟动态回传（postback-out 宏 {random}）
+  let click = {};
+  if (ctx.click_id) {
+    try {
+      click = db.prepare('SELECT pixel_id, ad_type, random_click, callback_url, ttclid FROM attribution WHERE click_id = ?').get(ctx.click_id) || {};
+    } catch { /* 存量库 026 未跑（缺列）→ 退回 settings 级行为 */ }
+  }
+  const ectx = {
+    ...ctx,
+    pixel_id: ctx.pixel_id || click.pixel_id || null,
+    ad_type: click.ad_type || ctx.ad_type || null,
+    random_click: click.random_click || null,
+    callback_url: click.callback_url || null,
+    ttclid: ctx.ttclid || click.ttclid || null,
+  };
+  const wantMeta = !ectx.ad_type || ['facebook', 'fb', 'meta'].includes(ectx.ad_type);
+  const wantTT = !ectx.ad_type || ['tiktok', 'tt'].includes(ectx.ad_type);
+
   const mapping = settings.events && settings.events[event];
   const dispatched = [];
 
@@ -79,17 +99,17 @@ async function emit(db, event, ctx = {}) {
       value: ctx.value || 0, event_id: eventId, channel: 'disabled',
       status: 'disabled', response: 'event off by settings',
     });
-    // 出站 S2S postback（J32：RichAds/Pop 自建回传，MOCK 跟随总线）
-  try { await postbackOut.dispatch(db, event, ctx, eventId); } catch (e) { console.error('[capi] postback_out:', e.message); }
+    // 出站 S2S postback（J32：RichAds/Pop 自建回传；026：+ 点击级联盟 callback 动态规则）
+  try { await postbackOut.dispatch(db, event, ectx, eventId); } catch (e) { console.error('[capi] postback_out:', e.message); }
   return { event_id: eventId, dispatched, deduped: false };
   }
 
-  const useMockMeta = settings.track_mock || !(settings.meta.access_token || '').trim();
-  const useMockTT = settings.track_mock || !(settings.tiktok.access_token || '').trim();
+  const useMockMeta = settings.track_mock || !(settings.meta.access_token || '').trim() || !(ectx.pixel_id || settings.meta.pixel_id) || !wantMeta;
+  const useMockTT = settings.track_mock || !(settings.tiktok.access_token || '').trim() || !(ectx.pixel_id || settings.tiktok.pixel_id) || !wantTT;
   const platformResults = {};
 
-  if (!useMockMeta) platformResults.meta = await meta.send(settings, event, mapping.meta, ctx, eventId);
-  if (!useMockTT) platformResults.tiktok = await tiktok.send(settings, event, mapping.tt, ctx, eventId);
+  if (!useMockMeta) platformResults.meta = await meta.send(settings, event, mapping.meta, ectx, eventId);
+  if (!useMockTT) platformResults.tiktok = await tiktok.send(settings, event, mapping.tt, ectx, eventId);
 
   // 一逻辑事件一行（event_id UNIQUE=去重单元），平台结果进 response JSON
   const worst = Object.values(platformResults).some((r) => r && r.status === 'failed') ? 'failed'
@@ -102,6 +122,9 @@ async function emit(db, event, ctx = {}) {
   });
   dispatched.push({ platform: 'meta', status: useMockMeta ? 'mock' : (platformResults.meta || {}).status || 'skipped', log_id: null });
   dispatched.push({ platform: 'tiktok', status: useMockTT ? 'mock' : (platformResults.tiktok || {}).status || 'skipped', log_id: null });
+
+  // 出站 S2S postback（含点击级 callback_url）
+  try { await postbackOut.dispatch(db, event, ectx, eventId); } catch (e) { console.error('[capi] postback_out:', e.message); }
 
   return { event_id: eventId, dispatched, deduped: false };
 }

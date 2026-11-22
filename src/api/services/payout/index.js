@@ -1,5 +1,6 @@
-// 出金 Provider 抽象（L05；D-J1 生产禁 mock / D-J2 异步回执冻结决策）
-// PAYOUT_MODE=mock（缺省）| real；mock 态生产拒绝（逃生门仅预发）；real 态走 real.js（未实现→NOT_READY）
+// 出金 Provider 抽象（L05；D-J1 生产禁 mock / D-J2 异步回执冻结决策；编排版 real=generic 代付插槽）
+// PAYOUT_MODE=mock（缺省）| real；mock 态生产拒绝（逃生门仅预发）
+// real 态=generic 代付（PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET，D0 通道带代付即填即用）
 const mock = require('./mock');
 const real = require('./real');
 const { isProd, mockAllowedInProd } = require('../../lib/mock-guard');

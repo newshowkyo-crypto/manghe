@@ -68,10 +68,17 @@ function getKyc(db, memberId) {
   return db.prepare('SELECT * FROM mx_kyc WHERE member_id = ?').get(memberId) || { status: 'none', id_image_url: null };
 }
 
-/** 出金打款（L05 Provider 抽象）：PAYOUT_MODE=mock|real 分发到 services/payout；
- *  mock 原样迁入 services/payout/mock.js（spei_ref 形状不变），生产由 mock-guard 拦截 */
+/** 出金打款（L05 Provider 抽象；D-J2 两步版）：mock 态同步生成（事务内直调）；
+ *  real 态=网络调用（async），禁止进同步事务——由路由层事务外预创建，经 opts.payoutResult 传入回执号 */
 function payout(db, cashoutRow) {
-  return require('../services/payout').payout(db, cashoutRow);
+  const r = require('../services/payout').payout(db, cashoutRow);
+  if (r && typeof r.then === 'function') {
+    const e = new Error('ERR_PAYOUT_ASYNC_IN_TX: real 代付是异步网络调用，须在事务外预创建（路由层 await real.payout → opts.payoutResult 传入 transition），不得进同步事务');
+    e.code = 'ERR_PAYOUT_ASYNC_IN_TX';
+    e.businessCode = 500;
+    throw e;
+  }
+  return r;
 }
 
 const ALLOWED_TRANSITIONS = { review: ['approved', 'rejected'], approved: ['paid', 'rejected'], paid: [], rejected: [] };
@@ -79,7 +86,7 @@ const ALLOWED_TRANSITIONS = { review: ['approved', 'rejected'], approved: ['paid
 /**
  * 状态迁移（唯一入口；非法迁移 422）
  * @param action 'approved'|'paid'|'rejected'
- * @param opts {admin_id, note}
+ * @param opts {admin_id, note, payoutResult}（real 态 paid：路由层预创建的 {spei_ref, provider, eta}）
  */
 function transition(db, cashoutId, action, opts = {}) {
   const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashoutId);
@@ -96,7 +103,14 @@ function transition(db, cashoutId, action, opts = {}) {
       wallet.credit(db, row.member_id, row.amount + row.fee, 'prize_cash', 'cashout_refund', 'cashout_reject:' + row.cashout_id);
     }
     if (action === 'paid') {
-      const r = payout(db, row);
+      // D-J2 两步：real 态用路由层预创建回执（opts.payoutResult）；缺预创建直接拒绝（防无回执 paid）
+      if (require('../services/payout').mode() === 'real' && !opts.payoutResult) {
+        const e = new Error('ERR_PAYOUT_PRECREATE_REQUIRED: PAYOUT_MODE=real 须先在事务外预创建代付单（await real.payout）再 transition（防无回执 paid）');
+        e.code = 'ERR_PAYOUT_PRECREATE_REQUIRED';
+        e.businessCode = 422;
+        throw e;
+      }
+      const r = opts.payoutResult || payout(db, row); // mock 态事务内同步生成（现状）
       db.prepare('UPDATE cashout SET spei_ref = ? WHERE id = ?').run(r.spei_ref, row.id);
       // D06：首提加成在 paid 终态发放（申请时只打标不发钱；paid→paid 非法迁移天然幂等）
       // 失败（预算尽/停用/异常）不阻断 paid——本金支付优先

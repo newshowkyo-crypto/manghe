@@ -1,19 +1,80 @@
-// 真实出金 Provider 骨架（L05 预接线；D-J2 冻结决策）——**预接线≠已联调**
-// ready() 恒 false：PAYOUT_MODE=real 在实现落地前一律 ERR_PAYOUT_NOT_READY(503)，
-// transition('paid') 事务内抛错 → 整体回滚（status 留 approved），绝不落无回执的 paid。
-// 联调期按国家实现：MX=STP/DSPEI（CLABE）、CO=Nequi/Bancolombia、CL=Transferencia、PE=Yape
-// 异步回执形态（D-J2）：create → provider_txn 落 spei_ref → webhook/state poll → paid 终态；
-//   本骨架仅占位形状，pending→paid 的异步推进留联调期（ 现 transition 是同步单事务，实现时需拆两步）
+// 真实出金 Provider——generic 代付插槽（**预接线≠已联调**）
+// 场景：自有/朋友的 D0 通道提供代付（payout/disbursement）API——填三项即用：
+//   PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET
+// 约定形状（[GENERIC-PAYOUT-NOT-VERIFIED] 联调时按通道方 API 文档逐字段核对）：
+//   创建：POST {base}/payouts  Authorization: Bearer <key>
+//         body { payout_id(=cashout_id), amount_minor, currency, clabe, payee_name, callback_url }
+//         响应 { payout_txn_id }（收不到 → ERR_PAYOUT_SHAPE，事务整体回滚不落 paid）
+//   回调：POST /api/callback/payout/generic  头 x-signature=HMAC-SHA256(secret, body)
+//         body { payout_id, txn_id, status: PAID|FAILED, amount_minor }
+//         → 回执落 cashout.response 审计（paid 已终态不反向迁移；FAILED 告警人工对账——
+//           自动退回涉及资金状态机反转，联调期先人工，避免错退）
+// D-J2 说明：transition('paid') 保持同步单事务（create 成功+回执号落库才 paid）；
+//   异步到账由回调记录 response，真实到账时效以通道对账为准
+const crypto = require('crypto');
+
+function config() {
+  const baseUrl = (process.env.GENERIC_PAYOUT_BASE_URL || '').replace(/\/+$/, '');
+  const apiKey = process.env.GENERIC_PAYOUT_API_KEY || '';
+  const secret = process.env.GENERIC_PAYOUT_SECRET || '';
+  return { baseUrl, apiKey, secret, realReady: !!(baseUrl && apiKey && secret) };
+}
+
 function ready() {
-  return false;
+  return process.env.PAYOUT_PROVIDER !== 'estafeta' && config().realReady; // 当前唯一真实实现=generic
 }
 
-function payout(db, cashoutRow) {
-  void db; void cashoutRow;
-  const e = new Error('ERR_PAYOUT_NOT_READY: PAYOUT_MODE=real 但真实出金 Provider 未实现/未配置（凭证与沙箱联调后落地）');
-  e.code = 'ERR_PAYOUT_NOT_READY';
-  e.businessCode = 503;
-  throw e;
+async function payout(db, cashoutRow) {
+  void db;
+  const cfg = config();
+  if (!ready()) {
+    const e = new Error('ERR_PAYOUT_NOT_READY: PAYOUT_MODE=real 但代付凭证未配齐（PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET）');
+    e.code = 'ERR_PAYOUT_NOT_READY';
+    e.businessCode = 503;
+    throw e;
+  }
+  const resp = await fetch(cfg.baseUrl + '/payouts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.apiKey },
+    body: JSON.stringify({
+      payout_id: cashoutRow.cashout_id,
+      amount_minor: Number(cashoutRow.amount),
+      currency: cashoutRow.currency || 'MXN',
+      clabe: cashoutRow.clabe,
+      payee_name: cashoutRow.clabe_name,
+      callback_url: `${process.env.PUBLIC_BASE_URL || ''}/api/callback/payout/generic`,
+    }),
+    signal: AbortSignal.timeout(15000),
+  }).catch((e2) => { throw Object.assign(new Error('ERR_PAYOUT_HTTP: ' + e2.message), { code: 'ERR_PAYOUT_HTTP', businessCode: 503 }); });
+  const j = await resp.json().catch(() => null);
+  const txn = j && (j.payout_txn_id || j.txn_id || j.transaction_id || j.id);
+  if (!txn) {
+    throw Object.assign(new Error('ERR_PAYOUT_SHAPE: 代付响应缺 payout_txn_id（按通道方文档核对字段名）'), { code: 'ERR_PAYOUT_SHAPE', businessCode: 503 });
+  }
+  return { spei_ref: String(txn), provider: 'generic_payout', eta: 'D0-1d' };
 }
 
-module.exports = { name: 'real', ready, payout };
+/** 出金回调验签/解析（routes/callback-payout 消费） */
+function verifySignature(headers, rawBody) {
+  const cfg = config();
+  const sig = (headers['x-signature'] || '').toString();
+  if (!sig || !cfg.secret) return false;
+  const expected = crypto.createHmac('sha256', cfg.secret).update(String(rawBody)).digest('hex');
+  const a = Buffer.from(expected, 'utf8');
+  const b = Buffer.from(sig, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function parseCallback(raw) {
+  let j = null;
+  try { j = JSON.parse(String(raw)); } catch { /* 非法体 */ }
+  if (!j) return null;
+  return {
+    payout_id: j.payout_id || j.cashout_id || null,
+    txn_id: j.txn_id != null ? String(j.txn_id) : null,
+    status: String(j.status || '').toUpperCase(),
+    amount_minor: j.amount_minor != null ? Number(j.amount_minor) : null,
+  };
+}
+
+module.exports = { name: 'generic-payout', config, ready, payout, verifySignature, parseCallback };

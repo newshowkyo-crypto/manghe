@@ -22,7 +22,9 @@ async function send(settings, logicalEvent, metaEventName, ctx, eventId) {
     test_event_code: settings.meta.test_event_code || undefined,
   };
   try {
-    const url = `https://graph.facebook.com/v18.0/${settings.meta.pixel_id}/events?access_token=${encodeURIComponent(settings.meta.access_token)}`;
+    // 026 归因编排：点击级像素优先（投放系统 ?pixel_ID=，多 BM 并投每链接不同）；缺省 settings 级
+    const pixelId = ctx.pixel_id || settings.meta.pixel_id;
+    const url = `https://graph.facebook.com/v18.0/${pixelId}/events?access_token=${encodeURIComponent(settings.meta.access_token)}`;
     const resp = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

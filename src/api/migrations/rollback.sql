@@ -14,6 +14,15 @@ DROP TABLE IF EXISTS member;
 DROP TABLE IF EXISTS blind_box_order_mysql;
 DROP TABLE IF EXISTS member_mysql;
 
+-- 回滚 027_cashout_response（代付回执列）
+ALTER TABLE cashout DROP COLUMN response;
+
+-- 回滚 026_attribution_ad_platform（归因编排：投放平台参数 4 列）
+ALTER TABLE attribution DROP COLUMN pixel_id;
+ALTER TABLE attribution DROP COLUMN ad_type;
+ALTER TABLE attribution DROP COLUMN random_click;
+ALTER TABLE attribution DROP COLUMN callback_url;
+
 -- 回滚 025_mxpay_reminded_at（L08：OXXO 挽留提醒标记列）
 ALTER TABLE mxpay_order DROP COLUMN reminded_at;
 

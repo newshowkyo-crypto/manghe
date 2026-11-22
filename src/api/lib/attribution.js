@@ -45,6 +45,11 @@ function extractAttribution(req, landing) {
     // E03：国别维度（ctry query 优先 → X-Geo-Country 头 → geoip 中间件 → MX 兜底）
     country: String(q.ctry || h['x-geo-country'] || req.geoCountry || 'MX').toUpperCase(),
     landing: landing || 'main',
+    // 归因编排（迁移 026）：投放系统链接形态 ?pixel_ID=&adType=&random=&callback=
+    pixel_id: q.pixel_ID || q.pixel_id || null,           // 点击级像素/转化 ID（多 BM 并投每链接不同）
+    ad_type: String(q.adType || q.adtype || q.ad_type || '').toLowerCase() || null, // facebook/tiktok/google/…
+    random_click: q.random || null,                        // 投放系统点击归因串（回传宏 {random}）
+    callback_url: q.callback || null,                      // 联盟回传 URL（转化时调用）
   };
 }
 
@@ -55,9 +60,11 @@ function captureLanding(db, req, landing) {
   if (exist) return { row: exist, fresh: false };
   db.prepare(`INSERT INTO attribution
     (click_id, ref_code, campaign, ad_id, zone, creative, ttclid, fbclid, gclid,
-     utm_source, utm_medium, ip, ua, device_fp, member_id, landing, country, created_at)
+     utm_source, utm_medium, ip, ua, device_fp, member_id, landing, country, created_at,
+     pixel_id, ad_type, random_click, callback_url)
     VALUES (@click_id, @ref_code, @campaign, @ad_id, @zone, @creative, @ttclid, @fbclid, @gclid,
-     @utm_source, @utm_medium, @ip, @ua, @device_fp, NULL, @landing, @country, datetime('now'))`).run(a);
+     @utm_source, @utm_medium, @ip, @ua, @device_fp, NULL, @landing, @country, datetime('now'),
+     @pixel_id, @ad_type, @random_click, @callback_url)`).run(a);
   return { row: db.prepare('SELECT * FROM attribution WHERE click_id = ?').get(a.click_id), fresh: true };
 }
 

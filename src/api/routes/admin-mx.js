@@ -318,13 +318,22 @@ router.post('/banners', adminAuth, requirePermission('update'), audit('update'),
   return res.json({ code: 200, msg: 'success', data: { banners: clean } });
 });
 
-// ============ admin cashout 审核动作（J17 状态机对接） ============
-router.post('/cashout/:cashout_id/:action', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+// ============ admin cashout 审核动作（J17 状态机对接；D-J2 两步版） ============
+// real 代付态：先在事务外 async 创建代付单（网络调用）拿回执号，再 transition 落 paid（同步事务纯落库）；
+// 预创建失败 → 状态留 approved 可重试（不落无回执 paid）。mock 态：transition 内同步生成（现状不变）。
+router.post('/cashout/:cashout_id/:action', adminAuth, requirePermission('update'), audit('update'), async (req, res) => {
   const db = getDB();
   const { cashout_id, action } = req.params;
   if (!['approved', 'paid', 'rejected'].includes(action)) return res.json({ code: 400, msg: 'action 须为 approved|paid|rejected', data: null });
   try {
-    const row = cashoutLib.transition(db, cashout_id, action, { admin_id: req.admin && req.admin.id, note: (req.body || {}).note || null });
+    let payoutResult = null;
+    if (action === 'paid' && require('../services/payout').mode() === 'real') {
+      const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashout_id);
+      if (!row) return res.json({ code: 404, msg: 'cashout no encontrada', data: null });
+      if (row.status !== 'approved') return res.json({ code: 422, msg: `ERR_BAD_TRANSITION: ${row.status} → paid`, data: null });
+      payoutResult = await require('../services/payout').real.payout(db, row); // 失败抛错→approved 可重试
+    }
+    const row = cashoutLib.transition(db, cashout_id, action, { admin_id: req.admin && req.admin.id, note: (req.body || {}).note || null, payoutResult });
     return res.json({ code: 200, msg: 'success', data: row });
   } catch (e) {
     if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
@@ -337,6 +346,39 @@ router.get('/cashout/queue', adminAuth, requirePermission('list'), audit('list')
   const db = getDB();
   const status = req.query.status || 'review';
   const rows = db.prepare('SELECT * FROM cashout WHERE status = ? ORDER BY id DESC LIMIT 100').all(String(status));
+  return res.json({ code: 200, msg: 'success', data: { items: rows } });
+});
+
+// ============ admin 数字码导入（L07 工具的后台入口——运营免 CLI） ============
+// POST /admin/digital_codes/import  body {csv: "goods_id,vendor,code\n...", dry_run?:true}
+// 幂等（UNIQUE(code,vendor) OR IGNORE）；seed_pool 拒绝；与 CLI scripts/import-digital-codes.js 同一实现
+router.post('/digital_codes/import', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const { csv, dry_run: dryRun } = req.body || {};
+  if (!csv || !String(csv).trim()) return res.json({ code: 422, msg: 'ERR_CSV_EMPTY: csv 内容必填（格式 goods_id,vendor,code）', data: null });
+  try {
+    const { importCodes } = require('../scripts/import-digital-codes');
+    const stats = importCodes(db, String(csv), { dryRun: !!dryRun });
+    const stock = require('../lib/digital-code').realStock(db);
+    const realTotal = Object.values(stock).reduce((s, n) => s + n, 0);
+    return res.json({ code: 200, msg: 'success', data: { ...stats, real_stock_total: realTotal } });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    console.error('[admin/digital_codes]', e.message);
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
+  }
+});
+
+// 码池库存总览（真实码/假码分列，运营补货依据）
+router.get('/digital_codes/stock', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const rows = db.prepare(`
+    SELECT g.id AS goods_id, g.name,
+      SUM(CASE WHEN c.vendor != 'seed_pool' AND c.status = 'available' THEN 1 ELSE 0 END) AS real_available,
+      SUM(CASE WHEN c.vendor = 'seed_pool' AND c.status = 'available' THEN 1 ELSE 0 END) AS seed_available
+    FROM blind_box_goods g LEFT JOIN digital_code c ON c.goods_id = g.id
+    WHERE g.status = 1 AND g.mx_meta IS NOT NULL AND g.mx_meta LIKE '%digital%'
+    GROUP BY g.id ORDER BY real_available ASC, g.id`).all();
   return res.json({ code: 200, msg: 'success', data: { items: rows } });
 });
 

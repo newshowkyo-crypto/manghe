@@ -81,14 +81,20 @@ function buildItems(db, { escapeHatch = null } = {}) {
   items.push(['回调验签密钥安全（MX_PSP_SECRET ≥32 位强随机）', !require('../lib/mock-guard').pspSecretUnsafe(),
     '配 ≥32 位强随机 MX_PSP_SECRET（dev 默认值/短密钥在生产会拒绝启动与回调验签）']);
 
-  // 10. 出金真实通道：PAYOUT_MODE=real 且 Provider 已实现（骨架 ready()=false 如实 ✘）
+  // 10. 出金真实通道：PAYOUT_MODE=real 且代付凭证齐（generic 插槽：GENERIC_PAYOUT_*）
   const payoutSvc = require('../services/payout');
-  items.push(['出金真实通道（非模拟打款）', payoutSvc.mode() === 'real' && payoutSvc.real.ready(),
-    'PAYOUT_MODE=real 且实现真实 Provider（STP/Nequi/Yape…；现 services/payout/real.js 为骨架，沙箱联调后落地）']);
+  items.push(['出金真实通道（generic 代付插槽）', payoutSvc.mode() === 'real' && payoutSvc.real.ready(),
+    'PAYOUT_MODE=real + PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET（D0 通道带代付即填即用；回调 /api/callback/payout/generic）']);
 
-  // 11. 3PL 真实通道：TPL_MODE=estafeta 且 ESTAFETA_KEY 齐
-  items.push(['3PL 真实通道（非模拟面单）', process.env.TPL_MODE === 'estafeta' && require('../services/3pl/estafeta').ready(),
-    '设 TPL_MODE=estafeta + ESTAFETA_KEY（沙箱联调逐字段核对客户端 [EST-NOT-VERIFIED] 后开）']);
+  // 11. 3PL 真实通道：TPL_MODE=skydropx（推荐，一个 key 全承运商）或 estafeta
+  try {
+    const t3pl = require('../services/3pl');
+    const m = t3pl.mode();
+    const ok = m !== 'mock' && t3pl[m] && t3pl[m].ready();
+    items.push([`3PL 真实通道（Provider=${m}）`, ok,
+      m === 'mock' ? '设 TPL_MODE=skydropx（推荐：SKYDROPX_API_KEY 一个 key 发 Estafeta/PaquetExpress/99minutos/DHL/FedEx）或 TPL_MODE=estafeta'
+        : `当前 TPL_MODE=${m}：凭证${ok ? '已配齐' : '未配齐（' + (m === 'skydropx' ? 'SKYDROPX_API_KEY' : 'ESTAFETA_KEY') + '）'}；沙箱联调核对 [NOT-VERIFIED] 字段后开`]);
+  } catch (e) { items.push(['3PL 真实通道', false, e.message]); }
 
   // 12. 数字码真库存：每个 digital SKU 的非 seed_pool 可发库存 > 0（只读查库）
   try {

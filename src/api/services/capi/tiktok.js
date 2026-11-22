@@ -1,9 +1,9 @@
-// TikTok Events API 2.0 客户端（任务卡 J09/J31 / M11）
+// TikTok Events API 2.0 客户端（任务卡 J09/J31 / M11；026 归因编排：点击级像素优先）
 // 请求体：/open_api/v1.3/event/track/（event_source=web, data[].event/event_id/timestamp/context.ad.callback_url=ttclid 原值）
 async function send(settings, logicalEvent, ttEventName, ctx, eventId) {
   const body = {
     event_source: 'web',
-    event_source_id: settings.tiktok.pixel_id,
+    event_source_id: ctx.pixel_id || settings.tiktok.pixel_id, // 026：投放系统 ?pixel_ID= 点击级优先
     data: [
       {
         event: ttEventName,

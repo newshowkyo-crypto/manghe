@@ -47,13 +47,18 @@ test('缺省 mock 态（非生产）：payout CX 前缀 + transition paid 正常
   assert.ok(row.spei_ref.startsWith('CX'));
 });
 
-test('PAYOUT_MODE=real：未实现 → transition paid 抛 ERR_PAYOUT_NOT_READY 且整体回滚（状态留 approved）', () => {
+test('PAYOUT_MODE=real：无预创建 transition 拒绝（PRECREATE_REQUIRED，D-J2 两步版）且回滚 approved', async () => {
   process.env.PAYOUT_MODE = 'real';
+  delete process.env.GENERIC_PAYOUT_BASE_URL;
   assert.strictEqual(payoutSvc.real.ready(), false);
   const db = memDb();
-  assert.throws(() => cashoutLib.transition(db, 'CO-L5', 'paid', { admin_id: 9 }), /ERR_PAYOUT_NOT_READY/);
+  // 预创建（凭证缺）→ NOT_READY
+  const row0 = db.prepare("SELECT * FROM cashout WHERE cashout_id='CO-L5'").get();
+  await assert.rejects(() => payoutSvc.real.payout(db, row0), /ERR_PAYOUT_NOT_READY/);
+  // 未预创建直接 transition → 拒绝，无回执绝不落 paid
+  assert.throws(() => cashoutLib.transition(db, 'CO-L5', 'paid', { admin_id: 9 }), /ERR_PAYOUT_PRECREATE_REQUIRED/);
   const row = db.prepare("SELECT status, spei_ref FROM cashout WHERE cashout_id='CO-L5'").get();
-  assert.strictEqual(row.status, 'approved'); // 无回执绝不落 paid
+  assert.strictEqual(row.status, 'approved');
   assert.strictEqual(row.spei_ref, null);
 });
 

@@ -76,8 +76,15 @@ router.post('/api/prize/shipping_request', authMiddleware, async (req, res) => {
     const fee = valueCents >= cfg.free_threshold_cents ? 0 : cfg.freight_cents;
 
     const shippingId = 'S' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
-    const carrier = 'estafeta'; // Estafeta 优先（DHL 备用，config 可切）
-    const label = await threePL.createLabel(carrier); // L06：真实态 async（mock 同步值 await 兼容）；抛错→catch 回业务码
+    const carrier = 'estafeta'; // 缺省承运商标识（skydropx 聚合态按服务等级自动分派，此值仅记录）
+    // 真实 3PL 需要收件地址建单（skydropx）；mock/estafeta 忽略 payload
+    const label = await threePL.createLabel(carrier, {
+      address: {
+        name: addr.consignee, phone: String(addr.mobile || '').replace(/\D/g, ''),
+        street: addr.detail, city: addr.city, state: addr.province, postcode: addr.postcode, country: 'MX',
+      },
+      parcel: { weight_kg: 1, description: 'premio' },
+    });
     db.prepare(`INSERT INTO mx_shipping
       (shipping_id, member_id, prize_record_id, address_id, carrier, label_no, fee, status, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, 'queued', datetime('now'), datetime('now'))`)

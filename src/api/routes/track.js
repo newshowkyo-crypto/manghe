@@ -129,7 +129,8 @@ router.get('/api/track/storeclick', (req, res) => {
   const captured = captureLanding(db, req, 'store_click');
   setCookies(res, captured.row);
   const qs = new URLSearchParams();
-  for (const k of ['ttclid', 'fbclid', 'gclid', 'ref_code', 'campaign', 'ad_id', 'utm_source', 'utm_campaign', 'src', 'v']) {
+  // 归因编排（026）：pixel_ID/adType/random/callback 原值透传给主站（H5 像素加载器按 adType+pixel_ID 初始化）
+  for (const k of ['ttclid', 'fbclid', 'gclid', 'ref_code', 'campaign', 'ad_id', 'utm_source', 'utm_campaign', 'src', 'v', 'pixel_ID', 'adType', 'random', 'callback']) {
     if (req.query[k]) qs.set(k, req.query[k]);
   }
   qs.set('click_id', captured.row.click_id); // 主站入口统一带 click_id（红线 11：原值透传不重建）
