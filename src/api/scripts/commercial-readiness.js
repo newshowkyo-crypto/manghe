@@ -1,5 +1,7 @@
-// commercial-readiness.js — 商业化就绪预检（H06 / LOOP-G）
-// 7 项逐条 ✔/✘：全 ✔ = 可商业化（凭证全配）；当前 MOCK 态如实 ✘ 并附「如何点亮」
+// commercial-readiness.js — 商业化就绪预检（H06 / LOOP-G；L09 扩项 7→12）
+// 12 项逐条 ✔/✘：全 ✔ = 可商业化（凭证全配）；当前 MOCK 态如实 ✘ 并附「如何点亮」
+// L09 新增：MX 真实收款 / 回调验签密钥（复用 L03 判定）/ 出金真实通道 / 3PL 真实通道 / 数字码真库存
+//           + ALLOW_MOCK_IN_PROD=1 被设置时附加一条 ✘「生产逃生门已开」
 // exit 0 全绿 / exit 1 有阻塞
 process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'commercial-readiness-local-dev-key'; // 预检需要读 lib/db 依赖链（本地诊断用，不影响生产密钥）
@@ -7,8 +9,10 @@ const fs = require('fs');
 const path = require('path');
 const { getDB } = require('../lib/db');
 
-function main() {
-  const db = getDB();
+function pathResolve(rel) { return path.resolve(__dirname, rel); }
+
+/** 组装检查项（可测导出）：返回 [[名称, 通过布尔, 点亮指引], ...]；opts.escapeHatch 覆盖逃生门检测（测试注入用） */
+function buildItems(db, { escapeHatch = null } = {}) {
   const items = [];
 
   // 1. 短信通道
@@ -54,20 +58,62 @@ function main() {
   items.push(['登录通道（验证码登录可达+微信扫码）', loginSrc.includes("'/sms_login'") && loginSrc.includes("'/send_sms'") && !loginSrc.includes("短信发送未实现"),
     '验证码端点已就绪（恒 ✔）；微信扫码需开放平台凭证后接入（当前 Pronto 占位）']);
 
+  // ---- L09 新增 5 项（MOCK 态如实 ✘） ----
+  // 8. MX 真实收款（dLocal 通道）：MX_PROVIDER=dlocal + 凭证齐 + DLOCAL_MOCK=off
+  const dlocalCfg = require('../services/psp-gateway/dlocal').config();
+  items.push(['MX 真实收款（dLocal 通道，非模拟适配器）', process.env.MX_PROVIDER === 'dlocal' && dlocalCfg.realReady && process.env.DLOCAL_MOCK === 'off',
+    '设 MX_PROVIDER=dlocal + DLOCAL_LOGIN/TRANS_KEY/SECRET + DLOCAL_MOCK=off（沙箱联调后开流量；缺省 MX 走模拟适配器，生产被 L03 mock-guard 拒）']);
+
+  // 9. 回调验签密钥安全（复用 L03 mock-guard 判定，不重复实现）
+  items.push(['回调验签密钥安全（MX_PSP_SECRET ≥32 位强随机）', !require('../lib/mock-guard').pspSecretUnsafe(),
+    '配 ≥32 位强随机 MX_PSP_SECRET（dev 默认值/短密钥在生产会拒绝启动与回调验签）']);
+
+  // 10. 出金真实通道：PAYOUT_MODE=real 且 Provider 已实现（骨架 ready()=false 如实 ✘）
+  const payoutSvc = require('../services/payout');
+  items.push(['出金真实通道（非模拟打款）', payoutSvc.mode() === 'real' && payoutSvc.real.ready(),
+    'PAYOUT_MODE=real 且实现真实 Provider（STP/Nequi/Yape…；现 services/payout/real.js 为骨架，沙箱联调后落地）']);
+
+  // 11. 3PL 真实通道：TPL_MODE=estafeta 且 ESTAFETA_KEY 齐
+  items.push(['3PL 真实通道（非模拟面单）', process.env.TPL_MODE === 'estafeta' && require('../services/3pl/estafeta').ready(),
+    '设 TPL_MODE=estafeta + ESTAFETA_KEY（沙箱联调逐字段核对客户端 [EST-NOT-VERIFIED] 后开）']);
+
+  // 12. 数字码真库存：每个 digital SKU 的非 seed_pool 可发库存 > 0（只读查库）
+  try {
+    const digital = require('../lib/digital-code');
+    const skus = db.prepare('SELECT id, mx_meta FROM blind_box_goods WHERE status = 1 AND mx_meta IS NOT NULL').all()
+      .map((r) => ({ id: r.id, mx: JSON.parse(r.mx_meta) })).filter((r) => r.mx.fulfill_type === 'digital').map((r) => r.id);
+    const stock = digital.realStock(db);
+    const empty = skus.filter((id) => !(stock[id] > 0));
+    items.push(['数字码真库存（非 seed_pool，digital SKU 全覆盖）', skus.length > 0 && empty.length === 0,
+      empty.length ? `以下 SKU 真实码为 0：${empty.slice(0, 5).join(',')}${empty.length > 5 ? '…' : ''}；用 scripts/import-digital-codes.js --file codes.csv 导入` : '']);
+  } catch (e) { items.push(['数字码真库存', false, e.message]); }
+
+  // 额外：生产逃生门已开 → 附加一条 ✘（整体门槛扣一）
+  const hatch = escapeHatch === null ? process.env.ALLOW_MOCK_IN_PROD === '1' : escapeHatch;
+  if (hatch) {
+    items.push(['生产逃生门已开（ALLOW_MOCK_IN_PROD=1，仅限预发联调）', false, '预发联调结束必须移除该变量再开生产流量']);
+  }
+
+  return items;
+}
+
+function main() {
+  const db = getDB();
+  const items = buildItems(db);
+
   let allOk = true;
   for (const [name, ok, hint] of items) {
     if (!ok) allOk = false;
     console.log((ok ? '✔' : '✘') + ' ' + name + (ok ? '' : '\n    ↳ 点亮: ' + hint));
   }
   console.log();
-  console.log(allOk ? '[commercial] ✔ 全部就绪：可商业化运作（真实凭证态）' : '[commercial] ✘ 存在阻塞项（当前 MOCK/占位态——如实标注）');
+  console.log(`[commercial] ${items.filter((i) => i[1]).length}/${items.length} ` + (allOk ? '✔ 全部就绪：可商业化运作（真实凭证态）' : '✘ 存在阻塞项（当前 MOCK/占位态——如实标注）'));
   const dir = path.resolve(__dirname, '../../../../docs/reports/LOOP-G'); // E18 同款：四级=仓库 docs
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'commercial-readiness.txt'),
-    `# commercial-readiness ${new Date().toISOString()}\n` + items.map(([n, ok, h]) => (ok ? 'PASS ' : 'BLOCK ') + n + (ok ? '' : ' — 点亮: ' + h)).join('\n'));
+    `# commercial-readiness ${new Date().toISOString()}（${items.filter((i) => i[1]).length}/${items.length}）\n` + items.map(([n, ok, h]) => (ok ? 'PASS ' : 'BLOCK ') + n + (ok ? '' : ' — 点亮: ' + h)).join('\n'));
   process.exit(allOk ? 0 : 1);
 }
 
-function pathResolve(rel) { return path.resolve(__dirname, rel); }
-
-main();
+if (require.main === module) main();
+module.exports = { buildItems };
