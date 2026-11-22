@@ -96,4 +96,17 @@ router.get('/welfare_pool', (req, res) => {
   res.json({ code: 200, msg: 'success', data: { list: result, config: {} } });
 });
 
+// H02：banner 配置（匿名；track_settings.banner_config JSON，无配置返回空数组——H5 静态兜底）
+router.get('/banners', (req, res) => {
+  try {
+    const row = getDB().prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
+    let banners = [];
+    if (row) { try { banners = JSON.parse(row.value) || []; } catch { banners = []; } }
+    banners = banners.filter((b) => b && b.url).sort((a, b) => (a.sort || 0) - (b.sort || 0));
+    return res.json({ code: 200, msg: 'success', data: { banners } });
+  } catch (e) {
+    return res.json({ code: 200, msg: 'success', data: { banners: [] } }); // 兜底：H5 落静态默认
+  }
+});
+
 module.exports = router;

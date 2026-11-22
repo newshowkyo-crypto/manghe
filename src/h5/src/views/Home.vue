@@ -4,7 +4,7 @@
     <van-pull-refresh v-model="refreshing" @refresh="onRefresh">
       <!-- 轮播 -->
       <van-swipe class="banner" :autoplay="3000" indicator-color="#ee0a24">
-        <van-swipe-item v-for="img in banners" :key="img.id">
+        <van-swipe-item v-for="img in banners" :key="img.id" @click="img.link ? goBanner(img.link) : null" :style="img.link ? 'cursor:pointer' : ''">
           <img :src="img.url" class="banner-img" loading="lazy" />
         </van-swipe-item>
       </van-swipe>
@@ -30,7 +30,7 @@
 
       <!-- MX 盲盒列表（fair 内核盒） -->
       <div v-else class="box-grid">
-        <MxBoxCard v-for="box in mxBoxes" :key="box.id" :box="box"
+        <MxBoxCard v-for="box in mxBoxes" :key="box.id" :box="box" :currency="box.currency"
           @open="goBoxDetail" @odds="(id) => router.push('/fair/box/' + id)" />
       </div>
 
@@ -60,14 +60,32 @@ import TopWinners from '../components/home/TopWinners.vue'
 const router = useRouter()
 const loading = ref(false)
 const refreshing = ref(false)
-const banners = ref([
+// H02：banner 接口拉取（空/失败→静态 3 张兜底，MX 零回归）
+const BANNER_FALLBACK = [
   { id: 1, url: '/assets/mx/banner/banner-1.svg' },
   { id: 2, url: '/assets/mx/banner/banner-2.svg' },
   { id: 3, url: '/assets/mx/banner/banner-3.svg' }
-])
+]
+const banners = ref([...BANNER_FALLBACK])
+const bannerLink = ref(null)
+async function loadBanners() {
+  try {
+    const r = await api.get('/config/banners')
+    const list = (r.data && r.data.banners) || []
+    if (list.length) {
+      banners.value = list
+      bannerLink.value = list[0].link || null
+    }
+  } catch (e) { /* 静态兜底 */ }
+}
+loadBanners()
 
 const goBoxDetail = (id) => {
   router.push(`/box/${id}`)
+}
+
+const goBanner = (link) => {
+  if (link) window.location.href = link
 }
 
 const mxBoxes = ref([])

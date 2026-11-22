@@ -63,7 +63,7 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import api from '../../utils/api'
-import ImageUpload from './ImageUpload.vue' // H01
+import ImageUpload from '../../components/ImageUpload.vue' // H01
 
 const props = defineProps({
   title: { type: String, required: true },

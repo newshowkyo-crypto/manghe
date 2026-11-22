@@ -213,6 +213,29 @@ router.post('/region/config', adminAuth, requirePermission('update'), audit('upd
   return res.json({ code: 200, msg: 'success', data: { region_policy: rp && JSON.parse(rp.value), cashout_country: cco && JSON.parse(cco.value) } });
 });
 
+// ============ banner 管理（H02） ============
+router.get('/banners', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const row = getDB().prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
+  let banners = [];
+  try { if (row) banners = JSON.parse(row.value) || []; } catch { banners = []; }
+  return res.json({ code: 200, msg: 'success', data: { banners } });
+});
+
+router.post('/banners', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const { banners } = req.body || {};
+  if (!Array.isArray(banners)) return res.json({ code: 400, msg: 'banners 数组必填', data: null });
+  const clean = banners.filter((b) => b && typeof b.url === 'string' && b.url).map((b, i) => ({
+    id: Number(b.id) || i + 1,
+    url: String(b.url).slice(0, 500),
+    link: String(b.link || '').slice(0, 500),
+    sort: Number(b.sort) || i + 1,
+  }));
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('banner_config', ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(clean));
+  return res.json({ code: 200, msg: 'success', data: { banners: clean } });
+});
+
 // ============ admin cashout 审核动作（J17 状态机对接） ============
 router.post('/cashout/:cashout_id/:action', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
