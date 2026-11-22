@@ -61,7 +61,7 @@ export default {
         if (r.data && r.data.ok) {
           this.freeboxDone = true
           localStorage.setItem('fb_done', new Date().toISOString().slice(0, 10))
-          showToast('🎁 +' + ((r.data.granted || 0) / 100).toFixed(2) + ' MX$')
+          showToast('🎁 +' + mxMoney(r.data.granted || 0))
         } else {
           showToast(r.data && r.data.reason === 'daily_device_limit' ? this.$t('home.df_already') : this.$t('common.operation_fail'))
           if (r.data && r.data.reason === 'daily_device_limit') this.freeboxDone = true
@@ -76,7 +76,7 @@ export default {
         if (r.data && r.data.ok) {
           this.dailyDone = true
           localStorage.setItem('df_done', new Date().toISOString().slice(0, 10))
-          showToast('🎁 +' + ((r.data.granted || 0) / 100).toFixed(2) + ' MX$')
+          showToast('🎁 +' + mxMoney(r.data.granted || 0))
         } else {
           showToast(r.data && r.data.reason === 'dwell_invalid' ? this.$t('home.df_dwell_short') : this.$t('home.df_already'))
         }

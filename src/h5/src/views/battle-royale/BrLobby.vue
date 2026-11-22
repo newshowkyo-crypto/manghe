@@ -4,7 +4,7 @@
     <div class="content">
       <div class="hero">
         <div class="quedan">QUEDAN {{ need }} PLAZAS</div>
-        <div class="pot">Premio actual: MX${{ fmt(lastPot) }}</div>
+        <div class="pot">Premio actual: {{ fmt(lastPot) }}</div>
         <div class="comm">15% comisión ·_probabilidades transparentes</div>
       </div>
       <van-button type="danger" block :loading="loading" @click="create">Crear sala (8 jugadores)</van-button>
@@ -13,7 +13,7 @@
         <div v-for="r in rooms" :key="r.room_id" class="room-row" @click="$router.push('/br/' + r.room_id)">
           <span>{{ r.room_id.slice(0, 10) }}…</span>
           <span>{{ r.joined }}/{{ r.n_players }}</span>
-          <b>MX${{ fmt(r.entry_fee_cents) }}</b>
+          <b>{{ fmt(r.entry_fee_cents) }}</b>
         </div>
       </div>
     </div>
@@ -29,7 +29,7 @@ export default {
   data() { return { rooms: [], lastPot: 0, need: 7, loading: false } },
   async mounted() { this.load() },
   methods: {
-    fmt(cents) { return (Number(cents || 0) / 100).toLocaleString('es-MX') },
+    fmt(cents) { return fmtMinor(cents) },
     async load() {
       try {
         const r = await api.get('/br/list?status=enrolling')

@@ -1,6 +1,6 @@
 <template>
   <div class="wt-toast" v-if="winners.length">
-    🎉 <b>{{ w.who }}</b> ganó <b>MX${{ (w.amount_mx / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 }) }}</b>
+    🎉 <b>{{ w.who }}</b> ganó <b>{{ mxMoney(w.amount_mx) }}</b>
     <span class="prize">{{ w.prize }}</span>
   </div>
 </template>

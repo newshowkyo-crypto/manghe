@@ -40,11 +40,12 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import api from '../utils/api'
+import { fmtMinor, setActiveCurrency } from '../utils/money' // F02
 
 const balance = ref({})
 const wallet = ref({ balance: 0, prize_cash: 0, kyc_required_threshold_mx: 200000 })
 
-const fmt = (cents) => 'MX$' + (Number(cents || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 })
+const fmt = (cents) => fmtMinor(cents) // F02：活动币种（wallet.currency 注入 store）
 
 onMounted(async () => {
   try {
@@ -53,6 +54,7 @@ onMounted(async () => {
   } catch (e) {}
   try {
     const w = await api.get('/member/wallet')
+    if (w.data && w.data.currency) setActiveCurrency(w.data.currency) // F02：全局币种注入
     wallet.value = w.data
   } catch (e) {}
 })

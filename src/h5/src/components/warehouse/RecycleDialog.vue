@@ -22,7 +22,7 @@ export default {
   emits: ['close', 'success'],
   data() { return { loading: false } },
   methods: {
-    fmt(cents) { return 'MX$' + (Number(cents || 0) / 100).toFixed(2) },
+    fmt(cents) { return fmtMinor(cents) }, // F02：统一千分位（原 toFixed 无分隔符）
     async confirm() {
       this.loading = true
       try {

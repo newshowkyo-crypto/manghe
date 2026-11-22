@@ -6,13 +6,13 @@
       <div class="entries">
         <div v-for="e in st.entries" :key="e.member_id" class="entry">
           <span>Jugador {{ e.member_id }}</span>
-          <b>MX${{ (e.total_cents / 100).toFixed(2) }}</b>
+          <b>{{ mxMoney(e.total_cents) }}</b>
         </div>
       </div>
       <div class="winner" v-if="st.status === 'settled'">🏆 Ganador: Jugador {{ st.winner_member_id }}</div>
       <div class="drops" v-for="e in st.entries" :key="'d' + e.member_id">
         <h4>Jugador {{ e.member_id }}</h4>
-        <div v-for="(d, i) in e.drops" :key="i" class="drop">R{{ d.round }} · {{ d.itemId }} · MX${{ (d.valueUsd / 100).toFixed(2) }}</div>
+        <div v-for="(d, i) in e.drops" :key="i" class="drop">R{{ d.round }} · {{ d.itemId }} · {{ mxMoney(d.valueUsd) }}</div>
       </div>
       <van-button block plain type="primary" class="mt" @click="refresh">Actualizar</van-button>
     </div>

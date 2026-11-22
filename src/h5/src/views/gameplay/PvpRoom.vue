@@ -27,7 +27,7 @@ export default {
   name: 'PvpRoom',
   data() { return { players: [], winner: null, settled: false, roomId: '', loading: false, joining: false } },
   methods: {
-    fmt(cents) { return 'MX$' + (Number(cents || 0) / 100).toFixed(2) },
+    fmt(cents) { return fmtMinor(cents) },
     async create() {
       this.loading = true
       try {

@@ -3,7 +3,7 @@
     <van-nav-bar title="Batalla Real" left-arrow @click-left="$router.back()" />
     <div class="content" v-if="st">
       <div class="quedan">QUEDAN {{ aliveCount }}</div>
-      <div class="pot">Premio: MX${{ (st.pool_cents / 100).toLocaleString('es-MX') }}</div>
+      <div class="pot">Premio: {{ mxMoney(st.pool_cents) }}</div>
       <div class="round">Ronda {{ st.round }}</div>
       <div class="elim-log">
         <div v-for="(e, i) in st.eliminated_log" :key="i" class="elim-row" v-for-fix>
@@ -12,7 +12,7 @@
       </div>
       <div class="players">
         <div v-for="p in st.players" :key="p.member_id" class="pl" :class="{ dead: !p.alive }">
-          J{{ p.member_id }} · MX${{ (p.cum_cents / 100).toFixed(0) }}
+          J{{ p.member_id }} · {{ mxMoney(p.cum_cents) }}
           <van-tag v-if="!p.alive" type="danger">ELIMINADO</van-tag>
           <van-tag v-else-if="st.status === 'settled'" type="success">GANADOR</van-tag>
         </div>
@@ -34,7 +34,7 @@ export default {
   computed: { aliveCount() { return (this.st.players || []).filter((p) => p.alive).length } },
   async mounted() { this.refresh() },
   methods: {
-    fmt(cents) { return (Number(cents || 0) / 100).toLocaleString('es-MX') },
+    fmt(cents) { return fmtMinor(cents) },
     async refresh() {
       try {
         const r = await api.get(`/br/${this.$route.params.roomId}/state`)

@@ -82,7 +82,7 @@ export default {
   },
   methods: {
     fmt(cents) {
-      return 'MX$' + (Number(cents || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      return fmtMinor(cents)
     },
     pct(bps) {
       return (Number(bps || 0) / 100).toFixed(2) + '%'

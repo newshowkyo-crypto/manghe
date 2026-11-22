@@ -11,13 +11,14 @@
 </template>
 
 <script>
+import { formatMinor, getActiveCurrency } from '../../utils/money' // F02
 // MX 盒卡片（任务卡 K01 / M19#8 角标）：SPEI 24/7 贴纸常驻 + 公示页链接
 import ImgFallback from '../common/ImgFallback.vue'
 
 export default {
   name: 'MxBoxCard',
   components: { ImgFallback },
-  props: ['box'],
+  props: ['box', 'currency'], // F02：fair/list 每盒币种透传
   emits: ['open', 'odds'],
   computed: {
     placeholder() {
@@ -25,7 +26,7 @@ export default {
     },
   },
   methods: {
-    fmt(cents) { return 'MX$' + (Number(cents || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 }) },
+    fmt(cents) { return formatMinor(this.currency || getActiveCurrency(), cents) },
   },
 }
 </script>

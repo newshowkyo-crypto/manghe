@@ -3,7 +3,7 @@
     <van-nav-bar :title="$t('Invite.title')" left-arrow @click-left="$router.back()" />
     <!-- 实时收益条（任务卡 K05 / M19#6）：当日佣金真数据 30s 轮询 -->
     <div class="live-earn">
-      💰 {{ $t('invite.earned_today') }}: <b>MX${{ (todayMx / 100).toFixed(2) }}</b>
+      💰 {{ $t('invite.earned_today') }}: <b>{{ mxMoney(todayMx) }}</b>
     </div>
     <div class="invite-card">
       <h2>{{ $t('Invite.subtitle') }}</h2>

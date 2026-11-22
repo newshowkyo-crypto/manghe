@@ -8,6 +8,10 @@
 </template>
 
 <script setup>
+// F02：启动刷新活动币种（登录→wallet.currency；匿名→region-policy 国别映射）
+import { onMounted } from 'vue'
+import { refreshCurrency } from './utils/currency-store'
+onMounted(() => { refreshCurrency().catch(() => {}) })
 </script>
 
 <style>

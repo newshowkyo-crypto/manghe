@@ -106,7 +106,7 @@ const wallet = ref(null)
 const mxCount = ref(1)
 const mxSeed = ref('mx-' + Math.random().toString(36).slice(2, 10))
 
-const fmtMx = (cents) => 'MX$' + (Number(cents || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 })
+const fmtMx = (cents) => fmtMinor(cents)
 
 const loadMx = async () => {
   try {

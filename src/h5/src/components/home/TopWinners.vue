@@ -5,7 +5,7 @@
       <span class="rank">#{{ i + 1 }}</span>
       <span class="who">{{ w.who }}</span>
       <span class="prize">{{ w.prize }}</span>
-      <b class="amt">MX${{ (w.amount_mx / 100).toFixed(2) }}</b>
+      <b class="amt">{{ mxMoney(w.amount_mx) }}</b>
     </div>
   </div>
 </template>

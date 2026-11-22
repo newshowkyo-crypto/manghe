@@ -44,7 +44,7 @@ export default {
     } catch (e) { /* ignore */ }
   },
   methods: {
-    fmt(cents) { return 'MX$' + (Number(cents || 0) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 }) },
+    fmt(cents) { return fmtMinor(cents) },
     celebrate() {
       try {
         const s = document.createElement('script')

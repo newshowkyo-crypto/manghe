@@ -5,13 +5,13 @@
       <div class="card" v-if="prize">
         <h3>Stake</h3>
         <div class="pk">{{ prize.goods_name }}</div>
-        <div class="pv">MX${{ (prize.value_basis / 100).toFixed(2) }}</div>
+        <div class="pv">{{ mxMoney(prize.value_basis) }}</div>
       </div>
       <div class="card">
         <h3>Objetivo</h3>
         <div v-for="t in targets" :key="t.bg_id" class="target" :class="{ active: targetBgId === t.bg_id }" @click="targetBgId = t.bg_id">
           <span>{{ t.name }}</span>
-          <b>MX${{ (t.mx.value_cents / 100).toFixed(2) }}</b>
+          <b>{{ mxMoney(t.mx.value_cents) }}</b>
         </div>
       </div>
       <div class="chance" v-if="q">Probabilidad: <b>{{ (q.chance_bps / 100).toFixed(2) }}%</b></div>

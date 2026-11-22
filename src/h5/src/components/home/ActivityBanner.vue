@@ -1,7 +1,7 @@
 <template>
   <div class="act-banner" v-if="visible">
     <div class="paid-line" v-if="paidToday > 0">
-      💸 MX${{ (paidToday / 100).toLocaleString('es-MX') }} pagados hoy
+      💸 {{ mxMoney(paidToday) }} pagados hoy
     </div>
     <div class="entries">
       <div class="entry" @click="go('/campaign/signin')">📅 {{ $t('home.mx_act_signin') }}</div>

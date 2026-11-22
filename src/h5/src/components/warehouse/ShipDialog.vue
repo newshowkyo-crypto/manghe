@@ -40,7 +40,7 @@ export default {
     },
   },
   methods: {
-    fmt(cents) { return 'MX$' + (Number(cents || 0) / 100).toFixed(2) },
+    fmt(cents) { return fmtMinor(cents) },
     async loadAddresses() {
       try {
         const res = await originalApi.get('/member/my_address')
