@@ -29,16 +29,24 @@ router.get('/api/user/cashout_quote', authMiddleware, (req, res) => {
 router.post('/api/user/cashout', authMiddleware, async (req, res) => {
   try {
     const db = getDB();
-    const settings = cashoutLib.getSettings(db);
+    const countryPolicy = require('../lib/cashout-country');
+    // E12：按会员国别出金策略（fee/min/账号校验器按国；MX 既有链路逐字保留）
+    const mC = db.prepare('SELECT country_code, currency_code FROM member WHERE id = ?').get(req.user.id);
+    const coCountry = String((mC && mC.country_code) || 'MX').toUpperCase();
+    const policy = countryPolicy.effectivePolicy(db, coCountry);
+    const settings = { ...cashoutLib.getSettings(db), fee_cents: policy.fee, min_cents: policy.min };
     const { amount_mx, clabe, clabe_name } = req.body || {};
     const amount = Number(amount_mx);
-    if (!Number.isInteger(amount) || amount <= 0) return res.json({ code: 400, msg: 'amount_mx 须为正整数（分）', data: null });
+    if (!Number.isInteger(amount) || amount <= 0) return res.json({ code: 400, msg: 'amount_mx 须为正整数（本币 minor unit）', data: null });
     const m = db.prepare('SELECT prize_cash FROM member WHERE id = ?').get(req.user.id);
     const prizeCash = m ? m.prize_cash : 0;
     // 前置链
     if (amount < settings.min_cents) return res.json({ code: 422, msg: `ERR_MIN_CASHOUT: 最低 MX$${settings.min_cents / 100}`, data: null });
     if (amount + settings.fee_cents > prizeCash) return res.json({ code: 422, msg: 'ERR_INSUFFICIENT_PRIZE_CASH: prize_cash 不足（含手续费）', data: null });
-    if (!cashoutLib.validateClabe(clabe, settings.clabe_check_digit)) return res.json({ code: 422, msg: 'ERR_BAD_CLABE: CLABE 须为 18 位且校验位正确', data: null });
+    const acctErr = coCountry === 'MX'
+      ? (cashoutLib.validateClabe(clabe, settings.clabe_check_digit) ? null : 'ERR_BAD_CLABE: CLABE 须为 18 位且校验位正确')
+      : countryPolicy.validateAccount(coCountry, clabe);
+    if (acctErr) return res.json({ code: 422, msg: acctErr, data: null });
     if (!clabe_name || !String(clabe_name).trim()) return res.json({ code: 422, msg: 'ERR_BAD_NAME: 姓名必填', data: null });
 
     // KYC 门槛（≥MX$2,000）
@@ -79,9 +87,9 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
     const tx = db.transaction(() => {
       wallet.debit(db, req.user.id, amount + fee, 'prize_cash', 'cashout', cashoutId);
       db.prepare(`INSERT INTO cashout
-        (cashout_id, member_id, amount, fee, clabe, clabe_name, status, kyc_ok, uif_report_required, uma_snapshot, first_boost, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, 'review', ?, ?, ?, ?, datetime('now'), datetime('now'))`)
-        .run(cashoutId, req.user.id, amount, fee, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, uma.uma_mxn, firstBoost);
+        (cashout_id, member_id, amount, fee, clabe, clabe_name, status, kyc_ok, uif_report_required, uma_snapshot, first_boost, country, currency, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, 'review', ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))`)
+        .run(cashoutId, req.user.id, amount, fee, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, uma.uma_mxn, firstBoost, coCountry, (mC && mC.currency_code) || 'MXN');
     });
     tx();
     return res.json({
