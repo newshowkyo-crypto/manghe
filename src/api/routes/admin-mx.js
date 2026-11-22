@@ -169,6 +169,50 @@ router.get('/fair/audit', adminAuth, requirePermission('list'), audit('list'), (
   return res.json({ code: 200, msg: 'success', data: { boxes: rows } });
 });
 
+// ============ 国别运营配置（E15 / LOOP-E） ============
+// GET/POST /admin/region/config：region_policy（开放/维护名单）+ cashout_country（按国 fee/min 覆盖）
+// BR/AR 永不可开（服务端硬校验，同 region-policy 端点兜底——LOOP-E 红线 5）
+const REGION_HARD_BLOCKED_E15 = ['BR', 'AR'];
+router.get('/region/config', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const rp = db.prepare("SELECT value FROM track_settings WHERE key = 'region_policy'").get();
+  const cc = db.prepare("SELECT value FROM track_settings WHERE key = 'cashout_country'").get();
+  let regionPolicy = { maintenance: [], open: ['MX'] };
+  let cashoutCountry = {};
+  try { if (rp) regionPolicy = { ...regionPolicy, ...JSON.parse(rp.value) }; } catch { /* 默认 */ }
+  try { if (cc) cashoutCountry = JSON.parse(cc.value); } catch { /* 默认 */ }
+  return res.json({ code: 200, msg: 'success', data: { region_policy: regionPolicy, cashout_country: cashoutCountry, hard_blocked: REGION_HARD_BLOCKED_E15, channels: require('../services/psp-gateway').CHANNELS_BY_COUNTRY } });
+});
+
+router.post('/region/config', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const { region_policy, cashout_country } = req.body || {};
+  if (region_policy) {
+    const open = (region_policy.open || []).map((c) => String(c).toUpperCase());
+    const bad = open.filter((c) => REGION_HARD_BLOCKED_E15.includes(c));
+    if (bad.length) return res.json({ code: 422, msg: `ERR_REGION_HARD_BLOCKED: ${bad.join(',')} 不可开放（红线）`, data: null });
+    const clean = {
+      maintenance: (region_policy.maintenance || []).map((c) => String(c).toUpperCase()),
+      open: open.filter((c) => /^[A-Z]{2}$/.test(c)),
+    };
+    db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('region_policy', ?, datetime('now'))
+                ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(clean));
+  }
+  if (cashout_country && typeof cashout_country === 'object') {
+    const clean = {};
+    for (const [k, v] of Object.entries(cashout_country)) {
+      const kk = String(k).toUpperCase();
+      if (!/^[A-Z]{2}$/.test(kk)) continue;
+      clean[kk] = { fee: Number(v.fee) | 0, min: Number(v.min) | 0 };
+    }
+    db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('cashout_country', ?, datetime('now'))
+                ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(clean));
+  }
+  const rp = db.prepare("SELECT value FROM track_settings WHERE key = 'region_policy'").get();
+  const cco = db.prepare("SELECT value FROM track_settings WHERE key = 'cashout_country'").get();
+  return res.json({ code: 200, msg: 'success', data: { region_policy: rp && JSON.parse(rp.value), cashout_country: cco && JSON.parse(cco.value) } });
+});
+
 // ============ admin cashout 审核动作（J17 状态机对接） ============
 router.post('/cashout/:cashout_id/:action', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
