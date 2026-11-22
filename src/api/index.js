@@ -151,6 +151,7 @@ app.use('/api/compliance', authMiddleware, require('./routes/compliance'));
 app.use('/api/fair', require('./routes/fair'));
 app.use('/api/pay/mx', authMiddleware, require('./routes/pay-mx'));  // MX 支付（J13）
 app.use(require('./routes/callback-mx'));  // MX 回调+过期 job（J14）
+app.use(require('./routes/callback-dlocal'));  // dLocal 多国回调（E07；rawBody 前缀已覆盖 /api/callback/）
 app.use(require('./routes/recycle-mx'));  // MX 回购（J16）
 app.use(require('./routes/cashout'));  // MX 出金（J17）
 app.use(require('./routes/shipping-mx'));  // MX 履约（J19）

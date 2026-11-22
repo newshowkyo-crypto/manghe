@@ -13,6 +13,7 @@ function main() {
     ['UMA 年调值（LFPIORPI）', (() => { try { const r = db.prepare("SELECT value FROM track_settings WHERE key = 'lfpiorpi'").get(); return !!r && JSON.parse(r.value).uma_mxn !== 108.57; } catch { return false; } })()],
     ['VAPID 密钥（推送真发）', !pushSvc.mockMode()],
     ['汇率源', !!process.env.FX_URL],
+    ['dLocal 凭证（多国 PSP 真实化）', !!(process.env.DLOCAL_LOGIN && process.env.DLOCAL_TRANS_KEY && process.env.DLOCAL_SECRET && process.env.DLOCAL_MOCK === 'off')],
   ];
   for (const [name, ok] of checks) console.log((ok ? '✔' : '✘') + ' ' + name);
   const pass = checks.filter((c) => c[1]).length;
