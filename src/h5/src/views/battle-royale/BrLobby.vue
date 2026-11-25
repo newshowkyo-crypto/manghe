@@ -24,6 +24,7 @@
 // BR 大厅（任务卡 K15 / M22-A）：QUEDAN 倒数 + 奖池实时 + 房列表（观战=点开未满房）
 import api from '../../utils/api'
 import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
+import { showToast } from 'vant' // 创建房间失败分支用到，此前未引入（失败即 ReferenceError）
 
 export default {
   name: 'BrLobby',

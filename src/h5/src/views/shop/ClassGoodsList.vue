@@ -39,6 +39,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import originalApi from '../../utils/originalApi'
+import { useI18n } from 'vue-i18n' // 此前调用了 useI18n() 但未引入（未定义引用）
 
 const route = useRoute()
 const router = useRouter()

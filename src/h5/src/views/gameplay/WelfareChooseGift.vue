@@ -47,7 +47,7 @@
             <van-tag :type="levelColor(g.goods_level)" size="mini">
               {{ g.goods_level || 'N' }}
             </van-tag>
-            <span class="gift-price">{{ $formatCurrency(g.prize_value) }}</span>
+            <span class="gift-price">{{ $formatCurrency(g.prize_value, { divideBy100: false }) }}</span>
           </div>
         </div>
         <div class="select-icon">

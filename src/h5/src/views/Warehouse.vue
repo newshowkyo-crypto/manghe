@@ -15,7 +15,7 @@
             <div class="prize-info">
               <div class="prize-name">{{ p.goods_name }}</div>
               <van-tag :type="levelColor(p.goods_level)">{{ p.goods_level || 'N' }}</van-tag>
-              <div class="prize-value">{{ $t('Warehouse.value_label') }} {{ $formatCurrency(p.prize_value) }}</div>
+              <div class="prize-value">{{ $t('Warehouse.value_label') }} {{ $formatCurrency(p.prize_value, { divideBy100: false }) }}</div>
               <div class="prize-status" :class="statusClass(p.status)">
                 {{ statusText(p.status) }}
               </div>
@@ -222,7 +222,12 @@ import { useI18n } from 'vue-i18n'
 import { showToast, showDialog } from 'vant'
 import { useRouter } from 'vue-router'
 import originalApi from '../utils/originalApi'
+import api from '../utils/api'
 import { useUserStore } from '../stores/user'
+// K03 MX 三对话框（回收 / 领码 / 发货）——此前模板已引用但脚本未引入，导致组件解析失败、页面渲染崩溃
+import RecycleDialog from '../components/warehouse/RecycleDialog.vue'
+import RedeemDialog from '../components/warehouse/RedeemDialog.vue'
+import ShipDialog from '../components/warehouse/ShipDialog.vue'
 
 const { t } = useI18n()
 const userStore = useUserStore()
@@ -275,6 +280,28 @@ const statusText = (status) => {
 
 const statusClass = (status) => {
   return { 0: 'status-in', 1: 'status-exchanged', 2: 'status-shipped', 4: 'status-received' }[status] || ''
+}
+
+// K03 MX 三对话框状态（此前模板引用 mxDialog/openMx/onMxSuccess 但脚本未定义）
+const mxDialog = ref({ show: false, kind: '', prize: null })
+const openMx = (kind, p) => { mxDialog.value = { show: true, kind, prize: p } }
+const onMxSuccess = async () => {
+  mxDialog.value.show = false
+  await Promise.all([loadPrizes(), loadSafeBoxPrizes()])
+}
+
+// K03：并入 MX 元数据——/api/user/prize_items 返回在库奖品的实时回购报价与履约类型
+// （prize_id / value_basis / rate / cashout / fulfill_type）。旧版 get_prize_record 不带这些字段，
+// 模板以 p.mx 是否存在决定走 MX 三键还是旧版按钮；拉取失败不阻断列表（回落旧版按钮）
+const attachMxMeta = async (list) => {
+  try {
+    const r = await api.get('/user/prize_items')
+    const byId = new Map((((r.data || {}).items) || []).map((it) => [it.prize_id, it]))
+    for (const p of list) {
+      p.prize_id = p.id
+      p.mx = byId.get(p.id) || null
+    }
+  } catch (e) { /* MX 元数据不可用：保留旧版流程 */ }
 }
 
 // R7修复: 分离普通奖品和保险柜奖品的加载逻辑
@@ -440,6 +467,24 @@ const onSelectAddress = (action) => {
   selectedAddressId.value = action.id
   selectedAddress.value = action.name
   showAddressList.value = false
+}
+
+// 旧版发货对话框确认（此前模板 @confirm="applyDeliver" 已引用但脚本未定义，点确认无响应）
+const applyDeliver = async () => {
+  if (!selectedAddressId.value || !currentPrizeId.value) {
+    showToast(t('Warehouse.no_address'))
+    return
+  }
+  try {
+    await originalApi.post('/order/apply_deliver', {
+      prize_id: currentPrizeId.value,
+      address_id: selectedAddressId.value,
+    })
+    showToast(t('Warehouse.deliver_applied'))
+    loadPrizes()
+  } catch (e) {
+    showToast(e.message || t('Warehouse.deliver_failed'))
+  }
 }
 
 onMounted(() => {

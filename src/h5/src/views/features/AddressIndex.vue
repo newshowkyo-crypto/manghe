@@ -1,6 +1,6 @@
 <template>
   <div class="address-index">
-    <van-nav-bar :title="$t('addressIndex.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="t('addressIndex.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 加载骨架 -->
     <div v-if="loading" class="skeleton-wrap">
@@ -12,14 +12,14 @@
 
     <!-- 错误状态 -->
     <div v-else-if="error" class="error-wrap">
-      <van-empty image="error" :description="$t('addressIndex.loading_failed')">
-        <van-button type="primary" round @click="loadData">{{ $t('addressIndex.reload') }}</van-button>
+      <van-empty image="error" :description="t('addressIndex.loading_failed')">
+        <van-button type="primary" round @click="loadData">{{ t('addressIndex.reload') }}</van-button>
       </van-empty>
     </div>
 
     <!-- 空状态 -->
-    <van-empty v-else-if="!addressList.length" :description="$t('addressIndex.empty')">
-      <van-button type="primary" round @click="goAdd">{{ $t('addressIndex.add_address') }}</van-button>
+    <van-empty v-else-if="!addressList.length" :description="t('addressIndex.empty')">
+      <van-button type="primary" round @click="goAdd">{{ t('addressIndex.add_address') }}</van-button>
     </van-empty>
 
     <!-- 地址列表 -->
@@ -39,7 +39,7 @@
               size="small"
               color="var(--brand-primary)"
           >
-          {{ $t('addressIndex.default_tag') }}
+          {{ t('addressIndex.default_tag') }}
         </van-tag>
           </div>
           <div class="address-detail">
@@ -53,7 +53,7 @@
             icon="edit"
             @click="goEdit(addr)"
           >
-            {{ $t('addressIndex.edit') }}
+            {{ t('addressIndex.edit') }}
           </van-button>
           <van-button
             size="mini"
@@ -62,7 +62,7 @@
             type="danger"
             @click="handleDelete(addr)"
           >
-            {{ $t('addressIndex.delete') }}
+            {{ t('addressIndex.delete') }}
           </van-button>
         </div>
       </div>
@@ -77,7 +77,7 @@
         icon="plus"
         @click="goAdd"
       >
-        {{ $t('addressIndex.add_address') }}
+        {{ t('addressIndex.add_address') }}
       </van-button>
     </div>
   </div>
@@ -88,6 +88,10 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast, showConfirmDialog } from 'vant'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const router = useRouter()
 const loading = ref(true)
@@ -105,8 +109,8 @@ const goEdit = (addr) => {
 const handleDelete = async (addr) => {
   try {
     await showConfirmDialog({
-      title: $t('addressIndex.delete_title'),
-      message: $t('addressIndex.delete_confirm_template', { name: addr.name })
+      title: t('addressIndex.delete_title'),
+      message: t('addressIndex.delete_confirm_template', { name: addr.name })
     })
   } catch {
     return
@@ -114,10 +118,10 @@ const handleDelete = async (addr) => {
   try {
     const res = await api.delete(`/address/delete/${addr.id}`)
     if (res.code === 200) {
-      showToast($t('addressIndex.delete_success'))
+      showToast(t('addressIndex.delete_success'))
       await loadData()
     } else {
-      showToast(res.msg || $t('addressIndex.delete_failed'))
+      showToast(res.msg || t('addressIndex.delete_failed'))
     }
   } catch (e) {
     // handled by interceptor

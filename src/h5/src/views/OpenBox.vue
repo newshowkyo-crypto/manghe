@@ -15,7 +15,7 @@
             <img :src="p.goods_image || placeholder" class="prize-img" />
             <div class="prize-name">{{ p.goods_name }}</div>
             <van-tag :type="levelColor(p.goods_level)">{{ p.goods_level || 'N' }}</van-tag>
-            <div class="prize-value">{{ $t('openBox.value') }} {{ $formatCurrency(p.prize_value) }}</div>
+            <div class="prize-value">{{ $t('openBox.value') }} {{ $formatCurrency(p.prize_value, { divideBy100: false }) }}</div>
           </div>
         </div>
         

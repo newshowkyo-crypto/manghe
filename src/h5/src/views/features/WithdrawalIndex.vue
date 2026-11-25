@@ -1,25 +1,25 @@
 <template>
   <div class="withdrawal-index">
-    <van-nav-bar :title="$t('withdrawalIndex.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="t('withdrawalIndex.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 可提现余额 -->
     <div class="balance-card">
-      <div class="label">{{ $t('withdrawalIndex.available_balance') }}</div>
+      <div class="label">{{ t('withdrawalIndex.available_balance') }}</div>
       <div class="amount">{{ $formatCurrency(balance.balance || 0, { divideBy100: false }) }}</div>
     </div>
 
     <!-- 提现配置信息 -->
     <div class="config-card">
       <div class="config-row">
-        <span class="config-label">{{ $t('withdrawalIndex.withdrawal_threshold') }}</span>
-        <span class="config-value">{{ $t('withdrawalIndex.threshold_min') }} ¥{{ config.min_amount || 100 }}</span>
+        <span class="config-label">{{ t('withdrawalIndex.withdrawal_threshold') }}</span>
+        <span class="config-value">{{ t('withdrawalIndex.threshold_min') }} ¥{{ config.min_amount || 100 }}</span>
       </div>
       <div class="config-row">
-        <span class="config-label">{{ $t('withdrawalIndex.fee_rate') }}</span>
+        <span class="config-label">{{ t('withdrawalIndex.fee_rate') }}</span>
         <span class="config-value">{{ config.fee_rate || 0 }}%</span>
       </div>
       <div class="config-row">
-        <span class="config-label">{{ $t('withdrawalIndex.daily_limit') }}</span>
+        <span class="config-label">{{ t('withdrawalIndex.daily_limit') }}</span>
         <span class="config-value">¥{{ config.daily_limit || 50000 }}</span>
       </div>
       <div class="config-tip" v-if="config.tip">
@@ -35,39 +35,39 @@
           v-model="form.amount"
           name="amount"
           type="digit"
-          :label="$t('withdrawalIndex.amount_label')"
-          :placeholder="$t('withdrawalIndex.amount_placeholder')"
+          :label="t('withdrawalIndex.amount_label')"
+          :placeholder="t('withdrawalIndex.amount_placeholder')"
           clearable
           :rules="[
-            { required: true, message: $t('withdrawalIndex.amount_required') },
-            { validator: validateAmount, message: $t('withdrawalIndex.amount_invalid') }
+            { required: true, message: t('withdrawalIndex.amount_required') },
+            { validator: validateAmount, message: t('withdrawalIndex.amount_invalid') }
           ]"
         >
           <template #button>
-            <van-button size="small" type="primary" plain @click="fillAll">{{ $t('withdrawalIndex.withdraw_all') }}</van-button>
+            <van-button size="small" type="primary" plain @click="fillAll">{{ t('withdrawalIndex.withdraw_all') }}</van-button>
           </template>
         </van-field>
         <van-field
           v-model="form.account"
           name="account"
-          :label="$t('withdrawalIndex.account_label')"
-          :placeholder="$t('withdrawalIndex.account_placeholder')"
+          :label="t('withdrawalIndex.account_label')"
+          :placeholder="t('withdrawalIndex.account_placeholder')"
           clearable
-          :rules="[{ required: true, message: $t('withdrawalIndex.account_required') }]"
+          :rules="[{ required: true, message: t('withdrawalIndex.account_required') }]"
         />
         <van-field
           v-model="form.real_name"
           name="real_name"
-          :label="$t('withdrawalIndex.real_name_label')"
-          :placeholder="$t('withdrawalIndex.real_name_placeholder')"
+          :label="t('withdrawalIndex.real_name_label')"
+          :placeholder="t('withdrawalIndex.real_name_placeholder')"
           clearable
-          :rules="[{ required: true, message: $t('withdrawalIndex.real_name_required') }]"
+          :rules="[{ required: true, message: t('withdrawalIndex.real_name_required') }]"
         />
         <van-field
           v-model="form.remark"
           name="remark"
-          :label="$t('withdrawalIndex.remark_label')"
-          :placeholder="$t('withdrawalIndex.remark_placeholder')"
+          :label="t('withdrawalIndex.remark_label')"
+          :placeholder="t('withdrawalIndex.remark_placeholder')"
           clearable
         />
       </van-cell-group>
@@ -75,18 +75,18 @@
 
     <!-- 手续费提示 -->
     <div class="fee-tip" v-if="form.amount">
-      {{ $t('withdrawalIndex.fee_tip', { fee: feeAmount, actual: actualAmount }) }}
+      {{ t('withdrawalIndex.fee_tip', { fee: feeAmount, actual: actualAmount }) }}
     </div>
 
     <div class="submit-bar">
       <van-button type="primary" block round native-type="submit" :loading="submitting" @click="handleSubmit">
-        {{ $t('withdrawalIndex.submit') }}
+        {{ t('withdrawalIndex.submit') }}
       </van-button>
     </div>
 
     <!-- 提现记录 -->
     <div class="section-title-bar">
-      <span class="section-title">{{ $t('withdrawalIndex.records_title') }}</span>
+      <span class="section-title">{{ t('withdrawalIndex.records_title') }}</span>
     </div>
 
     <!-- 加载骨架 -->
@@ -98,13 +98,13 @@
     </div>
 
     <!-- 空状态 -->
-    <van-empty v-else-if="!records.length" :description="$t('withdrawalIndex.empty_records')" />
+    <van-empty v-else-if="!records.length" :description="t('withdrawalIndex.empty_records')" />
 
     <!-- 记录列表 -->
     <div v-else class="record-list">
       <div class="record-item" v-for="item in records" :key="item.id">
         <div class="record-left">
-          <div class="record-title">{{ $t('withdrawalIndex.title') }} {{ $formatCurrency(item.amount, { divideBy100: false }) }}</div>
+          <div class="record-title">{{ t('withdrawalIndex.title') }} {{ $formatCurrency(item.amount, { divideBy100: false }) }}</div>
           <div class="record-time">{{ item.created_at || item.create_time }}</div>
         </div>
         <div class="record-right">
@@ -122,6 +122,10 @@
 import { ref, computed, onMounted } from 'vue'
 import { showToast, showLoadingToast, closeToast } from 'vant'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const formRef = ref(null)
 const submitting = ref(false)
@@ -174,21 +178,21 @@ const recordStatusText = (status) => {
     failed: 'withdrawalIndex.status_failed',
     rejected: 'withdrawalIndex.status_rejected'
   }
-  return map[status] ? $t(map[status]) : status
+  return map[status] ? t(map[status]) : status
 }
 
 const handleSubmit = async () => {
   if (!form.value.amount || parseFloat(form.value.amount) <= 0) {
-    return showToast($t('withdrawalIndex.invalid_amount'))
+    return showToast(t('withdrawalIndex.invalid_amount'))
   }
   if (!form.value.account) {
-    return showToast($t('withdrawalIndex.account_required'))
+    return showToast(t('withdrawalIndex.account_required'))
   }
   if (!form.value.real_name) {
-    return showToast($t('withdrawalIndex.real_name_required'))
+    return showToast(t('withdrawalIndex.real_name_required'))
   }
 
-  showLoadingToast({ message: $t('withdrawalIndex.submitting'), forbidClick: true, duration: 0 })
+  showLoadingToast({ message: t('withdrawalIndex.submitting'), forbidClick: true, duration: 0 })
   try {
     const res = await api.post('/order/withdraw', {
       amount: parseFloat(form.value.amount),
@@ -197,7 +201,7 @@ const handleSubmit = async () => {
       remark: form.value.remark
     })
     if (res.code === 200) {
-      showToast($t('withdrawalIndex.submit_success'))
+      showToast(t('withdrawalIndex.submit_success'))
       form.value.amount = ''
       form.value.account = ''
       form.value.real_name = ''
@@ -205,7 +209,7 @@ const handleSubmit = async () => {
       await loadBalance()
       await loadRecords()
     } else {
-      showToast(res.msg || $t('withdrawalIndex.submit_failed'))
+      showToast(res.msg || t('withdrawalIndex.submit_failed'))
     }
   } catch (e) {
     // handled by interceptor

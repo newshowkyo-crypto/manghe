@@ -1,6 +1,6 @@
 <template>
   <div class="ranking-index">
-    <van-nav-bar :title="$t('rankingIndex.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="t('rankingIndex.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 分类 Tab -->
     <van-tabs v-model:active="activeTab" sticky animated color="#FFA933">
@@ -18,13 +18,13 @@
 
         <!-- 错误 -->
         <div v-else-if="error" class="error-wrap">
-          <van-empty image="error" :description="$t('rankingIndex.load_failed')">
-            <van-button type="primary" round @click="loadData">{{ $t('rankingIndex.reload') }}</van-button>
+          <van-empty image="error" :description="t('rankingIndex.load_failed')">
+            <van-button type="primary" round @click="loadData">{{ t('rankingIndex.reload') }}</van-button>
           </van-empty>
         </div>
 
         <!-- 空状态 -->
-        <van-empty v-else-if="!rankList.length" :description="$t('rankingIndex.empty')" />
+        <van-empty v-else-if="!rankList.length" :description="t('rankingIndex.empty')" />
 
         <!-- 排行列表 -->
         <div v-else class="rank-list">
@@ -39,7 +39,7 @@
               <div class="top-avatar">
                 <van-icon :name="rankIcon(item.rank)" size="28" :color="rankColor(item.rank)" />
               </div>
-              <div class="top-name ellipsis">{{ item.nickname || $t('rankingIndex.anonymous') }}</div>
+              <div class="top-name ellipsis">{{ item.nickname || t('rankingIndex.anonymous') }}</div>
               <div class="top-value">{{ item.value ?? 0 }}</div>
               <div class="top-label">{{ tabs.find(t => t.key === activeTab)?.unit || '' }}</div>
             </div>
@@ -53,7 +53,7 @@
           >
             <div class="rank-num">{{ item.rank }}</div>
             <div class="rank-info">
-              <div class="rank-name ellipsis">{{ item.nickname || $t('rankingIndex.anonymous') }}</div>
+              <div class="rank-name ellipsis">{{ item.nickname || t('rankingIndex.anonymous') }}</div>
               <div class="rank-value">{{ item.value ?? 0 }} {{ tabs.find(t => t.key === activeTab)?.unit || '' }}</div>
             </div>
           </div>
@@ -63,7 +63,7 @@
 
     <!-- 我的排名 -->
     <div class="my-rank-bar" v-if="myRank">
-      <span class="my-rank-num">{{ $t('rankingIndex.my_rank_label', { rank: myRank.rank }) }}</span>
+      <span class="my-rank-num">{{ t('rankingIndex.my_rank_label', { rank: myRank.rank }) }}</span>
       <span class="my-rank-value">{{ myRank.value ?? 0 }} {{ tabs.find(t => t.key === activeTab)?.unit || '' }}</span>
     </div>
   </div>
@@ -72,11 +72,15 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const tabs = computed(() => [
-  { key: 'consume', name: $t('rankingIndex.tab_consume'), unit: $t('rankingIndex.unit_yuan') },
-  { key: 'lucky', name: $t('rankingIndex.tab_lucky'), unit: $t('rankingIndex.unit_times') },
-  { key: 'invite', name: $t('rankingIndex.tab_invite'), unit: $t('rankingIndex.unit_people') },
+  { key: 'consume', name: t('rankingIndex.tab_consume'), unit: t('rankingIndex.unit_yuan') },
+  { key: 'lucky', name: t('rankingIndex.tab_lucky'), unit: t('rankingIndex.unit_times') },
+  { key: 'invite', name: t('rankingIndex.tab_invite'), unit: t('rankingIndex.unit_people') },
 ])
 
 const activeTab = ref('consume')

@@ -1,6 +1,6 @@
 <template>
   <div class="recharge-detail">
-    <van-nav-bar :title="$t('rechargeDetail.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="t('rechargeDetail.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 加载骨架 -->
     <div v-if="loading" class="skeleton-wrap">
@@ -14,8 +14,8 @@
 
     <!-- 错误状态 -->
     <div v-else-if="error" class="error-wrap">
-      <van-empty image="error" :description="$t('rechargeDetail.load_failed')">
-        <van-button type="primary" round @click="loadData">{{ $t('rechargeDetail.reload') }}</van-button>
+      <van-empty image="error" :description="t('rechargeDetail.load_failed')">
+        <van-button type="primary" round @click="loadData">{{ t('rechargeDetail.reload') }}</van-button>
       </van-empty>
     </div>
 
@@ -37,41 +37,41 @@
 
       <!-- 支付二维码占位（未支付时） -->
       <div v-if="order.status === 'pending' || order.status === 'unpaid'" class="qrcode-card">
-        <div class="qrcode-title">{{ $t('rechargeDetail.qrcode_title', { payment: paymentName }) }}</div>
+        <div class="qrcode-title">{{ t('rechargeDetail.qrcode_title', { payment: paymentName }) }}</div>
         <div class="qrcode-placeholder">
           <van-icon name="qr-invalid" size="64" color="var(--text-disabled)" />
-          <div class="qrcode-tip">{{ $t('rechargeDetail.qrcode_tip') }}</div>
+          <div class="qrcode-tip">{{ t('rechargeDetail.qrcode_tip') }}</div>
         </div>
       </div>
 
       <!-- 订单信息 -->
       <div class="info-card">
         <div class="info-row">
-          <span class="info-label">{{ $t('rechargeDetail.order_no') }}</span>
+          <span class="info-label">{{ t('rechargeDetail.order_no') }}</span>
           <span class="info-value">{{ order.order_no || order.id }}</span>
         </div>
         <div class="info-row">
-          <span class="info-label">{{ $t('rechargeDetail.recharge_amount') }}</span>
+          <span class="info-label">{{ t('rechargeDetail.recharge_amount') }}</span>
           <span class="info-value price">{{ $formatCurrency(order.amount, { divideBy100: false }) }}</span>
         </div>
         <div class="info-row" v-if="order.gift_amount">
-          <span class="info-label">{{ $t('rechargeDetail.gift_amount') }}</span>
+          <span class="info-label">{{ t('rechargeDetail.gift_amount') }}</span>
           <span class="info-value text-success">{{ $formatCurrency(order.gift_amount, { divideBy100: false }) }}</span>
         </div>
         <div class="info-row">
-          <span class="info-label">{{ $t('rechargeDetail.payment_method') }}</span>
+          <span class="info-label">{{ t('rechargeDetail.payment_method') }}</span>
           <span class="info-value">{{ paymentName }}</span>
         </div>
         <div class="info-row">
-          <span class="info-label">{{ $t('rechargeDetail.order_status') }}</span>
+          <span class="info-label">{{ t('rechargeDetail.order_status') }}</span>
           <van-tag :type="statusTagType" size="small">{{ statusText }}</van-tag>
         </div>
         <div class="info-row">
-          <span class="info-label">{{ $t('rechargeDetail.create_time') }}</span>
+          <span class="info-label">{{ t('rechargeDetail.create_time') }}</span>
           <span class="info-value">{{ order.created_at || order.create_time }}</span>
         </div>
         <div class="info-row" v-if="order.pay_time">
-          <span class="info-label">{{ $t('rechargeDetail.pay_time') }}</span>
+          <span class="info-label">{{ t('rechargeDetail.pay_time') }}</span>
           <span class="info-value">{{ order.pay_time }}</span>
         </div>
       </div>
@@ -86,12 +86,12 @@
           :loading="cancelling"
           @click="handleCancel"
         >
-          {{ $t('rechargeDetail.cancel_order') }}
+          {{ t('rechargeDetail.cancel_order') }}
         </van-button>
       </div>
     </template>
 
-    <van-empty v-else :description="$t('rechargeDetail.order_not_exist')" />
+    <van-empty v-else :description="t('rechargeDetail.order_not_exist')" />
   </div>
 </template>
 
@@ -100,6 +100,10 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showToast, showConfirmDialog } from 'vant'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -121,7 +125,7 @@ const statusMap = {
 const statusText = computed(() => {
   if (!order.value) return ''
   const map = statusMap[order.value.status] || statusMap.pending
-  return $t(map.text)
+  return t(map.text)
 })
 
 const statusIcon = computed(() => {
@@ -149,7 +153,7 @@ const paymentName = computed(() => {
     alipay: 'rechargeDetail.payment_alipay',
     unionpay: 'rechargeDetail.payment_unionpay'
   }
-  return map[order.value.payment_method] ? $t(map[order.value.payment_method]) : order.value.payment_method
+  return map[order.value.payment_method] ? t(map[order.value.payment_method]) : order.value.payment_method
 })
 
 const canCancel = computed(() => {
@@ -160,8 +164,8 @@ const canCancel = computed(() => {
 const handleCancel = async () => {
   try {
     await showConfirmDialog({
-      title: $t('rechargeDetail.cancel_order_title'),
-      message: $t('rechargeDetail.cancel_order_message')
+      title: t('rechargeDetail.cancel_order_title'),
+      message: t('rechargeDetail.cancel_order_message')
     })
   } catch {
     return
@@ -170,10 +174,10 @@ const handleCancel = async () => {
   try {
     const res = await api.post(`/order/cancel/${order.value.id}`)
     if (res.code === 200) {
-      showToast($t('rechargeDetail.cancelled'))
+      showToast(t('rechargeDetail.cancelled'))
       await loadData()
     } else {
-      showToast(res.msg || $t('rechargeDetail.cancel_failed'))
+      showToast(res.msg || t('rechargeDetail.cancel_failed'))
     }
   } catch (e) {
     // handled by interceptor

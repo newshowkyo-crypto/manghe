@@ -88,7 +88,14 @@ function paidToday(db) {
 
 /** top_winners（v2 D#9）：近 24h 真实高额开盒 top10（脱敏） */
 function leaderboard(db) {
-  const rows = db.prepare().all();
+  // 此前 db.prepare() 未传 SQL → 每次请求抛「Expected first argument to be a string」→ 500（接口从未工作过）
+  const rows = db.prepare(`
+    SELECT p.goods_name, p.value_basis, m.mobile
+    FROM prize_record p
+    JOIN member m ON m.id = p.member_id
+    WHERE p.value_basis > 0 AND p.created_at >= datetime('now', '-24 hours')
+    ORDER BY p.value_basis DESC, p.id DESC
+    LIMIT 10`).all();
   return rows.map((r) => ({
     who: (r.mobile ? r.mobile.slice(-2).padStart(6, '*') : 'M***a') + '',
     prize: r.goods_name,

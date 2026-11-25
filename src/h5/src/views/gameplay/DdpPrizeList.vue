@@ -1,6 +1,6 @@
 <template>
   <div class="ddp-prize">
-    <van-nav-bar :title="$t('ddpPrizeList.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="t('ddpPrizeList.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 加载骨架 -->
     <div v-if="loading" class="skeleton-list">
@@ -15,18 +15,18 @@
 
     <!-- 错误 -->
     <div v-else-if="error" class="error-wrap">
-      <van-empty image="error" :description="$t('ddpPrizeList.load_failed')">
-        <van-button type="primary" round @click="loadData">{{ $t('ddpPrizeList.reload') }}</van-button>
+      <van-empty image="error" :description="t('ddpPrizeList.load_failed')">
+        <van-button type="primary" round @click="loadData">{{ t('ddpPrizeList.reload') }}</van-button>
       </van-empty>
     </div>
 
     <!-- 空状态 -->
     <van-empty
       v-else-if="!prizeList.length"
-      :description="$t('ddpPrizeList.empty')"
+      :description="t('ddpPrizeList.empty')"
       image="search"
     >
-      <div class="empty-tip">{{ $t('ddpPrizeList.empty_tip') }}</div>
+      <div class="empty-tip">{{ t('ddpPrizeList.empty_tip') }}</div>
     </van-empty>
 
     <!-- 中奖列表 -->
@@ -42,7 +42,7 @@
             <span class="prize-time">{{ formatTime(item.created_at) }}</span>
           </div>
           <div class="prize-source">
-            {{ $t('ddpPrizeList.source') }}：{{ item.box_name || $t('ddpPrizeList.source_default') }}
+            {{ t('ddpPrizeList.source') }}：{{ item.box_name || t('ddpPrizeList.source_default') }}
           </div>
         </div>
         <div class="prize-status">
@@ -58,6 +58,10 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const prizeList = ref([])
 const loading = ref(true)
@@ -76,7 +80,7 @@ const statusType = (status) => {
 
 const statusText = (status) => {
   const map = { 0: 'ddpPrizeList.status_pending', 1: 'ddpPrizeList.status_shipped', 2: 'ddpPrizeList.status_processing', 3: 'ddpPrizeList.status_received' }
-  return map[status] ? $t(map[status]) : $t('ddpPrizeList.status_unknown')
+  return map[status] ? t(map[status]) : t('ddpPrizeList.status_unknown')
 }
 
 const formatTime = (ts) => {

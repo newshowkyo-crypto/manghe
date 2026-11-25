@@ -29,7 +29,7 @@ import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 export default {
   name: 'ShipDialog',
   props: ['show', 'prize'],
-  emits: ['close'],
+  emits: ['close', 'success'],
   data() { return { addresses: [], addressId: null, fee: null, loading: false, labelNo: '', shippingId: '' } },
   watch: {
     show(v) {

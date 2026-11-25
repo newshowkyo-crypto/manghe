@@ -1,7 +1,7 @@
 <template>
   <div class="address-edit">
     <van-nav-bar
-      :title="isEdit ? $t('addressEdit.title_edit') : $t('addressEdit.title_add')"
+      :title="isEdit ? t('addressEdit.title_edit') : t('addressEdit.title_add')"
       left-arrow
       @click-left="$router.back()"
     />
@@ -11,42 +11,42 @@
         <van-field
           v-model="form.name"
           name="name"
-          :label="$t('addressEdit.receiver_label')"
-          :placeholder="$t('addressEdit.receiver_placeholder')"
-          :rules="[{ required: true, message: $t('addressEdit.receiver_required') }]"
+          :label="t('addressEdit.receiver_label')"
+          :placeholder="t('addressEdit.receiver_placeholder')"
+          :rules="[{ required: true, message: t('addressEdit.receiver_required') }]"
         />
         <van-field
           v-model="form.mobile"
           name="mobile"
           type="tel"
-          :label="$t('addressEdit.mobile_label')"
-          :placeholder="$t('addressEdit.mobile_placeholder')"
+          :label="t('addressEdit.mobile_label')"
+          :placeholder="t('addressEdit.mobile_placeholder')"
           :rules="[
-            { required: true, message: $t('addressEdit.mobile_required') },
-            { pattern: /^1[3-9]\d{9}$/, message: $t('addressEdit.mobile_invalid') }
+            { required: true, message: t('addressEdit.mobile_required') },
+            { pattern: /^1[3-9]\d{9}$/, message: t('addressEdit.mobile_invalid') }
           ]"
         />
         <van-field
           v-model="regionText"
           name="region"
-          :label="$t('addressEdit.region_label')"
-          :placeholder="$t('addressEdit.region_placeholder')"
+          :label="t('addressEdit.region_label')"
+          :placeholder="t('addressEdit.region_placeholder')"
           readonly
           is-link
-          :rules="[{ required: true, message: $t('addressEdit.region_required') }]"
+          :rules="[{ required: true, message: t('addressEdit.region_required') }]"
           @click="showRegion = true"
         />
         <van-field
           v-model="form.detail"
           name="detail"
-          :label="$t('addressEdit.detail_label')"
+          :label="t('addressEdit.detail_label')"
           type="textarea"
           rows="2"
           autosize
-          :placeholder="$t('addressEdit.detail_placeholder')"
-          :rules="[{ required: true, message: $t('addressEdit.detail_required') }]"
+          :placeholder="t('addressEdit.detail_placeholder')"
+          :rules="[{ required: true, message: t('addressEdit.detail_required') }]"
         />
-        <van-field name="is_default" :label="$t('addressEdit.set_default')">
+        <van-field name="is_default" :label="t('addressEdit.set_default')">
           <template #input>
             <van-switch v-model="form.is_default" size="20" />
           </template>
@@ -55,7 +55,7 @@
 
       <div class="submit-bar">
         <van-button type="primary" block round native-type="submit" :loading="submitting">
-          {{ isEdit ? $t('addressEdit.save_changes') : $t('addressEdit.save_address') }}
+          {{ isEdit ? t('addressEdit.save_changes') : t('addressEdit.save_address') }}
         </van-button>
       </div>
     </van-form>
@@ -77,6 +77,10 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前保存地址的提示文案调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const route = useRoute()
 const router = useRouter()
@@ -161,10 +165,10 @@ const handleSubmit = async () => {
     }
 
     if (res.code === 200) {
-      showToast(isEdit.value ? $t('addressEdit.modify_success') : $t('addressEdit.add_success'))
+      showToast(isEdit.value ? t('addressEdit.modify_success') : t('addressEdit.add_success'))
       router.back()
     } else {
-      showToast(res.msg || $t('addressEdit.operation_failed'))
+      showToast(res.msg || t('addressEdit.operation_failed'))
     }
   } catch (e) {
     // handled by interceptor

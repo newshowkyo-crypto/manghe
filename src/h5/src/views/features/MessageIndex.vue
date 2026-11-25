@@ -1,6 +1,6 @@
 <template>
   <div class="message-index">
-    <van-nav-bar :title="$t('messageIndex.title')" left-arrow @click-left="$router.back()">
+    <van-nav-bar :title="t('messageIndex.title')" left-arrow @click-left="$router.back()">
       <template #right>
         <van-icon name="clear" size="18" @click="handleClearAll" />
       </template>
@@ -26,13 +26,13 @@
 
     <!-- 错误状态 -->
     <div v-else-if="error" class="error-wrap">
-      <van-empty image="error" :description="$t('messageIndex.loading_failed')">
-        <van-button type="primary" round @click="loadData">{{ $t('messageIndex.reload') }}</van-button>
+      <van-empty image="error" :description="t('messageIndex.loading_failed')">
+        <van-button type="primary" round @click="loadData">{{ t('messageIndex.reload') }}</van-button>
       </van-empty>
     </div>
 
     <!-- 空状态 -->
-    <van-empty v-else-if="!messageList.length" :description="$t('messageIndex.empty')" />
+    <van-empty v-else-if="!messageList.length" :description="t('messageIndex.empty')" />
 
     <!-- 消息列表 -->
     <div v-else class="message-list">
@@ -65,7 +65,7 @@
     <!-- 全部已读按钮 -->
     <div v-if="hasUnread && messageList.length" class="read-all-bar">
       <van-button size="small" type="primary" plain round @click="handleReadAll">
-        {{ $t('messageIndex.read_all') }}
+        {{ t('messageIndex.read_all') }}
       </van-button>
     </div>
   </div>
@@ -75,6 +75,10 @@
 import { ref, computed, onMounted } from 'vue'
 import { showToast, showConfirmDialog } from 'vant'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const loading = ref(true)
 const error = ref(false)
@@ -83,10 +87,10 @@ const messageList = ref([])
 const readIds = ref(new Set())
 
 const tabs = computed(() => [
-  { key: 'all', name: $t('messageIndex.tab_all') },
-  { key: 'system', name: $t('messageIndex.tab_system') },
-  { key: 'activity', name: $t('messageIndex.tab_activity') },
-  { key: 'order', name: $t('messageIndex.tab_order') }
+  { key: 'all', name: t('messageIndex.tab_all') },
+  { key: 'system', name: t('messageIndex.tab_system') },
+  { key: 'activity', name: t('messageIndex.tab_activity') },
+  { key: 'order', name: t('messageIndex.tab_order') }
 ])
 
 const hasUnread = computed(() => {
@@ -133,7 +137,7 @@ const handleReadAll = async () => {
   })
   try {
     await api.post('/member/message/read_all', { category: activeTab.value })
-    showToast($t('messageIndex.read_all_success'))
+    showToast(t('messageIndex.read_all_success'))
   } catch (e) {
     // ignore
   }
@@ -142,8 +146,8 @@ const handleReadAll = async () => {
 const handleDelete = async (msg) => {
   try {
     await showConfirmDialog({
-      title: $t('messageIndex.delete_title'),
-      message: $t('messageIndex.delete_confirm')
+      title: t('messageIndex.delete_title'),
+      message: t('messageIndex.delete_confirm')
     })
   } catch {
     return
@@ -151,10 +155,10 @@ const handleDelete = async (msg) => {
   try {
     const res = await api.delete(`/member/message/delete/${msg.id}`)
     if (res.code === 200) {
-      showToast($t('messageIndex.delete_success'))
+      showToast(t('messageIndex.delete_success'))
       messageList.value = messageList.value.filter(m => m.id !== msg.id)
     } else {
-      showToast(res.msg || $t('messageIndex.delete_failed'))
+      showToast(res.msg || t('messageIndex.delete_failed'))
     }
   } catch (e) {
     // handled by interceptor
@@ -164,8 +168,8 @@ const handleDelete = async (msg) => {
 const handleClearAll = async () => {
   try {
     await showConfirmDialog({
-      title: $t('messageIndex.clear_title'),
-      message: $t('messageIndex.clear_confirm')
+      title: t('messageIndex.clear_title'),
+      message: t('messageIndex.clear_confirm')
     })
   } catch {
     return
@@ -173,10 +177,10 @@ const handleClearAll = async () => {
   try {
     const res = await api.post('/member/message/clear_all', { category: activeTab.value })
     if (res.code === 200) {
-      showToast($t('messageIndex.clear_success'))
+      showToast(t('messageIndex.clear_success'))
       messageList.value = []
     } else {
-      showToast(res.msg || $t('messageIndex.operation_failed'))
+      showToast(res.msg || t('messageIndex.operation_failed'))
     }
   } catch (e) {
     // handled by interceptor

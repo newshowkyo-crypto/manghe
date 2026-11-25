@@ -1,16 +1,16 @@
 <template>
   <div class="exchange-center">
-    <van-nav-bar :title="$t('exchangeCenter.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="t('exchangeCenter.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 余额/积分卡片 -->
     <div class="balance-card">
       <div class="balance-left">
-        <div class="label">{{ $t('exchangeCenter.current_integral') }}</div>
+        <div class="label">{{ t('exchangeCenter.current_integral') }}</div>
         <div class="value">{{ balance.integral || 0 }}</div>
       </div>
       <div class="divider-v"></div>
       <div class="balance-right">
-        <div class="label">{{ $t('exchangeCenter.current_balance') }}</div>
+        <div class="label">{{ t('exchangeCenter.current_balance') }}</div>
         <div class="value">{{ $formatCurrency(balance.balance || 0, { divideBy100: false }) }}</div>
       </div>
     </div>
@@ -26,13 +26,13 @@
 
     <!-- 错误状态 -->
     <div v-else-if="error" class="error-wrap">
-      <van-empty image="error" :description="$t('exchangeCenter.loading_failed')">
-        <van-button type="primary" round @click="loadData">{{ $t('exchangeCenter.reload') }}</van-button>
+      <van-empty image="error" :description="t('exchangeCenter.loading_failed')">
+        <van-button type="primary" round @click="loadData">{{ t('exchangeCenter.reload') }}</van-button>
       </van-empty>
     </div>
 
     <!-- 空状态 -->
-    <van-empty v-else-if="!goodsList.length" :description="$t('exchangeCenter.empty_goods')" />
+    <van-empty v-else-if="!goodsList.length" :description="t('exchangeCenter.empty_goods')" />
 
     <!-- 商品网格 -->
     <div v-else class="goods-grid">
@@ -47,7 +47,7 @@
             class="goods-img"
           />
           <div class="stock-badge" :class="{ 'low': goods.stock <= 5 }">
-            {{ $t('exchangeCenter.stock_label') }} {{ goods.stock ?? 0 }}
+            {{ t('exchangeCenter.stock_label') }} {{ goods.stock ?? 0 }}
           </div>
         </div>
         <div class="goods-info">
@@ -55,7 +55,7 @@
           <div class="goods-bottom">
             <div class="price-wrap">
               <span class="price" v-if="goods.exchange_type === 'integral'">
-                {{ goods.integral || 0 }} {{ $t('exchangeCenter.unit_integral') }}
+                {{ goods.integral || 0 }} {{ t('exchangeCenter.unit_integral') }}
               </span>
               <span class="price" v-else-if="goods.exchange_type === 'balance'">
                 ¥{{ goods.balance || goods.price || 0 }}
@@ -71,7 +71,7 @@
               :disabled="goods.stock <= 0"
               @click="handleExchange(goods)"
             >
-              {{ goods.stock > 0 ? $t('exchangeCenter.exchange_now') : $t('exchangeCenter.out_of_stock') }}
+              {{ goods.stock > 0 ? t('exchangeCenter.exchange_now') : t('exchangeCenter.out_of_stock') }}
             </van-button>
           </div>
         </div>
@@ -84,6 +84,10 @@
 import { ref, onMounted } from 'vue'
 import { showToast, showConfirmDialog, showLoadingToast, closeToast } from 'vant'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const loading = ref(true)
 const error = ref(false)
@@ -94,25 +98,25 @@ const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg
 const handleExchange = async (goods) => {
   try {
     await showConfirmDialog({
-      title: $t('exchangeCenter.confirm_title'),
-      message: $t('exchangeCenter.confirm_message_template', {
+      title: t('exchangeCenter.confirm_title'),
+      message: t('exchangeCenter.confirm_message_template', {
         name: goods.goods_name || goods.name,
         amount: goods.integral || goods.price || '',
-        unit: goods.exchange_type === 'integral' ? $t('exchangeCenter.unit_integral') : $t('exchangeCenter.unit_balance')
+        unit: goods.exchange_type === 'integral' ? t('exchangeCenter.unit_integral') : t('exchangeCenter.unit_balance')
       })
     })
   } catch {
     return
   }
 
-  showLoadingToast({ message: $t('exchangeCenter.exchanging'), forbidClick: true, duration: 0 })
+  showLoadingToast({ message: t('exchangeCenter.exchanging'), forbidClick: true, duration: 0 })
   try {
     const res = await api.post('/exchange/create', { goods_id: goods.id })
     if (res.code === 200) {
-      showToast($t('exchangeCenter.exchange_success'))
+      showToast(t('exchangeCenter.exchange_success'))
       await loadData()
     } else {
-      showToast(res.msg || $t('exchangeCenter.exchange_failed'))
+      showToast(res.msg || t('exchangeCenter.exchange_failed'))
     }
   } catch (e) {
     // handled by interceptor

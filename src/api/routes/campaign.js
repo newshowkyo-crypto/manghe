@@ -50,7 +50,12 @@ router.post('/api/campaign/box_rain/claim', authMiddleware, (req, res) => {
 
 router.get('/api/campaign/leaderboard', authMiddleware, (req, res) => {
   const db = getDB();
-  return res.json({ code: 200, msg: 'success', data: { top: campaigns.leaderboard(db) } });
+  try {
+    return res.json({ code: 200, msg: 'success', data: { top: campaigns.leaderboard(db) } });
+  } catch (e) { // 轮询型全局接口：异常不得抛成裸 500（sanitizeError 的中文 msg 会直弹用户）
+    console.error('[campaign/leaderboard]', e.message);
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
+  }
 });
 
 router.get('/api/campaign/paid_today', authMiddleware, (req, res) => {
@@ -77,10 +82,16 @@ router.get('/api/campaign/box_rain/schedule', authMiddleware, (req, res) => {
 
 router.get('/api/campaign/flash/status', authMiddleware, (req, res) => {
   const db = getDB();
-  const flash = require('../lib/campaigns/flash-window');
-  const cfg = require('../lib/campaign-engine').getConfig(db, 'flash_boost');
-  const a = flash.activeWindow(new Date());
-  return res.json({ code: 200, msg: 'success', data: { enabled: !!(cfg && cfg.enabled), today_count: flash.dayWindows(db, new Date().toISOString().slice(0, 10)).length, ...a } });
+  try {
+    const flash = require('../lib/campaigns/flash-window');
+    const cfg = require('../lib/campaign-engine').getConfig(db, 'flash_boost');
+    // 修复：activeWindow(db, now) 此前漏传 db（把 Date 当 db 用 → db.prepare is not a function → 每次 500）
+    const a = flash.activeWindow(db, new Date());
+    return res.json({ code: 200, msg: 'success', data: { enabled: !!(cfg && cfg.enabled), today_count: flash.dayWindows(db, new Date().toISOString().slice(0, 10)).length, ...a } });
+  } catch (e) {
+    console.error('[campaign/flash/status]', e.message);
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
+  }
 });
 
 module.exports = router;

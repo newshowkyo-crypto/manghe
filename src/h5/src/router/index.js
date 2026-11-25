@@ -188,7 +188,9 @@ router.beforeEach(async (to, from, next) => {
     if (!_regionPolicy) {
       const { default: api } = await import('../utils/api')
       const force = new URLSearchParams(window.location.search).get('force_region') || ''
-      const r = await api.get('/api/track/region-policy' + (force ? '?country=' + force : ''))
+      // api 实例 baseURL 已是 /api：此前写成 '/api/track/…' 实际请求 /api/api/track/… → 404 被吞，
+      // 导致区域策略（BR/AR 维护页跳转、国别联动）从未生效
+      const r = await api.get('/track/region-policy' + (force ? '?country=' + force : ''))
       _regionPolicy = r.data
       // E02：geo 国别落 storage 供 detectLocale 首访后联动（无手动偏好才切换）
       try {

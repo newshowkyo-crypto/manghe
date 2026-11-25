@@ -1,10 +1,11 @@
 <template>
   <div class="df-card" v-if="!loggedIn">
     <div class="df-left">
-      <div class="df-title">🎁 {{ ('home.df_freebox_title') }}</div>
-      <div class="df-sub">{{ ('home.df_login_cta') }}</div>
+      <!-- 游客态三处此前缺失 $t（模板里只剩裸键名字符串，首页直接显示 home.df_freebox_title 等内部键名） -->
+      <div class="df-title">🎁 {{ $t('home.df_freebox_title') }}</div>
+      <div class="df-sub">{{ $t('home.df_login_cta') }}</div>
     </div>
-    <van-button size="small" type="primary" round @click="$router.push('/login')">{{ ('common.login_required') }}</van-button>
+    <van-button size="small" type="primary" round @click="$router.push('/login')">{{ $t('common.login_required') }}</van-button>
   </div>
   <div class="df-card" v-else-if="loggedIn">
     <div class="df-left">
@@ -61,7 +62,7 @@ export default {
         if (r.data && r.data.ok) {
           this.freeboxDone = true
           localStorage.setItem('fb_done', new Date().toISOString().slice(0, 10))
-          showToast('🎁 +' + mxMoney(r.data.granted || 0))
+          showToast('🎁 +' + this.mxMoney(r.data.granted || 0))
         } else {
           showToast(r.data && r.data.reason === 'daily_device_limit' ? this.$t('home.df_already') : this.$t('common.operation_fail'))
           if (r.data && r.data.reason === 'daily_device_limit') this.freeboxDone = true
@@ -76,7 +77,7 @@ export default {
         if (r.data && r.data.ok) {
           this.dailyDone = true
           localStorage.setItem('df_done', new Date().toISOString().slice(0, 10))
-          showToast('🎁 +' + mxMoney(r.data.granted || 0))
+          showToast('🎁 +' + this.mxMoney(r.data.granted || 0))
         } else {
           showToast(r.data && r.data.reason === 'dwell_invalid' ? this.$t('home.df_dwell_short') : this.$t('home.df_already'))
         }

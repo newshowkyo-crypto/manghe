@@ -53,29 +53,34 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import api from '../../utils/api'
+
+// 此前脚本段直接使用 computed / $t 但均未引入 → setup 抛错、页面白屏并拖垮后续路由视图
+const { t } = useI18n()
 
 const workTime = ref('')
 const activeFaq = ref('')
 const config = ref({})
-const servicePhone = ref('400-888-8888')
+// 客服电话由 /common/get_config/service 提供；不再内置中国 400 号码兜底（MX 站未配置时留空）
+const servicePhone = ref('')
 const serviceWechat = ref('')
 const customFaqList = ref([])
 
 const serviceItems = computed(() => [
   {
     key: 'online',
-    name: $t('onlineService.online_service'),
-    desc: $t('onlineService.online_service_desc'),
+    name: t('onlineService.online_service'),
+    desc: t('onlineService.online_service_desc'),
     icon: 'service-o',
     color: '#FFA933',
     bg: 'rgba(255, 169, 51, 0.12)'
   },
   {
     key: 'phone',
-    name: $t('onlineService.phone_service'),
+    name: t('onlineService.phone_service'),
     desc: servicePhone.value,
     icon: 'phone-o',
     color: '#1989FA',
@@ -83,8 +88,8 @@ const serviceItems = computed(() => [
   },
   {
     key: 'wechat',
-    name: $t('onlineService.wechat_service'),
-    desc: serviceWechat.value || $t('onlineService.wechat_service_desc'),
+    name: t('onlineService.wechat_service'),
+    desc: serviceWechat.value || t('onlineService.wechat_service_desc'),
     icon: 'wechat-o',
     color: '#07C160',
     bg: 'rgba(7, 193, 96, 0.12)'
@@ -96,33 +101,33 @@ const faqList = computed(() => {
   return [
     {
       id: '1',
-      question: $t('onlineService.faq_1_question'),
-      answer: $t('onlineService.faq_1_answer')
+      question: t('onlineService.faq_1_question'),
+      answer: t('onlineService.faq_1_answer')
     },
     {
       id: '2',
-      question: $t('onlineService.faq_2_question'),
-      answer: $t('onlineService.faq_2_answer')
+      question: t('onlineService.faq_2_question'),
+      answer: t('onlineService.faq_2_answer')
     },
     {
       id: '3',
-      question: $t('onlineService.faq_3_question'),
-      answer: $t('onlineService.faq_3_answer')
+      question: t('onlineService.faq_3_question'),
+      answer: t('onlineService.faq_3_answer')
     },
     {
       id: '4',
-      question: $t('onlineService.faq_4_question'),
-      answer: $t('onlineService.faq_4_answer')
+      question: t('onlineService.faq_4_question'),
+      answer: t('onlineService.faq_4_answer')
     },
     {
       id: '5',
-      question: $t('onlineService.faq_5_question'),
-      answer: $t('onlineService.faq_5_answer')
+      question: t('onlineService.faq_5_question'),
+      answer: t('onlineService.faq_5_answer')
     },
     {
       id: '6',
-      question: $t('onlineService.faq_6_question'),
-      answer: $t('onlineService.faq_6_answer')
+      question: t('onlineService.faq_6_question'),
+      answer: t('onlineService.faq_6_answer')
     }
   ]
 })
@@ -131,14 +136,14 @@ const handleService = (item) => {
   if (item.key === 'online') {
     contactService()
   } else if (item.key === 'phone') {
-    showToast($t('onlineService.phone_template', { phone: item.desc }))
+    showToast(t('onlineService.phone_template', { phone: item.desc }))
   } else if (item.key === 'wechat') {
-    showToast($t('onlineService.wechat_scan_tip'))
+    showToast(t('onlineService.wechat_scan_tip'))
   }
 }
 
 const contactService = () => {
-  showToast($t('onlineService.connecting'))
+  showToast(t('onlineService.connecting'))
 }
 
 const loadConfig = async () => {

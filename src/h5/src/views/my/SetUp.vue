@@ -77,6 +77,10 @@ import { useRouter } from 'vue-router'
 import { showToast, showDialog } from 'vant'
 import { LOCALES, setLocale, getLocale } from '../../utils/i18n'
 import { useUserStore } from '../../stores/user'
+import { useI18n } from 'vue-i18n'
+
+// 模板/脚本均使用 t()，此前脚本段未定义（未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const router = useRouter()
 const userStore = useUserStore()

@@ -1,6 +1,6 @@
 <template>
   <div class="account-security">
-    <van-nav-bar :title="$t('accountSecurity.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="t('accountSecurity.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 安全等级卡片 -->
     <div class="security-card">
@@ -15,21 +15,21 @@
     <!-- 安全设置列表 -->
     <van-cell-group inset style="margin-top: 12px">
       <van-cell
-        :title="$t('accountSecurity.bind_mobile')"
+        :title="t('accountSecurity.bind_mobile')"
         :value="maskedMobile"
         is-link
         icon="phone-o"
         @click="goBindMobile"
       />
       <van-cell
-        :title="$t('accountSecurity.login_password')"
+        :title="t('accountSecurity.login_password')"
         :value="loginPasswordText"
         is-link
         icon="lock"
         @click="showPasswordDialog = true"
       />
       <van-cell
-        :title="$t('accountSecurity.pay_password')"
+        :title="t('accountSecurity.pay_password')"
         :value="payPasswordText"
         is-link
         icon="gold-coin-o"
@@ -39,7 +39,7 @@
 
     <!-- 安全建议 -->
     <div class="section-title-bar">
-      <span class="section-title">{{ $t('accountSecurity.security_suggestions') }}</span>
+      <span class="section-title">{{ t('accountSecurity.security_suggestions') }}</span>
     </div>
 
     <div class="suggestion-list">
@@ -55,7 +55,7 @@
         />
         <div class="suggestion-text">{{ item.text }}</div>
         <van-tag :type="item.done ? 'success' : 'warning'" size="small">
-          {{ item.done ? $t('accountSecurity.done') : $t('accountSecurity.pending') }}
+          {{ item.done ? t('accountSecurity.done') : t('accountSecurity.pending') }}
         </van-tag>
       </div>
     </div>
@@ -63,35 +63,35 @@
     <!-- 修改密码弹窗 -->
     <van-popup v-model:show="showPasswordDialog" round position="bottom" :style="{ padding: '20px' }">
       <div class="password-dialog">
-        <div class="dialog-title">{{ $t('accountSecurity.change_password_title') }}</div>
+        <div class="dialog-title">{{ t('accountSecurity.change_password_title') }}</div>
         <van-form @submit="submitPassword">
           <van-field
             v-model="passwordForm.old_password"
             type="password"
-            :label="$t('accountSecurity.old_password')"
-            :placeholder="$t('accountSecurity.old_password_placeholder')"
+            :label="t('accountSecurity.old_password')"
+            :placeholder="t('accountSecurity.old_password_placeholder')"
             required
           />
           <van-field
             v-model="passwordForm.new_password"
             type="password"
-            :label="$t('accountSecurity.new_password')"
-            :placeholder="$t('accountSecurity.new_password_placeholder')"
+            :label="t('accountSecurity.new_password')"
+            :placeholder="t('accountSecurity.new_password_placeholder')"
             required
           />
           <van-field
             v-model="passwordForm.confirm_password"
             type="password"
-            :label="$t('accountSecurity.confirm_password')"
-            :placeholder="$t('accountSecurity.confirm_password_placeholder')"
+            :label="t('accountSecurity.confirm_password')"
+            :placeholder="t('accountSecurity.confirm_password_placeholder')"
             required
           />
           <div class="dialog-actions">
             <van-button plain block @click="showPasswordDialog = false">
-              {{ $t('commonPage.cancel') }}
+              {{ t('commonPage.cancel') }}
             </van-button>
             <van-button type="primary" block native-type="submit" :loading="submittingPassword">
-              {{ $t('commonPage.confirm') }}
+              {{ t('commonPage.confirm') }}
             </van-button>
           </div>
         </van-form>
@@ -105,13 +105,17 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const router = useRouter()
 const security = ref({})
 
 const maskedMobile = computed(() => {
   const mobile = security.value.mobile || security.value.phone || ''
-  if (!mobile || mobile.length < 7) return mobile || $t('accountSecurity.not_bound')
+  if (!mobile || mobile.length < 7) return mobile || t('accountSecurity.not_bound')
   return mobile.substring(0, 3) + '****' + mobile.substring(7)
 })
 
@@ -127,16 +131,16 @@ const securityLevel = computed(() => {
 
 const securityLevelText = computed(() => {
   const level = securityLevel.value
-  if (level >= 4) return $t('accountSecurity.level_high')
-  if (level >= 2) return $t('accountSecurity.level_medium')
-  return $t('accountSecurity.level_low')
+  if (level >= 4) return t('accountSecurity.level_high')
+  if (level >= 2) return t('accountSecurity.level_medium')
+  return t('accountSecurity.level_low')
 })
 
 const securityLevelDesc = computed(() => {
   const level = securityLevel.value
-  if (level >= 4) return $t('accountSecurity.level_desc_high')
-  if (level >= 2) return $t('accountSecurity.level_desc_medium')
-  return $t('accountSecurity.level_desc_low')
+  if (level >= 4) return t('accountSecurity.level_desc_high')
+  if (level >= 2) return t('accountSecurity.level_desc_medium')
+  return t('accountSecurity.level_desc_low')
 })
 
 const levelClass = computed(() => {
@@ -147,26 +151,26 @@ const levelClass = computed(() => {
 })
 
 const loginPasswordText = computed(() => {
-  return security.value.has_login_password ? $t('accountSecurity.password_set') : $t('accountSecurity.password_not_set')
+  return security.value.has_login_password ? t('accountSecurity.password_set') : t('accountSecurity.password_not_set')
 })
 
 const payPasswordText = computed(() => {
-  return security.value.has_pay_password ? $t('accountSecurity.password_set') : $t('accountSecurity.password_not_set')
+  return security.value.has_pay_password ? t('accountSecurity.password_set') : t('accountSecurity.password_not_set')
 })
 
 const suggestions = computed(() => {
   const s = security.value
   return [
-    { id: 1, text: $t('accountSecurity.suggestion_bind_mobile'), done: !!s.mobile },
-    { id: 2, text: $t('accountSecurity.suggestion_set_login_password'), done: !!s.has_login_password },
-    { id: 3, text: $t('accountSecurity.suggestion_set_pay_password'), done: !!s.has_pay_password },
-    { id: 4, text: $t('accountSecurity.suggestion_real_name'), done: !!s.real_name_verified },
-    { id: 5, text: $t('accountSecurity.suggestion_change_password'), done: false }
+    { id: 1, text: t('accountSecurity.suggestion_bind_mobile'), done: !!s.mobile },
+    { id: 2, text: t('accountSecurity.suggestion_set_login_password'), done: !!s.has_login_password },
+    { id: 3, text: t('accountSecurity.suggestion_set_pay_password'), done: !!s.has_pay_password },
+    { id: 4, text: t('accountSecurity.suggestion_real_name'), done: !!s.real_name_verified },
+    { id: 5, text: t('accountSecurity.suggestion_change_password'), done: false }
   ]
 })
 
 const goBindMobile = () => {
-  showToast($t('accountSecurity.contact_service_to_bind'))
+  showToast(t('accountSecurity.contact_service_to_bind'))
 }
 
 const showPasswordDialog = ref(false)
@@ -179,15 +183,15 @@ const submittingPassword = ref(false)
 
 const submitPassword = async () => {
   if (!passwordForm.value.old_password || !passwordForm.value.new_password) {
-    showToast($t('accountSecurity.password_required'))
+    showToast(t('accountSecurity.password_required'))
     return
   }
   if (passwordForm.value.new_password !== passwordForm.value.confirm_password) {
-    showToast($t('accountSecurity.password_mismatch'))
+    showToast(t('accountSecurity.password_mismatch'))
     return
   }
   if (passwordForm.value.new_password.length < 6) {
-    showToast($t('accountSecurity.password_too_short'))
+    showToast(t('accountSecurity.password_too_short'))
     return
   }
   submittingPassword.value = true
@@ -198,12 +202,12 @@ const submitPassword = async () => {
       new_password: passwordForm.value.new_password
     })
     if (res.code === 200 || res.code === 1) {
-      showToast($t('accountSecurity.password_changed'))
+      showToast(t('accountSecurity.password_changed'))
       showPasswordDialog.value = false
       passwordForm.value = { old_password: '', new_password: '', confirm_password: '' }
       await loadData()
     } else {
-      showToast(res.msg || $t('accountSecurity.password_change_fail'))
+      showToast(res.msg || t('accountSecurity.password_change_fail'))
     }
   } catch (e) {
     // handled by interceptor
@@ -213,7 +217,7 @@ const submitPassword = async () => {
 }
 
 const goSetPayPassword = () => {
-  showToast($t('accountSecurity.set_pay_password_developing'))
+  showToast(t('accountSecurity.set_pay_password_developing'))
 }
 
 const loadData = async () => {

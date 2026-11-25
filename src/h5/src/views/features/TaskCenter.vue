@@ -1,6 +1,6 @@
 <template>
   <div class="task-center">
-    <van-nav-bar :title="$t('taskCenter.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="t('taskCenter.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 加载骨架 -->
     <div v-if="loading" class="skeleton-wrap">
@@ -13,13 +13,13 @@
 
     <!-- 错误状态 -->
     <div v-else-if="error" class="error-wrap">
-      <van-empty image="error" :description="$t('taskCenter.load_failed')">
-        <van-button type="primary" round @click="loadData">{{ $t('taskCenter.reload') }}</van-button>
+      <van-empty image="error" :description="t('taskCenter.load_failed')">
+        <van-button type="primary" round @click="loadData">{{ t('taskCenter.reload') }}</van-button>
       </van-empty>
     </div>
 
     <!-- 空状态 -->
-    <van-empty v-else-if="!taskList.length" :description="$t('taskCenter.empty')" />
+    <van-empty v-else-if="!taskList.length" :description="t('taskCenter.empty')" />
 
     <!-- 任务内容 -->
     <div v-else class="task-content">
@@ -28,7 +28,7 @@
         <van-tab
           v-for="cat in categories"
           :key="cat.key"
-          :title="$t(cat.nameKey)"
+          :title="t(cat.nameKey)"
           :name="cat.key"
         />
       </van-tabs>
@@ -37,15 +37,15 @@
       <div class="task-stats">
         <div class="stat-item">
           <div class="stat-value">{{ completedCount }}</div>
-          <div class="stat-label">{{ $t('taskCenter.completed') }}</div>
+          <div class="stat-label">{{ t('taskCenter.completed') }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">{{ taskList.length }}</div>
-          <div class="stat-label">{{ $t('taskCenter.all_tasks') }}</div>
+          <div class="stat-label">{{ t('taskCenter.all_tasks') }}</div>
         </div>
         <div class="stat-item">
           <div class="stat-value text-brand">{{ totalReward }}</div>
-          <div class="stat-label">{{ $t('taskCenter.total_reward') }}</div>
+          <div class="stat-label">{{ t('taskCenter.total_reward') }}</div>
         </div>
       </div>
 
@@ -69,7 +69,7 @@
             </van-tag>
           </div>
 
-          <div class="task-desc">{{ task.desc || $t('taskCenter.task_default_desc') }}</div>
+          <div class="task-desc">{{ task.desc || t('taskCenter.task_default_desc') }}</div>
 
           <!-- 进度条 -->
           <div class="progress-wrap">
@@ -88,7 +88,7 @@
           <div class="task-footer">
             <div class="task-reward">
               <van-icon name="gift-o" size="13" color="var(--brand-primary)" />
-              <span>{{ $t('taskCenter.reward_label') }}: {{ task.reward_desc || (task.reward || 0) }}</span>
+              <span>{{ t('taskCenter.reward_label') }}: {{ task.reward_desc || (task.reward || 0) }}</span>
             </div>
             <van-button
               v-if="task.status === 'can_receive'"
@@ -97,7 +97,7 @@
               round
               @click="receiveTask(task)"
             >
-              {{ $t('taskCenter.receive') }}
+              {{ t('taskCenter.receive') }}
             </van-button>
             <van-button
               v-else-if="task.status === 'in_progress'"
@@ -107,7 +107,7 @@
               round
               @click="goTask(task)"
             >
-              {{ $t('taskCenter.go_complete') }}
+              {{ t('taskCenter.go_complete') }}
             </van-button>
             <van-button
               v-else-if="task.status === 'completed'"
@@ -116,7 +116,7 @@
               round
               disabled
             >
-              {{ $t('taskCenter.completed_label') }}
+              {{ t('taskCenter.completed_label') }}
             </van-button>
           </div>
         </div>
@@ -130,6 +130,10 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast, showLoadingToast, closeToast } from 'vant'
 import api from '../../utils/api'
+import { useI18n } from 'vue-i18n'
+
+// $t 是模板全局属性，脚本段不可直接用（此前脚本内直接调用为未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const router = useRouter()
 const loading = ref(true)
@@ -179,7 +183,7 @@ const statusText = (status) => {
     'completed': 'taskCenter.status_completed',
     'locked': 'taskCenter.status_locked'
   }
-  return map[status] ? $t(map[status]) : status
+  return map[status] ? t(map[status]) : status
 }
 
 const onTabChange = () => {
@@ -193,14 +197,14 @@ const goTask = (task) => {
 }
 
 const receiveTask = async (task) => {
-  showLoadingToast({ message: $t('taskCenter.receiving'), forbidClick: true, duration: 0 })
+  showLoadingToast({ message: t('taskCenter.receiving'), forbidClick: true, duration: 0 })
   try {
     const res = await api.post('/task/receive', { task_id: task.id })
     if (res.code === 200) {
-      showToast($t('taskCenter.receive_success'))
+      showToast(t('taskCenter.receive_success'))
       await loadData()
     } else {
-      showToast(res.msg || $t('taskCenter.receive_failed'))
+      showToast(res.msg || t('taskCenter.receive_failed'))
     }
   } catch (e) {
     // handled by interceptor

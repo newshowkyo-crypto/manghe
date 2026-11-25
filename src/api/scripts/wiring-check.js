@@ -57,6 +57,34 @@ async function main() {
   const ref = require('./h5-ref-check').check();
   check('L01 h5 未导入引用 = 0', ref.problems.length === 0, ref.problems.slice(0, 5).join('; '));
 
+  // ---- 3.6 UI 审计回归（2026-11-25 全站真实渲染实测抓到的缺陷，逐条固化为断言） ----
+  console.log('[wiring] 3.6 UI 审计回归…');
+  try {
+    const undef = require('./h5-undef-check').check(H5_SRC);
+    check('UI审计 SFC 未定义引用/未注册组件 = 0', undef.bad.length === 0, undef.bad.slice(0, 4).map((b) => b.file + ':' + [...b.undef, ...b.ctxUnknown, ...b.unregistered].join(',')).join(' ; '));
+  } catch (e) { check('UI审计 SFC 未定义引用/未注册组件 = 0', false, e.message); }
+  // hash 路由项目：401 处理禁止整页跳 pathname '/login'（会丢弃投放参数，游客态首页接口 401 → 无限刷新循环）
+  check('UI审计 拦截器 401 不得整页跳转', !has('utils/api.js', "window.location.href = '/login'") && !has('utils/originalApi.js', "window.location.href = '/login'"));
+  // api 实例 baseURL 已含 /api：路由守卫里再写 '/api/track/…' 实际请求 /api/api/… → 404 → 区域策略从未生效
+  check('UI审计 区域策略请求路径', has('router/index.js', "api.get('/track/region-policy'") && !has('router/index.js', "'/api/track/region-policy'"));
+  check('UI审计 根组件全局宿主已引入', ['WelcomeStack', 'OnboardingHost', 'FlashAlert'].every((c) => has('App.vue', 'import ' + c + ' from')));
+  check('UI审计 仓库页对话框与 MX 元数据接线', ['RecycleDialog', 'RedeemDialog', 'ShipDialog'].every((c) => has('views/Warehouse.vue', 'import ' + c)) && has('views/Warehouse.vue', 'const attachMxMeta') && has('views/Warehouse.vue', 'const applyDeliver'));
+  // 金额：blind_box.price / prize_record.prize_value 以「比索」存储，$formatCurrency 默认除以 100 → 调用必须显式给 divideBy100
+  const moneyOffenders = [];
+  const rawKeyOffenders = [];
+  (function walkVue(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) { if (e.name !== 'utils') walkVue(p); continue; }
+      if (!e.name.endsWith('.vue')) continue;
+      const src = fs.readFileSync(p, 'utf8');
+      for (const m of src.matchAll(/formatCurrency\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)) if (!/divideBy100/.test(m[1])) moneyOffenders.push(path.relative(H5_SRC, p) + ': ' + m[0].slice(0, 60));
+      if (/\{\{\s*\(?\s*['"][a-zA-Z0-9_]+\.[a-zA-Z0-9_.]+['"]\s*\)?\s*\}\}/.test(src)) rawKeyOffenders.push(path.relative(H5_SRC, p));
+    }
+  })(H5_SRC);
+  check('UI审计 $formatCurrency 调用均显式 divideBy100', moneyOffenders.length === 0, moneyOffenders.slice(0, 4).join(' ; '));
+  check('UI审计 模板不得残留裸 i18n 键名', rawKeyOffenders.length === 0, rawKeyOffenders.join(', '));
+
   console.log('[wiring] 4. 动态契约（起 API）…');
   const proc = spawn('node', ['index.js'], { cwd: path.join(REPO, 'base/src/api'), stdio: 'ignore', env: process.env });
   await new Promise((r) => setTimeout(r, 5000));

@@ -73,6 +73,10 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import originalApi from '../../utils/originalApi'
+import { useI18n } from 'vue-i18n'
+
+// 模板/脚本均使用 t()，此前脚本段未定义（未定义引用，触发即 ReferenceError）
+const { t } = useI18n()
 
 const route = useRoute()
 const isSuccess = ref(route.query.status === 'success')

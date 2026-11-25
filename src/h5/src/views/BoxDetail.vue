@@ -5,7 +5,8 @@
     <div v-if="box" class="detail-content">
       <img :src="box.cover_image || localPlaceholder" class="cover" loading="lazy" />
       <h2>{{ box.name }}</h2>
-      <div class="price">{{ $formatCurrency(box.price) }}</div>
+      <!-- blind_box.price 以「比索」存储（与全站其余 43 处一致须 divideBy100:false；默认除以 100 会把 299 比索显示成 2.99） -->
+      <div class="price">{{ $formatCurrency(box.price, { divideBy100: false }) }}</div>
       <p class="desc">{{ box.desc_text || $t('boxDetails.no_desc') }}</p>
       
       <!-- {{ $t('boxDetails.stock_status') }} -->
@@ -114,7 +115,9 @@ const loadMx = async () => {
     const r = await api.get(`/fair/box/${route.params.id}`)
     if (r.code === 200 && r.data) {
       isMx.value = true
-      mxCfg.value = { price_cents: r.data.price_cents, ev_cents: r.data.ev_mx, guarantee: r.data.guarantee, seed_hash: r.data.server_seed_hash }
+      // /fair/box/:id 返回的价格字段是 price_mx（分）；此前按 price_cents 取值恒为 undefined →
+      // 购买栏总价恒显示为 0、「余额不足显示去充值」的判断恒为假
+      mxCfg.value = { price_cents: r.data.price_cents ?? r.data.price_mx, ev_cents: r.data.ev_mx, guarantee: r.data.guarantee, seed_hash: r.data.server_seed_hash }
       try {
         const w = await api.get('/member/wallet')
         wallet.value = w.data

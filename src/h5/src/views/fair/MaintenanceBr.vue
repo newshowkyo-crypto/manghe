@@ -8,7 +8,7 @@
       <hr />
       <h2>Estamos trabajando en tu región</h2>
       <p class="sub">Sitio en mantenimiento para Brasil. Pronto volveremos con novedades.</p>
-      <el-button v-if="false" />
+      <!-- （此前此处有一行 v-if="false" 的 <el-button> 死标签：H5 未引入 Element Plus，每次进入页面都会报组件解析失败） -->
       <van-button plain type="primary" class="btn" to="/">{{ es.back_home }}</van-button>
     </div>
   </div>
