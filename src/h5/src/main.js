@@ -14,7 +14,6 @@ import currencyPlugin from './utils/currencyPlugin'
 import PwaUpdatePrompt from './components/PwaUpdatePrompt.vue'
 import PwaInstallPrompt from './components/PwaInstallPrompt.vue'
 import SiteSelector from './components/SiteSelector.vue'
-import LocaleOverride from './components/LocaleOverride.vue'
 import './styles/tokens.css'
 import './styles/ux-optimizations.css'
 import './styles/rtl.css'
@@ -53,7 +52,6 @@ app.component('PwaInstallPrompt', PwaInstallPrompt)
 
 // 注册多站点组件
 app.component('SiteSelector', SiteSelector)
-app.component('LocaleOverride', LocaleOverride)
 
 // 注册 Service Worker
 if ('serviceWorker' in navigator) {

@@ -950,7 +950,9 @@ test('追加修复 7｜Login.vue 引用到的键（带参数的、经 LOGIN_ERR 
   for (const key of Object.values(L.LOGIN_ERR)) keys.add(key); // t(key) 间接引用：scan-missing-keys 的正则看不到
   for (const m of read(path.join(H5SRC, 'views/Login.vue')).matchAll(/\bt\(\s*'([\w.]+)'/g)) keys.add(m[1]);
   const missing = [];
-  for (const pack of ['en-US', 'es-MX', 'es-419', 'es-CO', 'es-CL', 'es-PE']) for (const key of keys) { const v = lookup(loadPack(pack), key); if (typeof v !== 'string' || !v.trim()) missing.push(`${pack}:${key}`); }
+  for (const pack of ['en-US', 'es-MX', 'es-419']) { // N20：3 包
+    for (const key of keys) { const v = lookup(loadPack(pack), key); if (typeof v !== 'string' || !v.trim()) missing.push(`${pack}:${key}`); }
+  }
   assert.ok(keys.size >= 13, '提取自检：引用键数应为 ' + keys.size + '（N19 后去掉注册相关键；LOGIN_ERR 8 个 + 模板与处理函数里的键 + 兜底 1 个）');
   assert.deepStrictEqual(missing, [], '登录页引用的键缺文案：\n  ' + missing.join('\n  '));
 });

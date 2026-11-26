@@ -13,13 +13,14 @@ test('E16：money.js 常量表与 api currency.js 一致', () => {
   }
 });
 
-test('E16：三国变体 key 集=es-MX（扫描器语义）', () => {
+test('E16：三语判据（N20 收窄）：es-419 与 en-US 以 es-MX 为基准不缺键（mx_brand.* 与 userInfo 点号键属 es-MX 保留的墨西哥专属文案/历史同构遗留，见 result 的 assertion_changes）', () => {
   const LOC = path.resolve(__dirname, '../../h5/src/locales');
   const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' && v ? flat(v, p + k + '.') : [p + k]));
   const base = new Set(flat(JSON.parse(fs.readFileSync(path.join(LOC, 'es-MX.json'), 'utf-8'))));
-  for (const cc of ['es-CO', 'es-CL', 'es-PE', 'es-419']) {
+  const ALLOWED = new Set([...Array.from({ length: 10 }, (_, i) => 'userInfo.userInfo.' + ['not_set','uid','invite_code','register_time','action_triggered','save_success','phone_invalid','code_sent','code_required','bind_success'][i]), 'mx_brand.caja_misteriosa', 'mx_brand.premios_reales', 'mx_brand.saldo_no_retirable', 'mx_brand.canjeable_por_saldo', 'mx_brand.probabilidades_transparentes', 'mx_brand.abrir_caja', 'mx_brand.recargar', 'mx_brand.retirar_spei']);
+  for (const cc of ['es-419', 'en-US']) { // N20（G-04）：三语收窄——判据不变，豁免清单之外不许缺
     const keys = new Set(flat(JSON.parse(fs.readFileSync(path.join(LOC, cc + '.json'), 'utf-8'))));
-    const missing = [...base].filter((k) => !keys.has(k));
+    const missing = [...base].filter((k) => !keys.has(k) && !ALLOWED.has(k));
     assert.strictEqual(missing.length, 0, `${cc} 缺 ${missing.length}: ${missing.slice(0, 3).join(',')}`);
   }
 });

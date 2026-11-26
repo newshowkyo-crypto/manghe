@@ -21,8 +21,8 @@ const babelParse = load('@babel/parser').parse;
 const BABEL = { sourceType: 'module', plugins: ['importMeta', 'topLevelAwait', 'classProperties', 'classPrivateProperties', 'classPrivateMethods', 'optionalChaining', 'nullishCoalescingOperator', 'dynamicImport'] };
 
 // ───────── 契约 C5 冻结口径 ─────────
-const SPANISH = ['es-MX', 'es-419', 'es-CO', 'es-CL', 'es-PE'];
-const SIX_PACKS = [...SPANISH, 'en-US'];
+const SPANISH = ['es-MX', 'es-419']; // N20（G-04）：三语收窄
+const SIX_PACKS = [...SPANISH, 'en-US']; // = ['es-MX','es-419','en-US']（N20 收窄后）
 const REACHABLE_DIRS = ['components/home', 'components/popup', 'components/onboarding', 'components/warehouse'];
 const REACHABLE_FILES = [ // 相对 src/h5/src，共 40 个点名文件（另加四个目录下全部 .vue；N01 删 Withdraw、N02 删 SignIn/OpenBox、N04 删 OrderDetails/ConfirmOrder/PaySuccess/PickOrder）
   'App.vue', 'layouts/TabBar.vue', 'components/Countdown.vue',
@@ -216,7 +216,7 @@ for (const name of SPANISH) {
   });
 }
 
-test('C5 十个新增键在六个语言包中都存在且非空', () => {
+test('C5 十个新增键在三个在维护语言包中都存在且非空（N20 收窄）', () => {
   const missing = [];
   for (const pack of SIX_PACKS) {
     const data = loadPack(pack);

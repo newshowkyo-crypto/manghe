@@ -4,18 +4,8 @@
     <van-nav-bar :title="$t('setup.title')" left-arrow @click-left="$router.back()" />
 
     <div class="setup-content">
-      <!-- 语言设置 -->
-      <van-cell-group inset>
-        <van-cell
-          :title="$t('setup.language')"
-          is-link
-          :value="currentLocaleLabel"
-          @click="showLocalePicker = true"
-        />
-      </van-cell-group>
-
       <!-- 缓存设置 -->
-      <van-cell-group inset style="margin-top: 12px">
+      <van-cell-group inset>
         <van-cell
           :title="$t('setup.clear_cache')"
           is-link
@@ -60,22 +50,12 @@
       </div>
     </div>
 
-    <!-- 语言选择器 -->
-    <van-popup v-model:show="showLocalePicker" round position="bottom">
-      <van-picker
-        :columns="localeColumns"
-        @confirm="onLocaleConfirm"
-        @cancel="showLocalePicker = false"
-      />
-    </van-popup>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { showToast, showDialog } from 'vant'
-import { LOCALES, setLocale, getLocale } from '../../utils/i18n'
 import { useUserStore } from '../../stores/user'
 import { useI18n } from 'vue-i18n'
 
@@ -85,18 +65,6 @@ const { t } = useI18n()
 const router = useRouter()
 const userStore = useUserStore()
 const isLoggedIn = !!localStorage.getItem('token')
-const showLocalePicker = ref(false)
-
-const localeColumns = LOCALES.map(l => ({ text: l.label, value: l.value }))
-const currentLocaleLabel = computed(() => {
-  return LOCALES.find(l => l.value === getLocale())?.label || t('locale.default_label')
-})
-
-const onLocaleConfirm = ({ selectedOptions }) => {
-  setLocale(selectedOptions[0]?.value)
-  showLocalePicker.value = false
-  showToast(t('setup.language_change_success'))
-}
 
 const clearCache = () => {
   showToast(t('setup.clear_cache_done'))

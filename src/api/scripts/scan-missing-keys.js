@@ -23,7 +23,7 @@ const baseKeys = new Set(flatKeys(base));
 
 // 1) 五语 key 集一致
 const issues = [];
-for (const lang of ['zh-CN', 'zh-TW', 'en-US', 'es-419', 'es-CO', 'es-CL', 'es-PE', 'pt-BR', 'ko-KR', 'ja-JP', 'ar-AE', 'es-ES']) { // E16：三国变体入清单
+for (const lang of ['en-US', 'es-419']) { // N20（G-04）：只维护三语（基准 es-MX 之外检查这两包）
   const p = path.join(LOC_DIR, lang + '.json');
   if (!fs.existsSync(p)) continue;
   const j = JSON.parse(fs.readFileSync(p, 'utf-8'));
@@ -73,4 +73,4 @@ if (realCodeMissing.length) {
   console.error('[scan-keys] FAIL: 存在缺 key');
   process.exit(1);
 }
-console.log('[scan-keys] OK（五语一致 + 代码引用全存在）');
+console.log('[scan-keys] OK（三语一致 + 代码引用全存在）');
