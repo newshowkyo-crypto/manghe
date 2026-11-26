@@ -2,14 +2,14 @@
   <div class="pvp-room">
     <van-nav-bar title="PVP Sobre rojo" left-arrow @click-left="$router.back()" />
     <div class="content">
-      <div class="pot">🧧 MX$200 en juego</div>
+      <div class="pot">🧧 {{ fmt(2 * 10000) }} en juego</div>
       <div class="pvp-card" v-for="(p, i) in players" :key="i">
         <span>Jugador {{ p.member_id }}</span>
         <b>{{ fmt(p.value_cents) }}</b>
       </div>
       <div class="winner" v-if="winner">🏆 Ganador: Jugador {{ winner }}</div>
       <div class="actions" v-if="!settled">
-        <van-button type="danger" block :loading="loading" @click="create">Abrir sala (MX$100)</van-button>
+        <van-button type="danger" block :loading="loading" @click="create">Abrir sala ({{ fmt(10000) }})</van-button>
         <van-field v-model="roomId" placeholder="Room ID" class="mt" />
         <van-button type="primary" block class="mt" :loading="joining" @click="join">Unirme</van-button>
       </div>

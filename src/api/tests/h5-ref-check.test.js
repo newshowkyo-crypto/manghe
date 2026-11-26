@@ -92,3 +92,17 @@ test('h5-ref-check：模板全局注入（mxMoney）不报；模板裸调未导�
   assert.ok(!problems.some((p) => p.includes('mxMoney')));
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+test('h5-ref-check：方法值标识符简写 methods: { fmtMinor, } 不报（N33 回归）；移除简写行仍报', () => {
+  const root = mkTmp();
+  fs.writeFileSync(path.join(root, 'views', 'Shorthand.vue'),
+    '<template><div>{{ fmtMinor(cents) }}</div></template>\n<script>\nimport { fmtMinor } from \'../../utils/money\'\nexport default { methods: { fmtMinor, } }\n</script>\n');
+  assert.deepStrictEqual(check(root).problems, [], '标识符简写 methods 不报：' + JSON.stringify(check(root).problems));
+  // 移除简写行（真没导入支撑）仍必须报——放宽规则不能放过真问题
+  fs.writeFileSync(path.join(root, 'views', 'Shorthand.vue'),
+    '<template><div>{{ fmtMinor(cents) }}</div></template>\n<script>\nexport default { methods: { other() {} } }\n</script>\n');
+  const { problems } = check(root);
+  assert.strictEqual(problems.length, 1, JSON.stringify(problems));
+  assert.ok(problems[0].includes('template 调用 fmtMinor()'));
+  fs.rmSync(root, { recursive: true, force: true });
+});

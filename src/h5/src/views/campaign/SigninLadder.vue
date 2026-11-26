@@ -4,7 +4,7 @@
     <div class="sg-body">
       <div class="streak">Racha: <b>{{ streak }}</b> día(s)</div>
       <div class="steps">
-        <div v-for="n in 7" :key="n" class="step" :class="{ done: n <= streak, reward: n === 7 }">{{ n === 7 ? 'MX$50' : 'Día ' + n }}</div>
+        <div v-for="n in 7" :key="n" class="step" :class="{ done: n <= streak, reward: n === 7 }">{{ n === 7 ? fmtMinor(5000) : 'Día ' + n }}</div>
       </div>
       <van-button type="danger" block :disabled="done" :loading="loading" @click="signin">{{ done ? 'Ya registraste hoy' : 'Registrar hoy' }}</van-button>
     </div>
@@ -13,6 +13,7 @@
 
 <script>
 import api from '../../utils/api'
+import { fmtMinor } from '../../utils/money' // N33：金额经币种格式化
 import { showToast } from 'vant'
 
 export default {
@@ -28,13 +29,14 @@ export default {
     } catch (e) { /* ignore */ }
   },
   methods: {
+    fmtMinor,
     async signin() {
       this.loading = true
       try {
         const r = await api.post('/campaign/signin')
         if (r.data && r.data.ok) {
           this.streak = r.data.streak
-          if (r.data.streak >= 7) showToast('¡MX$50 acreditado!')
+          if (r.data.streak >= 7) showToast('¡' + fmtMinor(5000) + ' acreditado!')
           else showToast('Día ' + r.data.streak)
           this.done = true
         } else {

@@ -11,17 +11,19 @@
 
 <script>
 import api from '../../utils/api'
+import { fmtMinor } from '../../utils/money' // N33：金额经币种格式化
 
 export default {
   name: 'BoxRain',
   data() { return { loading: false, msg: '' } },
   methods: {
+    fmtMinor,
     async claim() {
       this.loading = true
       try {
         const r = await api.post('/campaign/box_rain/claim')
         this.msg = r.data && r.data.ok
-          ? '¡Caja obtenida! MX$99 creditados'
+          ? '¡Caja obtenida! ' + fmtMinor(r.data.granted) + ' creditados'
           : (r.data && r.data.reason === 'round_empty' ? 'Ronda agotada — espera la próxima hora' : 'Ya reclamaste esta ronda')
       } catch (e) { /* interceptor */ }
       this.loading = false

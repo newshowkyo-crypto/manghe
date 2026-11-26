@@ -7,7 +7,7 @@
         <div class="counts">
           <div v-for="n in [1, 3, 4]" :key="n" class="cnt" :class="{ active: rounds === n }" @click="rounds = n">×{{ n }}</div>
         </div>
-        <van-button type="danger" block :loading="loading" @click="create">Crear (MX$300)</van-button>
+        <van-button type="danger" block :loading="loading" @click="create">Crear sala</van-button>
       </div>
       <div class="card">
         <h3>🚪 Unirse a una sala</h3>

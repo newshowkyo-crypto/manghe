@@ -5,7 +5,7 @@
     <div v-if="splash" class="ob-splash">
       <div class="ob-card">
         <div class="ob-rays">✨</div>
-        <h2>¡$20 MXN en tu cuenta!</h2>
+        <h2>¡{{ fmtMinor(2000) }} en tu cuenta!</h2>
         <p>Tu saldo de bienvenida ya está disponible</p>
         <button class="ob-btn" @click="splash = false; goOpen()">Abrir tu primera caja</button>
         <button class="ob-skip" @click="splash = false">Ahora no</button>
@@ -20,7 +20,7 @@
 
     <!-- T+5min 未充逼充横幅（券锁定中）：点条身或「Recargar」去充值并立即收起；不点则 10 秒自动收起 -->
     <div v-else-if="urgeTurn && !dismissed.urge" class="ob-urge" :style="barStyle" @click="dismiss('urge'); $router.push('/pay/mx')">
-      Tu $20 expira en <b>{{ lockLeft }}</b> — recarga para abrir la caja Premium
+      Tus {{ fmtMinor(2000) }} expiran en <b>{{ lockLeft }}</b> — recarga para abrir la caja Premium
       <button class="ob-mini" @click.stop="dismiss('urge')">✕</button>
       <button class="ob-charge" @click.stop="dismiss('urge'); $router.push('/pay/mx')">Recargar</button>
     </div>
@@ -36,6 +36,7 @@
 <script>
 // 时序宿主：状态一律来自后端 onboarding_state（避免前端自算时区/多端不一致）
 import api from '../../utils/api'
+import { fmtMinor } from '../../utils/money' // N33：金额经币种格式化
 
 export default {
   name: 'OnboardingHost',
@@ -98,6 +99,7 @@ export default {
     window.removeEventListener('resize', this.placeBar)
   },
   methods: {
+    fmtMinor,
     goOpen() { this.$router.push('/') },
     // 浮条贴在「页面底部固定栏」的上方。各页底部栏高度不同（首页标签栏约 50px、盒子详情购买栏 160px 左右），
     // 此前 bottom 写死 76px，在盒子详情页正好压住购买按钮 —— 用户想点购买，点到的却是浮条、被带去首页。

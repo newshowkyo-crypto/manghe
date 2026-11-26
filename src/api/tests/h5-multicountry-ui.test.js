@@ -14,7 +14,7 @@ test('F06：PayMx dLocal 分支存在且消费 redirect_url', () => {
   assert.ok(/paymx\.pay_now/.test(s) && /paymx\.reference/.test(s), '按钮/参考号 key');
 });
 
-test('F06：全站 MX$ 硬编码清零（模板与方法层）', () => {
+test('F06：全站 MX$ 硬编码清零（模板与方法层；N33 白名单整体删除，无豁免）', () => {
   const offenders = [];
   const walk = (dir) => {
     for (const f of fs.readdirSync(dir)) {
@@ -22,11 +22,10 @@ test('F06：全站 MX$ 硬编码清零（模板与方法层）', () => {
       if (fs.statSync(p).isDirectory()) { walk(p); continue; }
       if (!/\.vue$/.test(f)) continue;
       const s = fs.readFileSync(p, 'utf-8');
-      // 模板与方法层的 MX$ 字面量（活动奖励文案 MX$50 与注释 MX$500 属运营文案/注释，白名单）
+      // N33：无豁免的 0 命中断言——金额显示一律经 fmtMinor；注释不面向用户不计（B 组扫描剥注释口径一致）
       const lines = s.split('\n');
       lines.forEach((line, i) => {
-        // 白名单：MX$50/MX$500=活动文案；PVP/MX$200·MX$100、Battle MX$300、盒雨 MX$99=固定金额玩法文案（后端玩法常量，多币玩法契约留 E 层 backlog）
-        if (/MX\$/.test(line) && !/MX\$50|MX\$500|MX 主区|≥ MX\$|MX\$200|MX\$100|MX\$300|MX\$99/.test(line)) offenders.push(`${path.relative(H5, p)}:${i + 1}`);
+        if (/MX\$/.test(line) && !line.trim().startsWith('//') && !/\/\/.*MX\$/.test(line)) offenders.push(`${path.relative(H5, p)}:${i + 1}`);
       });
     }
   };

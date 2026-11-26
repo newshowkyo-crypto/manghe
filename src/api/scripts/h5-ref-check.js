@@ -88,7 +88,10 @@ function scanFile(file, utilNames) {
       // 方法简写：fmt(cents) { ... }
       new RegExp('^\\s*(?:async\\s+)?' + escapeRe(name) + '\\s*\\([^)]*\\)\\s*\\{', 'm').test(script) ||
       // 对象字面量值：{ fmtMinor: (c) => ... } / { fmtMinor: function (...) {} }
-      new RegExp('[\\s({,]\\s*' + escapeRe(name) + '\\s*:\\s*(?:async\\s*)?(?:function|\\()', 'm').test(script);
+      new RegExp('[\\s({,]\\s*' + escapeRe(name) + '\\s*:\\s*(?:async\\s*)?(?:function|\\()', 'm').test(script) ||
+      // 方法值标识符简写：methods: { fmtMinor, }（N33：从 import 直接挂 methods；模板经 Options methods 解析）
+      new RegExp('^\\s*' + escapeRe(name) + '\\s*,\\s*$', 'm').test(script) ||
+      new RegExp('[{,]\\s*' + escapeRe(name) + '\\s*,\\s*[}]', 'm').test(script);
 
     if (scriptCalls && !imported && !dynImported && !defined) {
       problems.push(rel + ': script 调用 ' + name + '() 未导入（预期 from \'' + mod + '\'）');

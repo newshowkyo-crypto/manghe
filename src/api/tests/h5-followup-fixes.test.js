@@ -429,7 +429,7 @@ test('追加修复 2｜BrLobby .hero 渐变改为 160deg #5b21b6 → #312e81，h
 async function mountGuarded(t, rel, { token, response }) {
   const b = installBrowser(t, { token });
   const api = fakeApi(() => response);
-  const { comp } = loadComponent(rel, { '../../utils/api': { default: api }, vant: { showToast() {} } });
+  const { comp } = loadComponent(rel, { '../../utils/api': { default: api }, '../../utils/money': { fmtMinor: fmtMinorFake }, vant: { showToast() {} } });
   const m = mountOptions(t, comp);
   await settle();
   return { b, api, m, urls: api.calls.map((c) => c.url) };
@@ -457,6 +457,7 @@ test('追加修复 3｜Home.vue：游客不请求 /campaign/leaderboard（公告
   }
 });
 
+const fmtMinorFake = (c) => 'MX$' + (Number(c) / 100).toFixed(2); // N33：SigninLadder/OnboardingHost 模板引用
 const MOUNT_GUARDS = [ // 组件 → 需登录的接口 → 该接口的响应 → 读哪个状态 → 游客时的初值 → 登录后的值
   ['components/home/TopWinners.vue', '/campaign/leaderboard', { code: 200, data: { top: [{ who: 'Ana', prize: 'iPhone' }] } }, (vm) => vm.top, [], [{ who: 'Ana', prize: 'iPhone' }]],
   ['components/home/ActivityBanner.vue', '/campaign/paid_today', { code: 200, data: { paid_today_mx: 123456 } }, (vm) => vm.paidToday, 0, 123456],
@@ -997,7 +998,7 @@ const pageEl = (position, width, height, bottom) => ({ cs: { position }, getBoun
 const BUY_BAR = pageEl('fixed', 390, 160, 844); // 盒子详情页底部购买栏：宽满屏、高 160、贴着屏幕底边
 /** onboarding_state 的假数据（默认：三条浮条都不轮到） */
 const ST = (o) => ({ first_open_done: true, urge_recharge: false, first_deposit: { deposited: false }, welcome: null, ...o });
-const loadOnboarding = (api) => loadComponent(ONBOARDING, { '../../utils/api': { default: api } });
+const loadOnboarding = (api) => loadComponent(ONBOARDING, { '../../utils/api': { default: api }, '../../utils/money': { fmtMinor: fmtMinorFake } });
 
 test('追加修复 10｜placeBar 按贴底的固定 / 吸底元素实测高度：160px 购买栏 → barInset 172（浮条落在购买栏上方），没有合格元素 → 12', async (t) => {
   const b = installBrowser(t);
