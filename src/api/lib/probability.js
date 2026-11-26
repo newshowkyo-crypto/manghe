@@ -132,7 +132,7 @@ function drawLevel(odds, rateField = 'rate') {
  */
 function getGoodsByOddsId(db, boxId, oddsId, snapshot) {
   if (!snapshot || !snapshot.candidate_pool) {
-    console.error(`[getGoodsByOddsId] 版本快照缺少 candidate_pool, oddsId=${oddsId}`);
+    console.error(`[getGoodsByOddsId] la instantánea de la versión no tiene candidate_pool, oddsId=${oddsId}`);
     return null;
   }
   
@@ -148,7 +148,7 @@ function getGoodsByOddsId(db, boxId, oddsId, snapshot) {
   }
   
   if (!poolEntry) {
-    console.error(`[getGoodsByOddsId] 候选池中找不到 odds_id=${oddsId}`);
+    console.error(`[getGoodsByOddsId] odds_id=${oddsId} no está en la poza de candidatos`);
     return null;
   }
   

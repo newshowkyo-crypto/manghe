@@ -25,9 +25,9 @@ function isProdLike(db) {
 function guard(db, scriptName) {
   if (process.env.I_KNOW_THIS_IS_DEV_DB === '1') return;
   if (isProdLike(db)) {
-    console.error(`[${scriptName}] ✘ 拒跑：目标库疑似生产库（含真实会员数据）。`);
-    console.error(`[${scriptName}]    测试请指向独立库：export MX_DB_PATH=<新文件路径>`);
-    console.error(`[${scriptName}]    如确知为开发库：export I_KNOW_THIS_IS_DEV_DB=1 后重跑。`);
+    console.error(`[${scriptName}] ✘ ejecución rechazada: la base destino parece una base de producción (contiene datos reales de miembros).`);
+    console.error(`[${scriptName}]    para pruebas apunta a una base aparte: export MX_DB_PATH=<ruta nueva>`);
+    console.error(`[${scriptName}]    si estás seguro de que es una base de desarrollo: export I_KNOW_THIS_IS_DEV_DB=1 y vuelve a ejecutar.`);
     process.exit(1);
   }
 }

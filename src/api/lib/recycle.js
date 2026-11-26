@@ -44,7 +44,7 @@ function quote(params) {
  */
 function recycle(db, memberId, items) {
   if (!Array.isArray(items) || items.length === 0) {
-    const e = new Error('items 必填');
+    const e = new Error('items es obligatorio.');
     e.businessCode = 400;
     throw e;
   }
@@ -53,7 +53,7 @@ function recycle(db, memberId, items) {
     for (const it of items) {
       const params = loadRecycleParams(db, it.user_goods_id, memberId);
       if (params.error) {
-        const e = new Error(`ERR_RECYCLE_${params.error}: 物品 ${it.user_goods_id} 参数缺失`);
+        const e = new Error(`ERR_RECYCLE_${params.error}: faltan parámetros del artículo ${it.user_goods_id}`);
         e.businessCode = params.error === 'PRIZE_NOT_FOUND' ? 404 : (params.error === 'SHIPPING_IN_PROGRESS' ? 409 : 422);
         throw e;
       }
@@ -62,7 +62,7 @@ function recycle(db, memberId, items) {
         .prepare('UPDATE prize_record SET status = 1, updated_at = datetime(\'now\') WHERE id = ? AND member_id = ? AND status = 0')
         .run(params.prize_id, memberId);
       if (!locked.changes) {
-        const e = new Error(`ERR_CONCURRENT_RECYCLE: 物品 ${params.prize_id} 已被处理`);
+        const e = new Error(`ERR_CONCURRENT_RECYCLE: el artículo ${params.prize_id} ya fue procesado`);
         e.code = 'ERR_CONCURRENT_RECYCLE';
         e.businessCode = 409;
         throw e;

@@ -36,7 +36,7 @@ function ensureSchema(db) {
 
 function boxRow(db, boxId) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id=?').get(boxId);
-  if (!box) fail(404, '盲盒不存在');
+  if (!box) fail(404, 'La caja misteriosa no existe.');
   return box;
 }
 
@@ -77,7 +77,7 @@ function accumulateInfo(db, memberId, boxId) {
 
 function chooseWishGoods(db, memberId, boxId, goodsId) {
   const goods = db.prepare('SELECT id FROM blind_box_goods WHERE id=? AND box_id=? AND status=1').get(goodsId, boxId);
-  if (!goods) fail(404, '愿望商品不存在或不属于该盲盒');
+  if (!goods) fail(404, 'El producto deseado no existe o no pertenece a esta caja.');
   const s = state(db, memberId, boxId);
   db.prepare("UPDATE ddp_member_state SET wish_goods_id=?,updated_at=datetime('now') WHERE member_id=? AND box_id=?").run(goodsId, memberId, boxId);
   db.prepare('INSERT INTO ddp_event(member_id,box_id,event_type,goods_id) VALUES(?,?,?,?)').run(memberId, boxId, 'choose_wish', goodsId);
@@ -89,13 +89,13 @@ function pairBoxCollision(db, memberId, boxId, goodsId, startIdx, endIdx) {
     const s = state(db, memberId, boxId);
     const winRate = probability(db, boxId);
     // Collision only makes sense with a chosen wish and a valid index window.
-    if (!s.wish_goods_id) fail(400, '请先选择愿望商品');
+    if (!s.wish_goods_id) fail(400, 'Primero elige el producto deseado.');
     if (goodsId !== undefined && goodsId !== null && Number(goodsId) !== Number(s.wish_goods_id)) {
-      fail(400, '碰撞商品与愿望商品不一致');
+      fail(400, 'El producto de choque no coincide con el deseado.');
     }
     const start = Number(startIdx), end = Number(endIdx);
     if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < start || end - start > 100) {
-      fail(400, '碰撞区间不合法');
+      fail(400, 'Intervalo de choque no válido.');
     }
     const win = random.randomFloat() < winRate;
     const prizeId = win ? s.wish_goods_id : null;
@@ -119,8 +119,8 @@ function pairBoxCollision(db, memberId, boxId, goodsId, startIdx, endIdx) {
 function openWishCard(db, memberId, boxId) {
   return db.transaction(() => {
     const s = state(db, memberId, boxId);
-    if (!s.wish_goods_id) fail(400, '请先选择愿望商品');
-    if (s.accumulate_count < s.guarantee_threshold) fail(400, '尚未达到累积保底次数');
+    if (!s.wish_goods_id) fail(400, 'Primero elige el producto deseado.');
+    if (s.accumulate_count < s.guarantee_threshold) fail(400, 'Aún no alcanzas las tiradas de la garantía.');
     db.prepare("UPDATE ddp_member_state SET accumulate_count=0,updated_at=datetime('now') WHERE member_id=? AND box_id=?").run(memberId, boxId);
     db.prepare('INSERT INTO ddp_record(member_id,box_id,is_win,prize_id) VALUES(?,?,1,?)').run(memberId, boxId, s.wish_goods_id);
     db.prepare('INSERT INTO ddp_event(member_id,box_id,event_type,goods_id,is_win,accumulate_count) VALUES(?,?,?,?,?,0)')

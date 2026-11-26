@@ -30,12 +30,12 @@ function assertNotMainDb(dbPath) {
   const mainPath = path.resolve(MAIN_DB_PATH);
   
   if (resolved === mainPath) {
-    throw new Error(`禁止使用主库进行测试: ${resolved}`);
+    throw new Error(`Prohibido probar contra la base principal: ${resolved}`);
   }
   
   // 检查是否在主库目录内
   if (resolved.startsWith(mainDir + path.sep)) {
-    throw new Error(`禁止在主库目录内创建测试库: ${resolved}`);
+    throw new Error(`Prohibido crear bases de prueba dentro del directorio de la base principal: ${resolved}`);
   }
   
   return resolved;
@@ -46,7 +46,7 @@ function assertNotMainDb(dbPath) {
  */
 function getTestDbPath(options = {}) {
   if (options.useMainDb) {
-    throw new Error('禁止使用主库进行测试！请使用隔离数据库副本。');
+    throw new Error('¡Prohibido probar contra la base principal! Usa una copia aislada.');
   }
   return options.dbPath || TEST_DB_PATH;
 }
@@ -110,7 +110,7 @@ function cleanupTestDb(dbPath) {
   
   // 只允许清理当前 run 目录下的文件
   if (!resolved.startsWith(RUN_DIR)) {
-    throw new Error(`禁止清理非当前 run 的测试库: ${resolved}`);
+    throw new Error(`Prohibido limpiar una base de prueba que no es del run actual: ${resolved}`);
   }
   
   if (fs.existsSync(resolved)) {

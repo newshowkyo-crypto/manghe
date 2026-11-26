@@ -47,7 +47,7 @@ function enroll(db, memberId, boxId) {
   const cfgRow = db.prepare("SELECT value FROM track_settings WHERE key = 'tournament'").get();
   let entryFree = true;
   if (cfgRow) { try { entryFree = JSON.parse(cfgRow.value).entry_free !== false; } catch { /* default */ } }
-  if (!isTournamentWindow(new Date(), db)) { const e = new Error('ERR_NOT_TOURNAMENT_WINDOW: 周六 20:00-23:00'); e.businessCode = 422; throw e; }
+  if (!isTournamentWindow(new Date(), db)) { const e = new Error('ERR_NOT_TOURNAMENT_WINDOW: sábado 20:00-23:00'); e.businessCode = 422; throw e; }
   // 每周末 1 次（本周六以来已参赛）
   const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
   const dup = db.prepare(`SELECT count(*) c FROM mx_br_entry e JOIN mx_br_room r ON r.room_id = e.room_id

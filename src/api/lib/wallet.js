@@ -15,7 +15,7 @@ const POOLS = {
 function resolvePool(pool) {
   const def = POOLS[pool];
   if (!def) {
-    const e = new Error(`FORBIDDEN_POOL: 未知资金池 ${pool}`);
+    const e = new Error(`FORBIDDEN_POOL: pool de fondos desconocido ${pool}`);
     e.code = 'FORBIDDEN_POOL';
     e.businessCode = 422;
     throw e;
@@ -25,7 +25,7 @@ function resolvePool(pool) {
 
 function assertAmount(amountFen) {
   if (!Number.isInteger(amountFen) || amountFen <= 0) {
-    const e = new Error('ERR_AMOUNT: 金额须为正整数（MXN 分）');
+    const e = new Error('ERR_AMOUNT: el monto debe ser un entero positivo (centavos MXN)');
     e.code = 'ERR_AMOUNT';
     e.businessCode = 422;
     throw e;
@@ -36,14 +36,14 @@ function assertAmount(amountFen) {
 function assertOptions(opts) {
   if (opts === undefined) return {};
   if (opts === null || typeof opts !== 'object' || Array.isArray(opts)) {
-    const e = new Error('ERR_WALLET_OPTS: 尾参数须为 { requestKey, meta }');
+    const e = new Error('ERR_WALLET_OPTS: el último parámetro debe ser { requestKey, meta }');
     e.code = 'ERR_WALLET_OPTS';
     e.businessCode = 422;
     throw e;
   }
   for (const k of Object.keys(opts)) {
     if (k !== 'requestKey' && k !== 'meta') {
-      const e = new Error(`ERR_WALLET_OPTS: 未知尾参数 ${k}`);
+      const e = new Error(`ERR_WALLET_OPTS: parámetro final desconocido ${k}`);
       e.code = 'ERR_WALLET_OPTS';
       e.businessCode = 422;
       throw e;
@@ -63,7 +63,7 @@ function credit(db, memberId, amountFen, pool, source, bizRef, opts) {
   assertAmount(amountFen);
   const def = resolvePool(pool);
   if (!def.creditSources.includes(source)) {
-    const e = new Error(`FORBIDDEN_POOL_SOURCE: ${pool} 池不允许来源 ${source}`);
+    const e = new Error(`FORBIDDEN_POOL_SOURCE: el pool ${pool} no permite la fuente ${source}`);
     e.code = 'FORBIDDEN_POOL_SOURCE';
     e.businessCode = 422;
     throw e;
@@ -90,7 +90,7 @@ function debit(db, memberId, amountFen, pool, source, bizRef, opts) {
   assertAmount(amountFen);
   const def = resolvePool(pool);
   if (!def.debitSources.includes(source)) {
-    const e = new Error(`FORBIDDEN_POOL_SOURCE: ${pool} 池不允许来源 ${source}`);
+    const e = new Error(`FORBIDDEN_POOL_SOURCE: el pool ${pool} no permite la fuente ${source}`);
     e.code = 'FORBIDDEN_POOL_SOURCE';
     e.businessCode = 422;
     throw e;

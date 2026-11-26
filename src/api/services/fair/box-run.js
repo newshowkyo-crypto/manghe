@@ -12,7 +12,7 @@ function occupyRun(db, boxId, memberId) {
   const st = runState(db, boxId);
   if (!st) return { last_one: false }; // 普通盒
   const claimed = db.prepare('UPDATE blind_box SET run_left = run_left - 1 WHERE id = ? AND run_left > 0').run(boxId);
-  if (!claimed.changes) { const e = new Error('ERR_SOLD_OUT: 限定盒已售罄'); e.code = 'ERR_SOLD_OUT'; e.businessCode = 422; throw e; }
+  if (!claimed.changes) { const e = new Error('ERR_SOLD_OUT: la caja limitada está agotada'); e.code = 'ERR_SOLD_OUT'; e.businessCode = 422; throw e; }
   const left = st.run_left - 1;
   return { last_one: left === 0, last_one_goods_id: st.last_one_goods_id, member_id: memberId };
 }

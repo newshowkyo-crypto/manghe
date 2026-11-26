@@ -85,7 +85,7 @@ function reviewKyc(db, memberId, decision, reason, adminId) { const row=getKyc(d
 function payout(db, cashoutRow) {
   const r = require('../services/payout').payout(db, cashoutRow);
   if (r && typeof r.then === 'function') {
-    const e = new Error('ERR_PAYOUT_ASYNC_IN_TX: real 代付是异步网络调用，须在事务外预创建（路由层 await real.payout → opts.payoutResult 传入 transition），不得进同步事务');
+    const e = new Error('ERR_PAYOUT_ASYNC_IN_TX: el pago real es una llamada de red asíncrona; debe precrearse fuera de la transacción (await real.payout en la ruta → opts.payoutResult en transition), nunca dentro de una transacción síncrona');
     e.code = 'ERR_PAYOUT_ASYNC_IN_TX';
     e.businessCode = 500;
     throw e;
@@ -102,9 +102,9 @@ const ALLOWED_TRANSITIONS = { review: ['approved', 'rejected'], approved: ['paid
  */
 function transition(db, cashoutId, action, opts = {}) {
   const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashoutId);
-  if (!row) { const e = new Error('cashout 不存在'); e.businessCode = 404; throw e; }
+  if (!row) { const e = new Error('El retiro no existe.'); e.businessCode = 404; throw e; }
   if (!ALLOWED_TRANSITIONS[row.status].includes(action)) {
-    const e = new Error(`ERR_BAD_TRANSITION: ${row.status} → ${action} 不允许`);
+    const e = new Error(`ERR_BAD_TRANSITION: ${row.status} → ${action} no permitida`);
     e.code = 'ERR_BAD_TRANSITION';
     e.businessCode = 422;
     throw e;
@@ -117,7 +117,7 @@ function transition(db, cashoutId, action, opts = {}) {
     if (action === 'paid') {
       // D-J2 两步：real 态用路由层预创建回执（opts.payoutResult）；缺预创建直接拒绝（防无回执 paid）
       if (require('../services/payout').mode() === 'real' && !opts.payoutResult) {
-        const e = new Error('ERR_PAYOUT_PRECREATE_REQUIRED: PAYOUT_MODE=real 须先在事务外预创建代付单（await real.payout）再 transition（防无回执 paid）');
+        const e = new Error('ERR_PAYOUT_PRECREATE_REQUIRED: con PAYOUT_MODE=real debe precrearse el pago fuera de la transacción (await real.payout) antes del transition (evita paid sin comprobante)');
         e.code = 'ERR_PAYOUT_PRECREATE_REQUIRED';
         e.businessCode = 422;
         throw e;

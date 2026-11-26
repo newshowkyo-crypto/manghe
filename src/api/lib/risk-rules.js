@@ -29,7 +29,7 @@ function ruleSameCountryMultiIp(db, memberId) {
   if (!th.same_country_multi_ip) return null;
   const n = Number(th.same_country_multi_ip) || 3;
   const cnt = db.prepare("SELECT COUNT(DISTINCT a.ip) c FROM mxpay_order o JOIN attribution a ON a.member_id = o.member_id WHERE o.member_id = ? AND o.status = 'paid' AND a.ip IS NOT NULL AND date(o.created_at) = date('now')").get(memberId).c;
-  if (cnt >= n) return { rule: 'SAME_COUNTRY_MULTI_IP_DEPOSIT', severity: 'warning', detail: `distinct_ips=${cnt} >= ${n}（同日多 IP 充值，人工审）` };
+  if (cnt >= n) return { rule: 'SAME_COUNTRY_MULTI_IP_DEPOSIT', severity: 'warning', detail: `distinct_ips=${cnt} >= ${n} (recargas desde varias IPs el mismo día; revisión manual)` };
   return null;
 }
 
@@ -41,7 +41,7 @@ function ruleCrossCountryWithdraw(db, memberId, country) {
   const regCountry = String((m && m.country_code) || 'MX').toUpperCase();
   const reqCountry = String(country || '').toUpperCase();
   if (reqCountry && regCountry && reqCountry !== regCountry) {
-    return { rule: 'CROSS_COUNTRY_WITHDRAW', severity: 'warning', detail: `register=${regCountry} request_ip=${reqCountry}（出金 IP 国别不符，人工审）` };
+    return { rule: 'CROSS_COUNTRY_WITHDRAW', severity: 'warning', detail: `register=${regCountry} request_ip=${reqCountry} (la IP del retiro no coincide con el país; revisión manual)` };
   }
   return null;
 }

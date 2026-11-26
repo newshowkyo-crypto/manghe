@@ -50,7 +50,7 @@ test('roll 全流程：win/lose 双态审计 + 原品锁定', () => {
     assert.strictEqual(np.value_basis, 20000);
   }
   // 二次 roll 同原品 → 409
-  assert.throws(() => svc.roll(db, 1, 10, 3, 'again'), /物品不存在|ERR_PRIZE_LOCKED/); // 已锁品 getPrize 404
+  assert.throws(() => svc.roll(db, 1, 10, 3, 'again'), /El artículo no existe o ya fue procesado|ERR_PRIZE_LOCKED/); // N27：中文文案译西语（G-61）；已锁品 getPrize 404
 });
 
 test('RTP 校准：大样本 win 频率 ≈ 公示 chance（±1.5%）', () => {

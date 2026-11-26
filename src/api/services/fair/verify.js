@@ -53,7 +53,7 @@ function exportEvidenceBundle(ev) {
   try {
     return JSON.stringify(bundle);
   } catch {
-    throw codedError('ERR_EVIDENCE_MALFORMED', 'ERR_EVIDENCE_MALFORMED: 证据包序列化失败');
+    throw codedError('ERR_EVIDENCE_MALFORMED', 'ERR_EVIDENCE_MALFORMED: error al serializar el paquete de evidencia');
   }
 }
 

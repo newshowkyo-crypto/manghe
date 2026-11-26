@@ -28,7 +28,7 @@ async function payout(db, cashoutRow) {
   void db;
   const cfg = config();
   if (!ready()) {
-    const e = new Error('ERR_PAYOUT_NOT_READY: PAYOUT_MODE=real 但代付凭证未配齐（PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET）');
+    const e = new Error('ERR_PAYOUT_NOT_READY: PAYOUT_MODE=real pero faltan credenciales de pago (PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET)');
     e.code = 'ERR_PAYOUT_NOT_READY';
     e.businessCode = 503;
     throw e;
@@ -49,7 +49,7 @@ async function payout(db, cashoutRow) {
   const j = await resp.json().catch(() => null);
   const txn = j && (j.payout_txn_id || j.txn_id || j.transaction_id || j.id);
   if (!txn) {
-    throw Object.assign(new Error('ERR_PAYOUT_SHAPE: 代付响应缺 payout_txn_id（按通道方文档核对字段名）'), { code: 'ERR_PAYOUT_SHAPE', businessCode: 503 });
+    throw Object.assign(new Error('ERR_PAYOUT_SHAPE: la respuesta del pago no trae payout_txn_id (verifica el nombre del campo con la documentación del proveedor)'), { code: 'ERR_PAYOUT_SHAPE', businessCode: 503 });
   }
   return { spei_ref: String(txn), provider: 'generic_payout', eta: 'D0-1d' };
 }

@@ -23,14 +23,14 @@ test('resolveJwtSecret: 拒绝模板占位符', () => {
     'changeme',
   ];
   for (const w of weak) {
-    assert.throws(() => resolveJwtSecret(w), /占位符/, `应拒绝占位符: ${w}`);
+    assert.throws(() => resolveJwtSecret(w), /marcador de plantilla/, `应拒绝占位符: ${w}`); // N27：中文文案译西语（G-61）
   }
 });
 
 test('resolveJwtSecret: 拒绝过短密钥', () => {
   delete process.env.JWT_SECRET;
-  assert.throws(() => resolveJwtSecret('short'), /长度不足/);
-  assert.throws(() => resolveJwtSecret('a'.repeat(15)), /长度不足/);
+  assert.throws(() => resolveJwtSecret('short'), /menos de 16 caracteres/); // N27：中文文案译西语（G-61）
+  assert.throws(() => resolveJwtSecret('a'.repeat(15)), /menos de 16 caracteres/); // N27
 });
 
 test('resolveJwtSecret: 接受足够长的随机密钥', () => {

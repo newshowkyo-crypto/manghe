@@ -19,19 +19,19 @@ const PROVIDERS = { spei, oxxo, card, usdt };
 function checkLimit(channel, amountFen) {
   const def = CHANNELS[channel];
   if (!def) {
-    const e = new Error(`ERR_BAD_CHANNEL: 未知通道 ${channel}`);
+    const e = new Error(`ERR_BAD_CHANNEL: canal desconocido ${channel}`);
     e.code = 'ERR_BAD_CHANNEL';
     e.businessCode = 422;
     throw e;
   }
   if (amountFen < def.min) {
-    const e = new Error(`ERR_AMOUNT_MIN: 最低 MX$${def.min / 100}`);
+    const e = new Error(`ERR_AMOUNT_MIN: mínimo MX$${def.min / 100}`);
     e.code = 'ERR_AMOUNT_MIN';
     e.businessCode = 422;
     throw e;
   }
   if (def.max && amountFen > def.max) {
-    const e = new Error(`ERR_AMOUNT_MAX: ${channel} 单笔上限 MX$${def.max / 100}`);
+    const e = new Error(`ERR_AMOUNT_MAX: ${channel} límite por operación MX$${def.max / 100}`);
     e.code = 'ERR_AMOUNT_MAX';
     e.businessCode = 422;
     throw e;
@@ -48,7 +48,7 @@ function getSecret() {
   const guard = require('../../lib/mock-guard'); // L03：生产密钥强制（延迟 require 避免循环依赖；注意本文件在 services/mx-psp/ 下，须 ../../）
   // 逃生门语义与 assertRealOrNonProd 一致：ALLOW_MOCK_IN_PROD=1（预发）放行，readiness 单独亮 ✘
   if (guard.isProd() && !guard.mockAllowedInProd() && guard.pspSecretUnsafe()) {
-    const e = new Error('ERR_PSP_SECRET_UNSAFE: 生产环境 MX_PSP_SECRET 未配置/为 dev 默认值/不足 32 位，回调验签拒绝工作');
+    const e = new Error('ERR_PSP_SECRET_UNSAFE: en producción MX_PSP_SECRET no está configurada/es el valor por defecto de dev/tiene menos de 32 caracteres; la verificación de callbacks rechaza operar');
     e.code = 'ERR_PSP_SECRET_UNSAFE';
     e.businessCode = 500;
     throw e;

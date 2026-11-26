@@ -11,7 +11,7 @@ function guaranteeCredit(openCount, floorUsd, accumulatedUsd) {
     typeof floorUsd !== 'number' || Number.isNaN(floorUsd) || floorUsd < 0 ||
     typeof accumulatedUsd !== 'number' || Number.isNaN(accumulatedUsd) || accumulatedUsd < 0
   ) {
-    throw Object.assign(new Error('ERR_GUARANTEE_INPUT: 参数须为非负数'), {
+    throw Object.assign(new Error('ERR_GUARANTEE_INPUT: los parámetros deben ser no negativos'), {
       code: 'ERR_GUARANTEE_INPUT',
     });
   }

@@ -149,9 +149,9 @@ function getConfigDetail(db, memberId, boxId) {
  */
 function getLevelDetail(db, level) {
   const levelNo = Number(level);
-  if (!Number.isInteger(levelNo) || levelNo < 1) fail(400, '层级不合法');
+  if (!Number.isInteger(levelNo) || levelNo < 1) fail(400, 'Nivel no válido.');
   const row = db.prepare('SELECT * FROM tower_level WHERE level_no=? ORDER BY id DESC LIMIT 1').get(levelNo);
-  if (!row) fail(404, '层级不存在');
+  if (!row) fail(404, 'El nivel no existe.');
   return row;
 }
 
@@ -179,7 +179,7 @@ function challenge(db, memberId, boxId, options = {}) {
     if (existing) {
       const summary = { action, box_id: Number(boxId) };
       if (existing.body_hash !== bodyHash(action, summary)) {
-        fail(409, 'request_id 已存在但请求内容不同');
+        fail(409, 'request_id ya existe con contenido distinto.');
       }
       return JSON.parse(existing.result_json || '{}');
     }
@@ -190,15 +190,15 @@ function challenge(db, memberId, boxId, options = {}) {
       const replay = findExisting(db, memberId, action, requestId);
       if (replay) {
         const summary = { action, box_id: Number(boxId) };
-        if (replay.body_hash !== bodyHash(action, summary)) fail(409, 'request_id 已存在但请求内容不同');
+        if (replay.body_hash !== bodyHash(action, summary)) fail(409, 'request_id ya existe con contenido distinto.');
         return JSON.parse(replay.result_json || '{}');
       }
     }
 
     const box = db.prepare('SELECT * FROM blind_box WHERE id=? AND status=1').get(boxId);
-    if (!box) fail(404, '盲盒不存在或已下架');
+    if (!box) fail(404, 'La caja misteriosa no existe o no está disponible.');
     const levels = getLevels(db, boxId);
-    if (!levels.length) fail(400, '该盲盒未配置爬塔层级');
+    if (!levels.length) fail(400, 'Esta caja no tiene niveles de torre configurados.');
 
     const maxLevel = getMaxLevel(db, boxId);
 
@@ -211,12 +211,12 @@ function challenge(db, memberId, boxId, options = {}) {
     const currentLevel = progress.current_level;
     // R16-03: 如果当前层不在配置中，拒绝而不是静默回退到最后一层。
     const levelConfig = levels.find(l => l.level_no === currentLevel);
-    if (!levelConfig) fail(400, `当前层 ${currentLevel} 不在配置层级中`);
+    if (!levelConfig) fail(400, `El nivel actual ${currentLevel} no está entre los niveles configurados`);
     const probUp = Number(levelConfig.prob_up ?? 0);
     const probSame = Number(levelConfig.prob_same ?? 0);
     const probDown = Number(levelConfig.prob_down ?? 0);
     const totalProb = probUp + probSame + probDown;
-    if (totalProb <= 0) fail(400, '该层概率未配置');
+    if (totalProb <= 0) fail(400, 'La probabilidad de este nivel no está configurada.');
 
     // 概率判定
     const roll = random.randomFloat() * totalProb;

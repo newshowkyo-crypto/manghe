@@ -83,17 +83,17 @@ function channelsForCountry(cc) {
 function channelDef(country, channel) {
   const list = CHANNELS_BY_COUNTRY[String(country || '').toUpperCase()] || [];
   const def = list.find((c) => c.channel === channel);
-  if (!def) { const e = new Error(`ERR_BAD_CHANNEL: ${country} 不支持通道 ${channel}`); e.code = 'ERR_BAD_CHANNEL'; e.businessCode = 422; throw e; }
+  if (!def) { const e = new Error(`ERR_BAD_CHANNEL: ${country} no admite el canal ${channel}`); e.code = 'ERR_BAD_CHANNEL'; e.businessCode = 422; throw e; }
   return def;
 }
 
 function checkLimit(country, channel, amountMinor) {
   const def = channelDef(country, channel);
   if (!Number.isInteger(amountMinor) || amountMinor < def.min) {
-    const e = new Error(`ERR_AMOUNT_MIN: 最低 ${def.min} minor unit`); e.code = 'ERR_AMOUNT_MIN'; e.businessCode = 422; throw e;
+    const e = new Error(`ERR_AMOUNT_MIN: mínimo ${def.min} en unidad menor`); e.code = 'ERR_AMOUNT_MIN'; e.businessCode = 422; throw e;
   }
   if (def.max && amountMinor > def.max) {
-    const e = new Error(`ERR_AMOUNT_MAX: ${channel} 上限 ${def.max} minor unit`); e.code = 'ERR_AMOUNT_MAX'; e.businessCode = 422; throw e;
+    const e = new Error(`ERR_AMOUNT_MAX: ${channel} tope ${def.max} en unidad menor`); e.code = 'ERR_AMOUNT_MAX'; e.businessCode = 422; throw e;
   }
   return def;
 }
@@ -103,10 +103,10 @@ function checkLimit(country, channel, amountMinor) {
 async function createDeposit(country, channel, amountMinor, payId) {
   const cc = String(country || '').toUpperCase();
   const provider = providerFor(cc);
-  if (!provider) { const e = new Error(`ERR_REGION_NOT_OPEN: ${country} 未开放`); e.code = 'ERR_REGION_NOT_OPEN'; e.businessCode = 422; throw e; }
+  if (!provider) { const e = new Error(`ERR_REGION_NOT_OPEN: ${country} no está habilitada`); e.code = 'ERR_REGION_NOT_OPEN'; e.businessCode = 422; throw e; }
   // L04（编排版）：MX 走任一真实 Provider 时禁 usdt（无真实链上收款，不得展示/受理）
   if (cc === 'MX' && resolvePsp('MX') !== 'mock' && channel === 'usdt') {
-    const e = new Error(`ERR_CHANNEL_UNAVAILABLE_REAL: MX 真实收款（${resolvePsp('MX')}）不提供 USDT 通道`);
+    const e = new Error(`ERR_CHANNEL_UNAVAILABLE_REAL: el cobro real de MX (${resolvePsp('MX')}) no ofrece canal USDT`);
     e.code = 'ERR_CHANNEL_UNAVAILABLE_REAL'; e.businessCode = 422; throw e;
   }
   const def = checkLimit(cc, channel, amountMinor);
@@ -118,7 +118,7 @@ async function createDeposit(country, channel, amountMinor, payId) {
 function parseCallback(country, raw) {
   const cc = String(country || '').toUpperCase();
   const provider = providerFor(cc);
-  if (!provider) { const e = new Error(`ERR_REGION_NOT_OPEN: ${country} 未开放`); e.code = 'ERR_REGION_NOT_OPEN'; e.businessCode = 422; throw e; }
+  if (!provider) { const e = new Error(`ERR_REGION_NOT_OPEN: ${country} no está habilitada`); e.code = 'ERR_REGION_NOT_OPEN'; e.businessCode = 422; throw e; }
   return provider.parseCallback(raw);
 }
 

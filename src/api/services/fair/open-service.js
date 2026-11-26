@@ -69,7 +69,7 @@ function hitItem(items, ticket) {
   }
   const ordered = [...ranges].sort((a, b) => a.from - b.from);
   const hit = ordered.find((r) => ticket >= r.from && ticket <= r.to);
-  if (!hit) throw codedError('ERR_RANGE_MISS', 'ERR_RANGE_MISS: ticket 未命中任何区间');
+  if (!hit) throw codedError('ERR_RANGE_MISS', 'ERR_RANGE_MISS: el ticket no cae en ningún intervalo');
   return items.find((it) => String(it.bg_id) === hit.itemId);
 }
 
@@ -114,14 +114,14 @@ function applyGuarantee(db, memberId, boxId, mxcfg, items, forcedTicket) {
  */
 function openBox(db, memberId, boxId, clientSeed, count, country) {
   if (!clientSeed || typeof clientSeed !== 'string' || clientSeed.length > 128) {
-    throw codedError('ERR_CLIENT_SEED', 'client_seed 必填（≤128 字符）');
+    throw codedError('ERR_CLIENT_SEED', 'client_seed es obligatorio (máx. 128 caracteres).');
   }
-  if (![1, 3, 5, 10].includes(count)) throw codedError('ERR_BAD_COUNT', 'count 仅支持 1/3/5/10');
+  if (![1, 3, 5, 10].includes(count)) throw codedError('ERR_BAD_COUNT', 'count solo admite 1/3/5/10.');
 
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(boxId);
-  if (!box) throw codedError('ERR_NO_BOX', '盒子不存在或已下架');
+  if (!box) throw codedError('ERR_NO_BOX', 'La caja misteriosa no existe o no está disponible.');
   const mx = mxBoxConfig(box);
-  if (!mx || !mx.price_cents) throw codedError('ERR_NOT_MX_BOX', '盒子未配置 MX fair 参数');
+  if (!mx || !mx.price_cents) throw codedError('ERR_NOT_MX_BOX', 'La caja no tiene parámetros MX fair configurados');
 
   // E09：国别定价（MX 原样零变化；CO/CL/PE 走 country_price/goods_price，EV 按本国币口径校验）
   const pricing = require('../../lib/pricing');
@@ -136,7 +136,7 @@ function openBox(db, memberId, boxId, clientSeed, count, country) {
 
   const tx = db.transaction(() => {
     // pool: balance —— 开盒扣款走 wallet 唯一入口（J15）
-    try { wallet.debit(db, memberId, spent, 'balance', 'fair_open'); } catch { throw codedError('ERR_INSUFFICIENT_BALANCE', '余额不足'); }
+    try { wallet.debit(db, memberId, spent, 'balance', 'fair_open'); } catch { throw codedError('ERR_INSUFFICIENT_BALANCE', 'Saldo insuficiente.'); }
 
     // 首抽先做保底判定（基于既有抽数），其余按 ticket
     const results = [];

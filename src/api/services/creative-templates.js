@@ -64,7 +64,7 @@ function generate(db, campaignKey, template, sizes) {
     const carousel = { frames: [copy.head, copy.sub, copy.cta].map((text, i) => ({ frame: i + 1, text })), demo: copy.demo };
     out.push({ name: `t3_carousel_${campaignKey}.json`, data: JSON.stringify(carousel) });
   } else {
-    const e = new Error('template 须为 t1|t2|t3|br_eliminated|br_survivor|br_pot'); e.businessCode = 422; throw e;
+    const e = new Error('template debe ser t1|t2|t3|br_eliminated|br_survivor|br_pot.'); e.businessCode = 422; throw e;
   }
   return out;
 }

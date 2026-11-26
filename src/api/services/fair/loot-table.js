@@ -12,11 +12,11 @@ function codedError(code, message) {
 
 function requireValidItems(items) {
   if (items.length === 0) {
-    throw codedError('ERR_EMPTY_ITEMS', 'ERR_EMPTY_ITEMS: loot table 不能为空');
+    throw codedError('ERR_EMPTY_ITEMS', 'ERR_EMPTY_ITEMS: la loot table no puede estar vacía');
   }
   for (const item of items) {
     if (!(item.weight > 0)) {
-      throw codedError('ERR_BAD_WEIGHT', `ERR_BAD_WEIGHT: item ${item.id} 的 weight 必须大于 0`);
+      throw codedError('ERR_BAD_WEIGHT', `ERR_BAD_WEIGHT: el weight del item ${item.id} debe ser mayor a 0`);
     }
   }
 }
@@ -83,7 +83,7 @@ function computeOdds(items) {
     sum += p;
   }
   if (Math.abs(sum - 1) > 1e-6) {
-    throw codedError('ERR_ODDS_SUM', `ERR_ODDS_SUM: 概率求和 ${sum} 偏离 1`);
+    throw codedError('ERR_ODDS_SUM', `ERR_ODDS_SUM: la suma de probabilidades ${sum} se desvía de 1`);
   }
   return odds;
 }
@@ -107,7 +107,7 @@ function buildRanges(items) {
     // 2026-11-10 复检疑点根修：极端权重比（如 1 : 1e8+1）会产生 from > to 的空区间，
     // 该物品静默 0 概率——weight > 0 却永不掉落属数据缺陷，直接抛错暴露。
     if (from > upper) {
-      throw codedError('ERR_RANGE_EMPTY', `ERR_RANGE_EMPTY: item ${items[i].id} 区间为空（权重比极端，1e8 ticket 空间无法容纳）`);
+      throw codedError('ERR_RANGE_EMPTY', `ERR_RANGE_EMPTY: el intervalo del item ${items[i].id} está vacío (peso demasiado extremo para el espacio de 1e8 tickets)`);
     }
     ranges.push({ itemId: items[i].id, from, to: upper });
     prevTo = upper;

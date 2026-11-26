@@ -16,12 +16,12 @@ function validateBoxEV(box) {
   const reasons = [];
   const price = Number(box && box.price);
   const items = Array.isArray(box && box.items) ? box.items : [];
-  if (!Number.isFinite(price) || price <= 0) reasons.push('ERR_RTP_INPUT: price 须为正数');
-  if (items.length === 0) reasons.push('ERR_EMPTY_ITEMS: loot table 不能为空');
+  if (!Number.isFinite(price) || price <= 0) reasons.push('ERR_RTP_INPUT: price debe ser un número positivo');
+  if (items.length === 0) reasons.push('ERR_EMPTY_ITEMS: la loot table no puede estar vacía');
 
   const sumBps = items.reduce((s, it) => s + (Number(it.odds_bps) || 0), 0);
   if (items.length > 0 && sumBps !== 10000) {
-    reasons.push(`ERR_ODDS_SUM: Σodds_bps=${sumBps}，必须恰为 10000`);
+    reasons.push(`ERR_ODDS_SUM: Σodds_bps=${sumBps} debe ser exactamente 10000`);
   }
 
   let ev = 0;
@@ -47,12 +47,12 @@ function validateRecycleEV(box) {
   const reasons = [];
   const price = Number(box && box.price);
   const items = Array.isArray(box && box.items) ? box.items : [];
-  if (!Number.isFinite(price) || price <= 0) reasons.push('ERR_RTP_INPUT: price 须为正数');
-  if (items.length === 0) reasons.push('ERR_EMPTY_ITEMS: loot table 不能为空');
+  if (!Number.isFinite(price) || price <= 0) reasons.push('ERR_RTP_INPUT: price debe ser un número positivo');
+  if (items.length === 0) reasons.push('ERR_EMPTY_ITEMS: la loot table no puede estar vacía');
   const recycle_ev = Math.floor(items.reduce((s, it) => s + (Number(it.odds_bps) || 0) * (Number(it.value_cents) || 0) * (Number(it.cashout_rate_bps) || 0), 0) / 1e8);
   const cap = Number.isFinite(price) && price > 0 ? Math.floor(price * 0.95) : 0;
   if (reasons.length === 0 && recycle_ev > cap) {
-    reasons.push(`ERR_RECYCLE_EV_OVER_CAP: 回购后期望 ${recycle_ev} > cap ${cap}（售价×95%）`);
+    reasons.push(`ERR_RECYCLE_EV_OVER_CAP: el valor esperado tras reciclaje ${recycle_ev} supera el tope ${cap} (precio×95%)`);
   }
   return { ok: reasons.length === 0, recycle_ev, cap, reasons };
 }

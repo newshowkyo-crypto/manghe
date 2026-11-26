@@ -9,7 +9,7 @@ const { ensureActiveSeed } = require('./open-service');
 
 function loadMxBox(db, boxId, country) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(boxId);
-  if (!box) { const e = new Error('盒子不存在'); e.businessCode = 404; throw e; }
+  if (!box) { const e = new Error('La caja misteriosa no existe.'); e.businessCode = 404; throw e; }
   let mx = null;
   try { mx = (JSON.parse(box.extra_config || '{}').mx) || null; } catch { mx = null; }
   if (!mx || !mx.price_cents) { const e = new Error('ERR_NOT_MX_BOX'); e.businessCode = 422; throw e; }
@@ -41,13 +41,13 @@ function loadMxBox(db, boxId, country) {
 }
 
 function createRoom(db, memberId, boxId, rounds, country) {
-  if (![1, 3, 4].includes(rounds)) { const e = new Error('rounds 仅支持 1/3/4'); e.businessCode = 422; throw e; }
+  if (![1, 3, 4].includes(rounds)) { const e = new Error('rounds solo admite 1/3/4.'); e.businessCode = 422; throw e; }
   const cc = String(country || 'MX').toUpperCase();
   const { mx } = loadMxBox(db, boxId, cc);
   const fee = mx.price_cents * rounds;
   // 同时最多 1 场进行中（waiting/running）
   const active = db.prepare("SELECT count(*) c FROM mx_battle_room r JOIN mx_battle_entry e ON e.room_id = r.room_id WHERE e.member_id = ? AND r.status IN ('waiting','running')").get(memberId).c;
-  if (active >= 1) { const e = new Error('ERR_BATTLE_ACTIVE: 已有进行中对战'); e.businessCode = 422; throw e; }
+  if (active >= 1) { const e = new Error('ERR_BATTLE_ACTIVE: ya tienes una batalla en curso'); e.businessCode = 422; throw e; }
   const seed = ensureActiveSeed(db);
   const roomId = 'B' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
   db.prepare(`INSERT INTO mx_battle_room (room_id, box_id, rounds, entry_fee_cents, server_seed_id, status, country, created_at)
@@ -58,7 +58,7 @@ function createRoom(db, memberId, boxId, rounds, country) {
 
 function joinRoom(db, memberId, roomId) {
   const room = db.prepare('SELECT * FROM mx_battle_room WHERE room_id = ?').get(roomId);
-  if (!room) { const e = new Error('房间不存在'); e.businessCode = 404; throw e; }
+  if (!room) { const e = new Error('La sala no existe.'); e.businessCode = 404; throw e; }
   if (room.status !== 'waiting') { const e = new Error('ERR_ROOM_NOT_JOINABLE'); e.businessCode = 422; throw e; }
   const dup = db.prepare('SELECT id FROM mx_battle_entry WHERE room_id = ? AND member_id = ?').get(roomId, memberId);
   if (dup) { const e = new Error('ERR_ALREADY_JOINED'); e.businessCode = 409; throw e; }

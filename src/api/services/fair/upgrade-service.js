@@ -8,7 +8,7 @@ const { ensureActiveSeed, loadMxItems } = require('./open-service');
 
 function getPrize(db, prizeId, memberId) {
   const p = db.prepare('SELECT * FROM prize_record WHERE id = ? AND member_id = ? AND status = 0').get(prizeId, memberId);
-  if (!p) { const e = new Error('物品不存在或已处理'); e.businessCode = 404; throw e; }
+  if (!p) { const e = new Error('El artículo no existe o ya fue procesado.'); e.businessCode = 404; throw e; }
   const bg = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE id = ?').get(p.goods_id);
   let mx = null;
   try { mx = bg && bg.mx_meta ? JSON.parse(bg.mx_meta) : null; } catch { mx = null; }

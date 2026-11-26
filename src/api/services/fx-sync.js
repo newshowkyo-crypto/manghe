@@ -74,7 +74,7 @@ function loadCidrTable() {
       for (const r of Array.isArray(raw) ? raw : []) {
         if (r && r.cidr && r.country) table.push({ cidr: String(r.cidr), country: String(r.country).toUpperCase() });
       }
-    } catch (e) { console.error('[geoip] GEOIP_CIDR_FILE 读取失败:', e.message); }
+    } catch (e) { console.error('[geoip] error al leer GEOIP_CIDR_FILE:', e.message); }
   }
   CIDR_CACHE = { file: f, table };
   return table;

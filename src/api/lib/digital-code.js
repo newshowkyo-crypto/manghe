@@ -6,9 +6,9 @@ const ALLOWED = { available: ['issued'], issued: ['claimed'], claimed: [] };
 
 function transition(db, codeId, action, extra = {}) {
   const code = db.prepare('SELECT * FROM digital_code WHERE id = ?').get(codeId);
-  if (!code) { const e = new Error('码不存在'); e.businessCode = 404; throw e; }
+  if (!code) { const e = new Error('El código no existe.'); e.businessCode = 404; throw e; }
   if (!ALLOWED[code.status].includes(action)) {
-    const e = new Error(`ERR_BAD_CODE_TRANSITION: ${code.status} → ${action} 不允许`);
+    const e = new Error(`ERR_BAD_CODE_TRANSITION: ${code.status} → ${action} no permitida`);
     e.code = 'ERR_BAD_CODE_TRANSITION';
     e.businessCode = 422;
     throw e;
@@ -34,8 +34,8 @@ function issue(db, goodsId, memberId, prizeId) {
   const claimed = db.prepare(sql).run(prizeId, goodsId);
   if (!claimed.changes) {
     const msg = prodRealOnly
-      ? 'ERR_CODE_POOL_EMPTY: 真实码库存耗尽，请联系客服补码（生产仅发真实供应商码）'
-      : 'ERR_CODE_POOL_EMPTY: 发码池耗尽，请联系客服补码';
+      ? 'ERR_CODE_POOL_EMPTY: inventario de códigos reales agotado; contacta al soporte para reabastecer (en producción solo se envían códigos de proveedores reales)'
+      : 'ERR_CODE_POOL_EMPTY: la poza de códigos se agotó; contacta al soporte para reabastecer';
     const e = new Error(msg);
     e.code = 'ERR_CODE_POOL_EMPTY';
     e.businessCode = 503;

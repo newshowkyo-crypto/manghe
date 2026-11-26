@@ -78,11 +78,11 @@ function cancel(db, orderNo, memberId, reason) {
 function ship(db, orderNo, memberId, trackingNo) {
   return db.transaction(() => {
     const order = findOwnedOrder(db, orderNo, memberId);
-    if (!order) reject(404, '订单不存在');
-    if (order.status !== 1) reject(400, '仅已付款订单可发货');
+    if (!order) reject(404, 'El pedido no existe.');
+    if (order.status !== 1) reject(400, 'Solo pedidos pagados pueden enviarse.');
     const tracking = trackingNo ? String(trackingNo).trim().slice(0, 100) : null;
     const updated = db.prepare(`UPDATE goods_order SET status=2, tracking_no=? WHERE id=? AND status=1`).run(tracking, order.id);
-    if (!updated.changes) reject(409, '订单状态已变化，请刷新后重试');
+    if (!updated.changes) reject(409, 'El estado del pedido cambió. Actualiza e intenta de nuevo.');
     logEvent(db, order, 'ship', 1, 2, { tracking_no: tracking });
     return { order_no: order.order_no, status: 2, tracking_no: tracking };
   }).immediate();
@@ -92,10 +92,10 @@ function ship(db, orderNo, memberId, trackingNo) {
 function confirmReceipt(db, orderNo, memberId) {
   return db.transaction(() => {
     const order = findOwnedOrder(db, orderNo, memberId);
-    if (!order) reject(404, '订单不存在');
-    if (order.status !== 2) reject(400, '仅已发货订单可确认收货');
+    if (!order) reject(404, 'El pedido no existe.');
+    if (order.status !== 2) reject(400, 'Solo pedidos enviados pueden confirmarse como recibidos.');
     const updated = db.prepare(`UPDATE goods_order SET status=3 WHERE id=? AND status=2`).run(order.id);
-    if (!updated.changes) reject(409, '订单状态已变化，请刷新后重试');
+    if (!updated.changes) reject(409, 'El estado del pedido cambió. Actualiza e intenta de nuevo.');
     logEvent(db, order, 'receipt', 2, 3, {});
     return { order_no: order.order_no, status: 3 };
   }).immediate();
@@ -105,17 +105,17 @@ function confirmReceipt(db, orderNo, memberId) {
 function applyAftersale(db, orderNo, memberId, type, reason, images) {
   return db.transaction(() => {
     const order = findOwnedOrder(db, orderNo, memberId);
-    if (!order) reject(404, '订单不存在');
-    if (![1, 2, 3].includes(order.status)) reject(400, '当前订单状态不能申请售后');
+    if (!order) reject(404, 'El pedido no existe.');
+    if (![1, 2, 3].includes(order.status)) reject(400, 'El estado del pedido no permite posventa.');
     const reasonText = String(reason || '').trim();
-    if (!reasonText) reject(400, '请填写售后原因');
-    if (reasonText.length > 500) reject(400, '售后原因过长');
+    if (!reasonText) reject(400, 'Escribe el motivo de la posventa.');
+    if (reasonText.length > 500) reject(400, 'El motivo es demasiado largo.');
     const typeText = String(type || 'refund').trim();
-    if (!['refund', 'return', 'exchange'].includes(typeText)) reject(400, '售后类型不合法');
+    if (!['refund', 'return', 'exchange'].includes(typeText)) reject(400, 'Tipo de posventa no válido.');
     const payment = orderPayment(db, order.id);
-    if (!payment) reject(409, '历史订单缺少金额契约，不能自动退款');
+    if (!payment) reject(409, 'Pedido histórico sin contrato de monto; no se puede reembolsar automáticamente.');
     const existing = db.prepare('SELECT id FROM goods_order_aftersale WHERE order_id=? AND status=0').get(order.id);
-    if (existing) reject(409, '该订单已有进行中的售后');
+    if (existing) reject(409, 'Este pedido ya tiene una posventa en curso.');
     const imageText = images !== undefined && images !== null ? String(images).slice(0, 2000) : null;
     const id = Number(db.prepare(`INSERT INTO goods_order_aftersale(order_id,order_no,member_id,type,reason,status,images)
       VALUES(?,?,?,?,?,0,?)`).run(order.id, order.order_no, memberId, typeText, reasonText, imageText).lastInsertRowid);
@@ -141,13 +141,13 @@ function handleRefundCallback(db, payload, signature, secret) {
 
 function listAftersale(db, memberId, page, limit) {
   const safePage = Number(page || 1), safeLimit = Number(limit || 20);
-  if (!Number.isSafeInteger(safePage) || safePage < 1 || !Number.isSafeInteger(safeLimit) || safeLimit < 1 || safeLimit > 100) reject(400, '分页不合法');
+  if (!Number.isSafeInteger(safePage) || safePage < 1 || !Number.isSafeInteger(safeLimit) || safeLimit < 1 || safeLimit > 100) reject(400, 'Paginación no válida.');
   return db.prepare('SELECT * FROM goods_order_aftersale WHERE member_id=? ORDER BY id DESC LIMIT ? OFFSET ?')
     .all(memberId, safeLimit, (safePage - 1) * safeLimit);
 }
 function listRefunds(db, memberId, page, limit) {
   const safePage = Number(page || 1), safeLimit = Number(limit || 20);
-  if (!Number.isSafeInteger(safePage) || safePage < 1 || !Number.isSafeInteger(safeLimit) || safeLimit < 1 || safeLimit > 100) reject(400, '分页不合法');
+  if (!Number.isSafeInteger(safePage) || safePage < 1 || !Number.isSafeInteger(safeLimit) || safeLimit < 1 || safeLimit > 100) reject(400, 'Paginación no válida.');
   return db.prepare('SELECT * FROM goods_order_refund WHERE member_id=? ORDER BY id DESC LIMIT ? OFFSET ?')
     .all(memberId, safeLimit, (safePage - 1) * safeLimit);
 }

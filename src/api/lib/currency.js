@@ -15,7 +15,7 @@ function isSupported(code) {
 
 function def(code) {
   const c = CURRENCIES[String(code || '').toUpperCase()];
-  if (!c) { const e = new Error('ERR_CURRENCY: 不支持的币种 ' + code); e.code = 'ERR_CURRENCY'; e.businessCode = 422; throw e; }
+  if (!c) { const e = new Error('ERR_CURRENCY: moneda no admitida ' + code); e.code = 'ERR_CURRENCY'; e.businessCode = 422; throw e; }
   return c;
 }
 
@@ -23,7 +23,7 @@ function def(code) {
 function toMinor(code, major) {
   const d = def(code);
   const n = Number(major);
-  if (!Number.isFinite(n) || n < 0) { const e = new Error('ERR_AMOUNT: 金额非法'); e.code = 'ERR_AMOUNT'; e.businessCode = 422; throw e; }
+  if (!Number.isFinite(n) || n < 0) { const e = new Error('ERR_AMOUNT: monto no válido'); e.code = 'ERR_AMOUNT'; e.businessCode = 422; throw e; }
   return d.minor === 0 ? Math.floor(n) : Math.floor(n * 100);
 }
 
@@ -31,7 +31,7 @@ function toMinor(code, major) {
 function toMajor(code, minor) {
   const d = def(code);
   const n = Number(minor);
-  if (!Number.isInteger(n) || n < 0) { const e = new Error('ERR_AMOUNT: minor 须为非负整数'); e.code = 'ERR_AMOUNT'; e.businessCode = 422; throw e; }
+  if (!Number.isInteger(n) || n < 0) { const e = new Error('ERR_AMOUNT: minor debe ser un entero no negativo'); e.code = 'ERR_AMOUNT'; e.businessCode = 422; throw e; }
   return d.minor === 0 ? n : n / 100;
 }
 
@@ -39,7 +39,7 @@ function toMajor(code, minor) {
 function formatMinor(code, minor) {
   const d = def(code);
   const n = Number(minor);
-  if (!Number.isInteger(n) || n < 0) { const e = new Error('ERR_AMOUNT: minor 须为非负整数'); e.code = 'ERR_AMOUNT'; e.businessCode = 422; throw e; }
+  if (!Number.isInteger(n) || n < 0) { const e = new Error('ERR_AMOUNT: minor debe ser un entero no negativo'); e.code = 'ERR_AMOUNT'; e.businessCode = 422; throw e; }
   const thou = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   return d.minor === 0 ? `${d.symbol}${thou(n)}` : `${d.symbol}${thou(Math.floor(n / 100))}.${String(n % 100).padStart(2, '0')}`;
 }

@@ -20,18 +20,18 @@ function upgradeChance(stakeUsd, targetUsd, mult = HOUSE_FACTOR, cap = CHANCE_CA
 
 function runUpgrade(input) {
   if (!(input.stakeUsd > 0)) {
-    throw codedError('ERR_BAD_STAKE', `ERR_BAD_STAKE: stakeUsd ${input.stakeUsd} 必须大于 0`);
+    throw codedError('ERR_BAD_STAKE', `ERR_BAD_STAKE: stakeUsd ${input.stakeUsd} debe ser mayor a 0`);
   }
   if (!(input.targetUsd > 0)) {
-    throw codedError('ERR_BAD_TARGET', `ERR_BAD_TARGET: targetUsd ${input.targetUsd} 必须大于 0`);
+    throw codedError('ERR_BAD_TARGET', `ERR_BAD_TARGET: targetUsd ${input.targetUsd} debe ser mayor a 0`);
   }
   if (input.targetUsd < input.stakeUsd * TARGET_FLOOR_FACTOR) {
-    throw codedError('ERR_TARGET_TOO_LOW', `ERR_TARGET_TOO_LOW: targetUsd ${input.targetUsd} 必须 >= stakeUsd * ${TARGET_FLOOR_FACTOR}`);
+    throw codedError('ERR_TARGET_TOO_LOW', `ERR_TARGET_TOO_LOW: targetUsd ${input.targetUsd} debe ser >= stakeUsd * ${TARGET_FLOOR_FACTOR}`);
   }
   const mult = input.mult ?? HOUSE_FACTOR;
   const cap = input.cap ?? CHANCE_CAP;
   if (!(mult > 0) || !(cap > 0) || cap > 1 || mult > 1) {
-    throw codedError('ERR_BAD_UPGRADE_PARAMS', `ERR_BAD_UPGRADE_PARAMS: mult/cap 须在 (0,1]，got mult=${mult} cap=${cap}`);
+    throw codedError('ERR_BAD_UPGRADE_PARAMS', `ERR_BAD_UPGRADE_PARAMS: mult/cap deben estar en (0,1]; recibido mult=${mult} cap=${cap}`);
   }
   const chance = upgradeChance(input.stakeUsd, input.targetUsd, mult, cap);
   const winBound = Math.floor(chance * TICKET_SPACE_MAX);

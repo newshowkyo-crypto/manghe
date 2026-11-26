@@ -59,7 +59,7 @@ function getBoxStatus(db, boxId) {
 
 function ensureBoxStatus(db, boxId) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id=?').get(boxId);
-  if (!box) fail(404, '盲盒不存在');
+  if (!box) fail(404, 'La caja misteriosa no existe.');
   let status = getBoxStatus(db, boxId);
   if (!status) {
     const totalCount = Number(box.total_box_count ?? 0);
@@ -134,14 +134,14 @@ function acquireXiang(db, memberId, boxId, xiangNumber) {
   return db.transaction(() => {
     const { box, status } = ensureBoxStatus(db, boxId);
     const xiang = Number(xiangNumber);
-    if (!Number.isInteger(xiang) || xiang < 1) fail(400, '箱号不合法');
-    if (status.total_count > 0 && xiang > status.total_count) fail(400, '箱号超出范围');
+    if (!Number.isInteger(xiang) || xiang < 1) fail(400, 'Número de caja no válido.');
+    if (status.total_count > 0 && xiang > status.total_count) fail(400, 'Número de caja fuera de rango.');
 
     // 检查箱号是否已被持有
     const existing = db.prepare('SELECT * FROM lord_holding WHERE box_id=? AND xiang_number=?').get(boxId, xiang);
     if (existing) {
       if (existing.member_id === memberId) return { box_id: Number(boxId), xiang_number: xiang, already_held: true };
-      fail(409, '该箱号已被其他会员持有');
+      fail(409, 'La caja ya pertenece a otro usuario.');
     }
 
     // 领取箱号

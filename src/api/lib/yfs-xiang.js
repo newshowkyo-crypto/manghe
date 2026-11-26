@@ -38,7 +38,7 @@ function ensureSchema(db) {
 // 箱号数量来自 box 的 xiang_count（缺省 10）。箱号从 1 开始编号。
 function ensureXiang(db, boxId, count) {
   const box = db.prepare('SELECT id FROM blind_box WHERE id=?').get(boxId);
-  if (!box) fail(404, '盲盒不存在');
+  if (!box) fail(404, 'La caja misteriosa no existe.');
   const columns = new Set(db.prepare('PRAGMA table_info(blind_box)').all().map((c) => c.name));
   const wanted = columns.has('xiang_count') ? Number(db.prepare('SELECT xiang_count FROM blind_box WHERE id=?').get(boxId).xiang_count) : 10;
   const total = Number.isSafeInteger(wanted) && wanted > 0 && wanted <= 1000 ? wanted : 10;
@@ -58,7 +58,7 @@ function listXiang(db, boxId) {
 
 function getDetail(db, boxId, currentXiang, xiangNumber) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id=?').get(boxId);
-  if (!box) fail(404, '盲盒不存在');
+  if (!box) fail(404, 'La caja misteriosa no existe.');
   const goods = db.prepare('SELECT * FROM blind_box_goods WHERE box_id=? AND status=1').all(boxId);
   const xiangList = listXiang(db, boxId);
   const current = Number(currentXiang);
@@ -78,11 +78,11 @@ function lock(db, memberId, boxId, xiangNumber) {
   return db.transaction(() => {
     ensureXiang(db, boxId);
     const row = db.prepare('SELECT * FROM blind_box_xiang WHERE blind_box_id=? AND xiang_number=?').get(boxId, xiangNumber);
-    if (!row) fail(404, '箱号不存在');
-    if (row.status === 1 && row.locked_by !== memberId) fail(409, '箱号已被他人锁定');
+    if (!row) fail(404, 'El número de caja no existe.');
+    if (row.status === 1 && row.locked_by !== memberId) fail(409, 'La caja ya está reservada por otro usuario.');
     if (row.status === 1 && row.locked_by === memberId) return { xiang_number: xiangNumber, status: 1, locked: true, repeated: true };
     const changed = db.prepare("UPDATE blind_box_xiang SET status=1,locked_by=?,locked_at=datetime('now') WHERE blind_box_id=? AND xiang_number=? AND status=0").run(memberId, boxId, xiangNumber);
-    if (changed.changes !== 1) fail(409, '箱号状态已变化');
+    if (changed.changes !== 1) fail(409, 'El estado de la caja cambió.');
     db.prepare('INSERT INTO blind_box_xiang_event(blind_box_id,xiang_number,member_id,event_type,from_status,to_status) VALUES(?,?,?,?,?,?)')
       .run(boxId, xiangNumber, memberId, 'lock', 0, 1);
     return { xiang_number: xiangNumber, status: 1, locked: true };
@@ -92,11 +92,11 @@ function lock(db, memberId, boxId, xiangNumber) {
 function unlock(db, memberId, boxId, xiangNumber) {
   return db.transaction(() => {
     const row = db.prepare('SELECT * FROM blind_box_xiang WHERE blind_box_id=? AND xiang_number=?').get(boxId, xiangNumber);
-    if (!row) fail(404, '箱号不存在');
+    if (!row) fail(404, 'El número de caja no existe.');
     if (row.status !== 1) return { xiang_number: xiangNumber, status: row.status, unlocked: false, repeated: true };
-    if (row.locked_by !== memberId) fail(403, '只能解锁自己锁定的箱号');
+    if (row.locked_by !== memberId) fail(403, 'Solo puedes liberar la caja que tú reservaste.');
     const changed = db.prepare("UPDATE blind_box_xiang SET status=0,locked_by=NULL,locked_at=NULL WHERE blind_box_id=? AND xiang_number=? AND status=1 AND locked_by=?").run(boxId, xiangNumber, memberId);
-    if (changed.changes !== 1) fail(409, '箱号状态已变化');
+    if (changed.changes !== 1) fail(409, 'El estado de la caja cambió.');
     db.prepare('INSERT INTO blind_box_xiang_event(blind_box_id,xiang_number,member_id,event_type,from_status,to_status) VALUES(?,?,?,?,?,?)')
       .run(boxId, xiangNumber, memberId, 'unlock', 1, 0);
     return { xiang_number: xiangNumber, status: 0, unlocked: true };
@@ -106,11 +106,11 @@ function unlock(db, memberId, boxId, xiangNumber) {
 function joinQueue(db, memberId, boxId, xiangNumber) {
   return db.transaction(() => {
     const row = db.prepare('SELECT * FROM blind_box_xiang WHERE blind_box_id=? AND xiang_number=?').get(boxId, xiangNumber);
-    if (!row) fail(404, '箱号不存在');
+    if (!row) fail(404, 'El número de caja no existe.');
     if (row.queue_member_id === memberId) return { xiang_number: xiangNumber, queued: true, repeated: true };
-    if (row.queue_member_id) fail(409, '箱号已有排队会员');
+    if (row.queue_member_id) fail(409, 'La caja ya tiene un usuario en la fila.');
     const changed = db.prepare("UPDATE blind_box_xiang SET queue_member_id=?,queue_at=datetime('now') WHERE blind_box_id=? AND xiang_number=? AND queue_member_id IS NULL").run(memberId, boxId, xiangNumber);
-    if (changed.changes !== 1) fail(409, '箱号排队状态已变化');
+    if (changed.changes !== 1) fail(409, 'El estado de la fila de la caja cambió.');
     db.prepare('INSERT INTO blind_box_xiang_event(blind_box_id,xiang_number,member_id,event_type,from_status,to_status) VALUES(?,?,?,?,?,?)')
       .run(boxId, xiangNumber, memberId, 'join_queue', row.status, row.status);
     return { xiang_number: xiangNumber, queued: true };
@@ -120,10 +120,10 @@ function joinQueue(db, memberId, boxId, xiangNumber) {
 function cancelQueue(db, memberId, boxId, xiangNumber) {
   return db.transaction(() => {
     const row = db.prepare('SELECT * FROM blind_box_xiang WHERE blind_box_id=? AND xiang_number=?').get(boxId, xiangNumber);
-    if (!row) fail(404, '箱号不存在');
+    if (!row) fail(404, 'El número de caja no existe.');
     if (row.queue_member_id !== memberId) return { xiang_number: xiangNumber, cancelled: false, repeated: true };
     const changed = db.prepare('UPDATE blind_box_xiang SET queue_member_id=NULL,queue_at=NULL WHERE blind_box_id=? AND xiang_number=? AND queue_member_id=?').run(boxId, xiangNumber, memberId);
-    if (changed.changes !== 1) fail(409, '箱号排队状态已变化');
+    if (changed.changes !== 1) fail(409, 'El estado de la fila de la caja cambió.');
     db.prepare('INSERT INTO blind_box_xiang_event(blind_box_id,xiang_number,member_id,event_type,from_status,to_status) VALUES(?,?,?,?,?,?)')
       .run(boxId, xiangNumber, memberId, 'cancel_queue', row.status, row.status);
     return { xiang_number: xiangNumber, cancelled: true };
@@ -132,7 +132,7 @@ function cancelQueue(db, memberId, boxId, xiangNumber) {
 
 function queueStatus(db, boxId, xiangNumber) {
   const row = db.prepare('SELECT * FROM blind_box_xiang WHERE blind_box_id=? AND xiang_number=?').get(boxId, xiangNumber);
-  if (!row) fail(404, '箱号不存在');
+  if (!row) fail(404, 'El número de caja no existe.');
   return {
     xiang_number: xiangNumber,
     status: row.status,

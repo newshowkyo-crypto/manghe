@@ -21,7 +21,7 @@ function headers() {
  *  payload 由调用方（3pl/index.js）传 { address: {name,phone,street,city,state,postcode,country}, parcel: {weight_kg, description} } */
 async function createLabel(carrier, payload = {}) {
   if (!ready()) {
-    const e = new Error('ERR_3PL_NOT_READY: TPL_MODE=skydropx 但 SKYDROPX_API_KEY 未配置（skydropx.com 面板生成）');
+    const e = new Error('ERR_3PL_NOT_READY: TPL_MODE=skydropx pero SKYDROPX_API_KEY no está configurada (se genera en el panel de skydropx.com)');
     e.code = 'ERR_3PL_NOT_READY';
     e.businessCode = 503;
     throw e;
@@ -39,7 +39,7 @@ async function createLabel(carrier, payload = {}) {
   const j = await resp.json().catch(() => null);
   const labelNo = j && (j.tracking_number || (j.data && (j.data.tracking_number || j.data.trackingNumber)) || j.trackingNumber);
   if (!labelNo) {
-    throw Object.assign(new Error('ERR_3PL_SHAPE: Skydropx 响应无 tracking_number（沙箱核对字段名，api-docs: pro.skydropx.com/es-MX/api-docs）'), { code: 'ERR_3PL_SHAPE', businessCode: 503 });
+    throw Object.assign(new Error('ERR_3PL_SHAPE: la respuesta de Skydropx no trae tracking_number (verifica el nombre del campo en sandbox; api-docs: pro.skydropx.com/es-MX/api-docs)'), { code: 'ERR_3PL_SHAPE', businessCode: 503 });
   }
   // 面单 PDF 由运营在 Skydropx 面板/label_url 打印；本地存 label_url 供后续发货页引用（j.label_url || j.data.label_url）
   return String(labelNo);

@@ -7,7 +7,7 @@ async function handler(ctx) {
   const cfg = engine.getConfig(db, 'first_deposit_bonus');
   if (!cfg || !cfg.enabled) return { ok: false, reason: 'disabled' };
   const log = db.prepare("SELECT amount FROM campaign_reward_log WHERE config_key = 'first_deposit_bonus' AND member_id = ?").get(memberId);
-  return { ok: true, already: !!log, granted: log ? log.amount : 0, note: 'grant 在充值回调事务后触发（J14）' };
+  return { ok: true, already: !!log, granted: log ? log.amount : 0, note: 'grant se dispara tras la transacción del callback de recarga (J14)' };
 }
 
 module.exports = { key: 'first_deposit_bonus', handler, joinable: false };

@@ -28,7 +28,7 @@ function readCurrentRun() {
 function checkHardlink(dbPath) {
   const stat = fs.statSync(dbPath);
   if (stat.nlink > 1) {
-    throw new Error(`拒绝：DB 有 ${stat.nlink} 个硬链接，可能是别名/旧 runtime`);
+    throw new Error(`Rechazo: la base tiene ${stat.nlink} enlaces duros; podría ser un alias u otro runtime`);
   }
 }
 
@@ -36,17 +36,17 @@ function checkMainDb(dbPath) {
   const mainDb = path.join(root, 'database/v6max.db').toLowerCase();
   const resolved = path.resolve(dbPath).toLowerCase();
   if (resolved === mainDb) {
-    throw new Error('拒绝：目标是主库 database/v6max.db');
+    throw new Error('Rechazo: el destino es la base principal database/v6max.db');
   }
   // 检查 inode 是否与主库相同
   try {
     const mainStat = fs.statSync(mainDb);
     const dbStat = fs.statSync(dbPath);
     if (mainStat.ino === dbStat.ino) {
-      throw new Error('拒绝：目标 DB 与主库同 inode');
+      throw new Error('Rechazo: la base destino y la principal comparten inode');
     }
   } catch (e) {
-    if (e.message.includes('拒绝')) throw e;
+    if (e.message.includes('Rechazo')) throw e;
   }
 }
 
@@ -54,20 +54,20 @@ function checkEvidenceDir(dbPath) {
   const evidenceRoot = path.join(root, 'docs/evidence').toLowerCase();
   const resolved = path.resolve(dbPath).toLowerCase();
   if (!resolved.startsWith(evidenceRoot)) {
-    throw new Error(`拒绝：目标不在 docs/evidence 下: ${dbPath}`);
+    throw new Error(`Rechazo: el destino no está bajo docs/evidence: ${dbPath}`);
   }
   // 必须是 runtime.db
   if (path.basename(dbPath) !== 'runtime.db') {
-    throw new Error(`拒绝：目标文件名不是 runtime.db: ${dbPath}`);
+    throw new Error(`Rechazo: el nombre del destino no es runtime.db: ${dbPath}`);
   }
   // 检查 bootstrap.json
   const bootstrapPath = path.join(path.dirname(dbPath), 'bootstrap.json');
   if (!fs.existsSync(bootstrapPath)) {
-    throw new Error(`拒绝：缺少 bootstrap.json: ${bootstrapPath}`);
+    throw new Error(`Rechazo: falta bootstrap.json: ${bootstrapPath}`);
   }
   const boot = JSON.parse(fs.readFileSync(bootstrapPath, 'utf8'));
   if (!boot.consistent_backup) {
-    throw new Error('拒绝：bootstrap.json 未标记 consistent_backup');
+    throw new Error('Rechazo: bootstrap.json no marca consistent_backup');
   }
   return boot;
 }
@@ -75,10 +75,10 @@ function checkEvidenceDir(dbPath) {
 function checkProfile(currentRun) {
   if (!currentRun) return null;
   if (currentRun.status !== 'PREPARED' && currentRun.status !== 'RUNNING') {
-    throw new Error(`拒绝：CURRENT_RUN status 不是 PREPARED/RUNNING: ${currentRun.status}`);
+    throw new Error(`Rechazo: CURRENT_RUN status no es PREPARED/RUNNING: ${currentRun.status}`);
   }
   if (currentRun.status === 'FRESH_RUN_REQUIRED') {
-    throw new Error('拒绝：CURRENT_RUN 要求新副本 (FRESH_RUN_REQUIRED)');
+    throw new Error('Rechazo: CURRENT_RUN exige una copia nueva (FRESH_RUN_REQUIRED)');
   }
   return currentRun;
 }
@@ -91,10 +91,10 @@ function resolveFixtureContext() {
   if (!runId || !dbPath) {
     const current = readCurrentRun();
     if (!current) {
-      throw new Error('缺少 R15_RUN_ID/R15_DB_PATH 环境变量且无 CURRENT_RUN.json');
+      throw new Error('Faltan las variables R15_RUN_ID/R15_DB_PATH y no hay CURRENT_RUN.json');
     }
     if (current.status === 'FRESH_RUN_REQUIRED') {
-      throw new Error('CURRENT_RUN 标记 FRESH_RUN_REQUIRED，需先 prepare_run.py');
+      throw new Error('CURRENT_RUN marca FRESH_RUN_REQUIRED; ejecuta primero prepare_run.py');
     }
     return {
       runId: current.run_id,

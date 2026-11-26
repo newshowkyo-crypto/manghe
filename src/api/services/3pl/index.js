@@ -21,7 +21,7 @@ function assertUsable(name) {
   const m = mode();
   if (m !== 'mock') {
     if (!REAL_PROVIDERS[m].ready()) {
-      const e = new Error(`ERR_3PL_NOT_READY: TPL_MODE=${m} 但凭证未配置（${m === 'skydropx' ? 'SKYDROPX_API_KEY' : 'ESTAFETA_KEY'}）`);
+      const e = new Error(`ERR_3PL_NOT_READY: TPL_MODE=${m} sin credenciales configuradas (${m === 'skydropx' ? 'SKYDROPX_API_KEY' : 'ESTAFETA_KEY'})`);
       e.code = 'ERR_3PL_NOT_READY';
       e.businessCode = 503;
       throw e;
@@ -29,7 +29,7 @@ function assertUsable(name) {
     return;
   }
   if (isProd() && !mockAllowedInProd()) {
-    const e = new Error(`ERR_MOCK_IN_PROD: ${name} 在生产环境不可用（模拟面单/假轨迹）；配置 TPL_MODE=skydropx（推荐，一个 key 全承运商）或 estafeta，或 ALLOW_MOCK_IN_PROD=1（仅预发）`);
+    const e = new Error(`ERR_MOCK_IN_PROD: ${name} no está disponible en producción (guías y rastreo simulados); configura TPL_MODE=skydropx (recomendado, una sola key para todos los transportistas) o estafeta, o ALLOW_MOCK_IN_PROD=1 (solo preproducción)`);
     e.code = 'ERR_MOCK_IN_PROD';
     e.businessCode = 503;
     throw e;

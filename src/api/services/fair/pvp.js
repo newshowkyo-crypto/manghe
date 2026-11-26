@@ -28,7 +28,7 @@ function loadBox(db, boxId, country) {
 function createRoom(db, memberId, boxId, country) {
   const active = db.prepare(`SELECT count(*) c FROM mx_battle_room r JOIN mx_battle_entry e ON e.room_id = r.room_id
     WHERE e.member_id = ? AND r.status IN ('waiting','running') AND r.room_id LIKE 'PVP-%'`).get(memberId).c;
-  if (active >= 1) { const e = new Error('ERR_BATTLE_ACTIVE: 已有进行中 PVP'); e.businessCode = 422; throw e; }
+  if (active >= 1) { const e = new Error('ERR_BATTLE_ACTIVE: ya tienes un PVP en curso'); e.businessCode = 422; throw e; }
   const cc = String(country || 'MX').toUpperCase();
   const { table } = loadBox(db, boxId, cc);
   void table;

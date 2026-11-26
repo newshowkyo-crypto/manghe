@@ -31,7 +31,7 @@ function newReference() {
 async function createDeposit(payId, channel, amountMinor, country, callbackUrl, extra = {}) {
   const cfg = config();
   if (!cfg.realReady) {
-    const e = new Error('ERR_PSP_NOT_READY: GENERIC_PSP_BASE_URL/API_KEY/SECRET 未配齐');
+    const e = new Error('ERR_PSP_NOT_READY: faltan GENERIC_PSP_BASE_URL/API_KEY/SECRET');
     e.code = 'ERR_PSP_NOT_READY';
     e.businessCode = 503;
     throw e;
@@ -51,7 +51,7 @@ async function createDeposit(payId, channel, amountMinor, country, callbackUrl, 
   const paymentId = j && (j.payment_id || j.paymentId || j.id);
   const redirect = j && (j.redirect_url || j.redirectUrl || j.checkout_url);
   if (!paymentId || !redirect) {
-    throw Object.assign(new Error(`ERR_PSP_SHAPE: ${cfg.label} 响应缺 payment_id/redirect_url（按通道方文档核对字段名）`), { code: 'ERR_PSP_SHAPE', businessCode: 503 });
+    throw Object.assign(new Error(`ERR_PSP_SHAPE: la respuesta de ${cfg.label} no trae payment_id/redirect_url (verifica el nombre del campo con la documentación)`), { code: 'ERR_PSP_SHAPE', businessCode: 503 });
   }
   return { provider: 'generic', provider_label: cfg.label, mock: false, payment_id: String(paymentId), redirect_url: redirect, reference: newReference(), method: channel, expires_in: 1800 };
 }

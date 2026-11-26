@@ -12,7 +12,7 @@ function baseUrl() {
 }
 
 function notReady() {
-  const e = new Error('ERR_3PL_NOT_READY: TPL_MODE=estafeta 但 ESTAFETA_KEY 未配置');
+  const e = new Error('ERR_3PL_NOT_READY: TPL_MODE=estafeta pero ESTAFETA_KEY no está configurada');
   e.code = 'ERR_3PL_NOT_READY';
   e.businessCode = 503;
   return e;
@@ -31,7 +31,7 @@ async function createLabel(carrier, payload = {}) {
   const j = await resp.json().catch(() => null);
   const labelNo = j && (j.labelNumber || j.label_no || j.trackingNumber);
   if (!labelNo) {
-    throw Object.assign(new Error('ERR_3PL_SHAPE: Estafeta 响应无面单号字段（沙箱联调核对响应形状）'), { code: 'ERR_3PL_SHAPE', businessCode: 503 });
+    throw Object.assign(new Error('ERR_3PL_SHAPE: la respuesta de Estafeta no trae el campo de número de guía (verifica la forma en sandbox)'), { code: 'ERR_3PL_SHAPE', businessCode: 503 });
   }
   return String(labelNo);
 }

@@ -100,7 +100,7 @@ function join(db, key, memberId, deviceFp, opts = {}) {
 function grant(db, key, memberId, amount, opts = {}) {
   const c = getConfig(db, key);
   if (!c) return { ok: false, reason: 'no_config' };
-  if (opts.pool && opts.pool !== 'balance') return { ok: false, reason: 'FORBIDDEN_POOL: 只允许 balance（红线 A1）' };
+  if (opts.pool && opts.pool !== 'balance') return { ok: false, reason: 'FORBIDDEN_POOL: solo se permite balance (línea roja A1)' };
   if (!isEnabled(db, key)) return { ok: false, reason: 'disabled_or_budget' };
   // E10：国别金额覆盖（config.amounts_by_country={CO:6000,...}；无配置=现值全国家通用）
   let grantAmount = amount;

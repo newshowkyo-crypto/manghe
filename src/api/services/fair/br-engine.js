@@ -32,12 +32,12 @@ function loadBrBox(db, boxId, country) {
 
 /** 建房（enrolling；报名费=盒价）。D02：扣款+建房+占号同事务（任一步失败整体回滚，杜绝钱扣号未占） */
 function createRoom(db, memberId, boxId, n, country) {
-  if (![8, 16, 32, 64].includes(n)) { const e = new Error('N 仅支持 8/16/32/64'); e.businessCode = 422; throw e; }
+  if (![8, 16, 32, 64].includes(n)) { const e = new Error('N solo admite 8/16/32/64.'); e.businessCode = 422; throw e; }
   const cc = String(country || 'MX').toUpperCase();
   const { mx } = loadBrBox(db, boxId, cc);
   const active = db.prepare(`SELECT count(*) c FROM mx_br_room r JOIN mx_br_entry e ON e.room_id = r.room_id
     WHERE e.member_id = ? AND r.status IN ('enrolling','running')`).get(memberId).c;
-  if (active >= 2) { const e = new Error('ERR_BR_LIMIT: 同时最多 2 场'); e.businessCode = 422; throw e; }
+  if (active >= 2) { const e = new Error('ERR_BR_LIMIT: máximo 2 partidas simultáneas'); e.businessCode = 422; throw e; }
   let lastResult = null;
   const tx = db.transaction(() => {
     const seed = ensureActiveSeed(db);

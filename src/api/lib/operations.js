@@ -90,7 +90,7 @@ function getVipLevels(db) {
 
 function getMemberVip(db, memberId) {
   const member = db.prepare('SELECT id, level_id, star_level, balance, integral, commission_income FROM member WHERE id = ?').get(memberId);
-  if (!member) fail(404, '用户不存在');
+  if (!member) fail(404, 'El usuario no existe.');
   const levels = getVipLevels(db);
   const currentLevel = levels.find(l => l.id === member.level_id) || null;
   const nextLevel = levels.find(l => l.min_consume > (currentLevel?.min_consume || 0)) || null;
@@ -140,7 +140,7 @@ function grantInviteReward(db, inviterId, inviteeId, sourceType, sourceId) {
 
 // ==================== 通知偏好/事件去重/outbox ====================
 function setNotificationPreference(db, memberId, eventType, channel, enabled) {
-  if (!eventType || typeof eventType !== 'string') fail(400, '事件类型不能为空');
+  if (!eventType || typeof eventType !== 'string') fail(400, 'El tipo de evento es obligatorio.');
   const ch = channel || 'inapp';
   const en = enabled ? 1 : 0;
   db.prepare(`INSERT INTO notification_preference (member_id, event_type, channel, enabled)
@@ -156,7 +156,7 @@ function getNotificationPreferences(db, memberId) {
 
 // 创建 outbox 事件（幂等：event_key 唯一）
 function createOutboxEvent(db, eventType, memberId, payload, channel = 'inapp') {
-  if (!eventType || !memberId) fail(400, '事件类型和会员不能为空');
+  if (!eventType || !memberId) fail(400, 'El tipo de evento y el usuario son obligatorios.');
   const eventKey = `${eventType}:${memberId}:${Date.now()}:${require('./random').randomToken(8)}`;
   const payloadStr = JSON.stringify(payload);
   // 检查是否已有相同 payload 的未发送事件（去重）

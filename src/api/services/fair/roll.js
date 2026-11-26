@@ -152,14 +152,14 @@ function verifyRoll(input, expectedTicket) {
 
 function resolveItem(ticket, ranges) {
   if (!Number.isInteger(ticket) || ticket < 1 || ticket > TICKET_MAX) {
-    throw codedError('ERR_TICKET_RANGE', `ERR_TICKET_RANGE: ticket ${ticket} 越界，须为 1..${TICKET_MAX} 内的整数`);
+    throw codedError('ERR_TICKET_RANGE', `ERR_TICKET_RANGE: el ticket ${ticket} está fuera de rango; debe ser un entero en 1..${TICKET_MAX}`);
   }
   const ordered = [...ranges].sort((a, b) => a.from - b.from);
   for (let i = 1; i < ordered.length; i++) {
     if (ordered[i].from <= ordered[i - 1].to) {
       throw codedError(
         'ERR_RANGE_OVERLAP',
-        `ERR_RANGE_OVERLAP: [${ordered[i - 1].from}, ${ordered[i - 1].to}] 与 [${ordered[i].from}, ${ordered[i].to}] 重叠`,
+        `ERR_RANGE_OVERLAP: [${ordered[i - 1].from}, ${ordered[i - 1].to}] se solapa con [${ordered[i].from}, ${ordered[i].to}]`,
       );
     }
   }
@@ -168,7 +168,7 @@ function resolveItem(ticket, ranges) {
       return range.itemId;
     }
   }
-  throw codedError('ERR_RANGE_MISS', `ERR_RANGE_MISS: ticket ${ticket} 未命中任何区间`);
+  throw codedError('ERR_RANGE_MISS', `ERR_RANGE_MISS: el ticket ${ticket} no cae en ningún intervalo`);
 }
 
 // J05 verify 用：与 computeTicket 同源（同一 HMAC-SHA256）的完整 64 hex 摘要导出。

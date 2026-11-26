@@ -18,31 +18,31 @@ function create(db,user,body){
  // The cached client proves timed gifts, not the original server's winner allocation.
  // This policy is explicit opt-in and stored per room; do not silently guess a production rule.
  const policy=process.env.WELFARE_SETTLEMENT_POLICY;
- if(policy!=='local_uniform_per_gift_v1')fail(501,'尚未配置已确认的福利房分配规则');
+ if(policy!=='local_uniform_per_gift_v1')fail(501,'Las reglas de reparto de la sala de beneficios no están configuradas.');
  const name=body.room_name ?? body.name,description=body.activity_intro ?? body.description ?? '';
  const password=body.room_password ?? body.password ?? '';
  const items=body.goods_list ?? body.prize_ids;
  const prizes=Array.isArray(items)?items.map(p=>typeof p==='object' && p!==null?p.id:p):[];
- if(typeof name!=='string' || !name.trim() || name.length>100 || typeof description!=='string' || description.length>1000)fail(400,'房间名称或说明不合法');
- if(typeof password!=='string' || (password && !/^.{4,6}$/u.test(password)))fail(400,'房间密码须为4至6位');
- if(!prizes.length || prizes.length>10 || prizes.some(p=>!positive(p)) || new Set(prizes).size!==prizes.length)fail(400,'须选择1至10个不同的本人仓库奖品');
+ if(typeof name!=='string' || !name.trim() || name.length>100 || typeof description!=='string' || description.length>1000)fail(400,'Nombre o descripción de sala no válidos.');
+ if(typeof password!=='string' || (password && !/^.{4,6}$/u.test(password)))fail(400,'La contraseña de la sala debe tener de 4 a 6 caracteres.');
+ if(!prizes.length || prizes.length>10 || prizes.some(p=>!positive(p)) || new Set(prizes).size!==prizes.length)fail(400,'Selecciona de 1 a 10 premios distintos de tu bodega.');
  // An explicit timezone is required; never interpret a locale-dependent date silently.
  const raw=body.draw_at ?? body.lottery_condition;
- if(typeof raw!=='string' || !/(Z|[+-]\d{2}:\d{2})$/.test(raw) || !Number.isFinite(Date.parse(raw)))fail(400,'开奖时间须包含时区');
+ if(typeof raw!=='string' || !/(Z|[+-]\d{2}:\d{2})$/.test(raw) || !Number.isFinite(Date.parse(raw)))fail(400,'La hora del sorteo debe incluir zona horaria.');
  const drawAt=new Date(raw).toISOString();
- if(Date.parse(drawAt)<=Date.now() || Date.parse(drawAt)>Date.now()+366*86400000)fail(400,'开奖时间须在未来一年内');
+ if(Date.parse(drawAt)<=Date.now() || Date.parse(drawAt)>Date.now()+366*86400000)fail(400,'La hora del sorteo debe estar dentro del próximo año.');
  const params={name:name.trim(),description,password,prizes:[...prizes].sort((a,b)=>a-b),draw_at:drawAt,settlement_policy:policy};
  const hash=bodyHash('welfare_create',params);
  const requestId=body.request_id===undefined?'legacy:'+hash:body.request_id;
- if(typeof requestId!=='string' || !requestId.trim() || requestId.length>128)fail(400,'request_id 不合法');
+ if(typeof requestId!=='string' || !requestId.trim() || requestId.length>128)fail(400,'request_id no válido.');
  return db.transaction(()=>{
   const existing=findExisting(db,user,'welfare_create',requestId);
-  if(existing){if(existing.body_hash!==hash)fail(409,'request_id 已存在但内容不同');return JSON.parse(existing.result_json);}
-  for(const id of prizes){const p=db.prepare('SELECT status,in_safe_box FROM prize_record WHERE id=? AND member_id=?').get(id,user);if(!p || p.status!==0 || p.in_safe_box)fail(400,'奖品不存在、不属于本人或当前不可赠送');}
+  if(existing){if(existing.body_hash!==hash)fail(409,'request_id ya existe con contenido distinto.');return JSON.parse(existing.result_json);}
+  for(const id of prizes){const p=db.prepare('SELECT status,in_safe_box FROM prize_record WHERE id=? AND member_id=?').get(id,user);if(!p || p.status!==0 || p.in_safe_box)fail(400,'El premio no existe, no es tuyo o no puede regalarse ahora.');}
   const roomId=Number(db.prepare(`INSERT INTO welfare_room(created_by,name,password,type,status,description,draw_at,settlement_policy) VALUES(?,?,?,2,1,?,?,?)`).run(user,params.name,password?bcrypt.hashSync(password,10):'',description,drawAt,policy).lastInsertRowid);
   for(const prize of prizes){
    const locked=db.prepare("UPDATE prize_record SET status=5,updated_at=datetime('now') WHERE id=? AND member_id=? AND status=0 AND in_safe_box=0").run(prize,user);
-   if(locked.changes!==1)fail(409,'奖品状态已变化');
+   if(locked.changes!==1)fail(409,'El estado del premio cambió.');
    db.prepare('INSERT INTO welfare_room_gift(room_id,prize_id,owner_id) VALUES(?,?,?)').run(roomId,prize,user);
   }
   const result={id:roomId,room_id:roomId,draw_at:drawAt,prize_ids:prizes,settlement_policy:policy};
@@ -50,16 +50,16 @@ function create(db,user,body){
  }).immediate();
 }
 function join(db,user,body){return db.transaction(()=>{
- const id=Number(body.room_id);if(!positive(id))fail(400,'房间ID不合法');
+ const id=Number(body.room_id);if(!positive(id))fail(400,'ID de sala no válido.');
  const room=db.prepare('SELECT * FROM welfare_room WHERE id=?').get(id);
- if(!room)fail(404,'房间不存在');
- if(room.status!==1 || !room.draw_at || Date.parse(room.draw_at)<=Date.now())fail(400,'房间未开放或报名已结束');
- if(room.created_by===user)fail(400,'发起人不能领取自己的福利');
+ if(!room)fail(404,'La sala no existe.');
+ if(room.status!==1 || !room.draw_at || Date.parse(room.draw_at)<=Date.now())fail(400,'La sala no está abierta o la inscripción terminó.');
+ if(room.created_by===user)fail(400,'El organizador no puede reclamar su propio beneficio.');
  const existing=db.prepare('SELECT joined_at FROM welfare_room_participant WHERE room_id=? AND member_id=?').get(id,user);
  if(existing)return {room_id:id,joined:true,joined_at:existing.joined_at};
  const password=body.room_password ?? body.password ?? '';
- if(room.password && (typeof password!=='string' || !(room.password.startsWith('$2')?bcrypt.compareSync(password,room.password):room.password===password)))fail(400,'房间密码错误');
- const member=db.prepare('SELECT status FROM member WHERE id=?').get(user);if(!member || member.status!==1)fail(403,'会员不可参与');
+ if(room.password && (typeof password!=='string' || !(room.password.startsWith('$2')?bcrypt.compareSync(password,room.password):room.password===password)))fail(400,'Contraseña de sala incorrecta.');
+ const member=db.prepare('SELECT status FROM member WHERE id=?').get(user);if(!member || member.status!==1)fail(403,'El usuario no puede participar.');
  db.prepare('INSERT INTO welfare_room_participant(room_id,member_id) VALUES(?,?)').run(id,user);
  const row=db.prepare('SELECT joined_at FROM welfare_room_participant WHERE room_id=? AND member_id=?').get(id,user);
  return {room_id:id,joined:true,joined_at:row.joined_at};
@@ -81,7 +81,7 @@ function settle(db,id){return db.transaction(()=>{
 }).immediate();}
 function detail(db,id){
  settle(db,id);
- const room=db.prepare('SELECT * FROM welfare_room WHERE id=?').get(id);if(!room)fail(404,'房间不存在');
+ const room=db.prepare('SELECT * FROM welfare_room WHERE id=?').get(id);if(!room)fail(404,'La sala no existe.');
  const {password,...safe}=room;
  const players=db.prepare('SELECT m.id,m.nickname,m.avatar,p.joined_at FROM welfare_room_participant p JOIN member m ON m.id=p.member_id WHERE p.room_id=? ORDER BY p.joined_at,m.id').all(id);
  const gifts=db.prepare(`SELECT p.id,p.goods_name,p.goods_image,p.goods_level,p.prize_value,g.winner_id,m.nickname AS winner_nickname,g.settled_at

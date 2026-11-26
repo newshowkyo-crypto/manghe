@@ -57,7 +57,7 @@ function getBattle(db, boxId) {
 
 function ensureBattle(db, boxId) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id=?').get(boxId);
-  if (!box) fail(404, '盲盒不存在');
+  if (!box) fail(404, 'La caja misteriosa no existe.');
   let battle = getBattle(db, boxId);
   if (!battle) {
     db.prepare('INSERT INTO ring_battle(box_id,current_lord_pk) VALUES(?,0)').run(boxId);
@@ -109,9 +109,9 @@ function getDetail(db, boxId, type = 0) {
  */
 function getLtOdds(db, boxId, xiangNumber) {
   const box = db.prepare('SELECT * FROM blind_box WHERE id=?').get(boxId);
-  if (!box) fail(404, '盲盒不存在');
+  if (!box) fail(404, 'La caja misteriosa no existe.');
   const xiang = Number(xiangNumber);
-  if (!Number.isInteger(xiang) || xiang < 1) fail(400, '箱号不合法');
+  if (!Number.isInteger(xiang) || xiang < 1) fail(400, 'Número de caja no válido.');
   const goods = db.prepare('SELECT * FROM blind_box_goods WHERE box_id=? AND status=1 ORDER BY rate DESC').all(boxId);
   return {
     box_id: Number(boxId),
@@ -165,15 +165,15 @@ function challenge(db, memberId, boxId, challengerPk) {
   return db.transaction(() => {
     const { box, battle } = ensureBattle(db, boxId);
     const pk = Number(challengerPk);
-    if (!Number.isInteger(pk) || pk < 0) fail(400, 'PK值不合法');
-    if (battle.status !== 'open') fail(400, '擂台已关闭');
+    if (!Number.isInteger(pk) || pk < 0) fail(400, 'PK no válido.');
+    if (battle.status !== 'open') fail(400, 'El torneo está cerrado.');
 
     const member = db.prepare('SELECT id, nickname, avatar FROM member WHERE id=?').get(memberId);
-    if (!member) fail(404, '会员不存在');
+    if (!member) fail(404, 'El usuario no existe.');
 
     // 不能挑战自己
     if (battle.current_lord_member_id === memberId) {
-      fail(400, '不能挑战自己');
+      fail(400, 'No puedes retarte a ti mismo.');
     }
 
     let result;

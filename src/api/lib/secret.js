@@ -14,7 +14,7 @@
 function resolveJwtSecret(explicit) {
   const value = explicit || process.env.JWT_SECRET;
   if (typeof value !== 'string' || value.trim() === '') {
-    throw new Error('[FATAL] JWT_SECRET 环境变量未配置，服务拒绝启动');
+    throw new Error('[FATAL] JWT_SECRET no está definida; el servicio no arranca');
   }
   const trimmed = value.trim();
   // 拒绝明显未改写的占位符，防止部署时照抄模板上线
@@ -26,10 +26,10 @@ function resolveJwtSecret(explicit) {
     'changeme',
   ];
   if (weak.includes(trimmed)) {
-    throw new Error('[FATAL] JWT_SECRET 仍是模板占位符，请在 .env 中配置真实密钥');
+    throw new Error('[FATAL] JWT_SECRET sigue siendo el marcador de plantilla; configura una clave real en .env');
   }
   if (trimmed.length < 16) {
-    throw new Error('[FATAL] JWT_SECRET 长度不足 16 位，过短的密钥易被暴力破解');
+    throw new Error('[FATAL] JWT_SECRET tiene menos de 16 caracteres; una clave corta es fácil de romper por fuerza bruta');
   }
   return trimmed;
 }

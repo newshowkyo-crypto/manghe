@@ -7,13 +7,13 @@ function round4(v) {
 
 function computeRtp(items, priceUsd) {
   if (typeof priceUsd !== 'number' || Number.isNaN(priceUsd) || priceUsd <= 0) {
-    throw Object.assign(new Error('ERR_RTP_INPUT: price 须为正数'), {
+    throw Object.assign(new Error('ERR_RTP_INPUT: price debe ser un número positivo'), {
       code: 'ERR_RTP_INPUT',
     });
   }
   const totalWeight = items.reduce((sum, i) => sum + i.weight, 0);
   if (totalWeight <= 0) {
-    throw Object.assign(new Error('ERR_RTP_INPUT: weights 总和须为正'), {
+    throw Object.assign(new Error('ERR_RTP_INPUT: la suma de weights debe ser positiva'), {
       code: 'ERR_RTP_INPUT',
     });
   }

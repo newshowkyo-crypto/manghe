@@ -12,7 +12,7 @@ function mode() {
 function payout(db, cashoutRow) {
   if (mode() === 'real') return real.payout(db, cashoutRow);
   if (isProd() && !mockAllowedInProd()) {
-    const e = new Error('ERR_MOCK_IN_PROD: payout 在生产环境不可用（模拟打款）；配置 PAYOUT_MODE=real 的真实 Provider 或 ALLOW_MOCK_IN_PROD=1（仅预发）');
+    const e = new Error('ERR_MOCK_IN_PROD: payout no está disponible en producción (pagos simulados); configura un Provider real con PAYOUT_MODE=real o ALLOW_MOCK_IN_PROD=1 (solo preproducción)');
     e.code = 'ERR_MOCK_IN_PROD';
     e.businessCode = 503;
     throw e;

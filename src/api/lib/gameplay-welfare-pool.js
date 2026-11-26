@@ -89,7 +89,7 @@ function getList(db, page = 1, limit = 200) {
       joined_count: joined,
       max_count: max,
       remain_quota: Math.max(0, max - joined),
-      condition: p.threshold > 0 ? `当日消费满${p.threshold}` : null,
+      condition: p.threshold > 0 ? `Consumo diario alcanza ${p.threshold}` : null,
     };
   });
 }
@@ -99,7 +99,7 @@ function getList(db, page = 1, limit = 200) {
  */
 function getDetail(db, poolId, memberId = null) {
   const pool = getPool(db, poolId);
-  if (!pool) fail(404, '福利池不存在');
+  if (!pool) fail(404, 'La poza de beneficios no existe.');
   const joined = getJoinedCount(db, poolId);
   const max = getMaxCount(db, poolId);
   const goods = pool.box_id
@@ -118,7 +118,7 @@ function getDetail(db, poolId, memberId = null) {
     joined_count: joined,
     max_count: max,
     remain_quota: Math.max(0, max - joined),
-    condition: pool.threshold > 0 ? `当日消费满${pool.threshold}` : null,
+    condition: pool.threshold > 0 ? `Consumo diario alcanza ${pool.threshold}` : null,
     participation_available: participationAvailable,
     today_consumption: memberId ? getTodayConsumption(db, memberId) : 0,
     goods,
@@ -136,35 +136,35 @@ function getDetail(db, poolId, memberId = null) {
 function join(db, memberId, poolId, num = 1) {
   return db.transaction(() => {
     const pool = getPool(db, poolId);
-    if (!pool) fail(404, '福利池不存在');
-    if (Number(pool.status) !== 1) fail(400, '福利池未开放');
+    if (!pool) fail(404, 'La poza de beneficios no existe.');
+    if (Number(pool.status) !== 1) fail(400, 'La poza de beneficios no está abierta.');
 
     // R15-P0-03: 严格 num 校验——拒绝负/零/小数/字符串/超额
     const rawNum = num;
-    if (rawNum === undefined || rawNum === null || rawNum === '') fail(400, '参与数量不能为空');
-    if (typeof rawNum === 'string' && !/^\d+$/.test(rawNum.trim())) fail(400, '参与数量必须是正整数');
+    if (rawNum === undefined || rawNum === null || rawNum === '') fail(400, 'La cantidad es obligatoria.');
+    if (typeof rawNum === 'string' && !/^\d+$/.test(rawNum.trim())) fail(400, 'La cantidad debe ser un entero positivo.');
     const parsed = Number(rawNum);
-    if (!Number.isSafeInteger(parsed) || parsed < 1) fail(400, '参与数量必须是正整数');
+    if (!Number.isSafeInteger(parsed) || parsed < 1) fail(400, 'La cantidad debe ser un entero positivo.');
     const count = parsed;
     // 单会员单池最多 1 次（每会员每池 1 次）
     const existingCheck = db.prepare('SELECT * FROM welfare_pool_participant WHERE pool_id=? AND member_id=?').get(poolId, memberId);
-    if (existingCheck) fail(409, '已参与过该福利池');
+    if (existingCheck) fail(409, 'Ya participaste en esta poza de beneficios.');
     // 单笔上限：不超过剩余名额
     const joinedNow = getJoinedCount(db, poolId);
     const maxNow = getMaxCount(db, poolId);
-    if (count > maxNow - joinedNow) fail(400, `名额不足（剩余${maxNow - joinedNow}）`);
-    if (count > 100) fail(400, '单笔参与数量不能超过100');
+    if (count > maxNow - joinedNow) fail(400, `Cupos insuficientes (restan ${maxNow - joinedNow})`);
+    if (count > 100) fail(400, 'La cantidad por participación no puede superar 100.');
 
     // 资格检查：真实消费账本
     const consumption = getTodayConsumption(db, memberId);
     if (consumption < Number(pool.threshold)) {
-      fail(403, `当日消费未达门槛（需满${pool.threshold}，当前${consumption}）`);
+      fail(403, `Consumo diario por debajo del umbral (se requiere ${pool.threshold}, actual ${consumption})`);
     }
 
     // 名额检查
     const joined = getJoinedCount(db, poolId);
     const max = getMaxCount(db, poolId);
-    if (joined + count > max) fail(400, `名额不足（剩余${max - joined}）`);
+    if (joined + count > max) fail(400, `Cupos insuficientes (restan ${max - joined})`);
 
     // R16-04: 先检查候选与库存。无可用候选时原子拒绝，不创建参与记录、不占名额、不改 current_val。
     // 候选 = box_id 关联的 status=1 且 (stock=-1 或 stock>0) 的 goods。
@@ -173,12 +173,12 @@ function join(db, memberId, poolId, num = 1) {
       candidateGoods = db.prepare('SELECT * FROM blind_box_goods WHERE box_id=? AND status=1 AND (stock=-1 OR stock>0)').all(pool.box_id);
     }
     if (!candidateGoods.length) {
-      fail(400, '福利池暂无可发放奖品，参与被拒绝');
+      fail(400, 'La poza de beneficios no tiene premios; participación rechazada.');
     }
     // 有限库存候选总数必须 >= count，否则原子拒绝。
     const finiteStockTotal = candidateGoods.reduce((s, g) => s + (g.stock === -1 ? Infinity : Number(g.stock)), 0);
     if (finiteStockTotal !== Infinity && finiteStockTotal < count) {
-      fail(400, `福利池库存不足（候选库存${finiteStockTotal}，需求${count}）`);
+      fail(400, `Inventario insuficiente en la poza (candidatos ${finiteStockTotal}, requeridos ${count})`);
     }
 
     // 创建参与记录

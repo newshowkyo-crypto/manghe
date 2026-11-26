@@ -34,10 +34,10 @@ function pickByTotals(totals, mode) {
 
 function simulateBattle(cfg) {
   if (cfg.players.length < 2 || cfg.players.length > 4) {
-    throw codedError('ERR_PLAYERS_COUNT', `ERR_PLAYERS_COUNT: 人数 ${cfg.players.length} 须为 2..4`);
+    throw codedError('ERR_PLAYERS_COUNT', `ERR_PLAYERS_COUNT: número de jugadores ${cfg.players.length} debe ser 2..4`);
   }
   if (!(cfg.rounds >= 1 && cfg.rounds <= 50)) {
-    throw codedError('ERR_ROUNDS_RANGE', `ERR_ROUNDS_RANGE: rounds ${cfg.rounds} 须为 1..50`);
+    throw codedError('ERR_ROUNDS_RANGE', `ERR_ROUNDS_RANGE: rounds ${cfg.rounds} debe ser 1..50`);
   }
   const ranges = buildRanges(cfg.table.items);
   const itemsById = {};
@@ -74,7 +74,7 @@ function jackpotWinner(serverSeed, totals) {
     sum += totals[key];
   }
   if (sum <= 0) {
-    throw codedError('ERR_JACKPOT_EMPTY', 'ERR_JACKPOT_EMPTY: totals 之和必须大于 0');
+    throw codedError('ERR_JACKPOT_EMPTY', 'ERR_JACKPOT_EMPTY: la suma de totals debe ser mayor a 0');
   }
   const jt = computeTicket({ serverSeed, clientSeed: 'jackpot', nonce: 1 });
   const r = jt / 100000000;

@@ -26,17 +26,17 @@ const CALLBACK_ALLOWED_IPS = (process.env.CALLBACK_ALLOWED_IPS || '127.0.0.1,::1
   .split(',').map(s => s.trim()).filter(Boolean);
 
 if (!DEFAULT_CALLBACK_SECRET) {
-  console.warn('[callback-handler] CALLBACK_SECRET 环境变量未设置，回调端点将拒绝所有请求');
+  console.warn('[callback-handler] CALLBACK_SECRET no está definida; los endpoints de callback rechazarán todas las solicitudes');
 }
 
 function fail(code, msg) { throw Object.assign(new Error(msg), { businessCode: code }); }
 
 // H3: 校验密钥存在
 function requireSecret(secret) {
-  if (!secret) fail(500, '回调密钥未配置（CALLBACK_SECRET 环境变量）');
+  if (!secret) fail(500, 'Clave de callback sin configurar (variable CALLBACK_SECRET)');
   const value = String(secret);
   if (value.length < 16 || CALLBACK_WEAK_SECRETS.includes(value.toLowerCase())) {
-    fail(500, '回调密钥过短或为弱值，请在 CALLBACK_SECRET 配置强密钥');
+    fail(500, 'La clave de callback es corta o débil; configura una fuerte en CALLBACK_SECRET');
   }
   return value;
 }
@@ -51,7 +51,7 @@ function assertAllowedClient(req) {
   // 归一化 IPv6 映射地址：::ffff:127.0.0.1 → 127.0.0.1
   const ip = String(raw).replace(/^::ffff:/i, '').replace(/^\[|\]$/g, '');
   if (!CALLBACK_ALLOWED_IPS.includes(ip)) {
-    fail(403, '来源地址不在回调白名单内');
+    fail(403, 'El origen no está en la lista blanca de callbacks.');
   }
   return ip;
 }
@@ -257,36 +257,36 @@ function handlePaymentCallback(db, payload, signature, secret = DEFAULT_CALLBACK
   const eventId = String(payload.event_id || '').trim();
   
   if (!paymentNo || !Number.isSafeInteger(amountMinor) || amountMinor <= 0 || !status || !eventId) {
-    fail(400, '回调参数不合法');
+    fail(400, 'Parámetros de callback no válidos.');
   }
   
   // H3: 校验密钥存在
   const effectiveSecret = requireSecret(secret);
   
   if (!signature || !verifySignature(payload, signature, effectiveSecret)) {
-    fail(401, '签名验证失败');
+    fail(401, 'Error de verificación de firma.');
   }
   
   const hash = idem.bodyHash('payment_callback', { event_id: eventId, payment_no: paymentNo, amount_minor: amountMinor, status });
   
   return db.transaction(() => {
     const payment = db.prepare('SELECT * FROM payment_log WHERE payment_no=?').get(paymentNo);
-    if (!payment) fail(404, '支付单不存在');
+    if (!payment) fail(404, 'El pago no existe.');
     
     // H2: 金额匹配校验——回调金额必须与支付单金额一致
     if (amountMinor !== payment.amount_cents) {
-      fail(400, `回调金额不匹配: 期望 ${payment.amount_cents}, 实际 ${amountMinor}`);
+      fail(400, `Monto del callback no coincide: esperado ${payment.amount_cents}, recibido ${amountMinor}`);
     }
     
     // M7: 币种校验——回调币种必须与支付单币种一致
     const paymentCurrency = String(payment.currency || 'CNY').trim().toUpperCase();
     if (currency && currency !== paymentCurrency) {
-      fail(400, `回调币种不匹配: 期望 ${paymentCurrency}, 实际 ${currency}`);
+      fail(400, `Moneda del callback no coincide: esperado ${paymentCurrency}, recibido ${currency}`);
     }
     
     const old = idem.findExisting(db, payment.member_id, 'payment_callback', eventId);
     if (old) {
-      if (old.body_hash !== hash) fail(409, '回调事件已存在但内容不同');
+      if (old.body_hash !== hash) fail(409, 'El evento de callback ya existe con contenido distinto.');
       return JSON.parse(old.result_json);
     }
     

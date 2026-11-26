@@ -12,7 +12,7 @@ function mockAllowedInProd() {
 /** 生产环境调用模拟实现 → 抛 ERR_MOCK_IN_PROD（503）；非生产静默放行 */
 function assertRealOrNonProd(name) {
   if (isProd() && !mockAllowedInProd()) {
-    const e = new Error(`ERR_MOCK_IN_PROD: ${name} 在生产环境不可用（模拟通道），请配置真实 Provider 或 ALLOW_MOCK_IN_PROD=1（仅预发）`);
+    const e = new Error(`ERR_MOCK_IN_PROD: ${name} no está disponible en producción (canal simulado); configura un Provider real o ALLOW_MOCK_IN_PROD=1 (solo preproducción)`);
     e.code = 'ERR_MOCK_IN_PROD';
     e.businessCode = 503;
     throw e;
