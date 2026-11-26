@@ -31,18 +31,18 @@ router.post('/login', loginLimiter, (req, res) => {
   const { username, password } = req.body;
 
   if (!username || !password) {
-    return res.json({ code: 400, msg: '用户名和密码不能为空' });
+    return res.json({ code: 400, msg: 'Usuario y contraseña son obligatorios.' });
   }
 
   const db = getDB();
   const admin = db.prepare('SELECT * FROM admin WHERE username = ?').get(username);
 
   if (!admin || admin.status !== 1) {
-    return res.json({ code: 400, msg: '管理员不存在或已禁用' });
+    return res.json({ code: 400, msg: 'El administrador no existe o está desactivado.' });
   }
 
   if (!bcrypt.compareSync(password, admin.password)) {
-    return res.json({ code: 400, msg: '密码错误' });
+    return res.json({ code: 400, msg: 'Contraseña incorrecta.' });
   }
 
   // 更新登录时间
@@ -76,7 +76,7 @@ router.post('/login', loginLimiter, (req, res) => {
 
   const safeAdmin = filterSensitiveFields(admin);
 
-  res.json({ code: 200, msg: '登录成功', data: { token, admin: safeAdmin } });
+  res.json({ code: 200, msg: 'Inicio de sesión exitoso.', data: { token, admin: safeAdmin } });
 });
 
 // 后台统计（需要管理员鉴权）
@@ -127,12 +127,12 @@ router.get('/statistics/overall', adminAuth, resourcePermission('statistics_over
       code: 0,
       data: {
         stats: [
-          { label: '今日订单', value: orderCount },
-          { label: '今日出赏', value: '¥' + (prizeAmount / 100).toFixed(2) },
-          { label: '今日利润', value: '¥' + ((totalAmount - prizeAmount) / 100).toFixed(2) },
-          { label: '累计订单', value: allOrders },
-          { label: '累计出赏', value: '¥' + (allPrize / 100).toFixed(2) },
-          { label: '累计利润', value: '¥' + ((allAmount - allPrize) / 100).toFixed(2) },
+          { label: 'Pedidos de hoy', value: orderCount },
+          { label: 'Premios de hoy', value: '¥' + (prizeAmount / 100).toFixed(2) },
+          { label: 'Ganancia de hoy', value: '¥' + ((totalAmount - prizeAmount) / 100).toFixed(2) },
+          { label: 'Pedidos acumulados', value: allOrders },
+          { label: 'Premios acumulados', value: '¥' + (allPrize / 100).toFixed(2) },
+          { label: 'Ganancia acumulada', value: '¥' + ((allAmount - allPrize) / 100).toFixed(2) },
         ],
         list: [],
       },
@@ -161,10 +161,10 @@ router.get('/statistics/user_game_summary', adminAuth, resourcePermission('stati
       code: 0,
       data: {
         stats: [
-          { label: '总用户', value: userCount },
-          { label: '总充值', value: '¥' + (totalRecharge / 100).toFixed(2) },
-          { label: '总抽奖', value: '¥' + (totalDraw / 100).toFixed(2) },
-          { label: '总中奖', value: '¥' + (totalPrize / 100).toFixed(2) },
+          { label: 'Total de usuarios', value: userCount },
+          { label: 'Total recargado', value: '¥' + (totalRecharge / 100).toFixed(2) },
+          { label: 'Total de tiradas', value: '¥' + (totalDraw / 100).toFixed(2) },
+          { label: 'Total premiado', value: '¥' + (totalPrize / 100).toFixed(2) },
         ],
         list,
       },
@@ -189,9 +189,9 @@ router.get('/member_tag/dashboard', adminAuth, resourcePermission('member_tag','
       code: 0,
       data: {
         stats: [
-          { label: '总标签数', value: tagCount },
-          { label: '已标记用户', value: markedCount },
-          { label: '今日新增', value: 0 },
+          { label: 'Total de etiquetas', value: tagCount },
+          { label: 'Usuarios etiquetados', value: markedCount },
+          { label: 'Nuevos de hoy', value: 0 },
         ],
         list,
       },
@@ -215,10 +215,10 @@ router.get('/RiskAlert/dashboard', adminAuth, resourcePermission('risk_alert','l
       code: 0,
       data: {
         stats: [
-          { label: '今日拦截', value: todayBlocked },
-          { label: '待处理预警', value: pendingAlerts },
-          { label: '高风险用户', value: highRiskUsers },
-          { label: '支付风险', value: paymentRisk },
+          { label: 'Bloqueos de hoy', value: todayBlocked },
+          { label: 'Alertas pendientes', value: pendingAlerts },
+          { label: 'Usuarios de alto riesgo', value: highRiskUsers },
+          { label: 'Riesgo de pago', value: paymentRisk },
         ],
         list: alerts.map(a => ({ level: a.level, name: a.type, type: a.type, description: a.content, created_at: a.created_at })),
       },
@@ -233,51 +233,51 @@ router.get('/menu', adminAuth, (req, res) => {
   // 根据角色返回不同菜单
   const role = req.adminRole;
   const allMenu = [
-    { name: '管理首页', icon: 'layui-icon-home', url: '/admin/index/home' },
-    { name: '系统设置', icon: 'layui-icon-set', url: 'javascript:;', subMenus: [
-      { name: '基础参数配置', url: '/admin/general/website' },
-      { name: '海外改造配置', url: '/admin/general/overseas' },
-      { name: '概率版本快照', url: '/admin/compliance/probability_version' },
+    { name: 'Inicio', icon: 'layui-icon-home', url: '/admin/index/home' },
+    { name: 'Configuración', icon: 'layui-icon-set', url: 'javascript:;', subMenus: [
+      { name: 'Parámetros generales', url: '/admin/general/website' },
+      { name: 'Configuración internacional', url: '/admin/general/overseas' },
+      { name: 'Instantáneas de probabilidades', url: '/admin/compliance/probability_version' },
     ]},
-    { name: '盲盒管理', icon: 'layui-icon-gift', url: 'javascript:;', subMenus: [
-      { name: '盲盒列表', url: '/admin/blind_box/index' },
-      { name: '盲盒商品', url: '/admin/blind_box_goods/index' },
-      { name: '概率组', url: '/admin/odds_group/index' },
-      { name: '概率项', url: '/admin/odds_item/index' },
+    { name: 'Cajas misteriosas', icon: 'layui-icon-gift', url: 'javascript:;', subMenus: [
+      { name: 'Lista de cajas', url: '/admin/blind_box/index' },
+      { name: 'Premios de cajas', url: '/admin/blind_box_goods/index' },
+      { name: 'Grupos de probabilidad', url: '/admin/odds_group/index' },
+      { name: 'Elementos de probabilidad', url: '/admin/odds_item/index' },
     ]},
-    { name: '客户管理', icon: 'layui-icon-user', url: 'javascript:;', subMenus: [
-      { name: '客户列表', url: '/admin/member/index' },
+    { name: 'Usuarios', icon: 'layui-icon-user', url: 'javascript:;', subMenus: [
+      { name: 'Lista de usuarios', url: '/admin/member/index' },
     ]},
-    { name: '订单管理', icon: 'layui-icon-list', url: 'javascript:;', subMenus: [
-      { name: '盲盒订单', url: '/admin/blind_box_order/index' },
-      { name: '商品订单', url: '/admin/goods_order/index' },
-      { name: '中奖记录', url: '/admin/prize_record/index' },
+    { name: 'Pedidos', icon: 'layui-icon-list', url: 'javascript:;', subMenus: [
+      { name: 'Pedidos de cajas', url: '/admin/blind_box_order/index' },
+      { name: 'Pedidos de productos', url: '/admin/goods_order/index' },
+      { name: 'Historial de premios', url: '/admin/prize_record/index' },
     ]},
-    { name: '财务管理', icon: 'layui-icon-dollar', url: 'javascript:;', subMenus: [
-      { name: '资金日志', url: '/admin/money_log/index' },
-      { name: '充值订单', url: '/admin/recharge_order/index' },
+    { name: 'Finanzas', icon: 'layui-icon-dollar', url: 'javascript:;', subMenus: [
+      { name: 'Bitácora de movimientos', url: '/admin/money_log/index' },
+      { name: 'Recargas', url: '/admin/recharge_order/index' },
     ]},
-    { name: '商城管理', icon: 'layui-icon-cart', url: 'javascript:;', subMenus: [
-      { name: '商品列表', url: '/admin/goods/index' },
-      { name: '商品分类', url: '/admin/goods_category/index' },
+    { name: 'Tienda', icon: 'layui-icon-cart', url: 'javascript:;', subMenus: [
+      { name: 'Lista de productos', url: '/admin/goods/index' },
+      { name: 'Categorías', url: '/admin/goods_category/index' },
     ]},
-    { name: '营销管理', icon: 'layui-icon-tag', url: 'javascript:;', subMenus: [
-      { name: '优惠券模板', url: '/admin/coupon_template/index' },
-      { name: '用户优惠券', url: '/admin/member_coupon/index' },
+    { name: 'Marketing', icon: 'layui-icon-tag', url: 'javascript:;', subMenus: [
+      { name: 'Plantillas de cupones', url: '/admin/coupon_template/index' },
+      { name: 'Cupones de usuarios', url: '/admin/member_coupon/index' },
     ]},
-    { name: '系统管理', icon: 'layui-icon-set-sm', url: 'javascript:;', subMenus: [
-      { name: '管理员列表', url: '/admin/admin/index' },
-      { name: '权限组', url: '/admin/auth_group/index' },
-      { name: '操作日志', url: '/admin/admin_audit_log/index' },
+    { name: 'Sistema', icon: 'layui-icon-set-sm', url: 'javascript:;', subMenus: [
+      { name: 'Administradores', url: '/admin/admin/index' },
+      { name: 'Grupos de permisos', url: '/admin/auth_group/index' },
+      { name: 'Bitácora de operaciones', url: '/admin/admin_audit_log/index' },
     ]},
   ];
 
   // 根据角色过滤菜单
   let menu = allMenu;
   if (role === 'editor') {
-    menu = allMenu.filter(m => ['管理首页', '盲盒管理', '系统设置', '商城管理'].includes(m.name));
+    menu = allMenu.filter(m => ['Inicio', 'Cajas misteriosas', 'Configuración', 'Tienda'].includes(m.name));
   } else if (role === 'viewer') {
-    menu = allMenu.filter(m => ['管理首页', '盲盒管理', '客户管理', '订单管理'].includes(m.name));
+    menu = allMenu.filter(m => ['Inicio', 'Cajas misteriosas', 'Usuarios', 'Pedidos'].includes(m.name));
   }
 
   res.json({ code: 200, data: menu });
@@ -323,25 +323,25 @@ router.post('/complaint/process', adminAuth, resourcePermission('complaint','upd
   const db = getDB();
   try {
     const { id, status, reply, compensation } = req.body;
-    if (!id) return res.json({ code: 400, msg: '缺少投诉ID' });
+    if (!id) return res.json({ code: 400, msg: 'Falta el ID de la queja.' });
     // LOOP-K N02（G-22）：带补偿金额的请求整单拒绝（旧调账写冻结字段已关停），不更新投诉
     if (compensation && Number(compensation) > 0) {
       return res.json({ code: 410, msg: 'ERR_FEATURE_RETIRED: Esta función ya no está disponible', data: null });
     }
     const complaint = db.prepare('SELECT * FROM complaint WHERE id = ?').get(id);
-    if (!complaint) return res.json({ code: 404, msg: '投诉不存在' });
+    if (!complaint) return res.json({ code: 404, msg: 'La queja no existe.' });
     if (![1, 2, 3].includes(status)) {
-      return res.json({ code: 400, msg: '无效的处理状态' });
+      return res.json({ code: 400, msg: 'Estado de procesamiento no válido.' });
     }
     db.prepare('UPDATE complaint SET status = ?, reply = ?, updated_at = datetime(\'now\') WHERE id = ?')
       .run(status, reply || '', id);
     // 记录处理消息
     if (reply) {
       db.prepare('INSERT INTO complaint_message (complaint_id, member_id, content, created_at) VALUES (?, ?, ?, datetime(\'now\'))')
-        .run(id, 0, `[管理员处理] ${reply}`);
+        .run(id, 0, `[Respuesta del soporte] ${reply}`);
     }
     // 补偿分支已删除（LOOP-K N02 / G-22）：运营补发唯一入口是 /admin/wallet_grant（N05）
-    res.json({ code: 200, msg: '处理成功', data: { id } });
+    res.json({ code: 200, msg: 'Procesado correctamente.', data: { id } });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
   }
@@ -362,14 +362,14 @@ router.post('/complaint/config', adminAuth, resourcePermission('complaint_reason
   const db = getDB();
   try {
     const { reasons } = req.body;
-    if (!Array.isArray(reasons)) return res.json({ code: 400, msg: '无效的配置数据' });
+    if (!Array.isArray(reasons)) return res.json({ code: 400, msg: 'Datos de configuración no válidos.' });
     const update = db.prepare('UPDATE complaint_reason SET reason_text = ?, reason_text_en = ?, reason_text_es = ?, status = ? WHERE id = ?');
     for (const r of reasons) {
       if (r.id) {
         update.run(r.reason_text || '', r.reason_text_en || '', r.reason_text_es || '', r.status ?? 1, r.id);
       }
     }
-    res.json({ code: 200, msg: '配置保存成功', data: null });
+    res.json({ code: 200, msg: 'Configuración guardada.', data: null });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
   }
@@ -382,12 +382,12 @@ router.get('/data_clean/list', adminAuth, resourcePermission('data_clean','list'
   const db = getDB();
   try {
     const items = [
-      { key: 'login_log', name: '登录日志', desc: '清理30天前的登录记录', count: db.prepare('SELECT COUNT(*) c FROM admin_log WHERE created_at < datetime(\'now\', \'-30 days\')').get().c },
-      { key: 'operation_log', name: '操作日志', desc: '清理90天前的操作记录', count: db.prepare('SELECT COUNT(*) c FROM admin_audit_log WHERE created_at < datetime(\'now\', \'-90 days\')').get().c },
-      { key: 'draw_audit', name: '开奖审计', desc: '清理180天前的开奖记录', count: db.prepare('SELECT COUNT(*) c FROM draw_audit WHERE created_at < datetime(\'now\', \'-180 days\')').get().c },
-      { key: 'money_log', name: '资金日志', desc: '清理1年前已结算的流水', count: db.prepare('SELECT COUNT(*) c FROM money_log WHERE created_at < datetime(\'now\', \'-1 year\')').get().c },
-      { key: 'risk_alert', name: '风控预警', desc: '清理已读且超过30天的预警', count: db.prepare('SELECT COUNT(*) c FROM risk_alert WHERE is_read = 1 AND created_at < datetime(\'now\', \'-30 days\')').get().c },
-      { key: 'security_protect_log', name: '安全日志', desc: '清理90天前的安全拦截记录', count: db.prepare('SELECT COUNT(*) c FROM security_protect_log WHERE created_at < datetime(\'now\', \'-90 days\')').get().c },
+      { key: 'login_log', name: 'Bitácora de accesos', desc: 'Elimina accesos con más de 30 días', count: db.prepare('SELECT COUNT(*) c FROM admin_log WHERE created_at < datetime(\'now\', \'-30 days\')').get().c },
+      { key: 'operation_log', name: 'Bitácora de operaciones', desc: 'Elimina operaciones con más de 90 días', count: db.prepare('SELECT COUNT(*) c FROM admin_audit_log WHERE created_at < datetime(\'now\', \'-90 days\')').get().c },
+      { key: 'draw_audit', name: 'Auditoría de tiradas', desc: 'Elimina tiradas con más de 180 días', count: db.prepare('SELECT COUNT(*) c FROM draw_audit WHERE created_at < datetime(\'now\', \'-180 days\')').get().c },
+      { key: 'money_log', name: 'Bitácora de movimientos', desc: 'Elimina movimientos liquidados hace más de 1 año', count: db.prepare('SELECT COUNT(*) c FROM money_log WHERE created_at < datetime(\'now\', \'-1 year\')').get().c },
+      { key: 'risk_alert', name: 'Alertas de riesgo', desc: 'Elimina alertas leídas con más de 30 días', count: db.prepare('SELECT COUNT(*) c FROM risk_alert WHERE is_read = 1 AND created_at < datetime(\'now\', \'-30 days\')').get().c },
+      { key: 'security_protect_log', name: 'Bitácora de seguridad', desc: 'Elimina bloqueos con más de 90 días', count: db.prepare('SELECT COUNT(*) c FROM security_protect_log WHERE created_at < datetime(\'now\', \'-90 days\')').get().c },
     ];
     const logs = db.prepare('SELECT * FROM admin_audit_log WHERE action = \'data_clean\' ORDER BY id DESC LIMIT 20').all();
     res.json({ code: 200, msg: 'success', data: { items, logs } });
@@ -401,7 +401,7 @@ router.post('/data_clean/execute', adminAuth, resourcePermission('data_clean','e
   const db = getDB();
   try {
     const { key } = req.body;
-    if (!key) return res.json({ code: 400, msg: '缺少清理类型' });
+    if (!key) return res.json({ code: 400, msg: 'Falta el tipo de limpieza.' });
     let deleted = 0;
     switch (key) {
       case 'login_log':
@@ -423,12 +423,12 @@ router.post('/data_clean/execute', adminAuth, resourcePermission('data_clean','e
         deleted = db.prepare('DELETE FROM security_protect_log WHERE created_at < datetime(\'now\', \'-90 days\')').run().changes;
         break;
       default:
-        return res.json({ code: 400, msg: '无效的清理类型' });
+        return res.json({ code: 400, msg: 'Tipo de limpieza no válido.' });
     }
     // 记录审计
     db.prepare('INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, details, created_at) VALUES (?, ?, ?, ?, ?, datetime(\'now\'))')
       .run(req.admin?.id || 0, req.admin?.username || 'system', 'data_clean', key, `deleted:${deleted}`);
-    res.json({ code: 200, msg: `清理完成，删除 ${deleted} 条`, data: { key, deleted } });
+    res.json({ code: 200, msg: `Limpieza completa: ${deleted} registros eliminados`, data: { key, deleted } });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
   }
@@ -442,7 +442,7 @@ router.get('/auth/permissions/:id', adminAuth, resourcePermission('auth_group','
   try {
     const groupId = req.params.id;
     const group = db.prepare('SELECT * FROM auth_group WHERE id = ?').get(groupId);
-    if (!group) return res.json({ code: 404, msg: '角色不存在' });
+    if (!group) return res.json({ code: 404, msg: 'El rol no existe.' });
     let permissions = [];
     try {
       permissions = JSON.parse(group.rules || '[]');
@@ -460,12 +460,12 @@ router.post('/auth/permissions', adminAuth, resourcePermission('auth_group','upd
   const db = getDB();
   try {
     const { role_id, permissions } = req.body;
-    if (!role_id) return res.json({ code: 400, msg: '缺少角色ID' });
-    if (!Array.isArray(permissions)) return res.json({ code: 400, msg: '权限格式错误' });
+    if (!role_id) return res.json({ code: 400, msg: 'Falta el ID del rol.' });
+    if (!Array.isArray(permissions)) return res.json({ code: 400, msg: 'Formato de permisos no válido.' });
     const group = db.prepare('SELECT * FROM auth_group WHERE id = ?').get(role_id);
-    if (!group) return res.json({ code: 404, msg: '角色不存在' });
+    if (!group) return res.json({ code: 404, msg: 'El rol no existe.' });
     db.prepare('UPDATE auth_group SET rules = ? WHERE id = ?').run(JSON.stringify(permissions), role_id);
-    res.json({ code: 200, msg: '权限保存成功', data: { role_id, count: permissions.length } });
+    res.json({ code: 200, msg: 'Permisos guardados.', data: { role_id, count: permissions.length } });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
   }
@@ -524,7 +524,7 @@ router.post('/config/website', adminAuth, resourcePermission('config_website','u
     for (const [key, value] of Object.entries(config)) {
       upsert.run(key, String(value), key);
     }
-    res.json({ code: 200, msg: '保存成功', data: { count: Object.keys(config).length } });
+    res.json({ code: 200, msg: 'Guardado correctamente.', data: { count: Object.keys(config).length } });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
   }
@@ -538,7 +538,7 @@ router.post('/config/overseas', adminAuth, resourcePermission('config_overseas',
     for (const [key, value] of Object.entries(config)) {
       upsert.run(key, String(value), key);
     }
-    res.json({ code: 200, msg: '保存成功', data: { count: Object.keys(config).length } });
+    res.json({ code: 200, msg: 'Guardado correctamente.', data: { count: Object.keys(config).length } });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
   }
@@ -552,7 +552,7 @@ router.post('/config/security_protect', adminAuth, resourcePermission('security_
     for (const [key, value] of Object.entries(config)) {
       upsert.run(key, String(value));
     }
-    res.json({ code: 200, msg: '保存成功', data: { count: Object.keys(config).length } });
+    res.json({ code: 200, msg: 'Guardado correctamente.', data: { count: Object.keys(config).length } });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
   }
