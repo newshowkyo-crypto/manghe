@@ -8,6 +8,9 @@ const fair = require('../services/fair');
 const psp = require('../services/mx-psp');
 const cashoutLib = require('../lib/cashout');
 const wallet = require('../lib/wallet'); // LOOP-K N05：补发走唯一资金入口
+const threePL = require('../services/3pl');
+const fs = require('fs');
+const path = require('path');
 
 const router = express.Router();
 
@@ -603,6 +606,133 @@ router.get('/wallet_grant/logs', adminAuth, resourcePerm('wallet_grant', 'list')
   const sum = db.prepare('SELECT COALESCE(SUM(amount_cents), 0) s FROM mx_wallet_ledger ' + whereSql).get(...args).s;
   const list = db.prepare('SELECT id, member_id, amount_cents, biz_ref, request_key, balance_after_cents, meta_json, created_at FROM mx_wallet_ledger ' + whereSql + ' ORDER BY id DESC LIMIT ? OFFSET ?').all(...args, limit, (page - 1) * limit);
   return res.json({ code: 200, msg: 'success', data: { total, page, limit, sum_cents: sum, list } });
+});
+
+// ============ N12 发货台（G-37/G-80/G-82） ============
+const shippingRoutePermission = (operation) => (req, res, next) => {
+  req.params.table = 'mx_shipping';
+  return requirePermission(operation)(req, res, () => audit(operation)(req, res, next));
+};
+
+router.get('/shipping/queue', adminAuth, shippingRoutePermission('list'), (req, res) => {
+  const db = getDB();
+  const status = String(req.query.status || 'all');
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 50));
+  const where = [];
+  const args = [];
+  if (status === 'creating' || status === 'queued' || status === 'delivered') { where.push('s.status = ?'); args.push(status); }
+  else if (status === 'in_transit') { where.push("s.status IN ('picked','in_transit')"); }
+  else if (status === 'incident') { where.push('s.incident_flag = 1'); }
+  const predicate = where.length ? 'WHERE ' + where.join(' AND ') : '';
+  const total = db.prepare(`SELECT COUNT(*) c FROM mx_shipping s ${predicate}`).get(...args).c;
+  const items = db.prepare(`SELECT s.id, s.shipping_id, s.status, s.label_no, s.fee, s.carrier, s.incident_flag, s.incident_note,
+      s.recipient_name, s.recipient_city, s.recipient_state, s.created_at, s.updated_at
+    FROM mx_shipping s ${predicate} ORDER BY s.id DESC LIMIT ? OFFSET ?`).all(...args, limit, (page - 1) * limit);
+  return res.json({ code: 200, msg: 'success', data: { total, page, limit, items } });
+});
+
+router.get('/shipping/detail', adminAuth, shippingRoutePermission('detail'), (req, res) => {
+  const db = getDB();
+  const row = db.prepare(`SELECT s.*, p.goods_name, p.goods_id, p.value_basis, p.status AS prize_status
+    FROM mx_shipping s LEFT JOIN prize_record p ON p.id = s.prize_record_id
+    WHERE s.shipping_id = ?`).get(String(req.query.shipping_id || ''));
+  if (!row) return res.json({ code: 404, msg: 'ERR_NOT_FOUND: Envío no encontrado', data: null });
+  return res.json({ code: 200, msg: 'success', data: row });
+});
+
+router.get('/shipping/track', adminAuth, shippingRoutePermission('detail'), async (req, res) => {
+  const db = getDB();
+  const row = db.prepare('SELECT * FROM mx_shipping WHERE shipping_id = ?').get(String(req.query.shipping_id || ''));
+  if (!row) return res.json({ code: 404, msg: 'ERR_NOT_FOUND: Envío no encontrado', data: null });
+  try {
+    const track = await threePL.trackView(row);
+    return res.json({ code: 200, msg: 'success', data: { shipping_id: row.shipping_id, status: row.status, track } });
+  } catch (e) { return res.json({ code: e.businessCode || 503, msg: e.message, data: null }); }
+});
+
+router.post('/shipping/:shipping_id/incident', adminAuth, shippingRoutePermission('update'), (req, res) => {
+  const db = getDB();
+  const row = db.prepare('SELECT id FROM mx_shipping WHERE shipping_id = ?').get(req.params.shipping_id);
+  if (!row) return res.json({ code: 404, msg: 'ERR_NOT_FOUND: Envío no encontrado', data: null });
+  const note = String((req.body || {}).note || '').trim();
+  if (!note) return res.json({ code: 422, msg: 'ERR_BAD_NOTE: El motivo es obligatorio', data: null });
+  db.prepare("UPDATE mx_shipping SET incident_flag=1, incident_note=?, incident_by=?, incident_at=datetime('now'), updated_at=datetime('now') WHERE id=?")
+    .run(note, req.admin.id, row.id);
+  return res.json({ code: 200, msg: 'Incidencia marcada', data: { shipping_id: req.params.shipping_id } });
+});
+
+router.post('/shipping/:shipping_id/cancel', adminAuth, shippingRoutePermission('update'), (req, res) => {
+  const db = getDB();
+  const row = db.prepare('SELECT * FROM mx_shipping WHERE shipping_id = ?').get(req.params.shipping_id);
+  if (!row) return res.json({ code: 404, msg: 'ERR_NOT_FOUND: Envío no encontrado', data: null });
+  if (row.label_no) return res.json({ code: 409, msg: 'ERR_SHIPPING_CANNOT_CANCEL: Un envío con guía no puede cancelarse', data: null });
+  if (row.status !== 'creating') return res.json({ code: 409, msg: 'ERR_SHIPPING_CANNOT_CANCEL: El envío ya terminó', data: null });
+  const shipping = require('./shipping-mx');
+  shipping.compensation(db, row.shipping_id, 'admin_cancel');
+  return res.json({ code: 200, msg: 'Envío cancelado', data: { shipping_id: row.shipping_id } });
+});
+
+// ============ N14/N16 身份验证与 UIF 申报 ============
+const kycPermission = (operation) => (req, res, next) => {
+  req.params.table = 'mx_kyc';
+  return requirePermission(operation)(req, res, () => audit(operation)(req, res, next));
+};
+const uifPermission = (operation) => (req, res, next) => {
+  req.params.table = 'mx_uif_report';
+  return requirePermission(operation)(req, res, () => audit(operation)(req, res, next));
+};
+function explicitAudit(db, req, action, resource, resourceId, details) {
+  db.prepare(`INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(req.admin?.id || null, req.admin?.username || 'anonymous', action, resource,
+    resourceId == null ? null : String(resourceId), details ? JSON.stringify(details) : null, req.ip || null, req.headers['user-agent'] || null);
+}
+router.get('/kyc/queue', adminAuth, kycPermission('list'), (req, res) => {
+  const status = ['pending', 'approved', 'rejected'].includes(req.query.status) ? req.query.status : 'pending';
+  const rows = getDB().prepare('SELECT member_id, status, doc_type, full_name, reject_reason, reviewed_by, reviewed_at, created_at, updated_at FROM mx_kyc WHERE status = ? ORDER BY updated_at DESC').all(status);
+  return res.json({ code: 200, msg: 'success', data: { items: rows } });
+});
+router.get('/kyc/detail', adminAuth, kycPermission('detail'), (req, res) => {
+  const row = getDB().prepare('SELECT member_id, status, doc_type, full_name, reject_reason, reviewed_by, reviewed_at, created_at, updated_at FROM mx_kyc WHERE member_id = ?').get(Number(req.query.member_id));
+  if (!row) return res.json({ code: 404, msg: 'ERR_NOT_FOUND: Verificación no encontrada', data: null });
+  return res.json({ code: 200, msg: 'success', data: row });
+});
+router.post('/kyc/:member_id/review', adminAuth, kycPermission('update'), (req, res) => {
+  try {
+    const { decision, reason } = req.body || {};
+    const row = cashoutLib.reviewKyc(getDB(), Number(req.params.member_id), decision, reason, req.admin.id);
+    return res.json({ code: 200, msg: 'success', data: { status: row.status, reject_reason: row.reject_reason || null } });
+  } catch (e) { return res.json({ code: e.businessCode || 422, msg: e.message, data: null }); }
+});
+router.get('/kyc/:member_id/image', adminAuth, kycPermission('detail'), (req, res) => {
+  const db = getDB();
+  const row = db.prepare('SELECT id_image_url FROM mx_kyc WHERE member_id = ?').get(Number(req.params.member_id));
+  if (!row || !row.id_image_url || row.id_image_url.includes('..') || path.basename(row.id_image_url) !== row.id_image_url) return res.status(404).json({ code: 404, msg: 'ERR_NOT_FOUND: Imagen no encontrada', data: null });
+  const file = path.join(process.env.KYC_PRIVATE_DIR || path.join(__dirname, '../../private-kyc'), row.id_image_url);
+  if (!fs.existsSync(file)) return res.status(404).json({ code: 404, msg: 'ERR_NOT_FOUND: Imagen no encontrada', data: null });
+  explicitAudit(db, req, 'view', 'mx_kyc', req.params.member_id, { action: 'view_image' });
+  return res.sendFile(file);
+});
+router.get('/uif/thresholds', adminAuth, uifPermission('list'), (req, res) => {
+  return res.json({ code: 200, msg: 'success', data: cashoutLib.getUma(getDB()) });
+});
+router.post('/uif/thresholds', adminAuth, uifPermission('update'), (req, res) => {
+  const body = req.body || {};
+  if (![body.uma_mxn, body.id_image_threshold_uma, body.uif_threshold_uma].every((v) => Number.isFinite(Number(v)) && Number(v) > 0)) return res.json({ code: 422, msg: 'ERR_BAD_THRESHOLD: Los umbrales deben ser positivos', data: null });
+  const data = cashoutLib.setUma(getDB(), { uma_mxn: Number(body.uma_mxn), id_image_threshold_uma: Number(body.id_image_threshold_uma), uif_threshold_uma: Number(body.uif_threshold_uma) });
+  return res.json({ code: 200, msg: 'success', data });
+});
+function csvValue(value) { const s = value == null ? '' : String(value); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+router.get('/uif/export.csv', adminAuth, uifPermission('export'), (req, res) => {
+  const db = getDB();
+  const from = String(req.query.from || '0000-01-01') + ' 00:00:00';
+  const to = String(req.query.to || '9999-12-31') + ' 23:59:59';
+  const columns = ['cashout_id','member_id','amount_cents','currency','country','fee_cents','clabe','clabe_name','uma_mxn','threshold_uma','threshold_cents','determination_mode','created_at'];
+  const rows = db.prepare(`SELECT ${columns.join(',')} FROM mx_uif_report WHERE created_at >= ? AND created_at <= ? ORDER BY id`).all(from, to);
+  explicitAudit(db, req, 'export', 'mx_uif_report', null, { from, to, count: rows.length });
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="uif-reports.csv"');
+  return res.send([columns.join(','), ...rows.map((r) => columns.map((c) => csvValue(r[c])).join(','))].join('\n'));
 });
 
 module.exports = router;

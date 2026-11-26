@@ -30,7 +30,10 @@ const F = {
 // 93 页注册表
 export const PAGES = [
   // ==================== MX Management（J18） ====================
-  { path: '/mx/channels', name: 'Canales de pago MX', module: 'MX Management', type: 'custom', component: 'mx/MxChannels' },
+  { path: '/mx/uif_reports', name: 'Avisos UIF', module: 'MX Management', type: 'custom', component: 'mx/MxUifReports' },
+  { path: '/mx/kyc_review', name: 'Verificación de identidad', module: 'MX Management', type: 'custom', component: 'mx/MxKycReview' },
+  { path: '/mx/cashout_review', name: 'Revisión de retiros', module: 'MX Management', type: 'custom', component: 'mx/MxCashoutReview' },
+  { path: '/mx/shipping_desk', name: 'Envíos', module: 'MX Management', type: 'custom', component: 'mx/MxShippingDesk' },
   { path: '/mx/recycle_rates', name: 'MXTasa de reciclaje表', module: 'MX Management', type: 'custom', component: 'mx/MxRecycleRates' },
   { path: '/mx/ev_audit', name: 'Auditoría EV MX', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
   { path: '/mx/campaign_admin', name: 'Campañas MX', module: 'MX Management', type: 'custom', component: 'mx/MxCampaignAdmin' },
