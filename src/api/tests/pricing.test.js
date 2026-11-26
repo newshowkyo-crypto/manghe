@@ -16,6 +16,7 @@ function memDb() {
   db.exec(`CREATE TABLE track_settings (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)`);
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8')); // fair_seed/fair_open_record
   require('../migrations/003_mx_funds_prizes')(db);
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   // 8001 MX$299 / 两品各 50%（value 10000/20000 分）
   db.prepare(`INSERT INTO blind_box (id, name, price, status, extra_config) VALUES (8001, 'Caja', 299, 1, '{"mx":{"price_cents":29900}}')`).run();
   db.prepare(`INSERT INTO blind_box_goods (id, box_id, goods_name, goods_image, goods_level, status, mx_meta) VALUES (1, 8001, 'A', null, 'SR', 1, '{"odds_bps":5000,"value_cents":29900,"fulfill_type":"digital"}')`).run();

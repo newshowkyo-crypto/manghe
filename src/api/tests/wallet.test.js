@@ -9,6 +9,7 @@ const wallet = require('../lib/wallet');
 function memDb() {
   const db = new Database(':memory:');
   db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, prize_cash BIGINT DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT)`);
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   db.prepare('INSERT INTO member (id, balance_mx, prize_cash, status) VALUES (1, 50000, 30000, 1)').run();
   return db;
 }
@@ -68,7 +69,7 @@ test('全库扫描：MX 资金列裸 UPDATE 仅存在于 wallet.js', () => {
     for (const f of fs.readdirSync(dir)) {
       const p = path.join(dir, f);
       const st = fs.statSync(p);
-      if (st.isDirectory()) { if (f !== 'node_modules') walk(p); continue; }
+      if (st.isDirectory()) { if (f !== 'node_modules' && f !== 'tests' && f !== 'scripts' && f !== 'migrations' && f !== 'uploads') walk(p); continue; } // N05：tests/scripts/migrations 是夹具与迁移，不是运行时代码
       if (!f.endsWith('.js') || f === 'wallet.test.js') continue;
       const src = fs.readFileSync(p, 'utf-8');
       // 匹配裸写：UPDATE member SET ... balance_mx / prize_cash

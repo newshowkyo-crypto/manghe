@@ -15,6 +15,7 @@ function memDb() {
   db.exec(`CREATE TABLE goods (id INTEGER PRIMARY KEY, name TEXT)`);
   db.exec(`CREATE TABLE prize_record (id INTEGER PRIMARY KEY, order_no TEXT, member_id INTEGER, box_id INTEGER, goods_id INTEGER, goods_name TEXT, goods_image TEXT, goods_level TEXT, prize_value REAL DEFAULT 0, status INTEGER DEFAULT 0, value_basis BIGINT DEFAULT 0, created_at TEXT, updated_at TEXT)`);
   require('../migrations/022_commission_currency')(db);
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   db.prepare("INSERT INTO currency_rate (from_code, to_code, rate, updated_at) VALUES ('MXN', 'USD', 18.5, datetime('now'))").run();
   db.prepare("INSERT INTO currency_rate (from_code, to_code, rate, updated_at) VALUES ('COP', 'USD', 3950, datetime('now'))").run();
   db.prepare("INSERT INTO currency_rate (from_code, to_code, rate, updated_at) VALUES ('CLP', 'USD', 950, datetime('now'))").run();

@@ -43,6 +43,7 @@ export const PAGES = [
   { path: '/mx/box_meta', name: 'Meta de productos MX', module: 'MX Management', type: 'custom', component: 'mx/MxBoxMeta' },
   { path: '/mx/digital_codes', name: 'Códigos digitales', module: 'MX Management', type: 'custom', component: 'mx/MxDigitalCodes' },
   { path: '/mx/risk_rules', name: 'Riesgo MX', module: 'MX Management', type: 'custom', component: 'mx/RiskRules' },
+  { path: '/mx/wallet_grant', name: 'Abono de saldo', module: 'MX Management', type: 'custom', component: 'mx/MxWalletGrant' },
   { path: '/mx/track_reports', name: 'Reportes de atribución MX', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Dashboard', module: 'Dashboard', type: 'dashboard', component: 'Dashboard' },

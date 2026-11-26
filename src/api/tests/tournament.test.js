@@ -16,6 +16,7 @@ function memDb() {
   db.exec(`CREATE TABLE blind_box_goods (id INTEGER PRIMARY KEY, box_id INTEGER, goods_name TEXT, goods_image TEXT, goods_level TEXT, status INTEGER DEFAULT 1, mx_meta TEXT)`);
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
   require('../migrations/003_mx_funds_prizes')(db);
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   require('../migrations/009_mx_battle')(db);
   require('../migrations/010_mx_upgrade')(db);
   require('../migrations/014_mx_push')(db);

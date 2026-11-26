@@ -10,6 +10,7 @@ const agency = require('../lib/agency');
 function memDb() {
   const db = new Database(':memory:');
   db.exec(fsMod.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   // 最小 member 表（测试内建，避免拉整个 schema）
   db.exec(`CREATE TABLE member (
     id INTEGER PRIMARY KEY, mobile TEXT, invite_code TEXT UNIQUE,

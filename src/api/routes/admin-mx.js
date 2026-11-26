@@ -7,6 +7,7 @@ const { adminAuth, requirePermission, audit } = require('../middleware/admin-aut
 const fair = require('../services/fair');
 const psp = require('../services/mx-psp');
 const cashoutLib = require('../lib/cashout');
+const wallet = require('../lib/wallet'); // LOOP-K N05：补发走唯一资金入口
 
 const router = express.Router();
 
@@ -439,6 +440,134 @@ router.get('/digital_codes/stock', adminAuth, requirePermission('list'), audit('
     WHERE g.status = 1 AND g.mx_meta IS NOT NULL AND g.mx_meta LIKE '%digital%'
     GROUP BY g.id ORDER BY real_available ASC, g.id`).all();
   return res.json({ code: 200, msg: 'success', data: { items: rows } });
+});
+
+
+// ============ 运营补发（LOOP-K N05 / G-27）：唯一合规补发入口，只进 balance_mx，来源 admin_grant ============
+const GRANT_KEY = 'wallet_grant';
+// 缺省上限（有限值；N05 决策）：单笔 MX$500 / 单日 MX$2,000（分）
+const GRANT_DEFAULT_LIMITS = { max_single_cents: 50000, max_daily_cents: 200000 };
+
+function grantLimits(db) {
+  try {
+    const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(GRANT_KEY);
+    if (!row) return { ...GRANT_DEFAULT_LIMITS };
+    const v = JSON.parse(row.value || '{}');
+    const out = { ...GRANT_DEFAULT_LIMITS };
+    if (Number.isInteger(v.max_single_cents) && v.max_single_cents > 0) out.max_single_cents = v.max_single_cents;
+    if (Number.isInteger(v.max_daily_cents) && v.max_daily_cents > 0) out.max_daily_cents = v.max_daily_cents;
+    return out;
+  } catch { return { ...GRANT_DEFAULT_LIMITS }; }
+}
+
+// 墨西哥城当日（UTC-6，无夏令时，G-08）零点，折算成库里 created_at 的 UTC 字符串格式（YYYY-MM-DD HH:MM:SS）
+function mxDayStartSql() {
+  const now = new Date();
+  const mxDay = new Date(now.getTime() - 6 * 3600 * 1000).toISOString().slice(0, 10);
+  return mxDay + ' 06:00:00'; // CDMX 零点 = 06:00 UTC
+}
+
+function saveGrantLimits(db, limits) {
+  db.prepare("INSERT INTO track_settings (key, value, updated_at) VALUES (?, ?, datetime('now')) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+    .run(GRANT_KEY, JSON.stringify(limits));
+}
+
+// wallet_grant.* 权限点：映射到 requirePermission 的资源-动作校验（权限组 rules 里写 wallet_grant.create/list/update）
+function resourcePerm(resource, action) {
+  return (req, res, next) => {
+    req.params.table = resource;
+    return requirePermission(action)(req, res, () => audit(action)(req, res, next));
+  };
+}
+
+// 补发：入参严格白名单——多出任何字段整单被拒（任何指向 prize_cash 的请求因此被拒）
+router.post('/wallet_grant', adminAuth, resourcePerm('wallet_grant', 'create'), (req, res) => {
+  const db = getDB();
+  try {
+    const body = req.body || {};
+    const allowed = ['member_id', 'amount_cents', 'reason', 'request_id'];
+    for (const k of Object.keys(body)) {
+      if (!allowed.includes(k)) return res.json({ code: 400, msg: 'ERR_UNKNOWN_FIELD', data: { field: k } });
+    }
+    const { member_id, amount_cents, reason, request_id } = body;
+    if (!Number.isInteger(member_id) || member_id <= 0) return res.json({ code: 400, msg: 'ERR_BAD_MEMBER: member_id 须为正整数', data: null });
+    if (!Number.isInteger(amount_cents) || amount_cents <= 0) return res.json({ code: 400, msg: 'ERR_BAD_AMOUNT: amount_cents 须为正整数', data: null });
+    const reasonText = typeof reason === 'string' ? reason.trim() : '';
+    if (reasonText.length < 5 || reasonText.length > 200) return res.json({ code: 400, msg: 'ERR_BAD_REASON: 理由须 5-200 字符', data: null });
+    if (typeof request_id !== 'string' || !request_id.trim() || request_id.length > 100) return res.json({ code: 400, msg: 'ERR_BAD_REQUEST_ID: request_id 必填（≤100 字符）', data: null });
+
+    const member = db.prepare('SELECT id, status FROM member WHERE id = ?').get(member_id);
+    if (!member || member.status !== 1) return res.json({ code: 404, msg: 'Miembro no encontrado', data: null });
+
+    // 幂等：先查流水——同 request_id 且会员/金额/理由都相同 → 返回原结果；变参 → 409
+    const prior = db.prepare("SELECT * FROM mx_wallet_ledger WHERE source = 'admin_grant' AND request_key = ? ORDER BY id DESC LIMIT 1").get(request_id.trim());
+    if (prior) {
+      let priorMeta = {};
+      try { priorMeta = JSON.parse(prior.meta_json || '{}'); } catch { priorMeta = {}; }
+      const same = priorMeta.member_id === member_id && prior.amount_cents === amount_cents && priorMeta.reason === reasonText;
+      if (!same) return res.json({ code: 409, msg: 'ERR_REQUEST_ID_CONFLICT: 同号变参', data: null });
+      return res.json({ code: 200, msg: 'success', idempotent: true, data: { member_id: priorMeta.member_id, amount_cents: prior.amount_cents, balance_after_cents: prior.balance_after_cents, reason: priorMeta.reason, created_at: prior.created_at } });
+    }
+
+    // 上限：单笔 + 同一会员当日（墨西哥城时间，G-08）admin_grant 流水合计
+    const limits = grantLimits(db);
+    if (amount_cents > limits.max_single_cents) return res.json({ code: 422, msg: 'ERR_GRANT_LIMIT_EXCEEDED: 超过单笔上限', data: { limits } });
+    const dayStart = mxDayStartSql();
+    const daily = db.prepare('SELECT COALESCE(SUM(amount_cents), 0) s FROM mx_wallet_ledger WHERE source = ? AND member_id = ? AND created_at >= ?').get('admin_grant', member_id, dayStart).s;
+    if (daily + amount_cents > limits.max_daily_cents) return res.json({ code: 422, msg: 'ERR_GRANT_LIMIT_EXCEEDED: 超过当日上限', data: { limits, granted_today: daily } });
+
+    try {
+      const balanceAfter = wallet.credit(db, member_id, amount_cents, 'balance', 'admin_grant', 'grant:' + request_id.trim(), {
+        requestKey: request_id.trim(),
+        meta: { admin_id: req.admin.id, admin_username: req.admin.username, reason: reasonText, member_id, amount_cents },
+      });
+      const row = db.prepare("SELECT created_at FROM mx_wallet_ledger WHERE source = 'admin_grant' AND request_key = ?").get(request_id.trim());
+      return res.json({ code: 200, msg: 'success', data: { member_id, amount_cents, balance_after_cents: balanceAfter, reason: reasonText, created_at: row ? row.created_at : null } });
+    } catch (e) {
+      if (e.code === 'ERR_REQUEST_KEY_DUPLICATED') return res.json({ code: 409, msg: 'ERR_REQUEST_ID_CONFLICT: 同号并发', data: null });
+      throw e;
+    }
+  } catch (e) {
+    return res.json(require('../lib/security').errorBody(e, 500));
+  }
+});
+
+// 上限读取/修改（都要正整数；写审计——resourcePerm 已带 audit）
+router.get('/wallet_grant/limits', adminAuth, resourcePerm('wallet_grant', 'list'), (req, res) => {
+  return res.json({ code: 200, msg: 'success', data: grantLimits(getDB()) });
+});
+router.post('/wallet_grant/limits', adminAuth, resourcePerm('wallet_grant', 'update'), (req, res) => {
+  const { max_single_cents, max_daily_cents } = req.body || {};
+  if (!Number.isInteger(max_single_cents) || max_single_cents <= 0 || !Number.isInteger(max_daily_cents) || max_daily_cents <= 0) {
+    return res.json({ code: 400, msg: 'ERR_BAD_LIMITS: 两个上限都必须是正整数', data: null });
+  }
+  saveGrantLimits(getDB(), { max_single_cents, max_daily_cents });
+  return res.json({ code: 200, msg: 'success', data: { max_single_cents, max_daily_cents } });
+});
+
+// 补发记录（只列 admin_grant 流水；按会员/操作人/日期筛选，sum_cents 为筛选条件合计）
+router.get('/wallet_grant/logs', adminAuth, resourcePerm('wallet_grant', 'list'), (req, res) => {
+  const db = getDB();
+  const { member_id, admin_id, date } = req.query;
+  let page = Number(req.query.page || 1);
+  let limit = Number(req.query.limit || 20);
+  if (!Number.isSafeInteger(page) || page < 1) page = 1;
+  if (!Number.isSafeInteger(limit) || limit < 1) limit = 20;
+  if (limit > 100) limit = 100;
+  const where = ["source = 'admin_grant'"]; const args = [];
+  if (member_id) { where.push('member_id = ?'); args.push(Number(member_id)); }
+  if (date) {
+    const start = String(date) + ' 06:00:00'; // CDMX 零点 = 06:00 UTC
+    const end = String(date) + ' 06:00:00'; // < 次日零点：用日期字符串 +1 天
+    const endDay = new Date(new Date(String(date) + 'T06:00:00Z').getTime() + 86400000).toISOString().slice(0, 10);
+    where.push('created_at >= ? AND created_at < ?'); args.push(start, endDay + ' 06:00:00');
+  }
+  if (admin_id) { where.push("meta_json LIKE ?"); args.push('%"admin_id":' + Number(admin_id) + '%'); }
+  const whereSql = 'WHERE ' + where.join(' AND ');
+  const total = db.prepare('SELECT COUNT(*) c FROM mx_wallet_ledger ' + whereSql).get(...args).c;
+  const sum = db.prepare('SELECT COALESCE(SUM(amount_cents), 0) s FROM mx_wallet_ledger ' + whereSql).get(...args).s;
+  const list = db.prepare('SELECT id, member_id, amount_cents, biz_ref, request_key, balance_after_cents, meta_json, created_at FROM mx_wallet_ledger ' + whereSql + ' ORDER BY id DESC LIMIT ? OFFSET ?').all(...args, limit, (page - 1) * limit);
+  return res.json({ code: 200, msg: 'success', data: { total, page, limit, sum_cents: sum, list } });
 });
 
 module.exports = router;

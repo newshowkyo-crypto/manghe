@@ -16,6 +16,7 @@ function memDb() {
   db.exec(`CREATE TABLE goods (id INTEGER PRIMARY KEY, name TEXT)`);
   db.exec(`CREATE TABLE prize_record (id INTEGER PRIMARY KEY, member_id INTEGER, status INTEGER DEFAULT 0)`);
   require('../migrations/003_mx_funds_prizes')(db); // mxpay_order/cashout/digital_code + 双池列
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
   db.prepare("INSERT INTO member (id, mobile, balance, status) VALUES (1, '18800009999', 0, 1)").run();
   db.prepare(`INSERT INTO mxpay_order (pay_id, member_id, channel, amount, bonus, status, created_at, expires_at)

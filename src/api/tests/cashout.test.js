@@ -16,6 +16,7 @@ function memDb() {
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
   require('../migrations/003_mx_funds_prizes')(db);
   require('../migrations/007_mx_kyc')(db);
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   db.prepare('INSERT INTO member (id, balance_mx, prize_cash, status) VALUES (1, 0, 100000, 1)').run(); // MX$1,000 可提
   return db;
 }

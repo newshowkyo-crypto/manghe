@@ -9,6 +9,7 @@ const engine = require('../lib/campaign-engine');
 function memDb() {
   const db = new Database(':memory:');
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT DEFAULT (datetime('now')))`);
   db.prepare('INSERT INTO member (id, balance, status) VALUES (1, 0, 1)').run();
   db.prepare(`INSERT INTO campaign_config (key, name, category, enabled, config, budget_total, budget_used)

@@ -11,6 +11,7 @@ function memDb() {
   db.exec(`CREATE TABLE member (id INTEGER PRIMARY KEY, balance REAL DEFAULT 0, balance_mx BIGINT DEFAULT 0, prize_cash BIGINT DEFAULT 0, status INTEGER DEFAULT 1, updated_at TEXT)`);
   db.exec(`CREATE TABLE prize_record (id INTEGER PRIMARY KEY, order_no TEXT, member_id INTEGER, box_id INTEGER, goods_id INTEGER, goods_name TEXT, prize_value REAL DEFAULT 0, status INTEGER DEFAULT 0, value_basis BIGINT DEFAULT 0, updated_at TEXT)`);
   db.exec(`CREATE TABLE blind_box_goods (id INTEGER PRIMARY KEY, box_id INTEGER, goods_name TEXT, mx_meta TEXT)`);
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   db.prepare('INSERT INTO member (id, status) VALUES (1, 1)').run();
   // 奖品池：digital 9200 / dropship 8500 / stock 8000 / cash_direct 10000
   const bg = db.prepare('INSERT INTO blind_box_goods (box_id, goods_name, mx_meta) VALUES (8009, ?, ?)');

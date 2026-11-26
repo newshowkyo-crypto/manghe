@@ -16,6 +16,7 @@ function memDb() {
   db.exec(`CREATE TABLE blind_box_goods (id INTEGER PRIMARY KEY, box_id INTEGER, goods_name TEXT, status INTEGER DEFAULT 1, mx_meta TEXT)`);
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
   require('../migrations/003_mx_funds_prizes')(db);
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   db.prepare("INSERT INTO member (id, status) VALUES (1, 1)").run();
   db.prepare("INSERT INTO member (id, status, created_at) VALUES (2, 1, datetime('now','-48 hours'))").run();
   db.prepare("INSERT INTO blind_box (id, name, price, status) VALUES (8009, 'Caja', 99, 1)").run();

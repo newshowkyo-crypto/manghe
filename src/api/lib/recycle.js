@@ -76,7 +76,10 @@ function recycle(db, memberId, items) {
     }
     const total = lines.reduce((s, l) => s + l.cashout, 0);
     if (total > 0) {
-      wallet.credit(db, memberId, total, 'prize_cash', 'recycle', 'recycle:' + lines.map((l) => l.prize_id).join(','));
+      // LOOP-K N05（G-77）：回购逐笔明细进流水 meta（后台回购页显示金额的数据来源，N46）
+      wallet.credit(db, memberId, total, 'prize_cash', 'recycle', 'recycle:' + lines.map((l) => l.prize_id).join(','), {
+        meta: { lines: lines.map((l) => ({ prize_id: l.prize_id, goods_id: l.goods_id, value_cents: l.value_basis, rate_bps: Math.round(l.rate * 10000), amount_cents: l.cashout })) },
+      });
     }
     return { prize_cash_added: total, lines };
   });

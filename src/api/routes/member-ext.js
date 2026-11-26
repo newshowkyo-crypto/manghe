@@ -506,6 +506,27 @@ router.get('/commission_log', (req, res) => {
   res.json({ code: 200, msg: 'success', data: { total, page, limit, list } });
 });
 
+// ==================== 钱包流水（LOOP-K N05 / G-77）：只读，只返回本人，不返回 meta_json ====================
+router.get('/wallet_ledger', (req, res) => {
+  const db = getDB();
+  const memberId = req.user.id;
+  const { pool } = req.query;
+  let page = Number(req.query.page || 1);
+  let limit = Number(req.query.limit || 20);
+  if (!Number.isSafeInteger(page) || page < 1) page = 1;
+  if (!Number.isSafeInteger(limit) || limit < 1) limit = 20;
+  if (limit > 50) limit = 50;
+  if (pool !== undefined && pool !== 'balance' && pool !== 'prize_cash') {
+    return res.json({ code: 400, msg: 'ERR_BAD_POOL: pool 须为 balance 或 prize_cash', data: null });
+  }
+  const where = pool ? 'WHERE member_id = ? AND pool = ?' : 'WHERE member_id = ?';
+  const args = pool ? [memberId, pool] : [memberId];
+  const total = db.prepare(`SELECT COUNT(*) c FROM mx_wallet_ledger ${where}`).get(...args).c;
+  const list = db.prepare(`SELECT id, pool, direction, amount_cents, source, biz_ref, balance_after_cents, created_at
+    FROM mx_wallet_ledger ${where} ORDER BY id DESC LIMIT ? OFFSET ?`).all(...args, limit, (page - 1) * limit);
+  res.json({ code: 200, msg: 'success', data: { total, page, limit, list } });
+});
+
 // ==================== MX 双余额 wallet（任务卡 J15 / API规格 §2）====================
 // 实际挂载路径 /api/member/wallet（member-ext 挂载于 /api/member，见 index.js）；
 // 数据面 = lib/wallet.js（balance_mx 分 / prize_cash 分，唯一资金入口）

@@ -15,6 +15,7 @@ function memDb() {
   db.exec(`CREATE TABLE blind_box_goods (id INTEGER PRIMARY KEY, box_id INTEGER, goods_name TEXT, status INTEGER DEFAULT 1, mx_meta TEXT)`);
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
   require('../migrations/003_mx_funds_prizes')(db);
+  require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
   const ins = db.prepare('INSERT INTO member (id, status) VALUES (?, 1)');
   for (let i = 1; i <= 40; i++) ins.run(i);
   db.prepare(`INSERT INTO campaign_config (key,name,category,enabled,config,budget_total,budget_used) VALUES ('signin_ladder','Escalera','extension',1,'{"days":7,"day7_cash_cents":5000}',0,0)`).run();
