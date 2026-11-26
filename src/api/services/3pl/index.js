@@ -11,6 +11,8 @@ const { isProd, mockAllowedInProd } = require('../../lib/mock-guard');
 
 const REAL_PROVIDERS = { estafeta, skydropx };
 
+function carrier() { return process.env.TPL_CARRIER || 'estafeta'; }
+
 function mode() {
   return REAL_PROVIDERS[process.env.TPL_MODE] ? process.env.TPL_MODE : 'mock';
 }
@@ -55,4 +57,4 @@ async function trackView(row) {
   return REAL_PROVIDERS[m].trackView(row);
 }
 
-module.exports = { mode, createLabel, advance, trackView, mock, estafeta, skydropx };
+module.exports = { mode, carrier, createLabel, advance, trackView, mock, estafeta, skydropx };

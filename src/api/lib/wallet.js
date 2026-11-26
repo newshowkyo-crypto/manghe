@@ -8,7 +8,7 @@
 const POOLS = {
   // D04：game_refund = 玩法流局/解散退款专用（BR/PVP），不虚增 deposit 充值对账口径
   // N05 来源对账：campaign_bonus/welcome/pwa_install/cash_direct_recycle_rebate 全仓库无调用方，删除；新增 admin_grant（G-27）
-  balance: { column: 'balance_mx', creditSources: ['deposit', 'commission', 'campaign_grant', 'game_refund', 'admin_grant'], debitSources: ['fair_open'] },
+  balance: { column: 'balance_mx', creditSources: ['deposit', 'commission', 'campaign_grant', 'game_refund', 'admin_grant', 'shipping_refund'], debitSources: ['fair_open', 'shipping_fee'] },
   prize_cash: { column: 'prize_cash', creditSources: ['recycle', 'cashout_refund', 'br_pool'], debitSources: ['cashout'] },
 };
 
