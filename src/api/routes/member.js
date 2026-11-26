@@ -16,32 +16,8 @@ router.get('/balance', (req, res) => {
   res.json({ code: 200, data });
 });
 
-// 资金记录
-router.get('/money_log', (req, res) => {
-  const { page = 1, limit = 20 } = req.query;
-  const offset = (page - 1) * limit;
-  
-  const db = getDB();
-  const logs = db.prepare(`
-    SELECT * FROM money_log
-    WHERE member_id = ?
-    ORDER BY created_at DESC
-    LIMIT ? OFFSET ?
-  `).all(req.user.id, limit, offset);
-  
-  const total = db.prepare('SELECT COUNT(*) as count FROM money_log WHERE member_id = ?')
-    .get(req.user.id).count;
-  
-  res.json({
-    code: 200,
-    data: {
-      list: logs,
-      total,
-      page: parseInt(page),
-      limit: parseInt(limit)
-    }
-  });
-});
+// 资金记录（LOOP-K N22/v1.4：返回旧余额流水 money_log——冻结体系，G-01/G-54 关停）
+router.get('/money_log', require('../lib/feature-retired').featureRetired);
 
 // 提现（已废弃，使用 member-ext.js 中的版本）
 // 此路由仅作为兼容，实际提现逻辑在 member-ext.js 中实现

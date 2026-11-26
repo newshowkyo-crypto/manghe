@@ -13,7 +13,6 @@ import { initLandingPixel } from './utils/pixel-boot'
 import currencyPlugin from './utils/currencyPlugin'
 import PwaUpdatePrompt from './components/PwaUpdatePrompt.vue'
 import PwaInstallPrompt from './components/PwaInstallPrompt.vue'
-import SiteSelector from './components/SiteSelector.vue'
 import './styles/tokens.css'
 import './styles/ux-optimizations.css'
 import './styles/rtl.css'
@@ -51,7 +50,6 @@ app.component('PwaUpdatePrompt', PwaUpdatePrompt)
 app.component('PwaInstallPrompt', PwaInstallPrompt)
 
 // 注册多站点组件
-app.component('SiteSelector', SiteSelector)
 
 // 注册 Service Worker
 if ('serviceWorker' in navigator) {

@@ -277,20 +277,6 @@ export const PAGES = [
 
   // ==================== 客户管理 ====================
   { path: '/member/index', name: 'Customer List', module: '客户管理', type: 'custom', component: 'member/MemberList' },
-  { path: '/member/level', name: '客户Level', module: '客户管理', type: 'crud', table: 'member_level', fields: [
-    { label: 'Level名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: '最Low消费', prop: 'min_consume', type: 'number', column: true, form: true, search: false },
-    { label: '最High消费', prop: 'max_consume', type: 'number', column: true, form: true, search: false },
-    { label: '折扣', prop: 'discount', type: 'number', column: true, form: true, search: false },
-    F.status,
-  ]},
-  { path: '/member/money_log', name: '资金记录', module: '客户管理', type: 'crud', table: 'money_log', fields: [
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Type', prop: 'type', type: 'text', column: true, form: false, search: true },
-    { label: 'Amount', prop: 'amount', type: 'number', column: true, form: false, search: false },
-    { label: '变动后Balance', prop: 'after_bal', type: 'number', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  ]},
   { path: '/member/qiandao_log', name: 'Check-in记录', module: '客户管理', type: 'crud', table: 'qiandao_log', fields: [
     { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
     { label: 'Check-in天数', prop: 'day', type: 'number', column: true, form: false, search: false },
@@ -349,11 +335,6 @@ export const PAGES = [
   { path: '/newer/present', name: '一周限定', module: '消息与活动', type: 'crud', table: 'newer_present', fields: [
     { label: 'Name', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: '奖励', prop: 'reward', type: 'number', column: true, form: true, search: false },
-    F.status,
-  ]},
-  { path: '/task', name: '每日必领', module: '消息与活动', type: 'crud', table: 'task', fields: [
-    { label: '任务名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: '奖励值', prop: 'reward_val', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
   { path: '/cdkey', name: 'Códigos de canje列表', module: '消息与活动', type: 'crud', table: 'cdkey', fields: [
@@ -416,28 +397,6 @@ export const PAGES = [
   ]},
 
   // ==================== Cupones ====================
-  { path: '/coupon/shop', name: '商城Cupones', module: 'Cupones', type: 'crud', table: 'coupon_shop', fields: [
-    { label: '券名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: '面额', prop: 'amount', type: 'number', column: true, form: true, search: false },
-    { label: '门槛', prop: 'threshold', type: 'number', column: true, form: true, search: false },
-    F.status,
-  ]},
-  { path: '/coupon/integral', name: 'PuntosCupones', module: 'Cupones', type: 'crud', table: 'coupon_integral', fields: [
-    { label: '券名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Points', prop: 'points', type: 'number', column: true, form: true, search: false },
-    F.status,
-  ]},
-  { path: '/coupon', name: 'Cupones列表', module: 'Cupones', type: 'crud', table: 'coupon', fields: [
-    { label: '券名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Type', prop: 'type', type: 'text', column: true, form: true, search: true },
-    { label: '面额', prop: 'amount', type: 'number', column: true, form: true, search: false },
-    F.status,
-  ]},
-  { path: '/member/coupon', name: '客户Cupones', module: 'Cupones', type: 'crud', table: 'member_coupon', fields: [
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: '模板ID', prop: 'template_id', type: 'number', column: true, form: false, search: false },
-    { label: 'Status', prop: 'status', type: 'switch', column: true, form: false, search: false },
-  ]},
 
   // ==================== 排行 ====================
   { path: '/rank/prize_log', name: '发放记录', module: '排行', type: 'crud', table: 'rank_prize_log', fields: [

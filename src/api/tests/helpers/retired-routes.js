@@ -246,6 +246,26 @@ const RETIRED_ROUTES = {
       "path": "/api/prizeRecord/move_out_safe_box"
     }
   ],
+  // N22：上游账户功能（旧余额流水读口 ×4、年龄确认 ×1、消息中心 ×1、资料/优惠券/团队 ×3、任务中心 ×1、积分商城读口 ×5、VIP 等级 ×2）
+  N22: [
+    { method: 'GET', path: '/api/member/money_log' }, // member.js 与 member-ext.js 两处定义同一路径（一清单条目，测试双验）
+    { method: 'GET', path: '/api/member/balance_records' },
+    { method: 'GET', path: '/api/member/get_day_money' },
+    { method: 'POST', path: '/api/compliance/age_confirm' },
+    { method: 'GET', path: '/api/member/message/list' },
+    { method: 'GET', path: '/api/member/get_user_info' },
+    { method: 'POST', path: '/api/member/change_info' },
+    { method: 'GET', path: '/api/member/get_my_coupon' },
+    { method: 'GET', path: '/api/member/get_my_team' },
+    { method: 'GET', path: '/api/task/center' },
+    { method: 'GET', path: '/api/integral_points_goods/get_categories' },
+    { method: 'GET', path: '/api/integral_points_goods/goods_list' },
+    { method: 'GET', path: '/api/integral_points_goods/goods_detail' },
+    { method: 'GET', path: '/api/integral_points_coupon/detail' },
+    { method: 'GET', path: '/api/integral_points_coupon/index' },
+    { method: 'GET', path: '/api/common/get_member_level' },
+    { method: 'GET', path: '/api/common/get_member_consumption_level' },
+  ],
 };
 
 // ───────────────────── ② 支架 ─────────────────────

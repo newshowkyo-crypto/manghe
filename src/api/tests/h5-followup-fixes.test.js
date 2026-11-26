@@ -1179,11 +1179,11 @@ test('追加修复 10｜前一条被顶掉、后一条紧接着顶上时校准�
 
 // ═══════════ LOOP-K N01：提现链路下线后的余额页 / 邀请页 ═══════════
 
-test('LOOP-K N01｜Balance.vue 只展示双池：不再请求 /member/balance，模板不再出现旧余额卡片', async (t) => {
+test('LOOP-K N01｜Balance.vue 只展示双池：不再请求 /member/balance，模板不再出现旧余额卡片（N22：余额页加流水列表——请求集变为 wallet + wallet_ledger）', async (t) => {
   const b = installBrowser(t, { token: 'tok' });
   const i18n = makeT('es-MX');
-  const api = fakeApi((m, url) => (url === '/member/wallet' ? { code: 200, data: { balance: 55500, prize_cash: 66600, currency: 'MXN' } } : { code: 200, data: null }));
-  const loaded = loadComponent('views/Balance.vue', { vue, '../utils/api': { default: api }, '../utils/money': { fmtMinor: (c) => String(c), setActiveCurrency() {} } });
+  const api = fakeApi((m, url) => (url === '/member/wallet' ? { code: 200, data: { balance: 55500, prize_cash: 66600, currency: 'MXN' } } : url === '/member/wallet_ledger' ? { code: 200, data: { total: 0, list: [] } } : { code: 200, data: null }));
+  const loaded = loadComponent('views/Balance.vue', { vue, '../utils/api': { default: api }, '../utils/money': { fmtMinor: (c) => String(c), setActiveCurrency() {} }, '../stores/user': { useUserStore: () => ({ isLoggedIn: true }) } });
   assert.ok(!loaded.source.includes('/member/balance'), '源码不应再请求 /member/balance');
   const out = await renderHtml(loaded, { t: i18n.t });
   assert.ok(!out.html.includes(i18n.text('balancePage.available_balance')), '渲染结果不应含旧余额卡片（balancePage.available_balance）：' + out.html.slice(0, 200));
@@ -1191,25 +1191,14 @@ test('LOOP-K N01｜Balance.vue 只展示双池：不再请求 /member/balance，
   assert.ok(out.html.includes(i18n.text('mxpool.retirable_label')), '可提现余额卡片照常');
   const m = mountOptions(t, loaded.comp);
   await settle();
-  assert.deepStrictEqual(api.calls.map((c) => c.url), ['/member/wallet'], '挂载后只应请求 /member/wallet');
+  assert.deepStrictEqual(api.calls.map((c) => c.url), ['/member/wallet', '/member/wallet_ledger'], '挂载后请求 wallet + wallet_ledger（N22/G-77 流水列表）');
   assert.deepStrictEqual([...out.warnings, ...m.warnings], []);
 });
 
-test('LOOP-K N01｜BalanceIndex.vue：无提现按钮、不请求 /member/balance，渲染无旧余额与积分文案', async (t) => {
-  const b = installBrowser(t, { token: 'tok' });
-  const i18n = makeT('es-MX');
-  const api = fakeApi(() => ({ code: 200, data: { list: [] } }));
-  const loaded = loadComponent('views/features/BalanceIndex.vue', { vue, 'vue-router': { useRouter: () => ({ push() {} }) }, '../../utils/api': { default: api } });
-  assert.ok(!loaded.source.includes("api.get('/member/balance'"), '源码不应再请求 /member/balance（balance_records 除外）');
-  assert.ok(!loaded.source.includes('goWithdraw'), '源码不应再有 goWithdraw');
-  const out = await renderHtml(loaded, { t: i18n.t });
-  assert.ok(!out.html.includes(i18n.text('balanceIndex.integral_label')), '渲染结果不应含 balanceIndex.integral_label');
-  assert.ok(!out.html.includes(i18n.text('balanceIndex.withdraw')), '渲染结果不应含提现按钮文案');
-  assert.ok(out.html.includes(i18n.text('balanceIndex.recharge')), '充值按钮保留');
-  const m = mountOptions(t, loaded.comp);
-  await settle();
-  assert.ok(!api.calls.some((c) => c.url === '/member/balance'), '不应请求 /member/balance：' + JSON.stringify(api.calls.map((c) => c.url)));
-  assert.deepStrictEqual([...out.warnings, ...m.warnings], []);
+test('LOOP-K N01｜BalanceIndex.vue 已随 N22 退役（页面对应旧余额流水页，读 money_log 体系）；组件文件不存在', () => {
+  const fs = require('fs');
+  const path = require('path');
+  assert.ok(!fs.existsSync(path.join(H5SRC, 'views/features/BalanceIndex.vue')), 'BalanceIndex.vue 应已删除');
 });
 
 test('LOOP-K N01｜Invite.vue：明示佣金不可提现并加载明细，不再有提现按钮', async (t) => {

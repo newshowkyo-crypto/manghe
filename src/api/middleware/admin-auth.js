@@ -54,7 +54,9 @@ const ROLE_PERMISSIONS = {
 const SENSITIVE_FIELDS = ['password', 'password_hash', 'salt', 'secret', 'api_key', 'token'];
 
 // 只读表（不允许 create/update/delete）
-const READONLY_TABLES = ['money_log', 'prize_record', 'blind_box_order', 'probability_version', 'withdrawal', 'member_bank'];
+// LOOP-K N22（G-54/G-81）：上游账户功能关闭后，对应表一并只读——券体系、任务、会员等级、旧签到记录
+const READONLY_TABLES = ['money_log', 'prize_record', 'blind_box_order', 'probability_version', 'withdrawal', 'member_bank',
+  'coupon', 'coupon_template', 'coupon_shop', 'coupon_integral', 'member_coupon', 'task', 'member_task', 'member_level', 'member_consumption_level', 'member_qiandao_log'];
 
 // 只能经专用接口改动的表（LOOP-K N03 / G-26）：盒价与槽位只允许走带期望价值守卫的专用接口，
 // 通用增删改的 import / delete / batchDelete 一律拒绝（create/update/batchUpdate/batchStatus 另有守卫）

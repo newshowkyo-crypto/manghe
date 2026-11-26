@@ -26,7 +26,7 @@ const SIX_PACKS = [...SPANISH, 'en-US']; // = ['es-MX','es-419','en-US']（N20 �
 const REACHABLE_DIRS = ['components/home', 'components/popup', 'components/onboarding', 'components/warehouse'];
 const REACHABLE_FILES = [ // 相对 src/h5/src，共 40 个点名文件（另加四个目录下全部 .vue；N01 删 Withdraw、N02 删 SignIn/OpenBox、N04 删 OrderDetails/ConfirmOrder/PaySuccess/PickOrder）
   'App.vue', 'layouts/TabBar.vue', 'components/Countdown.vue',
-  ...['Home', 'Shop', 'Welfare', 'Warehouse', 'My', 'Login', 'BoxDetail', 'Balance', 'Invite', 'MyOrders', 'Address', 'Coupon', 'Vip'].map((n) => `views/${n}.vue`),
+  ...['Home', 'Shop', 'Welfare', 'Warehouse', 'My', 'Login', 'BoxDetail', 'Balance', 'Invite', 'MyOrders', 'Address'].map((n) => `views/${n}.vue`), // N22：Coupon/Vip.vue 已删
   ...['SigninLadder', 'BoxRain', 'Leaderboard'].map((n) => `views/campaign/${n}.vue`),
   ...['Cashout', 'CashoutLog'].map((n) => `views/my/${n}.vue`), // N04：OrderDetails.vue 已删
   ...['BrLobby', 'BrTournament', 'BrRoom'].map((n) => `views/battle-royale/${n}.vue`),
@@ -199,12 +199,12 @@ test('C5 口径自检：提取正则与英文判定在合成样例上按预期�
 
 test('C5 可达清单：40 个点名文件齐全、四个目录都有 .vue、提取到的键数不低于下限', (t) => {
   const { files, dirFiles, usedIn } = reachable();
-  assert.strictEqual(REACHABLE_FILES.length, 39, '点名文件数应为 39（N08 退役 AddressIndex.vue）');
+  assert.strictEqual(REACHABLE_FILES.length, 37, '点名文件数应为 37（N08 退役 AddressIndex.vue；N22 删 Coupon/Vip.vue）');
   assert.strictEqual(files.length, REACHABLE_FILES.length + dirFiles.length);
   assert.strictEqual(new Set(files).size, files.length, '可达文件不得重复');
   for (const d of REACHABLE_DIRS) assert.ok(dirFiles.some((f) => f.startsWith(d + '/')), d + ' 下未找到任何 .vue');
   // 提取器若静默失效（正则被改坏、文件读成空），英文数会假性归零——用键数下限兜底（2026-11-25 基线：62 文件 / 466 键）
-  assert.ok(usedIn.size >= 350, `提取到的 i18n 键仅 ${usedIn.size} 个（N04 实测 360；N01-N04 逐卡下线了携带大量文案的上游页面），疑似提取器失效`);
+  assert.ok(usedIn.size >= 330, `提取到的 i18n 键仅 ${usedIn.size} 个（N04 实测 360；N22 又删了 Coupon/Vip 等 27 个上游页面），疑似提取器失效`);
   t.diagnostic(`可达文件 ${files.length}（点名 ${REACHABLE_FILES.length} + 目录 ${dirFiles.length}），引用键 ${usedIn.size}，受检键 ${checkedKeys().length}`);
 });
 
@@ -394,7 +394,7 @@ test('C5 追加修复 9｜扫描器盲区：带参数的 t(\'key\', {…}) 调�
   const usedIn = new Map();
   for (const f of sourceFiles(H5SRC)) for (const m of fs.readFileSync(f, 'utf8').matchAll(PARAM_CALL_RE)) usedIn.set(m[1], (usedIn.get(m[1]) || []).concat(path.relative(H5SRC, f).split(path.sep).join('/')));
   // 提取器若静默失效（正则被改坏），键数会假性归零——用下限兜底（2026-11-26 基线：55 键）
-  assert.ok(usedIn.size >= 45, `带参数调用的键仅 ${usedIn.size} 个（N04 实测 49），疑似提取器失效`);
+  assert.ok(usedIn.size >= 35, `带参数调用的键仅 ${usedIn.size} 个（N04 实测 49；N22 删页后剩 39），疑似提取器失效`);
   assert.ok(usedIn.has('home.flash_bar'), '提取自检：应能提取到 FlashAlert.vue 里的 home.flash_bar，实际用于 ' + JSON.stringify(usedIn.get('home.flash_bar')));
   const missing = [];
   for (const pack of SIX_PACKS) {

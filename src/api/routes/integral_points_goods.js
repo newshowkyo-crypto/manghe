@@ -22,50 +22,13 @@ function normalizeMemberCurrency(db, memberId) {
 function fail(code, msg) { throw Object.assign(new Error(msg), { businessCode: code }); }
 
 // ==================== 积分商品分类 ====================
-router.get('/get_categories', (req, res) => {
-  const db = getDB();
-  const categories = db.prepare('SELECT * FROM integral_goods_category WHERE status = 1').all();
-  res.json({ code: 200, msg: 'success', data: categories });
-});
+router.get('/get_categories', require('../lib/feature-retired').featureRetired); // LOOP-K N22/N21 U14
 
 // ==================== 积分商品列表 ====================
-router.get('/goods_list', (req, res) => {
-  const { page = 1, limit = 12, myself_level = 0, can_exchange = 0, category_id } = req.query;
-  const db = getDB();
-  
-  let whereClause = 'WHERE status = 1';
-  const params = [];
-  
-  if (category_id) {
-    whereClause += ' AND category_id = ?';
-    params.push(category_id);
-  }
-  
-  if (can_exchange === '1') {
-    whereClause += ' AND integral_price > 0';
-  }
-  
-  const list = db.prepare(`
-    SELECT * FROM integral_goods
-    ${whereClause}
-    ORDER BY id DESC LIMIT ? OFFSET ?
-  `).all(...params, limit, (page - 1) * limit);
-  
-  res.json({ code: 200, msg: 'success', data: list });
-});
+router.get('/goods_list', require('../lib/feature-retired').featureRetired); // LOOP-K N22/N21 U14
 
 // ==================== 积分商品详情 ====================
-router.get('/goods_detail', (req, res) => {
-  const { id } = req.query;
-  const db = getDB();
-  
-  const goods = db.prepare('SELECT * FROM integral_goods WHERE id = ?').get(id);
-  if (!goods) {
-    return res.json({ code: 404, msg: '商品不存在', data: null });
-  }
-  
-  res.json({ code: 200, msg: 'success', data: goods });
-});
+router.get('/goods_detail', require('../lib/feature-retired').featureRetired); // LOOP-K N22/N21 U14
 
 // ==================== 积分兑换商品 ====================
 router.post('/exchange_goods', require('../lib/feature-retired').featureRetired); // LOOP-K N02：积分兑换写冻结字段，G-22 关停

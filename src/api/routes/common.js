@@ -299,18 +299,10 @@ router.get('/get_challengers_count', handle(req=>lord.getChallengersCount(getDB(
 router.post('/lord_acquire', authMiddleware, handle(req=>lord.acquireXiang(getDB(), req.user.id, req.body.box_id ?? req.body.blind_box_id, req.body.xiang_number)));
 
 // ==================== 会员等级 ====================
-router.get('/get_member_level', (req, res) => {
-  const db = getDB();
-  const levels = db.prepare('SELECT * FROM member_level WHERE status = 1 ORDER BY sort ASC').all();
-  res.json({ code: 200, msg: 'success', data: levels });
-});
+router.get('/get_member_level', require('../lib/feature-retired').featureRetired); // LOOP-K N22/N21 M7：上游 VIP 等级关闭（G-54）
 
 // ==================== 会员消费等级 ====================
-router.get('/get_member_consumption_level', (req, res) => {
-  const db = getDB();
-  const levels = db.prepare('SELECT * FROM member_consumption_level ORDER BY sort ASC').all();
-  res.json({ code: 200, msg: 'success', data: levels });
-});
+router.get('/get_member_consumption_level', require('../lib/feature-retired').featureRetired); // LOOP-K N22/N21 M7
 
 // ==================== 商店优惠券信息 ====================
 router.get('/get_shop_coupon_info', (req, res) => {

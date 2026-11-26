@@ -25,25 +25,7 @@ function recordMoneyLog(db, memberId, type, amount, remark) {
   `).run(memberId, type, amount, beforeBal, afterBal, remark || null);
 }
 
-router.get('/center', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-
-  const tasks = db.prepare('SELECT * FROM task WHERE status = 1').all();
-  const userTasks = db.prepare('SELECT * FROM member_task WHERE member_id = ?').all(memberId);
-
-  const taskList = tasks.map(t => {
-    const userTask = userTasks.find(ut => ut.task_id === t.id);
-    return {
-      ...t,
-      progress: userTask ? userTask.progress : 0,
-      completed: userTask ? userTask.completed : 0,
-      received: userTask ? userTask.received : 0,
-    };
-  });
-
-  res.json({ code: 200, msg: 'success', data: taskList });
-});
+router.get('/center', require('../lib/feature-retired').featureRetired); // LOOP-K N22/N21 F1：上游任务中心随清单关闭（receive 已 410）
 
 router.post('/receive', require('../lib/feature-retired').featureRetired); // LOOP-K N02：任务奖励写冻结字段，G-22 关停
 

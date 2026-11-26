@@ -20,8 +20,6 @@ const routes = [
   { path: '/order', name: 'myOrders', component: () => import('../views/MyOrders.vue') },
   { path: '/address', name: 'address', component: () => import('../views/Address.vue') },
   { path: '/address/edit/:id?', name: 'addressEdit', component: () => import('../views/features/AddressEdit.vue') },
-  { path: '/coupon', name: 'coupon', component: () => import('../views/Coupon.vue') },
-  { path: '/vip', name: 'vip', component: () => import('../views/Vip.vue') },
 
   // ==================== Fair 公示与验证（J07） ====================
   { path: '/campaign/signin', name: 'campaignSignin', component: () => import('../views/campaign/SigninLadder.vue') },
@@ -61,17 +59,11 @@ const routes = [
   { path: '/gameplay/welfare/chooseGift', name: 'welfareChooseGift', component: () => import('../views/gameplay/WelfareChooseGift.vue') },
   { path: '/gameplay/ranking', name: 'rankingIndex', component: () => import('../views/gameplay/RankingIndex.vue') },
 
-  // ==================== 功能页 ====================
-  { path: '/features/taskCenter', name: 'taskCenter', component: () => import('../views/features/TaskCenter.vue') },
+  // ==================== 功能页（LOOP-K N22：上游账户页按 N21 清单移除） ====================
   { path: '/features/address', name: 'addressIndex', redirect: '/address' },
   { path: '/features/address/edit/:id?', name: 'addressEditLegacy', redirect: (to) => to.params.id ? `/address/edit/${to.params.id}` : '/address/edit' },
-  { path: '/features/exchange', name: 'exchangeCenter', component: () => import('../views/features/ExchangeCenter.vue') },
-  { path: '/features/balance', name: 'balanceIndex', component: () => import('../views/features/BalanceIndex.vue') },
-  { path: '/features/recharge', name: 'rechargeIndex', component: () => import('../views/features/RechargeIndex.vue') },
-  { path: '/features/recharge/detail/:id', name: 'rechargeDetail', component: () => import('../views/features/RechargeDetail.vue') },
   { path: '/features/realNameAuth', redirect: '/kyc' },
   { path: '/features/accountSecurity', name: 'accountSecurity', component: () => import('../views/features/AccountSecurity.vue') },
-  { path: '/features/message', name: 'messageIndex', component: () => import('../views/features/MessageIndex.vue') },
   { path: '/features/onlineService', name: 'onlineService', component: () => import('../views/features/OnlineService.vue') },
 
   // ==================== 协议 / 帮助 ====================
@@ -84,30 +76,12 @@ const routes = [
   { path: '/info/about', name: 'about', component: () => import('../views/info/About.vue') },
   { path: '/info/feedback', name: 'feedback', component: () => import('../views/info/Feedback.vue') },
 
-  // ==================== 首页类 ====================
-  { path: '/pages/home/codeBonus/index', name: 'codeBonus', component: () => import('../views/home/CodeBonus.vue') },
-  { path: '/pages/home/dailyBenefits/index', name: 'dailyBenefits', component: () => import('../views/home/DailyBenefits.vue') },
-  { path: '/pages/home/hotBox/index', name: 'hotBox', component: () => import('../views/home/HotBox.vue') },
-  { path: '/pages/home/newsContent/index', name: 'newsContent', component: () => import('../views/home/NewsContent.vue') },
-  { path: '/pages/home/webView/index', name: 'webView', component: () => import('../views/home/WebView.vue') },
-  { path: '/pages/home/weekLimit/index', name: 'weekLimit', component: () => import('../views/home/WeekLimit.vue') },
+  // ==================== 首页类（LOOP-K N22：上游营销页按 N21 清单移除） ====================
 
-  // ==================== 我的类 ====================
+  // ==================== 我的类（LOOP-K N22：按 N21 清单移除；保留 agreement/privacy/setUp 待审项） ====================
   { path: '/pages/my/agreement/index', name: 'agreement', component: () => import('../views/my/Agreement.vue') },
-  { path: '/pages/my/complaint/detail', name: 'complaintDetail', component: () => import('../views/my/complaint/ComplaintDetail.vue') },
-  { path: '/pages/my/complaint/index', name: 'complaintIndex', component: () => import('../views/my/complaint/ComplaintIndex.vue') },
-  { path: '/pages/my/complaint/policy', name: 'complaintPolicy', component: () => import('../views/my/complaint/ComplaintPolicy.vue') },
-  { path: '/pages/my/complaint/submit', name: 'complaintSubmit', component: () => import('../views/my/complaint/ComplaintSubmit.vue') },
-  { path: '/pages/my/gift/index', name: 'gift', component: () => import('../views/my/Gift.vue') },
-  { path: '/pages/my/login', name: 'myLogin', component: () => import('../views/my/MyLogin.vue') },
-  { path: '/pages/my/points/index', name: 'points', component: () => import('../views/my/Points.vue') },
   { path: '/pages/my/privacy/index', name: 'privacy', component: () => import('../views/my/Privacy.vue') },
   { path: '/pages/my/setUp/index', name: 'setUp', component: () => import('../views/my/SetUp.vue') },
-  { path: '/pages/my/team/index', name: 'team', component: () => import('../views/my/Team.vue') },
-  { path: '/pages/my/userInfo/index', name: 'userInfo', component: () => import('../views/my/UserInfo.vue') },
-  { path: '/pages/my/vip/pointsGoodsInfo', name: 'vipPointsGoodsInfo', component: () => import('../views/my/vip/VipPointsGoodsInfo.vue') },
-  { path: '/pages/my/vip/pointsMall', name: 'vipPointsMall', component: () => import('../views/my/vip/VipPointsMall.vue') },
-  { path: '/pages/my/xyb/index', name: 'xyb', component: () => import('../views/my/Xyb.vue') },
 
   // ==================== 支付/商城/仓库类 ====================
   { path: '/pages/payment/result', name: 'paymentResult', component: () => import('../views/payment/Result.vue') },
@@ -132,13 +106,10 @@ const routes = [
   { path: '/pages/login', redirect: '/login' },
   { path: '/pages/my/address/form', redirect: legacyAddress },
   { path: '/pages/my/address/index', redirect: '/address' },
-  { path: '/pages/my/balance/index', redirect: '/features/balance' },
   { path: '/pages/my/certification/index', redirect: '/kyc' },
-  { path: '/pages/my/coupon/index', redirect: '/coupon' },
   { path: '/pages/my/invite/index', redirect: '/invite' },
   { path: '/pages/my/myOrder/index', redirect: '/order' },
   { path: '/pages/my/signIn/index', redirect: '/campaign/signin' },
-  { path: '/pages/my/vip/index', redirect: '/vip' },
   { path: '/pages/tabbar/home', redirect: '/' },
   { path: '/pages/tabbar/my', redirect: '/my' },
   { path: '/pages/tabbar/shop', redirect: '/shop' },
@@ -195,17 +166,12 @@ router.beforeEach(async (to, from, next) => {
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
   const needAuth = [
-    'balance', 'myOrders', 'address', 'coupon', 'invite',
-    'taskCenter', 'addressEdit', 'exchangeCenter', 'balanceIndex',
-    'rechargeIndex', 'rechargeDetail', 'kyc',
-    'accountSecurity', 'messageIndex', 'onlineService',
+    'balance', 'myOrders', 'address', 'invite',
+    'addressEdit', 'kyc',
+    'accountSecurity', 'onlineService',
     'welfareCreateRoom', 'welfareDetails', 'welfareChooseGift',
     'feedback', 'ddpPrizeList', 'ptRanking', 'rankingIndex',
-    'codeBonus', 'dailyBenefits', 'hotBox', 'newsContent', 'webView', 'weekLimit',
-    'agreement', 'complaintDetail', 'complaintIndex', 'complaintPolicy', 'complaintSubmit',
-    'gift', 'myLogin',
-    'points', 'privacy', 'setUp', 'team', 'userInfo',
-    'vipPointsGoodsInfo', 'vipPointsMall', 'xyb',
+    'agreement', 'privacy', 'setUp',
     'paymentResult', // LOOP-K N04：goodsDetails 移出 needAuth（橱窗详情游客可看，公开接口 0 个 401）
     // 充值 / 出金 / 出金记录：此前不在名单里，游客可直达出金页，填完表单提交得到 401 且没有任何反馈。
     // 升级 / 开盒结果 / 对战房间 / BR 房间：都是针对「自己的奖品或自己所在的房间」的页面，游客直达只会得到 401 与空页

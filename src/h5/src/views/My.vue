@@ -19,12 +19,9 @@
 
     <van-cell-group inset style="margin-top: 15px">
       <van-cell :title="$t('My.balance')" is-link to="/balance" icon="gold-coin-o" />
-      <van-cell :title="$t('My.points')" :value="userStore.userInfo?.integral || 0" icon="points" />
       <van-cell :title="$t('My.my_orders')" is-link to="/order" icon="orders-o" />
       <van-cell :title="$t('My.shipping_address')" is-link to="/address" icon="location-o" />
-      <van-cell :title="$t('My.coupon')" is-link to="/coupon" icon="coupon-o" />
       <van-cell :title="$t('My.daily_signin')" is-link to="/campaign/signin" icon="calendar-o" />
-      <van-cell :title="$t('My.vip_level')" is-link to="/vip" icon="diamond-o" />
       <van-cell :title="$t('My.invite_friends')" is-link to="/invite" icon="friends-o" />
       <van-cell :title="$t('accountSecurity.title')" is-link to="/features/accountSecurity" icon="setting-o" />
     </van-cell-group>

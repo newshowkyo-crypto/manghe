@@ -1,20 +1,12 @@
 /**
  * 原版 H5 compliance 路由
- * 覆盖 compliance 组静态解析补充端点
+ * LOOP-K N22（v1.5）：年龄确认接口关停——写不存在的列 member.age_confirmed，调用即报错；
+ * 本站的年龄声明在登录时完成（G-50），前端没有调用方。
  */
 const express = require('express');
-const { getDB } = require('../lib/db');
 
 const router = express.Router();
 
-// ==================== 年龄确认 ====================
-router.post('/age_confirm', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  
-  db.prepare('UPDATE member SET age_confirmed = 1 WHERE id = ?').run(memberId);
-  
-  res.json({ code: 200, msg: '确认成功', data: null });
-});
+router.post('/age_confirm', require('../lib/feature-retired').featureRetired);
 
 module.exports = router;

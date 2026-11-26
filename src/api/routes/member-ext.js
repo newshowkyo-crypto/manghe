@@ -97,93 +97,29 @@ router.post('/change_password', (req, res) => {
 router.get('/auth_status', require('../lib/feature-retired').featureRetired);
 router.post('/real_name_auth', require('../lib/feature-retired').featureRetired);
 
-// ==================== 余额记录 ====================
-router.get('/balance_records', (req, res) => {
-  const memberId = req.user.id;
-  const { page = 1, limit = 20, type } = req.query;
-  const db = getDB();
-  
-  let records;
-  if (type) {
-    records = db.prepare('SELECT * FROM money_log WHERE member_id = ? AND type = ? ORDER BY id DESC LIMIT ? OFFSET ?')
-      .all(memberId, type, limit, (page - 1) * limit);
-  } else {
-    records = db.prepare('SELECT * FROM money_log WHERE member_id = ? ORDER BY id DESC LIMIT ? OFFSET ?')
-      .all(memberId, limit, (page - 1) * limit);
-  }
-  
-  res.json({ code: 200, msg: 'success', data: records });
-});
+// ==================== 余额记录（LOOP-K N22/v1.4：读旧余额流水 money_log——冻结体系，G-01/G-54 关停） ====================
+router.get('/balance_records', require('../lib/feature-retired').featureRetired);
 
-// 兼容原版路径
-router.get('/money_log', (req, res) => {
-  const memberId = req.user.id;
-  const { type = 1, page = 1, change_type = 0 } = req.query;
-  const db = getDB();
-  
-  let records;
-  if (change_type) {
-    records = db.prepare('SELECT * FROM money_log WHERE member_id = ? AND type = ? AND change_type = ? ORDER BY id DESC LIMIT 20 OFFSET ?')
-      .all(memberId, type, change_type, (page - 1) * 20);
-  } else {
-    records = db.prepare('SELECT * FROM money_log WHERE member_id = ? AND type = ? ORDER BY id DESC LIMIT 20 OFFSET ?')
-      .all(memberId, type, (page - 1) * 20);
-  }
-  
-  res.json({ code: 200, msg: 'success', data: records });
-});
+// 兼容原版路径（LOOP-K N22/v1.4：同上关停；注意 member.js 的同名路由会先挂载生效，此处一并 410 以防回归）
+router.get('/money_log', require('../lib/feature-retired').featureRetired);
 
 router.get('/withdrawal_log', require('../lib/feature-retired').featureRetired);
 
-// ==================== 消息中心 ====================
-router.get('/message/list', (req, res) => {
-  const memberId = req.user.id;
-  const { page = 1, limit = 20 } = req.query;
-  const db = getDB();
-  
-  const messages = db.prepare(`
-    SELECT id, 'prize' as type, goods_name as title, created_at
-    FROM prize_record WHERE member_id = ? ORDER BY id DESC LIMIT ? OFFSET ?
-  `).all(memberId, limit, (page - 1) * limit);
-  
-  res.json({ code: 200, msg: 'success', data: messages });
-});
+// ==================== 消息中心（LOOP-K N22/N21 F10：上游消息中心无站内入口，随清单关闭） ====================
+router.get('/message/list', require('../lib/feature-retired').featureRetired);
 
-router.post('/message/read', (req, res) => {
-  const { id } = req.body;
-  res.json({ code: 200, msg: 'success', data: null });
-});
+router.post('/message/read', require('../lib/feature-retired').featureRetired);
 
-router.post('/message/read_all', (req, res) => {
-  res.json({ code: 200, msg: 'success', data: null });
-});
+router.post('/message/read_all', require('../lib/feature-retired').featureRetired);
 
-router.delete('/message/delete/:id', (req, res) => {
-  res.json({ code: 200, msg: 'success', data: null });
-});
+router.delete('/message/delete/:id', require('../lib/feature-retired').featureRetired);
 
-router.post('/message/clear_all', (req, res) => {
-  res.json({ code: 200, msg: 'success', data: null });
-});
+router.post('/message/clear_all', require('../lib/feature-retired').featureRetired);
 
-// ==================== 会员信息 ====================
-router.get('/get_user_info', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const member = db.prepare('SELECT id, nickname, avatar, level_id, balance, integral, invite_code FROM member WHERE id = ?').get(memberId);
-  // LOOP-K N02（G-01）：冻结字段对用户恒返回 0，字段名保留
-  if (member) { member.balance = 0; member.integral = 0; }
-  res.json({ code: 200, msg: 'success', data: member });
-});
+// ==================== 会员信息（LOOP-K N22/N21 U12：上游资料页含换绑手机流程已关——整页随清单移除；资料编辑留待审查项 E） ====================
+router.get('/get_user_info', require('../lib/feature-retired').featureRetired);
 
-router.post('/change_info', (req, res) => {
-  const memberId = req.user.id;
-  const { nickname, avatar, gender } = req.body;
-  const db = getDB();
-  
-  db.prepare('UPDATE member SET nickname = ?, avatar = ?, gender = ? WHERE id = ?').run(nickname, avatar, gender, memberId);
-  res.json({ code: 200, msg: '修改成功', data: null });
-});
+router.post('/change_info', require('../lib/feature-retired').featureRetired);
 
 // ==================== 我的卡片 ====================
 router.get('/get_my_card', (req, res) => {
@@ -194,39 +130,18 @@ router.get('/get_my_card', (req, res) => {
 });
 
 // ==================== 我的优惠券 ====================
-router.get('/get_my_coupon', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const coupons = db.prepare(`
-    SELECT mc.*, ct.name, ct.value, ct.min_amount, ct.type, ct.scope, ct.valid_days
-    FROM member_coupon mc 
-    LEFT JOIN coupon_template ct ON mc.template_id = ct.id 
-    WHERE mc.member_id = ?
-  `).all(memberId);
-  res.json({ code: 200, msg: 'success', data: coupons });
-});
+// ==================== 我的优惠券（LOOP-K N22/N21 M5：上游优惠券体系关闭，G-54） ====================
+router.get('/get_my_coupon', require('../lib/feature-retired').featureRetired);
 
-// ==================== 我的团队 ====================
-router.get('/get_my_team', (req, res) => {
-  const memberId = req.user.id;
-  const { type = 1, page = 1 } = req.query;
-  const db = getDB();
-  const team = db.prepare('SELECT * FROM member WHERE inviter_id = ? ORDER BY id DESC LIMIT 20 OFFSET ?').all(memberId, (page - 1) * 20);
-  res.json({ code: 200, msg: 'success', data: team });
-});
+// ==================== 我的团队（LOOP-K N22/N21 U11：上游团队页无入口；裂变明细在邀请页，G-23） ====================
+router.get('/get_my_team', require('../lib/feature-retired').featureRetired);
 
 // ==================== 签到（LOOP-K N02：上游签到写冻结字段，G-22 关停） ====================
 router.get('/get_qiandao_set_list', require('../lib/feature-retired').featureRetired);
 router.post('/qiandao', require('../lib/feature-retired').featureRetired);
 
-// ==================== 每日金额 ====================
-router.get('/get_day_money', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const today = new Date().toISOString().slice(0, 10);
-  const logs = db.prepare('SELECT COALESCE(SUM(amount), 0) as total FROM money_log WHERE member_id = ? AND created_at LIKE ?').get(memberId, `${today}%`);
-  res.json({ code: 200, msg: 'success', data: { total: logs.total } });
-});
+// ==================== 每日金额（LOOP-K N22/v1.4：读旧余额流水 money_log——冻结体系，G-01/G-54 关停） ====================
+router.get('/get_day_money', require('../lib/feature-retired').featureRetired);
 
 // ==================== 小程序分享二维码 ====================
 router.get('/get_wxamp_share_qrcode', (req, res) => {

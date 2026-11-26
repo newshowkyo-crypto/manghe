@@ -146,9 +146,9 @@ test('N02 读出口：五个接口的冻结字段恒 0、字段名仍在；walle
   const r3 = await request('GET', handle.url + '/api/member/info', { token: memberToken });
   assert.ok(r3.body.code === 1 || r3.body.code === 200, 'member/info 上游协议成功码 1');
   assertZeros('GET /api/member/info', r3.body.data, ['balance', 'integral', 'commission_income']);
+  // LOOP-K N22：/api/member/get_user_info 已随上游资料页关停（410，N21 U12）；读出口剩 balance/profile/info/login 四条
   const r4 = await request('GET', handle.url + '/api/member/get_user_info', { token: memberToken });
-  assert.strictEqual(r4.body.code, 200);
-  assertZeros('GET /api/member/get_user_info', r4.body.data, ['balance', 'integral']);
+  assert.strictEqual(r4.body.code, 410, 'get_user_info 已关停（N22/N21 U12）');
   // wallet 的 balance 仍等于 balance_mx（改密码会使旧令牌失效，先做这条）
   const r6 = await request('GET', handle.url + '/api/member/wallet', { token: memberToken });
   assert.strictEqual(r6.body.code, 200);
