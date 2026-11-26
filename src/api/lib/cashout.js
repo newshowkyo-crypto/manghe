@@ -68,6 +68,18 @@ function getKyc(db, memberId) {
   return db.prepare('SELECT * FROM mx_kyc WHERE member_id = ?').get(memberId) || { status: 'none', id_image_url: null };
 }
 
+function submitKyc(db, memberId, { doc_type, full_name, image_base64 }) {
+  const allowed = ['INE', 'PASSPORT', 'RESIDENCE'];
+  if (!allowed.includes(doc_type) || !String(full_name || '').trim() || typeof image_base64 !== 'string') { const e = new Error('ERR_KYC_INVALID: Datos de identidad incompletos'); e.businessCode = 422; throw e; }
+  const data = Buffer.from(image_base64, 'base64');
+  if (data.length > 5 * 1024 * 1024 || !(data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) && !(data[0] === 0x89 && data[1] === 0x50 && data[2] === 0x4e && data[3] === 0x47)) { const e = new Error('ERR_KYC_IMAGE_INVALID: Sube una imagen válida de tu identificación'); e.businessCode = 422; throw e; }
+  const current = getKyc(db, memberId); if (current.status === 'pending' || current.status === 'approved') { const e = new Error('ERR_KYC_STATE: La solicitud ya está en revisión o aprobada'); e.businessCode = 409; throw e; }
+  const dir = process.env.KYC_PRIVATE_DIR || require('path').join(__dirname, '../../private-kyc'); require('fs').mkdirSync(dir, { recursive: true }); const ref = require('crypto').randomBytes(24).toString('hex'); require('fs').writeFileSync(require('path').join(dir, ref), data, { flag: 'wx' });
+  db.prepare("INSERT INTO mx_kyc (member_id,status,id_image_url,doc_type,full_name,reject_reason,created_at,updated_at) VALUES (?, 'pending', ?, ?, ?, NULL, datetime('now'),datetime('now')) ON CONFLICT(member_id) DO UPDATE SET status='pending',id_image_url=excluded.id_image_url,doc_type=excluded.doc_type,full_name=excluded.full_name,reject_reason=NULL,updated_at=datetime('now')").run(memberId, ref, doc_type, String(full_name).trim()); return getKyc(db, memberId);
+}
+function reviewKyc(db, memberId, decision, reason, adminId) { const row=getKyc(db,memberId); if(row.status!=='pending'){const e=new Error('ERR_KYC_STATE: Solo se puede revisar una solicitud pendiente');e.businessCode=409;throw e} if(decision==='rejected'&&!String(reason||'').trim()){const e=new Error('ERR_KYC_REASON: El motivo es obligatorio');e.businessCode=422;throw e} if(!['approved','rejected'].includes(decision)){const e=new Error('ERR_KYC_DECISION: Decisión no válida');e.businessCode=422;throw e} db.prepare("UPDATE mx_kyc SET status=?,reject_reason=?,reviewed_by=?,reviewed_at=datetime('now'),updated_at=datetime('now') WHERE member_id=? AND status='pending'").run(decision,decision==='rejected'?String(reason).trim():null,adminId,memberId); return getKyc(db,memberId); }
+
+
 /** 出金打款（L05 Provider 抽象；D-J2 两步版）：mock 态同步生成（事务内直调）；
  *  real 态=网络调用（async），禁止进同步事务——由路由层事务外预创建，经 opts.payoutResult 传入回执号 */
 function payout(db, cashoutRow) {
@@ -129,4 +141,4 @@ function transition(db, cashoutId, action, opts = {}) {
   return db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashoutId);
 }
 
-module.exports = { getSettings, setSettings, getUma, setUma, getAml, validateClabe, getKyc, transition, payout, ALLOWED_TRANSITIONS };
+module.exports = { getSettings, setSettings, getUma, setUma, getAml, validateClabe, getKyc, submitKyc, reviewKyc, transition, payout, ALLOWED_TRANSITIONS };

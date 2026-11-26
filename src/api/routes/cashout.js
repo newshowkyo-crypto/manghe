@@ -100,6 +100,7 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
         (cashout_id, member_id, amount, fee, clabe, clabe_name, status, kyc_ok, uif_report_required, uma_snapshot, first_boost, country, currency, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, 'review', ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))`)
         .run(cashoutId, req.user.id, amount, fee, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, aml.mode === 'uma' ? uma.uma_mxn : 0, firstBoost, coCountry, (mC && mC.currency_code) || 'MXN');
+      if (uifRequired && db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='mx_uif_report'").get()) db.prepare('INSERT INTO mx_uif_report (cashout_id, member_id, amount_cents, currency, country, fee_cents, clabe, clabe_name, uma_mxn, threshold_uma, threshold_cents, determination_mode) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(cashoutId, req.user.id, amount, (mC && mC.currency_code) || 'MXN', coCountry, fee, clabe, String(clabe_name).trim(), aml.mode === 'uma' ? uma.uma_mxn : 0, aml.mode === 'uma' ? uma.uif_threshold_uma : 0, uifThreshold, aml.mode);
     });
     tx();
     return res.json({
@@ -113,7 +114,11 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
   }
 });
 
-// GET /api/user/cashout_log
+// KYC 用户接口：影像仅以私有引用保存，不经公开上传目录
+router.get('/api/user/kyc', authMiddleware, (req, res) => { const row = cashoutLib.getKyc(getDB(), req.user.id); return res.json({ code: 200, msg: 'success', data: { status: row.status, doc_type: row.doc_type || null, full_name: row.full_name || null, reject_reason: row.reject_reason || null, reviewed_at: row.reviewed_at || null } }) })
+router.post('/api/user/kyc', authMiddleware, (req, res) => { try { const row = cashoutLib.submitKyc(getDB(), req.user.id, req.body || {}); return res.json({ code: 200, msg: 'Solicitud de verificación enviada', data: { status: row.status } }) } catch (e) { return res.json({ code: e.businessCode || 422, msg: e.message, data: null }) } })
+
+
 router.get('/api/user/cashout_log', authMiddleware, (req, res) => {
   const db = getDB();
   const page = Math.max(1, Number(req.query.page) || 1);
