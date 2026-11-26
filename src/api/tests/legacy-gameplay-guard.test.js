@@ -65,8 +65,9 @@ function loadGuards(legacyEnv) {
 }
 test('N23 ② 守卫真实执行：关闭时名单内 next("/")、开关打开放行；新玩法两种状态都放行', async (t) => {
   // 用一个可切换的全局来模拟 import.meta.env 两态
+  // （K4-review 清理：原先这里还向 H5 源码树写入 router/legacy-check-stub.js，
+  //   router/index.js 从未引用它，属 N23 调试残留，已随静态文件一并删除）
   globalThis.__N23_LEGACY_ON = false;
-  fs.writeFileSync(path.join(H5SRC, 'router/legacy-check-stub.js'), 'exports.check = (p) => globalThis.__N23_CHECK(p);\n');
   const envs = [undefined, 'on'];
   for (const envVal of envs) {
     const { guards } = loadGuards(envVal);
