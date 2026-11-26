@@ -54,7 +54,7 @@ function recycle(db, memberId, items) {
       const params = loadRecycleParams(db, it.user_goods_id, memberId);
       if (params.error) {
         const e = new Error(`ERR_RECYCLE_${params.error}: 物品 ${it.user_goods_id} 参数缺失`);
-        e.businessCode = params.error === 'PRIZE_NOT_FOUND' ? 404 : 422;
+        e.businessCode = params.error === 'PRIZE_NOT_FOUND' ? 404 : (params.error === 'SHIPPING_IN_PROGRESS' ? 409 : 422);
         throw e;
       }
       // 防并发红线：条件更新（status 0→1），抢不到即整单回滚

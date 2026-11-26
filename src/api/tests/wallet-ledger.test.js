@@ -35,8 +35,8 @@ function runMigrations(db, list) {
 const ledgers = (db, memberId) => db.prepare('SELECT * FROM mx_wallet_ledger WHERE member_id = ? ORDER BY id').all(memberId || undefined);
 
 test('红线 1-f ⑦ 来源清单恰为需求 3 的四组', () => {
-  assert.deepStrictEqual([...wallet.POOLS.balance.creditSources].sort(), ['admin_grant', 'campaign_grant', 'commission', 'deposit', 'game_refund']);
-  assert.deepStrictEqual([...wallet.POOLS.balance.debitSources].sort(), ['fair_open']);
+  assert.deepStrictEqual([...wallet.POOLS.balance.creditSources].sort(), ['admin_grant', 'campaign_grant', 'commission', 'deposit', 'game_refund', 'shipping_refund']);
+  assert.deepStrictEqual([...wallet.POOLS.balance.debitSources].sort(), ['fair_open', 'shipping_fee']);
   assert.deepStrictEqual([...wallet.POOLS.prize_cash.creditSources].sort(), ['br_pool', 'cashout_refund', 'recycle']);
   assert.deepStrictEqual([...wallet.POOLS.prize_cash.debitSources].sort(), ['cashout']);
 });
