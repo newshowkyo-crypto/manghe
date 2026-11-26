@@ -17,6 +17,12 @@
             <van-checkbox v-model="smsAdult" shape="square" style="padding: 8px 16px">
               <span style="font-size: 12px">{{ $t('login.adult_confirm') }}</span>
             </van-checkbox>
+            <div style="padding: 0 16px 4px; font-size: 12px; line-height: 1.8; color: var(--text-secondary)">
+              <span>{{ $t('login.legal_read') }} </span>
+              <router-link style="color: var(--info); margin-right: 6px" to="/info/protocol/terms">{{ $t('legal.terms') }}</router-link>
+              <router-link style="color: var(--info); margin-right: 6px" to="/info/protocol/privacy">{{ $t('legal.privacy') }}</router-link>
+              <router-link style="color: var(--info)" to="/info/protocol/adult_self_exclusion">{{ $t('legal.adult_self_exclusion') }}</router-link>
+            </div>
           </van-cell-group>
           <div class="btn-group">
             <van-button type="danger" block round :loading="smsLoading" :disabled="!smsAdult" @click="handleSmsLogin">{{ $t('login.submit_login') }}</van-button>

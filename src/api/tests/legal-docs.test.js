@@ -32,20 +32,20 @@ test('N29 ① 种子幂等：跑两遍第二遍 0 插入；运营改动不被覆
   const db = getDB();
   ensureAgreement(db);
   const r1 = run(db);
-  assert.strictEqual(r1.inserted, 2, '第一遍插入 2：' + JSON.stringify(r1));
+  assert.strictEqual(r1.inserted, 5, '第一遍插入 5（N29 两篇+N30 三篇）：' + JSON.stringify(r1));
   assert.strictEqual(r1.skipped, 0);
   db.prepare("UPDATE agreement SET title = 'Editado por运营' WHERE type = 'terms'").run();
   const r2 = run(db);
   assert.strictEqual(r2.inserted, 0, '第二遍 0 插入');
-  assert.strictEqual(r2.skipped, 2);
+  assert.strictEqual(r2.skipped, 5);
   assert.strictEqual(db.prepare("SELECT title FROM agreement WHERE type = 'terms'").get().title, 'Editado por运营', '运营改动不被覆盖');
 });
 
 test('N29 ② listDocs：仅 status=1 的单篇、按 sort 排序、无 content 字段', () => {
   const db = getDB();
   const rows = listDocs(db);
-  assert.strictEqual(rows.length, 2);
-  assert.deepStrictEqual(rows.map((r) => r.type), ['terms', 'privacy'], '按 sort 排序');
+  assert.strictEqual(rows.length, 5);
+  assert.deepStrictEqual(rows.map((r) => r.type), ['terms', 'privacy', 'adult_self_exclusion', 'fairness', 'purchase_shipping'], '按 sort 排序');
   for (const r of rows) {
     assert.ok(!('content' in r), '列表不带 content');
     assert.ok(DOC_TYPES.includes(r.type));
@@ -241,6 +241,40 @@ test('N29 ⑧b ProtocolDetail：带 type 参数请求；404 渲染空态', async
   assert.deepStrictEqual(calls[0], { type: 'nope' }, '按 type 参数请求');
   assert.strictEqual(ret.detail ? ret.detail.value === null : true, true, '404 → detail 为 null（空态）');
   assert.ok(ret.detail && ret.detail.value === null, '404 → detail 为 null');
+});
+
+// ═══════════ N30 追加：三处入口组件用例 ═══════════
+test('N30 Login：链接行渲染三个文档链接；点击不切换复选框', async (tc) => {
+  const stubApi = { post: async () => ({ code: 200, data: {} }), get: async () => ({ code: 200, data: null }) };
+  installBrowser(tc);
+  const loaded = loadComponentExposed('views/Login.vue', { vue, vant: { showToast() {} }, '../utils/currency-store': { refreshCurrency: async () => {} }, '../utils/money': { fmtMinor: (c) => 'MX$' + c }, '../utils/api': { default: stubApi }, 'vue-router': { useRouter: () => ({ push() {} }), useRoute: () => ({ params: {}, query: {} }) }, 'vue-i18n': { useI18n: () => ({ t }) }, '../stores/user': { useUserStore: () => ({ isLoggedIn: false }) } });
+  const ret = loaded.returned;
+  // <script setup>：smsAdult 绑定
+  const smsAdult = ret.smsAdult;
+  assert.ok(smsAdult, 'smsAdult 绑定存在');
+  assert.strictEqual(smsAdult.value, false, '初始未勾选');
+  // 编译后的 render 引用三个链接目标
+  const r = sfc.compileTemplate({ source: loaded.descriptor.template.content, filename: loaded.rel, id: 'qn30', compilerOptions: loaded.bindings ? { bindingMetadata: loaded.bindings } : {} });
+  for (const target of ['/info/protocol/terms', '/info/protocol/privacy', '/info/protocol/adult_self_exclusion']) {
+    assert.ok(r.code.includes(target), 'render 含链接 ' + target);
+  }
+  // router-link 不切换复选框（链接是独立元素，不落在 checkbox 内）：源码级——链接行在 van-checkbox 外
+  const tpl = loaded.descriptor.template.content;
+  const checkboxEnd = tpl.indexOf('</van-checkbox>');
+  const linkRow = tpl.indexOf('/info/protocol/terms');
+  assert.ok(linkRow > checkboxEnd, '链接行在复选框之外（点击不切换勾选）');
+});
+
+test('N30 Cashout/ShipDialog：各渲染指向 /info/protocol/purchase_shipping 的链接', (tc) => {
+  for (const [rel, stubs] of [
+    ['views/my/Cashout.vue', { vue, vant: { showToast() {}, showConfirmDialog() {} }, '../utils/currency-store': { refreshCurrency: async () => {} }, '../../utils/currency-store': { refreshCurrency: async () => {} }, '../utils/money': { fmtMinor: (c) => 'MX$' + c, majorToMinor: () => 0, getActiveCurrency: () => 'MXN' }, '../../utils/money': { fmtMinor: (c) => 'MX$' + c, majorToMinor: () => 0, getActiveCurrency: () => 'MXN' }, '../../utils/api': { default: { get: async () => ({ code: 200, data: null }), post: async () => ({ code: 200, data: null }) } }, '../stores/user': { useUserStore: () => ({ isLoggedIn: false }) }, 'vue-router': { useRouter: () => ({ push() {} }), useRoute: () => ({ params: {}, query: {} }) } }],
+    ['components/warehouse/ShipDialog.vue', { vue, vant: { showToast() {} }, '../utils/currency-store': { refreshCurrency: async () => {} }, '../../utils/currency-store': { refreshCurrency: async () => {} }, '../utils/money': { fmtMinor: (c) => 'MX$' + c }, '../../utils/money': { fmtMinor: (c) => 'MX$' + c, majorToMinor: () => 0, getActiveCurrency: () => 'MXN' }, '../../utils/api': { default: { get: async () => ({ code: 200, data: null }), post: async () => ({ code: 200, data: null }) } }, '../../utils/originalApi': { default: { get: async () => ({ code: 200, data: null }) } }, 'vue-router': { useRouter: () => ({ push() {} }), useRoute: () => ({ params: {}, query: {} }) }, 'vue-i18n': { useI18n: () => ({ t }) } }],
+  ]) {
+    const loaded = loadComponent(rel, stubs);
+    const r = sfc.compileTemplate({ source: loaded.descriptor.template.content, filename: loaded.rel, id: 'qn30' + rel.length, compilerOptions: loaded.bindings ? { bindingMetadata: loaded.bindings } : {} });
+    assert.ok(r.code.includes('/info/protocol/purchase_shipping'), rel + ' render 含 purchase_shipping 链接');
+    assert.ok(loaded.descriptor.template.content.includes('co.legal_link') || loaded.descriptor.template.content.includes('wh.legal_link'), rel + ' 用语言包键');
+  }
 });
 
 test('N29 ⑧c My.vue：渲染指向 /info/protocols 的入口；游客挂载不发需登录请求', async (tc) => {

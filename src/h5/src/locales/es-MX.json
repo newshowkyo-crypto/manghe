@@ -1,4 +1,10 @@
 {
+  "legal": {
+    "terms": "Términos y condiciones",
+    "privacy": "Aviso de privacidad",
+    "adult_self_exclusion": "Mayoría de edad y autoexclusión",
+    "purchase_shipping": "Términos de compra y envío"
+  },
     "selfExclusion": {
   "title": "Exclusión voluntaria",
   "30d": "30 días",
@@ -151,6 +157,7 @@
     "i_understand": "Entiendo"
   },
   "login": {
+    "legal_read": "Lee nuestros",
     "title": "Iniciar sesión",
     "welcome": "Bienvenido",
     "mode_email_code": "Código",
@@ -2806,6 +2813,7 @@
     "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
   },
   "wh": {
+    "legal_link": "Ver términos de envío",
     "recycle_title": "Reciclar premio",
     "item": "Premio",
     "value_basis": "Valor obtenido",
@@ -2830,6 +2838,7 @@
     "run_left": "Quedan"
   },
   "co": {
+    "legal_link": "Términos de compra, reciclaje y retiro",
     "title": "Retirar vía SPEI",
     "prize_cash": "Saldo retirable",
     "fee": "Comisión",

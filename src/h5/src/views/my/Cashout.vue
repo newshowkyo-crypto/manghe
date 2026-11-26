@@ -22,6 +22,9 @@
 
       <van-button type="success" block class="btn" :loading="loading" @click="submit">{{ $t('co.submit') }}</van-button>
       <van-button plain block class="mt" to="/cashout/log">{{ $t('co.view_log') }}</van-button>
+      <div class="hint" style="margin-top: 8px">
+        <router-link style="color: var(--info)" to="/info/protocol/purchase_shipping">{{ $t('co.legal_link') }}</router-link>
+      </div>
     </div>
   </div>
 </template>

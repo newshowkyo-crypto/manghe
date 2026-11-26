@@ -17,6 +17,9 @@
         </van-cell>
       </van-radio-group>
       <div class="sh-fee" v-if="fee !== null">{{ $t('wh.freight') }}: <b>{{ fee === 0 ? 'GRATIS' : fmt(fee) }}</b></div>
+      <div style="font-size: 12px; margin: 4px 0 8px">
+        <router-link style="color: var(--info)" to="/info/protocol/purchase_shipping">{{ $t('wh.legal_link') }}</router-link>
+      </div>
       <van-button type="primary" block :loading="loading" @click="ship">{{ $t('wh.ship_confirm') }}</van-button>
       <div class="sh-label" v-if="labelNo">{{ $t('wh.label') }}: {{ labelNo }} — <span class="track-link" @click="track">{{ $t('wh.track') }}</span></div>
     </div>

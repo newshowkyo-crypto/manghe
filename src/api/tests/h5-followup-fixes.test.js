@@ -242,6 +242,8 @@ async function renderHtml(loaded, { t: translate, router, mxMoney, setup, data }
   if (mxMoney) app.config.globalProperties.mxMoney = mxMoney;
   app.config.globalProperties.$formatCurrency = (v) => String(v); // 上游全局（currencyPlugin）；N01 起余额相关模板渲染需要
   for (const tag of customTags(loaded)) app.component(tag, stub(tag));
+  // N28/N30：Login/Cashout/ShipDialog 模板新增 router-link（BUILTIN 不含其 stub），不注册会以警告污染 warnings 断言
+  app.component('router-link', stub('router-link'));
   try {
     return { html: await renderToString(app), warnings, handlers };
   } catch (error) {
