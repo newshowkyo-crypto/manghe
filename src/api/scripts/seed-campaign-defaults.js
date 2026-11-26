@@ -43,7 +43,7 @@ const DEFAULTS = [
   { key: 'welcome_stack', name: 'Pila de bienvenida (popups pre-registro)', category: 'popup', enabled: 1, budget: 0,
     config: {
       popups: [
-        { key: 'welcome_gift', delay_sec: 3, priority: 1, text: '¡Bienvenido! Tu primer caja GRATIS te espera', cta: 'Reclamar' },
+        { key: 'welcome_gift', delay_sec: 3, priority: 1, text: '¡Bienvenido! Tu primera caja gratis te espera', cta: 'Reclamar' },
         { key: 'countdown_bar', priority: 3, seconds: 899, text: 'Tu caja GRATIS expira en {mmss}' },
         { key: 'winners_toast', priority: 4, interval_sec: 8, enabled_when: 'has_real_drops' },
         { key: 'exit_retain', priority: 2, text: '¡Espera! Tu caja GRATIS sigue disponible' },

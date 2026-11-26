@@ -59,7 +59,7 @@ async function sweepNotify(db) {
   const subs = db.prepare('SELECT DISTINCT member_id FROM push_subscription').all();
   let n = 0;
   for (const s of subs.slice(0, 200)) {
-    await push.send(db, s.member_id, { title: '⚡ FLASH!', body: 'Ventana x2 activa — abre ahora' });
+    await push.send(db, s.member_id, { title: 'Bonus por apertura activo', body: 'Por tiempo limitado recibes una bonificación en tu saldo de compra al abrir tu caja. Abre ahora.' });
     n++;
   }
   return n;

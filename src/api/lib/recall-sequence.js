@@ -34,7 +34,7 @@ async function sweep(db) {
       }
     }
     const payload = nextNo === 1
-      ? { title: '¡Tu caja GRATIS sigue aquí!', body: 'MX$20 te esperan — recarga y abre' }
+      ? { title: 'Tienes un cupón de MX$20', body: 'Tu cupón vence pronto. Recarga y abre tu primera caja.' }
       : { title: 'No lo dejes para mañana', body: 'Tu primera caja te espera' };
     const r = await push.send(db, t.id, payload);
     try {

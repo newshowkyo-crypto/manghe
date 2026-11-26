@@ -116,7 +116,7 @@ function fullPhone(mobile) {
 }
 
 function smsText(code) {
-  return `Tu codigo de verificacion es: ${code}. No lo compartas.`;
+  return `Tu código de verificación es: ${code}. No lo compartas con nadie.`;
 }
 
 module.exports = { config, generateCode, send, fullPhone, smsText };

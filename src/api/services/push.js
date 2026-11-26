@@ -45,6 +45,10 @@ async function send(db, memberId, payload) {
       .run(memberId, eventId, ok > 0 ? 'sent' : 'failed', 'delivered:' + ok);
     return { status: ok > 0 ? 'sent' : 'failed' };
   } catch (e) {
+    // N34/G-83：真实态发送异常（密钥不齐/web-push 失败）不上抛——落 failed 日志供后台排查
+    db.prepare(`INSERT INTO track_event_log (event, click_id, member_id, value, event_id, channel, status, response, created_at)
+                VALUES ('push', NULL, ?, 0, ?, 'push', 'failed', ?, datetime('now'))`)
+      .run(memberId, 'push:error:' + crypto.randomUUID(), String(e.message).slice(0, 200));
     return { status: 'failed', response: String(e.message).slice(0, 200) };
   }
 }
