@@ -1613,7 +1613,7 @@
     "contact_service_to_bind": "Contacta a soporte para vincular tu teléfono",
     "change_password_developing": "Cambio de clave en desarrollo",
     "set_pay_password_developing": "Configuración de clave de pago en desarrollo",
-    "change_password_title": "Change Password",
+    "change_password_title": "Cambiar contraseña",
     "old_password": "Old Password",
     "old_password_placeholder": "Enter old password",
     "new_password": "New Password",
@@ -1624,7 +1624,11 @@
     "password_mismatch": "Passwords do not match",
     "password_too_short": "Password must be at least 6 characters",
     "password_changed": "Password changed successfully",
-    "password_change_fail": "Failed to change password"
+    "password_change_fail": "Failed to change password",
+    "set_password_title": "Establecer contraseña",
+    "password_rule": "Mínimo 6 caracteres",
+    "password_set_ok": "Contraseña establecida",
+    "password_changed_relogin": "Contraseña actualizada. Inicia sesión de nuevo"
   },
   "addressEdit": {
     "title_add": "Agregar dirección",

@@ -740,14 +740,12 @@ test('追加修复 5b｜后端登录 / 短信接口实际会返回的每一个 E
 // ═══════════ 追加修复 6：stores/user.js ═══════════
 test('追加修复 6｜login / register 在 data 为空或没有 token 时抛出带数字 code 与后端 msg 的 Error（不再是 TypeError），且不写 token', async (t) => {
   const b = installBrowser(t);
-  const cases = [ // 动作 → 后端响应 → 期望 code → 期望 message
+  const cases = [ // 动作 → 后端响应 → 期望 code → 期望 message（N19：store.register 已随 /auth/register 关停退役，数据点只剩 login）
     ['login', { code: 400, msg: '密码错误', data: null }, 400, '密码错误'],
     ['login', { code: 400, msg: '用户不存在' }, 400, '用户不存在'], // 没有 data 键
     ['login', { code: 403, msg: '账号已被禁用', data: null }, 403, '账号已被禁用'],
     ['login', { code: 200, msg: '登录成功', data: { user: { id: 1 } } }, 200, '登录成功'], // 200 但没有 token：不能当成登录成功
     ['login', { code: 400, data: null }, 400, ''], // 后端没给 msg
-    ['register', { code: 400, msg: '手机号已注册' }, 400, '手机号已注册'],
-    ['register', { code: 422, msg: 'ERR_CODE_WRONG', data: null }, 422, 'ERR_CODE_WRONG'],
   ];
   const bad = [];
   for (const [action, response, code, msg] of cases) {
@@ -765,6 +763,7 @@ test('追加修复 6｜login / register 在 data 为空或没有 token 时抛出
   }
   assert.deepStrictEqual(bad, [], 'store 失败路径不符：\n  ' + bad.join('\n  '));
   assert.ok(!b.storage.ops.some(([op]) => op === 'setItem'), '全部失败用例都不应写 token');
+  assert.strictEqual(typeof loadRealStore({ api: fakeApi() })().register, 'undefined', 'N19：store.register 已随 /auth/register 关停退役');
 });
 
 test('追加修复 6｜login / register 成功路径不变：落 token、写 userInfo、isLoggedIn 为真', async (t) => {
@@ -779,16 +778,12 @@ test('追加修复 6｜login / register 成功路径不变：落 token、写 use
   assert.deepStrictEqual(store.userInfo, { id: 9, mobile: '18800009999' });
   assert.strictEqual(store.isLoggedIn, true);
   assert.strictEqual(b.storage.getItem('token'), 'tok-login', 'token 落到 localStorage');
-  const res2 = await store.register('18800009998', 'pw2', 'INV1');
-  assert.deepStrictEqual(api.calls[1].body, { mobile: '18800009998', password: 'pw2', invite_code: 'INV1' }, '注册把邀请码带给后端');
-  assert.strictEqual(res2.data.token, 'tok-register');
-  assert.strictEqual(store.token, 'tok-register');
-  assert.strictEqual(store.isLoggedIn, true);
+  assert.strictEqual(typeof store.register, 'undefined', 'N19：store.register 已随 /auth/register 关停退役');
 });
 
 // ═══════════ 追加修复 7：Login.vue ═══════════
 /** 真实 Login.vue + 真实 user store + 真实 utils/api.js（userFacingMsg 与拦截器）；axios 传输层、toast、路由、i18n 换成记录型桩 */
-function loadLogin({ responses }) {
+function loadLogin({ responses, routeQuery = {} }) {
   const toasts = [];
   const pushed = [];
   const refresh = { calls: 0 };
@@ -796,17 +791,17 @@ function loadLogin({ responses }) {
   const instance = axiosPipeline(async (cfg) => { const r = responses(cfg); if (r instanceof HttpError) throw r; return r; });
   const { api, userFacingMsg } = loadRealApi({ instance, toasts, i18n });
   const useUserStore = loadRealStore({ api });
-  const { comp } = loadComponent('views/Login.vue', { vue, 'vue-router': { useRouter: () => ({ push: (p) => pushed.push(p) }) }, 'vue-i18n': { useI18n: () => ({ t: i18n.t }) }, vant: { showToast: (m) => toasts.push(m) }, '../stores/user': { useUserStore }, '../utils/api': { default: api, userFacingMsg }, '../utils/currency-store': { refreshCurrency: async () => { refresh.calls++; } } });
+  const { comp } = loadComponent('views/Login.vue', { vue, 'vue-router': { useRouter: () => ({ push: (p) => pushed.push(p) }), useRoute: () => ({ query: routeQuery }) }, 'vue-i18n': { useI18n: () => ({ t: i18n.t }) }, vant: { showToast: (m) => toasts.push(m) }, '../stores/user': { useUserStore }, '../utils/api': { default: api, userFacingMsg }, '../utils/currency-store': { refreshCurrency: async () => { refresh.calls++; } } });
   // compileScript 返回的绑定对象上 api 是只读 getter，不能往上叠字段：另起一个对象
   return { ...comp.setup({}, { expose() {} }), toasts, pushed, refresh, i18n, apiCalls: instance.calls };
 }
 const SMS_FAIL = (msg) => ({ code: 422, msg, data: null });
 
-test('追加修复 7｜smsErrMsg 按后端 ERR_ 码映射（9 个码 → 契约键；带说明的码取冒号前；未收录的走通用提示），不返回技术码原文', async (t) => {
+test('追加修复 7｜smsErrMsg 按后端 ERR_ 码映射（8 个码 → 契约键；带说明的码取冒号前；未收录的走通用提示），不返回技术码原文', async (t) => {
   installBrowser(t);
   const L = loadLogin({ responses: () => ({ code: 200, data: null }) });
-  const KEY = { ERR_CODE_WRONG: 'login.code_wrong', ERR_CODE_INVALID: 'login.code_wrong', ERR_CODE_EXPIRED: 'login.code_expired', ERR_CODE_LOCKED: 'login.code_locked', ERR_BAD_MOBILE: 'login.invalid_phone', ERR_NOT_REGISTERED: 'login.not_registered', ERR_ADULT_REQUIRED: 'login.adult_confirm', ERR_SMS_COOLDOWN: 'login.sms_cooldown', ERR_SMS_DAILY_LIMIT: 'login.sms_daily_limit' };
-  assert.deepStrictEqual(Object.keys(L.LOGIN_ERR).sort(), Object.keys(KEY).sort(), 'LOGIN_ERR 的键集应恰为契约点名的 9 个码');
+  const KEY = { ERR_CODE_WRONG: 'login.code_wrong', ERR_CODE_INVALID: 'login.code_wrong', ERR_CODE_EXPIRED: 'login.code_expired', ERR_CODE_LOCKED: 'login.code_locked', ERR_BAD_MOBILE: 'login.invalid_phone', ERR_ADULT_REQUIRED: 'login.adult_confirm', ERR_SMS_COOLDOWN: 'login.sms_cooldown', ERR_SMS_DAILY_LIMIT: 'login.sms_daily_limit' };
+  assert.deepStrictEqual(Object.keys(L.LOGIN_ERR).sort(), Object.keys(KEY).sort(), 'LOGIN_ERR 的键集应恰为契约点名的 8 个码（N19：ERR_NOT_REGISTERED 已随登录即注册移除）');
   const bad = [];
   for (const [code, key] of Object.entries(KEY)) {
     L.i18n.calls.length = 0;
@@ -815,7 +810,7 @@ test('追加修复 7｜smsErrMsg 按后端 ERR_ 码映射（9 个码 → 契约�
     if (out !== L.i18n.text(key)) bad.push(`${code} 应返回 ${key} 的文案，实际 ${JSON.stringify(out)}`);
     if (/ERR_/.test(out) || !out.trim()) bad.push(`${code} 的结果里仍有技术码或为空：${JSON.stringify(out)}`);
   }
-  for (const [raw, key] of [['ERR_SMS_COOLDOWN: espere 60s', 'login.sms_cooldown'], ['ERR_ADULT_REQUIRED: confirma ser mayor de 18 años', 'login.adult_confirm'], ['ERR_NOT_REGISTERED: registra una cuenta primero', 'login.not_registered']]) {
+  for (const [raw, key] of [['ERR_SMS_COOLDOWN: espere 60s', 'login.sms_cooldown'], ['ERR_ADULT_REQUIRED: confirma ser mayor de 18 años', 'login.adult_confirm']]) {
     L.i18n.calls.length = 0;
     const out = L.smsErrMsg(raw);
     if (L.i18n.calls.length !== 1 || L.i18n.calls[0][0] !== key || out !== L.i18n.text(key)) bad.push(`${JSON.stringify(raw)} 应按冒号前的码取 ${key}，实际 ${JSON.stringify(out)}`);
@@ -877,9 +872,9 @@ test('追加修复 7｜发码失败提示经映射（不再直弹 r.msg）；成
 
 test('追加修复 7｜短信登录失败提示经映射且不落 token；成功落 token、刷新币种、跳首页；未勾选 18+ 不发请求', async (t) => {
   const b = installBrowser(t);
-  for (const [msg, key] of [['ERR_CODE_WRONG', 'login.code_wrong'], ['ERR_CODE_EXPIRED', 'login.code_expired'], ['ERR_CODE_LOCKED', 'login.code_locked'], ['ERR_NOT_REGISTERED: registra una cuenta primero', 'login.not_registered']]) {
+  for (const [msg, key] of [['ERR_CODE_WRONG', 'login.code_wrong'], ['ERR_CODE_EXPIRED', 'login.code_expired'], ['ERR_CODE_LOCKED', 'login.code_locked']]) {
     const L = loadLogin({ responses: () => SMS_FAIL(msg) });
-    L.smsMobile.value = '18800009999'; L.smsCode.value = '000000';
+    L.smsMobile.value = '18800009999'; L.smsCode.value = '000000'; L.smsAdult.value = true; // N19：默认不勾，先过成年门才到验证码校验
     await L.handleSmsLogin();
     assert.deepStrictEqual(L.toasts, [L.i18n.text(key)], JSON.stringify(msg) + ' 的提示');
     assert.strictEqual(b.storage.getItem('token'), null, '失败不落 token');
@@ -887,7 +882,7 @@ test('追加修复 7｜短信登录失败提示经映射且不落 token；成功
     assert.strictEqual(L.smsLoading.value, false, 'loading 复位');
   }
   const ok = loadLogin({ responses: () => ({ code: 200, msg: 'success', data: { token: 'sms-tok', id: 5, mobile: '18800009999' } }) });
-  ok.smsMobile.value = '18800009999'; ok.smsCode.value = '123456';
+  ok.smsMobile.value = '18800009999'; ok.smsCode.value = '123456'; ok.smsAdult.value = true; // N19：年龄声明默认不勾，成功用例显式勾选
   await ok.handleSmsLogin();
   assert.strictEqual(b.storage.getItem('token'), 'sms-tok');
   assert.deepStrictEqual(ok.toasts, [ok.i18n.text('login.login_success')]);
@@ -929,27 +924,17 @@ test('追加修复 7｜密码登录：HTTP 层错误只由拦截器提示一次�
   assert.strictEqual(ok.refresh.calls, 1);
 });
 
-test('追加修复 7｜注册失败同样有提示（中文 / ERR_ 码 → login.register_failed；西语原样）；成功路径不变', async (t) => {
-  const b = installBrowser(t);
-  for (const [msg, key] of [['手机号和密码不能为空', 'login.register_failed'], ['手机号已注册', 'login.register_failed'], ['ERR_CODE_WRONG', 'login.register_failed'], ['Debes confirmar que tienes 18+ años', null]]) {
-    const L = loadLogin({ responses: () => ({ code: 422, msg, data: null }) });
-    L.mobile.value = '18800009999'; L.password.value = 'pw';
-    await L.handleRegister();
-    assert.deepStrictEqual(L.toasts, [key ? L.i18n.text(key) : msg], JSON.stringify(msg) + ' 的提示');
-    assert.strictEqual(b.storage.getItem('token'), null);
-    assert.deepStrictEqual(L.pushed, []);
-  }
-  const ok = loadLogin({ responses: () => ({ code: 200, msg: '注册成功', data: { token: 'reg-tok', user: { id: 10 } } }) });
-  ok.mobile.value = '18800009999'; ok.password.value = 'pw'; ok.inviteCode.value = 'INV1';
-  await ok.handleRegister();
-  assert.strictEqual(b.storage.getItem('token'), 'reg-tok');
-  assert.deepStrictEqual(ok.toasts, [ok.i18n.text('login.register_success')]);
-  assert.deepStrictEqual(ok.pushed, ['/']);
+test('追加修复 7｜注册入口已移除（N19/G-50）：登录页没有 handleRegister、模板不含注册按钮（login.submit_register）', async (t) => {
+  installBrowser(t);
+  const L = loadLogin({ responses: () => ({ code: 200, data: null }) });
+  assert.strictEqual(typeof L.handleRegister, 'undefined', 'handleRegister 应已删除');
+  assert.ok(!/submit_register/.test(read(require('path').join(H5SRC, 'views/Login.vue'))), 'Login.vue 模板仍引用 login.submit_register');
+  assert.strictEqual(typeof L.inviteCode, 'undefined', '密码标签的邀请码输入框应已删除');
 });
 
 test('追加修复 7｜删除了 WeChat QR 占位标签页：只剩短信 / 密码两个标签，样式里没有 .wechat-soon', async () => {
   const i18n = makeT('es-MX');
-  const loaded = loadComponent('views/Login.vue', { vue, 'vue-router': { useRouter: () => ({ push() {} }) }, 'vue-i18n': { useI18n: () => ({ t: i18n.t }) }, vant: { showToast() {} }, '../stores/user': { useUserStore: () => ({}) }, '../utils/api': { default: {}, userFacingMsg: (m) => m }, '../utils/currency-store': { refreshCurrency: async () => {} } });
+  const loaded = loadComponent('views/Login.vue', { vue, 'vue-router': { useRouter: () => ({ push() {} }), useRoute: () => ({ query: {} }) }, 'vue-i18n': { useI18n: () => ({ t: i18n.t }) }, vant: { showToast() {} }, '../stores/user': { useUserStore: () => ({}) }, '../utils/api': { default: {}, userFacingMsg: (m) => m }, '../utils/currency-store': { refreshCurrency: async () => {} } });
   assert.ok(!/wechat/i.test(loaded.source), 'Login.vue 仍含 wechat 字样');
   assert.ok(!/Pronto disponible/.test(loaded.source), 'Login.vue 仍含占位文案「Pronto disponible」');
   const { html, warnings } = await renderHtml(loaded, { t: i18n.t });
@@ -966,7 +951,7 @@ test('追加修复 7｜Login.vue 引用到的键（带参数的、经 LOGIN_ERR 
   for (const m of read(path.join(H5SRC, 'views/Login.vue')).matchAll(/\bt\(\s*'([\w.]+)'/g)) keys.add(m[1]);
   const missing = [];
   for (const pack of ['en-US', 'es-MX', 'es-419', 'es-CO', 'es-CL', 'es-PE']) for (const key of keys) { const v = lookup(loadPack(pack), key); if (typeof v !== 'string' || !v.trim()) missing.push(`${pack}:${key}`); }
-  assert.ok(keys.size >= 14, '提取自检：引用键数应为 ' + keys.size + '（LOGIN_ERR 8 个 + 模板与处理函数里的 7 个 + 兜底 1 个）');
+  assert.ok(keys.size >= 13, '提取自检：引用键数应为 ' + keys.size + '（N19 后去掉注册相关键；LOGIN_ERR 8 个 + 模板与处理函数里的键 + 兜底 1 个）');
   assert.deepStrictEqual(missing, [], '登录页引用的键缺文案：\n  ' + missing.join('\n  '));
 });
 

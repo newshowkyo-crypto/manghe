@@ -19,20 +19,16 @@
             </van-checkbox>
           </van-cell-group>
           <div class="btn-group">
-            <van-button type="danger" block round :loading="smsLoading" @click="handleSmsLogin">{{ $t('login.submit_login') }}</van-button>
+            <van-button type="danger" block round :loading="smsLoading" :disabled="!smsAdult" @click="handleSmsLogin">{{ $t('login.submit_login') }}</van-button>
           </div>
         </van-tab>
         <van-tab :title="$t('login.tab_password')">
           <van-cell-group inset style="margin-top: 12px">
             <van-field v-model="mobile" :label="$t('login.phone')" :placeholder="$t('login.phone_placeholder')" />
             <van-field v-model="password" type="password" :label="$t('login.password')" :placeholder="$t('login.password_placeholder')" />
-            <van-field v-model="inviteCode" :label="$t('login.invite_code')" :placeholder="$t('login.invite_code_placeholder')" />
           </van-cell-group>
           <div class="btn-group">
             <van-button type="danger" block round @click="handleLogin">{{ $t('login.submit_login') }}</van-button>
-            <van-button type="primary" plain block round @click="handleRegister" style="margin-top: 10px">
-              {{ $t('login.submit_register') }}
-            </van-button>
           </div>
         </van-tab>
       </van-tabs>
@@ -42,7 +38,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { useUserStore } from '../stores/user'
@@ -52,6 +48,7 @@ import { refreshCurrency } from '../utils/currency-store'
 const { t } = useI18n()
 
 const router = useRouter()
+const route = useRoute()
 const userStore = useUserStore()
 
 // 短信登录 / 发码接口的失败是 HTTP 200 +「ERR_XXX」技术码（不经过拦截器）：按码换成界面语言，未收录的走通用提示。
@@ -62,7 +59,6 @@ const LOGIN_ERR = {
   ERR_CODE_EXPIRED: 'login.code_expired',
   ERR_CODE_LOCKED: 'login.code_locked',
   ERR_BAD_MOBILE: 'login.invalid_phone',
-  ERR_NOT_REGISTERED: 'login.not_registered',
   ERR_ADULT_REQUIRED: 'login.adult_confirm',
   ERR_SMS_COOLDOWN: 'login.sms_cooldown',
   ERR_SMS_DAILY_LIMIT: 'login.sms_daily_limit',
@@ -75,14 +71,22 @@ const smsErrMsg = (msg) => {
 const tab = ref(0)
 const mobile = ref('')
 const password = ref('')
-const inviteCode = ref('')
 
 // H05：验证码登录（mock 态服务端回显 code）
 const smsMobile = ref('')
 const smsCode = ref('')
-const smsAdult = ref(true)
+const smsAdult = ref(false) // N19/G-50：年龄声明必须主动勾选，默认不勾
 const smsLoading = ref(false)
 const cooldown = ref(0)
+
+// N19/G-53：投放链接参数自动带入（参数名与 lib/attribution.js 一致）
+const routeParam = (...names) => {
+  for (const n of names) {
+    const v = route.query[n]
+    if (typeof v === 'string' && v.trim()) return v.trim()
+  }
+  return undefined
+}
 
 async function sendCode() {
   if (!smsMobile.value) return showToast(t('login.phone_password_required'))
@@ -103,7 +107,12 @@ async function handleSmsLogin() {
   if (!smsAdult.value) return showToast(t('login.adult_confirm'))
   smsLoading.value = true
   try {
-    const r = await api.post('/login/sms_login', { mobile: smsMobile.value, code: smsCode.value, adult_confirmed: smsAdult.value })
+    const body = { mobile: smsMobile.value, code: smsCode.value, adult_confirmed: smsAdult.value }
+    const invite = routeParam('ref_code', 'ref')
+    const clickId = routeParam('click_id', 'clickid')
+    if (invite) body.invite_code = invite
+    if (clickId) body.click_id = clickId
+    const r = await api.post('/login/sms_login', body)
     if (r.code === 200) {
       localStorage.setItem('token', r.data.token)
       await refreshCurrency().catch(() => {})
@@ -128,20 +137,6 @@ const handleLogin = async () => {
   } catch (e) {
     // HTTP 层错误拦截器已提示过；这里只处理 HTTP 200 + 业务码的失败（store 抛出的错误带数字业务码，文案可能是中文）
     if (typeof e.code === 'number') showToast(userFacingMsg(e.message, 'login.login_failed'))
-  }
-}
-
-const handleRegister = async () => {
-  if (!mobile.value || !password.value) {
-    return showToast(t('login.phone_password_required'))
-  }
-  try {
-    await userStore.register(mobile.value, password.value, inviteCode.value || undefined)
-    refreshCurrency().catch(() => {})
-    showToast(t('login.register_success'))
-    router.push('/')
-  } catch (e) {
-    if (typeof e.code === 'number') showToast(userFacingMsg(e.message, 'login.register_failed'))
   }
 }
 </script>

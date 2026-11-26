@@ -25,15 +25,8 @@ export const useUserStore = defineStore('user', {
       return res
     },
     
-    async register(mobile, password, invite_code) {
-      const res = await api.post('/auth/register', { mobile, password, invite_code })
-      if (!res.data || !res.data.token) throw Object.assign(new Error(res.msg || ''), { code: res.code })
-      this.token = res.data.token
-      this.userInfo = res.data.user
-      localStorage.setItem('token', this.token)
-      return res
-    },
-    
+    // register 已随 /api/auth/register 关停而退役（LOOP-K N18/N19 / G-50：注册只走验证码登录即注册）
+
     async fetchProfile() {
       const res = await api.get('/auth/profile')
       this.userInfo = res.data

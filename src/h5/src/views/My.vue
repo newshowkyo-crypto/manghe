@@ -26,6 +26,7 @@
       <van-cell :title="$t('My.daily_signin')" is-link to="/campaign/signin" icon="calendar-o" />
       <van-cell :title="$t('My.vip_level')" is-link to="/vip" icon="diamond-o" />
       <van-cell :title="$t('My.invite_friends')" is-link to="/invite" icon="friends-o" />
+      <van-cell :title="$t('accountSecurity.title')" is-link to="/features/accountSecurity" icon="setting-o" />
     </van-cell-group>
 
     <van-cell-group inset style="margin-top: 15px" v-if="userStore.isLoggedIn">
