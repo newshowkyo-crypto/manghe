@@ -25,7 +25,7 @@
 
 <script>
 // MX 发货（任务卡 K03 / M6）：地址下拉 + 运费（包邮门槛）+ shipping_request + 轨迹入口
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import originalApi from '../../utils/originalApi'
 import { showToast } from 'vant'
 import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
@@ -70,7 +70,7 @@ export default {
           showToast(this.$t('wh.ship_ok'))
           this.$emit('success')
         } else {
-          showToast(r.msg)
+          showToast(userFacingMsg(r.msg, 'common.operation_fail'))
         }
       } catch (e) { /* interceptor */ }
       this.loading = false

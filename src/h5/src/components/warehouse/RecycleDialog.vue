@@ -13,7 +13,7 @@
 
 <script>
 // 回购确认（任务卡 K03 / M3）：报价明细 → POST /api/recycle（prize_cash 入账）
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { showToast } from 'vant'
 import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入（script 调用 fmtMinor 会 ReferenceError）
 
@@ -33,7 +33,7 @@ export default {
           this.$emit('success')
           this.$emit('close')
         } else {
-          showToast(r.msg)
+          showToast(userFacingMsg(r.msg, 'common.operation_fail'))
         }
       } catch (e) { /* interceptor */ }
       this.loading = false

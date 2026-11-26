@@ -73,7 +73,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showToast, showDialog } from 'vant'
-import api from '../utils/api'
+import api, { userFacingMsg } from '../utils/api'
 import { useUserStore } from '../stores/user'
 import {useI18n} from 'vue-i18n'
 import { fmtMinor } from '../utils/money' // L01：补 F02 漏导入（MX 购买栏 fmtMx 用到，缺失会白屏）
@@ -133,10 +133,10 @@ const handleMxOpen = async () => {
       showDialog({ title: t('mx.insufficient_title'), message: t('mx.insufficient_msg') })
         .then(() => router.push('/pay/mx')).catch(() => {})
     } else {
-      showToast(r.msg)
+      showToast(userFacingMsg(r.msg, 'common.operation_fail'))
     }
   } catch (e) {
-    showToast(e.message || t('common.network_error'))
+    if (!e.handled) showToast(userFacingMsg(e.message, 'common.network_error'))
   } finally {
     submitting.value = false
   }
@@ -157,11 +157,11 @@ const loadBox = async () => {
   loading.value = true
   try {
     const res = await api.get(`/box/detail/${route.params.id}`)
-    if(res.code!==200 || !res.data)throw Error(res.msg || t('common.network_error'))
+    if(res.code!==200 || !res.data)throw Error(userFacingMsg(res.msg, 'common.network_error'))
     box.value = res.data
   } catch (e) {
     console.error('Failed to load box:', e)
-    showToast(e.message || t('boxDetails.load_failed'))
+    if (!e.handled) showToast(userFacingMsg(e.message, 'boxDetails.load_failed'))
   } finally {
     loading.value = false
   }
@@ -177,7 +177,7 @@ const viewSnapshot = async () => {
         message: `${version.version_code}\nSHA-256: ${version.snapshot_hash}`
       })
     } else {
-      showToast(res.msg)
+      showToast(userFacingMsg(res.msg, 'boxDetails.no_probability_snapshot'))
     }
   } catch (e) {
     showToast(t('boxDetails.no_probability_snapshot'))

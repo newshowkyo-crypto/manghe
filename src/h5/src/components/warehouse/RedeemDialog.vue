@@ -17,7 +17,7 @@
 
 <script>
 // 数字品领码（任务卡 K03 / M6 / 红线 A7）：redeem → 码大字展示 + 复制；409 已发提示
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { showToast } from 'vant'
 
 export default {
@@ -35,7 +35,7 @@ export default {
           this.vendor = r.data.vendor
           this.$emit('success')
         } else {
-          showToast(r.msg)
+          showToast(userFacingMsg(r.msg, 'common.operation_fail'))
           if (r.code === 409) this.$emit('close')
         }
       } catch (e) { /* interceptor */ }

@@ -72,7 +72,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { showToast, showDialog } from 'vant'
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -129,7 +129,7 @@ const handleAcquire = async (box) => {
       showToast(t('lordIndex.acquire_success'))
       await loadData()
     } else {
-      showToast(res.msg || t('lordIndex.acquire_fail'))
+      showToast(userFacingMsg(res.msg, 'lordIndex.acquire_fail'))
     }
   } catch (e) {
     // handled by interceptor

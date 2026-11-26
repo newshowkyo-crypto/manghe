@@ -27,7 +27,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import MX_STATES from '../../utils/mx-states'
 
 const { t } = useI18n()
@@ -68,7 +68,7 @@ const handleSubmit = async () => {
     const payload = { name: form.value.name, phone: form.value.phone, province: form.value.province, city: form.value.city, district: form.value.district, detail: form.value.detail, postcode: form.value.postcode, is_default: form.value.is_default ? 1 : 0 }
     const res = isEdit.value ? await api.put(`/address/update/${route.params.id}`, payload) : await api.post('/address/create', payload)
     if (res.code === 200) { showToast(isEdit.value ? t('addressEdit.modify_success') : t('addressEdit.add_success')); router.back() }
-    else showToast(res.msg || t('addressEdit.operation_failed'))
+    else showToast(userFacingMsg(res.msg, 'addressEdit.operation_failed'))
   } catch {} finally { submitting.value = false }
 }
 onMounted(loadDetail)

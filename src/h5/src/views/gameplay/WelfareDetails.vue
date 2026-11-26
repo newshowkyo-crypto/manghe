@@ -21,7 +21,7 @@ import {ref,onMounted,onUnmounted} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 import {showToast} from 'vant'
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 const {t}=useI18n(),route=useRoute(),room=ref(null),loading=ref(true),error=ref(false),password=ref(''),joining=ref(false)
 let refresh
 function formatTime(value){if(!value)return '';const date=new Date(/(Z|[+-]\d{2}:\d{2})$/.test(value)?value:value.replace(' ','T')+'Z');return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(date)}
@@ -30,7 +30,7 @@ async function load(){loading.value=true;error.value=false;clearTimeout(refresh)
   if(room.value.status===1 && room.value.draw_at){const delay=Math.max(1000,Math.min(30000,new Date(room.value.draw_at).getTime()-Date.now()+100));refresh=setTimeout(load,delay)}
  }catch{error.value=true}finally{loading.value=false}}
 async function join(){if(joining.value)return;joining.value=true
- try{const result=await api.post('/welfare_room/join',{room_id:Number(route.params.id),room_password:password.value});if(result.code!==200){showToast(result.msg || t('common.operation_fail'));return}password.value='';showToast(t('welfare.join_success'));await load()}catch{showToast(t('common.network_error'))}finally{joining.value=false}}
+ try{const result=await api.post('/welfare_room/join',{room_id:Number(route.params.id),room_password:password.value});if(result.code!==200){showToast(userFacingMsg(result.msg, 'common.operation_fail'));return}password.value='';showToast(t('welfare.join_success'));await load()}catch{showToast(t('common.network_error'))}finally{joining.value=false}}
 onMounted(load);onUnmounted(()=>clearTimeout(refresh))
 </script>
 <style scoped>.welfare-detail{min-height:100vh;padding-bottom:40px;background:var(--bg-page)}section{padding:16px;margin:12px;background:var(--bg-card-solid);border-radius:12px;overflow-wrap:anywhere}.room-gift{display:flex;gap:12px;align-items:center;margin:12px 0}.room-gift img{width:64px;height:64px;object-fit:cover}</style>

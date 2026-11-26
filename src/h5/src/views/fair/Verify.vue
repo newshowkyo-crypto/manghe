@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 
 export default {
   name: 'FairVerify',
@@ -53,7 +53,7 @@ export default {
       try {
         const res = await api.get('/fair/verify', { params: { open_id: this.openId.trim() } })
         this.r = res.code === 200 ? res.data : null
-        if (!this.r) this.$toast(res.msg || this.$t('fair.error_not_found'))
+        if (!this.r) this.$toast(userFacingMsg(res.msg, 'fair.error_not_found'))
       } catch (e) {
         this.$toast(this.$t('fair.error_not_found'))
       } finally {

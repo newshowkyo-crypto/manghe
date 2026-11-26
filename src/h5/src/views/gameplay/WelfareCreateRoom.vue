@@ -20,7 +20,7 @@ import {ref,reactive,onMounted} from 'vue'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 import {showToast} from 'vant'
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import {selectedPrizeIds,selectionKey} from '../../utils/welfareDraft'
 const {t}=useI18n(),router=useRouter(),selected=ref(selectedPrizeIds()),submitting=ref(false),pending=ref(null)
 const enabled=ref(false)
@@ -35,7 +35,7 @@ async function submit(){if(submitting.value)return;submitting.value=true
   pending.value={...form,draw_at:date.toISOString(),goods_list:selected.value.map(id=>({id})),request_id:crypto.randomUUID(),requires_password:!!form.room_password};const {room_password,...stored}=pending.value;sessionStorage.setItem(intentKey,JSON.stringify(stored))}
   pending.value.room_password=form.room_password
   const result=await api.post('/welfare_room/create',pending.value)
-  if(result.code!==200){if([400,404,409].includes(result.code)){pending.value=null;sessionStorage.removeItem(intentKey)}showToast(result.msg || t('common.operation_fail'));return}
+  if(result.code!==200){if([400,404,409].includes(result.code)){pending.value=null;sessionStorage.removeItem(intentKey)}showToast(userFacingMsg(result.msg, 'common.operation_fail'));return}
   sessionStorage.removeItem(intentKey);sessionStorage.removeItem(selectionKey);showToast(t('welfare.create_success'));router.replace({name:'welfareDetails',params:{id:result.data.id}})
  }catch{showToast(t('common.network_error'))}finally{submitting.value=false}}
 </script>

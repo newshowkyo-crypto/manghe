@@ -17,7 +17,7 @@
 
 <script>
 // 周末生存赛页（任务卡 K17 / M22-E）
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { showToast } from 'vant'
 
 export default {
@@ -41,7 +41,7 @@ export default {
           this.enrolled = true
           showToast('Sala: ' + r.data.room_id)
           this.$router.push('/br/' + r.data.room_id)
-        } else showToast(r.msg)
+        } else showToast(userFacingMsg(r.msg, 'common.operation_fail'))
       } catch (e) { /* interceptor */ }
       this.loading = false
     },

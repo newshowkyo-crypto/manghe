@@ -29,7 +29,7 @@
 <script>
 // 提现页（任务卡 K04 / M2 / API-B §1）：报价→校验→申请；423 KYC 引导
 // F03：按国账号输入四态（权威校验在后端四国校验器——前端仅形态提示，MX 模37 保留）
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { showToast, showConfirmDialog } from 'vant'
 import { fmtMinor, majorToMinor, getActiveCurrency } from '../../utils/money'
 import { refreshCurrency } from '../../utils/currency-store'
@@ -85,7 +85,7 @@ export default {
         } else if (r.code === 423) {
           showConfirmDialog({ title: this.$t('kyc.title'), message: this.$t('co.kyc_required'), confirmButtonText: this.$t('kyc.submit') }).then(() => this.$router.push('/kyc')).catch(() => {})
         } else {
-          showToast(r.msg)
+          showToast(userFacingMsg(r.msg, 'common.operation_fail'))
         }
       } catch (e) { /* interceptor */ }
       this.loading = false

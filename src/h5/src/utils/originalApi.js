@@ -46,13 +46,14 @@ api.interceptors.response.use(
       }
       return Promise.reject(Object.assign(new Error(i18n.global.t('common.login_required')), { businessCode: 401 }))
     }
-    // 上游旧接口的 msg 多为中文（「订单不存在」「钱包币种缺少有效汇率」…）→ 含 CJK 时改用界面语言通用提示
+    // 上游旧接口的 msg 已收口为西语或技术码（N27/G-61）→ 经 userFacingMsg 后装进 Error；
+    // 页面 catch 弹 e.message 时拿到的是本地化文案（N28），handled 标记表示拦截器已提示过
     showToast(userFacingMsg(msg, 'common.operation_fail'))
-    return Promise.reject(Object.assign(new Error(msg), { businessCode: code }))
+    return Promise.reject(Object.assign(new Error(userFacingMsg(msg, 'common.operation_fail')), { businessCode: code, handled: true }))
   },
   error => {
     showToast(userFacingMsg(error.response?.data?.msg))
-    return Promise.reject(error)
+    return Promise.reject(Object.assign(error, { handled: true }))
   }
 )
 

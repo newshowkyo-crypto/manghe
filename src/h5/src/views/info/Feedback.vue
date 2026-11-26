@@ -112,7 +112,7 @@
 import { ref, onMounted } from 'vue'
 import { showToast, showLoadingToast, closeToast } from 'vant'
 import { useI18n } from 'vue-i18n'
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 
 const { t } = useI18n()
 const formRef = ref(null)
@@ -199,7 +199,7 @@ const handleSubmit = async () => {
       typeText.value = ''
       loadHistory()
     } else {
-      showToast(res.msg || t('Feedback.submit_fail'))
+      showToast(userFacingMsg(res.msg, 'Feedback.submit_fail'))
     }
   } catch (e) {
     // handled by interceptor

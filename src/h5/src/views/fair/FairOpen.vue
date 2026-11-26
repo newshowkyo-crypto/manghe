@@ -28,7 +28,7 @@
 
 <script>
 // MX 开盒结果页（任务卡 K02 / M18 特效）：confetti + 音效（静音记忆）+ 分享 + 逐项复算链接
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { showToast } from 'vant'
 import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 
@@ -103,7 +103,7 @@ export default {
           sessionStorage.setItem('mx_open_result', JSON.stringify({ ...r.data, box_name: this.data.box_name }))
           this.$router.go(0)
         } else {
-          showToast(r.msg)
+          showToast(userFacingMsg(r.msg, 'common.operation_fail'))
           this.againLoading = false
         }
       } catch (e) { this.againLoading = false }

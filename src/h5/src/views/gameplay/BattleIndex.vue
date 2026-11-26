@@ -20,7 +20,7 @@
 
 <script>
 // Battles 大厅（任务卡 K07 / primedrop 屏 05 语义）
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { showToast } from 'vant'
 
 export default {
@@ -34,7 +34,7 @@ export default {
         if (r.code === 200) {
           showToast('Sala creada: ' + r.data.room_id)
           this.$router.push('/battle/' + r.data.room_id)
-        } else showToast(r.msg)
+        } else showToast(userFacingMsg(r.msg, 'common.operation_fail'))
       } catch (e) { /* interceptor */ }
       this.loading = false
     },
@@ -43,7 +43,7 @@ export default {
       try {
         const r = await api.post('/battle/join', { room_id: this.roomId.trim() })
         if (r.code === 200) this.$router.push('/battle/' + this.roomId.trim())
-        else showToast(r.msg)
+        else showToast(userFacingMsg(r.msg, 'common.operation_fail'))
       } catch (e) { /* interceptor */ }
       this.joining = false
     },

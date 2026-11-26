@@ -20,7 +20,7 @@
 
 <script>
 // PVP 拆红包页（任务卡 K09 / M19#7）
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { showToast } from 'vant'
 import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 
@@ -33,7 +33,7 @@ export default {
       this.loading = true
       try {
         const r = await api.post('/battle/pvp/create', { box_id: 8009 })
-        if (r.code === 200) { this.roomId = r.data.room_id; showToast('Sala: ' + r.data.room_id) } else showToast(r.msg)
+        if (r.code === 200) { this.roomId = r.data.room_id; showToast('Sala: ' + r.data.room_id) } else showToast(userFacingMsg(r.msg, 'common.operation_fail'))
       } catch (e) { /* interceptor */ }
       this.loading = false
     },
@@ -47,7 +47,7 @@ export default {
           this.players = entries
           this.settled = true
           this.winner = st.data.winner_member_id
-        } else showToast(r.msg)
+        } else showToast(userFacingMsg(r.msg, 'common.operation_fail'))
       } catch (e) { /* interceptor */ }
       this.joining = false
     },

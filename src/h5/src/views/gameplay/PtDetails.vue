@@ -105,7 +105,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showToast } from 'vant'
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import {useI18n} from 'vue-i18n'
 const {t:$t}=useI18n()
 
@@ -177,7 +177,7 @@ const handleChallenge = async () => {
         showToast(`${$t('ptDetails.challenge_success')}: ${rewardNames}`)
       }
     } else {
-      showToast(res.msg || $t('ptDetails.challenge_fail'))
+      showToast(userFacingMsg(res.msg, 'ptDetails.challenge_fail'))
     }
   } catch (e) {
     // 拦截器已处理

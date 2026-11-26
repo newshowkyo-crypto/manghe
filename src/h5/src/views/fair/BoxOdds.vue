@@ -60,7 +60,7 @@
 </template>
 
 <script>
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 import { fulfillLabel } from '../../utils/labels' // C5：履约类型内部值 → 本地化标签
 
@@ -73,7 +73,7 @@ export default {
     try {
       const r = await api.get(`/fair/box/${this.$route.params.id}`)
       if (r.code === 200) this.data = r.data
-      else this.error = r.msg || this.$t('fair.error_not_found')
+      else this.error = userFacingMsg(r.msg, 'fair.error_not_found')
       try {
         const rr = await api.get('/fair/run/' + this.$route.params.id)
         if (rr.data && rr.data.run_total) this.run = rr.data

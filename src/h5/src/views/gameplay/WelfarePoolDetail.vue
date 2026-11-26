@@ -113,7 +113,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showToast, showConfirmDialog } from 'vant'
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import {useI18n} from 'vue-i18n'
 const {t:$t}=useI18n()
 
@@ -188,7 +188,7 @@ const handleJoin = async () => {
       showToast($t('welfarePoolDetail.join_success'))
       loadData()
     } else {
-      showToast(res.msg || $t('welfarePoolDetail.join_fail'))
+      showToast(userFacingMsg(res.msg, 'welfarePoolDetail.join_fail'))
     }
   } catch (e) {
     // 拦截器已处理

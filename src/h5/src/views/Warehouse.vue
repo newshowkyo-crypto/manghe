@@ -113,7 +113,7 @@ import { useI18n } from 'vue-i18n'
 import { showToast, showDialog } from 'vant'
 import { useRouter } from 'vue-router'
 import originalApi from '../utils/originalApi'
-import api from '../utils/api'
+import api, { userFacingMsg } from '../utils/api'
 import { levelLabel } from '../utils/labels' // C5：奖品等级内部值 → 本地化标签
 import { useUserStore } from '../stores/user'
 // K03 MX 三对话框（回收 / 领码 / 发货）——此前模板已引用但脚本未引入，导致组件解析失败、页面渲染崩溃
@@ -210,7 +210,7 @@ const loadPrizes = async (loadMore = false) => {
     if (loadMore) {
       page.value = Math.max(1, page.value - 1)
     }
-    showToast(e.message || t('Warehouse.load_failed'))
+    if (!e.handled) showToast(userFacingMsg(e.message, 'Warehouse.load_failed'))
   } finally {
     loading.value = false
   }
@@ -231,7 +231,7 @@ const confirmReceipt = async (prizeId) => {
     showToast(t('Warehouse.receipt_confirmed'))
     loadPrizes()
   } catch (e) {
-    showToast(e.message || t('Warehouse.receipt_failed'))
+    if (!e.handled) showToast(userFacingMsg(e.message, 'Warehouse.receipt_failed'))
   }
 }
 

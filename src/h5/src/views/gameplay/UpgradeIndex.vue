@@ -23,7 +23,7 @@
 
 <script>
 // Upgrade 页（任务卡 K08 / primedrop 屏 06 语义）：成功率公示 + roll + 结果
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 import { showToast } from 'vant'
 
 export default {
@@ -53,7 +53,7 @@ export default {
         if (r.code === 200) {
           this.result = r.data
           showToast(r.data.win ? '¡MEJORADO!' : 'Sin suerte esta vez')
-        } else showToast(r.msg)
+        } else showToast(userFacingMsg(r.msg, 'common.operation_fail'))
       } catch (e) { /* interceptor */ }
       this.loading = false
     },

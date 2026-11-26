@@ -91,7 +91,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { showToast, showDialog } from 'vant'
-import api from '../../utils/api'
+import api, { userFacingMsg } from '../../utils/api'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -147,7 +147,7 @@ const handleChallenge = async (box) => {
       showToast(t('ringIndex.challenge_success'))
       await loadData()
     } else {
-      showToast(res.msg || t('ringIndex.challenge_fail'))
+      showToast(userFacingMsg(res.msg, 'ringIndex.challenge_fail'))
     }
   } catch (e) {
     // handled by interceptor
