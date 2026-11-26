@@ -12,7 +12,7 @@ function loadRecycleParams(db, prizeId, memberId) {
     .prepare('SELECT id, goods_id, goods_name, value_basis, status FROM prize_record WHERE id = ? AND member_id = ?')
     .get(prizeId, memberId);
   if (!prize) return { error: 'PRIZE_NOT_FOUND' };
-  if (prize.status !== 0) return { error: 'SHIPPING_IN_PROGRESS' };
+  if (prize.status === 2) return { error: 'SHIPPING_IN_PROGRESS' };
   const bg = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE id = ?').get(prize.goods_id);
   let mx = null;
   try { mx = bg && bg.mx_meta ? JSON.parse(bg.mx_meta) : null; } catch { mx = null; }
