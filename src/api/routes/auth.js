@@ -21,12 +21,12 @@ router.post('/login', loginLimiter, (req, res) => {
   const { password } = req.body;
   const norm = normalizeMxPhone(String((req.body || {}).mobile || '').trim(), { allowTestNumber: true });
   if (!norm.ok) {
-    return res.json({ code: 400, msg: '手机号和密码不能为空' });
+    return res.json({ code: 400, msg: 'El número de celular y la contraseña son obligatorios.' });
   }
   const mobile = norm.phone;
 
   if (!mobile || !password) {
-    return res.json({ code: 400, msg: '手机号和密码不能为空' });
+    return res.json({ code: 400, msg: 'El número de celular y la contraseña son obligatorios.' });
   }
 
   const db = getDB();
@@ -36,11 +36,11 @@ router.post('/login', loginLimiter, (req, res) => {
   `).get(mobile);
   
   if (!user) {
-    return res.json({ code: 400, msg: '用户不存在' });
+    return res.json({ code: 400, msg: 'El usuario no existe.' });
   }
   
   if (user.status === 0) {
-    return res.json({ code: 403, msg: '账号已被禁用' });
+    return res.json({ code: 403, msg: 'La cuenta está desactivada.' });
   }
 
   // LOOP-K N24（G-55）：自助排除生效中拒绝登录
@@ -49,7 +49,7 @@ router.post('/login', loginLimiter, (req, res) => {
   }
 
   if (!bcrypt.compareSync(password, user.password)) {
-    return res.json({ code: 400, msg: '密码错误' });
+    return res.json({ code: 400, msg: 'Contraseña incorrecta.' });
   }
   
   // 更新登录信息
@@ -66,7 +66,7 @@ router.post('/login', loginLimiter, (req, res) => {
   
   res.json({
     code: 200,
-    msg: '登录成功',
+    msg: 'Inicio de sesión exitoso.',
     data: {
       token,
       user
@@ -78,7 +78,7 @@ router.post('/login', loginLimiter, (req, res) => {
 router.get('/profile', require('../middleware/auth'), (req, res) => {
   const token = req.headers.authorization?.replace('Bearer ', '');
   if (!token) {
-    return res.json({ code: 401, msg: '未登录' });
+    return res.json({ code: 401, msg: 'Tu sesión ha expirado. Inicia sesión de nuevo.' });
   }
   
   try {
@@ -93,12 +93,12 @@ router.get('/profile', require('../middleware/auth'), (req, res) => {
     user.balance = 0; user.integral = 0; user.commission_income = 0;
     
     if (!user) {
-      return res.json({ code: 404, msg: '用户不存在' });
+      return res.json({ code: 404, msg: 'El usuario no existe.' });
     }
     
     res.json({ code: 200, data: user });
   } catch (err) {
-    res.json({ code: 401, msg: 'Token无效' });
+    res.json({ code: 401, msg: 'Token no válido.' });
   }
 });
 

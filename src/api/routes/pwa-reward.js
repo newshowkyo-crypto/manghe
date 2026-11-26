@@ -23,7 +23,7 @@ router.post('/api/pwa/installed', authMiddleware, (req, res) => {
     const db = getDB();
     ensureConfig(db);
     const deviceFp = String((req.body || {}).device_fp || '');
-    if (!deviceFp) return res.json({ code: 400, msg: 'device_fp 必填', data: null });
+    if (!deviceFp) return res.json({ code: 400, msg: 'device_fp es obligatorio.', data: null });
     // device 级一次（跨账号共享设备也不重复薅）
     const exists = db.prepare('SELECT id FROM campaign_participation WHERE config_key = ? AND device_fp = ?').get(KEY, deviceFp);
     if (exists) {

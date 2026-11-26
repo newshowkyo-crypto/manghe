@@ -21,12 +21,12 @@ router.post('/payment', (req, res) => {
     callbackHandler.assertAllowedClient(req);
 
     const { payload, signature } = req.body || {};
-    if (!payload || !signature) return res.json({ code: 400, msg: '回调参数不完整', data: null });
+    if (!payload || !signature) return res.json({ code: 400, msg: 'Parámetros de callback incompletos.', data: null });
     const result = callbackHandler.handlePaymentCallback(db, payload, signature);
     return res.json({ code: 200, msg: 'success', data: result });
   } catch (e) {
     // 不把内部错误细节回传给可能未授权的调用方
-    return res.json({ code: e.businessCode || 500, msg: e.businessCode ? e.message : '回调处理失败', data: null });
+    return res.json({ code: e.businessCode || 500, msg: e.businessCode ? e.message : 'Error al procesar el callback.', data: null });
   }
 });
 

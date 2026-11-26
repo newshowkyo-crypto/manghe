@@ -19,7 +19,7 @@ async function handleCallback(db, req, res) {
     return res.status(401).json({ code: 401, msg: 'invalid signature', data: null });
   }
   const p = realPayout.parseCallback(raw);
-  if (!p || !p.payout_id) return res.json({ code: 400, msg: '缺少 payout_id', data: null });
+  if (!p || !p.payout_id) return res.json({ code: 400, msg: 'Falta payout_id.', data: null });
   const row = db.prepare('SELECT cashout_id, status, amount, spei_ref FROM cashout WHERE cashout_id = ?').get(p.payout_id);
   if (!row) return res.json({ code: 404, msg: 'cashout no encontrada', data: null });
   const mark = p.status === 'PAID' ? 'payout_paid_ok' : `payout_${String(p.status).toLowerCase()}`;

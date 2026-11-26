@@ -17,8 +17,8 @@ router.post('/api/campaign/join', authMiddleware, (req, res) => {
     const db = getDB();
     const { key, device_fp, dwell_seconds } = req.body || {};
     const mod = campaigns.modules[key];
-    if (!mod || typeof mod.handler !== 'function') return res.json({ code: 404, msg: '活动不存在', data: null });
-    if (!mod.joinable) return res.json({ code: 422, msg: 'ERR_NOT_JOINABLE: 该活动由事件自动触发', data: null });
+    if (!mod || typeof mod.handler !== 'function') return res.json({ code: 404, msg: 'La promoción no existe.', data: null });
+    if (!mod.joinable) return res.json({ code: 422, msg: 'ERR_NOT_JOINABLE: esta promoción se activa automáticamente por eventos', data: null });
     mod.handler({ db, memberId: req.user.id, deviceFp: device_fp || null, dwellSeconds: dwell_seconds })
       .then((r) => res.json({ code: 200, msg: 'success', data: r }))
       .catch((e) => {

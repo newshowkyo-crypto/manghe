@@ -23,14 +23,14 @@ router.get('/list', require('../lib/legacy-gameplay').legacyGameplayGuard, (req,
   if(type!==undefined && type!==''){
     if(/^\d+$/.test(type)){where+=' AND type = ?';params.push(Number(type));}
     else if(/^[a-zA-Z][a-zA-Z0-9_]*$/.test(type)){where+=' AND box_type = ?';params.push(type);}
-    else return res.json({code:400,msg:'玩法类型不合法',data:null});
+    else return res.json({code:400,msg:'Tipo de juego no válido.',data:null});
   }
   if(box_type!==undefined && box_type!==''){
     if(/^\d+$/.test(box_type)){where+=" AND box_type GLOB '[0-9]*' AND CAST(box_type AS REAL) = ?";params.push(Number(box_type));}
     else if(/^[a-zA-Z][a-zA-Z0-9_]*$/.test(box_type)){where+=' AND box_type = ?';params.push(box_type);}
-    else return res.json({code:400,msg:'玩法类型不合法',data:null});
+    else return res.json({code:400,msg:'Tipo de juego no válido.',data:null});
   }
-  if(a_type!==undefined){if(!/^\d+$/.test(a_type))return res.json({code:400,msg:'子玩法类型不合法',data:null});where+=' AND a_type = ?';params.push(Number(a_type));}
+  if(a_type!==undefined){if(!/^\d+$/.test(a_type))return res.json({code:400,msg:'Subtipo de juego no válido.',data:null});where+=' AND a_type = ?';params.push(Number(a_type));}
   
   if (is_hot === '1') {
     where += ' AND is_hot = 1';
@@ -59,12 +59,12 @@ router.get('/detail/:id', (req, res) => {
   const db = getDB();
   
   if (!Number.isInteger(boxId) || boxId < 1) {
-    return res.json({ code: 400, msg: '盲盒ID不合法', data: null });
+    return res.json({ code: 400, msg: 'ID de caja misteriosa no válido.', data: null });
   }
   
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(boxId);
   if (!box) {
-    return res.json({ code: 404, msg: '盲盒不存在或已下架', data: null });
+    return res.json({ code: 404, msg: 'La caja misteriosa no existe o no está disponible.', data: null });
   }
   
   // 获取奖品列表
@@ -89,7 +89,7 @@ router.get('/detail/:id', (req, res) => {
         total_rate: snapshot.total_rate || 0,
       };
     } catch (e) {
-      console.error('解析概率快照失败:', e.message);
+      console.error('Error al interpretar la instantánea de probabilidades:', e.message);
     }
   }
   
@@ -103,7 +103,7 @@ router.get('/probability_snapshot', (req, res) => {
   
   const box = db.prepare('SELECT id, odds_group_id FROM blind_box WHERE id = ?').get(blind_box_id);
   if (!box || !box.odds_group_id) {
-    return res.json({ code: 404, msg: '盲盒不存在或无概率组', data: null });
+    return res.json({ code: 404, msg: 'La caja misteriosa no existe o no tiene grupo de probabilidades.', data: null });
   }
   
   const versions = db.prepare('SELECT * FROM probability_version WHERE odds_group_id = ? ORDER BY created_at DESC').all(box.odds_group_id).filter(version=>{

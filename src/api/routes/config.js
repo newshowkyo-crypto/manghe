@@ -27,7 +27,7 @@ router.get('/agreement/:type', (req, res) => {
   const agreement = db.prepare('SELECT * FROM agreement WHERE type = ?').get(req.params.type);
   
   if (!agreement) {
-    return res.json({ code: 404, msg: '协议不存在' });
+    return res.json({ code: 404, msg: 'El documento no existe.' });
   }
   
   res.json({ code: 200, data: agreement });

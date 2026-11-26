@@ -16,13 +16,13 @@ router.get('/detail', (req, res) => {
 
   const complaintId = Number(id);
   if (!Number.isInteger(complaintId) || complaintId < 1) {
-    return res.json({ code: 400, msg: '投诉ID不合法', data: null });
+    return res.json({ code: 400, msg: 'ID de queja no válido.', data: null });
   }
 
   const complaint = db.prepare('SELECT * FROM complaint WHERE id = ? AND member_id = ?')
     .get(complaintId, req.user.id);
   if (!complaint) {
-    return res.json({ code: 404, msg: '投诉不存在', data: null });
+    return res.json({ code: 404, msg: 'La queja no existe.', data: null });
   }
 
   res.json({ code: 200, msg: 'success', data: complaint });
@@ -71,10 +71,10 @@ router.post('/cancel', (req, res) => {
   const result = db.prepare('UPDATE complaint SET status = 3 WHERE id = ? AND member_id = ?').run(id, memberId);
   
   if (result.changes === 0) {
-    return res.json({ code: 404, msg: '投诉不存在', data: null });
+    return res.json({ code: 404, msg: 'La queja no existe.', data: null });
   }
   
-  res.json({ code: 200, msg: '取消成功', data: null });
+  res.json({ code: 200, msg: 'Cancelado correctamente.', data: null });
 });
 
 router.post('/send_message', (req, res) => {
@@ -85,7 +85,7 @@ router.post('/send_message', (req, res) => {
   db.prepare('INSERT INTO complaint_message (complaint_id, member_id, content, created_at) VALUES (?, ?, ?, datetime(\'now\'))')
     .run(complaint_id, memberId, content);
   
-  res.json({ code: 200, msg: '发送成功', data: null });
+  res.json({ code: 200, msg: 'Enviado correctamente.', data: null });
 });
 
 // R4-P1-06: complaint 表使用 order_no, type，不是 order_id, reason_id
@@ -95,13 +95,13 @@ router.post('/submit', (req, res) => {
   const db = getDB();
   
   if (!order_no || !type || !content) {
-    return res.json({ code: 400, msg: '请填写完整信息', data: null });
+    return res.json({ code: 400, msg: 'Completa todos los datos.', data: null });
   }
   
   // 验证订单归属
   const order = db.prepare('SELECT id FROM blind_box_order WHERE order_no = ? AND member_id = ?').get(order_no, memberId);
   if (!order) {
-    return res.json({ code: 404, msg: '订单不存在', data: null });
+    return res.json({ code: 404, msg: 'El pedido no existe.', data: null });
   }
   
   const result = db.prepare(`
@@ -109,7 +109,7 @@ router.post('/submit', (req, res) => {
     VALUES (?, ?, ?, ?, ?, 0, datetime(\'now\'))
   `).run(memberId, order_no, type, content, images || '');
   
-  res.json({ code: 200, msg: '提交成功', data: { id: result.lastInsertRowid } });
+  res.json({ code: 200, msg: 'Enviado correctamente.', data: { id: result.lastInsertRowid } });
 });
 
 module.exports = router;

@@ -5,17 +5,17 @@ const rooms=require('../lib/welfare-room');
 const router=express.Router();
 rooms.ensureSchema(getDB());
 router.get('/rules',(req,res)=>res.json({code:200,data:{enabled:process.env.WELFARE_SETTLEMENT_POLICY==='local_uniform_per_gift_v1',settlement_policy:process.env.WELFARE_SETTLEMENT_POLICY==='local_uniform_per_gift_v1'?'local_uniform_per_gift_v1':null,original_allocation_verified:false}}));
-function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'success',data:action(req)});}catch(error){if(!error.businessCode)console.error('[welfare-room]',error.code || 'STORAGE_ERROR');return res.json({code:error.businessCode || 500,msg:error.businessCode?error.message:'福利房操作失败',data:null});}};}
+function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'success',data:action(req)});}catch(error){if(!error.businessCode)console.error('[welfare-room]',error.code || 'STORAGE_ERROR');return res.json({code:error.businessCode || 500,msg:error.businessCode?error.message:'Error en la operación de la sala de beneficios.',data:null});}};}
 router.get('/list',handle(req=>{
  const page=Math.max(1,parseInt(req.query.page)||1),limit=Math.min(100,Math.max(1,parseInt(req.query.limit)||10));
  const status=req.query.selectType;
- if(status!==undefined && status!=='all' && !['1','2'].includes(status))throw Object.assign(new Error('房间状态不合法'),{businessCode:400});
+ if(status!==undefined && status!=='all' && !['1','2'].includes(status))throw Object.assign(new Error('Estado de sala no válido.'),{businessCode:400});
  const where=status && status!=='all'?' WHERE status=?':'';
  const args=where?[Number(status)]:[];
  return getDB().prepare(`SELECT id,name,type,status,created_by,created_at,description,draw_at,settled_at,CASE WHEN password IS NOT NULL AND password!='' THEN 1 ELSE 0 END AS have_password,
  (SELECT COUNT(*) FROM welfare_room_participant p WHERE p.room_id=welfare_room.id) AS player_count FROM welfare_room${where} ORDER BY id DESC LIMIT ? OFFSET ?`).all(...args,limit,(page-1)*limit);
 }));
-const detail=handle(req=>{const id=Number(req.params.id ?? req.query.room_id);if(!Number.isSafeInteger(id) || id<1)throw Object.assign(new Error('房间ID不合法'),{businessCode:400});return rooms.detail(getDB(),id);});
+const detail=handle(req=>{const id=Number(req.params.id ?? req.query.room_id);if(!Number.isSafeInteger(id) || id<1)throw Object.assign(new Error('ID de sala no válido.'),{businessCode:400});return rooms.detail(getDB(),id);});
 router.get('/detail/:id',detail);router.get('/detail',detail);
 router.get('/eligible_gifts',auth,handle(req=>{
  const page=Math.max(1,parseInt(req.query.page)||1),limit=Math.min(100,Math.max(1,parseInt(req.query.limit)||20));

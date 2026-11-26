@@ -40,7 +40,7 @@ async function handleCallback(db, req, res) {
   // 2. 解析（各通道 parseCallback 同构）
   const parsed = psp.PROVIDERS.spei.parseCallback(raw);
   if (!parsed.pay_id || !parsed.provider_txn_id) {
-    return res.json({ code: 400, msg: '缺少 pay_id/provider_txn_id', data: null });
+    return res.json({ code: 400, msg: 'Faltan pay_id/provider_txn_id.', data: null });
   }
   const order = db.prepare('SELECT * FROM mxpay_order WHERE pay_id = ?').get(parsed.pay_id);
   if (!order) return res.json({ code: 404, msg: 'Orden de recarga no encontrada', data: null });

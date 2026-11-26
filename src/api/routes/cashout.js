@@ -37,17 +37,17 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
     const settings = { ...cashoutLib.getSettings(db), fee_cents: policy.fee, min_cents: policy.min };
     const { amount_mx, clabe, clabe_name } = req.body || {};
     const amount = Number(amount_mx);
-    if (!Number.isInteger(amount) || amount <= 0) return res.json({ code: 400, msg: 'amount_mx 须为正整数（本币 minor unit）', data: null });
+    if (!Number.isInteger(amount) || amount <= 0) return res.json({ code: 400, msg: 'amount_mx debe ser un entero positivo (unidad menor de la moneda).', data: null });
     const m = db.prepare('SELECT prize_cash FROM member WHERE id = ?').get(req.user.id);
     const prizeCash = m ? m.prize_cash : 0;
     // 前置链
-    if (amount < settings.min_cents) return res.json({ code: 422, msg: `ERR_MIN_CASHOUT: 最低 MX$${settings.min_cents / 100}`, data: null });
-    if (amount + settings.fee_cents > prizeCash) return res.json({ code: 422, msg: 'ERR_INSUFFICIENT_PRIZE_CASH: prize_cash 不足（含手续费）', data: null });
+    if (amount < settings.min_cents) return res.json({ code: 422, msg: `ERR_MIN_CASHOUT: mínimo MX$${settings.min_cents / 100}`, data: null });
+    if (amount + settings.fee_cents > prizeCash) return res.json({ code: 422, msg: 'ERR_INSUFFICIENT_PRIZE_CASH: prize_cash insuficiente (incluye comisión)', data: null });
     const acctErr = coCountry === 'MX'
-      ? (cashoutLib.validateClabe(clabe, settings.clabe_check_digit) ? null : 'ERR_BAD_CLABE: CLABE 须为 18 位且校验位正确')
+      ? (cashoutLib.validateClabe(clabe, settings.clabe_check_digit) ? null : 'ERR_BAD_CLABE: la CLABE debe tener 18 posiciones y dígito verificador válido')
       : countryPolicy.validateAccount(coCountry, clabe);
     if (acctErr) return res.json({ code: 422, msg: acctErr, data: null });
-    if (!clabe_name || !String(clabe_name).trim()) return res.json({ code: 422, msg: 'ERR_BAD_NAME: 姓名必填', data: null });
+    if (!clabe_name || !String(clabe_name).trim()) return res.json({ code: 422, msg: 'ERR_BAD_NAME: el nombre es obligatorio', data: null });
 
     // KYC 门槛（E13：MX≥MX$2,000 沿用；其他国走 aml_<cc> minor 阈值）
     const aml = cashoutLib.getAml(db, coCountry);
@@ -90,7 +90,7 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
       if (boost.feeWaived) fee = 0;
       if (boost.firstBoost) firstBoost = 1;
     } catch (e) { console.error('[cashout] boost:', e.message); }
-    if (amount + fee > prizeCash) return res.json({ code: 422, msg: 'ERR_INSUFFICIENT_PRIZE_CASH: prize_cash 不足（含手续费）', data: null });
+    if (amount + fee > prizeCash) return res.json({ code: 422, msg: 'ERR_INSUFFICIENT_PRIZE_CASH: prize_cash insuficiente (incluye comisión)', data: null });
 
     // 事务：扣 prize_cash（含费）+ 建单 review
     const cashoutId = 'C' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');

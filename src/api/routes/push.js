@@ -15,7 +15,7 @@ router.post('/api/push/subscribe', authMiddleware, (req, res) => {
   try {
     const db = getDB();
     const { endpoint, keys } = req.body || {};
-    if (!endpoint || !keys) return res.json({ code: 400, msg: 'endpoint/keys 必填', data: null });
+    if (!endpoint || !keys) return res.json({ code: 400, msg: 'endpoint/keys son obligatorios.', data: null });
     db.prepare(`INSERT INTO push_subscription (member_id, endpoint, keys_json, created_at)
                 VALUES (?, ?, ?, datetime('now'))
                 ON CONFLICT(endpoint) DO UPDATE SET member_id = excluded.member_id, keys_json = excluded.keys_json`)

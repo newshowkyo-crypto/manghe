@@ -26,7 +26,7 @@ router.get('/get_info', (req, res) => {
   
   const packet = db.prepare('SELECT * FROM red_packet WHERE code = ?').get(code);
   if (!packet) {
-    return res.json({ code: 404, msg: '红包不存在', data: null });
+    return res.json({ code: 404, msg: 'El sobre rojo no existe.', data: null });
   }
   
   res.json({ code: 200, msg: 'success', data: packet });

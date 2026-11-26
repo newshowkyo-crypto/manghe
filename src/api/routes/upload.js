@@ -43,7 +43,7 @@ const fileFilter = (req, file, cb) => {
   if (UPLOAD_CONFIG.allowedTypes.includes(ext)) {
     cb(null, true);
   } else {
-    cb(new Error(`不支持的文件类型: ${ext}，允许的类型: ${UPLOAD_CONFIG.allowedTypes.join(', ')}`), false);
+    cb(new Error(`Tipo de archivo no admitido: ${ext}. Tipos permitidos: ${UPLOAD_CONFIG.allowedTypes.join(', ')}`), false);
   }
 };
 
@@ -95,7 +95,7 @@ function recordUpload(req, detectedType, uploadType) {
 router.post('/image', upload.single('file'), async (req, res) => {
   try {
     if (!req.file) {
-      return res.json({ code: 400, msg: '未上传文件', data: null });
+      return res.json({ code: 400, msg: 'No se subió ningún archivo.', data: null });
     }
 
     // 验证文件类型
@@ -103,7 +103,7 @@ router.post('/image', upload.single('file'), async (req, res) => {
     if (!detectedType) {
       // 删除无效文件
       fs.unlinkSync(req.file.path);
-      return res.json({ code: 400, msg: '文件类型无效', data: null });
+      return res.json({ code: 400, msg: 'Tipo de archivo no válido.', data: null });
     }
 
     // 记录上传文件到数据库
@@ -111,7 +111,7 @@ router.post('/image', upload.single('file'), async (req, res) => {
 
     res.json({
       code: 200,
-      msg: '上传成功',
+      msg: 'Subida exitosa.',
       data: {
         id,
         filename: req.file.filename,
@@ -126,7 +126,7 @@ router.post('/image', upload.single('file'), async (req, res) => {
       fs.unlinkSync(req.file.path);
     }
     console.error('[upload/image]', e.message);
-    res.json({ code: 500, msg: '上传失败', data: null });
+    res.json({ code: 500, msg: 'Error al subir.', data: null });
   }
 });
 
@@ -134,14 +134,14 @@ router.post('/image', upload.single('file'), async (req, res) => {
 router.post('/upload', upload.single('file'), async (req, res) => {
   try {
     if (!req.file) {
-      return res.json({ code: 400, msg: '未上传文件', data: null });
+      return res.json({ code: 400, msg: 'No se subió ningún archivo.', data: null });
     }
 
     // 验证文件类型
     const detectedType = await validateFileType(req.file.path);
     if (!detectedType) {
       fs.unlinkSync(req.file.path);
-      return res.json({ code: 400, msg: '文件类型无效', data: null });
+      return res.json({ code: 400, msg: 'Tipo de archivo no válido.', data: null });
     }
 
     // 记录上传文件到数据库
@@ -149,7 +149,7 @@ router.post('/upload', upload.single('file'), async (req, res) => {
 
     res.json({
       code: 200,
-      msg: '上传成功',
+      msg: 'Subida exitosa.',
       data: {
         id,
         filename: req.file.filename,
@@ -163,7 +163,7 @@ router.post('/upload', upload.single('file'), async (req, res) => {
       fs.unlinkSync(req.file.path);
     }
     console.error('[upload/upload]', e.message);
-    res.json({ code: 500, msg: '上传失败', data: null });
+    res.json({ code: 500, msg: 'Error al subir.', data: null });
   }
 });
 
@@ -171,12 +171,12 @@ router.post('/upload', upload.single('file'), async (req, res) => {
 router.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
     if (err.code === 'LIMIT_FILE_SIZE') {
-      return res.json({ code: 400, msg: `文件大小超过限制（最大 ${UPLOAD_CONFIG.maxFileSize / 1024 / 1024}MB）`, data: null });
+      return res.json({ code: 400, msg: `El archivo supera el límite de tamaño (máx. ${UPLOAD_CONFIG.maxFileSize / 1024 / 1024} MB)`, data: null });
     }
     return res.json(require('../lib/security').errorBody(err, 400));
   }
   console.error('[upload error]', err.message);
-  res.json({ code: 500, msg: '上传失败', data: null });
+  res.json({ code: 500, msg: 'Error al subir.', data: null });
 });
 
 module.exports = router;

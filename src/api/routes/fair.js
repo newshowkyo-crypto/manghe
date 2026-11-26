@@ -145,12 +145,12 @@ router.get('/verify', (req, res) => {
   try {
     const db = getDB();
     const rec = db.prepare('SELECT * FROM fair_open_record WHERE open_id = ?').get(req.query.open_id || '');
-    if (!rec) return res.json({ code: 404, msg: 'open_id 不存在', data: null });
+    if (!rec) return res.json({ code: 404, msg: 'open_id no existe.', data: null });
     const seed = db.prepare('SELECT * FROM fair_seed WHERE id = ?').get(rec.server_seed_id);
     const bg = db.prepare('SELECT * FROM blind_box_goods WHERE id = ?').get(rec.goods_id);
     let mx = null;
     try { mx = bg && bg.mx_meta ? JSON.parse(bg.mx_meta) : null; } catch { mx = null; }
-    if (!seed || !mx) return res.json({ code: 404, msg: '复算数据缺失', data: null });
+    if (!seed || !mx) return res.json({ code: 404, msg: 'Faltan datos para la verificación', data: null });
 
     const ticket = fair.computeTicket({ serverSeed: seed.server_seed, clientSeed: rec.client_seed, nonce: rec.nonce });
     const items = openService.loadMxItems(db, rec.box_id);

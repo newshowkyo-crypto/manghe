@@ -12,7 +12,7 @@ const router = express.Router();
 yfs.ensureSchema(getDB());
 pairMatch.ensureSchema(getDB());
 
-function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'success',data:action(req)});}catch(error){if(!error.businessCode)console.error('[blind_box]',error.code||'STORAGE_ERROR');return res.json({code:error.businessCode||500,msg:error.businessCode?error.message:'操作失败',data:null});}};}
+function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'success',data:action(req)});}catch(error){if(!error.businessCode)console.error('[blind_box]',error.code||'STORAGE_ERROR');return res.json({code:error.businessCode||500,msg:error.businessCode?error.message:'Error en la operación. Intenta de nuevo.',data:null});}};}
 
 // ==================== 盲盒列表 ====================
 router.get('/list', (req, res) => {
@@ -44,7 +44,7 @@ router.get('/get_fukubukuro_detail', require('../lib/legacy-gameplay').legacyGam
   
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ?').get(blind_box_id);
   if (!box) {
-    return res.json({ code: 404, msg: '盲盒不存在', data: null });
+    return res.json({ code: 404, msg: 'La caja misteriosa no existe.', data: null });
   }
   
   const goods = db.prepare('SELECT * FROM blind_box_goods WHERE box_id = ? AND status = 1').all(blind_box_id);
@@ -106,6 +106,6 @@ router.get('/get_challengers_count', require('../lib/legacy-gameplay').legacyGam
 }));
 
 // Original rule/state implementations are unfinished. Never report a no-op as success.
-const unavailable=(req,res)=>res.json({code:501,msg:'该玩法的专用规则与状态流程尚未实现',data:null});
+const unavailable=(req,res)=>res.json({code:501,msg:'Las reglas de este juego aún no están implementadas.',data:null});
 for(const endpoint of ['get_fukubukuro_box_xiang_list','get_lt_box_xiang_list'])router.get('/'+endpoint, require('../lib/legacy-gameplay').legacyGameplayGuard, unavailable);
 module.exports=router;

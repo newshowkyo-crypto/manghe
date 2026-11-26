@@ -35,7 +35,7 @@ async function handleCallback(db, req, res, providerName = 'dlocal') {
   // 2. 解析（Provider JSON → 同构五字段）
   const parsed = gateway.parseCallbackOf(providerName, raw);
   if (!parsed.pay_id || !parsed.provider_txn_id) {
-    return res.json({ code: 400, msg: '缺少 pay_id/provider_txn_id', data: null });
+    return res.json({ code: 400, msg: 'Faltan pay_id/provider_txn_id.', data: null });
   }
   const order = db.prepare('SELECT * FROM mxpay_order WHERE pay_id = ?').get(parsed.pay_id);
   if (!order) return res.json({ code: 404, msg: 'Orden de recarga no encontrada', data: null });

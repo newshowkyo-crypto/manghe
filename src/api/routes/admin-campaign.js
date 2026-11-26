@@ -30,7 +30,7 @@ router.get('/campaign/list', adminAuth, requirePermission('list'), audit('list')
 router.post('/campaign/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
   const { key, enabled, config_patch } = req.body || {};
-  if (!key || !engine.getConfig(db, key)) return res.json({ code: 404, msg: '活动不存在', data: null });
+  if (!key || !engine.getConfig(db, key)) return res.json({ code: 404, msg: 'La promoción no existe.', data: null });
   const updated = engine.setConfig(db, key, { enabled, config: config_patch });
   return res.json({ code: 200, msg: 'success', data: updated });
 });

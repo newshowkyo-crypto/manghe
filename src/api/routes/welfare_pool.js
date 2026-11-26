@@ -11,7 +11,7 @@ const pool = require('../lib/gameplay-welfare-pool');
 const router = express.Router();
 pool.ensureSchema(getDB());
 
-function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'success',data:action(req)});}catch(error){if(!error.businessCode)console.error('[welfare_pool]',error.code||'STORAGE_ERROR');return res.json({code:error.businessCode||500,msg:error.businessCode?error.message:'福利池操作失败',data:null});}};}
+function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'success',data:action(req)});}catch(error){if(!error.businessCode)console.error('[welfare_pool]',error.code||'STORAGE_ERROR');return res.json({code:error.businessCode||500,msg:error.businessCode?error.message:'Error en la operación de la poza de beneficios.',data:null});}};}
 
 // ==================== 福利池详情 ====================
 // R15-P0-03: 详情需要鉴权以获取会员资格/参与记录（原站契约 detail 带会员上下文）

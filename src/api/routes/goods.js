@@ -41,7 +41,7 @@ router.get('/detail/:id', (req, res) => {
   const goods = db.prepare('SELECT * FROM goods WHERE id = ? AND status = 1').get(req.params.id);
 
   if (!goods) {
-    return res.json({ code: 404, msg: '商品不存在' });
+    return res.json({ code: 404, msg: 'El producto no existe.' });
   }
 
   res.json({ code: 200, data: goods });
