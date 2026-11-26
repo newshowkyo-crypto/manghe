@@ -243,7 +243,7 @@ function buildWhere(query, columns) {
 
 router.get('/:table/capabilities',adminAuth,requirePermission('list'),(req,res)=>{
   const table=req.params.table;
-  if(!isValidTable(table))return res.json({code:400,msg:'无效的表名',data:null});
+  if(!isValidTable(table))return res.json({code:400,msg:'Nombre de tabla no válido.',data:null});
   const p=req.adminPermissions;
   const operations=p.allResources && p.allActions?['list','detail','create','update','delete','batchDelete','batchUpdate','batchStatus','export','import']:[...(p.resources[table] || [])];
   const readonly=require('../middleware/admin-auth').READONLY_TABLES.includes(table);
@@ -256,12 +256,12 @@ router.get('/:table/capabilities',adminAuth,requirePermission('list'),(req,res)=
 
 function listRows(req,res){
   const {table}=req.params,db=getDB();
-  if(!isValidTable(table))return res.json({code:400,msg:'无效的表名',count:0,data:[]});
+  if(!isValidTable(table))return res.json({code:400,msg:'Nombre de tabla no válido.',count:0,data:[]});
   const columns=getColumns(db,table),{where,params}=buildWhere(req.query,columns);
   const orderBy=req.query.order_by || 'id',direction=String(req.query.sort_order || 'DESC').toUpperCase();
-  if(!columns.some(c=>c.name===orderBy) || !['ASC','DESC'].includes(direction))return res.json({code:400,msg:'排序字段或方向不合法',data:null});
+  if(!columns.some(c=>c.name===orderBy) || !['ASC','DESC'].includes(direction))return res.json({code:400,msg:'Campo u orden de clasificación no válido.',data:null});
   const page=Number(req.query.page || 1),limit=Number(req.query.limit || 20);
-  if(!Number.isSafeInteger(page) || page<1 || page>1000000 || !Number.isSafeInteger(limit) || limit<1 || limit>100)return res.json({code:400,msg:'分页不合法',data:null});
+  if(!Number.isSafeInteger(page) || page<1 || page>1000000 || !Number.isSafeInteger(limit) || limit<1 || limit>100)return res.json({code:400,msg:'Paginación no válida.',data:null});
   const list=db.prepare(`SELECT * FROM ${table} ${where} ORDER BY "${orderBy}" ${direction},id ${direction} LIMIT ? OFFSET ?`).all(...params,limit,(page-1)*limit);
   const count=db.prepare(`SELECT COUNT(*) c FROM ${table} ${where}`).get(...params).c;
   res.json({code:0,msg:'',count,data:filterSensitiveFields(list)});
@@ -279,13 +279,13 @@ router.get('/:table/detail', adminAuth, requirePermission('detail'), audit('deta
   const { table } = req.params;
   const db = getDB();
   if (!isValidTable(table)) {
-    return res.json({ code: 400, msg: '无效的表名' });
+    return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   }
   const { id } = req.query;
-  if (!id) return res.json({ code: 400, msg: '缺少ID' });
+  if (!id) return res.json({ code: 400, msg: 'Falta el ID.' });
   const row = db.prepare(`SELECT * FROM ${table} WHERE id = ?`).get(id);
-  if (!row) return res.json({ code: 404, msg: '记录不存在' });
-  res.json({ code: 200, msg: '查询成功', data: filterSensitiveFields(row) });
+  if (!row) return res.json({ code: 404, msg: 'El registro no existe.' });
+  res.json({ code: 200, msg: 'Consulta exitosa.', data: filterSensitiveFields(row) });
 });
 
 // 创建
@@ -293,7 +293,7 @@ router.post('/:table/create', adminAuth, requirePermission('create'), audit('cre
   const { table } = req.params;
   const db = getDB();
   if (!isValidTable(table)) {
-    return res.json({ code: 400, msg: '无效的表名' });
+    return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   }
   // LOOP-K N03（G-26）：永不可写列整单拒绝
   const nwHit = rejectNeverWritable(table, [req.body]);
@@ -304,12 +304,12 @@ router.post('/:table/create', adminAuth, requirePermission('create'), audit('cre
   if (table === 'blind_box') body.status = 0;
   if(table==='admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password))body.password=require('bcryptjs').hashSync(body.password,10);
   const keys = Object.keys(body).filter(k => k !== 'id');
-  if (!keys.length) return res.json({ code: 400, msg: '数据为空或字段不允许' });
+  if (!keys.length) return res.json({ code: 400, msg: 'Datos vacíos o campo no permitido.' });
   const cols = keys.join(', ');
   const vals = keys.map(() => '?').join(', ');
   const params = keys.map(k => body[k]);
   const result = db.prepare(`INSERT INTO ${table} (${cols}) VALUES (${vals})`).run(...params);
-  res.json({ code: 200, msg: '创建成功', data: { id: result.lastInsertRowid } });
+  res.json({ code: 200, msg: 'Creado correctamente.', data: { id: result.lastInsertRowid } });
 });
 
 // 更新
@@ -317,17 +317,17 @@ router.post('/:table/update', adminAuth, requirePermission('update'), audit('upd
   const { table } = req.params;
   const db = getDB();
   if (!isValidTable(table)) {
-    return res.json({ code: 400, msg: '无效的表名' });
+    return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   }
   // H4: 汇率修改访问控制——仅 superadmin 可修改
   if (table === 'currency_rate') {
     const rules = req.adminPermissions;
     if (!rules.allResources || !rules.allActions) {
-      return res.json({ code: 403, msg: '汇率修改需要超级管理员权限', data: null });
+      return res.json({ code: 403, msg: 'Cambiar el tipo de cambio requiere superadministrador.', data: null });
     }
   }
   const { id, ...rawBody } = req.body;
-  if (!id) return res.json({ code: 400, msg: '缺少ID' });
+  if (!id) return res.json({ code: 400, msg: 'Falta el ID.' });
   // LOOP-K N03（G-26）：永不可写列整单拒绝
   const nwHit = rejectNeverWritable(table, [rawBody]);
   if (nwHit) return res.json({ code: 400, msg: 'ERR_FIELD_NOT_WRITABLE', data: { field: nwHit } });
@@ -335,7 +335,7 @@ router.post('/:table/update', adminAuth, requirePermission('update'), audit('upd
   const body = filterFields(rawBody, allowed);
   if(table==='admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password))body.password=require('bcryptjs').hashSync(body.password,10);
   const keys = Object.keys(body).filter(k => k !== 'id');
-  if (!keys.length) return res.json({ code: 400, msg: '数据为空或字段不允许' });
+  if (!keys.length) return res.json({ code: 400, msg: 'Datos vacíos o campo no permitido.' });
   let set = keys.map(k => `${k} = ?`).join(', ');
   if(table==='admin' && keys.some(k=>['password','group_id','status'].includes(k)))set+=', session_version = session_version + 1';
   const params = keys.map(k => body[k]);
@@ -362,8 +362,8 @@ router.post('/:table/update', adminAuth, requirePermission('update'), audit('upd
     }
     return updated;
   }).immediate();
-  if (result.changes === 0) return res.json({ code: 404, msg: '记录不存在' });
-  res.json({ code: 200, msg: '更新成功', data: { id } });
+  if (result.changes === 0) return res.json({ code: 404, msg: 'El registro no existe.' });
+  res.json({ code: 200, msg: 'Actualizado correctamente.', data: { id } });
 });
 
 // 删除
@@ -371,15 +371,15 @@ router.post('/:table/delete', adminAuth, requirePermission('delete'), audit('del
   const { table } = req.params;
   const db = getDB();
   if (!isValidTable(table)) {
-    return res.json({ code: 400, msg: '无效的表名' });
+    return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   }
   // LOOP-K N03（G-26）：盒表只能经专用接口改动
   if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
   const { id } = req.body;
-  if (!id) return res.json({ code: 400, msg: '缺少ID' });
+  if (!id) return res.json({ code: 400, msg: 'Falta el ID.' });
   const result = db.prepare(`DELETE FROM ${table} WHERE id = ?`).run(id);
-  if (result.changes === 0) return res.json({ code: 404, msg: '记录不存在' });
-  res.json({ code: 200, msg: '删除成功' });
+  if (result.changes === 0) return res.json({ code: 404, msg: 'El registro no existe.' });
+  res.json({ code: 200, msg: 'Eliminado correctamente.' });
 });
 
 // 批量删除
@@ -387,25 +387,25 @@ router.post('/:table/batchDelete', adminAuth, requirePermission('batchDelete'), 
   const { table } = req.params;
   const db = getDB();
   if (!isValidTable(table)) {
-    return res.json({ code: 400, msg: '无效的表名' });
+    return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   }
   // LOOP-K N03（G-26）：盒表只能经专用接口改动
   if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
   const { ids } = req.body;
-  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: '缺少ID列表' });
+  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: 'Falta la lista de IDs.' });
   const placeholders = ids.map(() => '?').join(', ');
   const result = db.prepare(`DELETE FROM ${table} WHERE id IN (${placeholders})`).run(...ids);
-  res.json({ code: 200, msg: `删除成功 ${result.changes} 条`, data: { deleted: result.changes } });
+  res.json({ code: 200, msg: `Eliminado correctamente: ${result.changes} registros`, data: { deleted: result.changes } });
 });
 
 // 批量更新
 router.post('/:table/batchUpdate', adminAuth, requirePermission('update'), audit('batchUpdate'), (req, res) => {
   const { table } = req.params;
   const db = getDB();
-  if (!isValidTable(table)) return res.json({ code: 400, msg: '无效的表名' });
+  if (!isValidTable(table)) return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   const { ids, data } = req.body;
-  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: '缺少ID列表' });
-  if (!data || typeof data !== 'object') return res.json({ code: 400, msg: '缺少更新数据' });
+  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: 'Falta la lista de IDs.' });
+  if (!data || typeof data !== 'object') return res.json({ code: 400, msg: 'Faltan los datos a actualizar.' });
   // LOOP-K N03（G-26）：永不可写列整单拒绝 + 与 create/update 一致走字段白名单（此前按表真实列放行）
   const nwHit = rejectNeverWritable(table, [data]);
   if (nwHit) return res.json({ code: 400, msg: 'ERR_FIELD_NOT_WRITABLE', data: { field: nwHit } });
@@ -415,37 +415,37 @@ router.post('/:table/batchUpdate', adminAuth, requirePermission('update'), audit
   for (const [k, v] of Object.entries(data)) {
     if (allowed.includes(k) && columns.includes(k) && k !== 'id') updates[k] = v;
   }
-  if (!Object.keys(updates).length) return res.json({ code: 400, msg: '没有可更新的字段' });
+  if (!Object.keys(updates).length) return res.json({ code: 400, msg: 'No hay campos para actualizar.' });
   const setClause = Object.keys(updates).map(k => `${k} = ?`).join(', ');
   const placeholders = ids.map(() => '?').join(', ');
   const result = db.prepare(`UPDATE ${table} SET ${setClause} WHERE id IN (${placeholders})`).run(...Object.values(updates), ...ids);
-  res.json({ code: 200, msg: `更新成功 ${result.changes} 条`, data: { updated: result.changes } });
+  res.json({ code: 200, msg: `Actualizado correctamente: ${result.changes} registros`, data: { updated: result.changes } });
 });
 
 // 批量启用/禁用
 router.post('/:table/batchStatus', adminAuth, requirePermission('update'), audit('batchStatus'), (req, res) => {
   const { table } = req.params;
   const db = getDB();
-  if (!isValidTable(table)) return res.json({ code: 400, msg: '无效的表名' });
+  if (!isValidTable(table)) return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   const { ids, status } = req.body;
-  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: '缺少ID列表' });
-  if (status !== 0 && status !== 1) return res.json({ code: 400, msg: '无效的状态值' });
+  if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: 'Falta la lista de IDs.' });
+  if (status !== 0 && status !== 1) return res.json({ code: 400, msg: 'Valor de estado no válido.' });
   const columns = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
-  if (!columns.includes('status')) return res.json({ code: 400, msg: '该表没有status字段' });
+  if (!columns.includes('status')) return res.json({ code: 400, msg: 'La tabla no tiene el campo status.' });
   const placeholders = ids.map(() => '?').join(', ');
   const result = db.prepare(`UPDATE ${table} SET status = ? WHERE id IN (${placeholders})`).run(status, ...ids);
-  res.json({ code: 200, msg: `状态更新成功 ${result.changes} 条`, data: { updated: result.changes } });
+  res.json({ code: 200, msg: `Estado actualizado: ${result.changes} registros`, data: { updated: result.changes } });
 });
 
 // 导入
 router.post('/:table/import', adminAuth, requirePermission('create'), audit('import'), (req, res) => {
   const { table } = req.params;
   const db = getDB();
-  if (!isValidTable(table)) return res.json({ code: 400, msg: '无效的表名' });
+  if (!isValidTable(table)) return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   // LOOP-K N03（G-26）：盒表只能经专用接口改动
   if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
   const { rows } = req.body;
-  if (!Array.isArray(rows) || !rows.length) return res.json({ code: 400, msg: '缺少导入数据' });
+  if (!Array.isArray(rows) || !rows.length) return res.json({ code: 400, msg: 'Faltan los datos de importación.' });
   // LOOP-K N03（G-26）：永不可写列整单拒绝 + 走字段白名单（此前按表真实列放行）
   const nwHit = rejectNeverWritable(table, rows);
   if (nwHit) return res.json({ code: 400, msg: 'ERR_FIELD_NOT_WRITABLE', data: { field: nwHit } });
@@ -473,7 +473,7 @@ router.post('/:table/import', adminAuth, requirePermission('create'), audit('imp
       }
     }
   })();
-  res.json({ code: 200, msg: `导入完成：成功 ${inserted} 条，失败 ${failed} 条`, data: { inserted, failed, errors: errors.slice(0, 10) } });
+  res.json({ code: 200, msg: `Importación completa: ${inserted} con éxito, ${failed} con error`, data: { inserted, failed, errors: errors.slice(0, 10) } });
 });
 
 module.exports = router;

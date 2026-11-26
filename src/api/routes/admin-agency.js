@@ -37,11 +37,11 @@ router.post('/agency/commission/:id/:action', adminAuth, requirePermission('upda
   const db = getDB();
   const { id, action } = req.params;
   const allowed = { freeze: 'frozen', unfreeze: 'settled', cancel: 'cancelled' };
-  if (!allowed[action]) return res.json({ code: 400, msg: 'action 须为 freeze|unfreeze|cancel', data: null });
+  if (!allowed[action]) return res.json({ code: 400, msg: 'action debe ser freeze|unfreeze|cancel.', data: null });
   const target = allowed[action];
   const dbRow = db.prepare('SELECT * FROM commission_ledger_mx WHERE id = ?').get(id);
-  if (!dbRow) return res.json({ code: 404, msg: '佣金记录不存在', data: null });
-  if (target === 'cancelled' && dbRow.status === 'settled') return res.json({ code: 422, msg: '已结算不可取消', data: null });
+  if (!dbRow) return res.json({ code: 404, msg: 'El registro de comisión no existe.', data: null });
+  if (target === 'cancelled' && dbRow.status === 'settled') return res.json({ code: 422, msg: 'Liquidado; no se puede cancelar.', data: null });
   db.prepare('UPDATE commission_ledger_mx SET status = ?, cancel_reason = COALESCE(?, cancel_reason) WHERE id = ?')
     .run(target, (req.body || {}).note || ('admin_' + action), id);
   return res.json({ code: 200, msg: 'success', data: db.prepare('SELECT * FROM commission_ledger_mx WHERE id = ?').get(id) });
@@ -65,7 +65,7 @@ router.post('/agency/material', adminAuth, requirePermission('update'), audit('u
   try {
     const db = getDB();
     const { ref_code, base_url } = req.body || {};
-    if (!ref_code) return res.json({ code: 400, msg: 'ref_code 必填', data: null });
+    if (!ref_code) return res.json({ code: 400, msg: 'ref_code es obligatorio.', data: null });
     const origin = base_url || (req.headers.origin || `http://localhost:${process.env.PORT || 3000}`);
     // 短链（slug 6-8 位唯一）
     const slug = crypto.randomBytes(4).toString('hex').slice(0, 8);
@@ -90,7 +90,7 @@ router.post('/agency/material', adminAuth, requirePermission('update'), audit('u
     return res.send(zip);
   } catch (e) {
     console.error('[agency/material]', e.message);
-    return res.json({ code: 500, msg: '服务器内部错误', data: null });
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
   }
 });
 

@@ -73,7 +73,7 @@ function requestedBoxStatus(action, body) {
 }
 
 function evReject(db, reasons) {
-  return { code: 422, msg: `ERR_EV_BELOW_PRICE: 保存被拒绝（红线 A2）— ${reasons.join('; ')}`, data: { box_evs: boxEVSnapshots(db).slice(0, 12) } };
+  return { code: 422, msg: `ERR_EV_BELOW_PRICE: Guardado rechazado (línea roja A2) — ${reasons.join('; ')}`, data: { box_evs: boxEVSnapshots(db).slice(0, 12) } };
 }
 
 const GUARD_TABLES = ['blind_box', 'blind_box_goods'];
@@ -100,11 +100,11 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
       const price = (() => { try { return (JSON.parse(cfg || '{}').mx || {}).price_cents || null; } catch { return null; } })();
       const items = activeSlotStates(db, id, null);
       const rateBad = items.find((it) => it.rate_bps < 8000 || it.rate_bps > 9200);
-      if (rateBad) return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: 槽位回购率须为 8000..9200 bps（N06/G-28）', data: null });
+      if (rateBad) return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: la tasa de reciclaje del slot debe ser 8000..9200 bps (N06/G-28)', data: null });
       if (turningOn) {
         // 上架判据（G-26）：至少一个在售槽位 + Σodds_bps=10000 + EV≥price
         if (!price || items.length === 0) {
-          return res.json(evReject(db, [`上架判据不满足：${!price ? '缺盒价 mx.price_cents' : ''}${!price && items.length === 0 ? '、' : ''}${items.length === 0 ? '没有在售槽位' : ''}`]));
+          return res.json(evReject(db, [`Criterios de publicación no cumplidos: ${!price ? 'falta mx.price_cents' : ''}${!price && items.length === 0 ? '; ' : ''}${items.length === 0 ? 'sin slots en venta' : ''}`]));
         }
         const r = fair.validateBoxEV({ price, items });
         if (!r.ok) return res.json(evReject(db, r.reasons));
@@ -150,7 +150,7 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
     if (newSlot) items.push(newSlot); // create 的新槽位不在 DB 里，单独并入
     if (!price || items.length === 0) continue; // 无盒价或无在售槽位的盒子不强制（上架时在 blind_box 分支拦）
     const rateBad = items.find((it) => (it.rate_bps < 8000 || it.rate_bps > 9200));
-    if (rateBad) return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: 槽位回购率须为 8000..9200 bps（N06/G-28）', data: null });
+    if (rateBad) return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: la tasa de reciclaje del slot debe ser 8000..9200 bps (N06/G-28)', data: null });
     const r = fair.validateBoxEV({ price, items });
     if (!r.ok) return res.json(evReject(db, r.reasons));
     const rcG = fair.validateRecycleEV({ price, items: items.map((it) => ({ odds_bps: it.odds_bps, value_cents: it.value, cashout_rate_bps: it.rate_bps })) });
@@ -176,10 +176,10 @@ router.get('/mxpsp/channels/list', adminAuth, requirePermission('list'), audit('
 router.post('/mxpsp/channels/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
   const { channels } = req.body || {};
-  if (!Array.isArray(channels)) return res.json({ code: 400, msg: 'channels 数组必填', data: null });
+  if (!Array.isArray(channels)) return res.json({ code: 400, msg: 'El arreglo channels es obligatorio.', data: null });
   for (const c of channels) {
-    if (!psp.CHANNELS[c.channel]) return res.json({ code: 400, msg: `未知通道 ${c.channel}`, data: null });
-    if (c.max_mx && c.max_mx < psp.CHANNELS[c.channel].max) return res.json({ code: 422, msg: `${c.channel} 上限不得低于红线 MX$${psp.CHANNELS[c.channel].max / 100}`, data: null });
+    if (!psp.CHANNELS[c.channel]) return res.json({ code: 400, msg: `Canal desconocido: ${c.channel}`, data: null });
+    if (c.max_mx && c.max_mx < psp.CHANNELS[c.channel].max) return res.json({ code: 422, msg: `${c.channel}: el límite no puede quedar por debajo de la línea roja MX$${psp.CHANNELS[c.channel].max / 100}`, data: null });
   }
   db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
               ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
@@ -215,7 +215,7 @@ router.post('/mx/service_config', adminAuth, requirePermission('update'), audit(
   const row = db.prepare('SELECT value FROM sys_config WHERE key = ?').get(SERVICE_CONFIG_KEY);
   let cfg = {};
   try { cfg = row ? JSON.parse(row.value || '{}') : {}; } catch { cfg = {}; }
-  if (whatsapp === undefined) return res.json({ code: 400, msg: 'whatsapp 字段必填（空串表示取消配置）', data: null });
+  if (whatsapp === undefined) return res.json({ code: 400, msg: 'El campo whatsapp es obligatorio (cadena vacía para quitar la configuración).', data: null });
   if (String(whatsapp).trim() === '') {
     delete cfg.whatsapp; // 清空 = 取消配置
   } else {
@@ -258,9 +258,9 @@ router.get('/recycle/rates/list', adminAuth, requirePermission('list'), audit('l
 router.post('/recycle/rates/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
   const { rates } = req.body || {};
-  if (!rates || typeof rates !== 'object') return res.json({ code: 400, msg: 'rates 必填', data: null });
+  if (!rates || typeof rates !== 'object') return res.json({ code: 400, msg: 'rates es obligatorio.', data: null });
   for (const [k, v] of Object.entries(rates)) {
-    if (!Number.isInteger(v) || v < 8000 || v > 9200) return res.json({ code: 422, msg: `${k} 回收率须为 8000..9200 bps（N06/G-28 红线）`, data: null });
+    if (!Number.isInteger(v) || v < 8000 || v > 9200) return res.json({ code: 422, msg: `${k}: la tasa de reciclaje debe ser 8000..9200 bps (línea roja N06/G-28)`, data: null });
   }
   const before = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
   db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
@@ -273,7 +273,7 @@ router.post('/recycle/rates/update', adminAuth, requirePermission('update'), aud
 router.post('/recycle/rates/refresh', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
   const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
-  if (!row) return res.json({ code: 400, msg: '请先保存 rates', data: null });
+  if (!row) return res.json({ code: 400, msg: 'Guarda rates primero.', data: null });
   const rates = JSON.parse(row.value);
   const bgs = db.prepare('SELECT id, mx_meta FROM blind_box_goods WHERE mx_meta IS NOT NULL').all();
   let updated = 0;
@@ -328,7 +328,7 @@ router.post('/region/config', adminAuth, requirePermission('update'), audit('upd
   if (region_policy) {
     const open = (region_policy.open || []).map((c) => String(c).toUpperCase());
     const bad = open.filter((c) => REGION_HARD_BLOCKED_E15.includes(c));
-    if (bad.length) return res.json({ code: 422, msg: `ERR_REGION_HARD_BLOCKED: ${bad.join(',')} 不可开放（红线）`, data: null });
+    if (bad.length) return res.json({ code: 422, msg: `ERR_REGION_HARD_BLOCKED: ${bad.join(',')} no puede habilitarse (línea roja)`, data: null });
     const clean = {
       maintenance: (region_policy.maintenance || []).map((c) => String(c).toUpperCase()),
       open: open.filter((c) => /^[A-Z]{2}$/.test(c)),
@@ -394,14 +394,14 @@ router.post('/boxmeta/:boxId', adminAuth, requirePermission('update'), audit('up
   const { price_cents, items } = req.body || {};
   const box = db.prepare('SELECT id, price, extra_config FROM blind_box WHERE id = ?').get(boxId);
   if (!box) return res.json({ code: 404, msg: 'Caja no encontrada', data: null });
-  if (!Number.isInteger(price_cents) || price_cents <= 0) return res.json({ code: 422, msg: 'ERR_BAD_PRICE: price_cents 须为正整数', data: null });
-  if (!Array.isArray(items) || !items.length) return res.json({ code: 422, msg: 'ERR_BAD_ITEMS: items 必填', data: null });
+  if (!Number.isInteger(price_cents) || price_cents <= 0) return res.json({ code: 422, msg: 'ERR_BAD_PRICE: price_cents debe ser un entero positivo', data: null });
+  if (!Array.isArray(items) || !items.length) return res.json({ code: 422, msg: 'ERR_BAD_ITEMS: items es obligatorio', data: null });
   for (const it of items) {
-    if (!Number.isInteger(it.bg_id)) return res.json({ code: 422, msg: 'ERR_BAD_ITEM: bg_id 非法', data: null });
+    if (!Number.isInteger(it.bg_id)) return res.json({ code: 422, msg: 'ERR_BAD_ITEM: bg_id no válido', data: null });
     for (const k of ['odds_bps', 'value_cents', 'cashout_rate_bps']) {
-      if (it[k] !== undefined && (!Number.isInteger(it[k]) || it[k] < 0)) return res.json({ code: 422, msg: `ERR_BAD_${k}: 须为非负整数`, data: null });
+      if (it[k] !== undefined && (!Number.isInteger(it[k]) || it[k] < 0)) return res.json({ code: 422, msg: `ERR_BAD_${k}: debe ser un entero no negativo`, data: null });
     }
-    if (it.fulfill_type && !['digital', 'stock', 'dropship'].includes(it.fulfill_type)) return res.json({ code: 422, msg: 'ERR_BAD_FULFILL: fulfill_type 非法', data: null });
+    if (it.fulfill_type && !['digital', 'stock', 'dropship'].includes(it.fulfill_type)) return res.json({ code: 422, msg: 'ERR_BAD_FULFILL: fulfill_type no válido', data: null });
   }
   // EV 守卫（红线：Σodds=10000、EV≥price 本国币口径——复用 fair 内核同款）
   const fair = require('../services/fair');
@@ -409,7 +409,7 @@ router.post('/boxmeta/:boxId', adminAuth, requirePermission('update'), audit('up
   for (const it of items) {
     const v = it.cashout_rate_bps;
     if (v !== undefined && (!Number.isInteger(v) || v < 8000 || v > 9200)) {
-      return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: cashout_rate_bps 须为 8000..9200 bps（N06/G-28）', data: null });
+      return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: cashout_rate_bps debe ser 8000..9200 bps (N06/G-28)', data: null });
     }
   }
   const evr = fair.validateBoxEV({ price: price_cents, items: items.map((i) => ({ odds_bps: it0(i, 'odds_bps'), value: it0(i, 'value_cents') })) });
@@ -460,7 +460,7 @@ router.get('/banners', adminAuth, requirePermission('list'), audit('list'), (req
 router.post('/banners', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
   const { banners } = req.body || {};
-  if (!Array.isArray(banners)) return res.json({ code: 400, msg: 'banners 数组必填', data: null });
+  if (!Array.isArray(banners)) return res.json({ code: 400, msg: 'El arreglo banners es obligatorio.', data: null });
   const clean = banners.filter((b) => b && typeof b.url === 'string' && b.url).map((b, i) => ({
     id: Number(b.id) || i + 1,
     url: String(b.url).slice(0, 500),
@@ -478,7 +478,7 @@ router.post('/banners', adminAuth, requirePermission('update'), audit('update'),
 router.post('/cashout/:cashout_id/:action', adminAuth, requirePermission('update'), audit('update'), async (req, res) => {
   const db = getDB();
   const { cashout_id, action } = req.params;
-  if (!['approved', 'paid', 'rejected'].includes(action)) return res.json({ code: 400, msg: 'action 须为 approved|paid|rejected', data: null });
+  if (!['approved', 'paid', 'rejected'].includes(action)) return res.json({ code: 400, msg: 'action debe ser approved|paid|rejected.', data: null });
   try {
     let payoutResult = null;
     if (action === 'paid' && require('../services/payout').mode() === 'real') {
@@ -509,7 +509,7 @@ router.get('/cashout/queue', adminAuth, requirePermission('list'), audit('list')
 router.post('/digital_codes/import', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
   const { csv, dry_run: dryRun } = req.body || {};
-  if (!csv || !String(csv).trim()) return res.json({ code: 422, msg: 'ERR_CSV_EMPTY: csv 内容必填（格式 goods_id,vendor,code）', data: null });
+  if (!csv || !String(csv).trim()) return res.json({ code: 422, msg: 'ERR_CSV_EMPTY: el contenido csv es obligatorio (formato goods_id,vendor,code)', data: null });
   try {
     const { importCodes } = require('../scripts/import-digital-codes');
     const stats = importCodes(db, String(csv), { dryRun: !!dryRun });
@@ -584,11 +584,11 @@ router.post('/wallet_grant', adminAuth, resourcePerm('wallet_grant', 'create'), 
       if (!allowed.includes(k)) return res.json({ code: 400, msg: 'ERR_UNKNOWN_FIELD', data: { field: k } });
     }
     const { member_id, amount_cents, reason, request_id } = body;
-    if (!Number.isInteger(member_id) || member_id <= 0) return res.json({ code: 400, msg: 'ERR_BAD_MEMBER: member_id 须为正整数', data: null });
-    if (!Number.isInteger(amount_cents) || amount_cents <= 0) return res.json({ code: 400, msg: 'ERR_BAD_AMOUNT: amount_cents 须为正整数', data: null });
+    if (!Number.isInteger(member_id) || member_id <= 0) return res.json({ code: 400, msg: 'ERR_BAD_MEMBER: member_id debe ser un entero positivo', data: null });
+    if (!Number.isInteger(amount_cents) || amount_cents <= 0) return res.json({ code: 400, msg: 'ERR_BAD_AMOUNT: amount_cents debe ser un entero positivo', data: null });
     const reasonText = typeof reason === 'string' ? reason.trim() : '';
-    if (reasonText.length < 5 || reasonText.length > 200) return res.json({ code: 400, msg: 'ERR_BAD_REASON: 理由须 5-200 字符', data: null });
-    if (typeof request_id !== 'string' || !request_id.trim() || request_id.length > 100) return res.json({ code: 400, msg: 'ERR_BAD_REQUEST_ID: request_id 必填（≤100 字符）', data: null });
+    if (reasonText.length < 5 || reasonText.length > 200) return res.json({ code: 400, msg: 'ERR_BAD_REASON: el motivo debe tener 5-200 caracteres', data: null });
+    if (typeof request_id !== 'string' || !request_id.trim() || request_id.length > 100) return res.json({ code: 400, msg: 'ERR_BAD_REQUEST_ID: request_id es obligatorio (máx. 100 caracteres)', data: null });
 
     const member = db.prepare('SELECT id, status FROM member WHERE id = ?').get(member_id);
     if (!member || member.status !== 1) return res.json({ code: 404, msg: 'Miembro no encontrado', data: null });
@@ -599,16 +599,16 @@ router.post('/wallet_grant', adminAuth, resourcePerm('wallet_grant', 'create'), 
       let priorMeta = {};
       try { priorMeta = JSON.parse(prior.meta_json || '{}'); } catch { priorMeta = {}; }
       const same = priorMeta.member_id === member_id && prior.amount_cents === amount_cents && priorMeta.reason === reasonText;
-      if (!same) return res.json({ code: 409, msg: 'ERR_REQUEST_ID_CONFLICT: 同号变参', data: null });
+      if (!same) return res.json({ code: 409, msg: 'ERR_REQUEST_ID_CONFLICT: mismo id con parámetros distintos', data: null });
       return res.json({ code: 200, msg: 'success', idempotent: true, data: { member_id: priorMeta.member_id, amount_cents: prior.amount_cents, balance_after_cents: prior.balance_after_cents, reason: priorMeta.reason, created_at: prior.created_at } });
     }
 
     // 上限：单笔 + 同一会员当日（墨西哥城时间，G-08）admin_grant 流水合计
     const limits = grantLimits(db);
-    if (amount_cents > limits.max_single_cents) return res.json({ code: 422, msg: 'ERR_GRANT_LIMIT_EXCEEDED: 超过单笔上限', data: { limits } });
+    if (amount_cents > limits.max_single_cents) return res.json({ code: 422, msg: 'ERR_GRANT_LIMIT_EXCEEDED: supera el límite por operación', data: { limits } });
     const dayStart = mxDayStartSql();
     const daily = db.prepare('SELECT COALESCE(SUM(amount_cents), 0) s FROM mx_wallet_ledger WHERE source = ? AND member_id = ? AND created_at >= ?').get('admin_grant', member_id, dayStart).s;
-    if (daily + amount_cents > limits.max_daily_cents) return res.json({ code: 422, msg: 'ERR_GRANT_LIMIT_EXCEEDED: 超过当日上限', data: { limits, granted_today: daily } });
+    if (daily + amount_cents > limits.max_daily_cents) return res.json({ code: 422, msg: 'ERR_GRANT_LIMIT_EXCEEDED: supera el límite diario', data: { limits, granted_today: daily } });
 
     try {
       const balanceAfter = wallet.credit(db, member_id, amount_cents, 'balance', 'admin_grant', 'grant:' + request_id.trim(), {
@@ -618,7 +618,7 @@ router.post('/wallet_grant', adminAuth, resourcePerm('wallet_grant', 'create'), 
       const row = db.prepare("SELECT created_at FROM mx_wallet_ledger WHERE source = 'admin_grant' AND request_key = ?").get(request_id.trim());
       return res.json({ code: 200, msg: 'success', data: { member_id, amount_cents, balance_after_cents: balanceAfter, reason: reasonText, created_at: row ? row.created_at : null } });
     } catch (e) {
-      if (e.code === 'ERR_REQUEST_KEY_DUPLICATED') return res.json({ code: 409, msg: 'ERR_REQUEST_ID_CONFLICT: 同号并发', data: null });
+      if (e.code === 'ERR_REQUEST_KEY_DUPLICATED') return res.json({ code: 409, msg: 'ERR_REQUEST_ID_CONFLICT: mismo id en concurrencia', data: null });
       throw e;
     }
   } catch (e) {
@@ -633,7 +633,7 @@ router.get('/wallet_grant/limits', adminAuth, resourcePerm('wallet_grant', 'list
 router.post('/wallet_grant/limits', adminAuth, resourcePerm('wallet_grant', 'update'), (req, res) => {
   const { max_single_cents, max_daily_cents } = req.body || {};
   if (!Number.isInteger(max_single_cents) || max_single_cents <= 0 || !Number.isInteger(max_daily_cents) || max_daily_cents <= 0) {
-    return res.json({ code: 400, msg: 'ERR_BAD_LIMITS: 两个上限都必须是正整数', data: null });
+    return res.json({ code: 400, msg: 'ERR_BAD_LIMITS: ambos límites deben ser enteros positivos', data: null });
   }
   saveGrantLimits(getDB(), { max_single_cents, max_daily_cents });
   return res.json({ code: 200, msg: 'success', data: { max_single_cents, max_daily_cents } });

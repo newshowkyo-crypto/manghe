@@ -54,7 +54,7 @@ router.get('/track/links', adminAuth, requirePermission('list'), audit('list'), 
 router.post('/track/links', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
   const { target_url, label, channel, kol_code } = req.body || {};
-  if (!target_url) return res.json({ code: 400, msg: 'target_url 必填', data: null });
+  if (!target_url) return res.json({ code: 400, msg: 'target_url es obligatorio.', data: null });
   const slug = crypto.randomBytes(4).toString('hex').slice(0, 8);
   db.prepare(`INSERT INTO track_link (slug, target_url, label, channel, kol_code, status, created_by, created_at)
               VALUES (?, ?, ?, ?, ?, 'active', 'admin', datetime('now'))`)
@@ -66,7 +66,7 @@ router.post('/track/links', adminAuth, requirePermission('update'), audit('updat
 // 长链模板生成（§9 长链：utm/click_id 占位符）
 router.post('/track/links/longurl', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const { base_url, utm_source, utm_campaign, ref_code, ttclid, fbclid, gclid } = req.body || {};
-  if (!base_url) return res.json({ code: 400, msg: 'base_url 必填', data: null });
+  if (!base_url) return res.json({ code: 400, msg: 'base_url es obligatorio.', data: null });
   const q = new URLSearchParams();
   if (utm_source) q.set('utm_source', utm_source);
   if (utm_campaign) q.set('utm_campaign', utm_campaign);
@@ -81,7 +81,7 @@ router.post('/track/links/longurl', adminAuth, requirePermission('update'), audi
 router.post('/track/links/:id/:action', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
   const db = getDB();
   const { id, action } = req.params;
-  if (!['pause', 'resume'].includes(action)) return res.json({ code: 400, msg: 'action 须为 pause|resume', data: null });
+  if (!['pause', 'resume'].includes(action)) return res.json({ code: 400, msg: 'action debe ser pause|resume.', data: null });
   const status = action === 'pause' ? 'paused' : 'active';
   db.prepare('UPDATE track_link SET status = ? WHERE id = ?').run(status, id);
   return res.json({ code: 200, msg: 'success', data: db.prepare('SELECT * FROM track_link WHERE id = ?').get(id) });
@@ -105,7 +105,7 @@ router.post('/track/kol', adminAuth, requirePermission('update'), audit('update'
     db.prepare('INSERT INTO kol_code (code, alias, owner_member_id, rate_bps, status, created_at) VALUES (?, ?, ?, ?, ?, datetime(\'now\'))')
       .run(finalCode, alias || null, owner_member_id || null, rate_bps || 3000, 'active');
   } catch (e) {
-    return res.json({ code: 422, msg: 'KOL 码已存在', data: null });
+    return res.json({ code: 422, msg: 'El código KOL ya existe.', data: null });
   }
   return res.json({ code: 200, msg: 'success', data: db.prepare('SELECT * FROM kol_code WHERE code = ?').get(finalCode) });
 });
@@ -121,7 +121,7 @@ router.post('/track/kol/:id/:action', adminAuth, requirePermission('update'), au
     db.prepare('UPDATE kol_code SET rate_bps = ? WHERE id = ?').run(Number((req.body || {}).rate_bps) || 3000, id);
     return res.json({ code: 200, msg: 'success', data: db.prepare('SELECT * FROM kol_code WHERE id = ?').get(id) });
   }
-  return res.json({ code: 400, msg: 'action 须为 suspend|activate|rate', data: null });
+  return res.json({ code: 400, msg: 'action debe ser suspend|activate|rate.', data: null });
 });
 
 // ============ reports：按链接 / 按渠道 / 按 KOL 码（日期区间） ============

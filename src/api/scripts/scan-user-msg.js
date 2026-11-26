@@ -88,17 +88,28 @@ function scanSource(src) {
       if (c === '\n') { line++; buf += c; i++; continue; }
       if (c === '$' && src[i + 1] === '{') {
         // 进入内嵌表达式：以普通模式扫描到与之配对的 }
+        // 内层维护独立 prev 状态（不复用外层），否则 / 的正则判定会带偏并把后面的代码当正则吞掉
         i += 2;
         let depth = 1;
+        let prevInner = 'op';
+        let identInner = '';
+        const KEYW = KEYWORDS_BEFORE_REGEX;
+        const regexAllowedInner = () => {
+          if (prevInner === 'ident') return KEYW.has(identInner);
+          if (prevInner === 'number' || prevInner === 'string' || prevInner === 'regex') return false;
+          if (prevInner === ')' || prevInner === ']') return false;
+          return true;
+        };
         while (i < n && depth > 0) {
           const e = src[i];
-          if (e === '\\') { i += 2; continue; }
-          if (e === '\n') { line++; i++; continue; }
-          if (e === '/' && src[i + 1] === '/') { while (i < n && src[i] !== '\n') i++; continue; }
-          if (e === '/' && src[i + 1] === '*') { i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { if (src[i] === '\n') line++; i++; } i += 2; continue; }
+          if (e === '\\') { i += 2; prevInner = 'ident'; continue; }
+          if (e === '\n') { line++; i++; prevInner = 'op'; continue; }
+          if (e === '/' && src[i + 1] === '/') { while (i < n && src[i] !== '\n') i++; prevInner = 'op'; continue; }
+          if (e === '/' && src[i + 1] === '*') { i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { if (src[i] === '\n') line++; i++; } i += 2; prevInner = 'op'; continue; }
           if (e === '"' || e === "'") {
             i++;
             while (i < n) { const s = src[i]; if (s === '\\') { i += 2; continue; } if (s === e) { i++; break; } if (s === '\n') line++; if (!hit && hasTarget(s)) hit = true; i++; }
+            prevInner = 'string';
             continue;
           }
           if (e === '`') {
@@ -115,13 +126,26 @@ function scanSource(src) {
               if (!hit && hasTarget(t2)) hit = true;
               i++;
             }
+            prevInner = 'string';
             continue;
           }
-          if (e === '/' && regexAllowed()) { readRegex(); continue; }
-          if (e === '{') { depth++; i++; continue; }
-          if (e === '}') { depth--; i++; continue; }
+          if (e === '/') { if (regexAllowedInner()) { readRegex(); prevInner = 'regex'; } else { i++; prevInner = 'op'; } continue; }
+          if (/[A-Za-z_$]/.test(e)) {
+            let name = '';
+            while (i < n && /[A-Za-z0-9_$]/.test(src[i])) { name += src[i]; i++; }
+            prevInner = 'ident'; identInner = name;
+            continue;
+          }
+          if (/[0-9]/.test(e)) { while (i < n && /[0-9a-fA-FxXoObB._]/.test(src[i])) i++; prevInner = 'number'; continue; }
+          if (e === '{') { depth++; i++; prevInner = 'op'; continue; }
+          if (e === '}') { depth--; i++; prevInner = '}'; continue; }
+          if (e === ')') { i++; prevInner = ')'; continue; }
+          if (e === ']') { i++; prevInner = ']'; continue; }
+          if (e === '(') { i++; prevInner = 'op'; continue; }
+          if (e === ' ' || e === '\t' || e === '\r') { i++; continue; } // 空白不重置 prevInner
           if (!hit && hasTarget(e)) hit = true;
           i++;
+          prevInner = 'op';
         }
         continue;
       }
