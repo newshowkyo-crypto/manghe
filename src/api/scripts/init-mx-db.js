@@ -69,8 +69,8 @@ function main() {
   // 权限组（adminAuth 实时校验 auth_group.status；空库下必须存在启用组）
   const grp = db.prepare('SELECT * FROM auth_group WHERE id = 1').get();
   if (!grp) {
-    db.prepare("INSERT INTO auth_group (id, name, rules, status) VALUES (1, 'MX超级管理员', '[\"*\"]', 1)").run();
-    console.log('[init-mx-db] 已创建权限组 1（MX超级管理员，全权限）');
+    db.prepare("INSERT INTO auth_group (id, name, rules, status) VALUES (1, 'Superadministrador MX', '[\"*\"]', 1)").run();
+    console.log('[init-mx-db] grupo de permisos 1 creado (Superadministrador MX, todos los permisos)');
   } else if (grp.status !== 1) {
     db.prepare('UPDATE auth_group SET status = 1 WHERE id = 1').run();
     console.log('[init-mx-db] 权限组 1 已启用');

@@ -272,9 +272,9 @@ function main() {
   db.exec('DELETE FROM goods_category WHERE id >= 101');
 
   const cats = [
-    [101, 'Tarjetas de regalo', '礼品卡/数字品'], [102, 'Efectivo directo', '现金直出'],
-    [103, 'Artículos premium', '大件诱惑'], [104, 'Electrónicos', '3C 明星单品'],
-    [105, 'Cultura Mexicana', '文化品'],
+    [101, 'Tarjetas de regalo', 'Tarjetas de regalo y productos digitales'], [102, 'Efectivo directo', 'Efectivo directo'],
+    [103, 'Artículos premium', 'Artículos premium'], [104, 'Electrónicos', 'Electrónicos destacados'],
+    [105, 'Cultura Mexicana', 'Cultura mexicana'],
   ];
   for (const [id, name, desc] of cats) {
     db.prepare('INSERT INTO goods_category (id,name,remark,sort,status,parent_id) VALUES (?,?,?,?,1,0)').run(id, name, desc, 100);

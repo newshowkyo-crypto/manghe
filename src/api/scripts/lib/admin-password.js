@@ -26,7 +26,7 @@ function applyAdminPassword(db, username) {
   if (!existing) {
     const use = pw || DEV_DEFAULT;
     db.prepare('INSERT INTO admin (username, password, nickname, group_id, status) VALUES (?,?,?,?,1)')
-      .run(username, bcrypt.hashSync(use, 10), 'MX超级管理员', 1);
+      .run(username, bcrypt.hashSync(use, 10), 'Superadministrador MX', 1);
     if (pw) return { action: 'created', password: use, note: '口令=ADMIN_PASSWORD env' };
     return { action: 'created', password: use, note: '⚠ dev 默认口令——生产必须设 ADMIN_PASSWORD' };
   }
