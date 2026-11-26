@@ -40,7 +40,7 @@ router.get('/api/prizes', authMiddleware, (req, res) => { const db=getDB(); cons
 router.post('/api/prize/shipping_request', authMiddleware, async (req,res)=>{
   try {
     const db=getDB(); const {user_goods_id,address_id}=req.body||{}; if(!user_goods_id||!address_id)return res.json({code:400,msg:'ERR_BAD_REQUEST: Datos de envío incompletos',data:null})
-    const d=prizeDeliverability(db,user_goods_id,req.user.id); if(d.error)return res.json({code:404,msg:`ERR_${d.error}: Premio no encontrado`,data:null})
+    const d=prizeDeliverability(db,user_goods_id,req.user.id); if(d.error)return res.json({code:d.error==='PRIZE_NOT_FOUND'?404:422,msg:`ERR_${d.error}: Premio no encontrado`,data:null})
     const member=db.prepare('SELECT country_code FROM member WHERE id=?').get(req.user.id); if((member?.country_code||'MX')!=='MX'||!(d.mx.deliverable_countries||[]).includes('MX')&&!d.mx.deliverable_countries?.includes('*'))return res.json({code:409,msg:'EXCHANGE_ONLY: Este premio solo puede cambiarse por saldo',data:null})
     const addr=db.prepare('SELECT * FROM member_address WHERE id=? AND member_id=?').get(address_id,req.user.id); const checked=validateAddress(addr&&{name:addr.consignee,phone:addr.mobile,province:addr.province,city:addr.city,district:addr.district,detail:addr.detail,postcode:addr.postcode}); if(!addr||!checked.ok)return res.status(422).json({code:422,msg:checked?.msg||'ERR_BAD_ADDRESS: Dirección no válida',data:null})
     const cfg=mxConfig(db), fee=Number(d.prize.value_basis)>=cfg.free_threshold_cents?0:Number(cfg.freight_cents), shippingId='S'+Date.now().toString(36)+crypto.randomBytes(3).toString('hex')
