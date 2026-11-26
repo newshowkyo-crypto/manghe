@@ -22,13 +22,12 @@ test('N10-fix ① 发货申请：奖品置 2、运费扣 balance（流水 shippi
     const db = handle.db;
     const base = handle.url;
     const token = signMember(9001, process.env.JWT_SECRET);
-    // 夹具：MX 会员 + 可发货奖品 + 合法地址
+    // 夹具：MX 会员 + 可发货奖品 + 合法地址（goods 表 id 经槽位 mx_meta.goods_id 关联——真实列结构，K3-NOTE-01）
     db.prepare("UPDATE member SET country_code = 'MX' WHERE id = 9001").run();
-    try { db.exec('ALTER TABLE blind_box_goods ADD COLUMN goods_id INTEGER'); } catch { /* 列已存在 */ } // 生产代码 routes/shipping-mx.js:47 依赖此列——夹具侧补列使链路可测（缺陷记 FINAL 遗留）
     db.prepare("INSERT INTO goods (id, name, price, weight_kg, length_cm, width_cm, height_cm) VALUES (5001, 'Premio físico', 60000, 1, 10, 10, 10)").run();
     db.prepare("INSERT INTO blind_box_goods (id, box_id, goods_name, rate, mx_meta) VALUES (6001, 1, 'Premio físico', 1000, ?)")
-      .run(JSON.stringify({ value_cents: 60000, fulfill_type: 'stock', deliverable_countries: ['MX'], cashout_rate_bps: 8500 }));
-    db.prepare('UPDATE blind_box_goods SET goods_id = 5001 WHERE id = 6001').run();
+      .run(JSON.stringify({ value_cents: 60000, fulfill_type: 'stock', deliverable_countries: ['MX'], cashout_rate_bps: 8500, goods_id: 5001 }));
+    db.prepare("UPDATE goods SET weight_kg = 2.5, length_cm = 30, width_cm = 20, height_cm = 15 WHERE id = 5001").run();
     db.prepare("INSERT INTO prize_record (member_id, box_id, goods_id, goods_name, order_no, prize_value, status, value_basis) VALUES (9001, 1, 6001, 'Premio físico', 'NO-N10-A', 60000, 0, 60000)").run();
     db.prepare("INSERT INTO member_address (member_id, consignee, mobile, province, city, district, detail, postcode, is_default) VALUES (9001, 'Juan Pérez', '5512345678', 'CDMX', 'Cuauhtémoc', 'Centro', 'Av. Reforma 1', '06600', 1)").run();
     const prizeId = db.prepare('SELECT id FROM prize_record WHERE member_id = 9001').get().id;
@@ -72,11 +71,9 @@ test('N10-fix ② 建单失败补偿：退运费（shipping_refund 流水）、�
     const base = handle.url;
     const token = signMember(9001, process.env.JWT_SECRET);
     db.prepare("UPDATE member SET country_code = 'MX', balance_mx = 50000 WHERE id = 9001").run();
-    try { db.exec('ALTER TABLE blind_box_goods ADD COLUMN goods_id INTEGER'); } catch { /* 列已存在 */ }
     db.prepare("INSERT INTO goods (id, name, price, weight_kg, length_cm, width_cm, height_cm) VALUES (5002, 'Premio X', 10000, 1, 10, 10, 10)").run();
-    db.prepare('UPDATE blind_box_goods SET goods_id = 5002 WHERE id = 6002').run();
     db.prepare("INSERT INTO blind_box_goods (id, box_id, goods_name, rate, mx_meta) VALUES (6002, 1, 'Premio X', 1000, ?)")
-      .run(JSON.stringify({ value_cents: 10000, fulfill_type: 'stock', deliverable_countries: ['MX'] }));
+      .run(JSON.stringify({ value_cents: 10000, fulfill_type: 'stock', deliverable_countries: ['MX'], goods_id: 5002 }));
     db.prepare("INSERT INTO prize_record (member_id, box_id, goods_id, goods_name, order_no, prize_value, status, value_basis) VALUES (9001, 1, 6002, 'Premio X', 'NO-N10-B', 10000, 0, 10000)").run();
     db.prepare("INSERT INTO member_address (member_id, consignee, mobile, province, city, district, detail, postcode, is_default) VALUES (9001, 'Ana', '5512345678', 'CDMX', 'Coyoacán', 'Centro', 'Calle 2', '04000', 1)").run();
     const prizeId = db.prepare('SELECT id FROM prize_record WHERE member_id = 9001').get().id;
@@ -138,4 +135,42 @@ test('N14/N16-fix ③ 地址校验（G-30）：10 位/12 位 52 开头合法、�
     assert.strictEqual(r.body.code, 200, '用户端建址 200');
     t.diagnostic('③ 地址校验与默认地址回退 — OK');
   } finally { await stopApp(handle); try { fs.unlinkSync(path.join(TMP, 'case-3.db')); } catch { /* 清理 */ } }
+});
+
+test('K3-NOTE-01 ④ 包裹重量尺寸取 goods 表真实值（经 mx_meta.goods_id 关联，非缺省 1kg/10cm）', async (t) => {
+  const handle = await startApp({ dbPath: path.join(TMP, 'case-4.db') });
+  try {
+    const db = handle.db;
+    const base = handle.url;
+    const token = signMember(9001, process.env.JWT_SECRET);
+    db.prepare("UPDATE member SET country_code = 'MX' WHERE id = 9001").run();
+    // goods 表带非缺省的重量尺寸（迁移 028 的列），槽位 mx_meta.goods_id 指向它
+    db.prepare("INSERT INTO goods (id, name, price, weight_kg, length_cm, width_cm, height_cm) VALUES (5003, 'Premio grande', 60000, 3.2, 40, 25, 18)").run();
+    db.prepare("INSERT INTO blind_box_goods (id, box_id, goods_name, rate, mx_meta) VALUES (6003, 1, 'Premio grande', 1000, ?)")
+      .run(JSON.stringify({ value_cents: 60000, fulfill_type: 'stock', deliverable_countries: ['MX'], goods_id: 5003 }));
+    db.prepare("INSERT INTO prize_record (member_id, box_id, goods_id, goods_name, order_no, prize_value, status, value_basis) VALUES (9001, 1, 6003, 'Premio grande', 'NO-K3N01', 60000, 0, 60000)").run();
+    db.prepare("INSERT INTO member_address (member_id, consignee, mobile, province, city, district, detail, postcode, is_default) VALUES (9001, 'Luis', '5512345678', 'CDMX', 'IZ', 'Centro', 'Av 5', '09000', 1)").run();
+    const prizeId = db.prepare("SELECT id FROM prize_record WHERE order_no = 'NO-K3N01'").get().id;
+    const addrId = db.prepare('SELECT id FROM member_address WHERE member_id = 9001').get().id;
+    const r = await request('POST', base + '/api/prize/shipping_request', { token, body: { user_goods_id: prizeId, address_id: addrId } });
+    assert.strictEqual(r.body.code, 200, '发货申请 200：' + JSON.stringify(r.body).slice(0, 120));
+    const row = db.prepare('SELECT * FROM mx_shipping WHERE shipping_id = ?').get(r.body.data.shipping_id);
+    assert.ok(row, '发货单已建');
+    assert.strictEqual(row.parcel_weight_kg, 3.2, 'parcel.weight_kg 用 goods.weight_kg 真实值（非缺省 1）');
+    assert.strictEqual(row.parcel_length_cm, 40, 'parcel.length_cm 用 goods.length_cm 真实值');
+    assert.strictEqual(row.parcel_width_cm, 25, 'parcel.width_cm 用 goods.width_cm 真实值');
+    assert.strictEqual(row.parcel_height_cm, 18, 'parcel.height_cm 用 goods.height_cm 真实值');
+    // 无 weight 列值的奖品 → 缺省回退（goods 存在但列为 NULL；goods 不存在时同样回退）
+    db.prepare("INSERT INTO goods (id, name, price) VALUES (5004, 'Premio sin medidas', 10000)").run();
+    db.prepare("INSERT INTO blind_box_goods (id, box_id, goods_name, rate, mx_meta) VALUES (6004, 1, 'Premio sin medidas', 1000, ?)")
+      .run(JSON.stringify({ value_cents: 10000, fulfill_type: 'stock', deliverable_countries: ['MX'], goods_id: 5004 }));
+    db.prepare("INSERT INTO prize_record (member_id, box_id, goods_id, goods_name, order_no, prize_value, status, value_basis) VALUES (9001, 1, 6004, 'Premio sin medidas', 'NO-K3N01-B', 10000, 0, 10000)").run();
+    const prize2 = db.prepare("SELECT id FROM prize_record WHERE order_no = 'NO-K3N01-B'").get().id;
+    const r2 = await request('POST', base + '/api/prize/shipping_request', { token, body: { user_goods_id: prize2, address_id: addrId } });
+    assert.strictEqual(r2.body.code, 200, '无尺寸奖品申请 200（回退缺省）');
+    const row2 = db.prepare('SELECT * FROM mx_shipping WHERE shipping_id = ?').get(r2.body.data.shipping_id);
+    assert.strictEqual(row2.parcel_weight_kg, 1, '尺寸缺失时回退缺省 1kg');
+    assert.strictEqual(row2.parcel_length_cm, 10, '尺寸缺失时回退缺省 10cm');
+    t.diagnostic('④ parcel 真实重量尺寸 + 缺省回退 — OK');
+  } finally { await stopApp(handle); try { fs.unlinkSync(path.join(TMP, 'case-4.db')); } catch { /* 清理 */ } }
 });
