@@ -65,107 +65,19 @@ router.get('/get_yfs_box_xiang_list', handle(req=>{
 }));
 
 // ==================== YFS 锁箱/解锁/排队 ====================
-router.post('/lock_box', authMiddleware, handle(req=>yfs.lock(getDB(), req.user.id, req.body.blind_box_id ?? req.body.box_id, Number(req.body.xiang_number ?? req.body.current_xiang))));
-router.post('/unlock_box', authMiddleware, handle(req=>yfs.unlock(getDB(), req.user.id, req.body.blind_box_id ?? req.body.box_id, Number(req.body.xiang_number ?? req.body.current_xiang))));
-router.get('/join_queue', authMiddleware, handle(req=>yfs.joinQueue(getDB(), req.user.id, req.query.blind_box_id ?? req.query.box_id, Number(req.query.xiang_number ?? req.query.current_xiang))));
-router.post('/join_queue', authMiddleware, handle(req=>yfs.joinQueue(getDB(), req.user.id, req.body.blind_box_id ?? req.body.box_id, Number(req.body.xiang_number ?? req.body.current_xiang))));
-router.get('/cancel_queue', authMiddleware, handle(req=>yfs.cancelQueue(getDB(), req.user.id, req.query.blind_box_id ?? req.query.box_id, Number(req.query.xiang_number ?? req.query.current_xiang))));
-router.post('/cancel_queue', authMiddleware, handle(req=>yfs.cancelQueue(getDB(), req.user.id, req.body.blind_box_id ?? req.body.box_id, Number(req.body.xiang_number ?? req.body.current_xiang))));
-router.get('/get_queue_status', authMiddleware, handle(req=>yfs.queueStatus(getDB(), req.query.blind_box_id ?? req.query.box_id, Number(req.query.xiang_number ?? req.query.current_xiang))));
-router.post('/get_queue_status', authMiddleware, handle(req=>yfs.queueStatus(getDB(), req.body.blind_box_id ?? req.body.box_id, Number(req.body.xiang_number ?? req.body.current_xiang))));
+// ==================== 一番赏锁箱/排队/旧开盒（LOOP-K N02：写冻结字段、绕过可验证机制，恒 410 不随开关恢复，G-91 例外） ====================
+const RETIRED = require('../lib/feature-retired').featureRetired;
+router.post('/lock_box', authMiddleware, RETIRED);
+router.post('/unlock_box', authMiddleware, RETIRED);
+router.get('/join_queue', authMiddleware, RETIRED);
+router.post('/join_queue', authMiddleware, RETIRED);
+router.get('/cancel_queue', authMiddleware, RETIRED);
+router.post('/cancel_queue', authMiddleware, RETIRED);
+router.get('/get_queue_status', authMiddleware, RETIRED);
+router.post('/get_queue_status', authMiddleware, RETIRED);
 
-// One committed operation: purchase + draw + replay record share the outer transaction.
-// The ordinary order routes call these exact handlers; nested SQLite transactions use savepoints.
-router.post('/open', authMiddleware, (req, res) => {
-  const clientPlayType = req.body.play_type;
-  if(clientPlayType!==undefined && clientPlayType!=='normal' && clientPlayType!=='yfs' && clientPlayType!=='tower' && clientPlayType!=='ring'){
-    return res.json({code:501,msg:'该专用玩法尚未实现，未执行普通开奖',data:null});
-  }
-  const { positiveInteger, id, requestId } = require('../lib/validate');
-  const { bodyHash, findExisting, saveResult } = require('../lib/idempotency');
-  const { createOrder, drawOrder } = require('./order').handlers;
-  // Cached original openBox client sends only an already-paid order_no.
-  // This adapter must never create another order or debit the wallet again.
-  if (req.body.order_no !== undefined) {
-    if (['box_id','count','buy_count'].some(field => req.body[field] !== undefined)) {
-      return res.json({ code: 400, msg: 'order_no 不能与购买参数混用', data: null });
-    }
-    return drawOrder(req, res);
-  }
-  const { box_id, count = 1, request_id, xiang_number } = req.body;
-  const boxIdCheck = id(box_id), quantity = positiveInteger(count), key = requestId(request_id);
-  if (!boxIdCheck.valid || !quantity.valid || !key.valid) {
-    return res.json({ code: 400, msg: 'box_id、count 或 request_id 不合法', data: null });
-  }
-  const db = getDB(), action = 'blind_box_open';
-
-  // 服务端可信玩法类型：从 box 配置推导，不信任客户端 play_type。
-  const boxRow = db.prepare('SELECT * FROM blind_box WHERE id = ?').get(boxIdCheck.value);
-  if (!boxRow) {
-    return res.json({ code: 404, msg: '盲盒不存在', data: null });
-  }
-  const rawType = boxRow.box_type !== undefined && boxRow.box_type !== null && boxRow.box_type !== ''
-    ? boxRow.box_type : boxRow.type;
-  const numericType = Number(rawType);
-  let serverPlayType = 'normal';
-  if (Number.isFinite(numericType)) {
-    if (numericType === 2) serverPlayType = 'yfs';
-    else if (numericType === 6) serverPlayType = 'tower';
-    else if (numericType === 3) serverPlayType = 'ring';
-    else if (numericType === 1) serverPlayType = 'normal';
-  } else {
-    const s = String(rawType || '').trim().toLowerCase();
-    if (s === 'yfs' || s === '2' || s === '2.0') serverPlayType = 'yfs';
-    else if (s === 'tower' || s === '6' || s === '6.0') serverPlayType = 'tower';
-    else if (s === 'ring' || s === '3' || s === '3.0') serverPlayType = 'ring';
-  }
-  if (serverPlayType === 'tower' || serverPlayType === 'ring') {
-    return res.json({code:501,msg:'该专用玩法尚未实现，未执行普通开奖',data:null});
-  }
-
-  // 完整业务摘要：包含 play_type / xiang_number，防止变参绕过。
-  const summary = {
-    action,
-    box_id: boxIdCheck.value,
-    count: quantity.value,
-    play_type: serverPlayType,
-    xiang_number: xiang_number !== undefined && xiang_number !== null ? xiang_number : null,
-  };
-  const hash = bodyHash(action, summary);
-  function invoke(handler, body, options) {
-    let response;
-    handler({ user: req.user, body }, { json(value) { response = value; return value; } }, options);
-    if (!response || response.code !== 200) {
-      const error = new Error('OPEN_STEP_FAILED');
-      error.response = response || { code: 500, msg: '开盒失败', data: null };
-      throw error;
-    }
-    return response.data;
-  }
-  try {
-    const result = db.transaction(() => {
-      const existing = findExisting(db, req.user.id, action, key.value);
-      if (existing) {
-        if (existing.body_hash !== hash) {
-          const error = new Error('REQUEST_CONFLICT');
-          error.response = { code: 409, msg: 'request_id 已存在但请求内容不同', data: null };
-          throw error;
-        }
-        return JSON.parse(existing.result_json);
-      }
-      const order = invoke(createOrder, { box_id: boxIdCheck.value, buy_count: quantity.value, request_id: key.value, play_type: serverPlayType, xiang_number }, { action: 'open_create', releaseXiang: false });
-      const draw = invoke(drawOrder, { order_no: order.order_no });
-      const result = { ...order, ...draw };
-      saveResult(db, req.user.id, action, key.value, hash, result);
-      return result;
-    }).immediate();
-    return res.json({ code: 200, msg: '开盒成功', data: result });
-  } catch (error) {
-    if (error.response) return res.json(error.response);
-    console.error('[blind_box/open]', error.message);
-    return res.json({ code: 500, msg: '开盒失败', data: null });
-  }
-});
+// ==================== 旧开盒（LOOP-K N02：扣旧余额且绕过概率公示与可验证机制，红线 3 / G-11，恒 410） ====================
+router.post('/open', authMiddleware, RETIRED);
 
 // ==================== 对对碰愿望/碰撞/累积保底 ====================
 // R15-P1-01: 原站契约全部为 GET 方法（见 gameplay-public-call-contracts.json）

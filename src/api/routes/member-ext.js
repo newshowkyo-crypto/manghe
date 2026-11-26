@@ -13,8 +13,6 @@ const operations = require('../lib/operations');
 const router = express.Router();
 
 ensureIdemTable(getDB());
-operations.ensureSchema(getDB());
-const operationsHandler = operations.handler(getDB);
 
 function normalizeMemberCurrency(db, memberId) {
   const row = db.prepare('SELECT currency_code FROM member WHERE id = ?').get(memberId);
@@ -281,6 +279,8 @@ router.get('/get_user_info', (req, res) => {
   const memberId = req.user.id;
   const db = getDB();
   const member = db.prepare('SELECT id, nickname, avatar, level_id, balance, integral, invite_code FROM member WHERE id = ?').get(memberId);
+  // LOOP-K N02（G-01）：冻结字段对用户恒返回 0，字段名保留
+  if (member) { member.balance = 0; member.integral = 0; }
   res.json({ code: 200, msg: 'success', data: member });
 });
 
@@ -323,85 +323,9 @@ router.get('/get_my_team', (req, res) => {
   res.json({ code: 200, msg: 'success', data: team });
 });
 
-// ==================== 签到 ====================
-router.get('/get_qiandao_set_list', (req, res) => {
-  const db = getDB();
-  const settings = db.prepare('SELECT id, day, reward, updated_at FROM config_qiandao ORDER BY day').all();
-  res.json({ code: 200, msg: 'success', data: settings });
-});
-
-router.post('/qiandao', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const currency = normalizeMemberCurrency(db, memberId);
-  const today = new Date().toISOString().slice(0, 10);
-
-  try {
-    // BEGIN IMMEDIATE：并发请求串行化，不能依赖事务外预读。
-    db.prepare('BEGIN IMMEDIATE').run();
-
-    try {
-      const existing = db.prepare('SELECT * FROM member_qiandao_log WHERE member_id = ? AND sign_date = ?').get(memberId, today);
-      if (existing) {
-        db.prepare('COMMIT').run();
-        return res.json({ code: 400, msg: '今日已签到', data: null });
-      }
-
-      const member = db.prepare('SELECT balance FROM member WHERE id = ?').get(memberId);
-      if (!member) {
-        db.prepare('ROLLBACK').run();
-        return res.json({ code: 404, msg: '用户不存在', data: null });
-      }
-
-      // 运营配置表是奖励唯一来源；随机值不能替代规则。
-      // 已签到天数决定下一档奖励，重复签到在上方已拒绝。
-      const signedDays = db.prepare(`
-        SELECT COUNT(*) AS count FROM member_qiandao_log
-        WHERE member_id = ? AND sign_date <= ?
-      `).get(memberId, today).count;
-      const rewardDay = Math.min(signedDays + 1, 7);
-      const config = db.prepare('SELECT day, reward FROM config_qiandao WHERE day = ?').get(rewardDay);
-      if (!config || !Number.isFinite(Number(config.reward)) || Number(config.reward) <= 0) {
-        db.prepare('ROLLBACK').run();
-        return res.json({ code: 500, msg: '签到奖励配置异常', data: null });
-      }
-
-      const reward = Number(config.reward);
-      const rewardCents = toCents(reward, currency);
-      const beforeCents = Math.round(member.balance);
-      const afterCents = beforeCents + rewardCents;
-      const insert = db.prepare(`
-        INSERT INTO member_qiandao_log (member_id, sign_date, reward_type, reward_val, created_at)
-        VALUES (?, ?, 1, ?, datetime('now'))
-      `).run(memberId, today, reward);
-
-      const balanceUpdate = db.prepare('UPDATE member SET balance = ? WHERE id = ?').run(afterCents, memberId);
-      if (balanceUpdate.changes === 0) {
-        throw new Error('MEMBER_UPDATE_FAILED');
-      }
-
-      db.prepare(`
-        INSERT INTO money_log (member_id, type, amount, before_bal, after_bal, remark, ref_no)
-        VALUES (?, 'qiandao', ?, ?, ?, '签到奖励', ?)
-      `).run(memberId, rewardCents, beforeCents, afterCents, `QD${insert.lastInsertRowid}`);
-
-      db.prepare('COMMIT').run();
-      res.json({ code: 200, msg: '签到成功', data: {
-        reward,
-        reward_cents: rewardCents,
-        currency,
-        reward_day: rewardDay,
-        balance_cents: afterCents,
-      } });
-    } catch (e) {
-      db.prepare('ROLLBACK').run();
-      throw e;
-    }
-  } catch (e) {
-    console.error('[qiandao]', e.message);
-    res.json({ code: 500, msg: '签到失败', data: null });
-  }
-});
+// ==================== 签到（LOOP-K N02：上游签到写冻结字段，G-22 关停） ====================
+router.get('/get_qiandao_set_list', require('../lib/feature-retired').featureRetired);
+router.post('/qiandao', require('../lib/feature-retired').featureRetired);
 
 // ==================== 每日金额 ====================
 router.get('/get_day_money', (req, res) => {
@@ -450,9 +374,8 @@ router.post('/bind_mobile', (req, res) => {
   res.json({ code: 200, msg: '绑定成功', data: null });
 });
 
-// ==================== CDK 兑换 ====================
-// 使用 operations 模块：IMMEDIATE 事务、幂等、每用户限制、字符串 reward_type
-router.post('/cdkey', operationsHandler.redeemCdkey);
+// ==================== CDK 兑换（LOOP-K N02：CDK 奖励写冻结字段，G-22 关停） ====================
+router.post('/cdkey', require('../lib/feature-retired').featureRetired);
 
 // ==================== 账号删除 ====================
 router.post('/request_account_delete', (req, res) => {

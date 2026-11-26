@@ -68,59 +68,6 @@ router.get('/goods_detail', (req, res) => {
 });
 
 // ==================== 积分兑换商品 ====================
-router.post('/exchange_goods', (req, res) => {
-  const memberId = req.user.id;
-  const { goods_id, address_id, request_id } = req.body;
-  const db = getDB();
-  
-  if (!goods_id) {
-    return res.json({ code: 400, msg: '商品ID不能为空', data: null });
-  }
-  if (!address_id) {
-    return res.json({ code: 400, msg: '地址ID不能为空', data: null });
-  }
-  const request = request_id && String(request_id).trim();
-  if (!request) {
-    return res.json({ code: 400, msg: '请提供有效request_id', data: null });
-  }
-  const hash = bodyHash(ACTION_EXCHANGE_GOODS, { member_id: memberId, goods_id: Number(goods_id), address_id: Number(address_id) });
-  
-  try {
-    const result = db.transaction(() => {
-      const old = findIdem(db, memberId, ACTION_EXCHANGE_GOODS, request);
-      if (old) {
-        if (old.body_hash !== hash) fail(409, 'request_id已存在但请求内容不同');
-        return JSON.parse(old.result_json);
-      }
-      const goods = db.prepare('SELECT * FROM integral_goods WHERE id = ? AND status = 1').get(goods_id);
-      if (!goods) fail(404, '商品不存在');
-      if (goods.stock !== null && goods.stock <= 0) fail(400, '商品库存不足');
-      const address = db.prepare('SELECT id FROM member_address WHERE id = ? AND member_id = ?').get(address_id, memberId);
-      if (!address) fail(404, '地址不存在');
-      const user = db.prepare('SELECT integral FROM member WHERE id = ?').get(memberId);
-      if (!user) fail(404, '用户不存在');
-      const price = Number(goods.integral_price);
-      if (!Number.isFinite(price) || price <= 0) fail(500, '商品价格配置异常');
-      const priceCents = toCents(price, normalizeMemberCurrency(db, memberId));
-      if (user.integral < priceCents) fail(400, '积分不足');
-      // 扣减积分
-      db.prepare('UPDATE member SET integral = integral - ? WHERE id = ?').run(priceCents, memberId);
-      // 扣减库存
-      if (goods.stock !== null) {
-        const stockUpdate = db.prepare('UPDATE integral_goods SET stock = stock - 1 WHERE id = ? AND stock > 0').run(goods_id);
-        if (stockUpdate.changes === 0) fail(400, '商品库存不足');
-      }
-      // 创建积分订单
-      const orderId = Number(db.prepare('INSERT INTO integral_order (member_id, goods_id, address_id, integral, status) VALUES (?, ?, ?, ?, 0)')
-        .run(memberId, goods_id, address_id, priceCents).lastInsertRowid);
-      const out = { order_id: orderId, goods_id: Number(goods_id), integral: priceCents, remaining_integral: user.integral - priceCents };
-      saveIdem(db, memberId, ACTION_EXCHANGE_GOODS, request, hash, out);
-      return out;
-    }).immediate();
-    res.json({ code: 200, msg: '兑换成功', data: result });
-  } catch (e) {
-    res.json(require('../lib/security').errorBody(e, 500));
-  }
-});
+router.post('/exchange_goods', require('../lib/feature-retired').featureRetired); // LOOP-K N02：积分兑换写冻结字段，G-22 关停
 
 module.exports = router;

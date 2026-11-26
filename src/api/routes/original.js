@@ -123,6 +123,8 @@ router.get('/member/info', authMiddleware, (req, res) => {
     FROM member WHERE id = ?
   `).get(req.user.id);
   if (!member) return res.json(failure('用户不存在'));
+  // LOOP-K N02（G-01）：冻结字段恒返回 0，字段名保留
+  member.balance = 0; member.integral = 0; member.commission_income = 0;
   res.json(success(member));
 });
 

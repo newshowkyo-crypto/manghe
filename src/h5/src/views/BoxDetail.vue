@@ -41,7 +41,7 @@
       
       <!-- {{ $t('common.buy') }} -->
       <!-- MX 双轨（K02）：isMx 走 fair/open 新流程 -->
-      <div v-if="isMx" class="mx-buy-bar">
+      <div v-if="isMx" class="mx-open-bar">
         <div class="mx-wallet" v-if="wallet">
           <span>{{ $t('mx.balance') }}: <b>{{ fmtMx(wallet.balance) }}</b></span>
           <span class="mx-odds-link" @click="$router.push('/fair/box/' + route.params.id)">{{ $t('mx.view_odds') }}</span>
@@ -57,18 +57,6 @@
         </van-button>
         <van-button v-if="wallet && wallet.balance < (mxCfg ? mxCfg.price_cents : 0) * mxCount" plain block class="mx-recharge" to="/pay/mx">
           {{ $t('mx.go_recharge') }}
-        </van-button>
-      </div>
-      <div v-else class="buy-bar">
-        <van-stepper v-model="buyCount" min="1" max="10" :disabled="!canBuy || !!pending" />
-        <van-button
-          type="danger"
-          round
-          :disabled="!canBuy"
-          :loading="submitting"
-          @click="handleBuy"
-        >
-          {{ pending?$t('common.retry'):$t('boxDetails.draw_now') }} (CNY {{ totalPrice }})
         </van-button>
       </div>
     </div>
@@ -97,10 +85,8 @@ const router = useRouter()
 const userStore = useUserStore()
 
 const box = ref(null)
-const buyCount = ref(1)
 const loading = ref(false)
 const submitting = ref(false)
-const pending=ref(null),intentKey='v6-box-purchase-'+route.params.id
 
 // ===== MX 双轨（任务卡 K02）：/api/fair/box/:id 可达即 MX 盒 =====
 const isMx = ref(false)
@@ -159,17 +145,8 @@ const handleMxOpen = async () => {
 // 本地占位图（避免外部服务依赖）
 const localPlaceholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="200"%3E%3Crect fill="%23eee" width="200" height="200"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="14" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EGoods%3C/text%3E%3C/svg%3E'
 
-const totalPrice = computed(() => box.value ? ((box.value.price / 100) * buyCount.value).toFixed(2) : '0.00')
-
-// 购买资格检查
-const canBuy = computed(() => {
-  if (isMx.value) return true
-  if (!box.value) return false
-  if (box.value.status !== 1) return false
-  // stock: -1=无限, 0=无库存, >0=具体库存
-  if (box.value.stock === 0) return false
-  return true
-})
+// 购买资格检查（LOOP-K N02：旧轨已删，只剩 MX 开盒按钮）
+const canBuy = computed(() => isMx.value)
 
 const levelColor = (level) => {
   const map = { 'SSR': 'danger', 'SR': 'warning', 'R': 'primary', 'N': 'default' }
@@ -182,7 +159,6 @@ const loadBox = async () => {
     const res = await api.get(`/box/detail/${route.params.id}`)
     if(res.code!==200 || !res.data)throw Error(res.msg || t('common.network_error'))
     box.value = res.data
-    try{const saved=JSON.parse(sessionStorage.getItem(intentKey)||'null');if(saved?.request_id && saved.box_id===Number(route.params.id)){pending.value=saved;buyCount.value=saved.buy_count}}catch{sessionStorage.removeItem(intentKey)}
   } catch (e) {
     console.error('Failed to load box:', e)
     showToast(e.message || t('boxDetails.load_failed'))
@@ -205,52 +181,6 @@ const viewSnapshot = async () => {
     }
   } catch (e) {
     showToast(t('boxDetails.no_probability_snapshot'))
-  }
-}
-
-const handleBuy = async () => {
-  if (!userStore.isLoggedIn) {
-    return router.push('/login')
-  }
-  
-  if (!canBuy.value) {
-    showToast(box.value?.status !== 1 ? t('boxDetails.product_offline') : t('boxDetails.stock_insufficient'))
-    return
-  }
-  
-  if (submitting.value) return
-  submitting.value = true
-  
-  try {
-    // 一番赏模式：从 sessionStorage 读取箱号
-    let yfsXiang = null
-    try {
-      const yfsData = JSON.parse(sessionStorage.getItem('yfs_pending') || 'null')
-      if (yfsData?.box_id === Number(route.params.id) && yfsData?.xiang_number) {
-        yfsXiang = yfsData.xiang_number
-      }
-    } catch {}
-    
-    if(!pending.value){pending.value={
-      box_id: Number(route.params.id),
-      buy_count: Number(buyCount.value),
-      request_id: crypto.randomUUID(),
-      ...(yfsXiang ? { play_type: 'yfs', xiang_number: yfsXiang } : {})
-    };sessionStorage.setItem(intentKey,JSON.stringify(pending.value))}
-    const res = await api.post('/order/create', pending.value)
-    
-    if (res.code === 200) {
-      pending.value=null;sessionStorage.removeItem(intentKey)
-      showToast(t('boxDetails.order_success'))
-      router.push({ name: 'openBox', params: { orderNo: res.data.order_no } })
-    } else {
-      if([400,404,409].includes(res.code)){pending.value=null;sessionStorage.removeItem(intentKey)}
-      showToast(res.msg)
-    }
-  } catch (e) {
-    showToast(e.message || t('boxDetails.order_failed'))
-  } finally {
-    submitting.value = false
   }
 }
 
@@ -302,21 +232,7 @@ h2 { margin: 10px 0 5px; color: var(--text-primary); }
 
 .snapshot-section { margin: 15px 0; text-align: center; }
 
-.buy-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  max-width: 500px;
-  margin: 0 auto;
-  display: flex;
-  gap: 10px;
-  padding: 10px 15px;
-  background: var(--bg-card-solid);
-  border-top: 1px solid var(--divider);
-  align-items: center;
-}
-.mx-buy-bar {
+.mx-open-bar {
   position: fixed;
   bottom: 0; left: 0; right: 0;
   max-width: 500px; margin: 0 auto;

@@ -270,7 +270,7 @@ router.get('/pata_level_detail', handle(req=>tower.getLevelDetail(getDB(), req.q
 router.get('/towerRank', handle(req=>tower.getRank(getDB())));
 
 // ==================== 爬塔挑战 ====================
-router.post('/tower_challenge', authMiddleware, handle(req=>tower.challenge(getDB(), req.user.id, req.body.box_id ?? req.body.blind_box_id, { request_id: req.body.request_id })));
+router.post('/tower_challenge', authMiddleware, require('../lib/feature-retired').featureRetired); // LOOP-K N02：爬塔写冻结字段，恒 410（G-91 例外）
 
 // ==================== 盲盒来源商品 ====================
 router.get('/get_blind_source_box_goods', (req, res) => {

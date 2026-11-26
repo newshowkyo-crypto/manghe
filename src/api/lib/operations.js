@@ -83,112 +83,6 @@ function normalizeMemberCurrency(db, memberId) {
   return /^[A-Z]{3}$/.test(code) ? code : 'CNY';
 }
 
-// ==================== CDK 兑换 ====================
-function redeemCdkey(db, memberId, code, requestId) {
-  if (!code || typeof code !== 'string') fail(400, '兑换码不能为空');
-  const request = requestId && String(requestId).trim();
-  if (!request) fail(400, '请提供有效request_id');
-  const hash = bodyHash(ACTION_CDK, { member_id: memberId, code: code.trim() });
-  return db.transaction(() => {
-    const old = findIdem(db, memberId, ACTION_CDK, request);
-    if (old) {
-      if (old.body_hash !== hash) fail(409, 'request_id已存在但请求内容不同');
-      return JSON.parse(old.result_json);
-    }
-    const key = db.prepare('SELECT * FROM cdkey WHERE code = ?').get(code.trim());
-    if (!key) fail(404, 'CDK不存在');
-    // 有效期检查（字符串比较，格式 YYYY-MM-DD HH:MM:SS）
-    const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
-    if (key.start_at && key.start_at > now) fail(400, '兑换码尚未生效');
-    if (key.end_at && key.end_at < now) fail(400, '兑换码已过期');
-    // 总次数检查
-    if (key.total > 0 && key.used >= key.total) fail(400, '兑换码使用次数已达上限');
-    // 每用户限制
-    const userUsed = db.prepare('SELECT id FROM cdkey_redeem_log WHERE member_id=? AND cdkey_id=?').get(memberId, key.id);
-    if (userUsed) fail(400, '您已使用过该兑换码');
-    // 条件更新使用次数
-    const updateResult = db.prepare('UPDATE cdkey SET used = used + 1 WHERE id = ? AND (total = 0 OR used < total)').run(key.id);
-    if (updateResult.changes === 0) fail(400, '兑换码使用次数已达上限');
-    // 发放奖励
-    const currency = normalizeMemberCurrency(db, memberId);
-    const rewardType = String(key.reward_type || '').toLowerCase();
-    const rewardVal = Number(key.reward_val);
-    if (!Number.isFinite(rewardVal) || rewardVal <= 0) fail(500, '奖励配置异常');
-    let rewardCents = 0;
-    if (rewardType === 'balance') {
-      rewardCents = toCents(rewardVal, currency);
-      const member = db.prepare('SELECT balance FROM member WHERE id = ?').get(memberId);
-      if (!member) fail(404, '用户不存在');
-      db.prepare('UPDATE member SET balance = balance + ? WHERE id = ?').run(rewardCents, memberId);
-      db.prepare(`INSERT INTO money_log(member_id,type,amount,before_bal,after_bal,remark,ref_no)
-        VALUES(?,'cdkey',?,?,?,'CDK兑换',?)`).run(memberId, rewardCents, member.balance, member.balance + rewardCents, `CDK${key.id}`);
-    } else if (rewardType === 'points') {
-      rewardCents = toCents(rewardVal, currency);
-      const member = db.prepare('SELECT integral FROM member WHERE id = ?').get(memberId);
-      if (!member) fail(404, '用户不存在');
-      db.prepare('UPDATE member SET integral = integral + ? WHERE id = ?').run(rewardCents, memberId);
-    } else if (rewardType === 'coupon') {
-      // 优惠券奖励：reward_val 为 coupon_template_id
-      const couponId = Math.round(rewardVal);
-      const coupon = db.prepare('SELECT id FROM coupon_template WHERE id = ?').get(couponId);
-      if (!coupon) fail(500, '优惠券配置异常');
-      db.prepare('INSERT INTO member_coupon (member_id, template_id, status, obtained_at) VALUES (?, ?, 0, datetime(\'now\'))').run(memberId, couponId);
-      rewardCents = 0;
-    } else {
-      fail(500, '不支持的奖励类型');
-    }
-    db.prepare('INSERT INTO cdkey_redeem_log (member_id, cdkey_id, code, reward_type, reward_val) VALUES (?,?,?,?,?)')
-      .run(memberId, key.id, code.trim(), rewardType, rewardVal);
-    const result = { reward_type: rewardType, reward_val: rewardVal, reward_cents: rewardCents, currency };
-    saveIdem(db, memberId, ACTION_CDK, request, hash, result);
-    return result;
-  }).immediate();
-}
-
-// ==================== 红包领取 ====================
-function claimRedPacket(db, memberId, code, requestId) {
-  if (!code || typeof code !== 'string') fail(400, '红包码不能为空');
-  const request = requestId && String(requestId).trim();
-  if (!request) fail(400, '请提供有效request_id');
-  const hash = bodyHash(ACTION_RED_PACKET, { member_id: memberId, code: code.trim() });
-  return db.transaction(() => {
-    const old = findIdem(db, memberId, ACTION_RED_PACKET, request);
-    if (old) {
-      if (old.body_hash !== hash) fail(409, 'request_id已存在但请求内容不同');
-      return JSON.parse(old.result_json);
-    }
-    const packet = db.prepare('SELECT * FROM red_packet WHERE code = ?').get(code.trim());
-    if (!packet) fail(404, '红包不存在');
-    if (packet.status !== 1) fail(400, '红包已失效');
-    const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
-    if (packet.start_at && packet.start_at > now) fail(400, '红包尚未生效');
-    if (packet.end_at && packet.end_at < now) fail(400, '红包已过期');
-    // 总次数检查
-    if (packet.total > 0 && packet.used >= packet.total) fail(400, '红包已领完');
-    // 每用户限制
-    const userClaimed = db.prepare('SELECT id FROM red_packet_claim_log WHERE member_id=? AND packet_id=?').get(memberId, packet.id);
-    if (userClaimed) fail(400, '您已领取过该红包');
-    // 条件更新使用次数
-    const updateResult = db.prepare('UPDATE red_packet SET used = used + 1 WHERE id = ? AND (total = 0 OR used < total)').run(packet.id);
-    if (updateResult.changes === 0) fail(400, '红包已领完');
-    // 发放奖励
-    const currency = normalizeMemberCurrency(db, memberId);
-    const amount = Number(packet.per_amount);
-    if (!Number.isFinite(amount) || amount <= 0) fail(500, '红包金额配置异常');
-    const amountCents = toCents(amount, currency);
-    const member = db.prepare('SELECT balance FROM member WHERE id = ?').get(memberId);
-    if (!member) fail(404, '用户不存在');
-    db.prepare('UPDATE member SET balance = balance + ? WHERE id = ?').run(amountCents, memberId);
-    db.prepare(`INSERT INTO money_log(member_id,type,amount,before_bal,after_bal,remark,ref_no)
-      VALUES(?,'red_packet',?,?,?,'红包领取',?)`).run(memberId, amountCents, member.balance, member.balance + amountCents, `RP${packet.id}`);
-    db.prepare('INSERT INTO red_packet_claim_log (member_id, packet_id, code, amount) VALUES (?,?,?,?)')
-      .run(memberId, packet.id, code.trim(), amount);
-    const result = { amount, amount_cents: amountCents, currency, packet_id: packet.id };
-    saveIdem(db, memberId, ACTION_RED_PACKET, request, hash, result);
-    return result;
-  }).immediate();
-}
-
 // ==================== VIP 等级 ====================
 function getVipLevels(db) {
   return db.prepare('SELECT * FROM member_level WHERE status = 1 ORDER BY sort, id').all();
@@ -291,24 +185,6 @@ function markOutboxSent(db, eventId, success, retryCount = 0) {
 
 function handler(getDb) {
   return {
-    redeemCdkey: (req, res) => {
-      try {
-        const db = getDb();
-        const { cdkey, request_id } = req.body || {};
-        res.json({ code: 200, msg: '兑换成功', data: redeemCdkey(db, req.user.id, cdkey, request_id) });
-      } catch (e) {
-        res.json({ code: e.businessCode || 500, msg: e.message, data: null });
-      }
-    },
-    claimRedPacket: (req, res) => {
-      try {
-        const db = getDb();
-        const { code, request_id } = req.body || {};
-        res.json({ code: 200, msg: '领取成功', data: claimRedPacket(db, req.user.id, code, request_id) });
-      } catch (e) {
-        res.json({ code: e.businessCode || 500, msg: e.message, data: null });
-      }
-    },
     getVipLevels: (req, res) => {
       try {
         const db = getDb();
@@ -383,8 +259,6 @@ function handler(getDb) {
 
 module.exports = {
   ensureSchema,
-  redeemCdkey,
-  claimRedPacket,
   getVipLevels,
   getMemberVip,
   updateVipLevel,

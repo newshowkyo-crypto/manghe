@@ -45,50 +45,6 @@ router.get('/center', (req, res) => {
   res.json({ code: 200, msg: 'success', data: taskList });
 });
 
-router.post('/receive', (req, res) => {
-  const memberId = req.user.id;
-  const { task_id } = req.body;
-  const db = getDB();
-
-  const taskId = Number(task_id);
-  if (!Number.isInteger(taskId) || taskId < 1) {
-    return res.json({ code: 400, msg: '任务ID不合法', data: null });
-  }
-
-  const task = db.prepare('SELECT * FROM task WHERE id = ?').get(taskId);
-  if (!task) {
-    return res.json({ code: 404, msg: '任务不存在', data: null });
-  }
-
-  try {
-    // 幂等核心：只有 received=0 的那一行才允许发奖，changes 即是否真正发出去
-    const result = db.transaction(() => {
-      const claim = db.prepare(`
-        UPDATE member_task SET received = 1, received_at = datetime('now'), updated_at = datetime('now')
-        WHERE member_id = ? AND task_id = ? AND received = 0
-      `).run(memberId, taskId);
-
-      if (claim.changes === 0) {
-        return { alreadyReceived: true };
-      }
-
-      if (task.reward_type === 'integral') {
-        db.prepare('UPDATE member SET integral = integral + ? WHERE id = ?').run(task.reward_val, memberId);
-      } else if (task.reward_type === 'balance') {
-        db.prepare('UPDATE member SET balance = balance + ? WHERE id = ?').run(task.reward_val, memberId);
-      }
-      recordMoneyLog(db, memberId, task.reward_type, task.reward_val, `task:${taskId}`);
-      return { alreadyReceived: false };
-    })();
-
-    if (result.alreadyReceived) {
-      return res.json({ code: 200, msg: '任务奖励已领取', data: null });
-    }
-    return res.json({ code: 200, msg: '领取成功', data: null });
-  } catch (error) {
-    console.error('[task/receive]', error.code || 'STORAGE_ERROR');
-    return res.json({ code: 500, msg: '领取失败，请稍后重试', data: null });
-  }
-});
+router.post('/receive', require('../lib/feature-retired').featureRetired); // LOOP-K N02：任务奖励写冻结字段，G-22 关停
 
 module.exports = router;

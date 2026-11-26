@@ -181,13 +181,24 @@ async function main() {
   }
 
   // ---- 9 追踪事件序 + postback mock ----
-  const evSeq = db.prepare("SELECT DISTINCT event FROM track_event_log WHERE channel = 'capi'").all().map((r) => r.event);
+  const m = db.prepare('SELECT * FROM member WHERE mobile = ?').get(mobile);
+  const evSeq = db.prepare("SELECT DISTINCT event FROM track_event_log WHERE channel = 'capi' AND member_id = ?").all(m.id).map((r) => r.event);
   assert('9 事件序 Register/FirstDeposit/FirstOpen', ['Register', 'FirstDeposit', 'FirstOpen'].every((e) => evSeq.includes(e)), JSON.stringify(evSeq));
-  const pbMock = db.prepare("SELECT count(*) c FROM track_event_log WHERE channel = 'postback_out'").get().c;
-  assert('9 postback_out mock 日志（无配置=0 正常）', pbMock >= 0, 'rows=' + pbMock);
+  // LOOP-K N02：恒真断言改为真实断言——本次会员名下 channel='postback_out' 的行数，
+  // 恰等于本次触发的各转化事件（Register、FirstDeposit、FirstOpen）各自命中的出站规则数之和
+  //（静态规则按 events 匹配；归因点击带 callback_url 时每事件追加一条动态规则）；
+  // 模拟态下这些行 status 全为 'mock'，无命中规则时行数为 0。
+  const pbRows = db.prepare("SELECT * FROM track_event_log WHERE channel = 'postback_out' AND member_id = ?").all(m.id);
+  const capiSettings = require('../services/capi/index').getSettings(db);
+  const pbRules = capiSettings.postback_out || [];
+  const attrCb = db.prepare("SELECT callback_url FROM attribution WHERE ttclid = 'E2E-TTCLID-1' ORDER BY id DESC LIMIT 1").get();
+  const hasCallback = !!(attrCb && attrCb.callback_url);
+  const eventsFired = ['Register', 'FirstDeposit', 'FirstOpen'].filter((e) => evSeq.includes(e));
+  const expectedRows = eventsFired.reduce((n, ev) => n + pbRules.filter((r) => !(r.events || []).length || (r.events || []).includes(ev)).length + (hasCallback ? 1 : 0), 0);
+  const allMock = pbRows.every((r) => r.status === 'mock');
+  assert('9 postback_out mock 日志与出站规则命中一致', pbRows.length === expectedRows && allMock, `rows=${pbRows.length} expected=${expectedRows} rules=${pbRules.length} cb=${hasCallback}`);
 
   // ---- 10 红线自检：prize_cash 变动仅回收/提现；赠送仅 balance ----
-  const m = db.prepare('SELECT * FROM member WHERE mobile = ?').get(mobile);
   const pc = m.prize_cash;
   const cashoutSum = db.prepare("SELECT COALESCE(SUM(amount+fee),0) s FROM cashout WHERE member_id = ? AND status IN ('review','approved','paid')").get(m.id).s;
   const recycleSum = db.prepare('SELECT COALESCE(SUM(value_basis),0) s FROM prize_record WHERE member_id = ? AND status = 1').get(m.id).s;
@@ -234,9 +245,9 @@ async function main() {
   const coRec = await api('POST', '/api/recycle', { items: [{ user_goods_id: coFirst.prize_id }] }, coToken);
   assert('13i CO 回收本币 prize_cash', coRec.body.code === 200 && coRec.body.data.prize_cash_added > 0, JSON.stringify(coRec.body).slice(0, 120));
 
-  // ---- 12 旧路径处置报告 ----
+  // ---- 12 旧开盒路径已关停（LOOP-K N02）----
   const oldOpenRoute = await api('POST', '/api/blind_box/open', { box_id: 8009 }, token);
-  assert('12 旧开盒路径并存状态记录', true, `旧路由响应 code=${oldOpenRoute.body ? oldOpenRoute.body.code : 'n/a'}（并存，下线决策留 LOOP-B）`);
+  assert('12 旧开盒路径已关停', oldOpenRoute.body && oldOpenRoute.body.code === 410, `旧路由响应 code=${oldOpenRoute.body ? oldOpenRoute.body.code : 'n/a'}（应为 410）`);
 
   return finish();
 }

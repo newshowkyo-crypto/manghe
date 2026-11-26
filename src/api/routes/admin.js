@@ -324,6 +324,10 @@ router.post('/complaint/process', adminAuth, resourcePermission('complaint','upd
   try {
     const { id, status, reply, compensation } = req.body;
     if (!id) return res.json({ code: 400, msg: '缺少投诉ID' });
+    // LOOP-K N02（G-22）：带补偿金额的请求整单拒绝（旧调账写冻结字段已关停），不更新投诉
+    if (compensation && Number(compensation) > 0) {
+      return res.json({ code: 410, msg: 'ERR_FEATURE_RETIRED: Esta función ya no está disponible', data: null });
+    }
     const complaint = db.prepare('SELECT * FROM complaint WHERE id = ?').get(id);
     if (!complaint) return res.json({ code: 404, msg: '投诉不存在' });
     if (![1, 2, 3].includes(status)) {
@@ -336,24 +340,7 @@ router.post('/complaint/process', adminAuth, resourcePermission('complaint','upd
       db.prepare('INSERT INTO complaint_message (complaint_id, member_id, content, created_at) VALUES (?, ?, ?, datetime(\'now\'))')
         .run(id, 0, `[管理员处理] ${reply}`);
     }
-    // 补偿金额：给用户加款并记录流水（分单位）
-    // R22-P1-01: 按目标钱包币种转换金额
-    if (compensation && compensation > 0 && status === 2) {
-      const { toCents } = require('../lib/money');
-      const member = db.prepare('SELECT balance, currency_code FROM member WHERE id = ?').get(complaint.member_id);
-      if (member) {
-        const currency = String(member.currency_code || 'CNY').trim().toUpperCase();
-        if (!/^[A-Z]{3}$/.test(currency)) {
-          return res.json({ code: 400, msg: '会员币种不合法', data: null });
-        }
-        const compensationCents = toCents(compensation, currency);
-        const beforeBal = member.balance;
-        const afterBal = beforeBal + compensationCents;
-        db.prepare('UPDATE member SET balance = ? WHERE id = ?').run(afterBal, complaint.member_id);
-        db.prepare('INSERT INTO money_log (member_id, type, amount, before_bal, after_bal, remark, ref_no, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, datetime(\'now\'))')
-          .run(complaint.member_id, 'complaint_compensation', compensationCents, beforeBal, afterBal, `投诉补偿 #${id}`, `C${id}`);
-      }
-    }
+    // 补偿分支已删除（LOOP-K N02 / G-22）：运营补发唯一入口是 /admin/wallet_grant（N05）
     res.json({ code: 200, msg: '处理成功', data: { id } });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));

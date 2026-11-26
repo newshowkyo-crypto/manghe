@@ -38,6 +38,35 @@ const RETIRED_ROUTES = {
     { method: 'GET', path: '/api/exchange/commission/list' },
     { method: 'POST', path: '/api/exchange/commission/settle' },
   ],
+  // N02：冻结字段写入源 17 条 + 旧开盒/锁箱/排队/爬塔 9 条（恒 410，G-91 例外）；后台两条在测试内单测
+  N02: [
+    { method: 'POST', path: '/api/member/qiandao' },
+    { method: 'GET', path: '/api/member/get_qiandao_set_list' },
+    { method: 'POST', path: '/api/task/receive' },
+    { method: 'POST', path: '/api/order/task/receive' },
+    { method: 'POST', path: '/api/exchange/task/receive' },
+    { method: 'POST', path: '/api/order/exchange/create' },
+    { method: 'POST', path: '/api/exchange/exchange/create' },
+    { method: 'POST', path: '/api/member/cdkey' },
+    { method: 'POST', path: '/api/red_packet/use_code' },
+    { method: 'POST', path: '/api/red_packet/claim' },
+    { method: 'POST', path: '/api/order/create' },
+    { method: 'POST', path: '/api/order/draw' },
+    { method: 'POST', path: '/api/blind_box/open' },
+    { method: 'POST', path: '/api/prizeRecord/advanced_exchange' },
+    { method: 'POST', path: '/api/prize_record/advanced_exchange' },
+    { method: 'POST', path: '/api/integral_points_coupon/exchange' },
+    { method: 'POST', path: '/api/integral_points_goods/exchange_goods' },
+    { method: 'POST', path: '/api/blind_box/lock_box' },
+    { method: 'POST', path: '/api/blind_box/unlock_box' },
+    { method: 'GET', path: '/api/blind_box/join_queue' },
+    { method: 'POST', path: '/api/blind_box/join_queue' },
+    { method: 'GET', path: '/api/blind_box/cancel_queue' },
+    { method: 'POST', path: '/api/blind_box/cancel_queue' },
+    { method: 'GET', path: '/api/blind_box/get_queue_status' },
+    { method: 'POST', path: '/api/blind_box/get_queue_status' },
+    { method: 'POST', path: '/api/common/tower_challenge' },
+  ],
 };
 
 // ───────────────────── ② 支架 ─────────────────────
@@ -107,6 +136,8 @@ function buildFixtureDb(dbPath) {
   dbmod.init(); // schema.sql（member 表不存在时执行）
   const migrations = fs.readdirSync(path.join(API_DIR, 'migrations')).filter((f) => /^\d{3}_.*\.js$/.test(f)).sort();
   for (const f of migrations) require(path.join(API_DIR, 'migrations', f))(db);
+  // .sql 迁移里只缺资金幂等表（rollback.sql 是回滚脚本、002_mysql.sql 是上游 MySQL 变换，都不在此应用）
+  db.exec(fs.readFileSync(path.join(API_DIR, 'migrations', '001_funds_idempotency.sql'), 'utf8'));
   db.prepare("INSERT OR IGNORE INTO auth_group (id, name, rules, status) VALUES (1, 'super', '[\"*\"]', 1)").run();
   db.prepare("INSERT OR IGNORE INTO admin (id, username, password, group_id, status) VALUES (1, 'root', 'x', 1, 1)").run();
   db.prepare(`INSERT INTO member (id, mobile, password, balance, freeze_balance, integral, commission_income, balance_mx, prize_cash, status, currency_code)
@@ -130,7 +161,10 @@ async function startApp({ dbPath } = {}) {
   const origSetInterval = global.setInterval;
   global.setInterval = (...args) => { const t = origSetInterval(...args); timers.push(t); return t; };
   try {
-    for (const stmt of stmts) new Function(...keys, 'app', '"use strict";\n' + stmt)(...values, app);
+    for (const stmt of stmts) {
+      try { new Function(...keys, 'app', '"use strict";\n' + stmt)(...values, app); }
+      catch (e) { throw new Error('挂载语句求值失败：' + stmt.slice(0, 140).replace(/\s+/g, ' ') + ' → ' + e.message); }
+    }
   } finally {
     global.setInterval = origSetInterval;
   }
@@ -197,6 +231,7 @@ function snapshotDb(db, { skipAudit = true } = {}) {
 async function request(method, url, { token, body } = {}) {
   const headers = {};
   if (token) headers.Authorization = 'Bearer ' + token;
+  if (body !== undefined) headers['Content-Type'] = 'application/json'; // 无此头 express.json 不解析，req.body 会是 undefined
   const resp = await fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await resp.text();
   let json = null;

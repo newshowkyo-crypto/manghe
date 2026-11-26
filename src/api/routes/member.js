@@ -3,15 +3,17 @@ const { getDB } = require('../lib/db');
 
 const router = express.Router();
 
-// 获取用户资产
+// 获取用户资产（LOOP-K N02 / G-01：四个冻结字段恒返回 0，字段名保留以不破坏调用方）
 router.get('/balance', (req, res) => {
   const db = getDB();
   const user = db.prepare(`
     SELECT balance, freeze_balance, integral, commission_income, currency_code
     FROM member WHERE id = ?
   `).get(req.user.id);
-  
-  res.json({ code: 200, data: user?{...user,currency:user.currency_code || 'CNY',amount_unit:'minor'}:null });
+
+  const data = user ? { ...user, currency: user.currency_code || 'CNY', amount_unit: 'minor' } : null;
+  if (data) { data.balance = 0; data.freeze_balance = 0; data.integral = 0; data.commission_income = 0; }
+  res.json({ code: 200, data });
 });
 
 // 资金记录

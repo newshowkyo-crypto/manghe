@@ -68,30 +68,10 @@ function memberRow(db, id) {
 
 // Cancel: only paid-but-unshipped orders. Refund the paid settlement total to
 // balance in the order's settlement currency and restore stock in one transaction.
+// LOOP-K N02（G-22）：退款写冻结字段——整个原商城体系关停（G-11），被调用即抛业务码 410，不执行任何写入。
 function cancel(db, orderNo, memberId, reason) {
-  return db.transaction(() => {
-    const order = findOwnedOrder(db, orderNo, memberId);
-    if (!order) reject(404, '订单不存在');
-    const payment = orderPayment(db, order.id);
-    if (!payment) reject(409, '历史订单缺少金额契约，不能自动退款');
-    if (order.status !== 1) reject(400, '仅已付款未发货订单可取消');
-    const refundMinor = payment.settlement_total_minor;
-    const updated = db.prepare(`UPDATE goods_order SET status=6 WHERE id=? AND status=1`).run(order.id);
-    if (!updated.changes) reject(409, '订单状态已变化，请刷新后重试');
-    const refundNo = 'REF' + Date.now() + require('./random').randomToken(8).toUpperCase();
-    db.prepare(`INSERT INTO goods_order_refund(refund_no,order_id,order_no,member_id,refund_minor,refund_currency,reason,status)
-      VALUES(?,?,?,?,?,?,?, 'succeeded')`).run(refundNo, order.id, order.order_no, memberId, refundMinor, payment.settlement_currency, reason || '用户取消');
-    const member = memberRow(db, memberId);
-    if (!member) reject(404, '用户不存在或已禁用');
-    db.prepare('UPDATE member SET balance=balance+? WHERE id=?').run(refundMinor, memberId);
-    db.prepare(`INSERT INTO money_log(member_id,type,amount,before_bal,after_bal,remark,ref_no)
-      VALUES(?,'refund',?,?,?,'商品订单取消退款',?)`).run(memberId, refundMinor, member.balance, member.balance + refundMinor, refundNo);
-    if (order.goods_id) {
-      db.prepare('UPDATE goods SET stock=CASE WHEN stock=-1 THEN -1 ELSE stock+? END WHERE id=?').run(order.qty, order.goods_id);
-    }
-    logEvent(db, order, 'cancel', 1, 6, { refund_no: refundNo, refund_minor: refundMinor });
-    return { order_no: order.order_no, status: 6, refund_no: refundNo, refund_minor: refundMinor, currency: payment.settlement_currency };
-  }).immediate();
+  void orderNo; void memberId; void reason;
+  reject(410, 'ERR_FEATURE_RETIRED: Esta función ya no está disponible');
 }
 
 // Ship: only paid orders; optional tracking number.
@@ -145,102 +125,18 @@ function applyAftersale(db, orderNo, memberId, type, reason, images) {
 }
 
 // Admin review: approve -> refund to balance; reject -> close aftersale.
+// LOOP-K N02（G-22）：退款写冻结字段——被调用即抛业务码 410，不执行任何写入。
 function reviewAftersale(db, aftersaleId, approve, note) {
-  return db.transaction(() => {
-    const aftersale = db.prepare('SELECT * FROM goods_order_aftersale WHERE id=?').get(aftersaleId);
-    if (!aftersale) reject(404, '售后不存在');
-    if (aftersale.status !== 0) reject(409, '售后已处理');
-    const order = db.prepare('SELECT * FROM goods_order WHERE id=?').get(aftersale.order_id);
-    if (!order) reject(404, '订单不存在');
-    const payment = orderPayment(db, order.id);
-    if (!payment) reject(409, '历史订单缺少金额契约，不能自动退款');
-    const noteText = note ? String(note).trim().slice(0, 500) : null;
-    if (approve) {
-      if (![1, 2, 3].includes(order.status)) reject(400, '订单当前状态不能退款');
-      const refundMinor = payment.settlement_total_minor;
-      const refundNo = 'REF' + Date.now() + require('./random').randomToken(8).toUpperCase();
-      db.prepare(`INSERT INTO goods_order_refund(refund_no,order_id,order_no,member_id,aftersale_id,refund_minor,refund_currency,reason,status)
-        VALUES(?,?,?,?,?,?,?,?, 'succeeded')`).run(refundNo, order.id, order.order_no, order.member_id, aftersale.id, refundMinor, payment.settlement_currency, aftersale.reason);
-      const member = memberRow(db, order.member_id);
-      if (!member) reject(404, '用户不存在或已禁用');
-      db.prepare('UPDATE member SET balance=balance+? WHERE id=?').run(refundMinor, order.member_id);
-      db.prepare(`INSERT INTO money_log(member_id,type,amount,before_bal,after_bal,remark,ref_no)
-        VALUES(?,'refund',?,?,?,'商品订单售后退款',?)`).run(order.member_id, refundMinor, member.balance, member.balance + refundMinor, refundNo);
-      if (order.goods_id) {
-        db.prepare('UPDATE goods SET stock=CASE WHEN stock=-1 THEN -1 ELSE stock+? END WHERE id=?').run(order.qty, order.goods_id);
-      }
-      db.prepare(`UPDATE goods_order SET status=5 WHERE id=? AND status IN (1,2,3)`).run(order.id);
-      db.prepare(`UPDATE goods_order_aftersale SET status=1, refund_minor=?, updated_at=datetime('now') WHERE id=? AND status=0`).run(refundMinor, aftersale.id);
-      logEvent(db, order, 'aftersale_approve', order.status, 5, { aftersale_id: aftersale.id, refund_no: refundNo, refund_minor: refundMinor, note: noteText });
-      return { aftersale_id: aftersale.id, status: 1, refund_no: refundNo, refund_minor: refundMinor };
-    }
-    db.prepare(`UPDATE goods_order_aftersale SET status=2, updated_at=datetime('now') WHERE id=? AND status=0`).run(aftersale.id);
-    logEvent(db, order, 'aftersale_reject', order.status, order.status, { aftersale_id: aftersale.id, note: noteText });
-    return { aftersale_id: aftersale.id, status: 2 };
-  }).immediate();
+  void aftersaleId; void approve; void note;
+  reject(410, 'ERR_FEATURE_RETIRED: Esta función ya no está disponible');
 }
 
 // Signed refund-callback fixture adapter. Real gateways are external (X03);
 // this path validates signature, amount match, dedupes, and applies a refund to balance.
 function handleRefundCallback(db, payload, signature, secret) {
-  const paymentNo = String(payload.payment_no || '').trim();
-  const refundNo = String(payload.refund_no || '').trim();
-  const amountMinor = Number(payload.amount_minor);
-  const currency = String(payload.currency || 'CNY').trim().toUpperCase();
-  const status = String(payload.status || 'succeeded').trim();
-  const eventId = String(payload.event_id || refundNo).trim();
-
-  if (!paymentNo || !refundNo || !Number.isSafeInteger(amountMinor) || amountMinor <= 0 || !eventId) reject(400, '回调参数不合法');
-  if (!['succeeded', 'failed'].includes(status)) reject(400, '回调状态不合法');
-
-  // H1: 签名验证（与支付回调一致）。传入 secret 优先，否则回退环境变量。
-  if (!signature) reject(401, '签名缺失');
-  const callbackHandler = require('./callback-handler');
-  const effectiveSecret = secret || callbackHandler.DEFAULT_CALLBACK_SECRET;
-  if (!effectiveSecret) reject(500, '回调密钥未配置（CALLBACK_SECRET 环境变量）');
-  if (!callbackHandler.verifySignature(payload, signature, effectiveSecret)) {
-    reject(401, '签名验证失败');
-  }
-
-  const hash = idem.bodyHash('refund_callback', { event_id: eventId, payment_no: paymentNo, refund_no: refundNo, amount_minor: amountMinor, status });
-  return db.transaction(() => {
-    const payment = db.prepare('SELECT * FROM payment_log WHERE payment_no=?').get(paymentNo);
-    if (!payment) reject(404, '支付单不存在');
-
-    // H2: 金额匹配校验
-    if (amountMinor !== payment.amount_cents) {
-      reject(400, `退款金额不匹配: 期望 ${payment.amount_cents}, 实际 ${amountMinor}`);
-    }
-
-    // M7: 币种校验
-    const paymentCurrency = String(payment.currency || 'CNY').trim().toUpperCase();
-    if (currency && currency !== paymentCurrency) {
-      reject(400, `退款币种不匹配: 期望 ${paymentCurrency}, 实际 ${currency}`);
-    }
-
-    const old = idem.findExisting(db, payment.member_id, 'refund_callback', eventId);
-    if (old) {
-      if (old.body_hash !== hash) reject(409, '回调事件已存在但内容不同');
-      return JSON.parse(old.result_json);
-    }
-    const existing = db.prepare('SELECT refund_no FROM goods_order_refund WHERE refund_no=?').get(refundNo);
-    if (existing) reject(409, '退款单已存在');
-    // M3: 币种修正——从 payment_log 取真实币种，不再用 payment_method
-    const refundCurrency = paymentCurrency;
-    const memberId = payment.member_id;
-    const member = memberRow(db, memberId);
-    if (!member) reject(404, '用户不存在或已禁用');
-    if (status === 'succeeded') {
-      db.prepare(`INSERT INTO goods_order_refund(refund_no,order_id,order_no,member_id,refund_minor,refund_currency,reason,status,third_party_no,third_party_response)
-        VALUES(?,?,?,?,?,?,?,?,?,?)`).run(refundNo, payment.order_id || null, payment.order_no || paymentNo, memberId, amountMinor, refundCurrency, '支付渠道退款回调', 'succeeded', paymentNo, JSON.stringify({ event_id: eventId, payload }));
-      db.prepare('UPDATE member SET balance=balance+? WHERE id=?').run(amountMinor, memberId);
-      db.prepare(`INSERT INTO money_log(member_id,type,amount,before_bal,after_bal,remark,ref_no) VALUES(?,'refund',?,?,?,'支付渠道退款',?)`)
-        .run(memberId, amountMinor, member.balance, member.balance + amountMinor, refundNo);
-    }
-    const result = { refund_no: refundNo, status, refund_minor: amountMinor, currency: refundCurrency };
-    idem.saveResult(db, payment.member_id, 'refund_callback', eventId, hash, result);
-    return result;
-  }).immediate();
+  // LOOP-K N02（G-22）：退款写冻结字段——被调用即抛业务码 410，不执行任何写入。
+  void payload; void signature; void secret;
+  reject(410, 'ERR_FEATURE_RETIRED: Esta función ya no está disponible');
 }
 
 function listAftersale(db, memberId, page, limit) {

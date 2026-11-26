@@ -131,6 +131,8 @@ router.post('/login', loginLimiter, (req, res) => {
   const token = jwt.sign({ id: user.id, mobile: user.mobile, auth_state:fingerprint('member',user,JWT_SECRET) }, JWT_SECRET, { expiresIn: '7d' });
   
   delete user.password;
+  // LOOP-K N02（G-01）：冻结字段恒返回 0，字段名保留
+  user.balance = 0; user.integral = 0;
   
   res.json({
     code: 200,
@@ -157,6 +159,8 @@ router.get('/profile', require('../middleware/auth'), (req, res) => {
              level_id, invite_code, created_at
       FROM member WHERE id = ?
     `).get(decoded.id);
+    // LOOP-K N02（G-01）：冻结字段恒返回 0，字段名保留
+    user.balance = 0; user.integral = 0; user.commission_income = 0;
     
     if (!user) {
       return res.json({ code: 404, msg: '用户不存在' });

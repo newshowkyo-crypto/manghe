@@ -1,5 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { legacyDetail, legacyOpenBox, legacyAddress } from './legacy'
+import { legacyDetail, legacyAddress } from './legacy'
 
 const routes = [
   {
@@ -15,12 +15,10 @@ const routes = [
   },
   { path: '/login', name: 'login', component: () => import('../views/Login.vue') },
   { path: '/box/:id', name: 'boxDetail', component: () => import('../views/BoxDetail.vue') },
-  { path: '/openBox/:orderNo', name: 'openBox', component: () => import('../views/OpenBox.vue') },
   { path: '/balance', name: 'balance', component: () => import('../views/Balance.vue') },
   { path: '/invite', name: 'invite', component: () => import('../views/Invite.vue') },
   { path: '/order', name: 'myOrders', component: () => import('../views/MyOrders.vue') },
   { path: '/address', name: 'address', component: () => import('../views/Address.vue') },
-  { path: '/signIn', name: 'signIn', component: () => import('../views/SignIn.vue') },
   { path: '/coupon', name: 'coupon', component: () => import('../views/Coupon.vue') },
   { path: '/vip', name: 'vip', component: () => import('../views/Vip.vue') },
 
@@ -128,7 +126,6 @@ const routes = [
   { path: '/pages/home/ddp/peizeList', redirect: '/gameplay/ddp/prizeList' },
   { path: '/pages/home/lord/index', redirect: '/gameplay/lord' },
   { path: '/pages/home/luckyBag/index', redirect: '/gameplay/luckyBag' },
-  { path: '/pages/home/openBox/index', redirect: legacyOpenBox },
   { path: '/pages/home/pt/details', redirect: legacyDetail('ptDetails', ['id','box_id','blind_box_id']) },
   { path: '/pages/home/pt/index', redirect: '/gameplay/pt' },
   { path: '/pages/home/pt/ranking', redirect: '/gameplay/pt/ranking' },
@@ -146,7 +143,7 @@ const routes = [
   { path: '/pages/my/coupon/index', redirect: '/coupon' },
   { path: '/pages/my/invite/index', redirect: '/invite' },
   { path: '/pages/my/myOrder/index', redirect: '/order' },
-  { path: '/pages/my/signIn/index', redirect: '/signIn' },
+  { path: '/pages/my/signIn/index', redirect: '/campaign/signin' },
   { path: '/pages/my/vip/index', redirect: '/vip' },
   { path: '/pages/tabbar/home', redirect: '/' },
   { path: '/pages/tabbar/my', redirect: '/my' },
@@ -204,7 +201,7 @@ router.beforeEach(async (to, from, next) => {
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
   const needAuth = [
-    'balance', 'myOrders', 'address', 'signIn', 'coupon', 'invite',
+    'balance', 'myOrders', 'address', 'coupon', 'invite',
     'taskCenter', 'addressIndex', 'addressEdit', 'exchangeCenter', 'balanceIndex',
     'rechargeIndex', 'rechargeDetail', 'realNameAuth',
     'accountSecurity', 'receiptIndex', 'messageIndex', 'onlineService',
@@ -219,7 +216,7 @@ router.beforeEach((to, from, next) => {
     'goodsDetails', 'paySuccess', 'pickOrder', 'transferLog',
     // 充值 / 出金 / 出金记录：此前不在名单里，游客可直达出金页，填完表单提交得到 401 且没有任何反馈。
     // 升级 / 开盒结果 / 对战房间 / BR 房间：都是针对「自己的奖品或自己所在的房间」的页面，游客直达只会得到 401 与空页
-    'payMx', 'cashout', 'cashoutLog', 'upgradeIndex', 'openBox', 'battleRoom', 'brRoom',
+    'payMx', 'cashout', 'cashoutLog', 'upgradeIndex', 'battleRoom', 'brRoom',
     // 福利池详情（旧玩法页）：挂载即请求详情，游客直达会被这个 401 带到登录页
     'welfarePoolDetail'
   ]

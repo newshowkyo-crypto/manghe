@@ -250,34 +250,7 @@ router.get('/commission/list', require('../lib/feature-retired').featureRetired)
 router.post('/commission/settle', require('../lib/feature-retired').featureRetired);
 
 // ==================== 兑换中心 ====================
-router.post('/exchange/create', (req, res) => {
-  const memberId = req.user.id;
-  const { goods_id, address_id } = req.body;
-  const db = getDB();
-  
-  const goods = db.prepare('SELECT * FROM integral_goods WHERE id = ? AND status = 1').get(goods_id);
-  if (!goods) {
-    return res.json({ code: 404, msg: '商品不存在', data: null });
-  }
-  
-  const user = db.prepare('SELECT integral FROM member WHERE id = ?').get(memberId);
-  if (user.integral < goods.integral) {
-    return res.json({ code: 400, msg: '积分不足', data: null });
-  }
-  
-  const result = db.transaction(() => {
-    db.prepare('UPDATE member SET integral = integral - ? WHERE id = ?').run(goods.integral, memberId);
-    
-    db.prepare(`
-      INSERT INTO integral_order (member_id, goods_id, address_id, integral, status)
-      VALUES (?, ?, ?, ?, 0)
-    `).run(memberId, goods_id, address_id, goods.integral);
-    
-    return { integral: user.integral - goods.integral };
-  })();
-  
-  res.json({ code: 200, msg: '兑换成功', data: result });
-});
+router.post('/exchange/create', require('../lib/feature-retired').featureRetired); // LOOP-K N02：积分商城兑换写冻结字段，G-22 关停
 
 router.get('/exchange/list', (req, res) => {
   const memberId = req.user.id;
@@ -316,50 +289,8 @@ router.get('/task/center', (req, res) => {
   res.json({ code: 200, msg: 'success', data: taskList });
 });
 
-router.post('/task/receive', (req, res) => {
-  const memberId = req.user.id;
-  const { task_id } = req.body;
-  const db = getDB();
+router.post('/task/receive', require('../lib/feature-retired').featureRetired); // LOOP-K N02：任务奖励写冻结字段，G-22 关停
 
-  const taskId = Number(task_id);
-  if (!Number.isInteger(taskId) || taskId < 1) {
-    return res.json({ code: 400, msg: '任务ID不合法', data: null });
-  }
-
-  const task = db.prepare('SELECT * FROM task WHERE id = ?').get(taskId);
-  if (!task) {
-    return res.json({ code: 404, msg: '任务不存在', data: null });
-  }
-
-  try {
-    // 幂等：仅 received=0 的行发奖，原子 UPDATE 的 changes 决定是否真正发放
-    const result = db.transaction(() => {
-      const claim = db.prepare(`
-        UPDATE member_task SET received = 1, received_at = datetime('now'), updated_at = datetime('now'))
-        WHERE member_id = ? AND task_id = ? AND received = 0
-      `).run(memberId, taskId);
-
-      if (claim.changes === 0) return { alreadyReceived: true };
-
-      if (task.reward_type === 'integral') {
-        db.prepare('UPDATE member SET integral = integral + ? WHERE id = ?').run(task.reward_val, memberId);
-      } else if (task.reward_type === 'balance') {
-        db.prepare('UPDATE member SET balance = balance + ? WHERE id = ?').run(task.reward_val, memberId);
-      }
-      return { alreadyReceived: false };
-    })();
-
-    if (result.alreadyReceived) {
-      return res.json({ code: 200, msg: '任务奖励已领取', data: null });
-    }
-    return res.json({ code: 200, msg: '领取成功', data: null });
-  } catch (error) {
-    console.error('[order-ext/task/receive]', error.code || 'STORAGE_ERROR');
-    return res.json({ code: 500, msg: '领取失败，请稍后重试', data: null });
-  }
-});
-
-// 商品订单：不传status表示全部；显式0仍只查待支付。
 router.get('/get_goods_order', (req,res) => {
   const db=getDB(), page=Number(req.query.page || 1), limit=20;
   const status=req.query.status;

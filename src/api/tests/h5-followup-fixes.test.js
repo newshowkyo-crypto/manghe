@@ -546,7 +546,7 @@ test('追加修复 3｜Leaderboard 游客看到登录引导空态（common.login
 });
 
 // ═══════════ 追加修复 4：路由守卫 needAuth ═══════════
-test('追加修复 4｜needAuth 追加的 8 个路由名：游客访问一律拦截（注册门事件 + 跳登录），有 token 放行；8 个名字都对应到各自的页面；公开页不受影响', async (t) => {
+test('追加修复 4｜needAuth 追加的 7 个路由名：游客访问一律拦截（注册门事件 + 跳登录），有 token 放行；7 个名字都对应到各自的页面；公开页不受影响（LOOP-K N02 起 openBox 路由已删）', async (t) => {
   const b = installBrowser(t);
   const guards = [];
   let routes = null;
@@ -569,7 +569,7 @@ test('追加修复 4｜needAuth 追加的 8 个路由名：游客访问一律拦
     return { next: nextArg, events: b.events.map((e) => e.type) };
   };
   const isRedirectToLogin = (x) => !!x && typeof x === 'object' && x.name === 'login';
-  const ADDED = [['payMx', '/pay/mx'], ['cashout', '/cashout'], ['cashoutLog', '/cashout/log'], ['upgradeIndex', '/upgrade'], ['openBox', '/openBox/:orderNo'], ['battleRoom', '/battle/:roomId'], ['brRoom', '/br/:roomId'], ['welfarePoolDetail', '/gameplay/welfarePool/detail/:id']];
+  const ADDED = [['payMx', '/pay/mx'], ['cashout', '/cashout'], ['cashoutLog', '/cashout/log'], ['upgradeIndex', '/upgrade'], ['battleRoom', '/battle/:roomId'], ['brRoom', '/br/:roomId'], ['welfarePoolDetail', '/gameplay/welfarePool/detail/:id']]; // N02 删 openBox
   const bad = [];
   for (const [name, want] of ADDED) {
     if (paths.get(name) !== want) bad.push(`${name} 在路由表里对应 ${paths.get(name)}（应为 ${want}）`);
@@ -584,7 +584,7 @@ test('追加修复 4｜needAuth 追加的 8 个路由名：游客访问一律拦
   const PUBLIC = ['login', 'home', 'shop', 'welfare', 'warehouse', 'my', 'boxDetail', 'brLobby', 'campaignSignin', 'campaignBoxRain', 'campaignLeaderboard', 'brTournament', 'about'];
   const blocked = PUBLIC.filter((name) => { const r = run(name, null); return r.next !== undefined || r.events.length !== 0; });
   assert.deepStrictEqual(blocked, [], '以下公开页对游客被误拦：' + blocked.join('、'));
-  // 逐个路由名探测出受保护名单：本次追加的 8 个必须都在其中（名单里若有拼错的名字，这里会暴露）
+  // 逐个路由名探测出受保护名单：本次追加的 7 个必须都在其中（名单里若有拼错的名字，这里会暴露）
   const protectedNames = [...paths.keys()].filter((name) => isRedirectToLogin(run(name, null).next));
   t.diagnostic(`路由表 ${paths.size} 个具名路由，其中需登录 ${protectedNames.length} 个；本次追加：${ADDED.map(([n]) => n).join(' / ')}`);
   for (const [name] of ADDED) assert.ok(protectedNames.includes(name), name + ' 不在受保护名单里');
@@ -1242,4 +1242,56 @@ test('LOOP-K N01｜Invite.vue：明示佣金不可提现并加载明细，不再
   await settle();
   assert.ok(api.calls.some((c) => c.url === '/member/commission_log'), '挂载后应请求 /member/commission_log：' + JSON.stringify(api.calls.map((c) => c.url)));
   assert.deepStrictEqual([...out.warnings, ...m.warnings], []);
+});
+
+// ═══════════ LOOP-K N02：签到入口改指本站活动、旧开盒页与旧购买栏移除 ═══════════
+
+test('LOOP-K N02｜My.vue：每日签到入口解析为 /campaign/signin；路由表无 SignIn/OpenBox 记录，signIn 别名指向本站签到活动页', async (t) => {
+  const b = installBrowser(t, { token: 'tok' });
+  const i18n = makeT('es-MX');
+  const mounted = [];
+  const store = { userInfo: { integral: 3 }, isLoggedIn: true, logout() {}, fetchProfile: async () => {} };
+  const loaded = loadComponent('views/My.vue', {
+    vue: vueWithMounted(mounted),
+    'vue-router': { useRouter: () => ({ push() {} }) },
+    '../stores/user': { useUserStore: () => store },
+  });
+  const out = await renderHtml(loaded, { t: i18n.t, router: { push() {} } });
+  // 模板里的入口是 to="/campaign/signin"（van-cell 桩会把它当属性渲染出来）
+  assert.ok(out.html.includes('/campaign/signin'), '渲染结果应含指向 /campaign/signin 的入口：' + out.html.slice(0, 400));
+  assert.ok(!out.html.includes('"/signIn"') && !out.html.includes("'/signIn'"), '不应再指向 /signIn 路由');
+  // 路由表：无 SignIn / OpenBox 的组件记录；signIn 别名目标为 /campaign/signin
+  const guards = [];
+  let routes = null;
+  evalModule(read(path.join(H5SRC, 'router/index.js')), {
+    'vue-router': { createRouter: (opts) => { routes = opts.routes; return { beforeEach: (fn) => guards.push(fn) }; }, createWebHashHistory: () => ({}) },
+    './legacy': evalModule(read(path.join(H5SRC, 'router/legacy.js'))),
+  }, {});
+  const flat = [];
+  (function walk(rs) { for (const r of rs) { flat.push(r); if (r.children) walk(r.children); } })(routes);
+  assert.ok(!flat.some((r) => String(r.component || '').includes('SignIn') || String(r.component || '').includes('OpenBox')), '路由表不应再引用 SignIn.vue / OpenBox.vue');
+  const alias = flat.find((r) => r.path === '/pages/my/signIn/index');
+  assert.ok(alias && alias.redirect === '/campaign/signin', '/pages/my/signIn/index 别名应指向 /campaign/signin，实际 ' + (alias && alias.redirect));
+  assert.ok(!flat.some((r) => r.name === 'openBox'), '路由表不应再有 openBox');
+  assert.deepStrictEqual(out.warnings, []);
+});
+
+test('LOOP-K N02｜BoxDetail.vue：非 MX 盒子只有信息没有购买栏；setup 绑定里没有 handleBuy/buyCount/totalPrice', async (t) => {
+  const b = installBrowser(t, { token: null });
+  const i18n = makeT('es-MX');
+  const api = fakeApi((m, url) => (String(url).includes('/fair/box/') ? { code: 404, msg: 'no' } : { code: 200, data: { id: 1, name: 'Caja vieja', price: 100, status: 1, stock: 5 } }));
+  const loaded = loadComponent('views/BoxDetail.vue', {
+    vue, 'vue-router': { useRoute: () => ({ params: { id: '1' } }), useRouter: () => ({ push() {} }) },
+    'vue-i18n': { useI18n: () => ({ t: i18n.t }) },
+    vant: { showToast() {}, showDialog: () => Promise.resolve() },
+    '../stores/user': { useUserStore: () => ({ isLoggedIn: false, userInfo: {} }) },
+    '../utils/api': { default: api },
+    '../utils/labels': { levelLabel: (x) => String(x) },
+    '../utils/money': { fmtMinor: (c) => String(c) },
+  });
+  assert.ok(!/handleBuy|buyCount|totalPrice|intentKey/.test(loaded.source), '源码不应再有旧轨购买脚本：handleBuy/buyCount/totalPrice/intentKey');
+  const out = await renderHtml(loaded, { t: i18n.t });
+  assert.ok(!out.html.includes('buy-bar'), '渲染结果不应含旧购买栏');
+  assert.ok(!out.html.includes('CNY'), '渲染结果不应再出现 CNY 字样');
+  assert.deepStrictEqual(out.warnings, []);
 });

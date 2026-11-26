@@ -358,13 +358,8 @@ function challenge(db, memberId, boxId, options = {}) {
             VALUES(?,?,?,?,?,?,?,?,0)
           `).run(memberId, boxId, currentLevel, 'consecutive_up_bonus', goodsId, qty, goodsId, goods.goods_name);
         } else if (rewardType === 'integral') {
-          const amount = Number(rewardId) * qty;
-          db.prepare('UPDATE member SET integral=integral+? WHERE id=?').run(amount, memberId);
-          db.prepare(`
-            INSERT INTO tower_reward_record(member_id, box_id, level_no, reward_type, reward_id, reward_qty, goods_id, goods_name, status)
-            VALUES(?,?,?,?,?,?,?,?,0)
-          `).run(memberId, boxId, currentLevel, 'consecutive_up_bonus', rewardId, qty, null, `integral:${amount}`);
-          rewardRecords.push({ type: 'consecutive_up_bonus', reward_type: 'integral', amount });
+          // LOOP-K N02（G-22）：integral 奖励写冻结字段——与未识别类型一并拒绝（事务回滚）
+          throw new Error(`CONSECUTIVE_BONUS_REWARD_TYPE_UNSUPPORTED: ${rewardType}`);
         } else if (rewardType === 'coupon') {
           const template = db.prepare('SELECT * FROM coupon_template WHERE id=?').get(rewardId);
           if (!template) throw new Error('CONSECUTIVE_BONUS_COUPON_MISSING');

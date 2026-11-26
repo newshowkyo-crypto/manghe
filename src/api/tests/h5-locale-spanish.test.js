@@ -24,9 +24,9 @@ const BABEL = { sourceType: 'module', plugins: ['importMeta', 'topLevelAwait', '
 const SPANISH = ['es-MX', 'es-419', 'es-CO', 'es-CL', 'es-PE'];
 const SIX_PACKS = [...SPANISH, 'en-US'];
 const REACHABLE_DIRS = ['components/home', 'components/popup', 'components/onboarding', 'components/warehouse'];
-const REACHABLE_FILES = [ // 相对 src/h5/src，共 46 个点名文件（另加四个目录下全部 .vue；N01 下线提现链路后 Withdraw.vue 已删除）
+const REACHABLE_FILES = [ // 相对 src/h5/src，共 44 个点名文件（另加四个目录下全部 .vue；N01 删 Withdraw、N02 删 SignIn 与 OpenBox）
   'App.vue', 'layouts/TabBar.vue', 'components/Countdown.vue',
-  ...['Home', 'Shop', 'Welfare', 'Warehouse', 'My', 'Login', 'BoxDetail', 'OpenBox', 'Balance', 'Invite', 'MyOrders', 'Address', 'SignIn', 'Coupon', 'Vip'].map((n) => `views/${n}.vue`),
+  ...['Home', 'Shop', 'Welfare', 'Warehouse', 'My', 'Login', 'BoxDetail', 'Balance', 'Invite', 'MyOrders', 'Address', 'Coupon', 'Vip'].map((n) => `views/${n}.vue`),
   ...['SigninLadder', 'BoxRain', 'Leaderboard'].map((n) => `views/campaign/${n}.vue`),
   ...['Cashout', 'CashoutLog', 'OrderDetails'].map((n) => `views/my/${n}.vue`),
   ...['BrLobby', 'BrTournament', 'BrRoom'].map((n) => `views/battle-royale/${n}.vue`),
@@ -141,14 +141,13 @@ function loadLabels() {
   return { api: new Function(...Object.keys(stubs), body)(...Object.values(stubs)), exported, calls };
 }
 
-const LABEL_TARGETS = { // 契约点名的八个文件 → 该文件里不许再裸输出的内部字段（裁决第 6 条补入 OpenBox.vue）
+const LABEL_TARGETS = { // 契约点名的七个文件 → 该文件里不许再裸输出的内部字段（N02 删 OpenBox.vue）
   'views/fair/BoxOdds.vue': ['fulfill_type'],
   'views/BoxDetail.vue': ['goods_level'],
   'views/fair/FairOpen.vue': ['fulfill_type', 'goods_level'],
   'views/gameplay/BattleRoom.vue': ['status'],
   'views/gameplay/WelfareChooseGift.vue': ['goods_level'],
   'views/Warehouse.vue': ['goods_level'],
-  'views/OpenBox.vue': ['goods_level'],
   'components/home/MxBoxCard.vue': ['fulfill_type', 'goods_level'],
 };
 /** 仍在裸输出内部字段的位置：{{ it.fulfill_type }}、{{ g.goods_level || 'N' }}、{{ st.status }}，或文本类属性的 :xxx 绑定 */
@@ -198,9 +197,9 @@ test('C5 口径自检：提取正则与英文判定在合成样例上按预期�
   assert.deepStrictEqual(englishHits('Signed In · Signing in... · Current · Spend over {amount} · Default · Deleted successfully · Unused · Used · Expired · Unknown'), ['signed', 'signing', 'current', 'spend', 'default', 'deleted', 'successfully', 'unused', 'used', 'expired', 'unknown']);
 });
 
-test('C5 可达清单：46 个点名文件齐全、四个目录都有 .vue、提取到的键数不低于下限', (t) => {
+test('C5 可达清单：44 个点名文件齐全、四个目录都有 .vue、提取到的键数不低于下限', (t) => {
   const { files, dirFiles, usedIn } = reachable();
-  assert.strictEqual(REACHABLE_FILES.length, 46, '点名文件数应为 46（契约：N01 删除 Withdraw.vue 后 46 + 四目录 15 = 61）');
+  assert.strictEqual(REACHABLE_FILES.length, 44, '点名文件数应为 44（契约：N01 删 Withdraw、N02 删 SignIn/OpenBox 后 44 + 四目录 15 = 59）');
   assert.strictEqual(files.length, REACHABLE_FILES.length + dirFiles.length);
   assert.strictEqual(new Set(files).size, files.length, '可达文件不得重复');
   for (const d of REACHABLE_DIRS) assert.ok(dirFiles.some((f) => f.startsWith(d + '/')), d + ' 下未找到任何 .vue');

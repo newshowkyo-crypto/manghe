@@ -1,6 +1,6 @@
 /**
  * 原版 H5 red_packet 路由
- * 使用 operations 模块：IMMEDIATE 事务、幂等、每用户限制、并发保护
+ * LOOP-K N02：use_code/claim 写冻结字段已关停（G-22）；列表类查询保留
  */
 const express = require('express');
 const { getDB } = require('../lib/db');
@@ -9,7 +9,6 @@ const operations = require('../lib/operations');
 const router = express.Router();
 
 operations.ensureSchema(getDB());
-const operationsHandler = operations.handler(getDB);
 
 // ==================== 红包列表 ====================
 router.get('/list', (req, res) => {
@@ -44,7 +43,7 @@ router.get('/get_log', (req, res) => {
 });
 
 // ==================== 使用红包码 ====================
-router.post('/use_code', operationsHandler.claimRedPacket);
-router.post('/claim', operationsHandler.claimRedPacket);
+router.post('/use_code', require('../lib/feature-retired').featureRetired); // LOOP-K N02：红包奖励写冻结字段，G-22 关停
+router.post('/claim', require('../lib/feature-retired').featureRetired); // LOOP-K N02：红包奖励写冻结字段，G-22 关停
 
 module.exports = router;

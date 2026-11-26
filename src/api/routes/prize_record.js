@@ -86,45 +86,8 @@ router.get('/prize_give_log', (req, res) => {
   res.json({ code: 200, msg: 'success', data: logs });
 });
 
-// ==================== 进阶兑换 ====================
-router.post('/advanced_exchange', (req, res) => {
-  const memberId = req.user.id;
-  const { prize_id } = req.body;
-  const db = getDB();
-  
-  const prize = db.prepare('SELECT * FROM prize_record WHERE id = ? AND member_id = ?').get(prize_id, memberId);
-  if (!prize) {
-    return res.json({ code: 404, msg: '奖品不存在', data: null });
-  }
-  
-  if (prize.status !== 0) {
-    return res.json({ code: 400, msg: '奖品状态不允许兑换', data: null });
-  }
-  
-  const tx = db.transaction(() => {
-    const update = db.prepare(`
-      UPDATE prize_record SET status = 1, updated_at = datetime('now')
-      WHERE id = ? AND status = 0
-    `).run(prize_id);
-    
-    if (update.changes === 0) {
-      throw new Error('PRIZE_ALREADY_EXCHANGED');
-    }
-    
-    db.prepare('UPDATE member SET integral = integral + ? WHERE id = ?').run(prize.exchange_integral || 0, memberId);
-  });
-  
-  try {
-    tx.immediate();
-    return res.json({ code: 200, msg: '兑换成功', data: null });
-  } catch (e) {
-    if (e.message === 'PRIZE_ALREADY_EXCHANGED') {
-      return res.json({ code: 400, msg: '该奖品已兑换', data: null });
-    }
-    console.error('[advanced_exchange]', e.message);
-    return res.json({ code: 500, msg: '兑换失败', data: null });
-  }
-});
+// ==================== 进阶兑换（LOOP-K N02：写冻结字段，G-22 关停） ====================
+router.post('/advanced_exchange', require('../lib/feature-retired').featureRetired);
 
 // ==================== 进阶兑换优惠券 ====================
 router.post('/advanced_exchange_coupon', (req, res) => {
