@@ -68,7 +68,7 @@ async function main() {
   // api 实例 baseURL 已含 /api：路由守卫里再写 '/api/track/…' 实际请求 /api/api/… → 404 → 区域策略从未生效
   check('UI审计 区域策略请求路径', has('router/index.js', "api.get('/track/region-policy'") && !has('router/index.js', "'/api/track/region-policy'"));
   check('UI审计 根组件全局宿主已引入', ['WelcomeStack', 'OnboardingHost', 'FlashAlert'].every((c) => has('App.vue', 'import ' + c + ' from')));
-  check('UI审计 仓库页对话框与 MX 元数据接线', ['RecycleDialog', 'RedeemDialog', 'ShipDialog'].every((c) => has('views/Warehouse.vue', 'import ' + c)) && has('views/Warehouse.vue', 'const attachMxMeta') && has('views/Warehouse.vue', 'const applyDeliver'));
+  check('UI审计 仓库页对话框与 MX 元数据接线', ['RecycleDialog', 'RedeemDialog', 'ShipDialog'].every((c) => has('views/Warehouse.vue', 'import ' + c)) && has('views/Warehouse.vue', 'const attachMxMeta') && has('views/Warehouse.vue', 'const confirmReceipt')); // N04：applyDeliver 退役，改钉 confirmReceipt
   // 金额：blind_box.price / prize_record.prize_value 以「比索」存储，$formatCurrency 默认除以 100 → 调用必须显式给 divideBy100
   const moneyOffenders = [];
   const rawKeyOffenders = [];

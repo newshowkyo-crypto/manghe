@@ -72,58 +72,7 @@ router.get('/my_orders', (req, res) => {
   res.json({ code: 200, data: { list:boxOrderContract.projectMany(db,list), total: count } });
 });
 
-// ==================== 兑换奖品为积分 ====================
-router.post('/prize_exchange', (req, res) => {
-  const { prize_id } = req.body;
-  const memberId = req.user.id;
-  const db = getDB();
-
-  const pidCheck = validateId(prize_id);
-  if (!pidCheck.valid) {
-    return res.json({ code: 400, msg: '奖品ID不合法', data: null });
-  }
-
-  const prize = db.prepare(`
-    SELECT * FROM prize_record WHERE id = ? AND member_id = ?
-  `).get(pidCheck.value, memberId);
-
-  if (!prize) {
-    return res.json({ code: 404, msg: '奖品不存在', data: null });
-  }
-
-  if (prize.status !== 0) {
-    return res.json({ code: 400, msg: '该奖品不可兑换', data: null });
-  }
-
-  // R4-P1-10: prize_value 已经是分，直接计算积分（10分=1积分）
-  const exchangeIntegral = Math.floor(Math.round(prize.prize_value) / 10);
-
-  // 批次 C：changes 检查 + 事务
-  const tx = db.transaction(() => {
-    const update = db.prepare(`
-      UPDATE prize_record SET status = 1, exchange_integral = ?, updated_at = datetime('now')
-      WHERE id = ? AND status = 0
-    `).run(exchangeIntegral, pidCheck.value);
-
-    if (update.changes === 0) {
-      throw new Error('PRIZE_ALREADY_EXCHANGED');
-    }
-
-    db.prepare(`
-      UPDATE member SET integral = integral + ? WHERE id = ?
-    `).run(exchangeIntegral, memberId);
-  });
-
-  try {
-    tx();
-    return res.json({ code: 200, msg: '兑换成功', data: { exchange_integral: exchangeIntegral } });
-  } catch (e) {
-    if (e.message === 'PRIZE_ALREADY_EXCHANGED') {
-      return res.json({ code: 400, msg: '该奖品已兑换', data: null });
-    }
-    console.error('[prize_exchange]', e.message);
-    return res.json({ code: 500, msg: '兑换失败', data: null });
-  }
-});
+// ==================== 兑换奖品为积分（LOOP-K N04 / G-11：写冻结字段，关停） ====================
+router.post('/prize_exchange', require('../lib/feature-retired').featureRetired);
 
 module.exports = router;

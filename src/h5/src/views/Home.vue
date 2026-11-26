@@ -20,7 +20,7 @@
       <!-- 热门盲盒（MX 主区：K01 改造——fair/list + MxBoxCard） -->
       <div class="section-title">
         <span>{{ $t('home.hot') }}</span>
-        <van-button size="small" plain to="/shop" hairline>{{ $t('common.all') }}</van-button>
+        <van-button size="small" plain hairline @click="showAll = !showAll">{{ $t('common.all') }}</van-button>
       </div>
 
       <!-- 骨架屏 -->
@@ -30,7 +30,7 @@
 
       <!-- MX 盲盒列表（fair 内核盒） -->
       <div v-else class="box-grid">
-        <MxBoxCard v-for="box in mxBoxes" :key="box.id" :box="box" :currency="box.currency"
+        <MxBoxCard v-for="box in visibleBoxes" :key="box.id" :box="box" :currency="box.currency"
           @open="goBoxDetail" @odds="(id) => router.push('/fair/box/' + id)" />
       </div>
 
@@ -49,7 +49,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '../utils/api'
 import MxBoxCard from '../components/home/MxBoxCard.vue'
@@ -101,6 +101,8 @@ const goBanner = (link) => {
 }
 
 const mxBoxes = ref([])
+const showAll = ref(false) // LOOP-K N04（G-13）：「全部」在首页展开全部在售盒子，不跳商店
+const visibleBoxes = computed(() => (showAll.value ? mxBoxes.value : mxBoxes.value.slice(0, 4)))
 
 const loadData = async () => {
   loading.value = true

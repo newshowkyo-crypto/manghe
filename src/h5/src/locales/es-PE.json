@@ -2851,5 +2851,12 @@
     "waiting": "Esperando",
     "running": "En curso",
     "settled": "Finalizada"
+  },
+  "shopWindow": {
+    "ref_price": "Precio de referencia",
+    "in_boxes": "Aparece en estas cajas",
+    "open_box": "Abrir esta caja",
+    "odds_label": "Probabilidad",
+    "empty": "Este premio no está en ninguna caja en venta"
   }
 }

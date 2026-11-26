@@ -44,47 +44,22 @@ router.get('/get_prize_records', (req, res) => {
 });
 
 // ==================== 移入保险柜 ====================
-router.post('/move_to_safe_box', prizeActions.handler(getDB, prizeActions.safe, {in_safe_box:1}));
+router.post('/move_to_safe_box', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：保险柜下线
 
 // ==================== 移出保险柜 ====================
-router.post('/move_out_safe_box', prizeActions.handler(getDB, prizeActions.safe, {in_safe_box:0}));
+router.post('/move_out_safe_box', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：保险柜下线
 
 // ==================== 申请发货 ====================
-router.post('/apply_deliver', prizeActions.handler(getDB, prizeActions.deliver));
+router.post('/apply_deliver', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：旧发货入口下线
 
 // ==================== 确认收货 ====================
 router.post('/confirm_receipt', prizeActions.handler(getDB, prizeActions.receipt));
 
 // ==================== 转赠 ====================
-router.post('/prize_give', prizeActions.handler(getDB, prizeActions.transfer));
+router.post('/prize_give', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：转赠下线
 
 // ==================== 转赠记录 ====================
-router.get('/prize_give_log', (req, res) => {
-  const memberId = req.user.id;
-  const { page = 1, type = 0 } = req.query;
-  const db = getDB();
-  
-  let logs;
-  if (type === 0) {
-    logs = db.prepare(`
-      SELECT pgl.*, m.nickname as to_nickname, m.avatar as to_avatar
-      FROM prize_give_log pgl
-      LEFT JOIN member m ON pgl.to_uid = m.id
-      WHERE pgl.from_uid = ?
-      ORDER BY pgl.id DESC LIMIT 20 OFFSET ?
-    `).all(memberId, (page - 1) * 20);
-  } else {
-    logs = db.prepare(`
-      SELECT pgl.*, m.nickname as from_nickname, m.avatar as from_avatar
-      FROM prize_give_log pgl
-      LEFT JOIN member m ON pgl.from_uid = m.id
-      WHERE pgl.to_uid = ?
-      ORDER BY pgl.id DESC LIMIT 20 OFFSET ?
-    `).all(memberId, (page - 1) * 20);
-  }
-  
-  res.json({ code: 200, msg: 'success', data: logs });
-});
+router.get('/prize_give_log', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：转赠记录下线
 
 // ==================== 进阶兑换（LOOP-K N02：写冻结字段，G-22 关停） ====================
 router.post('/advanced_exchange', require('../lib/feature-retired').featureRetired);

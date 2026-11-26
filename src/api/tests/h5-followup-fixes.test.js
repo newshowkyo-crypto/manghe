@@ -1295,3 +1295,90 @@ test('LOOP-K N02｜BoxDetail.vue：非 MX 盒子只有信息没有购买栏；se
   assert.ok(!out.html.includes('CNY'), '渲染结果不应再出现 CNY 字样');
   assert.deepStrictEqual(out.warnings, []);
 });
+
+
+// ═══════════ LOOP-K N04：商店橱窗 / 奖品详情 / 订单页开盒记录 / 仓库页上游入口移除 ═══════════
+// 模式：<script setup> 组件用 vueWithMounted 记录 onMounted，先 setup() 再手动触发加载，最后以 setup 绑定渲染模板。
+
+test('LOOP-K N04｜Shop.vue：只渲染在盒奖品、参考价标注、无购买字样；msrp_mx=null 的奖品照常出现但不显示金额', async (t) => {
+  const b = installBrowser(t, { token: null });
+  const i18n = makeT('es-MX');
+  const mounted = [];
+  const api = fakeApi((m, url) => {
+    if (url === '/goods/list') return { code: 200, data: { list: [{ id: 100, name: 'Premio 100', cover: '', msrp_mx: 20000 }, { id: 101, name: 'Premio 101', cover: '', msrp_mx: null }, { id: 1, name: 'Demo 1', cover: '', msrp_mx: 100 }] } };
+    if (String(url).startsWith('/goods/boxes/')) {
+      const id = Number(String(url).split('/').pop());
+      return id === 100 || id === 101 ? { code: 200, data: { goods: { id }, boxes: [{ box_id: 8001 }] } } : { code: 404, msg: 'Premio no encontrado' };
+    }
+    return { code: 200, data: null };
+  });
+  const loaded = loadComponent('views/Shop.vue', { vue: vueWithMounted(mounted), 'vue-router': { useRouter: () => ({ push() {} }) }, '../utils/api': { default: api }, '../utils/debounce': { debounce: (fn) => fn } });
+  const bindings = loaded.comp.setup({}, { expose() {} });
+  assert.strictEqual(mounted.length, 1, 'onMounted 应登记加载函数');
+  await mounted[0](); await settle();
+  assert.deepStrictEqual(bindings.goodsList.value.map((g) => g.id), [100, 101], '橱窗只留在盒奖品（演示商品被反查 404 过滤）');
+  const out = await renderHtml(loaded, { t: i18n.t, mxMoney: (c) => 'M' + c, setup: () => ({ ...bindings, goodsList: bindings.goodsList, loading: bindings.loading }) });
+  assert.ok(out.html.includes('Premio 100') && out.html.includes('Premio 101'), '在盒奖品照常出现');
+  assert.ok(!out.html.includes('Demo 1'), '演示商品不出现');
+  assert.ok(out.html.includes(i18n.text('shopWindow.ref_price')), '含参考价标注');
+  assert.ok(out.html.includes('M20000'), '有来源的奖品显示金额');
+  assert.ok(!/M0\b|NaN/.test(out.html), 'msrp_mx=null 不显示 0/NaN');
+  assert.ok(!out.html.includes(i18n.text('goodsDetails.buy_now')) && !out.html.includes(i18n.text('goodsDetails.add_to_cart')), '无购买/加购字样');
+  assert.deepStrictEqual(out.warnings, []);
+});
+
+test('LOOP-K N04｜GoodsDetails.vue（游客）：请求全是公开接口，含参考价与去开盒入口', async (t) => {
+  const b = installBrowser(t, { token: null });
+  const i18n = makeT('es-MX');
+  const mounted = [];
+  const api = fakeApi((m, url) => {
+    if (String(url).startsWith('/goods/detail/')) return { code: 200, data: { id: 100, name: 'Premio 100', cover: '', msrp_mx: 20000 } };
+    if (String(url).startsWith('/goods/boxes/')) return { code: 200, data: { goods: { id: 100 }, boxes: [{ box_id: 8001, box_name: 'Caja A', odds_bps: 834, value_cents: 20000 }] } };
+    return { code: 200, data: null };
+  });
+  const loaded = loadComponent('views/shop/GoodsDetails.vue', { vue: vueWithMounted(mounted), 'vue-router': { useRoute: () => ({ query: { id: '100' } }), useRouter: () => ({ push() {} }) }, 'vue-i18n': { useI18n: () => ({ t: i18n.t }) }, '../../utils/api': { default: api } });
+  const bindings = loaded.comp.setup({}, { expose() {} });
+  assert.strictEqual(mounted.length, 1);
+  await mounted[0](); await settle();
+  const urls = api.calls.map((c) => c.url);
+  assert.ok(urls.every((u) => String(u).startsWith('/goods/')), '游客请求全是公开 /goods/* 接口（0 个需要登录的请求）：' + JSON.stringify(urls));
+  const out = await renderHtml(loaded, { t: i18n.t, mxMoney: (c) => 'M' + c, setup: () => bindings });
+  assert.ok(out.html.includes(i18n.text('shopWindow.ref_price')) && out.html.includes('M20000'), '含参考价与金额');
+  assert.ok(out.html.includes('Caja A') && out.html.includes('8.34%'), '含所在盒子与概率百分比');
+  assert.ok(out.html.includes(i18n.text('shopWindow.open_box')), '含去开盒入口');
+  assert.ok(!out.html.includes(i18n.text('goodsDetails.buy_now')) && !out.html.includes(i18n.text('goodsDetails.stock_label')) && !out.html.includes(i18n.text('goodsDetails.sales_label')), '无购买/库存/销量');
+  assert.deepStrictEqual(out.warnings, []);
+});
+
+test('LOOP-K N04｜Warehouse.vue：模板与脚本不再有上游入口（兑换积分/上游发货/保险柜/转赠）；确认收货保留', () => {
+  const loaded = loadComponent('views/Warehouse.vue', { vue, 'vue-i18n': { useI18n: () => ({ t: (k) => k }) }, 'vue-router': { useRouter: () => ({ push() {} }) }, '../utils/api': { default: fakeApi() }, '../utils/originalApi': { default: fakeApi() }, '../utils/labels': { levelLabel: (x) => String(x) }, '../stores/user': { useUserStore: () => ({ isLoggedIn: true }) }, '../components/warehouse/RecycleDialog.vue': { default: {} }, '../components/warehouse/RedeemDialog.vue': { default: {} }, '../components/warehouse/ShipDialog.vue': { default: {} }, vant: { showToast() {}, showDialog() {} } });
+  assert.ok(!/order\/prize_exchange|order\/apply_deliver|order\/prize_safe_box|order\/prize_give|pickOrder|loadAddresses|exchange_points|to_safe_box|transferTarget/.test(loaded.source), '源码不再有上游入口');
+  assert.ok(loaded.source.includes('order/confirm_deliver'), '确认收货保留');
+  assert.ok(loaded.source.includes('attachMxMeta') && loaded.source.includes('RecycleDialog'), 'MX 三键接线保留');
+});
+
+test('LOOP-K N04｜MyOrders.vue：请求 /fair/opens 且不再请求旧商城订单接口；渲染开盒记录且不含 server_seed', async (t) => {
+  const b = installBrowser(t, { token: 'tok' });
+  const i18n = makeT('es-MX');
+  const mounted = [];
+  const api = fakeApi(() => ({ code: 200, data: { total: 1, page: 1, limit: 20, list: [{ open_id: 'OP1', box_id: 8001, box_name: 'Caja A', created_at: '2026-11-26', goods_id: 100, goods_name: 'Premio 100', goods_image: '', goods_level: 'SR', value_cents: 20000, prize_id: 5, prize_status: 0, nonce: 1, ticket: 100, seed_hash: 'H1' }] } }));
+  const loaded = loadComponent('views/MyOrders.vue', { vue: vueWithMounted(mounted), 'vue-router': { useRouter: () => ({ push() {} }) }, 'vue-i18n': { useI18n: () => ({ t: i18n.t }) }, '../utils/api': { default: api }, '../utils/money': { fmtMinor: (c) => 'M' + c } });
+  const bindings = loaded.comp.setup({}, { expose() {} });
+  assert.strictEqual(mounted.length, 1);
+  await mounted[0](); await settle();
+  const urls = api.calls.map((c) => c.url);
+  assert.ok(urls.some((u) => String(u).startsWith('/fair/opens')), '应请求 /fair/opens：' + JSON.stringify(urls));
+  assert.ok(!urls.some((u) => String(u).includes('get_goods_order') || String(u).includes('my_orders')), '不再请求旧商城订单接口');
+  const out = await renderHtml(loaded, { t: i18n.t, setup: () => bindings });
+  assert.ok(out.html.includes('Caja A') && out.html.includes('Premio 100'), '渲染开盒记录');
+  assert.ok(!out.html.includes('server_seed'), '不含 server_seed');
+  assert.deepStrictEqual(out.warnings, []);
+});
+
+test('LOOP-K N04｜Home.vue：全部按钮在页内展开（不再指向 /shop）；仍只有一个 onMounted', () => {
+  const loaded = loadComponent('views/Home.vue', { vue: vueWithMounted([]), 'vue-router': { useRouter: () => ({ push() {} }) }, 'vue-i18n': { useI18n: () => ({ t: (k) => k }) }, '../utils/api': { default: fakeApi() }, '../components/home/MxBoxCard.vue': { default: {} }, '../components/home/ActivityBanner.vue': { default: {} }, '../components/home/DailyFreeTimer.vue': { default: {} }, '../components/home/TopWinners.vue': { default: {} } });
+  assert.ok(!loaded.source.includes('to="/shop"'), '首页不再跳 /shop');
+  assert.ok(loaded.source.includes('showAll'), '「全部」改为页内展开');
+  const onMounteds = loaded.source.match(/onMounted\(/g) || [];
+  assert.strictEqual(onMounteds.length, 1, 'Home.vue 仍只有一个 onMounted（followup:452 契约）');
+});

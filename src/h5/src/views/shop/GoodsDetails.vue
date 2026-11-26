@@ -1,4 +1,4 @@
-<!-- 原版页面路径: /pages/shop/goodsDetails -->
+<!-- 原版页面路径: /pages/shop/goodsDetails — LOOP-K N04（G-10/G-14）：奖品橱窗详情，只引导去开盒 -->
 <template>
   <div class="goods-details">
     <van-nav-bar :title="$t('goodsDetails.title')" left-arrow @click-left="$router.back()" />
@@ -7,7 +7,6 @@
       <div class="skeleton-img skeleton"></div>
       <div class="skeleton-line skeleton"></div>
       <div class="skeleton-line short skeleton"></div>
-      <div class="skeleton-block skeleton"></div>
     </div>
 
     <div v-else-if="error" class="error-wrap">
@@ -19,42 +18,32 @@
     <van-empty v-else-if="!goodsInfo" :description="$t('confirmOrder.goods_not_exist')" />
 
     <div v-else class="goods-detail">
-      <!-- 商品图片 -->
       <div class="goods-image-wrap">
-        <img :src="goodsInfo.image || placeholder" class="goods-image" />
+        <img :src="goodsInfo.cover || goodsInfo.image || placeholder" class="goods-image" />
       </div>
 
-      <!-- 商品信息 -->
       <div class="goods-info-card">
-        <div class="goods-price-row">
-          <span class="price">{{ $formatCurrency(goodsInfo.price, { divideBy100: false }) }}</span>
-          <span class="original-price" v-if="goodsInfo.original_price">{{ $formatCurrency(goodsInfo.original_price, { divideBy100: false }) }}</span>
-        </div>
         <div class="goods-name">{{ goodsInfo.name }}</div>
-        <div class="goods-stock">
-          <span>{{ $t('goodsDetails.stock_label') }}{{ goodsInfo.stock || 0 }}</span>
-          <span>{{ $t('goodsDetails.sales_label') }}{{ goodsInfo.sales || 0 }}</span>
+        <!-- G-14：参考价标注；估值为 null（无来源）时不显示金额与标注 -->
+        <div class="ref-price" v-if="goodsInfo.msrp_mx != null">
+          <span class="ref-label">{{ $t('shopWindow.ref_price') }}</span>
+          <span class="ref-amount">{{ mxMoney(goodsInfo.msrp_mx) }}</span>
         </div>
       </div>
 
-      <!-- 商品详情 -->
-      <div class="goods-desc-card">
-        <div class="card-title">{{ $t('goodsDetails.goods_detail_title') }}</div>
-        <div class="card-content" v-html="sanitizeHtml(goodsInfo.content || goodsInfo.description || $t('goodsDetails.no_detail'))"></div>
-      </div>
-
-      <!-- 底部操作栏 -->
-      <div class="action-bar">
-        <div class="action-left">
-          <van-icon name="cart-o" size="24" @click="$router.push('/shop')" />
-          <van-icon name="service-o" size="24" @click="contactService" />
-        </div>
-        <div class="action-right">
-          <van-button type="warning" round @click="addToCart">
-            {{ $t('goodsDetails.add_to_cart') }}
-          </van-button>
-          <van-button type="primary" round @click="buyNow">
-            {{ $t('goodsDetails.buy_now') }}
+      <div class="boxes-card">
+        <div class="card-title">{{ $t('shopWindow.in_boxes') }}</div>
+        <van-empty v-if="!boxes.length" :description="$t('shopWindow.empty')" />
+        <div class="box-row" v-for="bx in boxes" :key="bx.box_id">
+          <div class="box-info">
+            <div class="box-name">{{ bx.box_name }}</div>
+            <div class="box-odds">
+              {{ $t('shopWindow.odds_label') }}: {{ oddsPercent(bx.odds_bps) }}
+              <template v-if="bx.value_cents != null"> · {{ $t('shopWindow.ref_price') }} {{ mxMoney(bx.value_cents) }}</template>
+            </div>
+          </div>
+          <van-button size="small" type="primary" round @click="openBox(bx.box_id)">
+            {{ $t('shopWindow.open_box') }}
           </van-button>
         </div>
       </div>
@@ -66,29 +55,22 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { showToast } from 'vant'
-import originalApi from '../../utils/originalApi'
-import { sanitizeHtml } from '../../utils/sanitize'
+import api from '../../utils/api'
 
 const { t } = useI18n()
-
 const route = useRoute()
 const router = useRouter()
 const loading = ref(true)
 const error = ref(false)
 const goodsInfo = ref(null)
+const boxes = ref([])
 const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400"%3E%3Crect fill="%23eee" width="400" height="400"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="18" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EImage%3C/text%3E%3C/svg%3E'
 
-const contactService = () => {
-  router.push('/features/onlineService')
-}
+// 概率 bps → 百分比（G-10：告诉用户该奖品出现在哪些盒子、概率各是多少）
+const oddsPercent = (bps) => `${(Number(bps || 0) / 100).toFixed(2)}%`
 
-const addToCart = () => {
-  showToast(t('goodsDetails.added_to_cart'))
-}
-
-const buyNow = () => {
-  router.push(`/pages/shop/confirmOrder?id=${goodsInfo.value.id}`)
+const openBox = (boxId) => {
+  router.push(`/box/${boxId}`)
 }
 
 const loadData = async () => {
@@ -100,10 +82,11 @@ const loadData = async () => {
       error.value = true
       return
     }
-    // 使用正确的 API 路径
-    const res = await originalApi.get(`/goods/detail/${id}`)
-    // originalApi 拦截器已返回 data，直接使用
-    goodsInfo.value = res || null
+    // 游客可访问：两个都是公开接口（0 个 401）
+    const detail = await api.get(`/goods/detail/${id}`)
+    goodsInfo.value = (detail && detail.data) || null
+    const bx = await api.get(`/goods/boxes/${id}`)
+    boxes.value = (bx && bx.data && bx.data.boxes) || []
   } catch (e) {
     error.value = true
   } finally {
@@ -118,7 +101,7 @@ onMounted(loadData)
 .goods-details {
   min-height: 100vh;
   background: var(--bg-page);
-  padding-bottom: 80px;
+  padding-bottom: 40px;
 }
 
 .skeleton-wrap { padding: 12px; }
@@ -134,12 +117,6 @@ onMounted(loadData)
   border-radius: var(--radius-xs);
 }
 .skeleton-line.short { width: 50%; }
-.skeleton-block {
-  height: 120px;
-  border-radius: var(--radius-md);
-}
-
-.goods-detail { }
 
 .goods-image-wrap {
   width: 100%;
@@ -158,36 +135,17 @@ onMounted(loadData)
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
-.goods-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.price {
-  font-size: 28px;
-  font-weight: var(--fw-bold);
-  color: var(--brand-primary-text);
-}
-.original-price {
-  font-size: var(--fs-sm);
-  color: var(--text-placeholder);
-  text-decoration: line-through;
-}
 .goods-name {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
   color: var(--text-primary);
   margin-bottom: 8px;
 }
-.goods-stock {
-  display: flex;
-  gap: 16px;
-  font-size: var(--fs-xs);
-  color: var(--text-placeholder);
-}
+.ref-price { display: flex; align-items: baseline; gap: 8px; }
+.ref-label { font-size: var(--fs-xs); color: var(--text-secondary); }
+.ref-amount { font-size: var(--fs-xl); font-weight: var(--fw-bold); color: var(--brand-primary-text); }
 
-.goods-desc-card {
+.boxes-card {
   padding: 16px;
   margin: 0 12px;
   background: var(--bg-card-solid);
@@ -200,35 +158,16 @@ onMounted(loadData)
   color: var(--text-primary);
   margin-bottom: 12px;
 }
-.card-content {
-  font-size: var(--fs-sm);
-  color: var(--text-regular);
-  line-height: 1.6;
-}
-.card-content :deep(img) {
-  max-width: 100%;
-  border-radius: var(--radius-sm);
-}
-
-.action-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+.box-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  background: var(--bg-card-solid);
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-}
-.action-left {
-  display: flex;
-  gap: 20px;
-  color: var(--text-secondary);
-}
-.action-right {
-  display: flex;
   gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--divider);
 }
+.box-row:last-child { border-bottom: none; }
+.box-info { flex: 1; min-width: 0; }
+.box-name { font-size: var(--fs-md); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.box-odds { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 2px; }
 </style>

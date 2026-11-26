@@ -69,7 +69,6 @@ const routes = [
   { path: '/features/recharge/detail/:id', name: 'rechargeDetail', component: () => import('../views/features/RechargeDetail.vue') },
   { path: '/features/realNameAuth', name: 'realNameAuth', component: () => import('../views/features/RealNameAuth.vue') },
   { path: '/features/accountSecurity', name: 'accountSecurity', component: () => import('../views/features/AccountSecurity.vue') },
-  { path: '/features/receipt', name: 'receiptIndex', component: () => import('../views/features/ReceiptIndex.vue') },
   { path: '/features/message', name: 'messageIndex', component: () => import('../views/features/MessageIndex.vue') },
   { path: '/features/onlineService', name: 'onlineService', component: () => import('../views/features/OnlineService.vue') },
 
@@ -99,7 +98,6 @@ const routes = [
   { path: '/pages/my/complaint/submit', name: 'complaintSubmit', component: () => import('../views/my/complaint/ComplaintSubmit.vue') },
   { path: '/pages/my/gift/index', name: 'gift', component: () => import('../views/my/Gift.vue') },
   { path: '/pages/my/login', name: 'myLogin', component: () => import('../views/my/MyLogin.vue') },
-  { path: '/pages/my/orderDetails/index', name: 'orderDetails', component: () => import('../views/my/OrderDetails.vue') },
   { path: '/pages/my/points/index', name: 'points', component: () => import('../views/my/Points.vue') },
   { path: '/pages/my/privacy/index', name: 'privacy', component: () => import('../views/my/Privacy.vue') },
   { path: '/pages/my/setUp/index', name: 'setUp', component: () => import('../views/my/SetUp.vue') },
@@ -111,13 +109,7 @@ const routes = [
 
   // ==================== 支付/商城/仓库类 ====================
   { path: '/pages/payment/result', name: 'paymentResult', component: () => import('../views/payment/Result.vue') },
-  { path: '/pages/shop/advanced', name: 'shopAdvanced', component: () => import('../views/shop/Advanced.vue') },
-  { path: '/pages/shop/classGoodsList', name: 'classGoodsList', component: () => import('../views/shop/ClassGoodsList.vue') },
-  { path: '/pages/shop/confirmOrder', name: 'confirmOrder', component: () => import('../views/shop/ConfirmOrder.vue') },
   { path: '/pages/shop/goodsDetails', name: 'goodsDetails', component: () => import('../views/shop/GoodsDetails.vue') },
-  { path: '/pages/shop/paySuccess', name: 'paySuccess', component: () => import('../views/shop/PaySuccess.vue') },
-  { path: '/pages/warehouse/pickOrder', name: 'pickOrder', component: () => import('../views/warehouse/PickOrder.vue') },
-  { path: '/pages/warehouse/transferLog', name: 'transferLog', component: () => import('../views/warehouse/TransferLog.vue') },
 
   // ==================== 原版路径别名（兼容 hash 路由）====================
   { path: '/pages/home/boxDetails/index', redirect: legacyDetail('boxDetail', ['id','box_id','blind_box_id']) },
@@ -204,16 +196,15 @@ router.beforeEach((to, from, next) => {
     'balance', 'myOrders', 'address', 'coupon', 'invite',
     'taskCenter', 'addressIndex', 'addressEdit', 'exchangeCenter', 'balanceIndex',
     'rechargeIndex', 'rechargeDetail', 'realNameAuth',
-    'accountSecurity', 'receiptIndex', 'messageIndex', 'onlineService',
+    'accountSecurity', 'messageIndex', 'onlineService',
     'welfareCreateRoom', 'welfareDetails', 'welfareChooseGift',
     'feedback', 'ddpPrizeList', 'ptRanking', 'rankingIndex',
     'codeBonus', 'dailyBenefits', 'hotBox', 'newsContent', 'webView', 'weekLimit',
     'agreement', 'complaintDetail', 'complaintIndex', 'complaintPolicy', 'complaintSubmit',
     'gift', 'myLogin',
-    'orderDetails', 'points', 'privacy', 'setUp', 'team', 'userInfo',
+    'points', 'privacy', 'setUp', 'team', 'userInfo',
     'vipPointsGoodsInfo', 'vipPointsMall', 'xyb',
-    'paymentResult', 'shopAdvanced', 'classGoodsList', 'confirmOrder',
-    'goodsDetails', 'paySuccess', 'pickOrder', 'transferLog',
+    'paymentResult', // LOOP-K N04：goodsDetails 移出 needAuth（橱窗详情游客可看，公开接口 0 个 401）
     // 充值 / 出金 / 出金记录：此前不在名单里，游客可直达出金页，填完表单提交得到 401 且没有任何反馈。
     // 升级 / 开盒结果 / 对战房间 / BR 房间：都是针对「自己的奖品或自己所在的房间」的页面，游客直达只会得到 401 与空页
     'payMx', 'cashout', 'cashoutLog', 'upgradeIndex', 'battleRoom', 'brRoom',

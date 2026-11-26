@@ -32,44 +32,7 @@
                 <van-button v-else size="small" type="warning" plain @click="openMx('ship', p)">{{ $t('wh.ship_btn') }}</van-button>
                 <van-button size="small" plain @click="$router.push('/upgrade?prize_id=' + p.id)">Mejorar</van-button>
               </template>
-              <template v-else>
-              <van-button
-                v-if="p.status === 0"
-                size="small"
-                type="primary"
-                plain
-                @click="exchange(p.id)"
-              >
-                {{ $t('Warehouse.exchange_points') }}
-              </van-button>
-              <van-button
-                v-if="p.status === 0"
-                size="small"
-                type="warning"
-                plain
-                @click="showShipDialog(p.id)"
-              >
-                {{ $t('Warehouse.ship_goods') }}
-              </van-button>
-              <van-button
-                v-if="p.status === 0"
-                size="small" 
-                type="success" 
-                plain 
-                @click="toggleSafeBox(p.id, 1)"
-              >
-                {{ $t('Warehouse.to_safe_box') }}
-              </van-button>
-              <van-button 
-                v-if="p.status === 0" 
-                size="small" 
-                type="default" 
-                plain 
-                @click="showTransferDialog(p.id)"
-              >
-                {{ $t('Warehouse.transfer') }}
-              </van-button>
-              </template>
+
             </div>
           </div>
           
@@ -135,85 +98,9 @@
         </div>
       </van-tab>
       
-      <!-- 保险柜 -->
-      <van-tab :title="$t('Warehouse.tab_safe_box')">
-        <div v-if="loading" class="loading-state">
-          <van-loading size="24" />
-        </div>
-        <div v-else class="prize-list">
-          <div class="prize-item" v-for="p in safeBoxPrizes" :key="p.id">
-            <img :src="p.goods_image || placeholder" class="prize-img" loading="lazy" />
-            <div class="prize-info">
-              <div class="prize-name">{{ p.goods_name }}</div>
-              <van-tag type="primary">{{ $t('Warehouse.in_safe_box') }}</van-tag>
-            </div>
-            <div class="prize-actions">
-              <van-button 
-                size="small" 
-                type="primary" 
-                plain 
-                @click="toggleSafeBox(p.id, 0)"
-              >
-                {{ $t('Warehouse.out_safe_box') }}
-              </van-button>
-            </div>
-          </div>
-          <van-empty v-if="safeBoxPrizes.length === 0" :description="$t('Warehouse.no_safe_box')" />
-          
-          <!-- 加载更多保险柜奖品 -->
-          <div v-if="safeBoxHasMore" class="load-more">
-            <van-button size="small" plain type="primary" @click="loadMoreSafeBox" :loading="loading">
-              {{ $t('common.load_more') }}
-            </van-button>
-          </div>
-        </div>
-      </van-tab>
     </van-tabs>
     
-    <!-- 发货对话框 -->
-    <van-dialog
-      v-model:show="shipDialogVisible"
-      :title="$t('Warehouse.ship_goods')"
-      show-cancel-button
-      @confirm="applyDeliver"
-    >
-      <div class="ship-form">
-        <van-field
-          v-model="selectedAddress"
-          :label="$t('Warehouse.select_address')"
-          readonly
-          @click="showAddressList = true"
-        />
-      </div>
-    </van-dialog>
-    
-    <!-- 转赠对话框 -->
-    <van-dialog
-      v-model:show="transferDialogVisible"
-      :title="$t('Warehouse.transfer')"
-      show-cancel-button
-      @confirm="transferPrize"
-    >
-      <div class="transfer-form">
-        <van-field
-          v-model="transferTarget"
-          :label="$t('Warehouse.target_user')"
-          :placeholder="$t('Warehouse.target_user_placeholder')"
-        />
-        <van-field
-          v-model="transferNote"
-          :label="$t('Warehouse.transfer_note')"
-          :placeholder="$t('Warehouse.transfer_note_placeholder')"
-        />
-      </div>
-    </van-dialog>
-    
-    <!-- 地址选择 -->
-    <van-action-sheet
-      v-model:show="showAddressList"
-      :actions="addressActions"
-      @select="onSelectAddress"
-    />
+
   </div>
   <RecycleDialog :show="mxDialog.show && mxDialog.kind==='recycle'" :prize="mxDialog.prize" @close="mxDialog.show=false" @success="onMxSuccess" />
   <RedeemDialog :show="mxDialog.show && mxDialog.kind==='redeem'" :prize="mxDialog.prize" @close="mxDialog.show=false" @success="onMxSuccess" />
@@ -241,8 +128,6 @@ const router = useRouter()
 const activeTab = ref(0)
 const loading = ref(false)
 const allPrizes = ref([])
-const safeBoxPrizes = ref([])
-const addresses = ref([])
 
 // 分页状态
 const page = ref(1)
@@ -252,14 +137,6 @@ const safeBoxPage = ref(1)
 const safeBoxHasMore = ref(true)
 
 // 对话框状态
-const shipDialogVisible = ref(false)
-const transferDialogVisible = ref(false)
-const showAddressList = ref(false)
-const currentPrizeId = ref(null)
-const selectedAddress = ref('')
-const selectedAddressId = ref(null)
-const transferTarget = ref('')
-const transferNote = ref('')
 
 const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="80" height="80"%3E%3Crect fill="%23eee" width="80" height="80"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="10" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EImage%3C/text%3E%3C/svg%3E'
 
@@ -268,10 +145,7 @@ const prizes = computed(() => allPrizes.value.filter(p => p.status === 0 && !p.i
 const exchangedPrizes = computed(() => allPrizes.value.filter(p => p.status === 1))
 const shippedPrizes = computed(() => allPrizes.value.filter(p => p.status === 2 || p.status === 4))
 
-const addressActions = computed(() => addresses.value.map(a => ({
-  name: `${a.consignee} ${a.mobile} ${a.detail}`,
-  id: a.id,
-})))
+
 
 const levelColor = (level) => {
   const map = { 'SSR': 'danger', 'SR': 'warning', 'R': 'primary', 'N': 'default' }
@@ -292,7 +166,7 @@ const mxDialog = ref({ show: false, kind: '', prize: null })
 const openMx = (kind, p) => { mxDialog.value = { show: true, kind, prize: p } }
 const onMxSuccess = async () => {
   mxDialog.value.show = false
-  await Promise.all([loadPrizes(), loadSafeBoxPrizes()])
+  await loadPrizes()
 }
 
 // K03：并入 MX 元数据——/api/user/prize_items 返回在库奖品的实时回购报价与履约类型
@@ -342,37 +216,6 @@ const loadPrizes = async (loadMore = false) => {
   }
 }
 
-// R7修复: 分离保险柜奖品加载逻辑
-const loadSafeBoxPrizes = async (loadMore = false) => {
-  if (!userStore.isLoggedIn) return
-  
-  loading.value = true
-  try {
-    const safeRes = await originalApi.get('/order/get_prize_record', {
-      params: {
-        page: safeBoxPage.value,
-        limit: limit.value,
-        in_safe_box: 1,
-      },
-    })
-    const safeData = Array.isArray(safeRes) ? safeRes : (safeRes?.list || [])
-    if (loadMore) {
-      safeBoxPrizes.value = [...safeBoxPrizes.value, ...safeData]
-    } else {
-      safeBoxPrizes.value = safeData
-    }
-    safeBoxHasMore.value = safeData.length >= limit.value
-  } catch (e) {
-    // R8修复: 加载失败时回滚页码，不跳页
-    if (loadMore) {
-      safeBoxPage.value = Math.max(1, safeBoxPage.value - 1)
-    }
-    showToast(e.message || t('Warehouse.load_failed'))
-  } finally {
-    loading.value = false
-  }
-}
-
 // 加载更多（分页）
 const loadMore = () => {
   if (!hasMore.value || loading.value) return
@@ -380,47 +223,10 @@ const loadMore = () => {
   loadPrizes(true)
 }
 
-// 加载更多保险柜奖品
-const loadMoreSafeBox = () => {
-  if (!safeBoxHasMore.value || loading.value) return
-  safeBoxPage.value++
-  loadSafeBoxPrizes(true)
-}
-
-const loadAddresses = async () => {
-  try {
-    const res = await originalApi.get('/member/my_address')
-    addresses.value = Array.isArray(res) ? res : (res?.list || [])
-    if (addresses.value.length > 0) {
-      selectedAddressId.value = addresses.value[0].id
-      selectedAddress.value = `${addresses.value[0].consignee} ${addresses.value[0].mobile}`
-    }
-  } catch (e) {
-    console.error('Failed to load addresses:', e)
-  }
-}
-
-const exchange = async (prizeId) => {
-  try {
-    const res = await originalApi.post('/order/prize_exchange', { prize_id: prizeId })
-    showToast(t('Warehouse.exchange_success_template', { points: res?.exchange_integral ?? 0 }))
-    loadPrizes()
-  } catch (e) {
-    showToast(e.message || t('Warehouse.exchange_failed'))
-  }
-}
-
-const showShipDialog = (prizeId) => {
-  if (addresses.value.length === 0) {
-    showToast(t('Warehouse.no_address'))
-    return
-  }
-  router.push({ path: '/pages/warehouse/pickOrder', query: { prize_id: prizeId } })
-}
-
+// 确认收货（LOOP-K N04 保留：/order/confirm_deliver，奖品状态 2 → 4）
 const confirmReceipt = async (prizeId) => {
   try {
-    // 实物奖品按 prize_record 状态机确认收货；confirm_receipt 是盲盒订单入口。
+    // 实物奖品按 prize_record 状态机确认收货；confirm_deliver 是盲盒订单入口。
     await originalApi.post('/order/confirm_deliver', { prize_id: prizeId })
     showToast(t('Warehouse.receipt_confirmed'))
     loadPrizes()
@@ -429,74 +235,9 @@ const confirmReceipt = async (prizeId) => {
   }
 }
 
-const toggleSafeBox = async (prizeId, inSafeBox) => {
-  try {
-    await originalApi.post('/order/prize_safe_box', {
-      prize_id: prizeId,
-      in_safe_box: inSafeBox,
-    })
-    showToast(inSafeBox ? t('Warehouse.to_safe_box_success') : t('Warehouse.out_safe_box_success'))
-    await Promise.all([loadPrizes(), loadSafeBoxPrizes()])
-  } catch (e) {
-    showToast(e.message || t('Warehouse.safe_box_failed'))
-  }
-}
-
-const showTransferDialog = (prizeId) => {
-  currentPrizeId.value = prizeId
-  transferTarget.value = ''
-  transferNote.value = ''
-  transferDialogVisible.value = true
-}
-
-const transferPrize = async () => {
-  if (!transferTarget.value) {
-    showToast(t('Warehouse.target_user_required'))
-    return
-  }
-  
-  try {
-    await originalApi.post('/order/prize_give', {
-      prize_id: currentPrizeId.value,
-      to_uid: transferTarget.value,
-      note: transferNote.value,
-    })
-    showToast(t('Warehouse.transfer_success'))
-    loadPrizes()
-  } catch (e) {
-    showToast(e.message || t('Warehouse.transfer_failed'))
-  }
-}
-
-const onSelectAddress = (action) => {
-  selectedAddressId.value = action.id
-  selectedAddress.value = action.name
-  showAddressList.value = false
-}
-
-// 旧版发货对话框确认（此前模板 @confirm="applyDeliver" 已引用但脚本未定义，点确认无响应）
-const applyDeliver = async () => {
-  if (!selectedAddressId.value || !currentPrizeId.value) {
-    showToast(t('Warehouse.no_address'))
-    return
-  }
-  try {
-    await originalApi.post('/order/apply_deliver', {
-      prize_id: currentPrizeId.value,
-      address_id: selectedAddressId.value,
-    })
-    showToast(t('Warehouse.deliver_applied'))
-    loadPrizes()
-  } catch (e) {
-    showToast(e.message || t('Warehouse.deliver_failed'))
-  }
-}
-
 onMounted(() => {
   if (userStore.isLoggedIn) {
     loadPrizes()
-    loadSafeBoxPrizes()  // R7修复: 分离保险柜奖品加载
-    loadAddresses()
   }
 })
 </script>

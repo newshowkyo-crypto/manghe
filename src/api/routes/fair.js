@@ -11,6 +11,52 @@ const flash = require('../lib/campaigns/flash-window');
 
 const router = express.Router();
 
+// GET /api/fair/opens — 会员开盒记录（LOOP-K N04 / G-12：「我的订单」展示本站有效记录；不得返回 server_seed）
+router.get("/opens", authMiddleware, (req, res) => {
+  try {
+    const db = getDB();
+    let page = Number(req.query.page || 1);
+    let limit = Number(req.query.limit || 20);
+    if (!Number.isSafeInteger(page) || page < 1) page = 1;
+    if (!Number.isSafeInteger(limit) || limit < 1) limit = 20;
+    if (limit > 50) limit = 50;
+    const memberId = req.user.id;
+    const total = db.prepare("SELECT COUNT(*) c FROM fair_open_record WHERE member_id = ?").get(memberId).c;
+    const rows = db.prepare(`
+      SELECT f.id, f.open_id, f.box_id, b.name AS box_name, f.created_at,
+             f.goods_id, p.goods_name, p.goods_image, p.goods_level,
+             p.value_basis, p.id AS prize_id, p.status AS prize_status,
+             f.nonce, f.ticket, fs.seed_hash
+      FROM fair_open_record f
+      LEFT JOIN blind_box b ON b.id = f.box_id
+      LEFT JOIN prize_record p ON p.order_no = f.open_id
+      LEFT JOIN fair_seed fs ON fs.id = f.server_seed_id
+      WHERE f.member_id = ?
+      ORDER BY f.id DESC LIMIT ? OFFSET ?
+    `).all(memberId, limit, (page - 1) * limit);
+    const list = rows.map((r) => ({
+      open_id: r.open_id,
+      box_id: r.box_id,
+      box_name: r.box_name || null,
+      created_at: r.created_at,
+      goods_id: r.goods_id,
+      goods_name: r.goods_name || null,
+      goods_image: r.goods_image || null,
+      goods_level: r.goods_level || null,
+      value_cents: r.value_basis != null ? Number(r.value_basis) : null,
+      prize_id: r.prize_id || null,
+      prize_status: r.prize_status != null ? Number(r.prize_status) : null,
+      nonce: r.nonce,
+      ticket: r.ticket,
+      seed_hash: r.seed_hash || null,
+    }));
+    return res.json({ code: 200, msg: "success", data: { total, page, limit, list } });
+  } catch (e) {
+    console.error("[fair/opens]", e.message);
+    return res.json({ code: 500, msg: "Error interno del servidor", data: null });
+  }
+});
+
 // GET /api/fair/box/:id — 概率公示（约束 A3：每盒每物品精确赔率公开）
 router.get('/box/:id', (req, res) => {
   try {

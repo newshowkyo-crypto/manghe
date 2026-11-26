@@ -24,18 +24,18 @@ const BABEL = { sourceType: 'module', plugins: ['importMeta', 'topLevelAwait', '
 const SPANISH = ['es-MX', 'es-419', 'es-CO', 'es-CL', 'es-PE'];
 const SIX_PACKS = [...SPANISH, 'en-US'];
 const REACHABLE_DIRS = ['components/home', 'components/popup', 'components/onboarding', 'components/warehouse'];
-const REACHABLE_FILES = [ // 相对 src/h5/src，共 44 个点名文件（另加四个目录下全部 .vue；N01 删 Withdraw、N02 删 SignIn 与 OpenBox）
+const REACHABLE_FILES = [ // 相对 src/h5/src，共 40 个点名文件（另加四个目录下全部 .vue；N01 删 Withdraw、N02 删 SignIn/OpenBox、N04 删 OrderDetails/ConfirmOrder/PaySuccess/PickOrder）
   'App.vue', 'layouts/TabBar.vue', 'components/Countdown.vue',
   ...['Home', 'Shop', 'Welfare', 'Warehouse', 'My', 'Login', 'BoxDetail', 'Balance', 'Invite', 'MyOrders', 'Address', 'Coupon', 'Vip'].map((n) => `views/${n}.vue`),
   ...['SigninLadder', 'BoxRain', 'Leaderboard'].map((n) => `views/campaign/${n}.vue`),
-  ...['Cashout', 'CashoutLog', 'OrderDetails'].map((n) => `views/my/${n}.vue`),
+  ...['Cashout', 'CashoutLog'].map((n) => `views/my/${n}.vue`), // N04：OrderDetails.vue 已删
   ...['BrLobby', 'BrTournament', 'BrRoom'].map((n) => `views/battle-royale/${n}.vue`),
   ...['UpgradeIndex', 'BattleIndex', 'PvpRoom', 'BattleRoom', 'WelfareCreateRoom', 'WelfareDetails', 'WelfareChooseGift'].map((n) => `views/gameplay/${n}.vue`),
   'views/pay/PayMx.vue',
   ...['FairOpen', 'BoxOdds', 'Verify', 'MaintenanceBr'].map((n) => `views/fair/${n}.vue`),
-  ...['GoodsDetails', 'ConfirmOrder', 'PaySuccess'].map((n) => `views/shop/${n}.vue`),
+  ...['GoodsDetails'].map((n) => `views/shop/${n}.vue`), // N04：ConfirmOrder/PaySuccess.vue 已删
   ...['OnlineService', 'AddressIndex', 'AddressEdit'].map((n) => `views/features/${n}.vue`),
-  'views/warehouse/PickOrder.vue',
+  // N04：views/warehouse/PickOrder.vue 已删
 ];
 const NEW_KEYS = ['common.login_to_view', 'br.no_rooms', 'home.notice_top_win', 'labels.physical', 'labels.digital', 'labels.dropship', 'labels.cash', 'labels.waiting', 'labels.running', 'labels.settled'];
 const EXTRACT_RE = /(?:\$?\bt|i18n\.global\.t)\(\s*['"`]([a-zA-Z0-9_.]+)['"`]/g;
@@ -197,14 +197,14 @@ test('C5 口径自检：提取正则与英文判定在合成样例上按预期�
   assert.deepStrictEqual(englishHits('Signed In · Signing in... · Current · Spend over {amount} · Default · Deleted successfully · Unused · Used · Expired · Unknown'), ['signed', 'signing', 'current', 'spend', 'default', 'deleted', 'successfully', 'unused', 'used', 'expired', 'unknown']);
 });
 
-test('C5 可达清单：44 个点名文件齐全、四个目录都有 .vue、提取到的键数不低于下限', (t) => {
+test('C5 可达清单：40 个点名文件齐全、四个目录都有 .vue、提取到的键数不低于下限', (t) => {
   const { files, dirFiles, usedIn } = reachable();
-  assert.strictEqual(REACHABLE_FILES.length, 44, '点名文件数应为 44（契约：N01 删 Withdraw、N02 删 SignIn/OpenBox 后 44 + 四目录 15 = 59）');
+  assert.strictEqual(REACHABLE_FILES.length, 40, '点名文件数应为 40（契约：N04 再删 4 个后 40 + 四目录 15 = 55）');
   assert.strictEqual(files.length, REACHABLE_FILES.length + dirFiles.length);
   assert.strictEqual(new Set(files).size, files.length, '可达文件不得重复');
   for (const d of REACHABLE_DIRS) assert.ok(dirFiles.some((f) => f.startsWith(d + '/')), d + ' 下未找到任何 .vue');
   // 提取器若静默失效（正则被改坏、文件读成空），英文数会假性归零——用键数下限兜底（2026-11-25 基线：62 文件 / 466 键）
-  assert.ok(usedIn.size >= 400, `提取到的 i18n 键仅 ${usedIn.size} 个（基线 466），疑似提取器失效`);
+  assert.ok(usedIn.size >= 350, `提取到的 i18n 键仅 ${usedIn.size} 个（N04 实测 360；N01-N04 逐卡下线了携带大量文案的上游页面），疑似提取器失效`);
   t.diagnostic(`可达文件 ${files.length}（点名 ${REACHABLE_FILES.length} + 目录 ${dirFiles.length}），引用键 ${usedIn.size}，受检键 ${checkedKeys().length}`);
 });
 
@@ -394,7 +394,7 @@ test('C5 追加修复 9｜扫描器盲区：带参数的 t(\'key\', {…}) 调�
   const usedIn = new Map();
   for (const f of sourceFiles(H5SRC)) for (const m of fs.readFileSync(f, 'utf8').matchAll(PARAM_CALL_RE)) usedIn.set(m[1], (usedIn.get(m[1]) || []).concat(path.relative(H5SRC, f).split(path.sep).join('/')));
   // 提取器若静默失效（正则被改坏），键数会假性归零——用下限兜底（2026-11-26 基线：55 键）
-  assert.ok(usedIn.size >= 50, `带参数调用的键仅 ${usedIn.size} 个（基线 55），疑似提取器失效`);
+  assert.ok(usedIn.size >= 45, `带参数调用的键仅 ${usedIn.size} 个（N04 实测 49），疑似提取器失效`);
   assert.ok(usedIn.has('home.flash_bar'), '提取自检：应能提取到 FlashAlert.vue 里的 home.flash_bar，实际用于 ' + JSON.stringify(usedIn.get('home.flash_bar')));
   const missing = [];
   for (const pack of SIX_PACKS) {

@@ -2841,5 +2841,12 @@
     "waiting": "Waiting",
     "running": "Running",
     "settled": "Settled"
+  },
+  "shopWindow": {
+    "ref_price": "Reference price",
+    "in_boxes": "Appears in these boxes",
+    "open_box": "Open this box",
+    "odds_label": "Odds",
+    "empty": "This prize is not in any box on sale"
   }
 }

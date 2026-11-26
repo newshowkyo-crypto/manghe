@@ -18,8 +18,8 @@ function shopAction(action) {
     }
   };
 }
-router.post('/quote_goods', shopAction((db,id,body) => shop.quote(db,id,shop.inputs(body)).result));
-router.post('/buy_goods_to_warehouse', shopAction(shop.purchase));
+router.post('/quote_goods', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：原商城报价下线
+router.post('/buy_goods_to_warehouse', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：原商城下单下线（扣旧余额，红线 1）
 
 // ==================== 获取盲盒价格 ====================
 router.post('/get_box_price', (req, res) => {
@@ -34,19 +34,8 @@ router.post('/get_box_price', (req, res) => {
   res.json({ code: 200, msg: 'success', data: { price: box.price * count } });
 });
 
-// ==================== 商品支付 ====================
-router.post('/go_goods_pay', (req, res) => {
-  const memberId = req.user.id;
-  const { order_id } = req.body;
-  const db = getDB();
-  
-  const order = db.prepare('SELECT * FROM goods_order WHERE id = ? AND member_id = ?').get(order_id, memberId);
-  if (!order) {
-    return res.json({ code: 404, msg: '订单不存在', data: null });
-  }
-  
-  res.json({ code: 200, msg: 'success', data: { order_id } });
-});
+// ==================== 商品支付（LOOP-K N04 / G-11：原商城支付下线） ====================
+router.post('/go_goods_pay', require('../lib/feature-retired').featureRetired);
 
 // ==================== 去支付（未实现） ====================
 // R22-P0-01: 禁止普通会员直接到账。无真实供应商时停在 pending，不伪造 paid。

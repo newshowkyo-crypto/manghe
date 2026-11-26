@@ -8,7 +8,7 @@
       <div class="pool-amount">{{ fmt(wallet.balance) }}</div>
       <div class="pool-actions">
         <van-button size="small" type="danger" round to="/pay/mx">{{ $t('mxpool.recharge') }}</van-button>
-        <van-button size="small" plain round to="/shop">{{ $t('mxpool.go_open') }}</van-button>
+        <van-button size="small" plain round to="/">{{ $t('mxpool.go_open') }}</van-button>
       </div>
     </div>
 

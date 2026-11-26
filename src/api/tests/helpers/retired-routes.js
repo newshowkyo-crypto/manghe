@@ -67,6 +67,185 @@ const RETIRED_ROUTES = {
     { method: 'POST', path: '/api/blind_box/get_queue_status' },
     { method: 'POST', path: '/api/common/tower_challenge' },
   ],
+  // N04：原商城资金类 3 + 履约类 16 + 商城订单查询与发货报价 6 + 仓库页上游入口 19
+  N04: [
+    {
+      "method": "POST",
+      "path": "/api/pay/quote_goods"
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/buy_goods_to_warehouse"
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/go_goods_pay"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/cancel/NO1"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/cancel/NO1"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/ship/S1"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/ship/S1"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/confirm_receipt"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/confirm_receipt"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/aftersale/apply"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/aftersale/apply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/order/aftersale/list"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchange/aftersale/list"
+    },
+    {
+      "method": "GET",
+      "path": "/api/order/refund/list"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchange/refund/list"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/aftersale/review"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/aftersale/review"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/refund/callback"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/refund/callback"
+    },
+    {
+      "method": "GET",
+      "path": "/api/order/get_goods_order"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchange/get_goods_order"
+    },
+    {
+      "method": "GET",
+      "path": "/api/order/get_goods_order_info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchange/get_goods_order_info"
+    },
+    {
+      "method": "GET",
+      "path": "/api/order/get_apply_deliver_price"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchange/get_apply_deliver_price"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/prize_exchange"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/apply_deliver"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/apply_deliver"
+    },
+    {
+      "method": "POST",
+      "path": "/api/prize_record/apply_deliver"
+    },
+    {
+      "method": "POST",
+      "path": "/api/prizeRecord/apply_deliver"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/prize_give"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/prize_give"
+    },
+    {
+      "method": "POST",
+      "path": "/api/prize_record/prize_give"
+    },
+    {
+      "method": "POST",
+      "path": "/api/prizeRecord/prize_give"
+    },
+    {
+      "method": "GET",
+      "path": "/api/order/prize_give_log"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exchange/prize_give_log"
+    },
+    {
+      "method": "GET",
+      "path": "/api/prize_record/prize_give_log"
+    },
+    {
+      "method": "GET",
+      "path": "/api/prizeRecord/prize_give_log"
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/prize_safe_box"
+    },
+    {
+      "method": "POST",
+      "path": "/api/exchange/prize_safe_box"
+    },
+    {
+      "method": "POST",
+      "path": "/api/prize_record/move_to_safe_box"
+    },
+    {
+      "method": "POST",
+      "path": "/api/prizeRecord/move_to_safe_box"
+    },
+    {
+      "method": "POST",
+      "path": "/api/prize_record/move_out_safe_box"
+    },
+    {
+      "method": "POST",
+      "path": "/api/prizeRecord/move_out_safe_box"
+    }
+  ],
 };
 
 // ───────────────────── ② 支架 ─────────────────────

@@ -101,73 +101,15 @@ router.get('/detail/:order_no', (req, res) => {
 
 // ==================== 商品订单履约 ====================
 // Blind-box draw intents are not physical orders; keep their guards distinct.
-router.post('/cancel/:order_no',(req,res)=>{
- const db=getDB();
- try {
-  const box=db.prepare('SELECT id FROM blind_box_order WHERE order_no=? AND member_id=?').get(req.params.order_no,req.user.id);
-  if (box) return res.json({code:400,msg:'已付款盲盒订单不能通过此入口取消',data:null});
-  const result=lifecycle.cancel(db,req.params.order_no,req.user.id,String(req.body?.reason||''));
-  return res.json({code:200,msg:'success',data:result});
- } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
-});
-router.post('/ship/:order_no',(req,res)=>{
- const db=getDB();
- try {
-  const result=lifecycle.ship(db,req.params.order_no,req.user.id,req.body?.tracking_no);
-  return res.json({code:200,msg:'success',data:result});
- } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
-});
-router.post('/confirm_receipt',(req,res)=>{
- const db=getDB();
- try {
-  const box=db.prepare('SELECT id FROM blind_box_order WHERE order_no=? AND member_id=?').get(req.body.order_no,req.user.id);
-  if (box) return res.json({code:400,msg:'实物奖品须按奖品发货状态确认收货',data:null});
-  const result=lifecycle.confirmReceipt(db,req.body.order_no,req.user.id);
-  return res.json({code:200,msg:'success',data:result});
- } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
-});
-router.post('/aftersale/apply',(req,res)=>{
- const db=getDB();
- try {
-  const {order_no,type,reason,images}=req.body||{};
-  const result=lifecycle.applyAftersale(db,order_no,req.user.id,type,reason,images);
-  return res.json({code:200,msg:'success',data:result});
- } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
-});
-router.get('/aftersale/list',(req,res)=>{
- const db=getDB();
- try {
-  return res.json({code:200,msg:'success',data:lifecycle.listAftersale(db,req.user.id,req.query.page,req.query.limit)});
- } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
-});
-router.get('/refund/list',(req,res)=>{
- const db=getDB();
- try {
-  return res.json({code:200,msg:'success',data:lifecycle.listRefunds(db,req.user.id,req.query.page,req.query.limit)});
- } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
-});
-// Admin review of an aftersale: approve refunds to balance, reject closes it.
-router.post('/aftersale/review',(req,res)=>{
- const db=getDB();
- try {
-  const {aftersale_id,approve,note}=req.body||{};
-  const id=Number(aftersale_id);
-  if(!Number.isSafeInteger(id)||id<=0) return res.json({code:400,msg:'售后ID不合法',data:null});
-  const result=lifecycle.reviewAftersale(db,id,!!approve,note);
-  return res.json({code:200,msg:'success',data:result});
- } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
-});
-// Local signed-callback fixture adapter; real gateways remain external (X03).
-// H1 修复：退款回调必须携带签名，否则拒绝。
-router.post('/refund/callback',(req,res)=>{
- const db=getDB();
- try {
-  const { payload, signature } = req.body || {};
-  if (!payload || !signature) return res.json({code:400,msg:'回调参数不完整（需要 payload + signature）',data:null});
-  const result=lifecycle.handleRefundCallback(db,payload,signature);
-  return res.json({code:200,msg:'success',data:result});
- } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
-});
+// ==================== 原商城履约与售后（LOOP-K N04 / G-11：全部 410；售后退款函数已由 N02 纯 410 化） ====================
+router.post('/cancel/:order_no', require('../lib/feature-retired').featureRetired);
+router.post('/ship/:order_no', require('../lib/feature-retired').featureRetired);
+router.post('/confirm_receipt', require('../lib/feature-retired').featureRetired);
+router.post('/aftersale/apply', require('../lib/feature-retired').featureRetired);
+router.get('/aftersale/list', require('../lib/feature-retired').featureRetired);
+router.get('/refund/list', require('../lib/feature-retired').featureRetired);
+router.post('/aftersale/review', require('../lib/feature-retired').featureRetired); // 越权漏洞口（会员可审售后触发退款）随之关闭
+router.post('/refund/callback', require('../lib/feature-retired').featureRetired);
 
 // ==================== R15-P1-02: 签名回调/通知/归因产品实现 ====================
 const callbackHandler = require('../lib/callback-handler');
@@ -291,34 +233,9 @@ router.get('/task/center', (req, res) => {
 
 router.post('/task/receive', require('../lib/feature-retired').featureRetired); // LOOP-K N02：任务奖励写冻结字段，G-22 关停
 
-router.get('/get_goods_order', (req,res) => {
-  const db=getDB(), page=Number(req.query.page || 1), limit=20;
-  const status=req.query.status;
-  if (!Number.isSafeInteger(page) || page<1 || page>1000000 ||
-      (status!==undefined && status!=='all' && !['0','1','2','3','4','9'].includes(String(status))))
-    return res.json({code:400,msg:'分页或状态不合法',data:null});
-  let where='go.member_id=?'; const args=[req.user.id];
-  if (status!==undefined && status!=='all') {where+=' AND go.status=?';args.push(Number(status));}
-  const total=db.prepare(`SELECT COUNT(*) AS n FROM goods_order go WHERE ${where}`).get(...args).n;
-  const list=db.prepare(`SELECT go.*,g.name AS goods_name,g.cover AS goods_image FROM goods_order go
-    LEFT JOIN goods g ON go.goods_id=g.id WHERE ${where} ORDER BY go.id DESC LIMIT ? OFFSET ?`)
-    .all(...args,limit,(page-1)*limit).map(o=>shop.describeOrder(db,o));
-  res.json({code:200,msg:'success',data:{list,total,page,limit}});
-});
-router.get('/get_goods_order_info', (req,res) => {
-  const db=getDB(), id=Number(req.query.order_id);
-  const no=req.query.order_no;
-  if ((!Number.isSafeInteger(id) || id<=0) && (typeof no!=='string' || !no || no.length>100))
-    return res.json({code:400,msg:'订单标识不合法',data:null});
-  const byId=Number.isSafeInteger(id) && id>0;
-  const order=db.prepare(`SELECT go.*,g.name AS goods_name,g.cover AS goods_image FROM goods_order go
-    LEFT JOIN goods g ON go.goods_id=g.id WHERE ${byId?'go.id':'go.order_no'}=? AND go.member_id=?`)
-    .get(byId?id:no,req.user.id);
-  if (!order) return res.json({code:404,msg:'订单不存在',data:null});
-  res.json({code:200,msg:'success',data:shop.describeOrder(db,order)});
-});
+router.get('/get_goods_order', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：旧商城订单不再展示（G-12）
+router.get('/get_goods_order_info', require('../lib/feature-retired').featureRetired);
 
-// ==================== 奖品记录（仓库列表） ====================
 router.get('/get_prize_record', (req, res) => {
   const memberId = req.user.id;
   const { page = 1, limit = 10, goods_source_type, in_safe_box = 0 } = req.query;
@@ -360,37 +277,18 @@ router.get('/get_prize_detail', (req, res) => {
   res.json({ code: 200, msg: 'success', data: prize });
 });
 
-router.get('/prize_give_log', (req, res) => {
-  const memberId = req.user.id;
-  const { page = 1, type = 0 } = req.query;
-  const db = getDB();
-  
-  let logs;
-  if (type === 0) {
-    logs = db.prepare('SELECT * FROM prize_give_log WHERE from_uid = ? ORDER BY id DESC LIMIT 20 OFFSET ?')
-      .all(memberId, (page - 1) * 20);
-  } else {
-    logs = db.prepare('SELECT * FROM prize_give_log WHERE to_uid = ? ORDER BY id DESC LIMIT 20 OFFSET ?')
-      .all(memberId, (page - 1) * 20);
-  }
-  
-  res.json({ code: 200, msg: 'success', data: logs });
-});
+router.get('/prize_give_log', require('../lib/feature-retired').featureRetired); // LOOP-K N04（G-11）：转赠记录下线
 
-// ==================== 奖品操作 ====================
-router.post('/apply_deliver', prizeActions.handler(getDB, prizeActions.deliver));
+// ==================== 奖品操作（LOOP-K N04 / G-11：上游入口关停；confirm_deliver 保留） ====================
+router.post('/apply_deliver', require('../lib/feature-retired').featureRetired); // 不收运费、不建面单的旧发货入口下线（K2 以 /api/prize/shipping_request 取代）
 
-router.post('/confirm_deliver', prizeActions.handler(getDB, prizeActions.receipt));
+router.post('/confirm_deliver', prizeActions.handler(getDB, prizeActions.receipt)); // 保留（G-11）
 
-// prize_exchange 已移至 order.js（含事务和 changes 检查）
+router.post('/prize_give', require('../lib/feature-retired').featureRetired);
 
-router.post('/prize_give', prizeActions.handler(getDB, prizeActions.transfer));
+router.post('/prize_safe_box', require('../lib/feature-retired').featureRetired);
 
-// redraw_prize 已移至 prize_record.js（真实重抽逻辑）
-
-// ==================== 保险柜 ====================
-router.post('/prize_safe_box', prizeActions.handler(getDB, prizeActions.safe));
-
+// ==================== 订单查询 ====================
 // ==================== 订单查询 ====================
 router.get('/get_blind_box_order', (req, res) => {
   const memberId = req.user.id;
@@ -417,10 +315,9 @@ router.get('/get_express_data', (req, res) => {
   res.json({ code: 200, msg: 'success', data: express || null });
 });
 
-router.get('/get_apply_deliver_price', (req, res) => {
-  res.json({ code: 200, msg: 'success', data: { price: 0 } });
-});
+router.get('/get_apply_deliver_price', require('../lib/feature-retired').featureRetired);
 
+// ==================== 抽奖审核 ====================
 // ==================== 抽奖审核 ====================
 router.post('/draw_audit', (req, res) => {
   res.json({ code: 200, msg: 'success', data: { passed: true } });

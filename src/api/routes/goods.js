@@ -39,12 +39,37 @@ router.get('/list', (req, res) => {
 router.get('/detail/:id', (req, res) => {
   const db = getDB();
   const goods = db.prepare('SELECT * FROM goods WHERE id = ? AND status = 1').get(req.params.id);
-  
+
   if (!goods) {
     return res.json({ code: 404, msg: '商品不存在' });
   }
-  
+
   res.json({ code: 200, data: goods });
+});
+
+// 奖品 → 盒子反查（LOOP-K N04 / G-10：商店橱窗的「所在盒子与概率」；游客可访问，无鉴权）
+router.get('/boxes/:id', (req, res) => {
+  const db = getDB();
+  const goodsId = Number(req.params.id);
+  const goods = db.prepare('SELECT id, name, cover, msrp_mx, fulfill_type FROM goods WHERE id = ?').get(goodsId);
+  if (!goods) return res.json({ code: 404, msg: 'Premio no encontrado', data: null });
+  // 在售口径与 /api/fair/list 一致：槽位 status=1、盒子 id>=8001、status=1、带 extra_config.mx.price_cents
+  const rows = db.prepare(`
+    SELECT bg.box_id, b.name AS box_name, bg.mx_meta, bg.goods_level
+    FROM blind_box_goods bg
+    JOIN blind_box b ON b.id = bg.box_id
+    WHERE bg.status = 1 AND bg.box_id >= 8001 AND b.status = 1
+    ORDER BY bg.box_id ASC
+  `).all();
+  const boxes = [];
+  for (const row of rows) {
+    let mx;
+    try { mx = JSON.parse(row.mx_meta); } catch { continue; }
+    if (Number(mx.goods_id) !== goodsId) continue;
+    boxes.push({ box_id: row.box_id, box_name: row.box_name, odds_bps: Number(mx.odds_bps) || 0, value_cents: Number(mx.value_cents) || 0, goods_level: row.goods_level });
+  }
+  if (!boxes.length) return res.json({ code: 404, msg: 'Premio no encontrado', data: null });
+  return res.json({ code: 200, data: { goods: { id: goods.id, name: goods.name, cover: goods.cover, msrp_mx: goods.msrp_mx ?? null, fulfill_type: goods.fulfill_type ?? null }, boxes } });
 });
 
 module.exports = router;
