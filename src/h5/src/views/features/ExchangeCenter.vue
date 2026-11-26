@@ -173,7 +173,7 @@ onMounted(loadData)
   background: var(--brand-gradient);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-brand);
-  color: #fff;
+  color: var(--c-on-light);
 }
 .balance-left, .balance-right {
   flex: 1;
@@ -186,7 +186,6 @@ onMounted(loadData)
 }
 .label {
   font-size: var(--fs-xs);
-  opacity: 0.85;
 }
 .value {
   font-size: var(--fs-2xl);
@@ -246,7 +245,7 @@ onMounted(loadData)
   border-radius: var(--radius-full);
 }
 .stock-badge.low {
-  background: var(--danger);
+  background: var(--c-solid-danger);
 }
 .goods-info { padding: 8px 10px 10px; }
 .goods-name {
@@ -262,7 +261,7 @@ onMounted(loadData)
   align-items: center;
 }
 .price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
 }

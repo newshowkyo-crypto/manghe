@@ -51,7 +51,7 @@ export default {
 
 <style scoped>
 .rd-body { padding: 14px 18px 18px; text-align: center; }
-.rd-note { font-size: 13px; color: #666; margin-bottom: 12px; }
-.code-box { font-family: monospace; font-size: 22px; letter-spacing: 2px; background: #f2f3f5; padding: 14px; border-radius: 10px; margin-bottom: 8px; }
-.rd-line { font-size: 12px; color: #999; margin-bottom: 10px; }
+.rd-note { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+.code-box { font-family: monospace; font-size: 22px; letter-spacing: 2px; background: var(--bg-muted); padding: 14px; border-radius: 10px; margin-bottom: 8px; }
+.rd-line { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
 </style>

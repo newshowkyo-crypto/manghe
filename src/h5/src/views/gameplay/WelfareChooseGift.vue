@@ -45,14 +45,14 @@
           <div class="gift-name ellipsis">{{ g.goods_name }}</div>
           <div class="gift-meta">
             <van-tag :type="levelColor(g.goods_level)" size="mini">
-              {{ g.goods_level || 'N' }}
+              {{ levelLabel(g.goods_level) || 'N' }}
             </van-tag>
             <span class="gift-price">{{ $formatCurrency(g.prize_value, { divideBy100: false }) }}</span>
           </div>
         </div>
         <div class="select-icon">
-          <van-icon v-if="isSelected(g)" name="success" color="#FFA933" size="20" />
-          <van-icon v-else name="circle" color="#C0C4CC" size="20" />
+          <van-icon v-if="isSelected(g)" name="success" color="var(--brand-primary-text)" size="20" />
+          <van-icon v-else name="circle" color="var(--text-secondary)" size="20" />
         </div>
       </div>
     </div>
@@ -84,6 +84,7 @@ import { showToast } from 'vant'
 import api from '../../utils/api'
 import {useI18n} from 'vue-i18n'
 import {selectionKey,selectedPrizeIds} from '../../utils/welfareDraft'
+import { levelLabel } from '../../utils/labels' // C5：奖品等级内部值 → 本地化标签
 const {t}=useI18n()
 
 const route = useRoute()
@@ -229,7 +230,7 @@ onMounted(()=>loadData(true))
 }
 .gift-price {
   font-size: var(--fs-xs);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-weight: var(--fw-bold);
 }
 .select-icon {
@@ -239,7 +240,7 @@ onMounted(()=>loadData(true))
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-card-solid);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -272,7 +273,7 @@ onMounted(()=>loadData(true))
 .selected-info .total-price {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .action-bar .van-button { flex-shrink: 0; min-width: 120px; }
 </style>

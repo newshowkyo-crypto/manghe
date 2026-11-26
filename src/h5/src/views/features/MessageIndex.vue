@@ -58,7 +58,7 @@
             <div class="message-time">{{ msg.created_at || msg.time }}</div>
           </div>
         </div>
-        <van-icon name="cross" size="16" color="var(--text-disabled)" @click.stop="handleDelete(msg)" />
+        <van-icon name="cross" size="16" color="var(--text-secondary)" @click.stop="handleDelete(msg)" />
       </div>
     </div>
 
@@ -117,7 +117,7 @@ const categoryIcon = (category) => {
 const categoryColor = (category) => {
   const map = {
     system: 'var(--info)',
-    activity: 'var(--brand-primary)',
+    activity: 'var(--brand-primary-text)',
     order: 'var(--success)'
   }
   return map[category] || 'var(--text-placeholder)'

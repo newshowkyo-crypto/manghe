@@ -170,7 +170,7 @@ onMounted(loadData)
 .points-price {
   font-size: 28px;
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .points-unit {
   font-size: var(--fs-sm);

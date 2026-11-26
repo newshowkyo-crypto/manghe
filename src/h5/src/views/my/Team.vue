@@ -147,7 +147,7 @@ onMounted(loadData)
   color: var(--text-primary);
 }
 .stat-value.text-brand {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .stat-label {
   font-size: var(--fs-xs);
@@ -210,6 +210,6 @@ onMounted(loadData)
   gap: 12px;
 }
 .member-stats .income {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 </style>

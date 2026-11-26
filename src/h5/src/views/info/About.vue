@@ -24,14 +24,14 @@
         <div class="brand-logo">
           <img :src="info.logo || defaultLogo" alt="logo" />
         </div>
-        <div class="brand-name">{{ info.name || info.app_name || 'V6MAX' }}</div>
+        <div class="brand-name">{{ info.name || info.app_name || 'Caja Misteriosa MX' }}</div>
         <div class="brand-version">{{ $t('About.version', { version: version }) }}</div>
       </div>
 
       <!-- 公司介绍 -->
       <div class="section-card" v-if="info.introduction || info.about || info.description">
         <div class="section-title">
-          <van-icon name="info-o" size="16" color="var(--brand-primary)" />
+          <van-icon name="info-o" size="16" color="var(--brand-primary-text)" />
           {{ $t('About.company_intro') }}
         </div>
         <div class="section-body" v-html="sanitizeHtml(info.introduction || info.about || info.description)"></div>
@@ -40,7 +40,7 @@
       <!-- 联系方式 -->
       <div class="section-card" v-if="hasContact">
         <div class="section-title">
-          <van-icon name="phone-o" size="16" color="var(--brand-primary)" />
+          <van-icon name="phone-o" size="16" color="var(--brand-primary-text)" />
           {{ $t('About.contact') }}
         </div>
         <van-cell-group inset>
@@ -72,7 +72,7 @@
       <!-- 备案信息 -->
       <div class="section-card" v-if="info.icp || info.record_number || info.beian">
         <div class="section-title">
-          <van-icon name="shield-o" size="16" color="var(--brand-primary)" />
+          <van-icon name="shield-o" size="16" color="var(--brand-primary-text)" />
           {{ $t('About.record_info') }}
         </div>
         <div class="record-text">
@@ -201,7 +201,7 @@ onMounted(loadData)
   align-items: center;
   padding: 30px 16px;
   background: var(--brand-gradient);
-  color: #fff;
+  color: var(--c-on-light);
 }
 .brand-logo {
   width: 80px;
@@ -226,7 +226,7 @@ onMounted(loadData)
 }
 .brand-version {
   font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--c-on-light);
 }
 
 .section-card {

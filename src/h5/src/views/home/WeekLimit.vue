@@ -20,7 +20,7 @@
     <template v-else>
       <!-- 倒计时 -->
       <div class="countdown-card" v-if="countdown">
-        <van-icon name="clock-o" size="16" color="var(--brand-primary)" />
+        <van-icon name="clock-o" size="16" color="var(--brand-primary-text)" />
         <span class="countdown-label">{{ $t('weekLimit.countdown_label') }}</span>
         <span class="countdown-time">{{ countdown }}</span>
       </div>
@@ -52,7 +52,7 @@
       <!-- 抽奖记录 -->
       <div v-else class="record-list">
         <div class="record-item" v-for="item in recordList" :key="item.id">
-          <van-icon name="gift-o" size="20" color="var(--brand-primary)" />
+          <van-icon name="gift-o" size="20" color="var(--brand-primary-text)" />
           <div class="record-info">
             <div class="record-name">{{ item.prize_name }}</div>
             <div class="record-time">{{ formatTime(item.create_time) }}</div>
@@ -177,7 +177,7 @@ onUnmounted(() => {
 .countdown-time {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -214,7 +214,7 @@ onUnmounted(() => {
   margin-bottom: 6px;
 }
 .price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
 }

@@ -57,12 +57,13 @@ export default {
 </script>
 
 <style scoped>
+.br-room { min-height: 100vh; background: var(--bg-page); }
 .content { padding: 14px; }
-.quedan { text-align: center; font-size: 34px; font-weight: 900; color: #ee0a24; }
-.pot, .round { text-align: center; font-weight: 700; color: #555; margin: 4px 0; }
+.quedan { text-align: center; font-size: 34px; font-weight: 900; color: var(--danger); }
+.pot, .round { text-align: center; font-weight: 700; color: var(--text-primary); margin: 4px 0; }
 .elim-log { background: #1a1a2e; color: #ff6b6b; border-radius: 10px; padding: 10px; font-size: 12px; margin: 12px 0; max-height: 100px; overflow-y: auto; }
 .players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
-.pl { background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; gap: 6px; align-items: center; }
+.pl { background: var(--bg-card-solid); border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; gap: 6px; align-items: center; }
 .pl.dead { opacity: .5; text-decoration: line-through; }
 .winner { background: #fff7e6; color: #b45309; border-radius: 10px; padding: 14px; text-align: center; font-weight: 800; }
 </style>

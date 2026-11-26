@@ -53,10 +53,10 @@ export default {
 
 <style scoped>
 .content { padding: 14px; display: grid; gap: 14px; }
-.card { background: #fff; border-radius: 12px; padding: 14px; }
+.card { background: var(--bg-card-solid); border-radius: 12px; padding: 14px; }
 .card h3 { margin: 0 0 10px; }
 .counts { display: flex; gap: 8px; margin-bottom: 10px; }
-.cnt { flex: 1; text-align: center; border: 1px solid #ddd; border-radius: 8px; padding: 10px 0; font-weight: 700; cursor: pointer; }
-.cnt.active { border-color: #ee0a24; color: #ee0a24; background: #fff1f1; }
+.cnt { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+.cnt.active { border-color: var(--danger); color: var(--danger); background: var(--danger-light); }
 .mt { margin-top: 10px; }
 </style>

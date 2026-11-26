@@ -21,7 +21,7 @@
     <!-- 客服工作时间 -->
     <div class="work-time-card" v-if="workTime">
       <div class="card-title">
-        <van-icon name="clock-o" size="16" color="var(--brand-primary)" />
+        <van-icon name="clock-o" size="16" color="var(--brand-primary-text)" />
         <span>{{ $t('onlineService.service_time') }}</span>
       </div>
       <div class="work-time-text">{{ workTime }}</div>
@@ -75,7 +75,7 @@ const serviceItems = computed(() => [
     name: t('onlineService.online_service'),
     desc: t('onlineService.online_service_desc'),
     icon: 'service-o',
-    color: '#FFA933',
+    color: 'var(--brand-primary-text)',
     bg: 'rgba(255, 169, 51, 0.12)'
   },
   {
@@ -83,7 +83,7 @@ const serviceItems = computed(() => [
     name: t('onlineService.phone_service'),
     desc: servicePhone.value,
     icon: 'phone-o',
-    color: '#1989FA',
+    color: 'var(--info)',
     bg: 'rgba(25, 137, 250, 0.12)'
   },
   {
@@ -91,7 +91,7 @@ const serviceItems = computed(() => [
     name: t('onlineService.wechat_service'),
     desc: serviceWechat.value || t('onlineService.wechat_service_desc'),
     icon: 'wechat-o',
-    color: '#07C160',
+    color: 'var(--success)',
     bg: 'rgba(7, 193, 96, 0.12)'
   }
 ])

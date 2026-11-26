@@ -3,7 +3,7 @@
     <van-nav-bar :title="t('rankingIndex.title')" left-arrow @click-left="$router.back()" />
 
     <!-- 分类 Tab -->
-    <van-tabs v-model:active="activeTab" sticky animated color="#FFA933">
+    <van-tabs v-model:active="activeTab" sticky animated color="var(--brand-primary-text)">
       <van-tab v-for="tab in tabs" :key="tab.key" :title="tab.name" :name="tab.key">
         <!-- 加载骨架 -->
         <div v-if="loading" class="skeleton-list">
@@ -200,7 +200,7 @@ onMounted(loadData)
 .top-value {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .top-label {
   font-size: var(--fs-xs);
@@ -251,7 +251,7 @@ onMounted(loadData)
   margin: 0 auto;
   padding: 12px 15px;
   background: var(--brand-gradient);
-  color: #fff;
+  color: var(--c-on-light);
   display: flex;
   justify-content: space-between;
   align-items: center;

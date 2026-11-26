@@ -27,7 +27,7 @@
             <img :src="g.goods_image || localPlaceholder" class="goods-img" loading="lazy" />
             <div class="goods-info">
               <div class="goods-name">{{ g.goods_name }}</div>
-              <van-tag :type="levelColor(g.goods_level)">{{ g.goods_level || 'N' }}</van-tag>
+              <van-tag :type="levelColor(g.goods_level)">{{ levelLabel(g.goods_level) || 'N' }}</van-tag>
               <div class="goods-rate">{{ $t('boxDetails.rate') }}: {{ g.rate }}%</div>
             </div>
           </div>
@@ -89,6 +89,7 @@ import api from '../utils/api'
 import { useUserStore } from '../stores/user'
 import {useI18n} from 'vue-i18n'
 import { fmtMinor } from '../utils/money' // L01：补 F02 漏导入（MX 购买栏 fmtMx 用到，缺失会白屏）
+import { levelLabel } from '../utils/labels' // C5：奖品等级内部值 → 本地化标签
 const {t}=useI18n()
 
 const route = useRoute()
@@ -118,10 +119,13 @@ const loadMx = async () => {
       // /fair/box/:id 返回的价格字段是 price_mx（分）；此前按 price_cents 取值恒为 undefined →
       // 购买栏总价恒显示为 0、「余额不足显示去充值」的判断恒为假
       mxCfg.value = { price_cents: r.data.price_cents ?? r.data.price_mx, ev_cents: r.data.ev_mx, guarantee: r.data.guarantee, seed_hash: r.data.server_seed_hash }
-      try {
-        const w = await api.get('/member/wallet')
-        wallet.value = w.data
-      } catch (e) { /* 未登录：购买时引导 */ }
+      // 钱包接口需登录：游客不发请求（原为发请求拿 401；本页是投放落地页，访客量最大），余额到购买时再引导
+      if (userStore.isLoggedIn) {
+        try {
+          const w = await api.get('/member/wallet')
+          wallet.value = w.data
+        } catch (e) { /* 失败：购买时引导 */ }
+      }
     }
   } catch (e) { /* 非 MX 盒走旧轨 */ }
 }
@@ -257,27 +261,27 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.box-detail { min-height: 100vh; background: #f5f5f5; padding-bottom: 60px; }
+.box-detail { min-height: 100vh; background: var(--bg-subtle); padding-bottom: 60px; }
 .detail-content { padding: 15px; }
 .cover { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
-h2 { margin: 10px 0 5px; }
-.price { color: #ee0a24; font-size: 20px; font-weight: bold; }
-.desc { color: #666; font-size: 14px; margin: 5px 0 15px; }
+h2 { margin: 10px 0 5px; color: var(--text-primary); }
+.price { color: var(--danger); font-size: 20px; font-weight: bold; }
+.desc { color: var(--text-secondary); font-size: 14px; margin: 5px 0 15px; }
 
 .goods-section { margin-top: 20px; }
-.goods-section h3 { font-size: 16px; margin-bottom: 10px; }
+.goods-section h3 { font-size: 16px; margin-bottom: 10px; color: var(--text-primary); }
 .goods-list { display: grid; gap: 8px; }
 .goods-item {
   display: flex;
-  background: #fff;
+  background: var(--bg-card-solid);
   border-radius: 8px;
   padding: 8px;
   align-items: center;
 }
 .goods-img { width: 60px; height: 60px; border-radius: 6px; margin-right: 10px; }
 .goods-info { flex: 1; }
-.goods-name { font-size: 14px; margin-bottom: 4px; }
-.goods-rate { font-size: 12px; color: #999; margin-top: 2px; }
+.goods-name { font-size: 14px; margin-bottom: 4px; color: var(--text-primary); }
+.goods-rate { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
 .stock-info {
   display: flex;
@@ -287,7 +291,7 @@ h2 { margin: 10px 0 5px; }
 }
 .stock-text {
   font-size: 14px;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .loading-state {
@@ -308,22 +312,22 @@ h2 { margin: 10px 0 5px; }
   display: flex;
   gap: 10px;
   padding: 10px 15px;
-  background: #fff;
-  border-top: 1px solid #eee;
+  background: var(--bg-card-solid);
+  border-top: 1px solid var(--divider);
   align-items: center;
 }
 .mx-buy-bar {
   position: fixed;
   bottom: 0; left: 0; right: 0;
   max-width: 500px; margin: 0 auto;
-  background: #fff; border-top: 1px solid #eee;
+  background: var(--bg-card-solid); border-top: 1px solid var(--divider);
   padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
 }
-.mx-wallet { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
-.mx-odds-link { color: #1989fa; cursor: pointer; }
+.mx-wallet { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: var(--text-primary); }
+.mx-odds-link { color: var(--info); cursor: pointer; }
 .mx-counts { display: flex; gap: 8px; margin-bottom: 8px; }
-.mx-count { flex: 1; text-align: center; border: 1px solid #e5e6eb; border-radius: 8px; padding: 8px 0; font-weight: 700; cursor: pointer; }
-.mx-count.active { border-color: #ee0a24; background: #fff1f1; color: #ee0a24; }
-.mx-total { font-size: 14px; margin-bottom: 8px; }
+.mx-count { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 8px 0; font-weight: 700; color: var(--text-primary); cursor: pointer; }
+.mx-count.active { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+.mx-total { font-size: 14px; margin-bottom: 8px; color: var(--text-primary); }
 .mx-recharge { margin-top: 8px; }
 </style>

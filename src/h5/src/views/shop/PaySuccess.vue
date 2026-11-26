@@ -8,7 +8,7 @@
     <div v-else class="success-content">
       <!-- 成功图标 -->
       <div class="success-icon">
-        <van-icon name="checked" size="80" color="#07c160" />
+        <van-icon name="checked" size="80" color="var(--success)" />
       </div>
 
       <!-- 成功文字 -->
@@ -116,7 +116,7 @@ onMounted(loadOrder)
   color: var(--text-primary);
 }
 .value.price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-weight: var(--fw-bold);
 }
 

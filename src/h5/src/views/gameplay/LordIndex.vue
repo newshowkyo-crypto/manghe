@@ -266,7 +266,7 @@ onMounted(loadData)
 }
 .range-value {
   font-size: var(--fs-sm);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-weight: var(--fw-bold);
 }
 .box-bottom {
@@ -275,7 +275,7 @@ onMounted(loadData)
   align-items: center;
 }
 .box-price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
 }

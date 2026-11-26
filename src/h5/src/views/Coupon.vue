@@ -151,7 +151,7 @@ onMounted(loadData)
 .currency {
   font-size: 24px;
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 .unit {

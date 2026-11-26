@@ -126,14 +126,13 @@ onMounted(loadData)
 .withdraw-header {
   margin: 12px;
   padding: 24px;
-  background: linear-gradient(135deg, var(--brand-primary), #ff6b35);
+  background: var(--brand-gradient);
   border-radius: var(--radius-lg);
-  color: #fff;
+  color: var(--c-on-light);
   text-align: center;
 }
 .balance-label {
   font-size: var(--fs-sm);
-  opacity: 0.9;
 }
 .balance-amount {
   font-size: 36px;

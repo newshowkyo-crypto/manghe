@@ -31,6 +31,7 @@ export default {
 </script>
 
 <style scoped>
-.br-body { padding: 16px; font-size: 14px; color: #444; }
-.res { margin-top: 12px; font-weight: 700; color: #16a34a; }
+.br-page { min-height: 100vh; background: var(--bg-page); }
+.br-body { padding: 16px; font-size: 14px; color: var(--text-primary); }
+.res { margin-top: 12px; font-weight: 700; color: var(--success); }
 </style>

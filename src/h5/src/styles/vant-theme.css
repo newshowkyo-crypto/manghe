@@ -1,0 +1,110 @@
+/* ==========================================================================
+   组件库（Vant 4）主题变量覆盖 + 对比度收口
+   --------------------------------------------------------------------------
+   背景：此前没有任何 --van-* 覆盖，全站按钮 / 标签 / 次要文字都用组件库默认色：
+     蓝 #1989fa 白字 3.50、绿 #07c160 白字 2.38、橙 #ff976a 白字 2.12、
+     次要文字 #969799 白字底 2.92、占位 #c8c9cc 1.67 —— 均低于 WCAG AA 的 4.5:1。
+   约定（与 styles/tokens.css 一致）：
+     · 文字 / 图标 / plain 用的语义色：浅色主题取深色值；暗色主题取亮色值（压暗底达标）
+     · 「实底 + 文字」的按钮：浅色主题 = 深色底 + 白字；暗色主题 = 亮色底 + 深字
+   ⚠ 本文件必须在 vant/lib/index.css 与 styles/theme.css 之后引入
+     （theme.css 里有暗色适配规则，本文件靠加载顺序取胜）。
+   ========================================================================== */
+
+/* ---------- 浅色主题（默认） ---------- */
+:root {
+  /* 语义色（深色值）：白字压其上、作文字压白底 / 页面底 #EAEEFF / 卡片底 #F7F8FA 均 ≥ 4.5:1 */
+  --van-blue: #0b5ed7;
+  --van-primary-color: var(--van-blue);
+  --van-green: #0f7a33;
+  --van-success-color: var(--van-green);
+  --van-red: #c81e1e;
+  --van-danger-color: var(--van-red);
+  --van-orange: #b23b0a;
+  --van-warning-color: var(--van-orange);
+  --van-orange-dark: #9a3408;
+
+  /* 次要 / 弱说明文字与占位符。注意不改 --van-gray-5：它是组件库边框色的来源 */
+  --van-text-color-2: #646566;
+  --van-text-color-3: #646566;
+  --van-empty-description-color: #646566;
+  --van-field-placeholder-text-color: #646566;
+
+  /* 实底按钮：固定深色底（定义在 tokens.css，两套主题同值）+ 白字 */
+  --van-button-primary-background: var(--c-solid-primary);
+  --van-button-primary-border-color: var(--c-solid-primary);
+  --van-button-success-background: var(--c-solid-success);
+  --van-button-success-border-color: var(--c-solid-success);
+  --van-button-danger-background: var(--c-solid-danger);
+  --van-button-danger-border-color: var(--c-solid-danger);
+  --van-button-warning-background: var(--c-solid-warning);
+  --van-button-warning-border-color: var(--c-solid-warning);
+
+  /* 「默认类型」标签（不带 type 的灰底标签）：默认底色 #969799 配白字仅 2.92:1，底色改深 */
+  --van-tag-default-color: #646566;
+}
+
+/* ---------- 暗色主题 ---------- */
+/* 系统为深色且用户未手动选过主题时会进入（utils/theme.js initTheme 跟随系统偏好） */
+[data-theme='dark'] {
+  /* 语义色取亮色值：压暗底（卡片 #16213E / 页面 #1A1A2E / #23253A）均 ≥ 5.4:1 */
+  --van-blue: #60a5fa;
+  --van-primary-color: var(--van-blue);
+  --van-green: #4ade80;
+  --van-success-color: var(--van-green);
+  --van-red: #f87171;
+  --van-danger-color: var(--van-red);
+  --van-orange: #fbbf24;
+  --van-warning-color: var(--van-orange);
+  --van-orange-dark: #fbbf24;
+
+  --van-text-color-2: #A8ABB5;
+  --van-text-color-3: #A8ABB5;
+  --van-empty-description-color: #A8ABB5;
+  --van-field-placeholder-text-color: #A8ABB5;
+  /* 主文字色与另一档灰：标签页导航（van-tabs）的「选中项」取 --van-text-color、
+     「未选中项」取 --van-gray-7，不走上面两个变量，暗色下需要各自覆盖 */
+  --van-text-color: #E8E9ED;
+  --van-gray-7: #A8ABB5;
+
+  /* 组件库的「白色面」：单元格分组（van-cell-group）、标签页导航条、步骤条、操作栏等
+     都取这两个背景变量。theme.css 的暗色适配只逐个改了 .van-cell / .van-popup / .van-dialog 等，
+     漏了这一类，登录页的协议勾选文字在暗色下就是浅字压白底 */
+  --van-background: var(--bg-card-solid);
+  --van-background-2: var(--bg-card-solid);
+
+  /* 实底按钮改为「亮色底 + 深色字」：深色实底压在暗背景上轮廓不足 3:1 */
+  --van-button-primary-background: var(--brand-primary);
+  --van-button-primary-border-color: var(--brand-primary);
+  --van-button-primary-color: var(--c-on-light);
+  --van-button-success-background: #4ade80;
+  --van-button-success-border-color: #4ade80;
+  --van-button-success-color: #06210f;
+  --van-button-danger-background: #f87171;
+  --van-button-danger-border-color: #f87171;
+  --van-button-danger-color: #3b0a0a;
+  --van-button-warning-background: #fbbf24;
+  --van-button-warning-border-color: #fbbf24;
+  --van-button-warning-color: #3a2a00;
+}
+
+/* theme.css 的暗色主按钮规则把文字写死为白色（亮橙底上仅 1.91:1），这里改为深字 */
+[data-theme='dark'] .van-button--primary {
+  color: var(--c-on-light);
+}
+
+/* 描边型按钮（plain）：组件库让它的文字色取「实底背景」变量、底色取 --van-button-plain-background
+   （组件库在 .van-button 作用域内把它定为白色）。上面暗色主题把实底背景改成了亮色，
+   若底色仍是白，就会变成「亮字压白底」（亮绿约 1.7:1）。暗色下把描边底换成暗卡片色：
+   亮色文字压暗卡片 ≥ 9:1，描边色仍是对应的亮色 */
+[data-theme='dark'] .van-button {
+  --van-button-plain-background: var(--bg-card-solid);
+}
+
+/* theme.css 末尾的「系统深色偏好」段会把占位符色覆盖为 #666666（压暗底仅 3.3:1），
+   用同样的选择器在更后处改回达标值 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --text-placeholder: #A8ABB5;
+  }
+}

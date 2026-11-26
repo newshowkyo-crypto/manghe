@@ -68,10 +68,10 @@ export default {
 </script>
 
 <style scoped>
-.fair-verify { min-height: 100vh; background: #f7f8fa; }
+.fair-verify { min-height: 100vh; background: var(--bg-subtle); }
 .content { padding: 12px; }
 .btn { margin-top: 12px; }
 .result { margin-top: 16px; }
-.ok { color: #07c160; font-weight: 600; }
-.fail { color: #ee0a24; font-weight: 600; }
+.ok { color: var(--success); font-weight: 600; }
+.fail { color: var(--danger); font-weight: 600; }
 </style>

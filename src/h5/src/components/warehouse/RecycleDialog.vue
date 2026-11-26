@@ -45,7 +45,7 @@ export default {
 <style scoped>
 .rc-body { padding: 12px 18px 18px; }
 .rc-line { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; }
-.rc-line.total { border-top: 1px dashed #e5e6eb; margin-top: 6px; padding-top: 10px; font-size: 15px; }
-.rc-line.total b { color: #16a34a; }
+.rc-line.total { border-top: 1px dashed var(--border-color-strong); margin-top: 6px; padding-top: 10px; font-size: 15px; }
+.rc-line.total b { color: var(--success); }
 .van-button { margin-top: 12px; }
 </style>

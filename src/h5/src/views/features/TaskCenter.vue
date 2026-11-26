@@ -58,7 +58,7 @@
         >
           <div class="task-header">
             <div class="task-title-wrap">
-              <van-icon :name="task.icon || 'flag-o'" size="18" color="var(--brand-primary)" />
+              <van-icon :name="task.icon || 'flag-o'" size="18" color="var(--brand-primary-text)" />
               <span class="task-name ellipsis">{{ task.name }}</span>
             </div>
             <van-tag
@@ -76,7 +76,7 @@
             <van-progress
               :percentage="getProgress(task)"
               :show-pivot="false"
-              color="var(--brand-primary)"
+              color="var(--brand-primary-text)"
               track-color="var(--bg-muted)"
               stroke-width="6"
             />
@@ -87,7 +87,7 @@
 
           <div class="task-footer">
             <div class="task-reward">
-              <van-icon name="gift-o" size="13" color="var(--brand-primary)" />
+              <van-icon name="gift-o" size="13" color="var(--brand-primary-text)" />
               <span>{{ t('taskCenter.reward_label') }}: {{ task.reward_desc || (task.reward || 0) }}</span>
             </div>
             <van-button

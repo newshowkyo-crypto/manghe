@@ -1,7 +1,7 @@
 <template>
   <transition name="flash-fade">
     <div v-if="active && remain > 0" class="flash-bar">
-      ⚡ FLASH x2 — {{ mmss }}
+      {{ $t('home.flash_bar', { time: mmss }) }}
     </div>
   </transition>
 </template>
@@ -27,6 +27,8 @@ export default {
   beforeUnmount() { clearInterval(this.timer) },
   methods: {
     async check() {
+      // 接口需登录：游客不发请求（原为每 30 秒拿一次 401）；登录后下一次轮询自动生效
+      if (!localStorage.getItem('token')) { this.active = false; return }
       try {
         const r = await api.get('/campaign/flash/status')
         this.active = !!(r.data && r.data.active)
@@ -42,7 +44,8 @@ export default {
   position: sticky;
   top: 0;
   z-index: 9995;
-  background: linear-gradient(90deg, #7c3aed, #4c1d95);
+  /* 渐变亮端用深紫：黄色倒计时压 #7c3aed 只有 4.32:1，压 #5b21b6 为 6.81:1 */
+  background: linear-gradient(90deg, #5b21b6, #4c1d95);
   color: #fde047;
   font-weight: 900;
   font-size: 16px;

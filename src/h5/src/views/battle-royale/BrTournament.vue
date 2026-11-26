@@ -24,6 +24,8 @@ export default {
   name: 'BrTournament',
   data() { return { info: {}, enrolled: false, loading: false, champ: null } },
   async mounted() {
+    // 接口需登录：游客不发请求（原为发请求拿 401）；赛制说明对游客可见，点「报名」时由拦截器引导登录
+    if (!localStorage.getItem('token')) return
     try {
       const r = await api.get('/br/tournament')
       this.info = r.data
@@ -48,10 +50,11 @@ export default {
 </script>
 
 <style scoped>
+.trn-page { min-height: 100vh; background: var(--bg-page); }
 .content { padding: 14px; }
-.hero { background: linear-gradient(160deg, #b45309, #f59e0b); color: #fff; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 14px; }
-.badge { font-size: 12px; letter-spacing: 1px; opacity: .85; }
+.hero { background: var(--c-solid-warning); color: #fff; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 14px; }
+.badge { font-size: 12px; letter-spacing: 1px; }
 .champ { font-size: 22px; font-weight: 900; margin: 8px 0; }
-.next { font-size: 13px; opacity: .9; }
-.note { font-size: 12px; color: #999; margin-top: 10px; }
+.next { font-size: 13px; }
+.note { font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
 </style>

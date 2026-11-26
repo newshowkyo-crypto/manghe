@@ -61,15 +61,15 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.balance-page { min-height: 100vh; background: #f7f8fa; }
+.balance-page { min-height: 100vh; background: var(--bg-subtle); }
 .pool-card { border-radius: 12px; padding: 16px; margin: 12px; color: #fff; }
-.open-pool { background: linear-gradient(160deg, #ee0a24, #ff6034); }
-.retirable { background: linear-gradient(160deg, #16a34a, #22c55e); }
-.pool-label { font-size: 13px; opacity: .92; }
+.open-pool { background: var(--c-solid-danger); }
+.retirable { background: var(--c-solid-success); }
+.pool-label { font-size: 13px; }
 .tag { background: rgba(0,0,0,.25); border-radius: 999px; padding: 2px 8px; font-size: 11px; margin-left: 6px; }
 .pool-amount { font-size: 28px; font-weight: 800; margin: 6px 0 10px; }
 .pool-actions { display: flex; gap: 8px; }
-.kyc-hint { font-size: 11px; opacity: .85; margin-top: 8px; }
+.kyc-hint { font-size: 11px; margin-top: 8px; }
 .balance-card {
   background: var(--bg-card-solid);
   color: var(--text-primary);
@@ -78,7 +78,7 @@ onMounted(async () => {
   margin: 0 12px;
   text-align: center;
 }
-.label { font-size: 14px; opacity: 0.8; }
+.label { font-size: 14px; color: var(--text-secondary); }
 .amount { font-size: 26px; font-weight: bold; margin: 10px 0; }
-.sub { font-size: 12px; opacity: 0.7; }
+.sub { font-size: 12px; color: var(--text-secondary); }
 </style>

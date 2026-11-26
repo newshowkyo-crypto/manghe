@@ -117,7 +117,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FFA933;
+  color: var(--brand-primary-text);
 }
 
 .pwa-update-title {
@@ -146,7 +146,7 @@ onUnmounted(() => {
   border: none;
   border-radius: 8px;
   background: linear-gradient(135deg, #FFA933 0%, #FF7A45 100%);
-  color: #fff;
+  color: var(--c-on-light);
   font-size: 16px;
   font-weight: 500;
   cursor: pointer;

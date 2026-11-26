@@ -14,7 +14,7 @@
           <div class="prize-card" v-for="p in prizes" :key="p.id">
             <img :src="p.goods_image || placeholder" class="prize-img" />
             <div class="prize-name">{{ p.goods_name }}</div>
-            <van-tag :type="levelColor(p.goods_level)">{{ p.goods_level || 'N' }}</van-tag>
+            <van-tag :type="levelColor(p.goods_level)">{{ levelLabel(p.goods_level) || 'N' }}</van-tag>
             <div class="prize-value">{{ $t('openBox.value') }} {{ $formatCurrency(p.prize_value, { divideBy100: false }) }}</div>
           </div>
         </div>
@@ -33,6 +33,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { showToast } from 'vant'
 import api from '../utils/api'
+import { levelLabel } from '../utils/labels' // C5：奖品等级内部值 → 本地化标签
 import {useI18n} from 'vue-i18n'
 const {t}=useI18n()
 

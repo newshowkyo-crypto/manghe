@@ -29,7 +29,7 @@
           <div class="box-meta">
             <span class="price">{{ $formatCurrency(box.price, { divideBy100: false }) }}</span>
             <span class="hot-tag">
-              <van-icon name="fire-o" size="12" color="#ee0a24" />
+              <van-icon name="fire-o" size="12" color="var(--danger)" />
               {{ box.hot || $t('home.hot') }}
             </span>
           </div>
@@ -129,7 +129,7 @@ onMounted(loadData)
   margin-bottom: 6px;
 }
 .box-meta .price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
 }
@@ -138,7 +138,7 @@ onMounted(loadData)
   align-items: center;
   gap: 2px;
   font-size: var(--fs-xs);
-  color: #ee0a24;
+  color: var(--danger);
   background: rgba(238, 10, 36, 0.1);
   padding: 2px 6px;
   border-radius: var(--radius-xs);

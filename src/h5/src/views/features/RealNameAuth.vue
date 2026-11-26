@@ -36,7 +36,7 @@
       <!-- 认证须知 -->
       <div class="notice-card">
         <div class="notice-title">
-          <van-icon name="info-o" size="15" color="var(--brand-primary)" />
+          <van-icon name="info-o" size="15" color="var(--brand-primary-text)" />
           <span>{{ t('realNameAuth.notice_title') }}</span>
         </div>
         <ul class="notice-list">
@@ -98,7 +98,7 @@
 
     <!-- 审核中提示 -->
     <div v-else-if="authStatus === 'pending'" class="pending-tip">
-      <van-loading size="24" color="var(--brand-primary)" />
+        <van-loading size="24" color="var(--brand-primary-text)" />
       <span>{{ t('realNameAuth.pending_tip') }}</span>
     </div>
   </div>
@@ -125,8 +125,8 @@ const form = ref({
 })
 
 const statusMap = {
-  unverified: { text: 'realNameAuth.status_unverified', icon: 'shield-o', color: 'var(--text-disabled)', desc: 'realNameAuth.status_unverified_desc' },
-  none: { text: 'realNameAuth.status_unverified', icon: 'shield-o', color: 'var(--text-disabled)', desc: 'realNameAuth.status_unverified_desc' },
+  unverified: { text: 'realNameAuth.status_unverified', icon: 'shield-o', color: 'var(--text-secondary)', desc: 'realNameAuth.status_unverified_desc' },
+  none: { text: 'realNameAuth.status_unverified', icon: 'shield-o', color: 'var(--text-secondary)', desc: 'realNameAuth.status_unverified_desc' },
   pending: { text: 'realNameAuth.status_pending', icon: 'clock-o', color: 'var(--warning)', desc: 'realNameAuth.status_pending_desc' },
   verified: { text: 'realNameAuth.status_verified', icon: 'checked', color: 'var(--success)', desc: 'realNameAuth.status_verified_desc' },
   rejected: { text: 'realNameAuth.status_rejected', icon: 'clear', color: 'var(--danger)', desc: 'realNameAuth.status_rejected_desc' }

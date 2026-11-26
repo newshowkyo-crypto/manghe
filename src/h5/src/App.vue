@@ -26,8 +26,10 @@ onMounted(() => { refreshCurrency().catch(() => {}) })
 }
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #f5f5f5;
-  color: #333;
+  /* 取主题令牌：原先写死 #f5f5f5 / #333，只靠 styles/tokens.css 排在后面才被盖住；
+     一旦样式加载顺序变化，暗色主题下整页都会变成「深灰字压浅灰底」 */
+  background: var(--bg-page);
+  color: var(--text-primary);
 }
 #app {
   max-width: 500px;

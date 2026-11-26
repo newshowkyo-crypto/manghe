@@ -41,9 +41,9 @@
             <div class="level-pool">{{ $t('ptIndex.prize_count_template', { count: level.prize_pool_count ?? 0 }) }}</div>
           </div>
           <div class="level-status">
-            <van-icon v-if="level.level < playerInfo.current_level" name="checked" color="#07C160" size="18" />
-            <van-icon v-else-if="level.level === playerInfo.current_level" name="arrow" color="#FFA933" size="18" />
-            <van-icon v-else name="lock" color="#C0C4CC" size="18" />
+            <van-icon v-if="level.level < playerInfo.current_level" name="checked" color="var(--success)" size="18" />
+            <van-icon v-else-if="level.level === playerInfo.current_level" name="arrow" color="var(--brand-primary-text)" size="18" />
+            <van-icon v-else name="lock" color="var(--text-secondary)" size="18" />
           </div>
         </div>
       </div>
@@ -142,7 +142,7 @@ onMounted(loadData)
   color: var(--text-primary);
 }
 .progress-value.best {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .progress-divider {
   width: 1px;
@@ -175,18 +175,17 @@ onMounted(loadData)
   border-color: var(--brand-primary);
   background: var(--brand-primary-light);
 }
-.tower-level.is-passed {
-  opacity: 0.7;
-}
-.tower-level.is-locked {
-  opacity: 0.5;
+/* 已通过 / 未解锁层不再整行降 opacity（会把文字对比度拉低），改用次要文字色表达层级 */
+.tower-level.is-passed .level-name,
+.tower-level.is-locked .level-name {
+  color: var(--text-secondary);
 }
 .level-badge {
   width: 36px;
   height: 36px;
   border-radius: 50%;
   background: var(--brand-primary);
-  color: #fff;
+  color: var(--c-on-light);
   font-weight: var(--fw-bold);
   font-size: var(--fs-md);
   display: flex;
@@ -195,8 +194,8 @@ onMounted(loadData)
   margin-right: 12px;
   flex-shrink: 0;
 }
-.is-passed .level-badge { background: var(--success); }
-.is-locked .level-badge { background: var(--text-disabled); }
+.is-passed .level-badge { background: var(--c-solid-success); color: #fff; }
+.is-locked .level-badge { background: var(--text-disabled); color: var(--text-primary); }
 .level-info { flex: 1; min-width: 0; }
 .level-name {
   font-size: var(--fs-md);
@@ -206,7 +205,7 @@ onMounted(loadData)
 }
 .level-rate {
   font-size: var(--fs-xs);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   margin-bottom: 2px;
 }
 .level-pool {

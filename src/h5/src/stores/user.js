@@ -16,6 +16,9 @@ export const useUserStore = defineStore('user', {
   actions: {
     async login(mobile, password) {
       const res = await api.post('/auth/login', { mobile, password })
+      // 失败时接口返回 HTTP 200 + 业务码（data 为 null）：此前直接取 res.data.token 抛的是 TypeError，
+      // 被登录页的空 catch 吞掉，登录失败没有任何提示。改为抛出带业务码与后端文案的错误
+      if (!res.data || !res.data.token) throw Object.assign(new Error(res.msg || ''), { code: res.code })
       this.token = res.data.token
       this.userInfo = res.data.user
       localStorage.setItem('token', this.token)
@@ -24,6 +27,7 @@ export const useUserStore = defineStore('user', {
     
     async register(mobile, password, invite_code) {
       const res = await api.post('/auth/register', { mobile, password, invite_code })
+      if (!res.data || !res.data.token) throw Object.assign(new Error(res.msg || ''), { code: res.code })
       this.token = res.data.token
       this.userInfo = res.data.user
       localStorage.setItem('token', this.token)

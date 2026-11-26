@@ -104,7 +104,7 @@ const statusIcon = computed(() => {
   return map[detail.value?.status] || 'description'
 })
 const statusColor = computed(() => {
-  const map = { 0: '#ff976a', 1: '#ee0a24', 2: '#07c160', 3: '#969799' }
+  const map = { 0: 'var(--warning)', 1: 'var(--danger)', 2: 'var(--success)', 3: 'var(--text-secondary)' }
   return map[detail.value?.status] || 'var(--text-placeholder)'
 })
 const statusText = computed(() => {

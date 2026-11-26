@@ -5,7 +5,7 @@
     <!-- 玩法说明横幅 -->
     <div class="intro-banner">
       <div class="intro-icon">
-        <van-icon name="star-o" size="24" color="#fff" />
+        <van-icon name="star-o" size="24" color="var(--c-on-light)" />
       </div>
       <div class="intro-text">
         <div class="intro-title">{{ $t('YfsList.intro_title') }}</div>
@@ -120,11 +120,11 @@ onMounted(loadData)
 .intro-title {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: #fff;
+  color: var(--c-on-light);
 }
 .intro-desc {
   font-size: var(--fs-sm);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--c-on-light);
   margin-top: 2px;
 }
 
@@ -180,7 +180,7 @@ onMounted(loadData)
   border-radius: var(--radius-full);
 }
 .stock-badge.low {
-  background: var(--danger);
+  background: var(--c-solid-danger);
 }
 .box-info { padding: 8px 10px 10px; }
 .box-name {
@@ -196,7 +196,7 @@ onMounted(loadData)
   align-items: center;
 }
 .box-price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
 }

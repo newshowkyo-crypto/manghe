@@ -5,7 +5,7 @@
 
     <!-- 未登录提示 -->
     <div v-if="!isLoggedIn" class="login-tip">
-      <van-icon name="warning-o" size="48" color="var(--brand-primary)" />
+      <van-icon name="warning-o" size="48" color="var(--brand-primary-text)" />
       <p>{{ $t('common.login_required') }}</p>
       <van-button type="primary" round block @click="$router.push('/login')">
         {{ $t('nav.login') }}
@@ -200,8 +200,6 @@ onMounted(() => {
   margin-top: 16px;
 }
 .action-btn {
-  background: var(--brand-gradient);
-  border: none;
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
 }
@@ -249,12 +247,12 @@ onMounted(() => {
 .log-amount {
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .load-more {
   text-align: center;
   padding: 12px;
   font-size: var(--fs-sm);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 </style>

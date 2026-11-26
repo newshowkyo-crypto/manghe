@@ -33,10 +33,10 @@ export default {
 
 <style scoped>
 .mx-box-card { background: var(--bg-card-solid); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-card); position: relative; }
-.sticker { position: absolute; top: 8px; left: 8px; z-index: 2; background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; letter-spacing: .5px; }
+.sticker { position: absolute; top: 8px; left: 8px; z-index: 2; background: var(--c-solid-success); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; letter-spacing: .5px; }
 .cover { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .info { padding: 8px 12px 10px; }
 .name { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-primary); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.price { font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--brand-primary); margin-top: 2px; }
-.odds-link { font-size: 11px; color: #1989fa; margin-top: 4px; cursor: pointer; }
+.price { font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--brand-primary-text); margin-top: 2px; }
+.odds-link { font-size: 11px; color: var(--info); margin-top: 4px; cursor: pointer; }
 </style>

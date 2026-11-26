@@ -19,6 +19,8 @@ export default {
   name: 'SigninLadder',
   data() { return { streak: 0, done: false, loading: false } },
   async mounted() {
+    // 接口需登录：游客不发请求（原为发请求拿 401）；活动规则对游客可见，点「签到」时由拦截器引导登录
+    if (!localStorage.getItem('token')) return
     try {
       const r = await api.get('/campaign/list')
       const sg = (r.data.campaigns || []).find((c) => c.key === 'signin_ladder')
@@ -46,10 +48,12 @@ export default {
 </script>
 
 <style scoped>
+.sg-page { min-height: 100vh; background: var(--bg-page); }
 .sg-body { padding: 16px; }
 .streak { font-size: 15px; margin-bottom: 12px; }
 .steps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.step { border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px; font-size: 13px; min-width: 64px; text-align: center; }
-.step.done { background: #16a34a; color: #fff; border-color: #16a34a; }
-.step.reward { border-color: #f59e0b; color: #b45309; font-weight: 800; }
+.step { border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 10px 12px; font-size: 13px; min-width: 64px; text-align: center; }
+.step.done { background: var(--c-solid-success); color: #fff; border-color: var(--c-solid-success); }
+.step.reward { border-color: var(--brand-primary-text); color: var(--brand-primary-text); font-weight: 800; }
+.step.done.reward { color: #fff; }
 </style>

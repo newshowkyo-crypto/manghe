@@ -25,7 +25,7 @@
       <div v-else class="log-list">
         <div class="log-item" v-for="item in logList" :key="item.id">
           <div class="log-left">
-            <van-icon name="gold-coin-o" size="20" color="var(--brand-primary)" />
+            <van-icon name="gold-coin-o" size="20" color="var(--brand-primary-text)" />
           </div>
           <div class="log-info">
             <div class="log-title">{{ item.desc || $t('InviteBalance.default_desc') }}</div>
@@ -83,9 +83,9 @@ onMounted(loadData)
   align-items: center;
   padding: 30px 20px;
   margin: 12px;
-  background: linear-gradient(135deg, var(--brand-primary), #ff6b35);
+  background: var(--brand-gradient);
   border-radius: var(--radius-lg);
-  color: #fff;
+  color: var(--c-on-light);
 }
 .balance-amount {
   display: flex;
@@ -102,12 +102,9 @@ onMounted(loadData)
 }
 .balance-label {
   font-size: var(--fs-sm);
-  opacity: 0.9;
   margin: 4px 0 16px;
 }
 .balance-header .van-button {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.5);
   width: 120px;
 }
 
@@ -155,6 +152,6 @@ onMounted(loadData)
 .log-amount {
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 </style>

@@ -24,7 +24,7 @@
     <div v-else class="order-content">
       <!-- 收货地址 -->
       <div class="address-card" @click="showAddressPicker = true">
-        <van-icon name="location-o" size="20" color="var(--brand-primary)" />
+        <van-icon name="location-o" size="20" color="var(--brand-primary-text)" />
         <div class="address-info" v-if="selectedAddress">
           <div class="address-user">
             {{ selectedAddress.name }} {{ selectedAddress.mobile }}
@@ -97,7 +97,7 @@
           >
             <div class="addr-name">{{ addr.name }} {{ addr.mobile }}</div>
             <div class="addr-text">{{ addr.full_address }}</div>
-            <van-icon v-if="selectedAddress?.id === addr.id" name="checked" color="var(--brand-primary)" />
+            <van-icon v-if="selectedAddress?.id === addr.id" name="checked" color="var(--brand-primary-text)" />
           </div>
           <van-empty v-if="!addressList.length" :description="$t('confirmOrder.no_address')" />
         </div>
@@ -295,7 +295,7 @@ onMounted(loadData)
 .goods-price {
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .goods-count {
   font-size: var(--fs-sm);
@@ -339,7 +339,7 @@ onMounted(loadData)
   font-weight: var(--fw-bold);
 }
 .total-price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
 }
 
@@ -362,7 +362,7 @@ onMounted(loadData)
 .total-info .price {
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 .popup-content {
@@ -387,7 +387,7 @@ onMounted(loadData)
   transition: all 0.2s;
 }
 .address-option.active {
-  border-color: var(--brand-primary);
+  border-color: var(--brand-primary-text);
   background: rgba(238, 10, 36, 0.05);
 }
 .addr-name {

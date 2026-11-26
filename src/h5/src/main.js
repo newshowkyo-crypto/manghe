@@ -19,6 +19,7 @@ import './styles/tokens.css'
 import './styles/ux-optimizations.css'
 import './styles/rtl.css'
 import './styles/theme.css'
+import './styles/vant-theme.css' // 组件库主题变量覆盖：须在 vant 样式与 theme.css 之后
 import './styles/animations.css'
 
 const app = createApp(App)

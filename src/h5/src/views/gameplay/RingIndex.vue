@@ -5,7 +5,7 @@
     <!-- 擂台规则说明 -->
     <div class="rule-card">
       <div class="rule-title">
-        <van-icon name="medal-o" size="16" color="var(--brand-primary)" />
+        <van-icon name="medal-o" size="16" color="var(--brand-primary-text)" />
         <span>{{ $t('ringIndex.rule_title') }}</span>
       </div>
       <ul class="rule-list">
@@ -26,13 +26,13 @@
       </div>
       <div class="battle-users">
         <div class="battle-user">
-          <van-icon name="gem-o" size="20" color="#FFA933" />
+          <van-icon name="gem-o" size="20" color="var(--brand-primary-text)" />
           <div class="user-name">{{ battleInfo.lord_name || $t('ringIndex.empty_lord') }}</div>
           <div class="user-tag">{{ $t('ringIndex.lord') }}</div>
         </div>
         <div class="vs-icon">VS</div>
         <div class="battle-user">
-          <van-icon name="fire-o" size="20" color="#F56C6C" />
+          <van-icon name="fire-o" size="20" color="var(--danger)" />
           <div class="user-name">{{ battleInfo.challenger_name || $t('ringIndex.waiting_challenge') }}</div>
           <div class="user-tag">{{ $t('ringIndex.challenger') }}</div>
         </div>
@@ -246,7 +246,7 @@ onMounted(loadData)
 .vs-icon {
   font-size: var(--fs-2xl);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-style: italic;
 }
 .battle-record {
@@ -331,7 +331,7 @@ onMounted(loadData)
   margin-bottom: 8px;
 }
 .box-meta .price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
 }

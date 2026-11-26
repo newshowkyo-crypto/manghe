@@ -21,7 +21,7 @@
           <div v-for="it in data.items" :key="it.goods_id" class="odds-item">
             <div class="odds-info">
               <span class="name">{{ it.goods_name }}</span>
-              <van-tag :type="levelColor(it.fulfill_type)">{{ it.fulfill_type }}</van-tag>
+              <van-tag :type="levelColor(it.fulfill_type)">{{ fulfillLabel(it.fulfill_type) }}</van-tag>
             </div>
             <div class="odds-nums">
               <span>{{ $t('fair.msrp') }}: {{ fmt(it.msrp_mx) }}</span>
@@ -40,7 +40,7 @@
         <h3>{{ $t('fair.seed_hash') }}</h3>
         <div class="run-bar" v-if="run">
           <b>Quedan: {{ run.run_left }}/{{ run.run_total }}</b>
-          <van-progress :percentage="(run.run_left / run.run_total) * 100" color="#ee0a24" />
+          <van-progress :percentage="(run.run_left / run.run_total) * 100" color="var(--c-solid-danger)" />
           <div class="last-one lo" v-if="run.run_left === 1">¡ÚLTIMO! + Premio Last One</div>
           <div class="last-one" v-else-if="run.sold_out">SOLD OUT</div>
         </div>
@@ -62,6 +62,7 @@
 <script>
 import api from '../../utils/api'
 import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
+import { fulfillLabel } from '../../utils/labels' // C5：履约类型内部值 → 本地化标签
 
 export default {
   name: 'FairBoxOdds',
@@ -91,33 +92,36 @@ export default {
     levelColor(t) {
       return t === 'digital' ? 'success' : t === 'stock' ? 'danger' : 'warning'
     },
+    // Options API 须包进 methods 才能在模板里调用（简写属性写法 h5-ref-check 不识别）
+    fulfillLabel(type) { return fulfillLabel(type) },
   },
 }
 </script>
 
 <style scoped>
-.fair-odds { min-height: 100vh; background: #f7f8fa; }
+.fair-odds { min-height: 100vh; background: var(--bg-subtle); }
 .content { padding: 12px; }
-.hero { background: #fff; border-radius: 10px; padding: 14px; }
-.hero h2 { margin: 0 0 4px; font-size: 20px; }
-.subtitle { color: #ee0a24; font-weight: 600; margin: 0 0 8px; }
-.price-row { display: flex; gap: 16px; font-size: 14px; }
-.section { background: #fff; border-radius: 10px; padding: 14px; margin-top: 12px; }
-.section h3 { margin: 0 0 10px; font-size: 15px; }
-.odds-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f2f3f5; }
+.hero { background: var(--bg-card-solid); border-radius: 10px; padding: 14px; }
+.hero h2 { margin: 0 0 4px; font-size: 20px; color: var(--text-primary); }
+.subtitle { color: var(--danger); font-weight: 600; margin: 0 0 8px; }
+.price-row { display: flex; gap: 16px; font-size: 14px; color: var(--text-primary); }
+.section { background: var(--bg-card-solid); border-radius: 10px; padding: 14px; margin-top: 12px; }
+.section h3 { margin: 0 0 10px; font-size: 15px; color: var(--text-primary); }
+.odds-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--divider); }
 .odds-item:last-child { border-bottom: none; }
 .odds-info { display: flex; gap: 8px; align-items: center; }
-.odds-nums { display: flex; gap: 12px; font-size: 13px; color: #646566; }
-.pct { color: #ee0a24; font-weight: 600; }
-.guarantee p { font-size: 13px; color: #646566; margin: 0; }
-.hash { word-break: break-all; font-size: 12px; background: #f2f3f5; padding: 8px; border-radius: 6px; display: block; }
-.note { font-size: 12px; color: #969799; }
+.odds-info .name { color: var(--text-primary); }
+.odds-nums { display: flex; gap: 12px; font-size: 13px; color: var(--text-secondary); }
+.pct { color: var(--danger); font-weight: 600; }
+.guarantee p { font-size: 13px; color: var(--text-secondary); margin: 0; }
+.hash { word-break: break-all; font-size: 12px; color: var(--text-primary); background: var(--bg-subtle); padding: 8px; border-radius: 6px; display: block; }
+.note { font-size: 12px; color: var(--text-secondary); }
 .loading { text-align: center; padding: 40px; }
 .actions { margin-top: 16px; padding-bottom: 24px; }
 .error-box { padding: 40px 16px; text-align: center; }
 .run-bar { border: 1px dashed #ee0a24; border-radius: 8px; padding: 10px; margin-top: 10px; }
-.run-bar b { display: block; margin-bottom: 6px; color: #ee0a24; }
-.last-one { font-weight: 800; color: #f59e0b; margin-top: 6px; }
-.last-one.lo { color: #ee0a24; font-size: 16px; animation: pulse 1s infinite; }
+.run-bar b { display: block; margin-bottom: 6px; color: var(--danger); }
+.last-one { font-weight: 800; color: var(--warning); margin-top: 6px; }
+.last-one.lo { color: var(--danger); font-size: 16px; animation: pulse 1s infinite; }
 @keyframes pulse { 50% { opacity: .5; } }
 </style>

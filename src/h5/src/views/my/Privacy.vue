@@ -209,7 +209,7 @@ onMounted(loadData)
 .data-value {
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .data-label {
   font-size: var(--fs-xs);

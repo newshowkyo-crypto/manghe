@@ -56,15 +56,15 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.my-page { min-height: 100vh; padding-bottom: 50px; }
+.my-page { min-height: 100vh; padding-bottom: 50px; background: var(--bg-page); }
 .user-card {
   display: flex;
   align-items: center;
   padding: 20px;
-  background: linear-gradient(135deg, #ee0a24, #f5a623);
+  background: var(--c-solid-danger);
   color: #fff;
 }
 .user-info { margin-left: 15px; }
 .nickname { font-size: 18px; font-weight: bold; }
-.invite-code { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+.invite-code { font-size: 12px; margin-top: 4px; }
 </style>

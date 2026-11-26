@@ -5,7 +5,11 @@
     <van-tabs v-model:active="activeTab">
       <!-- {{ $t('Warehouse.tab_in_stock') }} -->
       <van-tab :title="$t('Warehouse.tab_in_stock')">
-        <div v-if="loading" class="loading-state">
+        <!-- 游客：以登录引导替代空仓库提示（登录后的各分支保持不变） -->
+        <van-empty v-if="!userStore.isLoggedIn" :description="$t('common.login_to_view')">
+          <van-button @click="$router.push('/login')">{{ $t('login.title') }}</van-button>
+        </van-empty>
+        <div v-else-if="loading" class="loading-state">
           <van-loading size="24" />
         </div>
         
@@ -14,7 +18,7 @@
             <img :src="p.goods_image || placeholder" class="prize-img" loading="lazy" />
             <div class="prize-info">
               <div class="prize-name">{{ p.goods_name }}</div>
-              <van-tag :type="levelColor(p.goods_level)">{{ p.goods_level || 'N' }}</van-tag>
+              <van-tag :type="levelColor(p.goods_level)">{{ levelLabel(p.goods_level) || 'N' }}</van-tag>
               <div class="prize-value">{{ $t('Warehouse.value_label') }} {{ $formatCurrency(p.prize_value, { divideBy100: false }) }}</div>
               <div class="prize-status" :class="statusClass(p.status)">
                 {{ statusText(p.status) }}
@@ -223,6 +227,7 @@ import { showToast, showDialog } from 'vant'
 import { useRouter } from 'vue-router'
 import originalApi from '../utils/originalApi'
 import api from '../utils/api'
+import { levelLabel } from '../utils/labels' // C5：奖品等级内部值 → 本地化标签
 import { useUserStore } from '../stores/user'
 // K03 MX 三对话框（回收 / 领码 / 发货）——此前模板已引用但脚本未引入，导致组件解析失败、页面渲染崩溃
 import RecycleDialog from '../components/warehouse/RecycleDialog.vue'
@@ -501,7 +506,7 @@ onMounted(() => {
 .prize-list { padding: 10px; }
 .prize-item {
   display: flex;
-  background: #fff;
+  background: var(--bg-card-solid);
   border-radius: 10px;
   padding: 10px;
   margin-bottom: 10px;
@@ -509,9 +514,9 @@ onMounted(() => {
 }
 .prize-img { width: 70px; height: 70px; border-radius: 6px; margin-right: 10px; }
 .prize-info { flex: 1; }
-.prize-name { font-size: 14px; margin-bottom: 4px; }
-.prize-value { font-size: 12px; color: #ee0a24; margin-top: 4px; }
-.prize-status { font-size: 12px; color: #666; margin-top: 2px; }
+.prize-name { font-size: 14px; margin-bottom: 4px; color: var(--text-primary); }
+.prize-value { font-size: 12px; color: var(--danger); margin-top: 4px; }
+.prize-status { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 .prize-actions { display: flex; flex-direction: column; gap: 6px; }
 .loading-state { display: flex; justify-content: center; padding: 40px; }
 .ship-form, .transfer-form { padding: 16px; }

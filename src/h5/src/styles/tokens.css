@@ -35,15 +35,19 @@
   --brand-secondary: #B2A8FF;
   --brand-tertiary: #A478FF;
   --brand-deep: #874CFF;
-  --brand-gradient: linear-gradient(135deg, #FFA933 0%, #FF7A45 100%);
+   --brand-gradient: linear-gradient(135deg, #FFA933 0%, #FF7A45 100%);
   --brand-gradient-purple: linear-gradient(135deg, #A478FF 0%, #874CFF 100%);
   --brand-gradient-cool: linear-gradient(135deg, #B2A8FF 0%, #A478FF 100%);
+  /* 品牌橙「文字」专用色：--brand-primary 是亮橙，作文字压在白底上只有 1.91:1（WCAG AA 要求 4.5:1）；
+     价格、强调数字等橙色文字一律用本变量。背景/装饰仍用 --brand-primary。暗色主题在下方暗色块取亮橙 */
+  --brand-primary-text: #b23b0a;
 
   /* ---------- 中性色 ---------- */
   --text-primary: #303133;
   --text-regular: #333333;
   --text-secondary: #606266;
-  --text-placeholder: #999999;
+  /* 占位/弱说明文字：原 #999999 在白底仅 2.85:1，统一到 4.5:1 以上（与次要文字可区分靠字重与上下文） */
+  --text-placeholder: #646566;
   --text-disabled: #C0C4CC;
   --text-inverse: #FFFFFF;
 
@@ -57,12 +61,23 @@
   --overlay: rgba(17, 17, 17, 0.7);
 
   /* ---------- 状态色 ---------- */
-  --success: #07C160;
+  /* 文字/图标/plain 用的语义色（浅色主题取深色值，压白底、页面底、卡片底均 ≥4.5:1）。
+     原值 #07C160 / #F56C6C / #FFA933 / #007AFF 作文字仅 1.9–4.0:1 */
+  --success: #0f7a33;
   --success-light: rgba(7, 193, 96, 0.12);
-  --danger: #F56C6C;
+  --danger: #c81e1e;
   --danger-light: rgba(245, 108, 108, 0.12);
-  --warning: #FFA933;
-  --info: #007AFF;
+  --warning: #b23b0a;
+  --info: #0b5ed7;
+
+  /* 「实底 + 白字」专用（按钮、角标底色）：两套主题同值，不随主题变亮——
+     白字压其上 ≥5.4:1。不要拿上面随主题变化的语义色做实底背景 */
+  --c-solid-primary: #0b5ed7;
+  --c-solid-success: #0f7a33;
+  --c-solid-danger: #c81e1e;
+  --c-solid-warning: #b23b0a;
+  /* 实底上的深色字（亮橙/亮黄等亮底场景使用，如品牌橙按钮、暗色主题的亮底按钮） */
+  --c-on-light: #4a2c00;
 
   /* ---------- 边框 / 分割 ---------- */
   --border-color: rgba(48, 49, 51, 0.08);
@@ -148,6 +163,15 @@
   --shadow-card: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
   --shadow-float: 0 8rpx 32rpx rgba(0, 0, 0, 0.45);
   --shadow-nav: 0 -2rpx 12rpx rgba(0, 0, 0, 0.35);
+
+  /* 暗色主题下语义色取「亮色值」：压暗底（卡片 #16213E / 页面 #1A1A2E）均 ≥5.4:1。
+     浅色主题的深色值放到暗底上只有 2.7–2.9:1，会不可读 */
+  --brand-primary-text: #FFA933;
+  --text-placeholder: #A8ABB5;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #60a5fa;
 }
 
 /* ==========================================================================
@@ -197,7 +221,7 @@ a { color: inherit; text-decoration: none; }
 .text-primary { color: var(--text-primary); }
 .text-secondary { color: var(--text-secondary); }
 .text-placeholder { color: var(--text-placeholder); }
-.text-brand { color: var(--brand-primary); }
+.text-brand { color: var(--brand-primary-text); }
 .text-danger { color: var(--danger); }
 .text-success { color: var(--success); }
 
@@ -237,7 +261,7 @@ a { color: inherit; text-decoration: none; }
 .gap-lg { gap: var(--space-lg); }
 
 .price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-weight: var(--fw-bold);
 }
 

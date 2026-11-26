@@ -263,13 +263,13 @@ onMounted(loadData)
   color: #fff;
 }
 .level-badge.high {
-  background: var(--success);
+  background: var(--c-solid-success);
 }
 .level-badge.medium {
-  background: var(--warning);
+  background: var(--c-solid-warning);
 }
 .level-badge.low {
-  background: var(--danger);
+  background: var(--c-solid-danger);
 }
 .level-desc {
   font-size: var(--fs-md);

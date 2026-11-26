@@ -93,11 +93,12 @@ export default {
 </script>
 
 <style scoped>
+.cashout-page { min-height: 100vh; background: var(--bg-page); }
 .content { padding: 12px; }
-.quote-card { background: linear-gradient(160deg, #16a34a, #22c55e); color: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.quote-card { background: var(--c-solid-success); color: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
 .q-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
-.q-row .free { color: #fde047; }
-.hint { font-size: 11px; color: #999; padding: 4px 16px; }
+.q-row .free { color: #fff; }
+.hint { font-size: 11px; color: var(--text-secondary); padding: 4px 16px; }
 .btn { margin-top: 14px; }
 .mt { margin-top: 10px; }
 </style>

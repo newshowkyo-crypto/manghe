@@ -39,7 +39,7 @@
       <!-- 爬塔规则 -->
       <div class="rule-card">
         <div class="rule-title">
-          <van-icon name="description" size="16" color="var(--brand-primary)" />
+          <van-icon name="description" size="16" color="var(--brand-primary-text)" />
           <span>{{ $t('ptDetails.rule_title') }}</span>
         </div>
         <div class="rule-content">
@@ -258,7 +258,7 @@ onMounted(loadData)
   display: inline-block;
   padding: 2px 10px;
   background: var(--brand-primary);
-  color: #fff;
+  color: var(--c-on-light);
   font-size: var(--fs-xs);
   border-radius: var(--radius-full);
 }
@@ -361,7 +361,7 @@ onMounted(loadData)
 .price-value {
   font-size: var(--fs-2xl);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .action-bar .van-button { flex: 1; }
 </style>

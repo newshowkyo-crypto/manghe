@@ -175,7 +175,7 @@ onMounted(loadData)
   background: var(--brand-gradient);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-brand);
-  color: #fff;
+  color: var(--c-on-light);
   text-align: center;
 }
 
@@ -185,7 +185,6 @@ onMounted(loadData)
 
 .status-title {
   font-size: var(--fs-sm);
-  opacity: 0.85;
   margin-bottom: 4px;
 }
 
@@ -195,7 +194,7 @@ onMounted(loadData)
 }
 
 .status-desc.signed {
-  color: #90EE90;
+  color: var(--c-on-light);
 }
 
 .calendar-card {
@@ -234,7 +233,7 @@ onMounted(loadData)
 }
 
 .calendar-item.today {
-  border: 1px solid var(--brand-primary);
+  border: 1px solid var(--brand-primary-text);
 }
 
 .day-number {
@@ -250,7 +249,7 @@ onMounted(loadData)
 }
 
 .day-reward {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 .record-card {
@@ -296,6 +295,6 @@ onMounted(loadData)
 
 .record-reward {
   font-size: var(--fs-xs);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 </style>

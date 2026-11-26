@@ -63,12 +63,12 @@ export default {
 
 <style scoped>
 .content { padding: 14px; display: grid; gap: 12px; }
-.card { background: #fff; border-radius: 12px; padding: 14px; }
+.card { background: var(--bg-card-solid); border-radius: 12px; padding: 14px; }
 .card h3 { margin: 0 0 8px; font-size: 14px; }
 .pk { font-weight: 700; }
-.pv { color: #16a34a; font-weight: 700; }
-.target { display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
-.target.active { border-color: #ee0a24; background: #fff1f1; }
-.chance { text-align: center; font-size: 15px; font-weight: 700; color: #f59e0b; }
+.pv { color: var(--success); font-weight: 700; }
+.target { display: flex; justify-content: space-between; padding: 10px; border: 1px solid var(--border-color-strong); border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+.target.active { border-color: var(--danger); background: var(--danger-light); }
+.chance { text-align: center; font-size: 15px; font-weight: 700; color: var(--brand-primary-text); }
 .res { text-align: center; font-weight: 800; font-size: 16px; }
 </style>

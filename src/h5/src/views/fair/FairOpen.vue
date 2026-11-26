@@ -48,18 +48,27 @@ export default {
     fmt(cents) { return fmtMinor(cents) },
     celebrate() {
       try {
+        // 开盒彩带：public/static/vendor/confetti-js.js 实为 canvas-confetti（加载后挂 window.confetti），
+        // 原先调用的 ConfettiGenerator 在该库里不存在（判断恒为假，彩带从未出现）。
+        // 画布先挂进文档，脚本到位后再按 id 取它渲染；与 OnboardingHost.confetti 同一写法
+        const canvas = document.createElement('canvas')
+        canvas.id = 'fo-confetti-canvas'
+        canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9993'
+        document.body.appendChild(canvas)
         const s = document.createElement('script')
         s.src = '/static/vendor/confetti-js.js'
         s.onload = () => {
           try {
-            const canvas = document.getElementById('fo-confetti')
-            if (canvas && window.ConfettiGenerator) {
-              const gen = new window.ConfettiGenerator({ target: 'fo-confetti', max: 90 })
-              gen.render()
-              setTimeout(() => gen.clear(), 3500)
+            const fire = window.confetti && window.confetti.create && window.confetti.create(document.getElementById('fo-confetti-canvas'), { resize: true })
+            if (fire) {
+              fire({ particleCount: 90, spread: 70, origin: { y: 0.6 } })
+              fire({ particleCount: 60, angle: 60, spread: 55, origin: { x: 0, y: 0.7 } })
+              fire({ particleCount: 60, angle: 120, spread: 55, origin: { x: 1, y: 0.7 } })
+              setTimeout(() => fire.reset(), 3500)
             }
           } catch (e) { /* ignore */ }
         }
+        s.onerror = () => canvas.remove() // 脚本加载失败：静默，撤掉刚挂的画布
         document.head.appendChild(s)
         // 音效（howler，静音记忆）
         if (localStorage.getItem('fo_muted') !== '1') {
@@ -104,18 +113,18 @@ export default {
 </script>
 
 <style scoped>
-.fair-open { min-height: 100vh; background: #f7f8fa; }
+.fair-open { min-height: 100vh; background: var(--bg-subtle); }
 .confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9996; }
 .content { padding: 12px; }
-.spent-line { text-align: center; color: #666; font-size: 13px; margin-bottom: 10px; }
+.spent-line { text-align: center; color: var(--text-secondary); font-size: 13px; margin-bottom: 10px; }
 .results { display: grid; gap: 10px; }
-.result-card { background: #fff; border-radius: 12px; padding: 14px; box-shadow: var(--shadow-card); }
+.result-card { background: var(--bg-card-solid); border-radius: 12px; padding: 14px; box-shadow: var(--shadow-card); }
 .result-card.top { border: 1px solid #f59e0b; }
 .r-head { display: flex; align-items: center; gap: 8px; }
 .r-name { flex: 1; font-weight: 700; color: var(--text-primary); }
-.r-val { color: #16a34a; }
+.r-val { color: var(--success); }
 .r-links { margin-top: 8px; font-size: 12px; display: flex; gap: 14px; }
-.link { color: #1989fa; cursor: pointer; }
+.link { color: var(--info); cursor: pointer; }
 .actions { margin-top: 16px; padding-bottom: 24px; }
 .mt { margin-top: 10px; }
 </style>

@@ -36,7 +36,7 @@
       <!-- 倒计时 -->
       <div class="countdown-card">
         <div class="countdown-label">
-          <van-icon name="clock-o" size="14" color="var(--brand-primary)" />
+          <van-icon name="clock-o" size="14" color="var(--brand-primary-text)" />
           {{ countdownLabel }}
         </div>
         <div class="countdown-value" v-if="countdownText">
@@ -50,7 +50,7 @@
       <!-- 活动规则 -->
       <div class="section-card" v-if="detail.rules">
         <div class="section-title">
-          <van-icon name="description" size="16" color="var(--brand-primary)" />
+          <van-icon name="description" size="16" color="var(--brand-primary-text)" />
           {{ $t('PromotionDetail.rules_title') }}
         </div>
         <div class="section-body" v-html="sanitizeHtml(detail.rules)"></div>
@@ -59,7 +59,7 @@
       <!-- 奖励说明 -->
       <div class="section-card" v-if="detail.reward_desc || detail.rewards">
         <div class="section-title">
-          <van-icon name="gift-o" size="16" color="var(--brand-primary)" />
+          <van-icon name="gift-o" size="16" color="var(--brand-primary-text)" />
           {{ $t('PromotionDetail.reward_desc_title') }}
         </div>
         <div class="section-body" v-html="sanitizeHtml(detail.reward_desc || detail.rewards)"></div>
@@ -68,7 +68,7 @@
       <!-- 活动描述 -->
       <div class="section-card" v-if="detail.description">
         <div class="section-title">
-          <van-icon name="info-o" size="16" color="var(--brand-primary)" />
+          <van-icon name="info-o" size="16" color="var(--brand-primary-text)" />
           {{ $t('PromotionDetail.intro_title') }}
         </div>
         <div class="section-body" v-html="sanitizeHtml(detail.description)"></div>
@@ -261,7 +261,7 @@ onUnmounted(() => {
 .countdown-value {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-variant-numeric: tabular-nums;
 }
 .countdown-value.ended {

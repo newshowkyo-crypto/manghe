@@ -155,7 +155,7 @@ onMounted(loadData)
 }
 .prize-value {
   font-size: var(--fs-xs);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .log-body { }
 .log-row {

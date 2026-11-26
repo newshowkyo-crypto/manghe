@@ -37,7 +37,7 @@
               v-if="addr.is_default"
               type="primary"
               size="small"
-              color="var(--brand-primary)"
+              color="var(--c-solid-warning)"
           >
           {{ t('addressIndex.default_tag') }}
         </van-tag>

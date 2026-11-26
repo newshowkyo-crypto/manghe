@@ -43,8 +43,8 @@ export default {
 
 <style scoped>
 .er-mask { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 9985; }
-.er-card { background: #fff; border-radius: 16px; padding: 26px 22px; max-width: 320px; width: 88%; text-align: center; }
-.er-text { font-size: 16px; font-weight: 700; color: #303133; margin-bottom: 16px; }
+.er-card { background: var(--bg-card-solid); border-radius: 16px; padding: 26px 22px; max-width: 320px; width: 88%; text-align: center; }
+.er-text { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
 .er-cta { width: 100%; background: #7c3aed; color: #fff; border: none; border-radius: 10px; padding: 12px; font-weight: 800; font-size: 15px; cursor: pointer; margin-bottom: 8px; }
-.er-close { background: none; border: none; color: #999; font-size: 13px; cursor: pointer; }
+.er-close { background: none; border: none; color: var(--text-secondary); font-size: 13px; cursor: pointer; }
 </style>

@@ -24,7 +24,7 @@
         <div class="gift-img-wrap">
           <img :src="item.image || placeholder" class="gift-img" />
           <div class="gift-badge" v-if="item.is_new">
-            <van-icon name="gift-o" size="12" color="#fff" />
+            <van-icon name="gift-o" size="12" color="var(--c-on-light)" />
           </div>
         </div>
         <div class="gift-info">
@@ -156,6 +156,6 @@ onMounted(loadData)
 .gift-count {
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 </style>

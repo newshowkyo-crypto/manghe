@@ -133,12 +133,11 @@ onMounted(loadData)
   background: var(--brand-gradient);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-brand);
-  color: #fff;
+  color: var(--c-on-light);
   text-align: center;
 }
 .label {
   font-size: var(--fs-sm);
-  opacity: 0.85;
 }
 .amount {
   font-size: var(--fs-5xl);
@@ -150,7 +149,6 @@ onMounted(loadData)
   justify-content: center;
   gap: 20px;
   font-size: var(--fs-xs);
-  opacity: 0.8;
 }
 
 .stats-card {

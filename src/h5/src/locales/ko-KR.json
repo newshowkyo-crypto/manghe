@@ -2631,8 +2631,8 @@
     "transfer_time": "이체 시간"
   },
   "pwa": {
-    "install_title": "V6MAX 설치",
-    "install_message": "V6MAX를 기기에 설치하고 언제든지 서비스를 이용하세요",
+    "install_title": "Caja Misteriosa MX 설치",
+    "install_message": "Caja Misteriosa MX를 기기에 설치하고 언제든지 서비스를 이용하세요",
     "install_step1": "하단의 \"공유\" 버튼을 누르세요",
     "install_step2": "\"홈 화면에 추가\"를 선택하세요",
     "install_step3": "추가를 확인하세요",

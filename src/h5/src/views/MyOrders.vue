@@ -133,10 +133,10 @@ onMounted(loadOrders)
 }
 .order-no { font-size: var(--fs-sm); color: var(--text-secondary); }
 .order-status { font-size: var(--fs-sm); font-weight: var(--fw-medium); }
-.status-0 { color: var(--warning-color, #ff976a); }
-.status-1 { color: var(--brand-primary); }
-.status-2 { color: var(--info-color, #1989fa); }
-.status-3 { color: var(--success-color, #07c160); }
+.status-0 { color: var(--warning); }
+.status-1 { color: var(--brand-primary-text); }
+.status-2 { color: var(--info); }
+.status-3 { color: var(--success); }
 .status-4 { color: var(--text-placeholder); }
 .order-body { display: flex; gap: 10px; margin-bottom: 10px; }
 .goods-img { width: 80px; height: 80px; border-radius: var(--radius-md); object-fit: cover; }
@@ -151,5 +151,5 @@ onMounted(loadOrders)
   border-top: 1px solid var(--divider);
 }
 .order-time { font-size: var(--fs-xs); color: var(--text-placeholder); }
-.order-total { font-size: var(--fs-sm); color: var(--brand-primary); font-weight: var(--fw-bold); }
+.order-total { font-size: var(--fs-sm); color: var(--brand-primary-text); font-weight: var(--fw-bold); }
 </style>

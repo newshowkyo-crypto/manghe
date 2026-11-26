@@ -16,9 +16,9 @@ export default { name: 'WelcomeGift', props: ['cfg'] }
 
 <style scoped>
 .wg-mask { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 9990; }
-.wg-card { position: relative; background: #fff; border-radius: 16px; padding: 28px 24px; max-width: 320px; width: 88%; text-align: center; }
+.wg-card { position: relative; background: var(--bg-card-solid); border-radius: 16px; padding: 28px 24px; max-width: 320px; width: 88%; text-align: center; }
 .wg-gift { font-size: 46px; }
-.wg-text { font-size: 16px; font-weight: 600; margin: 12px 0 16px; color: #303133; }
-.wg-cta { width: 100%; background: linear-gradient(90deg,#16a34a,#22c55e); color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: 800; cursor: pointer; }
-.wg-close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 16px; color: #999; cursor: pointer; }
+.wg-text { font-size: 16px; font-weight: 600; margin: 12px 0 16px; color: var(--text-primary); }
+.wg-cta { width: 100%; background: var(--c-solid-success); color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.wg-close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 16px; color: var(--text-secondary); cursor: pointer; }
 </style>

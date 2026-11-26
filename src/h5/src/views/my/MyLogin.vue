@@ -79,7 +79,7 @@ const handleRegister = async () => {
 </script>
 
 <style scoped>
-.my-login { min-height: 100vh; background: #f7f8fa; }
+.my-login { min-height: 100vh; background: var(--bg-subtle); }
 .login-form { padding: 20px; }
 .btn-group { margin-top: 20px; }
 </style>

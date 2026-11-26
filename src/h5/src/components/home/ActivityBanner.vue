@@ -23,10 +23,13 @@ export default {
     visible() { return this.paidToday > 0 || true }, // 活动入口恒显；金额行按真数据
   },
   async mounted() {
-    try {
-      const r = await api.get('/campaign/paid_today')
-      this.paidToday = (r.data && r.data.paid_today_mx) || 0
-    } catch (e) { /* 未登录不拦 */ }
+    // 「今日已付」接口需登录：游客不发请求（原为发请求拿 401 后隐藏金额行）
+    if (localStorage.getItem('token')) {
+      try {
+        const r = await api.get('/campaign/paid_today')
+        this.paidToday = (r.data && r.data.paid_today_mx) || 0
+      } catch (e) { /* 失败不拦 */ }
+    }
     this.checkRain()
     this.timer = setInterval(this.checkRain, 15000)
   },
@@ -43,9 +46,9 @@ export default {
 
 <style scoped>
 .act-banner { background: var(--bg-card-solid); border-radius: 12px; margin: 0 12px 12px; padding: 12px 14px; }
-.paid-line { color: #16a34a; font-weight: 800; font-size: 14px; margin-bottom: 8px; }
+.paid-line { color: var(--success); font-weight: 800; font-size: 14px; margin-bottom: 8px; }
 .entries { display: flex; gap: 8px; }
-.entry { flex: 1; text-align: center; background: #f7f8fa; border-radius: 8px; padding: 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
-.entry.hot { background: #fff1f1; color: #ee0a24; animation: pulse 1.2s infinite; }
+.entry { flex: 1; text-align: center; background: var(--bg-subtle); border-radius: 8px; padding: 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.entry.hot { background: var(--danger-light); color: var(--danger); animation: pulse 1.2s infinite; }
 @keyframes pulse { 50% { opacity: .6; } }
 </style>

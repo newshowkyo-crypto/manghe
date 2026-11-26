@@ -321,7 +321,7 @@ onMounted(() => {
 .history-type {
   font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .history-content {
   font-size: var(--fs-sm);
@@ -342,7 +342,7 @@ onMounted(() => {
 }
 .reply-label {
   font-size: var(--fs-xs);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   margin-bottom: 4px;
 }
 .reply-content {

@@ -53,7 +53,7 @@
       >
         <div class="xiang-no">{{ $t('YfsChangeBox.xiang_no', { no: x }) }}</div>
         <div class="check-icon">
-          <van-icon v-if="selectedXiang === x" name="success" color="#FFA933" size="20" />
+          <van-icon v-if="selectedXiang === x" name="success" color="var(--brand-primary-text)" size="20" />
         </div>
       </div>
     </div>
@@ -189,7 +189,7 @@ onMounted(loadData)
   gap: 8px;
 }
 .current-meta .price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
 }

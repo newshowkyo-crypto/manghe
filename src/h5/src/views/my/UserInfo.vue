@@ -10,7 +10,7 @@
           <template #default>
             <div class="avatar-wrap">
               <van-image round width="60" height="60" :src="userInfo.avatar || defaultAvatar" />
-              <van-icon name="photograph" size="18" color="#fff" class="camera-icon" />
+              <van-icon name="photograph" size="18" color="var(--c-on-light)" class="camera-icon" />
             </div>
           </template>
         </van-cell>

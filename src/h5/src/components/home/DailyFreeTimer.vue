@@ -92,6 +92,6 @@ export default {
 .df-card { background: var(--bg-card-solid); border-radius: 12px; margin: 0 12px 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .df-title { font-weight: 800; font-size: 14px; color: var(--text-primary); }
 .df-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-.df-sub.small { opacity: .8; }
+.df-sub.small { color: var(--text-secondary); }
 .df-right { display: flex; flex-direction: column; gap: 6px; }
 </style>

@@ -37,6 +37,29 @@ test('h5-ref-check：正确 import 后不报', () => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+test('h5-ref-check：混合导入（默认导入 + 具名导入写在一句）不报（Login.vue `import api, { userFacingMsg }` 误报回归）', () => {
+  const root = mkTmp();
+  fs.writeFileSync(path.join(root, 'views', 'Mixed.vue'),
+    '<template><div>{{ fmt(cents) }}</div></template>\n<script>\nimport api, { fmtMinor } from \'../../utils/money\'\nexport default { methods: { fmt(cents) { return fmtMinor(cents) } } }\n</script>\n');
+  const ns = mkTmp();
+  fs.writeFileSync(path.join(ns, 'views', 'Ns.vue'),
+    '<template><div>{{ fmt(cents) }}</div></template>\n<script setup>\nimport * as money, { fmtMinor as fm } from \'../../utils/money\'\nconst fmt = (cents) => fm(cents)\n</script>\n');
+  assert.deepStrictEqual(check(root).problems, []);
+  assert.deepStrictEqual(check(ns).problems, []);
+  fs.rmSync(root, { recursive: true, force: true });
+  fs.rmSync(ns, { recursive: true, force: true });
+});
+
+test('h5-ref-check：混合导入里没有这个名字时仍然报（放宽规则不能放过真没导入的调用）', () => {
+  const root = mkTmp();
+  fs.writeFileSync(path.join(root, 'views', 'MixedBad.vue'),
+    '<template><div>{{ fmt(cents) }}</div></template>\n<script>\nimport api, { toMinor } from \'../../utils/money\'\nexport default { methods: { fmt(cents) { return fmtMinor(cents) } } }\n</script>\n');
+  const { problems } = check(root);
+  assert.strictEqual(problems.length, 1, JSON.stringify(problems));
+  assert.ok(problems[0].includes('script 调用 fmtMinor()'));
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
 test('h5-ref-check：动态解构导入（const {x} = await import()）不报（router 误报回归）', () => {
   const root = mkTmp();
   fs.writeFileSync(path.join(root, 'views', 'lazy.js'),

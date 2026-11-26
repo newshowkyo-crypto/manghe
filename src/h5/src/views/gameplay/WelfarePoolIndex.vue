@@ -5,7 +5,7 @@
     <!-- 活动规则 -->
     <div class="rule-card">
       <div class="rule-title">
-        <van-icon name="info-o" size="16" color="var(--brand-primary)" />
+        <van-icon name="info-o" size="16" color="var(--brand-primary-text)" />
         <span>{{ $t('welfarePoolIndex.rule_title') }}</span>
       </div>
       <ul class="rule-list">
@@ -45,7 +45,7 @@
       >
         <div class="pool-header">
           <div class="pool-title">
-            <van-icon name="gift-o" size="18" color="#FFA933" />
+            <van-icon name="gift-o" size="18" color="var(--brand-primary-text)" />
             <span class="pool-name ellipsis">{{ pool.name }}</span>
           </div>
           <van-tag :type="pool.remain_quota > 0 ? 'primary' : 'default'" size="small">
@@ -237,7 +237,7 @@ onMounted(loadData)
 .amount-value {
   font-size: var(--fs-3xl);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .pool-meta {
   display: flex;
@@ -272,7 +272,7 @@ onMounted(loadData)
 }
 .progress-text {
   font-size: var(--fs-xs);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-weight: var(--fw-bold);
   min-width: 36px;
   text-align: right;

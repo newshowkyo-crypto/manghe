@@ -69,8 +69,10 @@ function scanFile(file, utilNames) {
     const tplCalls = [...tpl.matchAll(callRe)].length;
     if (!scriptCalls && !tplCalls) continue;
 
+    // 具名导入；import 后允许带一个默认导入名或命名空间（`import api, { x } from` / `import * as ns, { x } from`），
+    // 否则混合写法会被误报成「未导入」（Login.vue 的 `import api, { userFacingMsg }` 实测）
     const imported = new RegExp(
-      'import\\s*\\{[^}]*\\b' + escapeRe(name) + '\\b[^}]*\\}[^\\n]*from\\s*[\'"]'
+      'import\\s*(?:[A-Za-z_$][\\w$]*\\s*,\\s*|\\*\\s*as\\s+[A-Za-z_$][\\w$]*\\s*,\\s*)?\\{[^}]*\\b' + escapeRe(name) + '\\b[^}]*\\}[^\\n]*from\\s*[\'"]'
     ).test(script);
     // 动态解构导入：const { a, b } = await import('...')
     let dynImported = false;

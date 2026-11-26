@@ -247,7 +247,7 @@ onMounted(loadData)
 .status-amount {
   font-size: var(--fs-4xl);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   margin-top: 8px;
 }
 

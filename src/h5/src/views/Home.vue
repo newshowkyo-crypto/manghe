@@ -9,11 +9,11 @@
         </van-swipe-item>
       </van-swipe>
 
-      <!-- 中奖滚动 -->
-      <div class="scroll-news">
-        <van-icon name="volume-o" size="16" color="#ee0a24" />
+      <!-- 中奖滚动：榜单有数据才显示，图标 / 跑马灯 / 容器共用同一个 v-if -->
+      <div class="scroll-news" v-if="noticeTop.length">
+        <van-icon name="volume-o" size="16" color="var(--danger)" />
         <van-notice-bar background="transparent" :scrollable="true">
-          {{ $t('home.notice_won') }}
+          {{ $t('home.notice_top_win', { who: noticeTop[0].who, prize: noticeTop[0].prize }) }}
         </van-notice-bar>
       </div>
 
@@ -79,6 +79,18 @@ async function loadBanners() {
   } catch (e) { /* 静态兜底 */ }
 }
 loadBanners()
+
+// 公告条：榜单首位中奖者（/campaign/leaderboard，与 TopWinners 各自请求一次；失败 / 无数据整条隐藏）
+const noticeTop = ref([])
+async function loadNoticeTop() {
+  // 接口需登录：游客不发请求（原为发请求拿 401 后隐藏），公告条保持隐藏
+  if (!localStorage.getItem('token')) return
+  try {
+    const r = await api.get('/campaign/leaderboard')
+    noticeTop.value = (r.data && r.data.top) || []
+  } catch (e) { /* 静默：不显示公告条 */ }
+}
+loadNoticeTop()
 
 const goBoxDetail = (id) => {
   router.push(`/box/${id}`)
@@ -183,6 +195,6 @@ onMounted(loadData)
   padding: 0 12px 12px;
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 </style>

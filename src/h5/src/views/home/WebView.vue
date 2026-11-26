@@ -4,7 +4,7 @@
     <van-nav-bar :title="title" left-arrow @click-left="$router.back()" />
 
     <div v-if="loading" class="loading-wrap">
-      <van-loading size="24" color="var(--brand-primary)">{{ $t('WebView.loading') }}</van-loading>
+      <van-loading size="24" color="var(--brand-primary-text)">{{ $t('WebView.loading') }}</van-loading>
     </div>
 
     <div v-else-if="error" class="error-wrap">

@@ -29,7 +29,7 @@
             <van-icon
               :name="item.amount > 0 ? 'add-o' : 'minus'"
               size="20"
-              :color="item.amount > 0 ? '#07c160' : '#ee0a24'"
+              :color="item.amount > 0 ? 'var(--success)' : 'var(--danger)'"
             />
           </div>
           <div class="log-info">
@@ -90,9 +90,9 @@ onMounted(loadData)
   align-items: center;
   padding: 30px 20px;
   margin: 12px;
-  background: linear-gradient(135deg, var(--brand-primary), #ff6b35);
+  background: var(--brand-gradient);
   border-radius: var(--radius-lg);
-  color: #fff;
+  color: var(--c-on-light);
 }
 
 .xyb-amount .value {
@@ -101,13 +101,7 @@ onMounted(loadData)
 }
 .xyb-label {
   font-size: var(--fs-sm);
-  opacity: 0.9;
   margin: 4px 0 12px;
-}
-.xyb-actions .van-button {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  color: #fff;
 }
 
 .log-section {
@@ -153,9 +147,9 @@ onMounted(loadData)
 .log-amount {
   font-size: var(--fs-md);
   font-weight: var(--fw-bold);
-  color: #07c160;
+  color: var(--success);
 }
 .log-amount.minus {
-  color: #ee0a24;
+  color: var(--danger);
 }
 </style>

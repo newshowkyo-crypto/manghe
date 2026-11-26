@@ -21,7 +21,7 @@
       <div class="level-card">
         <div class="level-header">
           <div class="level-icon">
-            <van-icon name="vip-card-o" size="32" color="#fff" />
+            <van-icon name="vip-card-o" size="32" color="var(--c-on-light)" />
           </div>
           <div class="level-info">
             <div class="level-name">{{ currentLevel.name || $t('Vip.default_level') }}</div>
@@ -54,7 +54,7 @@
         >
           <div class="item-left">
             <div class="item-icon">
-              <van-icon name="medal-o" size="20" :color="level.level === currentLevel.level ? '#fff' : 'var(--brand-primary)'" />
+              <van-icon name="medal-o" size="20" :color="level.level === currentLevel.level ? 'var(--c-on-light)' : 'var(--brand-primary-text)'" />
             </div>
             <div class="item-info">
               <div class="item-name">{{ level.name }}</div>
@@ -240,12 +240,12 @@ onMounted(loadData)
 
 .level-item.active {
   background: var(--brand-primary);
-  color: #fff;
+  color: var(--c-on-light);
 }
 
 .level-item.active .item-desc,
 .level-item.active .item-threshold {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--c-on-light);
 }
 
 .item-left {

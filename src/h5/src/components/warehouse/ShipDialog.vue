@@ -81,7 +81,7 @@ export default {
 <style scoped>
 .sh-body { padding: 12px 14px 16px; max-height: 320px; overflow-y: auto; }
 .sh-label { font-size: 13px; font-weight: 600; margin: 8px 0; }
-.addr-detail { font-size: 12px; color: #999; }
+.addr-detail { font-size: 12px; color: var(--text-secondary); }
 .sh-fee { font-size: 14px; margin: 10px 0; }
-.track-link { color: #1989fa; cursor: pointer; }
+.track-link { color: var(--info); cursor: pointer; }
 </style>

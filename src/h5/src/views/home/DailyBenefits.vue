@@ -48,7 +48,7 @@
       <!-- 抽奖记录 -->
       <div v-else class="record-list">
         <div class="record-item" v-for="item in recordList" :key="item.id">
-          <van-icon name="gift-o" size="20" color="var(--brand-primary)" />
+          <van-icon name="gift-o" size="20" color="var(--brand-primary-text)" />
           <div class="record-info">
             <div class="record-name">{{ item.prize_name }}</div>
             <div class="record-time">{{ formatTime(item.create_time) }}</div>
@@ -167,7 +167,7 @@ onMounted(loadData)
 .stat-value {
   font-size: var(--fs-2xl);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .stat-label {
   font-size: var(--fs-xs);

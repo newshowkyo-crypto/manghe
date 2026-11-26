@@ -61,8 +61,8 @@ const handleWithdraw = async () => {
 </script>
 
 <style scoped>
-.withdraw-page { min-height: 100vh; }
-.balance-info { background: linear-gradient(135deg, #07c160, #1989fa); color: #fff; padding: 30px 20px; text-align: center; }
-.label { font-size: 14px; opacity: 0.8; }
+.withdraw-page { min-height: 100vh; background: var(--bg-page); }
+.balance-info { background: linear-gradient(135deg, var(--c-solid-success), var(--c-solid-primary)); color: #fff; padding: 30px 20px; text-align: center; }
+.label { font-size: 14px; }
 .amount { font-size: 32px; font-weight: bold; margin-top: 10px; }
 </style>

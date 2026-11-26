@@ -36,7 +36,8 @@
     "unit_yi": "B",
     "feature_unavailable": "Feature not available yet",
     "operation_too_frequent": "Too many operations. Please try again later.",
-    "load_more": "Load More"
+    "load_more": "Load More",
+    "login_to_view": "Log in to view this section"
   },
   "app": {
     "name": "V6max Loot Box",
@@ -234,6 +235,12 @@
     "tab_sms": "SMS Code",
     "tab_password": "Password",
     "tab_wechat": "WeChat Scan",
+    "code_wrong": "Incorrect code. Check it and try again",
+    "code_expired": "The code expired. Request a new one",
+    "code_locked": "Too many failed attempts. Wait a few minutes and try again",
+    "not_registered": "This phone number isn't registered yet",
+    "sms_cooldown": "Wait 60 seconds before requesting another code",
+    "sms_daily_limit": "You reached today's code limit. Try again tomorrow",
     "sms_code": "Code",
     "adult_confirm": "I am 18+ and accept the terms"
   },
@@ -497,7 +504,9 @@
     "df_claim": "Claim",
     "df_daily_claim": "30s box",
     "df_already": "Already claimed today",
-    "df_dwell_short": "Stay 30s to claim"
+    "df_dwell_short": "Stay 30s to claim",
+    "notice_top_win": "{who} just won {prize}!",
+    "flash_bar": "⚡ FLASH x2 — {time}"
   },
   "ranking": {
     "tab_daily": "Daily",
@@ -2632,8 +2641,8 @@
     "transfer_time": "Transfer Time"
   },
   "pwa": {
-    "install_title": "Install V6MAX",
-    "install_message": "Install V6MAX to your device and enjoy services anytime",
+    "install_title": "Install Caja Misteriosa MX",
+    "install_message": "Install Caja Misteriosa MX to your device and enjoy services anytime",
     "install_step1": "Tap the \"Share\" button at the bottom",
     "install_step2": "Select \"Add to Home Screen\"",
     "install_step3": "Confirm to add",
@@ -2813,5 +2822,17 @@
   "maintenance": {
     "region_title": "Not available in your region yet",
     "region_sub": "This region is being prepared. Stay tuned."
+  },
+  "br": {
+    "no_rooms": "No open rooms yet. Create the first one and wait for your rivals."
+  },
+  "labels": {
+    "physical": "Physical",
+    "digital": "Digital",
+    "dropship": "Dropship",
+    "cash": "Cash",
+    "waiting": "Waiting",
+    "running": "Running",
+    "settled": "Settled"
   }
 }

@@ -2,7 +2,7 @@
   <div v-if="showInstallPrompt" class="pwa-install-mask">
     <div class="pwa-install-dialog">
       <div class="pwa-install-icon">
-        <img src="/icons/icon-192x192.png" alt="V6MAX" width="72" height="72" />
+        <img src="/icons/icon-192x192.png" alt="Caja Misteriosa MX" width="72" height="72" />
       </div>
       <h3 class="pwa-install-title">{{ $t('pwa.install_title') }}</h3>
       <p class="pwa-install-message">{{ $t('pwa.install_message') }}</p>
@@ -170,7 +170,7 @@ function handleDismiss() {
   width: 24px;
   height: 24px;
   background: linear-gradient(135deg, #FFA933 0%, #FF7A45 100%);
-  color: #fff;
+  color: var(--c-on-light);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -192,7 +192,7 @@ function handleDismiss() {
   border: none;
   border-radius: 8px;
   background: linear-gradient(135deg, #FFA933 0%, #FF7A45 100%);
-  color: #fff;
+  color: var(--c-on-light);
   font-size: 16px;
   font-weight: 500;
   cursor: pointer;

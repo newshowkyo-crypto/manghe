@@ -143,7 +143,7 @@ onMounted(loadData)
   transition: all 0.2s;
 }
 .category-item.active {
-  color: #fff;
+  color: var(--c-on-light);
   background: var(--brand-primary);
 }
 
@@ -184,7 +184,7 @@ onMounted(loadData)
 .points {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .unit {
   font-size: var(--fs-xs);

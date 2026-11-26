@@ -26,8 +26,18 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       const h = error.config?.headers
       const hadToken = !!(h && (h.Authorization || (typeof h.get === 'function' && h.get('Authorization'))))
-      // 游客态 401（请求未带 token）= 正常流程：静默交给调用方（首页活动组件等依赖此语义），不弹窗不跳转
-      if (!hadToken) { error.guest = true; return Promise.reject(error) } // guest 标记：页面据此区分「未登录」与「网络错误」
+      // 游客态 401（请求未带 token）：页面侧一律按「拦截器已处理」写空 catch，这里必须给出反馈并引导登录，
+      // 否则游客点「签到 / 报名 / 创建对战 / 出金」等按钮后毫无反应。
+      // 同样走 hash 路由内跳转、目标固定是登录页，不会回到触发 401 的页面，不构成循环；
+      // 页面挂载时自动发出的需登录请求，一律在调用方加「未登录不发」守卫，免得游客一进页面就被带走
+      if (!hadToken) {
+        error.guest = true // guest 标记：页面据此区分「未登录」与「网络错误」
+        if (!window.location.hash.startsWith('#/login')) {
+          showToast(i18n.global.t('common.login_required'))
+          window.location.hash = '#/login'
+        }
+        return Promise.reject(error)
+      }
       // 登录态失效：清 token + hash 路由内跳登录页。
       // 禁止整页跳 pathname '/login'——本项目是 hash 路由：整页跳转会丢弃投放参数（pixel_ID/adType/random），
       // 且游客态下首页接口 401 → 跳转 → 回首页 → 再 401 会形成无限刷新循环
@@ -44,10 +54,18 @@ api.interceptors.response.use(
 )
 
 /** 面向用户的错误文案：后端 msg 可能是中文技术文案（sanitizeError「服务器内部错误」/上游旧接口的「订单不存在」等），
- *  axios 的 error.message 是英文技术原文（timeout of 10000ms exceeded…）——
- *  含 CJK 或缺失时改用界面语言的通用提示，不向用户直弹看不懂的文案 */
+ *  或是「ERR_XXX」样式的技术码（登录 / 短信接口以 HTTP 200 + 业务码返回，不走上面的错误分支；密码登录失败是中文文案）——
+ *  含 CJK、整体是技术码或缺失时改用界面语言的通用提示，不向用户直弹看不懂的文案；
+ *  「ERR_XXX: 说明」只留冒号后的说明 */
 export function userFacingMsg(raw, fallbackKey = 'common.network_error') {
-  return (typeof raw === 'string' && raw.trim() && !/[\u4e00-\u9fff]/.test(raw)) ? raw : i18n.global.t(fallbackKey)
+  if (typeof raw !== 'string' || !raw.trim()) return i18n.global.t(fallbackKey)
+  const text = raw.trim()
+  // 「ERR_XXX: 说明」只留冒号后的说明；整体是技术码（含冒号后为空的「ERR_XXX:」）的不外显
+  const withNote = text.match(/^ERR_[A-Z0-9_]+\s*:\s*(.+)$/i)
+  if (withNote) return userFacingMsg(withNote[1], fallbackKey) // 说明本身可能含中文
+  if (/[\u4e00-\u9fff]/.test(text)) return i18n.global.t(fallbackKey)
+  if (/^ERR_[A-Z0-9_]+\s*:?\s*$/i.test(text) || /^[A-Z][A-Z0-9_]{4,}$/.test(text)) return i18n.global.t(fallbackKey)
+  return text
 }
 
 export default api

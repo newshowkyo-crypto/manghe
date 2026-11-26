@@ -9,7 +9,7 @@
         <van-icon
           :name="isSuccess ? 'checked' : 'cross'"
           size="60"
-          :color="isSuccess ? '#07c160' : '#ee0a24'"
+          :color="isSuccess ? 'var(--success)' : 'var(--danger)'"
         />
       </div>
 
@@ -143,10 +143,10 @@ onMounted(() => {
   margin-bottom: 24px;
 }
 .status-text.success {
-  color: #07c160;
+  color: var(--success);
 }
 .status-text.fail {
-  color: #ee0a24;
+  color: var(--danger);
 }
 
 .amount-card {
@@ -166,7 +166,7 @@ onMounted(() => {
 .amount-value {
   font-size: 36px;
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 .info-card {

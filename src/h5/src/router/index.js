@@ -221,7 +221,12 @@ router.beforeEach((to, from, next) => {
     'orderDetails', 'points', 'privacy', 'setUp', 'team', 'userInfo',
     'vipPointsGoodsInfo', 'vipPointsMall', 'xyb',
     'paymentResult', 'shopAdvanced', 'classGoodsList', 'confirmOrder',
-    'goodsDetails', 'paySuccess', 'pickOrder', 'transferLog'
+    'goodsDetails', 'paySuccess', 'pickOrder', 'transferLog',
+    // 充值 / 出金 / 出金记录：此前不在名单里，游客可直达出金页，填完表单提交得到 401 且没有任何反馈。
+    // 升级 / 开盒结果 / 对战房间 / BR 房间：都是针对「自己的奖品或自己所在的房间」的页面，游客直达只会得到 401 与空页
+    'payMx', 'cashout', 'cashoutLog', 'upgradeIndex', 'openBox', 'battleRoom', 'brRoom',
+    // 福利池详情（旧玩法页）：挂载即请求详情，游客直达会被这个 401 带到登录页
+    'welfarePoolDetail'
   ]
 
   if (needAuth.includes(to.name) && !token) {

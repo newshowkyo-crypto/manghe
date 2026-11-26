@@ -23,7 +23,7 @@
         <span class="config-value">¥{{ config.daily_limit || 50000 }}</span>
       </div>
       <div class="config-tip" v-if="config.tip">
-        <van-icon name="info-o" size="13" color="var(--brand-primary)" />
+        <van-icon name="info-o" size="13" color="var(--brand-primary-text)" />
         <span>{{ config.tip }}</span>
       </div>
     </div>
@@ -267,12 +267,11 @@ onMounted(async () => {
   background: var(--brand-gradient);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-brand);
-  color: #fff;
+  color: var(--c-on-light);
   text-align: center;
 }
 .label {
   font-size: var(--fs-sm);
-  opacity: 0.85;
 }
 .amount {
   font-size: var(--fs-4xl);

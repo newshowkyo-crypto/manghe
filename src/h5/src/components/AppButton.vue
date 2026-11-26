@@ -50,16 +50,16 @@ const props = defineProps({
 .app-btn--md { height: 72rpx; padding: 0 32rpx; font-size: var(--fs-base); border-radius: var(--radius-lg); }
 .app-btn--lg { height: 88rpx; padding: 0 40rpx; font-size: var(--fs-xl); border-radius: var(--radius-2xl); }
 
-.app-btn--primary { background: var(--brand-primary); color: var(--text-inverse); }
+.app-btn--primary { background: var(--brand-primary); color: var(--c-on-light); }
 .app-btn--gradient {
   background: var(--brand-gradient);
-  color: var(--text-inverse);
+  color: var(--c-on-light);
   box-shadow: var(--shadow-brand);
 }
-.app-btn--ghost { background: var(--brand-primary-light); color: var(--brand-primary); }
+.app-btn--ghost { background: var(--brand-primary-light); color: var(--brand-primary-text); }
 .app-btn--plain { background: var(--bg-card-solid); color: var(--text-primary); border: 1rpx solid var(--border-color-strong); }
-.app-btn--danger { background: var(--danger); color: var(--text-inverse); }
-.app-btn--text { background: transparent; color: var(--brand-primary); padding: 0; }
+.app-btn--danger { background: var(--c-solid-danger); color: var(--text-inverse); }
+.app-btn--text { background: transparent; color: var(--brand-primary-text); padding: 0; }
 
 .app-btn--circle { border-radius: 50%; width: 72rpx; height: 72rpx; padding: 0; }
 .app-btn--circle.app-btn--sm { width: 56rpx; height: 56rpx; }
@@ -82,7 +82,7 @@ const props = defineProps({
 .app-btn--ghost .app-btn__spinner,
 .app-btn--text .app-btn__spinner {
   border-color: rgba(255, 169, 51, 0.3);
-  border-top-color: var(--brand-primary);
+  border-top-color: var(--brand-primary-text);
 }
 
 @keyframes app-spin { to { transform: rotate(360deg); } }

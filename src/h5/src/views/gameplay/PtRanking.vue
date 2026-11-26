@@ -123,7 +123,7 @@ onMounted(loadData)
   background: var(--brand-gradient);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-brand);
-  color: #fff;
+  color: var(--c-on-light);
 }
 .my-rank-left {
   display: flex;
@@ -147,12 +147,12 @@ onMounted(loadData)
 }
 .my-level {
   font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--c-on-light);
   margin-top: 2px;
 }
 .my-rank-time {
   font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--c-on-light);
 }
 
 .skeleton-list { padding: 12px; }
@@ -190,9 +190,9 @@ onMounted(loadData)
   box-shadow: var(--shadow-card);
   border-left: 3px solid transparent;
 }
-.rank-item.top-1 { border-left-color: #FFD700; background: linear-gradient(90deg, rgba(255, 215, 0, 0.08), #fff); }
-.rank-item.top-2 { border-left-color: #C0C0C0; background: linear-gradient(90deg, rgba(192, 192, 192, 0.08), #fff); }
-.rank-item.top-3 { border-left-color: #CD7F32; background: linear-gradient(90deg, rgba(205, 127, 50, 0.08), #fff); }
+.rank-item.top-1 { border-left-color: #FFD700; background: linear-gradient(90deg, rgba(255, 215, 0, 0.08), var(--bg-card-solid)); }
+.rank-item.top-2 { border-left-color: #C0C0C0; background: linear-gradient(90deg, rgba(192, 192, 192, 0.08), var(--bg-card-solid)); }
+.rank-item.top-3 { border-left-color: #CD7F32; background: linear-gradient(90deg, rgba(205, 127, 50, 0.08), var(--bg-card-solid)); }
 .rank-num {
   width: 36px;
   height: 36px;

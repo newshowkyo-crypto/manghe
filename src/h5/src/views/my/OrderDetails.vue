@@ -25,7 +25,7 @@
       <!-- 物流信息 -->
       <div class="logistics-card" v-if="detail.express">
         <div class="logistics-header">
-          <van-icon name="logistics" size="20" color="var(--brand-primary)" />
+          <van-icon name="logistics" size="20" color="var(--brand-primary-text)" />
           <span class="logistics-title">{{ $t('orderDetails.express_dynamics') }}</span>
         </div>
         <div class="logistics-status">{{ detail.express.status_text || $t('orderDetails.status_in_transit') }}</div>
@@ -34,7 +34,7 @@
 
       <!-- 收货地址 -->
       <div class="address-card" v-if="detail.address">
-        <van-icon name="location-o" size="20" color="var(--brand-primary)" />
+        <van-icon name="location-o" size="20" color="var(--brand-primary-text)" />
         <div class="address-info">
           <div class="address-user">
             {{ detail.address.name }} {{ detail.address.mobile }}
@@ -191,7 +191,7 @@ onMounted(loadData)
 }
 .logistics-status {
   font-size: var(--fs-sm);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   margin-bottom: 4px;
 }
 .logistics-time {
@@ -267,7 +267,7 @@ onMounted(loadData)
 .goods-price {
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .goods-count {
   font-size: var(--fs-xs);
@@ -287,7 +287,7 @@ onMounted(loadData)
 .total-price {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 
 .info-card {

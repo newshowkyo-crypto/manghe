@@ -36,7 +36,8 @@
     "unit_yi": "100 millones",
     "feature_unavailable": "Función no disponible aún",
     "operation_too_frequent": "Demasiadas operaciones. Intenta de nuevo más tarde.",
-    "load_more": "Cargar Más"
+    "load_more": "Cargar Más",
+    "login_to_view": "Inicia sesión para ver esta sección"
   },
   "app": {
     "name": "V6max Loot Box",
@@ -234,6 +235,12 @@
     "tab_sms": "Código SMS",
     "tab_password": "Contraseña",
     "tab_wechat": "WeChat QR",
+    "code_wrong": "Código incorrecto. Revísalo e intenta de nuevo",
+    "code_expired": "El código expiró. Solicita uno nuevo",
+    "code_locked": "Demasiados intentos fallidos. Espera unos minutos e intenta de nuevo",
+    "not_registered": "Este teléfono aún no está registrado",
+    "sms_cooldown": "Espera 60 segundos antes de pedir otro código",
+    "sms_daily_limit": "Llegaste al límite de códigos de hoy. Intenta mañana",
     "sms_code": "Código",
     "adult_confirm": "Soy mayor de 18 años y acepto los términos"
   },
@@ -497,7 +504,9 @@
     "df_claim": "Reclamar",
     "df_daily_claim": "Caja 30s",
     "df_already": "Ya reclamaste hoy",
-    "df_dwell_short": "Quédate 30s"
+    "df_dwell_short": "Quédate 30s",
+    "notice_top_win": "¡{who} acaba de ganar {prize}!",
+    "flash_bar": "⚡ Flash x2 — {time}"
   },
   "ranking": {
     "tab_daily": "Diario",
@@ -1090,12 +1099,12 @@
     "off_sale": "Fuera de venta",
     "stock": "Inventario",
     "stock_infinite": "Ilimitado",
-    "stock_status": "Stock y Estado",
+    "stock_status": "Inventario y estado",
     "probability_snapshot": "Instantánea de Probabilidad",
     "load_failed": "Error al cargar",
     "no_probability_snapshot": "Sin instantánea de probabilidad",
     "product_offline": "Producto no disponible",
-    "stock_insufficient": "Stock insuficiente",
+    "stock_insufficient": "Inventario insuficiente",
     "order_success": "Pedido realizado",
     "order_failed": "Error en el pedido, inténtelo de nuevo"
   },
@@ -1549,16 +1558,16 @@
   "addressPage": {
     "title": "Dirección de envío",
     "developing": "Gestión de direcciones en desarrollo",
-    "empty": "No shipping address",
-    "add_first": "Add first address",
-    "add": "Add Address",
-    "edit": "Edit",
-    "delete": "Delete",
-    "default_tag": "Default",
-    "delete_title": "Delete Address",
-    "delete_confirm": "Are you sure to delete this address?",
-    "delete_success": "Deleted successfully",
-    "delete_fail": "Delete failed"
+    "empty": "Sin direcciones de envío",
+    "add_first": "Agrega tu primera dirección",
+    "add": "Agregar dirección",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "default_tag": "Predeterminada",
+    "delete_title": "Eliminar dirección",
+    "delete_confirm": "¿Seguro que quieres eliminar esta dirección?",
+    "delete_success": "Dirección eliminada",
+    "delete_fail": "Error al eliminar"
   },
   "balancePage": {
     "title": "Saldo",
@@ -1571,13 +1580,13 @@
   "couponPage": {
     "title": "Cupones",
     "developing": "Función de cupones en desarrollo",
-    "empty": "No coupons",
-    "threshold_text": "Available over {amount}",
-    "default_name": "Coupon",
-    "status_unused": "Unused",
-    "status_used": "Used",
-    "status_expired": "Expired",
-    "status_unknown": "Unknown"
+    "empty": "Sin cupones",
+    "threshold_text": "Disponible a partir de {amount}",
+    "default_name": "Cupón",
+    "status_unused": "Sin usar",
+    "status_used": "Usado",
+    "status_expired": "Vencido",
+    "status_unknown": "Desconocido"
   },
   "accountSecurity": {
     "title": "Seguridad de la cuenta",
@@ -2488,7 +2497,7 @@
   },
   "goodsDetails": {
     "title": "Detalles del Producto",
-    "stock_label": "Stock: ",
+    "stock_label": "Inventario: ",
     "sales_label": "Ventas: ",
     "goods_detail_title": "Detalles del Producto",
     "no_detail": "Sin Detalles",
@@ -2524,33 +2533,33 @@
   "SignIn": {
     "title": "Registro Diario",
     "signin_developing": "Función de registro en desarrollo",
-    "status_title": "Today's Sign-in",
-    "today_signed": "Signed in today",
-    "today_unsigned": "Not signed in today",
-    "sign_btn": "Sign In Now",
-    "signed_btn": "Signed In",
-    "signing": "Signing in...",
-    "sign_success": "Sign-in successful",
-    "sign_fail": "Sign-in failed",
-    "calendar_title": "Sign-in Calendar",
-    "record_title": "Sign-in Records",
-    "reward_text": "Reward ",
-    "record_signed": "Signed"
+    "status_title": "Registro de hoy",
+    "today_signed": "Ya te registraste hoy",
+    "today_unsigned": "Aún no te registras hoy",
+    "sign_btn": "Registrarme ahora",
+    "signed_btn": "Registrado",
+    "signing": "Registrando...",
+    "sign_success": "Registro exitoso",
+    "sign_fail": "Error al registrar",
+    "calendar_title": "Calendario de registro",
+    "record_title": "Historial de registros",
+    "reward_text": "Premio ",
+    "record_signed": "Registrado"
   },
   "Vip": {
     "title": "Nivel VIP",
     "vip_developing": "Función VIP en desarrollo",
-    "default_level": "Regular Member",
-    "level_desc_default": "Enjoy basic benefits",
-    "next_level": "Next Level",
-    "threshold_text": "Spend over ",
-    "current_level_tag": "Current",
-    "level_list_title": "Level List",
-    "benefits_title": "Level Benefits"
+    "default_level": "Miembro regular",
+    "level_desc_default": "Disfruta beneficios básicos",
+    "next_level": "Siguiente nivel",
+    "threshold_text": "Gasta más de ",
+    "current_level_tag": "Actual",
+    "level_list_title": "Lista de niveles",
+    "benefits_title": "Beneficios del nivel"
   },
   "Warehouse": {
     "title": "Almacén",
-    "tab_in_stock": "En Stock",
+    "tab_in_stock": "Disponibles",
     "tab_exchanged": "Canjeado",
     "tab_shipped": "Enviado",
     "value_label": "Valor",
@@ -2589,7 +2598,7 @@
     "transfer_success": "Transferencia OK",
     "transfer_failed": "Error Transferencia",
     "target_user_required": "Usuario requerido",
-    "status_in_stock": "En Stock",
+    "status_in_stock": "Disponible",
     "status_exchanged": "Canjeado",
     "status_shipped": "Enviado",
     "status_received": "Recibido",
@@ -2632,8 +2641,8 @@
     "transfer_time": "Hora de Transferencia"
   },
   "pwa": {
-    "install_title": "Instalar V6MAX",
-    "install_message": "Instala V6MAX en tu dispositivo y disfruta del servicio en cualquier momento",
+    "install_title": "Instalar Caja Misteriosa MX",
+    "install_message": "Instala Caja Misteriosa MX en tu dispositivo y disfruta del servicio en cualquier momento",
     "install_step1": "Toca el botón \"Compartir\" en la parte inferior",
     "install_step2": "Selecciona \"Añadir a la pantalla de inicio\"",
     "install_step3": "Confirma la adición",
@@ -2823,5 +2832,17 @@
     "abrir_caja": "Abrir caja",
     "recargar": "Recargar",
     "retirar_spei": "Retirar vía SPEI"
+  },
+  "br": {
+    "no_rooms": "Aún no hay salas abiertas. Crea la primera y espera a tus rivales."
+  },
+  "labels": {
+    "physical": "Físico",
+    "digital": "Digital",
+    "dropship": "Envío directo",
+    "cash": "Efectivo",
+    "waiting": "Esperando",
+    "running": "En curso",
+    "settled": "Finalizada"
   }
 }

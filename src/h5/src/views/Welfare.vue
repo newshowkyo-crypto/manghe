@@ -1,8 +1,9 @@
 <template>
  <div class="welfare">
   <van-nav-bar :title="$t('Welfare.title')" />
-  <div class="room-controls"><van-button type="primary" @click="$router.push({name:'welfareCreateRoom'})">{{ $t('welfare.create_room') }}</van-button><van-button @click="load(true)">{{ $t('common.retry') }}</van-button></div>
-  <van-loading v-if="loading" />
+  <div class="room-controls"><van-button type="primary" @click="$router.push({name:'welfareCreateRoom'})">{{ $t('welfare.create_room') }}</van-button></div>
+  <van-empty v-if="!loggedIn" :description="$t('common.login_to_view')"><van-button @click="$router.push('/login')">{{ $t('login.title') }}</van-button></van-empty>
+  <van-loading v-else-if="loading" />
   <van-empty v-else-if="error" :description="$t('common.network_error')"><van-button @click="load(true)">{{ $t('common.retry') }}</van-button></van-empty>
   <van-empty v-else-if="!rooms.length" :description="$t('common.no_data')" />
   <button v-for="room in rooms" :key="room.id" class="room-card" @click="$router.push({name:'welfareDetails',params:{id:room.id}})">
@@ -18,8 +19,10 @@
 import {ref,onMounted} from 'vue'
 import api from '../utils/api'
 const rooms=ref([]),loading=ref(false),error=ref(false),page=ref(1),more=ref(false)
+// 游客不发请求、不进错误态，只看登录引导
+const loggedIn=ref(!!localStorage.getItem('token'))
 const formatTime=value=>new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value))
-async function load(reset=true){if(loading.value)return;loading.value=true;error.value=false
+async function load(reset=true){if(!loggedIn.value)return;if(loading.value)return;loading.value=true;error.value=false
  try{const current=reset?1:page.value;const res=await api.get('/welfare_room/list',{params:{page:current,limit:20}});if(res.code!==200 || !Array.isArray(res.data))throw Error('Invalid room response');rooms.value=reset?res.data:[...rooms.value,...res.data];page.value=current+1;more.value=res.data.length===20}catch{error.value=true}finally{loading.value=false}}
 onMounted(()=>load(true))
 </script>

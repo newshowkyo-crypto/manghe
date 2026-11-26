@@ -56,7 +56,7 @@ const copyCode = () => {
 </script>
 
 <style scoped>
-.invite-page { min-height: 100vh; }
+.invite-page { min-height: 100vh; background: var(--bg-page); }
 .live-earn {
   background: #fff3c4;
   color: #7a5b00;
@@ -66,16 +66,16 @@ const copyCode = () => {
   text-align: center;
 }
 .invite-card {
-  background: linear-gradient(135deg, #1989fa, #07c160);
+  background: linear-gradient(135deg, var(--c-solid-primary), var(--c-solid-success));
   color: #fff;
   padding: 30px 20px;
   text-align: center;
 }
 .invite-card h2 { font-size: 20px; margin-bottom: 10px; }
-.invite-card p { font-size: 13px; opacity: 0.8; margin-bottom: 20px; }
+.invite-card p { font-size: 13px; margin-bottom: 20px; }
 .code-box { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .code {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
   padding: 8px 16px;
   border-radius: 6px;
   font-size: 18px;

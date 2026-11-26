@@ -5,7 +5,7 @@
     <!-- 累积配置信息 -->
     <div class="config-card">
       <div class="config-title">
-        <van-icon name="info-o" size="16" color="var(--brand-primary)" />
+        <van-icon name="info-o" size="16" color="var(--brand-primary-text)" />
         <span>{{ $t('ddpIndex.config_title') }}</span>
       </div>
       <div class="config-grid">
@@ -59,7 +59,7 @@
             <span class="stock">{{ $t('ddpIndex.stock_remain') }} {{ box.remain_count ?? 0 }}</span>
           </div>
           <div class="chess-info">
-            <van-icon name="medal-o" size="14" color="#FFA933" />
+            <van-icon name="medal-o" size="14" color="var(--brand-primary-text)" />
             <span>{{ $t('ddpIndex.chess_count', { count: box.chess_count ?? 0 }) }}</span>
           </div>
           <!-- 累积进度 -->
@@ -163,7 +163,7 @@ onMounted(loadData)
 .config-value {
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .config-tip {
   font-size: var(--fs-xs);
@@ -228,7 +228,7 @@ onMounted(loadData)
   margin-bottom: 6px;
 }
 .box-meta .price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
 }
@@ -264,7 +264,7 @@ onMounted(loadData)
 }
 .progress-text {
   font-size: var(--fs-xs);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-weight: var(--fw-bold);
   min-width: 36px;
   text-align: right;

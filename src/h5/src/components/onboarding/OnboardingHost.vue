@@ -12,23 +12,23 @@
       </div>
     </div>
 
-    <!-- 首开引导（未首开） -->
-    <div v-else-if="st && !st.first_open_done && showGuide" class="ob-guide">
+    <!-- 首开引导（未首开）：点条身去首页开盒并立即收起；不点则 10 秒自动收起 -->
+    <div v-else-if="guideTurn && !dismissed.guide" class="ob-guide" :style="barStyle" @click="dismiss('guide'); $router.push('/')">
       <span>👆 {{ guideText }}</span>
-      <button class="ob-mini" @click="showGuide = false">✕</button>
+      <button class="ob-mini" @click.stop="dismiss('guide')">✕</button>
     </div>
 
-    <!-- T+5min 未充逼充横幅（券锁定中） -->
-    <div v-else-if="st && st.urge_recharge" class="ob-urge">
+    <!-- T+5min 未充逼充横幅（券锁定中）：点条身或「Recargar」去充值并立即收起；不点则 10 秒自动收起 -->
+    <div v-else-if="urgeTurn && !dismissed.urge" class="ob-urge" :style="barStyle" @click="dismiss('urge'); $router.push('/pay/mx')">
       Tu $20 expira en <b>{{ lockLeft }}</b> — recarga para abrir la caja Premium
-      <button class="ob-mini" @click="dismiss('urge')">✕</button>
-      <button class="ob-charge" @click="$router.push('/pay/mx')">Recargar</button>
+      <button class="ob-mini" @click.stop="dismiss('urge')">✕</button>
+      <button class="ob-charge" @click.stop="dismiss('urge'); $router.push('/pay/mx')">Recargar</button>
     </div>
 
-    <!-- 首充完成 → Premium 入口 + x2 -->
-    <div v-else-if="st && st.first_deposit.deposited && !dismissed.boost" class="ob-boost">
+    <!-- 首充完成 → Premium 入口 + x2：点条身去首页并立即收起；关闭 / 点击 / 10 秒自动收起后持久记住 -->
+    <div v-else-if="boostTurn && !dismissed.boost" class="ob-boost" :style="barStyle" @click="dismiss('boost'); $router.push('/')">
       ¡Recarga lista! Apertura Premium x2 desbloqueada
-      <button class="ob-mini" @click="dismiss('boost')">✕</button>
+      <button class="ob-mini" @click.stop="dismiss('boost')">✕</button>
     </div>
   </div>
 </template>
@@ -39,17 +39,47 @@ import api from '../../utils/api'
 
 export default {
   name: 'OnboardingHost',
-  data() { return { st: null, splash: false, showGuide: false, dismissed: { urge: false, boost: false }, lockTimer: null } },
+  data() {
+    return {
+      st: null, splash: false, showGuide: false, barInset: 12,
+      // 会话内收起标记：guide / urge 不持久化；boost 读回上次收起时落盘的标记（刷新后不再出现）
+      dismissed: { guide: false, urge: false, boost: localStorage.getItem('ob_dismissed_boost') === '1' },
+      timers: { guideDelay: null, guide: null, urge: null, boost: null, place: null },
+    }
+  },
   computed: {
     guideText() { return 'Abre tu primera caja y gana premios reales' },
+    // 三条浮条共用的定位：贴在页面底部固定栏的上方（barInset 由 placeBar 实测）
+    barStyle() { return { bottom: this.barInset + 'px' } },
     lockLeft() {
       const until = this.st && this.st.welcome && this.st.welcome.locked_until
       if (!until) return '30:00'
       const s = Math.max(0, Math.floor((new Date(until).getTime() - Date.now()) / 1000))
       return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
     },
+    // 轮到哪条浮条：按「首开引导 → 逼充 → 首充 boost」的优先级，前一条还在屏上时轮不到后面的；T+0 弹窗盖着时都不算。
+    // 这里不含本条自身的收起标记（dismissed.*），由模板与 watch 各自判
+    guideTurn() { return !this.splash && !!this.st && !this.st.first_open_done && this.showGuide },
+    urgeTurn() { return !this.splash && !(this.guideTurn && !this.dismissed.guide) && !!this.st && !!this.st.urge_recharge },
+    boostTurn() { return !this.splash && !(this.guideTurn && !this.dismissed.guide) && !(this.urgeTurn && !this.dismissed.urge) && !!this.st && this.st.first_deposit.deposited },
+  },
+  watch: {
+    // 浮条在屏上才起 10 秒自动收起；被 T+0 弹窗 / 前序浮条顶掉时撤掉，回来重新计时
+    guideTurn(v) {
+      clearTimeout(this.timers.guide)
+      if (v && !this.dismissed.guide) { this.startPlacing(); this.timers.guide = setTimeout(() => this.dismiss('guide'), 10000) } else this.stopPlacingIfIdle()
+    },
+    urgeTurn(v) {
+      clearTimeout(this.timers.urge)
+      if (v && !this.dismissed.urge) { this.startPlacing(); this.timers.urge = setTimeout(() => this.dismiss('urge'), 10000) } else this.stopPlacingIfIdle()
+    },
+    boostTurn(v) {
+      clearTimeout(this.timers.boost)
+      if (v && !this.dismissed.boost) { this.startPlacing(); this.timers.boost = setTimeout(() => this.dismiss('boost'), 10000) } else this.stopPlacingIfIdle()
+    },
   },
   async mounted() {
+    window.addEventListener('resize', this.placeBar)
     if (!localStorage.getItem('token')) return
     try {
       const r = await api.get('/member/onboarding_state')
@@ -60,30 +90,68 @@ export default {
         sessionStorage.setItem('ob_splash_shown', '1')
         this.confetti()
       }
-      if (!this.st.first_open_done) setTimeout(() => { this.showGuide = true }, 4000)
+      if (!this.st.first_open_done) this.timers.guideDelay = setTimeout(() => { this.showGuide = true }, 4000)
     } catch (e) { /* 未登录/失败不打扰 */ }
   },
+  beforeUnmount() {
+    Object.values(this.timers).forEach((t) => clearTimeout(t))
+    window.removeEventListener('resize', this.placeBar)
+  },
   methods: {
-    goOpen() { this.$router.push('/shop') },
-    dismiss(k) { this.dismissed[k] = true },
+    goOpen() { this.$router.push('/') },
+    // 浮条贴在「页面底部固定栏」的上方。各页底部栏高度不同（首页标签栏约 50px、盒子详情购买栏 160px 左右），
+    // 此前 bottom 写死 76px，在盒子详情页正好压住购买按钮 —— 用户想点购买，点到的却是浮条、被带去首页。
+    // 只认「固定 / 吸底定位、贴着屏幕底边、宽度过半、高度 40–320px」的元素；全屏遮罩类不算
+    placeBar() {
+      let h = 0
+      const vh = window.innerHeight, vw = window.innerWidth
+      document.querySelectorAll('#app *').forEach((el) => {
+        const cs = getComputedStyle(el)
+        if (cs.position !== 'fixed' && cs.position !== 'sticky') return
+        const r = el.getBoundingClientRect()
+        if (r.width < vw * 0.5 || r.height < 40 || r.height > 320 || r.bottom < vh - 4) return
+        h = Math.max(h, r.height)
+      })
+      this.barInset = h ? h + 12 : 12
+    },
+    // 浮条在屏期间持续校准位置：浮条显不显示取决于 onboarding_state，而页面底部的购买栏要等页面自己的接口
+    // 回来才渲染 —— 浮条刚出现那一刻底部栏往往还不在页面里，量到 0。浮条最多在屏 10 秒，每 400ms 量一次开销可以忽略
+    startPlacing() {
+      this.placeBar()
+      clearInterval(this.timers.place)
+      this.timers.place = setInterval(() => this.placeBar(), 400)
+    },
+    // 前一条浮条被顶掉、后一条紧接着顶上时两个 watch 会连续触发：确认屏上确实没有浮条了再停
+    stopPlacingIfIdle() {
+      if (!this.guideTurn && !this.urgeTurn && !this.boostTurn) clearInterval(this.timers.place)
+    },
+    // 关闭 / 点击条身 / 10 秒自动收起共用：boost 一经收起即落盘，刷新后不再出现
+    dismiss(k) {
+      clearTimeout(this.timers[k])
+      clearInterval(this.timers.place)
+      this.dismissed[k] = true
+      if (k === 'boost') localStorage.setItem('ob_dismissed_boost', '1')
+    },
     confetti() {
-      // 中奖特效（vendor/confetti-js 静态引用；音效开关存 localStorage）
+      // 中奖特效：public/static/vendor/confetti-js.js 实为 canvas-confetti（加载后挂 window.confetti）。
+      // 画布必须先挂进文档，脚本到位后再按 id 取它渲染
       try {
+        const canvas = document.createElement('canvas')
+        canvas.id = 'ob-confetti-canvas'
+        canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9993'
+        document.body.appendChild(canvas)
         const s = document.createElement('script')
         s.src = '/static/vendor/confetti-js.js'
         s.onload = () => {
           try {
-            if (window.ConfettiGenerator) {
-              const gen = new window.ConfettiGenerator({ target: 'ob-confetti-canvas', max: 80 })
-              gen.render()
-              setTimeout(() => gen.clear(), 3500)
-              const canvas = document.createElement('canvas')
-              canvas.id = 'ob-confetti-canvas'
-              canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9993'
-              document.body.appendChild(canvas)
+            const fire = window.confetti && window.confetti.create && window.confetti.create(document.getElementById('ob-confetti-canvas'), { resize: true })
+            if (fire) {
+              fire({ particleCount: 80 })
+              setTimeout(() => fire.reset(), 3500)
             }
           } catch (e) { /* ignore */ }
         }
+        s.onerror = () => canvas.remove() // 脚本加载失败：静默，撤掉刚挂的画布
         document.head.appendChild(s)
       } catch (e) { /* ignore */ }
     },
@@ -94,15 +162,20 @@ export default {
 <style scoped>
 .ob-splash { position: fixed; inset: 0; background: radial-gradient(circle at 50% 40%, rgba(253,224,71,.25), rgba(0,0,0,.75)); display: flex; align-items: center; justify-content: center; z-index: 9994; }
 .ob-card { background: linear-gradient(160deg,#fff8dc,#fff); border-radius: 18px; padding: 30px 26px; max-width: 340px; width: 88%; text-align: center; box-shadow: 0 20px 60px rgba(253,224,71,.35); }
+/* 暗色主题卡片随主题变深，卡内随主题取值的文字令牌才压得住 */
+[data-theme='dark'] .ob-card { background: var(--bg-card-solid); }
 .ob-rays { font-size: 52px; animation: obSpin 2.4s linear infinite; }
 @keyframes obSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
-.ob-card h2 { color: #b45309; font-size: 24px; margin: 8px 0 4px; }
-.ob-card p { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
-.ob-btn { width: 100%; background: linear-gradient(90deg,#f59e0b,#fbbf24); color: #4a2c00; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
-.ob-skip { background: none; border: none; color: #999; margin-top: 10px; font-size: 13px; cursor: pointer; }
-.ob-guide { position: fixed; left: 12px; right: 12px; bottom: 76px; background: #7c3aed; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; }
-.ob-urge { position: fixed; left: 12px; right: 12px; bottom: 76px; background: #fff3c4; color: #7a5b00; border-radius: 12px; padding: 12px 14px; font-size: 13px; z-index: 9975; display: flex; align-items: center; gap: 8px; font-weight: 600; }
-.ob-charge { margin-left: auto; background: #ee0a24; color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
-.ob-boost { position: fixed; left: 12px; right: 12px; bottom: 76px; background: #16a34a; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; }
-.ob-mini { margin-left: auto; background: none; border: none; color: inherit; opacity: .7; cursor: pointer; }
+.ob-card h2 { color: var(--brand-primary-text); font-size: 24px; margin: 8px 0 4px; }
+.ob-card p { color: var(--text-secondary); font-size: 13px; margin-bottom: 16px; }
+.ob-btn { width: 100%; background: linear-gradient(90deg,#f59e0b,#fbbf24); color: var(--c-on-light); border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.ob-skip { background: none; border: none; color: var(--text-secondary); margin-top: 10px; font-size: 13px; cursor: pointer; }
+/* 三条浮条的 bottom 只是兜底值：实际位置由 placeBar 按当前页面底部固定栏的高度实测后内联给出 */
+.ob-guide { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #7c3aed; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.ob-urge { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #fff3c4; color: var(--c-on-light); border-radius: 12px; padding: 12px 14px; font-size: 13px; z-index: 9975; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.ob-charge { margin-left: auto; background: var(--c-solid-danger); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+.ob-boost { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--c-solid-success); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+/* 关闭按钮：padding 把触控区撑到 ≥32×32，负 margin 抵消，不撑高浮条 */
+.ob-mini { margin: -8px 0 -8px auto; padding: 8px; min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; background: none; border: none; color: inherit; cursor: pointer; }
+.ob-mini:last-child { margin-right: -8px; }
 </style>

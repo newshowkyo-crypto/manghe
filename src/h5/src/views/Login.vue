@@ -35,9 +35,6 @@
             </van-button>
           </div>
         </van-tab>
-        <van-tab :title="$t('login.tab_wechat')">
-          <div class="wechat-soon">Pronto disponible</div>
-        </van-tab>
       </van-tabs>
     </div>
   </div>
@@ -49,13 +46,31 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { showToast } from 'vant'
 import { useUserStore } from '../stores/user'
-import api from '../utils/api'
+import api, { userFacingMsg } from '../utils/api'
 import { refreshCurrency } from '../utils/currency-store'
 
 const { t } = useI18n()
 
 const router = useRouter()
 const userStore = useUserStore()
+
+// 短信登录 / 发码接口的失败是 HTTP 200 +「ERR_XXX」技术码（不经过拦截器）：按码换成界面语言，未收录的走通用提示。
+// 此前直接弹 r.msg，输错验证码时屏幕上出现的是「ERR_CODE_WRONG」
+const LOGIN_ERR = {
+  ERR_CODE_WRONG: 'login.code_wrong',
+  ERR_CODE_INVALID: 'login.code_wrong',
+  ERR_CODE_EXPIRED: 'login.code_expired',
+  ERR_CODE_LOCKED: 'login.code_locked',
+  ERR_BAD_MOBILE: 'login.invalid_phone',
+  ERR_NOT_REGISTERED: 'login.not_registered',
+  ERR_ADULT_REQUIRED: 'login.adult_confirm',
+  ERR_SMS_COOLDOWN: 'login.sms_cooldown',
+  ERR_SMS_DAILY_LIMIT: 'login.sms_daily_limit',
+}
+const smsErrMsg = (msg) => {
+  const key = LOGIN_ERR[String(msg || '').split(':')[0]]
+  return key ? t(key) : userFacingMsg(msg, 'common.operation_fail')
+}
 
 const tab = ref(0)
 const mobile = ref('')
@@ -78,7 +93,7 @@ async function sendCode() {
       cooldown.value = 60
       const timer = setInterval(() => { cooldown.value--; if (cooldown.value <= 0) clearInterval(timer) }, 1000)
     } else {
-      showToast(r.msg)
+      showToast(smsErrMsg(r.msg))
     }
   } catch (e) { /* interceptor */ }
 }
@@ -95,7 +110,7 @@ async function handleSmsLogin() {
       showToast(t('login.login_success'))
       router.push('/')
     } else {
-      showToast(r.msg)
+      showToast(smsErrMsg(r.msg))
     }
   } catch (e) { /* interceptor */ }
   smsLoading.value = false
@@ -111,7 +126,8 @@ const handleLogin = async () => {
     showToast(t('login.login_success'))
     router.push('/')
   } catch (e) {
-    // toast handled by interceptor
+    // HTTP 层错误拦截器已提示过；这里只处理 HTTP 200 + 业务码的失败（store 抛出的错误带数字业务码，文案可能是中文）
+    if (typeof e.code === 'number') showToast(userFacingMsg(e.message, 'login.login_failed'))
   }
 }
 
@@ -125,14 +141,13 @@ const handleRegister = async () => {
     showToast(t('login.register_success'))
     router.push('/')
   } catch (e) {
-    // toast handled by interceptor
+    if (typeof e.code === 'number') showToast(userFacingMsg(e.message, 'login.register_failed'))
   }
 }
 </script>
 
 <style scoped>
-.login { min-height: 100vh; background: #f7f8fa; }
+.login { min-height: 100vh; background: var(--bg-subtle); }
 .login-form { padding: 20px; }
 .btn-group { margin-top: 20px; }
-.wechat-soon { text-align: center; color: #999; padding: 40px 0; font-size: 14px; }
 </style>

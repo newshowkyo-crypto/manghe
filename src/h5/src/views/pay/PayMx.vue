@@ -144,7 +144,8 @@ export default {
       const map = { spei: 'SPEI', oxxo: 'OXXO efectivo', card: 'Tarjeta', usdt: 'USDT TRC20', pse: 'PSE', nequi: 'Nequi', webpay: 'Webpay', servipag: 'Servipag', yape: 'Yape', plin: 'PLIN' }
       return map[c] || c
     },
-    limitText(c) { return c.max_mx ? `≤ ${this.fmt(c.max_mx)}` : '—' },
+    // 无上限时返回空串（不输出占位符）
+    limitText(c) { return c.max_mx ? `≤ ${this.fmt(c.max_mx)}` : '' },
     switchChannel(ch) {
       this.channel = ch
       this.regenAmounts()
@@ -182,26 +183,28 @@ export default {
 </script>
 
 <style scoped>
-.pay-mx { min-height: 100vh; background: #f7f8fa; }
-.section { background: #fff; border-radius: 10px; margin: 12px; padding: 14px; }
-.section-title { font-weight: 600; margin-bottom: 10px; }
+.pay-mx { min-height: 100vh; background: var(--bg-subtle); }
+/* 页面底 / 卡片底随主题（亮色取值与原先写死的近白灰 / 纯白肉眼不可辨）：卡内文字改用随主题取值的文字令牌后，暗色主题下才压得住 */
+.section { background: var(--bg-card-solid); border-radius: 10px; margin: 12px; padding: 14px; }
+.section-title { font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .chip { border: 1px solid #e5e6eb; border-radius: 8px; padding: 8px 12px; display: flex; flex-direction: column; min-width: 108px; }
-.chip.active { border-color: #ee0a24; background: #fff1f1; }
-.chip-name { font-weight: 600; font-size: 14px; }
-.chip-limit { font-size: 12px; color: #999; }
+.chip.active { border-color: var(--danger); background: var(--danger-light); }
+/* 通道名、未选中金额、凭证标题 / 值 / 条码原先靠继承 body 的文字色，小节标题靠全局同名类：一律显式写成令牌，暗色主题下不依赖继承 */
+.chip-name { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+.chip-limit { font-size: 12px; color: var(--text-secondary); }
 .amounts { display: flex; flex-wrap: wrap; gap: 8px; }
-.amount { border: 1px solid #e5e6eb; border-radius: 8px; padding: 10px 14px; font-weight: 600; }
-.amount.active { border-color: #ee0a24; background: #fff1f1; color: #ee0a24; }
-.usd-hint { color: #1989fa; font-size: 12px; margin: 10px 0; }
-.foreign-note { color: #ff976a; font-size: 12px; margin: 8px 0; }
+.amount { border: 1px solid #e5e6eb; border-radius: 8px; padding: 10px 14px; font-weight: 600; color: var(--text-primary); }
+.amount.active { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+.usd-hint { color: var(--info); font-size: 12px; margin: 10px 0; }
+.foreign-note { color: var(--brand-primary-text); font-size: 12px; margin: 8px 0; }
 .btn { margin-top: 14px; }
-.voucher h3 { margin: 0 0 10px; }
+.voucher h3 { margin: 0 0 10px; color: var(--text-primary); }
 .vrow { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; gap: 12px; }
-.vrow span { color: #999; }
-.vrow b { word-break: break-all; text-align: right; }
+.vrow span { color: var(--text-secondary); }
+.vrow b { word-break: break-all; text-align: right; color: var(--text-primary); }
 .addr { font-size: 12px; }
-.barcode { font-family: monospace; letter-spacing: 3px; font-size: 18px; text-align: center; padding: 12px; background: #f2f3f5; border-radius: 8px; margin-bottom: 10px; }
-.note { color: #999; font-size: 13px; }
-.status-line { text-align: center; color: #666; margin-top: 8px; }
+.barcode { font-family: monospace; letter-spacing: 3px; font-size: 18px; text-align: center; padding: 12px; background: var(--bg-muted); border-radius: 8px; margin-bottom: 10px; color: var(--text-primary); }
+.note { color: var(--text-secondary); font-size: 13px; }
+.status-line { text-align: center; color: var(--text-secondary); margin-top: 8px; }
 </style>

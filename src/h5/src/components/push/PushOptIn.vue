@@ -45,5 +45,5 @@ export default {
 <style scoped>
 .po-body { padding: 14px 18px 18px; }
 .po-note { font-size: 13px; color: #666; margin-bottom: 12px; text-align: center; }
-.po-skip { background: none; border: none; color: #999; margin-top: 10px; font-size: 13px; cursor: pointer; }
+.po-skip { background: none; border: none; color: var(--text-secondary); margin-top: 10px; font-size: 13px; cursor: pointer; }
 </style>

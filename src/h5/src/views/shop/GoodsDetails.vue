@@ -167,7 +167,7 @@ onMounted(loadData)
 .price {
   font-size: 28px;
   font-weight: var(--fw-bold);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
 }
 .original-price {
   font-size: var(--fs-sm);

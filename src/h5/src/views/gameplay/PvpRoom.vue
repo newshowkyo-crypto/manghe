@@ -62,8 +62,8 @@ export default {
 
 <style scoped>
 .content { padding: 14px; }
-.pot { text-align: center; font-size: 22px; font-weight: 900; color: #ee0a24; margin-bottom: 14px; }
-.pvp-card { background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.pot { text-align: center; font-size: 22px; font-weight: 900; color: var(--danger); margin-bottom: 14px; }
+.pvp-card { background: var(--bg-card-solid); border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; }
 .winner { background: #fff7e6; color: #b45309; border-radius: 10px; padding: 12px; text-align: center; font-weight: 800; margin: 10px 0; }
 .mt { margin-top: 10px; }
 </style>

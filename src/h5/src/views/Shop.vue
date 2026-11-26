@@ -108,10 +108,10 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.shop { min-height: 100vh; padding-bottom: 50px; }
+.shop { min-height: 100vh; padding-bottom: 50px; background: var(--bg-page); }
 .goods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
-.goods-card { background: #fff; border-radius: 10px; overflow: hidden; padding: 8px; }
+.goods-card { background: var(--bg-card-solid); border-radius: 10px; overflow: hidden; padding: 8px; }
 .goods-img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; }
-.goods-name { font-size: 14px; margin: 6px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.goods-price { color: #ee0a24; font-weight: bold; }
+.goods-name { font-size: 14px; color: var(--text-primary); margin: 6px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goods-price { color: var(--danger); font-weight: bold; }
 </style>

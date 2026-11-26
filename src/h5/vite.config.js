@@ -21,9 +21,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/*.svg', 'icons/*.png', 'offline.html'],
       manifest: {
-        name: 'V6MAX',
-        short_name: 'V6MAX',
-        description: 'V6MAX - 盲盒娱乐应用',
+        // 对外名称沿用 index.html 既有的 apple-mobile-web-app-title（二开定名）；上游 "V6MAX" 仅是基座代号
+        name: 'Caja Misteriosa MX',
+        short_name: 'Caja MX',
+        description: 'Caja misteriosa con premios reales · probabilidades transparentes · retiro vía SPEI',
+        lang: 'es-MX',
         theme_color: '#FFA933',
         background_color: '#EAEEFF',
         display: 'standalone',

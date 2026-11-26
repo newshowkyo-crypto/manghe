@@ -5,7 +5,7 @@
     <!-- 福袋说明 -->
     <div class="intro-banner">
       <div class="intro-icon">
-        <van-icon name="bag-o" size="24" color="#fff" />
+        <van-icon name="bag-o" size="24" color="var(--c-on-light)" />
       </div>
       <div class="intro-text">
         <div class="intro-title">{{ $t('luckyBagIndex.intro_title') }}</div>
@@ -122,11 +122,11 @@ onMounted(loadData)
 .intro-title {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
-  color: #fff;
+  color: var(--c-on-light);
 }
 .intro-desc {
   font-size: var(--fs-sm);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--c-on-light);
   margin-top: 2px;
 }
 
@@ -179,7 +179,7 @@ onMounted(loadData)
   align-items: center;
   gap: 3px;
   padding: 2px 8px;
-  background: var(--danger);
+  background: var(--c-solid-danger);
   color: #fff;
   font-size: var(--fs-xs);
   border-radius: var(--radius-full);
@@ -208,7 +208,7 @@ onMounted(loadData)
   align-items: center;
 }
 .box-price {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
 }

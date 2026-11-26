@@ -45,11 +45,11 @@
         <div class="section-title">{{ $t('welfarePoolDetail.condition_title') }}</div>
         <div class="section-content">
           <div class="condition-item" v-if="pool.condition">
-            <van-icon name="flag-o" size="14" color="#FFA933" />
+            <van-icon name="flag-o" size="14" color="var(--brand-primary-text)" />
             <span>{{ pool.condition }}</span>
           </div>
           <div class="condition-item">
-            <van-icon name="clock-o" size="14" color="#FFA933" />
+            <van-icon name="clock-o" size="14" color="var(--brand-primary-text)" />
             <span>{{ $t('welfarePoolDetail.open_time_label', { time: pool.open_time ? formatTime(pool.open_time) : $t('welfarePoolDetail.open_time_pending') }) }}</span>
           </div>
         </div>
@@ -350,7 +350,7 @@ onMounted(loadData)
 }
 .record-prize {
   font-size: var(--fs-sm);
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-weight: var(--fw-medium);
 }
 
@@ -375,7 +375,7 @@ onMounted(loadData)
   flex-shrink: 0;
 }
 .quota-info strong {
-  color: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: var(--fs-lg);
 }
 .action-bar .van-button { flex: 1; }
