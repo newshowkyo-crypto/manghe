@@ -3,7 +3,11 @@
     <template #title><b>📦 {{ $t('wh.ship_title') }}</b></template>
     <div class="sh-body">
       <div class="sh-label">{{ $t('wh.address') }}</div>
-      <van-radio-group v-model="addressId">
+      <div v-if="!addresses.length" class="no-address">
+        <span>{{ $t('wh.no_address') }}</span>
+        <van-button size="small" plain type="primary" @click="addAddress">{{ $t('addressPage.add') }}</van-button>
+      </div>
+      <van-radio-group v-else v-model="addressId">
         <van-cell v-for="a in addresses" :key="a.id" clickable @click="addressId = a.id">
           <template #title>
             <span>{{ a.consignee }} · {{ a.mobile }}</span>
@@ -54,6 +58,7 @@ export default {
       const v = this.prize ? this.prize.value_basis : 0
       this.fee = v >= 50000 ? 0 : 12000
     },
+    addAddress() { this.$router.push('/address/edit') },
     async ship() {
       if (!this.addressId) { showToast(this.$t('wh.no_address')); return }
       this.loading = true
@@ -82,6 +87,7 @@ export default {
 .sh-body { padding: 12px 14px 16px; max-height: 320px; overflow-y: auto; }
 .sh-label { font-size: 13px; font-weight: 600; margin: 8px 0; }
 .addr-detail { font-size: 12px; color: var(--text-secondary); }
+.no-address { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; }
 .sh-fee { font-size: 14px; margin: 10px 0; }
 .track-link { color: var(--info); cursor: pointer; }
 </style>

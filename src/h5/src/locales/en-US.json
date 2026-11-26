@@ -1647,7 +1647,20 @@
     "save_address": "Save address",
     "modify_success": "Updated successfully",
     "add_success": "Added successfully",
-    "operation_failed": "Operation failed"
+    "operation_failed": "Operation failed",
+    "district_label": "Neighborhood",
+    "district_placeholder": "Enter neighborhood",
+    "district_required": "Enter neighborhood",
+    "postcode_label": "Postal code",
+    "postcode_placeholder": "Enter postal code",
+    "postcode_required": "Enter postal code",
+    "postcode_invalid": "Postal code must have 5 digits",
+    "city_label": "City or municipality",
+    "city_placeholder": "Enter city or municipality",
+    "city_required": "Enter city or municipality",
+    "province_label": "State",
+    "province_placeholder": "Select state",
+    "province_required": "Select state"
   },
   "addressIndex": {
     "title": "Shipping Address",

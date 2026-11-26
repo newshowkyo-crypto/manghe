@@ -19,6 +19,7 @@ const routes = [
   { path: '/invite', name: 'invite', component: () => import('../views/Invite.vue') },
   { path: '/order', name: 'myOrders', component: () => import('../views/MyOrders.vue') },
   { path: '/address', name: 'address', component: () => import('../views/Address.vue') },
+  { path: '/address/edit/:id?', name: 'addressEdit', component: () => import('../views/features/AddressEdit.vue') },
   { path: '/coupon', name: 'coupon', component: () => import('../views/Coupon.vue') },
   { path: '/vip', name: 'vip', component: () => import('../views/Vip.vue') },
 
@@ -61,8 +62,8 @@ const routes = [
 
   // ==================== 功能页 ====================
   { path: '/features/taskCenter', name: 'taskCenter', component: () => import('../views/features/TaskCenter.vue') },
-  { path: '/features/address', name: 'addressIndex', component: () => import('../views/features/AddressIndex.vue') },
-  { path: '/features/address/edit/:id?', name: 'addressEdit', component: () => import('../views/features/AddressEdit.vue') },
+  { path: '/features/address', name: 'addressIndex', redirect: '/address' },
+  { path: '/features/address/edit/:id?', name: 'addressEditLegacy', redirect: (to) => to.params.id ? `/address/edit/${to.params.id}` : '/address/edit' },
   { path: '/features/exchange', name: 'exchangeCenter', component: () => import('../views/features/ExchangeCenter.vue') },
   { path: '/features/balance', name: 'balanceIndex', component: () => import('../views/features/BalanceIndex.vue') },
   { path: '/features/recharge', name: 'rechargeIndex', component: () => import('../views/features/RechargeIndex.vue') },
@@ -129,7 +130,7 @@ const routes = [
   { path: '/pages/home/yfs/index', redirect: '/gameplay/yfs' },
   { path: '/pages/login', redirect: '/login' },
   { path: '/pages/my/address/form', redirect: legacyAddress },
-  { path: '/pages/my/address/index', redirect: '/features/address' },
+  { path: '/pages/my/address/index', redirect: '/address' },
   { path: '/pages/my/balance/index', redirect: '/features/balance' },
   { path: '/pages/my/certification/index', redirect: '/features/realNameAuth' },
   { path: '/pages/my/coupon/index', redirect: '/coupon' },
@@ -194,7 +195,7 @@ router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
   const needAuth = [
     'balance', 'myOrders', 'address', 'coupon', 'invite',
-    'taskCenter', 'addressIndex', 'addressEdit', 'exchangeCenter', 'balanceIndex',
+    'taskCenter', 'addressEdit', 'exchangeCenter', 'balanceIndex',
     'rechargeIndex', 'rechargeDetail', 'realNameAuth',
     'accountSecurity', 'messageIndex', 'onlineService',
     'welfareCreateRoom', 'welfareDetails', 'welfareChooseGift',

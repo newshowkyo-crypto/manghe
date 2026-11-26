@@ -1647,7 +1647,20 @@
     "save_address": "Guardar dirección",
     "modify_success": "Actualizado correctamente",
     "add_success": "Agregado correctamente",
-    "operation_failed": "Operación fallida"
+    "operation_failed": "Operación fallida",
+    "district_label": "Colonia",
+    "district_placeholder": "Ingresa la colonia",
+    "district_required": "Ingresa la colonia",
+    "postcode_label": "Código postal",
+    "postcode_placeholder": "Ingresa el código postal",
+    "postcode_required": "Ingresa el código postal",
+    "postcode_invalid": "El código postal debe tener 5 dígitos",
+    "city_label": "Ciudad o municipio",
+    "city_placeholder": "Ingresa ciudad o municipio",
+    "city_required": "Ingresa ciudad o municipio",
+    "province_label": "Estado",
+    "province_placeholder": "Selecciona el estado",
+    "province_required": "Selecciona el estado"
   },
   "addressIndex": {
     "title": "Dirección de envío",

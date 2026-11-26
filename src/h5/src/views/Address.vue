@@ -36,7 +36,7 @@
             <van-tag v-if="addr.is_default" type="primary" size="small">{{ $t('addressPage.default_tag') }}</van-tag>
           </div>
           <div class="address-detail">
-            {{ addr.province }}{{ addr.city }}{{ addr.district }}{{ addr.address || addr.detail }}
+            {{ addr.province }} · {{ addr.city }} · {{ addr.district }} · {{ addr.detail || addr.address }} · {{ addr.postcode }}
           </div>
         </div>
         <div class="address-actions">
@@ -67,11 +67,11 @@ const error = ref(false)
 const addressList = ref([])
 
 const goAdd = () => {
-  router.push('/features/address/edit')
+  router.push('/address')
 }
 
 const goEdit = (addr) => {
-  router.push(`/features/address/edit/${addr.id}`)
+  router.push(`/address/edit/${addr.id}`)
 }
 
 const handleDelete = async (addr) => {
