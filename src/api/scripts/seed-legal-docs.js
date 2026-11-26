@@ -120,13 +120,67 @@ const DOCS = [
   },
 ];
 
+// ───────── N31：常见问题（七类别 × 十主题，≥15 条；答案里的可配置数字用占位符） ─────────
+const FAQ_TOPICS = ['recharge', 'open', 'fairness_verify', 'recycle', 'cashout_eta', 'kyc', 'shipping', 'digital_code', 'account_exclusion', 'support'];
+const FAQ = [
+  { type: 'faq.recharge.01', category: 'recharge', question: '¿Cómo recargo saldo?', answer: '<p>Entra en «Recarga», elige el monto y el método de pago. El saldo acreditado es <strong>saldo de compra (no retirable)</strong>: sirve para abrir cajas misteriosas y cubrir servicios asociados. Los bonos y recompensas también entran a este saldo.</p>' },
+  { type: 'faq.recharge.02', category: 'recharge', question: '¿Por qué mi saldo no se puede retirar?', answer: '<p>El saldo de compra (recargas, bonos y recompensas) <strong>no es retirable</strong>. Lo único que entra a tu saldo retirable es el reciclaje de premios: el sitio compra tus premios entre {{cfg.recycle_rate_min}} y {{cfg.recycle_rate_max}} de su valor de referencia.</p>' },
+  { type: 'faq.recharge.03', category: 'recharge', question: '¿Hay límite de recarga?', answer: '<p>Sí, por seguridad hay límites por operación. El monto exacto se muestra en la página de recarga antes de confirmar.</p>' },
+  { type: 'faq.open.01', category: 'open', question: '¿Qué es una caja misteriosa?', answer: '<p>Es un producto sorpresa: pagas el precio de la caja y recibes uno de los premios publicados en ella, según las probabilidades exactas que están visibles en la página de cada caja. Cada caja contiene <strong>premios reales</strong>.</p>' },
+  { type: 'faq.open.02', category: 'open', question: '¿Puedo elegir qué premio me toca?', answer: '<p>No. El resultado de cada apertura es aleatorio y está determinado por un mecanismo verificable; así se garantiza que nadie, ni siquiera el sitio, pueda alterar el premio después de la tirada.</p>' },
+  { type: 'faq.fairness_verify.01', category: 'open', question: '¿Cómo verifico que las probabilidades son reales?', answer: '<p>Cada caja publica la probabilidad exacta de cada premio, y el <strong>hash del server seed</strong> se publica antes de las tiradas. Después puedes recomputar cualquier apertura en la página de verificación (/fair/verify) combinando el server seed, tu client seed y el número de tirada. Ver la sección «Probabilidades transparentes» para el detalle.</p>' },
+  { type: 'faq.fairness_verify.02', category: 'open', question: '¿Se garantiza que me toque un premio específico?', answer: '<p>No. La compra de una caja misteriosa es la compra de un producto sorpresa: no se garantiza la obtención de un premio específico ni un valor concreto. Las cajas con garantía acumulativa otorgan un premio de alto valor al alcanzarse las tiradas publicadas.</p>' },
+  { type: 'faq.recycle.01', category: 'recycle', question: '¿Qué es reciclar un premio?', answer: '<p>Es venderle el premio al sitio: recibes entre <strong>{{cfg.recycle_rate_min}}</strong> y <strong>{{cfg.recycle_rate_max}}</strong> del valor de referencia del premio, directamente en tu <strong>saldo retirable</strong>. La tasa exacta de cada premio se muestra antes de confirmar.</p>' },
+  { type: 'faq.recycle.02', category: 'recycle', question: '¿Puedo reciclar cualquier premio?', answer: '<p>Los premios en estado «pendiente» pueden reciclarse. Los premios ya enviados o canjeados no. Si un premio está en proceso de envío, primero se completa o cancela ese proceso.</p>' },
+  { type: 'faq.cashout_eta.01', category: 'cashout', question: '¿Cómo retiro mi saldo?', answer: '<p>En «Retirar», ingresa el monto y tu <strong>CLABE</strong> (debe ser propia). Se aplica una comisión de <strong>{{cfg.cashout_fee}}</strong> por retiro y el monto mínimo es <strong>{{cfg.cashout_min}}</strong>. El tiempo de acreditación es el que muestra la página de retiro al momento de la solicitud.</p>' },
+  { type: 'faq.cashout_eta.02', category: 'cashout', question: '¿Cuánto tarda en llegar mi retiro?', answer: '<p>El tiempo de acreditación es el que muestra la página de retiro al confirmar la solicitud. Los retiros se procesan por SPEI a una CLABE propia.</p>' },
+  { type: 'faq.kyc.01', category: 'cashout', question: '¿Cuándo se pide verificación de identidad?', answer: '<p>Para retiros iguales o superiores a <strong>{{cfg.kyc_threshold}}</strong> se requiere verificación de identidad: subes una identificación oficial (INE, pasaporte o residencia) y nuestro equipo la revisa. También puede solicitarse en operaciones grandes por cumplimiento legal.</p>' },
+  { type: 'faq.kyc.02', category: 'cashout', question: '¿Quién puede ver mi identificación?', answer: '<p>Solo personal autorizado del equipo de cumplimiento. La imagen no tiene una dirección pública; se consulta desde el panel interno con registro de auditoría.</p>' },
+  { type: 'faq.shipping.01', category: 'shipping', question: '¿Cuánto tarda el envío de un premio físico?', answer: '<p>El plazo de entrega es de <strong>{{cfg.shipping_eta_days}} hábiles</strong> desde la creación de la guía. Puedes seguir el envío desde tu bodega con el número de rastreo.</p>' },
+  { type: 'faq.shipping.02', category: 'shipping', question: '¿Cuánto cuesta el envío?', answer: '<p>La tarifa es de <strong>{{cfg.shipping_fee}}</strong> y se descuenta del saldo de compra; es <strong>gratis</strong> cuando el valor del premio alcanza <strong>{{cfg.shipping_free_threshold}}</strong>. Se envía solo a direcciones dentro de México (código postal de 5 dígitos y teléfono de 10 dígitos).</p>' },
+  { type: 'faq.digital_code.01', category: 'shipping', question: '¿Cómo recibo un premio digital?', answer: '<p>Los premios digitales se entregan como <strong>código de canje</strong> en tu bodega, disponible de inmediato tras la apertura. Ábrelo y cópialo para usarlo en la tienda del proveedor.</p>' },
+  { type: 'faq.digital_code.02', category: 'shipping', question: 'Mi código no funciona, ¿qué hago?', answer: '<p>Verifica que lo copiaste completo y sin espacios. Si el problema continúa, contacta al soporte con el número de tu apertura; revisaremos el estado del código y te daremos uno nuevo si corresponde.</p>' },
+  { type: 'faq.account_exclusion.01', category: 'account', question: '¿Cómo funciona la autoexclusión?', answer: '<p>Es una herramienta de juego responsable: en «Mi cuenta → Cuenta y seguridad → Autoexclusión» eliges <strong>30 días, 90 días o permanente</strong>. Durante la exclusión no puedes iniciar sesión, recargar, abrir cajas ni solicitar retiros, y no puedes desactivarla antes de tiempo. Las exclusiones con plazo vencen automáticamente; la permanente solo se revisa por el soporte.</p>' },
+  { type: 'faq.account_exclusion.02', category: 'account', question: '¿Puedo cambiar mi número de celular?', answer: '<p>Por seguridad, el número de celular está vinculado a la cuenta al registrarse y no puede cambiarse desde la aplicación. Si perdiste el acceso, contacta al soporte.</p>' },
+  { type: 'faq.support.01', category: 'support', question: '¿Cómo contacto al soporte?', answer: '<p>Usa el canal de atención dentro del sitio (botón de soporte) o escribe a <strong>[correo de contacto]</strong>. Respondemos consultas de retiros y envíos dentro de 24 horas.</p>' },
+];
+
+// ───────── N31：活动规则（每个非 popup 活动一条；参数用 {{campaign.<字段>}}） ─────────
+const CAMPAIGN_RULES = [
+  { campaign: 'freebox', title: 'Caja gratis al registrarte', content: '<p><strong>Requisito:</strong> crear cuenta nueva. <strong>Premio:</strong> una apertura gratuita en la caja indicada (valor {{campaign.value_cents}}). <strong>Límite:</strong> una vez por dispositivo, no acumulable con otras cajas gratis de registro.</p>' },
+  { campaign: 'first_deposit_bonus', title: '100% en tu primera recarga', content: '<p><strong>Requisito:</strong> primera recarga de al menos {{campaign.min_deposit_cents}}. <strong>Premio:</strong> bono del {{campaign.bonus_rate_bps}} sobre la recarga, hasta {{campaign.max_bonus_cents}}. <strong>Límite:</strong> una vez por cuenta; el bono entra al saldo de compra (no retirable).</p>' },
+  { campaign: 'first_open_cash', title: 'Saldo en tu primera apertura', content: '<p><strong>Requisito:</strong> tu primera apertura de caja. <strong>Premio:</strong> {{campaign.cash_cents}} directos a tu saldo de compra. <strong>Límite:</strong> una vez por cuenta.</p>' },
+  { campaign: 'deposit_double_24h', title: '+50% extra en 24h', content: '<p><strong>Ventana:</strong> {{campaign.window_hours}} horas desde el registro. <strong>Premio:</strong> extra del {{campaign.extra_rate_bps}} sobre tu recarga, hasta {{campaign.max_extra_cents}}. <strong>Límite:</strong> una vez; entra al saldo de compra.</p>' },
+  { campaign: 'deposit_tiers', title: 'Escalones de recarga', content: '<p><strong>Mecánica:</strong> por cada recarga diaria se acredita un porcentaje según el escalón alcanzado (los escalones y porcentajes se muestran en la página de recarga). <strong>Límite:</strong> frecuencia diaria por cuenta; los porcentajes están publicados en la página del evento.</p>' },
+  { campaign: 'combo_multiplier', title: 'Rachas de apertura', content: '<p><strong>Mecánica:</strong> abrir varias cajas seguidas en la misma sesión sube el porcentaje de bono (los cortes y el porcentaje se muestran en pantalla, {{campaign.boost_bps}} en el primer corte). <strong>Límite:</strong> aplica solo a aperturas consecutivas en la misma sesión; el bono entra al saldo de compra.</p>' },
+  { campaign: 'recycle_reopen', title: 'Recicla y abre +5%', content: '<p><strong>Requisito:</strong> reciclar un premio y abrir de nuevo dentro de {{campaign.window_minutes}} minutos. <strong>Premio:</strong> bono del {{campaign.bonus_rate_bps}} sobre el valor reciclado. <strong>Límite:</strong> el bono entra al saldo de compra y no es retirable.</p>' },
+  { campaign: 'daily_free_box', title: 'Caja gratis diaria', content: '<p><strong>Requisito:</strong> permanecer en el sitio {{campaign.require_dwell_seconds}} segundos. <strong>Premio:</strong> una apertura gratuita de valor {{campaign.value_cents}}. <strong>Límite:</strong> una vez al día por cuenta.</p>' },
+  { campaign: 'kol_room', title: 'Caja exclusiva KOL', content: '<p><strong>Requisito:</strong> entrar con el código de tu creador favorito. <strong>Mecánica:</strong> probabilidad de los premios de alto valor mejorada (+{{campaign.boost_bps}}) mientras dure la sala. <strong>Límite:</strong> solo saldas habilitadas por el creador.</p>' },
+  { campaign: 'signin_ladder', title: 'Escalera de 7 días', content: '<p><strong>Mecánica:</strong> registra tu asistencia cada día; los premios crecen por día acumulado. <strong>Premio día 7:</strong> {{campaign.day7_cash_cents}} a tu saldo de compra. <strong>Límite:</strong> {{campaign.days}} días por ciclo; un día perdido reinicia la escalera.</p>' },
+  { campaign: 'double_hours', title: 'Horas dobles', content: '<p><strong>Ventanas:</strong> los horarios publicados en la página del evento (por ejemplo 12:00–14:00). <strong>Premio:</strong> bono del {{campaign.double_rate_bps}} sobre el valor de la apertura, hasta {{campaign.max_cents}} por apertura. <strong>Límite:</strong> solo dentro de la ventana; el bono entra al saldo de compra.</p>' },
+  { campaign: 'box_rain', title: 'Lluvia de cajas', content: '<p><strong>Cuándo:</strong> en los minutos publicados (:00 y :30 de cada hora). <strong>Premio:</strong> {{campaign.per_round}} cajas por ronda de valor {{campaign.value_cents}} para quienes cumplen la condición en pantalla. <strong>Límite:</strong> una por usuario y ronda.</p>' },
+  { campaign: 'rolling_gold', title: 'Oro rodante x1.5', content: '<p><strong>Ventana:</strong> {{campaign.window_minutes}} minutos tras activarse. <strong>Premio:</strong> bono del {{campaign.boost_bps}} sobre las aperturas de la ventana, hasta {{campaign.max_bonus_cents}}. <strong>Límite:</strong> una activación por usuario y periodo; entra al saldo de compra.</p>' },
+  { campaign: 'comeback_bomb', title: 'Caja de regreso', content: '<p><strong>Requisito:</strong> estar {{campaign.inactive_days}} días sin actividad. <strong>Premio:</strong> {{campaign.cash_cents}} a tu saldo de compra. <strong>Límite:</strong> una vez cada {{campaign.once_per_days}} días.</p>' },
+  { campaign: 'first_cashout_boost', title: 'Primer retiro sin comisión + bono', content: '<p><strong>Requisito:</strong> solicitar tu primer retiro. <strong>Premio:</strong> comisión de retiro exenta y bono de {{campaign.bonus_cents}} a tu saldo de compra. <strong>Límite:</strong> una vez por cuenta; se acredita al aprobarse el retiro.</p>' },
+  { campaign: 'pwa_install', title: 'Instala la app y recibe una caja', content: '<p><strong>Requisito:</strong> instalar la aplicación desde el botón del sitio. <strong>Premio:</strong> una apertura gratuita de valor {{campaign.reward_cents}}. <strong>Límite:</strong> una vez por dispositivo.</p>' },
+];
+
 /** 写库：按 type INSERT … ON CONFLICT DO NOTHING。返回 { inserted, skipped } */
 function run(db) {
-  const ins = db.prepare(`INSERT INTO agreement (type, title, content, sort, status) VALUES (?, ?, ?, ?, 1) ON CONFLICT(type) DO NOTHING`);
+  const ins = db.prepare(`INSERT INTO agreement (type, title, content, sort, status, keyword) VALUES (?, ?, ?, ?, 1, ?) ON CONFLICT(type) DO NOTHING`);
   let inserted = 0, skipped = 0;
   const tx = db.transaction(() => {
     for (const d of DOCS) {
-      const r = ins.run(d.type, d.title, d.content, d.sort);
+      const r = ins.run(d.type, d.title, d.content, d.sort, '');
+      if (r.changes > 0) inserted++; else skipped++;
+    }
+    // N31 两个家族：faq.<类别>.<两位序号>（title=问题、content=答案 HTML、keyword=类别）与 campaign_rule.<活动键>
+    for (const f of FAQ) {
+      const r = ins.run(f.type, f.question, f.answer, 90, f.category);
+      if (r.changes > 0) inserted++; else skipped++;
+    }
+    for (const c of CAMPAIGN_RULES) {
+      const r = ins.run('campaign_rule.' + c.campaign, c.title, c.content, 95, '');
       if (r.changes > 0) inserted++; else skipped++;
     }
   });
@@ -134,7 +188,7 @@ function run(db) {
   return { inserted, skipped };
 }
 
-module.exports = { DOCS, run };
+module.exports = { DOCS, FAQ, FAQ_TOPICS, CAMPAIGN_RULES, run };
 
 if (require.main === module) {
   if (!process.env.MX_DB_PATH) {

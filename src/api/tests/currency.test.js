@@ -19,13 +19,15 @@ test('toMajor 往返一致（整数 minor）', () => {
   assert.throws(() => cur.toMajor('COP', 15000.5), /ERR_AMOUNT/, '非整数 minor 应抛错');
 });
 
-test('formatMinor：0 位币无小数点千分位点分隔；2 位币两位小数', () => {
+test('formatMinor：0 位币无小数点千分位点分隔；2 位币两位小数+逗号千分位（N31：与前端 money.js 逐字节一致）', () => {
   assert.strictEqual(cur.formatMinor('COP', 15000), 'COP$15.000');
   assert.strictEqual(cur.formatMinor('COP', 0), 'COP$0');
   assert.strictEqual(cur.formatMinor('CLP', 1234567), 'CLP$1.234.567');
   assert.strictEqual(cur.formatMinor('MXN', 29900), 'MX$299.00');
+  assert.strictEqual(cur.formatMinor('MXN', 12345678), 'MX$123,456.78'); // N31：大数样例钉住逗号千分位
   assert.strictEqual(cur.formatMinor('PEN', 1050), 'S/10.50');
-  assert.strictEqual(cur.formatMinor('USD', 123456), 'US$1.234.56');
+  assert.strictEqual(cur.formatMinor('PEN', 12345678), 'S/123,456.78'); // N31：大数样例
+  assert.strictEqual(cur.formatMinor('USD', 123456), 'US$1,234.56'); // N31：USD 期望点→逗号千分位
   assert.throws(() => cur.formatMinor('MXN', 10.5), /ERR_AMOUNT/, '非整数 minor 拒绝');
 });
 

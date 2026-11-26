@@ -90,7 +90,7 @@ const categories = computed(() => {
   const cats = [{ key: 'all', name: t('FaqIndex.all') }]
   const map = {}
   for (const item of faqList.value) {
-    const cat = item.category || item.cat || 'other'
+    const cat = item.category || 'other'
     if (!map[cat]) {
       map[cat] = true
       cats.push({ key: cat, name: categoryName(cat) })
@@ -100,26 +100,21 @@ const categories = computed(() => {
 })
 
 const categoryName = (key) => {
-  const map = {
-    account: t('FaqIndex.account'),
-    recharge: t('FaqIndex.recharge'),
-    lottery: t('FaqIndex.lottery'),
-    withdraw: t('FaqIndex.withdraw'),
-    other: t('FaqIndex.other')
-  }
-  return map[key] || key
+  const k = 'FaqIndex.cat_' + key
+  const v = t(k)
+  return v.startsWith('<<') ? key : v
 }
 
 const filteredList = computed(() => {
   let list = faqList.value
   if (activeTab.value !== 'all') {
-    list = list.filter(item => (item.category || item.cat || 'other') === activeTab.value)
+    list = list.filter(item => (item.category || 'other') === activeTab.value)
   }
   if (keyword.value.trim()) {
     const kw = keyword.value.trim().toLowerCase()
     list = list.filter(item => {
-      const q = (item.question || item.title || '').toLowerCase()
-      const a = (item.answer || item.content || '').toLowerCase()
+      const q = (item.question || '').toLowerCase()
+      const a = (item.answer || '').toLowerCase()
       return q.includes(kw) || a.includes(kw)
     })
   }
@@ -143,13 +138,9 @@ const loadData = async () => {
   loading.value = true
   error.value = false
   try {
-    // 原版契约：/api/common/get_news 返回新闻/FAQ 列表
-    const res = await api.get('/common/get_news')
-    const data = res.data || {}
-    faqList.value = Array.isArray(data) ? data : (data.list || data.items || data.faqs || [])
-    if (!Array.isArray(faqList.value)) {
-      faqList.value = []
-    }
+    // N31 契约：group=faq → [{ type, question, answer, category }]
+    const res = await api.get('/common/get_agreement', { params: { group: 'faq' } })
+    faqList.value = Array.isArray(res.data) ? res.data : []
   } catch (e) {
     error.value = true
   } finally {

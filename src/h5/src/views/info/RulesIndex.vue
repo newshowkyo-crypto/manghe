@@ -18,32 +18,18 @@
     </div>
 
     <!-- 空状态 -->
-    <van-empty v-else-if="!categories.length" :description="$t('RulesIndex.empty')" />
+    <van-empty v-else-if="!rules.length" :description="$t('RulesIndex.empty')" />
 
     <!-- 规则列表 -->
     <div v-else class="scroll-container">
       <van-collapse v-model="activeNames" accordion>
         <van-collapse-item
-          v-for="cat in categories"
-          :key="cat.key || cat.id"
-          :title="cat.name || cat.title"
-          :name="cat.key || cat.id"
+          v-for="rule in rules"
+          :key="rule.key"
+          :title="rule.name"
+          :name="rule.key"
         >
-          <div class="rule-content" v-html="sanitizeHtml(cat.content || cat.body || cat.description || $t('RulesIndex.no_content'))"></div>
-          <div
-            class="rule-sub-list"
-            v-if="cat.children?.length"
-          >
-            <div
-              class="rule-sub-item"
-              v-for="sub in cat.children"
-              :key="sub.id || sub.key"
-              @click="goRuleDetail(sub)"
-            >
-              <span class="rule-sub-title">{{ sub.name || sub.title }}</span>
-              <van-icon name="arrow" size="14" color="var(--text-placeholder)" />
-            </div>
-          </div>
+          <div class="rule-content" v-html="sanitizeHtml(rule.content || $t('RulesIndex.no_content'))"></div>
         </van-collapse-item>
       </van-collapse>
     </div>
@@ -59,33 +45,19 @@ import { sanitizeHtml } from '../../utils/sanitize'
 const router = useRouter()
 const loading = ref(true)
 const error = ref(false)
-const categories = ref([])
+const rules = ref([])
 const activeNames = ref('')
-
-const goRuleDetail = (sub) => {
-  if (sub.link) {
-    router.push(sub.link)
-  } else if (sub.id) {
-    router.push(`/info/protocol/${sub.id}`)
-  }
-}
 
 const loadData = async () => {
   loading.value = true
   error.value = false
   try {
-    // 原版契约：/api/common/get_agreement 返回规则列表
-    const res = await api.get('/common/get_agreement')
-    const data = res.data || {}
-    const list = data.list || data.categories || data.items || data || []
-    if (Array.isArray(list)) {
-      categories.value = list
-    } else {
-      categories.value = []
-    }
+    // N31 契约：group=campaign_rules → 每个在售活动一项 { key, name, title, content }；missing 活动无规则行
+    const res = await api.get('/common/get_agreement', { params: { group: 'campaign_rules' } })
+    rules.value = Array.isArray(res.data) ? res.data : []
     // 默认展开第一个
-    if (categories.value.length) {
-      activeNames.value = categories.value[0].key || categories.value[0].id || ''
+    if (rules.value.length) {
+      activeNames.value = rules.value[0].key || ''
     }
   } catch (e) {
     error.value = true

@@ -31,11 +31,17 @@ router.get('/get_advert', (req, res) => {
 });
 
 // ==================== 协议 ====================
-// N29/G-62：合规文档读取（五个单篇标识；name 为 type 的别名，兼容旧调用方）。家族（faq./campaign_rule.）由 N31 接入
+// N29/N31/G-62：合规文档读取（五个单篇标识 + 两个家族；name 为 type 的别名，兼容旧调用方）。
+// 每个响应经 renderText 占位符渲染（G-65：配置改了文档自动跟着变）
 const legalDocs = require('../lib/legal-docs');
 router.get('/get_agreement', (req, res) => {
   const { type, name, group } = req.query;
   const db = getDB();
+  if (group === 'faq') return res.json({ code: 200, msg: 'success', data: legalDocs.listFaq(db) });
+  if (group === 'campaign_rules') {
+    const { items, missing } = legalDocs.listCampaignRules(db);
+    return res.json({ code: 200, msg: 'success', data: items, missing });
+  }
   if (group !== undefined && group !== 'docs') {
     return res.json({ code: 200, msg: 'success', data: [] });
   }
@@ -43,7 +49,7 @@ router.get('/get_agreement', (req, res) => {
   if (key) {
     const doc = legalDocs.getDoc(db, String(key));
     if (!doc) return res.json({ code: 404, msg: 'El documento no existe.', data: null });
-    return res.json({ code: 200, msg: 'success', data: { type: doc.type, title: doc.title, content: doc.content, updated_at: doc.updated_at } });
+    return res.json({ code: 200, msg: 'success', data: { type: doc.type, title: legalDocs.renderText(db, doc.title), content: legalDocs.renderText(db, doc.content), updated_at: doc.updated_at } });
   }
   res.json({ code: 200, msg: 'success', data: legalDocs.listDocs(db) });
 });

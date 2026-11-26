@@ -35,13 +35,17 @@ function toMajor(code, minor) {
   return d.minor === 0 ? n : n / 100;
 }
 
-/** minor → 展示串（0 位币无小数点+千分位；2 位币两位小数+千分位） */
+/** minor → 展示串（N31：与前端 h5 utils/money.js 逐字节一致——0 位币点千分位无小数；2 位币逗号千分位+点小数） */
 function formatMinor(code, minor) {
   const d = def(code);
   const n = Number(minor);
   if (!Number.isInteger(n) || n < 0) { const e = new Error('ERR_AMOUNT: minor debe ser un entero no negativo'); e.code = 'ERR_AMOUNT'; e.businessCode = 422; throw e; }
-  const thou = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return d.minor === 0 ? `${d.symbol}${thou(n)}` : `${d.symbol}${thou(Math.floor(n / 100))}.${String(n % 100).padStart(2, '0')}`;
+  const thouDot = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.');   // COP/CLP
+  const thouComma = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ','); // MXN/PEN/USD
+  if (d.minor === 0) return `${d.symbol}${thouDot(n)}`;
+  const major = Math.floor(n / 100);
+  const dec = String(n % 100).padStart(2, '0');
+  return `${d.symbol}${thouComma(major)}.${dec}`;
 }
 
 /** 国家 → 币种（D-E1 绑定表；开放白名单四国） */

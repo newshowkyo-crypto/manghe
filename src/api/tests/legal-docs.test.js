@@ -32,12 +32,12 @@ test('N29 ① 种子幂等：跑两遍第二遍 0 插入；运营改动不被覆
   const db = getDB();
   ensureAgreement(db);
   const r1 = run(db);
-  assert.strictEqual(r1.inserted, 5, '第一遍插入 5（N29 两篇+N30 三篇）：' + JSON.stringify(r1));
+  assert.strictEqual(r1.inserted, 41, '第一遍插入 41（五篇+N31 20 问答+16 规则）：' + JSON.stringify(r1));
   assert.strictEqual(r1.skipped, 0);
   db.prepare("UPDATE agreement SET title = 'Editado por运营' WHERE type = 'terms'").run();
   const r2 = run(db);
   assert.strictEqual(r2.inserted, 0, '第二遍 0 插入');
-  assert.strictEqual(r2.skipped, 5);
+  assert.strictEqual(r2.skipped, 41);
   assert.strictEqual(db.prepare("SELECT title FROM agreement WHERE type = 'terms'").get().title, 'Editado por运营', '运营改动不被覆盖');
 });
 
@@ -71,12 +71,12 @@ test('N29 ④ 未知 type 与 status=0 → getDoc 返回 null', () => {
 test('N29 ⑤ 遗留行（type=user 中文正文）与家族行（faq.*）不出现在单篇读取', () => {
   const db = getDB();
   db.prepare("INSERT INTO agreement (type, title, content, sort, status) VALUES ('user', '旧协议', '中文正文测试', 99, 1)").run();
-  db.prepare("INSERT INTO agreement (type, title, content, sort, status) VALUES ('faq.recharge.01', '问题', '答案', 99, 1)").run();
+  db.prepare("INSERT INTO agreement (type, title, content, sort, status) VALUES ('faq.legacy.99', '问题', '答案', 99, 1)").run();
   const rows = listDocs(db);
   assert.ok(!rows.some((r) => r.type === 'user'), '遗留行不出现');
   assert.ok(!rows.some((r) => r.type.startsWith('faq.')), '家族行不出现');
   assert.strictEqual(getDoc(db, 'user'), null);
-  assert.strictEqual(getDoc(db, 'faq.recharge.01'), null);
+  assert.strictEqual(getDoc(db, 'faq.legacy.99'), null);
 });
 
 test('N29 ⑥ name=privacy 与 type=privacy 返回相同（路由层契约）', async () => {

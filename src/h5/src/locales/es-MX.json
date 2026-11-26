@@ -2271,6 +2271,13 @@
     "wechat_service": "Atención por chat"
   },
   "FaqIndex": {
+    "cat_recharge": "Recargas",
+    "cat_open": "Aperturas y probabilidades",
+    "cat_recycle": "Reciclaje de premios",
+    "cat_cashout": "Retiros y verificación",
+    "cat_shipping": "Envíos y códigos de canje",
+    "cat_account": "Cuenta y autoexclusión",
+    "cat_support": "Atención al cliente",
     "title": "Preguntas Frecuentes",
     "search_placeholder": "Buscar preguntas",
     "loading_failed": "Error de carga, por favor intenta de nuevo más tarde",

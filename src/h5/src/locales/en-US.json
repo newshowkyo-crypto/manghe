@@ -2271,6 +2271,13 @@
     "wechat_service": "Chat support"
   },
   "FaqIndex": {
+    "cat_recharge": "Recharges",
+    "cat_open": "Opens and odds",
+    "cat_recycle": "Prize recycling",
+    "cat_cashout": "Withdrawals and verification",
+    "cat_shipping": "Shipments and redemption codes",
+    "cat_account": "Account and self-exclusion",
+    "cat_support": "Customer support",
     "title": "FAQ",
     "search_placeholder": "Search questions",
     "loading_failed": "Loading failed, please try again later",
