@@ -41,7 +41,18 @@ function advance(status) {
   return status;
 }
 
-/** 轨迹视图：查询 provider 并映射到 FLOW 形状；provider 不可用/形状不符时回退本地状态（诚实标注） */
+async function queryStatus(carrier, shippingRow) {
+  if (!ready()) return { code: 'ERR_3PL_NOT_READY', status: null }
+  // [EST-NOT-VERIFIED] 沙箱联调须核对状态字段映射
+  try {
+    const resp = await fetch(`${baseUrl()}/tracking?trackingNumber=${encodeURIComponent(shippingRow.label_no)}`, { headers: { Authorization: `APIKey ${process.env.ESTAFETA_KEY}` }, signal: AbortSignal.timeout(8000) })
+    const body = await resp.json().catch(() => null)
+    const value = String(body?.status || body?.state || '').toLowerCase()
+    return { queued: 'queued', picked: 'picked', in_transit: 'in_transit', delivered: 'delivered' }[value] || null
+  } catch { return { code: 'ERR_3PL_NOT_READY', status: null } }
+}
+
+
 async function trackView(shippingRow) {
   const FLOW = ['queued', 'picked', 'in_transit', 'delivered'];
   const idx = FLOW.indexOf(shippingRow.status);
@@ -68,4 +79,4 @@ async function trackView(shippingRow) {
   };
 }
 
-module.exports = { name: 'estafeta', ready, createLabel, advance, trackView };
+module.exports = { name: 'estafeta', ready, createLabel, advance, queryStatus, trackView };

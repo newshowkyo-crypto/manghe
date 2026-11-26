@@ -161,6 +161,7 @@ app.use(mxCallback);  // MX 回调（J14）
 mxCallback.setupJobs(require('./lib/db').getDB()); // MX 过期 + OXXO 挽留 job（J14/L08；此前过期 job 未接线，一并修复）
 app.use(require('./routes/callback-dlocal'));  // dLocal 多国回调（E07；rawBody 前缀已覆盖 /api/callback/）
 app.use(require('./routes/callback-payout'));  // 出金代付通道回执（generic；026 编排）
+app.use(require('./routes/callback-3pl'));  // 3PL 回调与轮询
 app.use(require('./routes/recycle-mx'));  // MX 回购（J16）
 app.use(require('./routes/cashout'));  // MX 出金（J17）
 app.use(require('./routes/shipping-mx'));  // MX 履约（J19）

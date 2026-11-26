@@ -31,7 +31,7 @@ async function createLabel(carrier, payload = {}) {
     carrier: carrier === 'dhl' ? 'DHL' : carrier === 'fedex' ? 'FEDEX' : 'ESTAFETA',
     origin_address: { name: process.env.SHIP_FROM_NAME || 'Blindbox MX', phone: process.env.SHIP_FROM_PHONE || '', street: process.env.SHIP_FROM_STREET || '', city: process.env.SHIP_FROM_CITY || 'CDMX', state: process.env.SHIP_FROM_STATE || 'CDMX', postal_code: process.env.SHIP_FROM_ZIP || '01000', country: 'MX' },
     destination_address: { name: a.name, phone: a.phone, street: a.street, city: a.city, state: a.state, postal_code: a.postcode, country: a.country || 'MX' },
-    parcel: { weight: String(payload.parcel && payload.parcel.weight_kg || 1), height: '10', width: '10', length: '10', content: (payload.parcel && payload.parcel.description) || 'premio' },
+    parcel: { weight: String(payload.parcel && payload.parcel.weight_kg || 1), height: String(payload.parcel && payload.parcel.height_cm || 10), width: String(payload.parcel && payload.parcel.width_cm || 10), length: String(payload.parcel && payload.parcel.length_cm || 10), content: (payload.parcel && payload.parcel.description) || 'premio' },
   };
   const resp = await fetch(baseUrl() + '/v1/shipments', {
     method: 'POST', headers: headers(), body: JSON.stringify(body), signal: AbortSignal.timeout(15000),
@@ -50,7 +50,18 @@ function advance(status) {
   return status;
 }
 
-/** 轨迹视图：查 provider 状态；不可用回退本地（provider_status=null 诚实标注） */
+async function queryStatus(carrier, shippingRow) {
+  if (!ready()) return { code: 'ERR_3PL_NOT_READY', status: null }
+  // [SKYDROPX-NOT-VERIFIED] 沙箱联调须核对状态字段映射
+  try {
+    const resp = await fetch(`${baseUrl()}/v1/shipments/${encodeURIComponent(shippingRow.label_no)}/track`, { headers: headers(), signal: AbortSignal.timeout(8000) })
+    const body = await resp.json().catch(() => null)
+    const value = String(body?.status || body?.data?.status || '').toLowerCase()
+    return { queued: 'queued', picked: 'picked', in_transit: 'in_transit', en_transito: 'in_transit', delivered: 'delivered', entregado: 'delivered' }[value] || null
+  } catch { return { code: 'ERR_3PL_NOT_READY', status: null } }
+}
+
+
 async function trackView(shippingRow) {
   let providerStatus = null;
   if (ready() && shippingRow.label_no) {
@@ -75,4 +86,4 @@ async function trackView(shippingRow) {
   };
 }
 
-module.exports = { name: 'skydropx', ready, createLabel, advance, trackView };
+module.exports = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView };

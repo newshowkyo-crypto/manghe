@@ -50,11 +50,19 @@ function advance(status) {
   return REAL_PROVIDERS[m].advance(status);
 }
 
-async function trackView(row) {
-  assertUsable('3pl');
-  const m = mode();
-  if (m === 'mock') return mock.trackView(row);
-  return REAL_PROVIDERS[m].trackView(row);
+async function queryStatus(carrierName, row) {
+  assertUsable('3pl')
+  const m = mode()
+  if (m === 'mock') return row.status
+  if (typeof REAL_PROVIDERS[m].queryStatus !== 'function') return { code: 'ERR_3PL_NOT_READY', status: null }
+  return REAL_PROVIDERS[m].queryStatus(carrierName, row)
 }
 
-module.exports = { mode, carrier, createLabel, advance, trackView, mock, estafeta, skydropx };
+async function trackView(row) {
+  assertUsable('3pl')
+  const m = mode()
+  if (m === 'mock') return mock.trackView(row)
+  return REAL_PROVIDERS[m].trackView(row)
+}
+
+module.exports = { mode, carrier, createLabel, advance, queryStatus, trackView, mock, estafeta, skydropx };
