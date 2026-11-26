@@ -1,6 +1,24 @@
 <template>
   <div class="fair-open">
-    <van-nav-bar :title="$t('fo.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('fo.title')" left-arrow @click-left="$router.back()">
+      <template #right>
+        <!-- N37：静音开关（G-76 可静音并记住；G-71 不用 emoji；G-72 可点元素 ≥44x44） -->
+        <button
+          class="mute-toggle"
+          type="button"
+          :aria-label="$t(muted ? 'fo.unmute' : 'fo.mute')"
+          :aria-pressed="muted ? 'true' : 'false'"
+          @click="toggleMute"
+        >
+          <van-icon v-if="!muted" name="volume-o" />
+          <svg v-else viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor" />
+            <line x1="16" y1="8" x2="22" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="22" y1="8" x2="16" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </template>
+    </van-nav-bar>
     <canvas id="fo-confetti" v-if="celebrating" class="confetti-canvas"></canvas>
     <div class="content" v-if="data">
       <div class="spent-line">{{ $t('fo.spent') }}: {{ fmt(data.spent) }}</div>
@@ -34,8 +52,10 @@ import { fmtMinor } from '../../utils/money' // L01：补 F02 漏导入
 
 export default {
   name: 'FairOpenPage',
-  data() { return { data: null, celebrating: false, againLoading: false } },
+  data() { return { data: null, celebrating: false, againLoading: false, muted: false } },
   async mounted() {
+    // N37：静音缺省开启（G-76）——键不存在或非 '1' 都视为开启
+    this.muted = localStorage.getItem('fo_muted') === '1'
     try {
       const raw = sessionStorage.getItem('mx_open_result')
       if (!raw) return
@@ -46,6 +66,20 @@ export default {
   },
   methods: {
     fmt(cents) { return fmtMinor(cents) },
+    toggleMute() {
+      // 静音写 '1'，取消静音写 '0'；切换本身不发声
+      this.muted = !this.muted
+      localStorage.setItem('fo_muted', this.muted ? '1' : '0')
+    },
+    playWinSound() {
+      // N37：浏览器内置 Audio 播放程序生成的 win.wav（不再加载 howler）。
+      // 一切失败静默（文件取不到、自动播放策略拒绝）：play() 的 rejection 必须接住，不报未捕获错误
+      try {
+        const audio = new Audio('/assets/audio/win.wav')
+        const p = audio.play()
+        if (p && typeof p.catch === 'function') p.catch(() => { /* 静默 */ })
+      } catch (e) { /* 静默 */ }
+    },
     celebrate() {
       try {
         // 开盒彩带：public/static/vendor/confetti-js.js 实为 canvas-confetti（加载后挂 window.confetti），
@@ -70,20 +104,8 @@ export default {
         }
         s.onerror = () => canvas.remove() // 脚本加载失败：静默，撤掉刚挂的画布
         document.head.appendChild(s)
-        // 音效（howler，静音记忆）
-        if (localStorage.getItem('fo_muted') !== '1') {
-          const h = document.createElement('script')
-          h.src = '/static/vendor/howler.min.js'
-          h.onload = () => {
-            try {
-              if (window.Howl) {
-                const sound = new window.Howl({ src: ['/assets/win-fanfare.mp3'], volume: 0.5 })
-                sound.play()
-              }
-            } catch (e) { /* 音频文件缺失静默 */ }
-          }
-          document.head.appendChild(h)
-        }
+        // 音效（N37：内置 Audio + win.wav；静音开关在导航栏右上角，选择存 fo_muted）
+        if (localStorage.getItem('fo_muted') !== '1') this.playWinSound()
       } catch (e) { /* ignore */ }
     },
     async share(r) {
@@ -127,4 +149,9 @@ export default {
 .link { color: var(--info); cursor: pointer; }
 .actions { margin-top: 16px; padding-bottom: 24px; }
 .mt { margin-top: 10px; }
+/* N37 静音开关：可点元素本体 ≥44x44（G-72），图标视觉大小不变，颜色跟随导航栏文字（G-73 两主题达标） */
+.mute-toggle {
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  background: none; border: none; padding: 0; color: inherit; cursor: pointer; font-size: 18px;
+}
 </style>

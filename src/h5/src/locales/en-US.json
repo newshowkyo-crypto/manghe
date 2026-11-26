@@ -2798,7 +2798,9 @@
     "verify": "Verify",
     "share": "Share",
     "again": "Open again",
-    "recharge": "Recharge"
+    "recharge": "Recharge",
+    "mute": "Mute sound",
+    "unmute": "Enable sound"
   },
   "mx": {
     "balance": "Saldo para abrir",
