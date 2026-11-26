@@ -1,7 +1,7 @@
 <template>
   <el-container class="main-layout">
     <el-aside width="220px" class="sidebar">
-      <div class="logo">V6MAX Admin</div>
+      <div class="logo">Caja MX Admin</div>
       <el-menu :default-active="$route.path" router>
         <el-menu-item index="/">
           <el-icon><DataBoard /></el-icon>

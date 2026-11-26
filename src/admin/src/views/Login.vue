@@ -4,7 +4,7 @@
     <div class="login-cover">
       <div class="cover-content">
         <div class="cover-brand">
-          <h1>盲盒系统</h1>
+          <h1>Caja Misteriosa MX</h1>
         </div>
         <p class="cover-slogan">致力于打造最安全、高效的企业级数字化管理平台。</p>
         <p class="cover-slogan-en">Empowering your business with intelligence.</p>

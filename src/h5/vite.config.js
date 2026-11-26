@@ -23,7 +23,7 @@ export default defineConfig({
     vue(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/*.svg', 'icons/*.png', 'offline.html'],
+      includeAssets: ['icons/*.svg', 'icons/*.png', 'offline.html'], // N36：favicon.svg 从不存在，已从清单移除；share/ 由 N39 另行处理
       manifest: {
         // 对外名称沿用 index.html 既有的 apple-mobile-web-app-title（二开定名）；上游 "V6MAX" 仅是基座代号
         name: 'Caja Misteriosa MX',
