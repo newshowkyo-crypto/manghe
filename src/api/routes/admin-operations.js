@@ -298,12 +298,7 @@ router.get('/stats', adminAuth, requirePermission('list'), (req, res) => {
       FROM payment_log
       WHERE payment_status = 'paid' AND verified_at >= date('now')
     `).get();
-    const todayWithdraw = db.prepare(`
-      SELECT COALESCE(SUM(amount), 0) as total
-      FROM withdrawal
-      WHERE status = 2 AND applied_at >= date('now')
-    `).get();
-    
+
     res.json({
       code: 200,
       msg: 'success',
@@ -312,8 +307,7 @@ router.get('/stats', adminAuth, requirePermission('list'), (req, res) => {
         total_balance: totalBalance,
         today_logs: todayLogs.cnt,
         today_log_amount: todayLogs.total,
-        today_recharge: todayRecharge.total,
-        today_withdraw: todayWithdraw.total
+        today_recharge: todayRecharge.total
       }
     });
   } catch (e) {

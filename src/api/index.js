@@ -176,7 +176,6 @@ app.use(require('./routes/track'));  // 短链 /s/:slug 与落地归因（J08）
 
 // 后台路由
 app.use('/admin', require('./routes/admin'));
-app.use('/admin/withdrawal',require('./routes/admin-withdrawal'));
 app.use('/admin', require('./routes/admin-mx'));  // MX 后台+EV保存守卫（J18，先于 admin-crud）
 app.use('/admin', require('./routes/admin-campaign'));  // MX 活动后台（J29）
 app.use('/admin', require('./routes/admin-agency'));  // MX 裂变后台（J29）

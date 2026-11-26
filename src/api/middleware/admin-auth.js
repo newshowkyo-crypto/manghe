@@ -54,7 +54,7 @@ const ROLE_PERMISSIONS = {
 const SENSITIVE_FIELDS = ['password', 'password_hash', 'salt', 'secret', 'api_key', 'token'];
 
 // 只读表（不允许 create/update/delete）
-const READONLY_TABLES = ['money_log', 'prize_record', 'blind_box_order', 'probability_version', 'withdrawal'];
+const READONLY_TABLES = ['money_log', 'prize_record', 'blind_box_order', 'probability_version', 'withdrawal', 'member_bank'];
 
 // 审计日志表
 function ensureAuditTable(db) {

@@ -24,9 +24,9 @@ const BABEL = { sourceType: 'module', plugins: ['importMeta', 'topLevelAwait', '
 const SPANISH = ['es-MX', 'es-419', 'es-CO', 'es-CL', 'es-PE'];
 const SIX_PACKS = [...SPANISH, 'en-US'];
 const REACHABLE_DIRS = ['components/home', 'components/popup', 'components/onboarding', 'components/warehouse'];
-const REACHABLE_FILES = [ // 相对 src/h5/src，共 47 个点名文件（另加四个目录下全部 .vue）
+const REACHABLE_FILES = [ // 相对 src/h5/src，共 46 个点名文件（另加四个目录下全部 .vue；N01 下线提现链路后 Withdraw.vue 已删除）
   'App.vue', 'layouts/TabBar.vue', 'components/Countdown.vue',
-  ...['Home', 'Shop', 'Welfare', 'Warehouse', 'My', 'Login', 'BoxDetail', 'OpenBox', 'Balance', 'Invite', 'Withdraw', 'MyOrders', 'Address', 'SignIn', 'Coupon', 'Vip'].map((n) => `views/${n}.vue`),
+  ...['Home', 'Shop', 'Welfare', 'Warehouse', 'My', 'Login', 'BoxDetail', 'OpenBox', 'Balance', 'Invite', 'MyOrders', 'Address', 'SignIn', 'Coupon', 'Vip'].map((n) => `views/${n}.vue`),
   ...['SigninLadder', 'BoxRain', 'Leaderboard'].map((n) => `views/campaign/${n}.vue`),
   ...['Cashout', 'CashoutLog', 'OrderDetails'].map((n) => `views/my/${n}.vue`),
   ...['BrLobby', 'BrTournament', 'BrRoom'].map((n) => `views/battle-royale/${n}.vue`),
@@ -198,15 +198,15 @@ test('C5 口径自检：提取正则与英文判定在合成样例上按预期�
   assert.deepStrictEqual(englishHits('Signed In · Signing in... · Current · Spend over {amount} · Default · Deleted successfully · Unused · Used · Expired · Unknown'), ['signed', 'signing', 'current', 'spend', 'default', 'deleted', 'successfully', 'unused', 'used', 'expired', 'unknown']);
 });
 
-test('C5 可达清单：47 个点名文件齐全、四个目录都有 .vue、提取到的键数不低于下限', (t) => {
+test('C5 可达清单：46 个点名文件齐全、四个目录都有 .vue、提取到的键数不低于下限', (t) => {
   const { files, dirFiles, usedIn } = reachable();
-  assert.strictEqual(REACHABLE_FILES.length, 47, '点名文件数应为 47（契约：47 + 四目录 15 = 62）');
+  assert.strictEqual(REACHABLE_FILES.length, 46, '点名文件数应为 46（契约：N01 删除 Withdraw.vue 后 46 + 四目录 15 = 61）');
   assert.strictEqual(files.length, REACHABLE_FILES.length + dirFiles.length);
   assert.strictEqual(new Set(files).size, files.length, '可达文件不得重复');
   for (const d of REACHABLE_DIRS) assert.ok(dirFiles.some((f) => f.startsWith(d + '/')), d + ' 下未找到任何 .vue');
   // 提取器若静默失效（正则被改坏、文件读成空），英文数会假性归零——用键数下限兜底（2026-11-25 基线：62 文件 / 466 键）
   assert.ok(usedIn.size >= 400, `提取到的 i18n 键仅 ${usedIn.size} 个（基线 466），疑似提取器失效`);
-  t.diagnostic(`可达文件 ${files.length}（点名 47 + 目录 ${dirFiles.length}），引用键 ${usedIn.size}，受检键 ${checkedKeys().length}`);
+  t.diagnostic(`可达文件 ${files.length}（点名 ${REACHABLE_FILES.length} + 目录 ${dirFiles.length}），引用键 ${usedIn.size}，受检键 ${checkedKeys().length}`);
 });
 
 for (const name of SPANISH) {

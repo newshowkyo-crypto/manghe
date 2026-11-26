@@ -175,11 +175,7 @@ router.get('/get_config/recharge', (req, res) => {
   res.json({ code: 200, msg: 'success', data: config ? JSON.parse(config.value || '[]') : [] });
 });
 
-router.get('/get_config/withdrawal', (req, res) => {
-  const db = getDB();
-  const config = db.prepare("SELECT * FROM sys_config WHERE key = 'withdrawal_config'").get();
-  res.json({ code: 200, msg: 'success', data: config ? JSON.parse(config.value || '{}') : {} });
-});
+router.get('/get_config/withdrawal', require('../lib/feature-retired').featureRetired); // LOOP-K N01：提现配置随提现链路下线（G-20）
 
 router.get('/get_config/service', (req, res) => {
   const db = getDB();
@@ -249,13 +245,8 @@ router.get('/get_present_list', (req, res) => {
 // ==================== PX 盲盒详情（擂台） ====================
 router.get('/get_pxbox_detail', handle(req=>ring.getDetail(getDB(), req.query.id, req.query.type)));
 
-// ==================== 银行列表 ====================
-router.get('/get_sys_bank', (req, res) => {
-  const db = getDB();
-  // 查询 system_bank 表（系统支持的银行列表）
-  const banks = db.prepare('SELECT id, name as title, code, status FROM system_bank WHERE status = 1 ORDER BY id ASC').all();
-  res.json({ code: 200, msg: 'success', data: banks });
-});
+// ==================== 银行列表（LOOP-K N01：随上游提现链路下线，G-20） ====================
+router.get('/get_sys_bank', require('../lib/feature-retired').featureRetired);
 
 // ==================== 用户任务 ====================
 router.get('/get_user_tasks', (req, res) => {

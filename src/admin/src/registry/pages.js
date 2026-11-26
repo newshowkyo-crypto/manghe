@@ -287,7 +287,6 @@ export const PAGES = [
     { label: '变动后Balance', prop: 'after_bal', type: 'number', column: true, form: false, search: false },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/member/withdrawal', name: 'Withdrawal List', module: '客户管理', type: 'custom', component: 'member/Withdrawal' },
   { path: '/member/qiandao_log', name: 'Check-in记录', module: '客户管理', type: 'crud', table: 'qiandao_log', fields: [
     { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
     { label: 'Check-in天数', prop: 'day', type: 'number', column: true, form: false, search: false },

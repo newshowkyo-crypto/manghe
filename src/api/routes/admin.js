@@ -247,7 +247,6 @@ router.get('/menu', adminAuth, (req, res) => {
     ]},
     { name: '客户管理', icon: 'layui-icon-user', url: 'javascript:;', subMenus: [
       { name: '客户列表', url: '/admin/member/index' },
-      { name: '提现列表', url: '/admin/member_withdrawal/index' },
     ]},
     { name: '订单管理', icon: 'layui-icon-list', url: 'javascript:;', subMenus: [
       { name: '盲盒订单', url: '/admin/blind_box_order/index' },

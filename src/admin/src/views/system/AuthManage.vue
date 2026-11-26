@@ -65,7 +65,6 @@ const permissionTree = ref([
     { id: 'member:list', label: 'Customer List' },
     { id: 'member:edit', label: 'EditCustomer' },
     { id: 'member:money_log', label: 'FundsRecords', type: 'readonly' },
-    { id: 'member:withdrawal', label: 'WithdrawalManagement' },
   ]},
   { id: 'config', label: 'SystemSettings', children: [
     { id: 'config:view', label: 'ViewConfiguration' },

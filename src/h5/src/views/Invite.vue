@@ -12,13 +12,25 @@
         <div class="code">{{ userStore.userInfo?.invite_code || $t('Invite.login_required') }}</div>
         <van-button size="small" type="primary" @click="copyCode">{{ $t('Invite.copy') }}</van-button>
       </div>
-      <van-button type="danger" block round to="/invite/withdraw" style="margin-top: 15px">
-        {{ $t('Invite.withdraw') }}
-      </van-button>
+      <!-- LOOP-K N01（G-23）：佣金只进开盒余额、不可提现——明示并展示明细，去掉提现按钮 -->
+      <div class="commission-note">{{ $t('Invite.commission_note') }}</div>
     </div>
-    <van-cell-group inset style="margin-top: 15px">
-      <van-cell :title="$t('Invite.record')" is-link to="/invite" />
-    </van-cell-group>
+    <div class="commission-section">
+      <div class="section-title">{{ $t('Invite.commission_detail') }}</div>
+      <van-empty v-if="!commList.length" :description="$t('Invite.commission_empty')" />
+      <div v-else class="commission-list">
+        <div class="commission-item" v-for="item in commList" :key="item.id">
+          <div class="commission-left">
+            <div class="commission-amount">+{{ mxMoney(item.commission) }}</div>
+            <div class="commission-meta">{{ commissionRate(item.rate_bps) }} · {{ statusLabel(item.status) }}</div>
+          </div>
+          <div class="commission-time">{{ shortDate(item.created_at) }}</div>
+        </div>
+        <div class="commission-more" v-if="commList.length < commTotal">
+          <van-button size="small" plain round @click="loadMore">{{ $t('Invite.commission_more') }}</van-button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -32,6 +44,8 @@ import api from '../utils/api'
 const { t } = useI18n()
 const userStore = useUserStore()
 const todayMx = ref(0)
+const commList = ref([])
+const commTotal = ref(0)
 let pollTimer = null
 
 // 当日佣金（frozen+settled 真数据；30s 轮询 M19#6）
@@ -42,8 +56,36 @@ const loadSummary = async () => {
   } catch (e) { /* 未登录隐藏 */ }
 }
 
+// 佣金明细（LOOP-K N01：GET /api/member/commission_log，只读）
+const loadCommissions = async () => {
+  try {
+    const r = await api.get('/member/commission_log', { params: { page: 1, limit: 20 } })
+    const d = (r && r.data) || {}
+    commTotal.value = d.total || 0
+    commList.value = d.list || []
+  } catch (e) { /* 空列表 */ }
+}
+
+const loadMore = async () => {
+  try {
+    const next = Math.floor(commList.value.length / 20) + 1
+    const r = await api.get('/member/commission_log', { params: { page: next, limit: 20 } })
+    const d = (r && r.data) || {}
+    commTotal.value = d.total || commTotal.value
+    commList.value = commList.value.concat(d.list || [])
+  } catch (e) { /* 空列表 */ }
+}
+
+const commissionRate = (bps) => `${(Number(bps || 0) / 100).toFixed(2)}%`
+const statusLabel = (status) => {
+  const map = { frozen: t('Invite.status_frozen'), settled: t('Invite.status_settled'), cancelled: t('Invite.status_cancelled') }
+  return map[status] || status
+}
+const shortDate = (s) => String(s || '').slice(0, 10)
+
 onMounted(() => {
   loadSummary()
+  loadCommissions()
   pollTimer = setInterval(loadSummary, 30000)
 })
 onBeforeUnmount(() => clearInterval(pollTimer))
@@ -82,4 +124,25 @@ const copyCode = () => {
   font-weight: bold;
   letter-spacing: 2px;
 }
+.commission-note {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+.commission-section { padding: 12px; }
+.section-title { font-size: 15px; font-weight: 700; color: var(--text-primary); padding: 4px 2px 8px; }
+.commission-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card-solid);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.commission-amount { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.commission-meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.commission-time { font-size: 12px; color: var(--text-placeholder); }
+.commission-more { text-align: center; padding: 4px 0 12px; }
 </style>

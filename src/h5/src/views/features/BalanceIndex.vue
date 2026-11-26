@@ -2,35 +2,10 @@
   <div class="balance-index">
     <van-nav-bar :title="$t('balanceIndex.title')" left-arrow @click-left="$router.back()" />
 
-    <!-- 余额卡片 -->
-    <div class="balance-card">
-      <div class="label">{{ $t('balanceIndex.available_balance') }}</div>
-      <div class="amount">{{ $formatCurrency(balance.balance || 0, { divideBy100: false }) }}</div>
-      <div class="sub">
-        <span>{{ $t('balanceIndex.freeze_label') }}: {{ $formatCurrency(balance.freeze_balance || 0, { divideBy100: false }) }}</span>
-        <span>{{ $t('balanceIndex.integral_label') }}: {{ balance.integral || 0 }}</span>
-      </div>
-    </div>
-
-    <!-- 累计数据 -->
-    <div class="stats-card">
-      <div class="stat-item">
-        <div class="stat-value">{{ $formatCurrency(balance.total_recharge || 0, { divideBy100: false }) }}</div>
-        <div class="stat-label">{{ $t('balanceIndex.total_recharge') }}</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-value">{{ $formatCurrency(balance.total_consume || 0, { divideBy100: false }) }}</div>
-        <div class="stat-label">{{ $t('balanceIndex.total_consume') }}</div>
-      </div>
-    </div>
-
     <!-- 操作按钮 -->
     <div class="action-bar">
       <van-button type="primary" round icon="gold-coin-o" @click="goRecharge">
         {{ $t('balanceIndex.recharge') }}
-      </van-button>
-      <van-button plain type="primary" round icon="cash-back-record-o" @click="goWithdraw">
-        {{ $t('balanceIndex.withdraw') }}
       </van-button>
     </div>
 
@@ -78,7 +53,6 @@ import { useRouter } from 'vue-router'
 import api from '../../utils/api'
 
 const router = useRouter()
-const balance = ref({})
 const records = ref([])
 const loading = ref(true)
 const error = ref(false)
@@ -92,24 +66,12 @@ const goRecharge = () => {
   router.push('/recharge')
 }
 
-const goWithdraw = () => {
-  router.push('/withdrawal')
-}
-
 const loadData = async () => {
   loading.value = true
   error.value = false
   try {
-    const [balanceRes, recordRes] = await Promise.allSettled([
-      api.get('/member/balance'),
-      api.get('/member/balance_records', { params: { limit: 10 } })
-    ])
-    if (balanceRes.status === 'fulfilled') {
-      balance.value = balanceRes.value.data || {}
-    }
-    if (recordRes.status === 'fulfilled') {
-      records.value = recordRes.value.data?.list || recordRes.value.data || []
-    }
+    const recordRes = await api.get('/member/balance_records', { params: { limit: 10 } })
+    records.value = recordRes.data?.list || recordRes.data || []
   } catch (e) {
     error.value = true
   } finally {
@@ -125,53 +87,6 @@ onMounted(loadData)
   min-height: 100vh;
   background: var(--bg-page);
   padding-bottom: 20px;
-}
-
-.balance-card {
-  margin: 12px;
-  padding: 24px 20px;
-  background: var(--brand-gradient);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-brand);
-  color: var(--c-on-light);
-  text-align: center;
-}
-.label {
-  font-size: var(--fs-sm);
-}
-.amount {
-  font-size: var(--fs-5xl);
-  font-weight: var(--fw-bold);
-  margin: 8px 0;
-}
-.sub {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  font-size: var(--fs-xs);
-}
-
-.stats-card {
-  display: flex;
-  margin: 12px;
-  padding: 16px;
-  background: var(--bg-card-solid);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-}
-.stat-item {
-  flex: 1;
-  text-align: center;
-}
-.stat-value {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  color: var(--text-primary);
-}
-.stat-label {
-  font-size: var(--fs-xs);
-  color: var(--text-placeholder);
-  margin-top: 4px;
 }
 
 .action-bar {

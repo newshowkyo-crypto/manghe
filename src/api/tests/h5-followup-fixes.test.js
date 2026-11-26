@@ -240,6 +240,7 @@ async function renderHtml(loaded, { t: translate, router, mxMoney, setup, data }
   app.config.globalProperties.$t = translate;
   app.config.globalProperties.$router = router || { push() {} };
   if (mxMoney) app.config.globalProperties.mxMoney = mxMoney;
+  app.config.globalProperties.$formatCurrency = (v) => String(v); // 上游全局（currencyPlugin）；N01 起余额相关模板渲染需要
   for (const tag of customTags(loaded)) app.component(tag, stub(tag));
   try {
     return { html: await renderToString(app), warnings, handlers };
@@ -1187,4 +1188,58 @@ test('追加修复 10｜前一条被顶掉、后一条紧接着顶上时校准�
   assert.strictEqual(m2.vm.boostTurn, false);
   assert.deepStrictEqual(b.timers.live('interval'), [], '屏上没有浮条时校准应停止');
   assert.deepStrictEqual([...m.warnings, ...m2.warnings], []);
+});
+
+// ═══════════ LOOP-K N01：提现链路下线后的余额页 / 邀请页 ═══════════
+
+test('LOOP-K N01｜Balance.vue 只展示双池：不再请求 /member/balance，模板不再出现旧余额卡片', async (t) => {
+  const b = installBrowser(t, { token: 'tok' });
+  const i18n = makeT('es-MX');
+  const api = fakeApi((m, url) => (url === '/member/wallet' ? { code: 200, data: { balance: 55500, prize_cash: 66600, currency: 'MXN' } } : { code: 200, data: null }));
+  const loaded = loadComponent('views/Balance.vue', { vue, '../utils/api': { default: api }, '../utils/money': { fmtMinor: (c) => String(c), setActiveCurrency() {} } });
+  assert.ok(!loaded.source.includes('/member/balance'), '源码不应再请求 /member/balance');
+  const out = await renderHtml(loaded, { t: i18n.t });
+  assert.ok(!out.html.includes(i18n.text('balancePage.available_balance')), '渲染结果不应含旧余额卡片（balancePage.available_balance）：' + out.html.slice(0, 200));
+  assert.ok(out.html.includes(i18n.text('mxpool.open_label')), '开盒余额卡片照常');
+  assert.ok(out.html.includes(i18n.text('mxpool.retirable_label')), '可提现余额卡片照常');
+  const m = mountOptions(t, loaded.comp);
+  await settle();
+  assert.deepStrictEqual(api.calls.map((c) => c.url), ['/member/wallet'], '挂载后只应请求 /member/wallet');
+  assert.deepStrictEqual([...out.warnings, ...m.warnings], []);
+});
+
+test('LOOP-K N01｜BalanceIndex.vue：无提现按钮、不请求 /member/balance，渲染无旧余额与积分文案', async (t) => {
+  const b = installBrowser(t, { token: 'tok' });
+  const i18n = makeT('es-MX');
+  const api = fakeApi(() => ({ code: 200, data: { list: [] } }));
+  const loaded = loadComponent('views/features/BalanceIndex.vue', { vue, 'vue-router': { useRouter: () => ({ push() {} }) }, '../../utils/api': { default: api } });
+  assert.ok(!loaded.source.includes("api.get('/member/balance'"), '源码不应再请求 /member/balance（balance_records 除外）');
+  assert.ok(!loaded.source.includes('goWithdraw'), '源码不应再有 goWithdraw');
+  const out = await renderHtml(loaded, { t: i18n.t });
+  assert.ok(!out.html.includes(i18n.text('balanceIndex.integral_label')), '渲染结果不应含 balanceIndex.integral_label');
+  assert.ok(!out.html.includes(i18n.text('balanceIndex.withdraw')), '渲染结果不应含提现按钮文案');
+  assert.ok(out.html.includes(i18n.text('balanceIndex.recharge')), '充值按钮保留');
+  const m = mountOptions(t, loaded.comp);
+  await settle();
+  assert.ok(!api.calls.some((c) => c.url === '/member/balance'), '不应请求 /member/balance：' + JSON.stringify(api.calls.map((c) => c.url)));
+  assert.deepStrictEqual([...out.warnings, ...m.warnings], []);
+});
+
+test('LOOP-K N01｜Invite.vue：明示佣金不可提现并加载明细，不再有提现按钮', async (t) => {
+  const b = installBrowser(t, { token: 'tok' });
+  const i18n = makeT('es-MX');
+  const api = fakeApi((m, url) => (url === '/member/commission_log'
+    ? { code: 200, data: { total: 1, page: 1, limit: 20, list: [{ id: 1, base_amount: 100000, rate_bps: 3000, commission: 30000, currency: 'MXN', status: 'frozen', unfreeze_at: '2026-11-27T00:00:00Z', created_at: '2026-11-26 10:00:00' }] } }
+    : { code: 200, data: { today_mx: 30000 } }));
+  const loaded = loadComponent('views/Invite.vue', { vue, '../stores/user': { useUserStore: () => ({ userInfo: { invite_code: 'ABC123' } }) }, 'vue-i18n': { useI18n: () => ({ t: i18n.t }) }, vant: { showToast() {} }, '../utils/api': { default: api } });
+  assert.ok(!loaded.source.includes("t('Invite.withdraw')"), '源码不应再引用 Invite.withdraw');
+  assert.ok(!loaded.source.includes('/invite/withdraw'), '源码不应再有指向提现页的跳转');
+  assert.ok(loaded.source.includes('commission_log'), '源码应加载佣金明细接口');
+  const out = await renderHtml(loaded, { t: i18n.t, mxMoney: (c) => String(c) });
+  assert.ok(out.html.includes(i18n.text('Invite.commission_note')), '渲染结果应含佣金说明：' + out.html.slice(0, 200));
+  assert.ok(!out.html.includes(i18n.text('Invite.withdraw')), '渲染结果不应含提现按钮文案');
+  const m = mountOptions(t, loaded.comp);
+  await settle();
+  assert.ok(api.calls.some((c) => c.url === '/member/commission_log'), '挂载后应请求 /member/commission_log：' + JSON.stringify(api.calls.map((c) => c.url)));
+  assert.deepStrictEqual([...out.warnings, ...m.warnings], []);
 });

@@ -10,10 +10,8 @@ const prizeActions = require('../lib/prize-actions');
 const shop = require('../lib/shop');
 const boxContract=require('../lib/box-order-contract');
 const lifecycle=require('../lib/goods-order-lifecycle');
-const commission=require('../lib/commission');
 shop.ensureShopTables(getDB());
 lifecycle.ensureLifecycleTables(getDB());
-commission.ensureSchema(getDB());
 
 // ==================== 充值（已关闭直接到账，需支付回调） ====================
 // R4-P0-01: 禁止会员直接到账，只能创建待支付订单
@@ -74,27 +72,9 @@ router.post('/recharge', (req, res) => {
   res.json({ code: 200, msg: '请完成支付', data: result });
 });
 
-// ==================== 提现（R4-P1-10: 严格金额校验+条件更新+分单位） ====================
-const withdrawalService=require('../lib/withdrawal');
-withdrawalService.ensureSchema(getDB());
-router.post('/withdraw',withdrawalService.handler(getDB));
-
-router.get('/list', (req, res) => {
-  const memberId = req.user.id;
-  const { page = 1, limit = 20, type } = req.query;
-  const db = getDB();
-  
-  let list;
-  if (type === 'withdrawal') {
-    list = db.prepare('SELECT * FROM withdrawal WHERE member_id = ? ORDER BY id DESC LIMIT ? OFFSET ?')
-      .all(memberId, limit, (page - 1) * limit);
-  } else {
-    list = db.prepare('SELECT * FROM blind_box_order WHERE member_id = ? ORDER BY id DESC LIMIT ? OFFSET ?')
-      .all(memberId, limit, (page - 1) * limit);
-  }
-  
-  res.json({ code: 200, msg: 'success', data: type==='withdrawal'?list:boxContract.projectMany(db,list) });
-});
+// ==================== 提现与旧开盒订单查询（LOOP-K N01：上游提现链路下线，G-20） ====================
+router.post('/withdraw', require('../lib/feature-retired').featureRetired);
+router.get('/list', require('../lib/feature-retired').featureRetired);
 
 router.get('/detail/:order_no', (req, res) => {
   const memberId = req.user.id;
@@ -264,10 +244,10 @@ router.get('/notification/list',(req,res)=>{
  } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
 });
 
-// ==================== 佣金账本 ====================
-router.post('/commission/accrue',commission.handler(getDB).accrue);
-router.get('/commission/list',commission.handler(getDB).list);
-router.post('/commission/settle',commission.handler(getDB).settle);
+// ==================== 佣金账本（LOOP-K N01：上游佣金台账下线，G-21） ====================
+router.post('/commission/accrue', require('../lib/feature-retired').featureRetired);
+router.get('/commission/list', require('../lib/feature-retired').featureRetired);
+router.post('/commission/settle', require('../lib/feature-retired').featureRetired);
 
 // ==================== 兑换中心 ====================
 router.post('/exchange/create', (req, res) => {

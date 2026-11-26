@@ -243,14 +243,7 @@ router.get('/money_log', (req, res) => {
   res.json({ code: 200, msg: 'success', data: records });
 });
 
-router.get('/withdrawal_log', (req, res) => {
-  const memberId = req.user.id;
-  const { page = 1 } = req.query;
-  const db = getDB();
-  const records = db.prepare('SELECT * FROM withdrawal WHERE member_id = ? ORDER BY id DESC LIMIT 20 OFFSET ?')
-    .all(memberId, (page - 1) * 20);
-  res.json({ code: 200, msg: 'success', data: records });
-});
+router.get('/withdrawal_log', require('../lib/feature-retired').featureRetired);
 
 // ==================== 消息中心 ====================
 router.get('/message/list', (req, res) => {
@@ -570,13 +563,24 @@ router.post('/get_task_info', (req, res) => {
   res.json({ code: 200, msg: 'success', data: tasks });
 });
 
-// ==================== 提现 ====================
-const withdrawalService=require('../lib/withdrawal');
-withdrawalService.ensureSchema(getDB());
-router.post('/withdrawal',withdrawalService.handler(getDB));
-router.get('/withdrawal_banks',(req,res)=>{
- const list=getDB().prepare('SELECT id,bank_name,account_no,is_default FROM member_bank WHERE member_id=? ORDER BY is_default DESC,id DESC').all(req.user.id);
- return res.json({code:200,data:list.map(bank=>({id:bank.id,bank_name:bank.bank_name,account_tail:String(bank.account_no || '').slice(-4),is_default:bank.is_default}))});
+// ==================== 提现（LOOP-K N01：上游提现链路下线，G-20） ====================
+router.post('/withdrawal', require('../lib/feature-retired').featureRetired);
+router.get('/withdrawal_banks', require('../lib/feature-retired').featureRetired);
+
+// ==================== 邀请佣金明细（LOOP-K N01 / G-23） ====================
+// 只读：只列本人 commission_ledger_mx，不返回 from_member_id、手机号等被邀请人信息
+router.get('/commission_log', (req, res) => {
+  const memberId = req.user.id;
+  const db = getDB();
+  let page = Number(req.query.page || 1);
+  let limit = Number(req.query.limit || 20);
+  if (!Number.isSafeInteger(page) || page < 1) page = 1;
+  if (!Number.isSafeInteger(limit) || limit < 1) limit = 20;
+  if (limit > 50) limit = 50;
+  const total = db.prepare('SELECT COUNT(*) c FROM commission_ledger_mx WHERE member_id = ?').get(memberId).c;
+  const list = db.prepare('SELECT id, base_amount, rate_bps, commission, currency, status, unfreeze_at, created_at FROM commission_ledger_mx WHERE member_id = ? ORDER BY id DESC LIMIT ? OFFSET ?')
+    .all(memberId, limit, (page - 1) * limit);
+  res.json({ code: 200, msg: 'success', data: { total, page, limit, list } });
 });
 
 // ==================== MX 双余额 wallet（任务卡 J15 / API规格 §2）====================
