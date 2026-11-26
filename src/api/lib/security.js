@@ -26,14 +26,14 @@ function generateSecret() {
  */
 // 业务错误的权威中文提示。只有命中白名单的错误才把 message 回传给客户端。
 const SAFE_BUSINESS_MESSAGES = Object.freeze({
-  'INSUFFICIENT_BALANCE': '余额不足',
-  'NO_ACTIVE_VERSION': '该盲盒暂无有效概率版本',
-  'NO_VALID_LEVEL': '概率配置异常',
-  'NO_VALID_PRIZE': '概率配置异常',
-  'CURRENCY_CHANGED': '币种已变更，请重新下单',
-  'REQUEST_CONFLICT': '请求已存在但内容不同',
-  'INVALID_CURRENCY_DECIMALS': '币种小数位配置无效',
-  'INVALID_EXCHANGE_RATE': '汇率无效',
+  'INSUFFICIENT_BALANCE': 'Saldo insuficiente.',
+  'NO_ACTIVE_VERSION': 'Esta caja no tiene versión de probabilidades vigente.',
+  'NO_VALID_LEVEL': 'Configuración de probabilidades inválida.',
+  'NO_VALID_PRIZE': 'Configuración de probabilidades inválida.',
+  'CURRENCY_CHANGED': 'La moneda cambió. Vuelve a crear el pedido.',
+  'REQUEST_CONFLICT': 'La solicitud ya existe con contenido distinto.',
+  'INVALID_CURRENCY_DECIMALS': 'Configuración de decimales de moneda no válida.',
+  'INVALID_EXCHANGE_RATE': 'Tipo de cambio no válido.',
 });
 
 // SQLite/驱动层错误绝不回传原文（会泄露表名、列名、约束名、SQL 片段）。
@@ -47,7 +47,7 @@ function sanitizeError(err, isProd = false) {
   if (SAFE_BUSINESS_MESSAGES[raw]) return SAFE_BUSINESS_MESSAGES[raw];
 
   // 其余一律视为内部错误
-  return '服务器内部错误';
+  return 'Error interno del servidor';
 }
 
 /**
@@ -163,7 +163,7 @@ function createRateLimiter(windowMs = 60000, maxRequests = 100) {
     if (record.count > maxRequests) {
       return res.status(429).json({
         code: 429,
-        msg: '请求过于频繁，请稍后再试'
+        msg: 'Demasiadas solicitudes. Espera un momento e intenta de nuevo.'
       });
     }
 
@@ -187,7 +187,7 @@ function createLoginRateLimiter(windowMs = 900000, maxAttempts = 5) {
     const accountKey=crypto.createHash('sha256').update(account).digest('hex');
     const accountRecord=record('account:'+accountKey),ipRecord=record('ip:'+ip);
     if(accountRecord.failures+accountRecord.inflight>=maxAttempts || ipRecord.failures+ipRecord.inflight>=maxAttempts*20){
-      return res.status(429).json({code:429,msg:'登录尝试次数过多，请15分钟后再试'});
+      return res.status(429).json({code:429,msg:'Demasiados intentos. Espera 15 minutos e intenta de nuevo.'});
     }
     accountRecord.inflight++;ipRecord.inflight++;
     let businessCode;

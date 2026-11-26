@@ -15,7 +15,7 @@ tower.ensureSchema(getDB());
 lord.ensureSchema(getDB());
 ring.ensureSchema(getDB());
 
-function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'success',data:action(req)});}catch(error){if(!error.businessCode)console.error('[common]',error.code||'STORAGE_ERROR');return res.json({code:error.businessCode||500,msg:error.businessCode?error.message:'操作失败',data:null});}};}
+function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'success',data:action(req)});}catch(error){if(!error.businessCode)console.error('[common]',error.code||'STORAGE_ERROR');return res.json({code:error.businessCode||500,msg:error.businessCode?error.message:'Error en la operación. Intenta de nuevo.',data:null});}};}
 
 // ==================== 广告 ====================
 router.get('/get_advert', (req, res) => {
@@ -37,7 +37,7 @@ router.get('/get_agreement', (req, res) => {
   if (name) {
     const agreement = db.prepare('SELECT * FROM agreement WHERE type = ?').get(name);
     if (!agreement) {
-      return res.json({ code: 404, msg: '协议不存在', data: null });
+      return res.json({ code: 404, msg: 'El documento no existe.', data: null });
     }
     return res.json({ code: 200, msg: 'success', data: agreement });
   }
@@ -70,7 +70,7 @@ router.get('/get_blind_box_odds', (req, res) => {
   const db = getDB();
   const box = db.prepare('SELECT odds_group_id FROM blind_box WHERE id = ?').get(blind_box_id);
   if (!box || !box.odds_group_id) {
-    return res.json({ code: 404, msg: '盲盒不存在或无概率组', data: null });
+    return res.json({ code: 404, msg: 'La caja misteriosa no existe o no tiene grupo de probabilidades.', data: null });
   }
   // R4-P1-06: odds_item 表实际列是 group_id，不是 odds_group_id
   const odds = db.prepare('SELECT * FROM odds_item WHERE group_id = ?').all(box.odds_group_id);
@@ -116,7 +116,7 @@ router.get('/get_goods_info', (req, res) => {
   const db = getDB();
   const goods = db.prepare('SELECT * FROM goods WHERE id = ?').get(id);
   if (!goods) {
-    return res.json({ code: 404, msg: '商品不存在', data: null });
+    return res.json({ code: 404, msg: 'El producto no existe.', data: null });
   }
   res.json({ code: 200, msg: 'success', data: goods });
 });
@@ -203,7 +203,7 @@ router.get('/get_my_share', (req, res) => {
   const db = getDB();
   const share = db.prepare('SELECT * FROM short_link WHERE code = ?').get(share_ma);
   if (!share) {
-    return res.json({ code: 404, msg: '分享不存在', data: null });
+    return res.json({ code: 404, msg: 'La publicación no existe.', data: null });
   }
   res.json({ code: 200, msg: 'success', data: share });
 });
@@ -215,7 +215,7 @@ router.get('/get_news', (req, res) => {
   if (id) {
     const news = db.prepare('SELECT * FROM news WHERE id = ?').get(id);
     if (!news) {
-      return res.json({ code: 404, msg: '新闻不存在', data: null });
+      return res.json({ code: 404, msg: 'La noticia no existe.', data: null });
     }
     return res.json({ code: 200, msg: 'success', data: news });
   }
@@ -310,7 +310,7 @@ router.get('/get_shop_coupon_info', (req, res) => {
   const db = getDB();
   const coupon = db.prepare('SELECT * FROM coupon_template WHERE id = ?').get(id);
   if (!coupon) {
-    return res.json({ code: 404, msg: '优惠券不存在', data: null });
+    return res.json({ code: 404, msg: 'El cupón no existe.', data: null });
   }
   res.json({ code: 200, msg: 'success', data: coupon });
 });
@@ -330,16 +330,16 @@ router.post('/exchange_shop_coupon', authMiddleware, (req, res) => {
   
   const coupon = db.prepare('SELECT * FROM coupon_template WHERE id = ? AND status = 1').get(coupon_id);
   if (!coupon) {
-    return res.json({ code: 404, msg: '优惠券不存在或已下架', data: null });
+    return res.json({ code: 404, msg: 'El cupón no existe o no está disponible.', data: null });
   }
   
 const existing = db.prepare('SELECT * FROM member_coupon WHERE member_id = ? AND template_id = ?').get(memberId, coupon_id);
 if (existing) {
-  return res.json({ code: 400, msg: '已领取过该优惠券', data: null });
+  return res.json({ code: 400, msg: 'Ya reclamaste este cupón.', data: null });
 }
 
 db.prepare('INSERT INTO member_coupon (member_id, template_id, status, obtained_at) VALUES (?, ?, 1, datetime(\'now\'))').run(memberId, coupon_id);
-res.json({ code: 200, msg: '领取成功', data: { coupon_id } });
+res.json({ code: 200, msg: 'Reclamado correctamente.', data: { coupon_id } });
 });
 
 // ==================== 领取优惠券 ====================
@@ -350,16 +350,16 @@ router.post('/get_coupon', authMiddleware, (req, res) => {
   
   const coupon = db.prepare('SELECT * FROM coupon_template WHERE id = ? AND status = 1').get(coupon_id);
   if (!coupon) {
-    return res.json({ code: 404, msg: '优惠券不存在或已下架', data: null });
+    return res.json({ code: 404, msg: 'El cupón no existe o no está disponible.', data: null });
   }
   
   const existing = db.prepare('SELECT * FROM member_coupon WHERE member_id = ? AND template_id = ?').get(memberId, coupon_id);
   if (existing) {
-    return res.json({ code: 400, msg: '已领取过该优惠券', data: null });
+    return res.json({ code: 400, msg: 'Ya reclamaste este cupón.', data: null });
   }
   
   db.prepare('INSERT INTO member_coupon (member_id, template_id, status, obtained_at) VALUES (?, ?, 1, datetime(\'now\'))').run(memberId, coupon_id);
-  res.json({ code: 200, msg: '领取成功', data: { coupon_id } });
+  res.json({ code: 200, msg: 'Reclamado correctamente.', data: { coupon_id } });
 });
 
 module.exports = router;

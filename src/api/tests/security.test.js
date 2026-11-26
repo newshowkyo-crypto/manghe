@@ -27,7 +27,7 @@ test('generateSecret: 每次生成不同', () => {
 test('sanitizeError: 生产环境隐藏内部错误', () => {
   const err = new Error('Database connection failed at 192.168.1.100');
   const result = sanitizeError(err, true);
-  assert.strictEqual(result, '服务器内部错误');
+  assert.strictEqual(result, 'Error interno del servidor'); // N27：中文文案译西语（G-61）
   assert.ok(!result.includes('192.168.1.100'));
 });
 
@@ -35,18 +35,18 @@ test('sanitizeError: 生产环境隐藏内部错误', () => {
 // 现改为任何环境都只透出白名单业务错误的固定文案，其余统一为通用提示。
 test('sanitizeError: 非白名单错误在任何环境都返回通用提示', () => {
   const err = new Error('Database connection failed');
-  assert.strictEqual(sanitizeError(err, false), '服务器内部错误');
-  assert.strictEqual(sanitizeError(err, true), '服务器内部错误');
+  assert.strictEqual(sanitizeError(err, false), 'Error interno del servidor'); // N27
+  assert.strictEqual(sanitizeError(err, true), 'Error interno del servidor'); // N27
   // SQLite 结构信息不得外泄
   const sqlErr = new Error('no such column: member_task.reward_value');
-  assert.strictEqual(sanitizeError(sqlErr, false), '服务器内部错误');
+  assert.strictEqual(sanitizeError(sqlErr, false), 'Error interno del servidor'); // N27
   assert.ok(!sanitizeError(sqlErr, false).includes('member_task'));
 });
 
 test('sanitizeError: 映射已知安全错误', () => {
   const err = new Error('INSUFFICIENT_BALANCE');
   const result = sanitizeError(err, true);
-  assert.strictEqual(result, '余额不足');
+  assert.strictEqual(result, 'Saldo insuficiente.'); // N27：中文文案译西语（G-61）
 });
 
 test('escapeHtml: 转义 XSS 字符', () => {

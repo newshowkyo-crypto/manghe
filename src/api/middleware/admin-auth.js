@@ -123,7 +123,7 @@ function adminAuth(req, res, next) {
 
   if (!token) {
     writeAudit(db, null, 'auth_failed', req.path, null, { reason: 'no_token' }, req);
-    return res.status(401).json({ code: 401, msg: '未登录' });
+    return res.status(401).json({ code: 401, msg: 'Tu sesión ha expirado. Inicia sesión de nuevo.' });
   }
 
   try {
@@ -133,22 +133,22 @@ function adminAuth(req, res, next) {
     const validRoles = ['superadmin', 'admin', 'editor', 'viewer'];
     if (!validRoles.includes(decoded.role)) {
       writeAudit(db, decoded, 'auth_failed', req.path, null, { reason: 'not_admin' }, req);
-      return res.status(403).json({ code: 403, msg: '需要管理员权限' });
+      return res.status(403).json({ code: 403, msg: 'Se requieren permisos de administrador.' });
     }
 
     // 实时查询管理员状态（禁用即时生效）
     const admin = db.prepare('SELECT id, username, nickname, group_id, status, password, session_version FROM admin WHERE id = ?').get(decoded.id);
     if (!admin) {
       writeAudit(db, decoded, 'auth_failed', req.path, null, { reason: 'admin_not_found' }, req);
-      return res.status(401).json({ code: 401, msg: '管理员不存在' });
+      return res.status(401).json({ code: 401, msg: 'El administrador no existe.' });
     }
     if (admin.status !== 1) {
       writeAudit(db, admin, 'auth_failed', req.path, null, { reason: 'admin_disabled' }, req);
-      return res.status(403).json({ code: 403, msg: '管理员账号已禁用' });
+      return res.status(403).json({ code: 403, msg: 'La cuenta de administrador está desactivada.' });
     }
     if(!require('../lib/session-state').valid('admin',admin,JWT_SECRET,decoded.auth_state)) {
       writeAudit(db,admin,'auth_failed',req.path,null,{reason:'session_revoked'},req);
-      return res.status(401).json({code:401,msg:'登录状态已失效，请重新登录'});
+      return res.status(401).json({code:401,msg:'Tu sesión ha expirado. Inicia sesión de nuevo.'});
     }
     delete admin.password;
 
@@ -156,14 +156,14 @@ function adminAuth(req, res, next) {
     // 如果 JWT 中的 group_id 与当前 admin.group_id 不一致，说明角色已变更，拒绝旧 Token
     if (decoded.group_id !== undefined && decoded.group_id !== admin.group_id) {
       writeAudit(db, admin, 'auth_failed', req.path, null, { reason: 'group_changed', jwt_group_id: decoded.group_id, current_group_id: admin.group_id }, req);
-      return res.status(403).json({ code: 403, msg: '权限组已变更，请重新登录' });
+      return res.status(403).json({ code: 403, msg: 'Los permisos cambiaron. Inicia sesión de nuevo.' });
     }
 
     // R6-P1-06: 实时校验 auth_group 权限（从当前组解析权限规则）
     const group = db.prepare('SELECT * FROM auth_group WHERE id = ?').get(admin.group_id);
     if (!group || group.status !== 1) {
       writeAudit(db, admin, 'auth_failed', req.path, null, { reason: 'group_disabled' }, req);
-      return res.status(403).json({ code: 403, msg: '权限组已禁用' });
+      return res.status(403).json({ code: 403, msg: 'El grupo de permisos está desactivado.' });
     }
 
     // R6-P1-06: 从 auth_group.rules 解析权限（不再使用静态 ROLE_PERMISSIONS）
@@ -185,7 +185,7 @@ function adminAuth(req, res, next) {
     next();
   } catch (err) {
     writeAudit(db, null, 'auth_failed', req.path, null, { reason: 'invalid_token', error: err.message }, req);
-    return res.status(401).json({ code: 401, msg: 'Token无效或已过期' });
+    return res.status(401).json({ code: 401, msg: 'Token no válido o expirado.' });
   }
 }
 
@@ -293,7 +293,7 @@ function requirePermission(operation) {
     const table = params.table;
 
     if (!adminPermissions) {
-      return res.status(403).json({ code: 403, msg: '无权限' });
+      return res.status(403).json({ code: 403, msg: 'No tienes permisos para esta acción.' });
     }
 
     // R7修复: 检查资源→动作配对权限
@@ -311,13 +311,13 @@ function requirePermission(operation) {
 
     if (!hasPermission) {
       writeAudit(getDB(),req.admin,'permission_denied',table,req.body?.id || null,{operation},req);
-      return res.status(403).json({ code: 403, msg: `无 ${table}.${operation} 权限` });
+      return res.status(403).json({ code: 403, msg: `Sin permiso para ${table}.${operation}` });
     }
 
     // 只读表检查
     if (READONLY_TABLES.includes(table) && ['create', 'update', 'delete', 'batchDelete'].includes(operation)) {
       writeAudit(getDB(),req.admin,'permission_denied',table,req.body?.id || null,{operation,reason:'readonly'},req);
-      return res.status(403).json({ code: 403, msg: `${table} 为只读表` });
+      return res.status(403).json({ code: 403, msg: `${table} es una tabla de solo lectura` });
     }
 
     next();

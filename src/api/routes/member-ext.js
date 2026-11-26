@@ -41,7 +41,7 @@ router.get('/security', (req, res) => {
   const db = getDB();
   const member = db.prepare('SELECT id, mobile, email, username, nickname, avatar, gender, has_password FROM member WHERE id = ?').get(memberId);
   if (!member) {
-    return res.json({ code: 404, msg: '用户不存在', data: null });
+    return res.json({ code: 404, msg: 'El usuario no existe.', data: null });
   }
   res.json({ code: 200, msg: 'success', data: member });
 });
@@ -55,7 +55,7 @@ router.post('/self_exclusion', (req, res) => {
     return res.json({ code: 422, msg: 'ERR_BAD_PERIOD: elige 30 días, 90 días o permanente', data: null });
   }
   const member = db.prepare('SELECT id, self_excluded_at, self_excluded_until FROM member WHERE id = ?').get(memberId);
-  if (!member) return res.json({ code: 404, msg: '用户不存在', data: null });
+  if (!member) return res.json({ code: 404, msg: 'El usuario no existe.', data: null });
   if (require('../lib/self-exclusion').isSelfExcluded(member)) {
     // 排除期内重复提交被拒，截止时间不得缩短或取消
     return res.json({ code: 409, msg: 'ERR_ALREADY_EXCLUDED: tu cuenta ya está en exclusión voluntaria', data: null });
@@ -77,7 +77,7 @@ router.post('/set_password', (req, res) => {
   }
   const member = db.prepare('SELECT id, password, has_password FROM member WHERE id = ?').get(memberId);
   if (!member) {
-    return res.json({ code: 404, msg: '用户不存在', data: null });
+    return res.json({ code: 404, msg: 'El usuario no existe.', data: null });
   }
   if (member.has_password === 1) {
     return res.json({ code: 409, msg: 'ERR_PASSWORD_ALREADY_SET: la contraseña ya fue configurada, usa cambiar contraseña', data: null });
@@ -97,20 +97,20 @@ router.post('/change_password', (req, res) => {
   const db = getDB();
   
   if (!old_password || !new_password) {
-    return res.json({ code: 400, msg: '原密码和新密码不能为空', data: null });
+    return res.json({ code: 400, msg: 'La contraseña actual y la nueva son obligatorias.', data: null });
   }
   if (new_password.length < 6) {
-    return res.json({ code: 400, msg: '新密码长度不能少于6位', data: null });
+    return res.json({ code: 400, msg: 'La nueva contraseña debe tener al menos 6 caracteres.', data: null });
   }
   
   const member = db.prepare('SELECT password FROM member WHERE id = ?').get(memberId);
   if (!member || !bcrypt.compareSync(old_password, member.password)) {
-    return res.json({ code: 400, msg: '原密码错误', data: null });
+    return res.json({ code: 400, msg: 'La contraseña actual es incorrecta.', data: null });
   }
   
   const hashedPassword = bcrypt.hashSync(new_password, 10);
   db.prepare('UPDATE member SET password = ? WHERE id = ?').run(hashedPassword, memberId);
-  res.json({ code: 200, msg: '修改成功', data: null });
+  res.json({ code: 200, msg: 'Modificado correctamente.', data: null });
 });
 
 // ==================== 实名认证（本站已退役，改用 /api/user/kyc） ====================
@@ -212,20 +212,20 @@ router.post('/cdkey', require('../lib/feature-retired').featureRetired);
 
 // ==================== 账号删除 ====================
 router.post('/request_account_delete', (req, res) => {
-  res.json({ code: 200, msg: '申请成功', data: null });
+  res.json({ code: 200, msg: 'Solicitud enviada.', data: null });
 });
 
 router.post('/cancel_account_delete', (req, res) => {
-  res.json({ code: 200, msg: '取消成功', data: null });
+  res.json({ code: 200, msg: 'Cancelado correctamente.', data: null });
 });
 
 router.post('/request_data_export', (req, res) => {
-  res.json({ code: 200, msg: '申请成功', data: null });
+  res.json({ code: 200, msg: 'Solicitud enviada.', data: null });
 });
 
 // ==================== 更新隐私偏好 ====================
 router.post('/update_privacy_preferences', (req, res) => {
-  res.json({ code: 200, msg: '更新成功', data: null });
+  res.json({ code: 200, msg: 'Actualizado correctamente.', data: null });
 });
 
 // ==================== 分享 ====================
@@ -256,7 +256,7 @@ router.post('/receive_coupon', (req, res) => {
   const db = getDB();
   
   if (!coupon_id) {
-    return res.json({ code: 400, msg: '优惠券ID不能为空', data: null });
+    return res.json({ code: 400, msg: 'El ID del cupón es obligatorio.', data: null });
   }
   
   const tx = db.transaction(() => {
@@ -293,22 +293,22 @@ router.post('/receive_coupon', (req, res) => {
   
   try {
     const id = tx();
-    res.json({ code: 200, msg: '领取成功', data: { id } });
+    res.json({ code: 200, msg: 'Reclamado correctamente.', data: { id } });
   } catch (e) {
     if (e.message === 'COUPON_NOT_FOUND') {
-      return res.json({ code: 404, msg: '优惠券不存在', data: null });
+      return res.json({ code: 404, msg: 'El cupón no existe.', data: null });
     }
     if (e.message === 'COUPON_NOT_STARTED') {
-      return res.json({ code: 400, msg: '优惠券尚未生效', data: null });
+      return res.json({ code: 400, msg: 'El cupón aún no está vigente.', data: null });
     }
     if (e.message === 'COUPON_EXPIRED') {
-      return res.json({ code: 400, msg: '优惠券已过期', data: null });
+      return res.json({ code: 400, msg: 'El cupón expiró.', data: null });
     }
     if (e.message === 'COUPON_LIMIT_REACHED') {
-      return res.json({ code: 400, msg: '已达领取上限', data: null });
+      return res.json({ code: 400, msg: 'Alcanzaste el límite de reclamaciones.', data: null });
     }
     console.error('[receive_coupon]', e.message);
-    res.json({ code: 500, msg: '领取失败', data: null });
+    res.json({ code: 500, msg: 'No se pudo reclamar.', data: null });
   }
 });
 
@@ -350,7 +350,7 @@ router.get('/wallet_ledger', (req, res) => {
   if (!Number.isSafeInteger(limit) || limit < 1) limit = 20;
   if (limit > 50) limit = 50;
   if (pool !== undefined && pool !== 'balance' && pool !== 'prize_cash') {
-    return res.json({ code: 400, msg: 'ERR_BAD_POOL: pool 须为 balance 或 prize_cash', data: null });
+    return res.json({ code: 400, msg: 'ERR_BAD_POOL: pool debe ser balance o prize_cash', data: null });
   }
   const where = pool ? 'WHERE member_id = ? AND pool = ?' : 'WHERE member_id = ?';
   const args = pool ? [memberId, pool] : [memberId];
@@ -365,7 +365,7 @@ router.get('/wallet_ledger', (req, res) => {
 // 数据面 = lib/wallet.js（balance_mx 分 / prize_cash 分，唯一资金入口）
 router.get('/wallet', (req, res) => {
   const m = getDB().prepare('SELECT balance_mx, prize_cash, currency_code FROM member WHERE id = ?').get(req.user.id);
-  if (!m) return res.json({ code: 404, msg: '会员不存在', data: null });
+  if (!m) return res.json({ code: 404, msg: 'El usuario no existe.', data: null });
   const kycThreshold = Number(process.env.MX_KYC_THRESHOLD_MX) || 200000; // MXN 分（MX$2,000）
   const currency = require('../lib/currency');
   const currencyCode = m.currency_code || 'MXN';
