@@ -27,34 +27,40 @@ function boxEVSnapshots(db) {
   });
 }
 
-// 校验某盒（合并本次保存的行）EV 是否仍 ≥ price
-function validateAfterSave(db, table, id, body) {
-  const mxOf = (row) => { try { return JSON.parse(row.mx_meta || '{}'); } catch { return null; } };
-  if (table === 'blind_box_goods') {
-    const row = db.prepare('SELECT box_id, status, mx_meta FROM blind_box_goods WHERE id = ?').get(id);
-    if (!row) return null;
-    const patchMx = body.mx_meta ? (() => { try { return JSON.parse(body.mx_meta); } catch { return mxOf(row); } })() : mxOf(row);
-    const others = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE box_id = ? AND id != ? AND status = 1').all(row.box_id, id)
-      .map((r) => mxOf(r)).filter(Boolean);
-    const items = [...others, patchMx].filter((m) => m && (row.status === 1 || body.status === undefined || body.status === 1))
-      .map((m) => ({ odds_bps: Number(m.odds_bps) || 0, value: Number(m.value_cents) || 0 }));
-    const box = db.prepare('SELECT extra_config FROM blind_box WHERE id = ?').get(row.box_id);
-    const price = (() => { try { return (JSON.parse(box.extra_config || '{}').mx || {}).price_cents || null; } catch { return null; } })();
-    if (!price || items.length === 0) return null;
-    return fair.validateBoxEV({ price, items });
+// ============ EV 保存铁律守卫（LOOP-K N03 重写；红线 A2 / G-26 / G-28） ============
+// - 五个通用写入口（create/update/batchUpdate/batchStatus 经本守卫；import/delete/batchDelete 已被表级清单挡下）
+// - 盲盒槽位：同一盒的全部受影响槽位一次性合并进计算（多 id 合并校验）；新增槽位（create）按在售计
+// - 盒子上架（update 带 status:1 / batchUpdate data.status:1 / batchStatus status:1）：
+//   必须至少一个在售槽位、Σodds_bps=10000、期望价值 ≥ 售价，缺任一 → 422 且数据不变（N06 再追加回购后期望与回购率区间）
+function mxOfRow(row) { try { return JSON.parse(row.mx_meta || '{}'); } catch { return null; } }
+function boxPriceOf(db, boxId) {
+  const box = db.prepare('SELECT extra_config FROM blind_box WHERE id = ?').get(boxId);
+  if (!box) return null;
+  try { return (JSON.parse(box.extra_config || '{}').mx || {}).price_cents || null; } catch { return null; }
+}
+
+/** 槽位「保存后」的在售项：受影响槽位（affected: Map(id -> {mx, status})）按 patch 合并，其余读库 */
+function activeSlotStates(db, boxId, affected) {
+  const rows = db.prepare('SELECT id, status, mx_meta FROM blind_box_goods WHERE box_id = ?').all(boxId);
+  const out = [];
+  for (const row of rows) {
+    const aff = affected ? affected.get(row.id) : null;
+    const mx = (aff && aff.mx) ? aff.mx : mxOfRow(row);
+    const status = (aff && aff.status !== undefined) ? aff.status : row.status;
+    if (mx && Number(status) === 1) out.push({ odds_bps: Number(mx.odds_bps) || 0, value: Number(mx.value_cents) || 0 });
   }
-  if (table === 'blind_box') {
-    const row = db.prepare('SELECT extra_config FROM blind_box WHERE id = ?').get(id);
-    if (!row) return null;
-    const cfg = body.extra_config || row.extra_config;
-    const price = (() => { try { return (JSON.parse(cfg || '{}').mx || {}).price_cents || null; } catch { return null; } })();
-    const items = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1').all(id)
-      .map((r) => mxOf(r)).filter(Boolean)
-      .map((m) => ({ odds_bps: Number(m.odds_bps) || 0, value: Number(m.value_cents) || 0 }));
-    if (!price || items.length === 0) return null;
-    return fair.validateBoxEV({ price, items });
-  }
-  return null;
+  return out;
+}
+
+/** 本次请求的「目标在售状态」（仅 blind_box 上架判据用） */
+function requestedBoxStatus(action, body) {
+  if (action === 'batchStatus') return body.status;
+  if (action === 'batchUpdate') return body.data ? body.data.status : undefined;
+  return body.status;
+}
+
+function evReject(db, reasons) {
+  return { code: 422, msg: `ERR_EV_BELOW_PRICE: 保存被拒绝（红线 A2）— ${reasons.join('; ')}`, data: { box_evs: boxEVSnapshots(db).slice(0, 12) } };
 }
 
 const GUARD_TABLES = ['blind_box', 'blind_box_goods'];
@@ -64,15 +70,68 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
   const { table, action } = req.params;
   if (!GUARD_TABLES.includes(table) || !GUARD_ACTIONS.includes(action)) return next();
   const db = getDB();
+  const body = req.body || {};
   // batch 形态：{ids:[], data:{}}；单行形态：{id, ...fields}
-  const ids = Array.isArray(req.body && req.body.ids) ? req.body.ids : (req.body && req.body.id ? [req.body.id] : []);
-  const patch = (req.body && req.body.data && Array.isArray(req.body.ids)) ? req.body.data : req.body;
-  if (!ids.length) return next();
-  for (const id of ids) {
-    const r = validateAfterSave(db, table, id, patch || {});
-    if (r && !r.ok) {
-      return res.json({ code: 422, msg: `ERR_EV_BELOW_PRICE: 保存被拒绝（红线 A2）— ${r.reasons.join('; ')}`, data: { box_evs: boxEVSnapshots(db).slice(0, 12) } });
+  const ids = Array.isArray(body.ids) ? body.ids : (body.id ? [body.id] : []);
+  const patch = (body.data && Array.isArray(body.ids)) ? body.data : body;
+
+  // 新建盒子放行（G-26：新建的一律是下架状态，create 里强制写 status=0，不可能在售）
+  if (table === 'blind_box' && action === 'create') return next();
+
+  if (table === 'blind_box') {
+    const turningOn = Number(requestedBoxStatus(action, body)) === 1;
+    for (const id of ids) {
+      const row = db.prepare('SELECT id, extra_config, status FROM blind_box WHERE id = ?').get(id);
+      if (!row) continue;
+      const cfg = body.extra_config || row.extra_config;
+      const price = (() => { try { return (JSON.parse(cfg || '{}').mx || {}).price_cents || null; } catch { return null; } })();
+      const items = activeSlotStates(db, id, null);
+      if (turningOn) {
+        // 上架判据（G-26）：至少一个在售槽位 + Σodds_bps=10000 + EV≥price
+        if (!price || items.length === 0) {
+          return res.json(evReject(db, [`上架判据不满足：${!price ? '缺盒价 mx.price_cents' : ''}${!price && items.length === 0 ? '、' : ''}${items.length === 0 ? '没有在售槽位' : ''}`]));
+        }
+        const r = fair.validateBoxEV({ price, items });
+        if (!r.ok) return res.json(evReject(db, r.reasons));
+      } else if (price && items.length > 0) {
+        // 非上架写：仍强制 Σ/EV 下限（数据不变）
+        const r = fair.validateBoxEV({ price, items });
+        if (!r.ok) return res.json(evReject(db, r.reasons));
+      }
     }
+    return next();
+  }
+
+  // blind_box_goods：受影响槽位按盒分组合并校验（多 id 一次算清，不留「逐个都过、合并才坏」的缝）
+  const byBox = new Map(); // boxId -> Map(id -> {mx, status})
+  for (const id of ids) {
+    const row = db.prepare('SELECT id, box_id, status, mx_meta FROM blind_box_goods WHERE id = ?').get(id);
+    if (!row) continue;
+    if (!byBox.has(row.box_id)) byBox.set(row.box_id, new Map());
+    const mx = patch && patch.mx_meta ? (() => { try { return JSON.parse(patch.mx_meta); } catch { return mxOfRow(row); } })() : mxOfRow(row);
+    const status = (action === 'batchStatus') ? patch.status : (patch && patch.status !== undefined ? patch.status : undefined);
+    byBox.get(row.box_id).set(row.id, { mx, status });
+  }
+  // create：新增槽位按在售计（口径与 update 相同）
+  let newSlot = null;
+  if (action === 'create') {
+    const boxId = body.box_id;
+    if (boxId) {
+      const mx = body.mx_meta ? (() => { try { return JSON.parse(body.mx_meta); } catch { return null; } })() : null;
+      newSlot = (mx && Number(body.status === undefined ? 1 : body.status) === 1)
+        ? { odds_bps: Number(mx.odds_bps) || 0, value: Number(mx.value_cents) || 0 }
+        : null;
+      if (!byBox.has(boxId)) byBox.set(boxId, new Map());
+      byBox.get(boxId).set('new', { mx, status: 1 });
+    }
+  }
+  for (const [boxId, affected] of byBox) {
+    const price = boxPriceOf(db, boxId);
+    const items = activeSlotStates(db, boxId, affected);
+    if (newSlot) items.push(newSlot); // create 的新槽位不在 DB 里，单独并入
+    if (!price || items.length === 0) continue; // 无盒价或无在售槽位的盒子不强制（上架时在 blind_box 分支拦）
+    const r = fair.validateBoxEV({ price, items });
+    if (!r.ok) return res.json(evReject(db, r.reasons));
   }
   return next();
 });

@@ -56,6 +56,15 @@ const SENSITIVE_FIELDS = ['password', 'password_hash', 'salt', 'secret', 'api_ke
 // 只读表（不允许 create/update/delete）
 const READONLY_TABLES = ['money_log', 'prize_record', 'blind_box_order', 'probability_version', 'withdrawal', 'member_bank'];
 
+// 只能经专用接口改动的表（LOOP-K N03 / G-26）：盒价与槽位只允许走带期望价值守卫的专用接口，
+// 通用增删改的 import / delete / batchDelete 一律拒绝（create/update/batchUpdate/batchStatus 另有守卫）
+const PROTECTED_TABLES = ['blind_box', 'blind_box_goods'];
+
+// 通用增删改永不可写列（LOOP-K N03 / G-26）：资金列与会员口令列只能经专用接口改动
+const NEVER_WRITABLE_COLUMNS = {
+  member: ['balance', 'freeze_balance', 'integral', 'commission_income', 'balance_mx', 'prize_cash', 'password'],
+};
+
 // 审计日志表
 function ensureAuditTable(db) {
   db.exec(`
@@ -375,4 +384,6 @@ module.exports = {
   ROLE_PERMISSIONS,
   SENSITIVE_FIELDS,
   READONLY_TABLES,
+  PROTECTED_TABLES,
+  NEVER_WRITABLE_COLUMNS,
 };

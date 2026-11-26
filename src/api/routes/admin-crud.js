@@ -13,9 +13,21 @@
  */
 const express = require('express');
 const { getDB } = require('../lib/db');
-const { adminAuth, requirePermission, filterSensitiveFields, audit } = require('../middleware/admin-auth');
+const { adminAuth, requirePermission, filterSensitiveFields, audit, PROTECTED_TABLES, NEVER_WRITABLE_COLUMNS } = require('../middleware/admin-auth');
 
 const router = express.Router();
+
+// LOOP-K N03（G-26）：通用增删改永不可写列——请求体出现任一列即整个请求被拒，不允许静默忽略
+function rejectNeverWritable(table, objects) {
+  const forbidden = NEVER_WRITABLE_COLUMNS[table];
+  if (!forbidden) return null;
+  for (const obj of objects) {
+    if (!obj || typeof obj !== 'object') continue;
+    const hit = forbidden.find((c) => Object.prototype.hasOwnProperty.call(obj, c));
+    if (hit) return hit;
+  }
+  return null;
+}
 
 // 排除系统表
 const EXCLUDED_TABLES = ['sqlite_sequence', 'admin_audit_log'];
@@ -88,7 +100,8 @@ const ALLOWED_FIELDS = {
   integral_goods_category: ['name', 'status', 'sort'],
   integral_points_goods: ['name', 'points', 'stock', 'status'],
   integral_points_goods_category: ['name', 'status', 'sort'],
-  member: ['mobile', 'email', 'username', 'nickname', 'avatar', 'gender', 'level_id', 'star_level', 'balance', 'freeze_balance', 'integral', 'commission_income', 'invite_code', 'inviter_id', 'status', 'is_demo', 'register_ip', 'last_login_ip', 'last_login_at', 'country_code', 'currency_code'],
+  // LOOP-K N03（G-26）：member 的资金列与口令列为「通用增删改永不可写」，已从白名单移除（只能经专用接口改动）
+  member: ['mobile', 'email', 'username', 'nickname', 'avatar', 'gender', 'level_id', 'star_level', 'invite_code', 'inviter_id', 'status', 'is_demo', 'register_ip', 'last_login_ip', 'last_login_at', 'country_code', 'currency_code'],
   member_address: ['member_id', 'consignee', 'mobile', 'country', 'province', 'city', 'district', 'detail', 'postcode', 'is_default', 'name', 'phone'],
   member_bank: ['member_id', 'bank_name', 'account_name', 'account_no', 'bank_code', 'country', 'is_default'],
   member_card: ['member_id', 'card_id', 'quantity', 'status', 'used_at', 'expired_at', 'obtained_at'],
@@ -234,7 +247,11 @@ router.get('/:table/capabilities',adminAuth,requirePermission('list'),(req,res)=
   const p=req.adminPermissions;
   const operations=p.allResources && p.allActions?['list','detail','create','update','delete','batchDelete','batchUpdate','batchStatus','export','import']:[...(p.resources[table] || [])];
   const readonly=require('../middleware/admin-auth').READONLY_TABLES.includes(table);
-  return res.json({code:200,data:{operations:readonly?operations.filter(x=>!['create','update','delete','batchDelete','batchUpdate','batchStatus','import'].includes(x)):operations,readonly}});
+  const protectedTable=require('../middleware/admin-auth').PROTECTED_TABLES.includes(table); // LOOP-K N03（G-26）
+  const filtered=readonly
+    ?operations.filter(x=>!['create','update','delete','batchDelete','batchUpdate','batchStatus','import'].includes(x))
+    :protectedTable?operations.filter(x=>!['import','delete','batchDelete'].includes(x)):operations;
+  return res.json({code:200,data:{operations:filtered,readonly}});
 });
 
 function listRows(req,res){
@@ -278,8 +295,13 @@ router.post('/:table/create', adminAuth, requirePermission('create'), audit('cre
   if (!isValidTable(table)) {
     return res.json({ code: 400, msg: '无效的表名' });
   }
+  // LOOP-K N03（G-26）：永不可写列整单拒绝
+  const nwHit = rejectNeverWritable(table, [req.body]);
+  if (nwHit) return res.json({ code: 400, msg: 'ERR_FIELD_NOT_WRITABLE', data: { field: nwHit } });
   const allowed = getWritableFields(db, table);
   const body = filterFields(req.body, allowed);
+  // LOOP-K N03（G-26）：新建盒子一律下架——显式写入 status=0，不依赖表默认值，请求体带 status:1 也不生效
+  if (table === 'blind_box') body.status = 0;
   if(table==='admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password))body.password=require('bcryptjs').hashSync(body.password,10);
   const keys = Object.keys(body).filter(k => k !== 'id');
   if (!keys.length) return res.json({ code: 400, msg: '数据为空或字段不允许' });
@@ -306,6 +328,9 @@ router.post('/:table/update', adminAuth, requirePermission('update'), audit('upd
   }
   const { id, ...rawBody } = req.body;
   if (!id) return res.json({ code: 400, msg: '缺少ID' });
+  // LOOP-K N03（G-26）：永不可写列整单拒绝
+  const nwHit = rejectNeverWritable(table, [rawBody]);
+  if (nwHit) return res.json({ code: 400, msg: 'ERR_FIELD_NOT_WRITABLE', data: { field: nwHit } });
   const allowed = getWritableFields(db, table);
   const body = filterFields(rawBody, allowed);
   if(table==='admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password))body.password=require('bcryptjs').hashSync(body.password,10);
@@ -348,6 +373,8 @@ router.post('/:table/delete', adminAuth, requirePermission('delete'), audit('del
   if (!isValidTable(table)) {
     return res.json({ code: 400, msg: '无效的表名' });
   }
+  // LOOP-K N03（G-26）：盒表只能经专用接口改动
+  if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
   const { id } = req.body;
   if (!id) return res.json({ code: 400, msg: '缺少ID' });
   const result = db.prepare(`DELETE FROM ${table} WHERE id = ?`).run(id);
@@ -362,6 +389,8 @@ router.post('/:table/batchDelete', adminAuth, requirePermission('batchDelete'), 
   if (!isValidTable(table)) {
     return res.json({ code: 400, msg: '无效的表名' });
   }
+  // LOOP-K N03（G-26）：盒表只能经专用接口改动
+  if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
   const { ids } = req.body;
   if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: '缺少ID列表' });
   const placeholders = ids.map(() => '?').join(', ');
@@ -377,10 +406,14 @@ router.post('/:table/batchUpdate', adminAuth, requirePermission('update'), audit
   const { ids, data } = req.body;
   if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: '缺少ID列表' });
   if (!data || typeof data !== 'object') return res.json({ code: 400, msg: '缺少更新数据' });
+  // LOOP-K N03（G-26）：永不可写列整单拒绝 + 与 create/update 一致走字段白名单（此前按表真实列放行）
+  const nwHit = rejectNeverWritable(table, [data]);
+  if (nwHit) return res.json({ code: 400, msg: 'ERR_FIELD_NOT_WRITABLE', data: { field: nwHit } });
+  const allowed = getWritableFields(db, table);
   const columns = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
   const updates = {};
   for (const [k, v] of Object.entries(data)) {
-    if (columns.includes(k) && k !== 'id') updates[k] = v;
+    if (allowed.includes(k) && columns.includes(k) && k !== 'id') updates[k] = v;
   }
   if (!Object.keys(updates).length) return res.json({ code: 400, msg: '没有可更新的字段' });
   const setClause = Object.keys(updates).map(k => `${k} = ?`).join(', ');
@@ -409,10 +442,16 @@ router.post('/:table/import', adminAuth, requirePermission('create'), audit('imp
   const { table } = req.params;
   const db = getDB();
   if (!isValidTable(table)) return res.json({ code: 400, msg: '无效的表名' });
+  // LOOP-K N03（G-26）：盒表只能经专用接口改动
+  if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
   const { rows } = req.body;
   if (!Array.isArray(rows) || !rows.length) return res.json({ code: 400, msg: '缺少导入数据' });
+  // LOOP-K N03（G-26）：永不可写列整单拒绝 + 走字段白名单（此前按表真实列放行）
+  const nwHit = rejectNeverWritable(table, rows);
+  if (nwHit) return res.json({ code: 400, msg: 'ERR_FIELD_NOT_WRITABLE', data: { field: nwHit } });
+  const allowed = getWritableFields(db, table);
   const columns = db.prepare(`PRAGMA table_info(${table})`).all().map(c => c.name);
-  const insertable = columns.filter(c => c !== 'id');
+  const insertable = columns.filter(c => c !== 'id' && allowed.includes(c));
   let inserted = 0;
   let failed = 0;
   const errors = [];
