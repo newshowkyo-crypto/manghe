@@ -16,6 +16,7 @@ api.interceptors.request.use(config => {
 
 api.interceptors.response.use(
   response => {
+    if (response.config?.responseType === 'blob') return response
     const body=response.data
     if ([0,1,200].includes(body?.code)) return body
     const message=body?.msg || 'Request failed'

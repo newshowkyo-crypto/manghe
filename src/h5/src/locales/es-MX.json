@@ -2820,6 +2820,7 @@
     "account_hint_CLP": "Verifica que la cuenta de destino sea tuya",
     "account_hint_PEN": "Verifica que la cuenta de destino sea tuya"
   },
+  "kyc": { "title": "Verificación de identidad", "form": "Verifica tu identidad", "doc": "Tipo de documento", "name": "Nombre completo", "image": "Imagen de identificación", "submit": "Enviar verificación", "pending": "Tu verificación está en revisión.", "approved": "Identidad verificada.", "rejected": "Verificación rechazada", "retry": "Enviar de nuevo", "reason": "Motivo" },
   "mxpool": {
     "open_label": "Saldo para abrir cajas",
     "not_retirable": "NO RETIRABLE",

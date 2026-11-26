@@ -30,6 +30,7 @@ database/*.db-wal
 
 # ===== 上传与备份 =====
 uploads/
+private-kyc/
 backups/
 **/uploads/
 **/backups/

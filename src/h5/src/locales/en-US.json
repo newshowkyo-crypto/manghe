@@ -2810,6 +2810,7 @@
     "account_hint_CLP": "Make sure the payout account is your own",
     "account_hint_PEN": "Make sure the payout account is your own"
   },
+  "kyc": { "title": "Identity verification", "form": "Verify your identity", "doc": "Document type", "name": "Full name", "image": "Identification image", "submit": "Submit verification", "pending": "Your verification is under review.", "approved": "Identity verified.", "rejected": "Verification rejected", "retry": "Submit again", "reason": "Reason" },
   "mxpool": {
     "open_label": "Open-box balance",
     "not_retirable": "NOT WITHDRAWABLE",

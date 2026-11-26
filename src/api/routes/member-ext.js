@@ -68,28 +68,9 @@ router.post('/change_password', (req, res) => {
   res.json({ code: 200, msg: '修改成功', data: null });
 });
 
-// ==================== 实名认证 ====================
-// 注意：member 表无 real_name/id_card/is_real_name 字段，此功能需扩展表结构
-// 当前返回未认证状态，不执行不存在的字段操作
-router.get('/auth_status', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const member = db.prepare('SELECT id FROM member WHERE id = ?').get(memberId);
-  if (!member) {
-    return res.json({ code: 404, msg: '用户不存在', data: null });
-  }
-  res.json({ code: 200, msg: 'success', data: {
-    is_real_name: 0,
-    real_name: null,
-    id_card: null,
-  }});
-});
-
-router.post('/real_name_auth', (req, res) => {
-  // member 表无 real_name/id_card/is_real_name 字段，无法执行实名认证
-  // 返回 501 未实现，不执行不存在的字段操作
-  res.json({ code: 501, msg: '实名认证功能未实现：需要扩展 member 表结构', data: null });
-});
+// ==================== 实名认证（本站已退役，改用 /api/user/kyc） ====================
+router.get('/auth_status', require('../lib/feature-retired').featureRetired);
+router.post('/real_name_auth', require('../lib/feature-retired').featureRetired);
 
 // ==================== 余额记录 ====================
 router.get('/balance_records', (req, res) => {
