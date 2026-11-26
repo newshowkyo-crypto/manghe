@@ -37,6 +37,26 @@ function validateBoxEV(box) {
   return { ok, ev, price: Number.isFinite(price) ? price : 0, sumBps, reasons };
 }
 
+/**
+ * 回购后期望校验（LOOP-K N06 / G-28(2)：纯函数，与 validateBoxEV 并列）
+ * recEV = floor(Σ odds_bps × value_cents × cashout_rate_bps ÷ 10^8)；cap = floor(price × 0.95)
+ * @param {object} box { price: 分, items: [{odds_bps, value_cents, cashout_rate_bps}] }
+ * @returns {{ok:boolean, recycle_ev:number, cap:number, reasons:string[]}}
+ */
+function validateRecycleEV(box) {
+  const reasons = [];
+  const price = Number(box && box.price);
+  const items = Array.isArray(box && box.items) ? box.items : [];
+  if (!Number.isFinite(price) || price <= 0) reasons.push('ERR_RTP_INPUT: price 须为正数');
+  if (items.length === 0) reasons.push('ERR_EMPTY_ITEMS: loot table 不能为空');
+  const recycle_ev = Math.floor(items.reduce((s, it) => s + (Number(it.odds_bps) || 0) * (Number(it.value_cents) || 0) * (Number(it.cashout_rate_bps) || 0), 0) / 1e8);
+  const cap = Number.isFinite(price) && price > 0 ? Math.floor(price * 0.95) : 0;
+  if (reasons.length === 0 && recycle_ev > cap) {
+    reasons.push(`ERR_RECYCLE_EV_OVER_CAP: 回购后期望 ${recycle_ev} > cap ${cap}（售价×95%）`);
+  }
+  return { ok: reasons.length === 0, recycle_ev, cap, reasons };
+}
+
 /** 抛错版本：后台保存事务前调用（J18），EV<price 或 Σbps≠10000 直接拒绝 */
 function assertBoxValid(box) {
   const r = validateBoxEV(box);
@@ -56,5 +76,6 @@ module.exports = {
   ...guarantee,
   ...verify,
   validateBoxEV,
+  validateRecycleEV,
   assertBoxValid,
 };

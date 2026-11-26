@@ -1,0 +1,77 @@
+{
+  "file": "E:\\海外盲盒\\base\\src\\api\\.env",
+  "keys": [
+    {
+      "key": "JWT_SECRET",
+      "nonEmpty": true
+    },
+    {
+      "key": "MX_PSP_SECRET",
+      "nonEmpty": false
+    },
+    {
+      "key": "PSP_MX",
+      "nonEmpty": false
+    },
+    {
+      "key": "GENERIC_PSP_BASE_URL",
+      "nonEmpty": false
+    },
+    {
+      "key": "GENERIC_PSP_API_KEY",
+      "nonEmpty": false
+    },
+    {
+      "key": "GENERIC_PSP_SECRET",
+      "nonEmpty": false
+    },
+    {
+      "key": "DLOCAL_LOGIN",
+      "nonEmpty": false
+    },
+    {
+      "key": "DLOCAL_TRANS_KEY",
+      "nonEmpty": false
+    },
+    {
+      "key": "DLOCAL_SECRET",
+      "nonEmpty": false
+    },
+    {
+      "key": "GENERIC_PAYOUT_BASE_URL",
+      "nonEmpty": false
+    },
+    {
+      "key": "GENERIC_PAYOUT_API_KEY",
+      "nonEmpty": false
+    },
+    {
+      "key": "GENERIC_PAYOUT_SECRET",
+      "nonEmpty": false
+    },
+    {
+      "key": "TWILIO_ACCOUNT_SID",
+      "nonEmpty": false
+    },
+    {
+      "key": "TWILIO_AUTH_TOKEN",
+      "nonEmpty": false
+    },
+    {
+      "key": "TPL_MODE",
+      "nonEmpty": false
+    },
+    {
+      "key": "SKYDROPX_API_KEY",
+      "nonEmpty": false
+    },
+    {
+      "key": "VAPID_PRIVATE_KEY",
+      "nonEmpty": false
+    },
+    {
+      "key": "PUBLIC_BASE_URL",
+      "nonEmpty": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "短信通道（验证码登录真实化）",
+    "ok": false,
+    "hint": "配 SMS_PROVIDER=aliyun|twilio + SMS_ALIYUN_ACCESS_KEY_ID/SECRET/SIGN_NAME/TEMPLATE_CODE（或 TWILIO 三项）"
+  },
+  {
+    "name": "支付通道（dLocal 多国真实化）",
+    "ok": false,
+    "hint": "配 DLOCAL_LOGIN/DLOCAL_TRANS_KEY/DLOCAL_SECRET 并设 DLOCAL_MOCK=off；MX SPEI/OXXO 同步配 MX_PSP_SECRET"
+  },
+  {
+    "name": "数据外发通道（CAPI/3PL/VAPID/汇率源）",
+    "ok": false,
+    "hint": "TRACK_MOCK 关+Meta token、ESTAFETA_KEY、VAPID 密钥对、FX_URL（见 preflight-check 3-6 项）"
+  },
+  {
+    "name": "AML 阈值合规定稿（CO/CL/PE）",
+    "ok": false,
+    "hint": "写入 track_settings aml_co、cl、pe 并置 provisional=false（合规复核）"
+  },
+  {
+    "name": "素材运营（banner 配置+上传组件）",
+    "ok": false,
+    "hint": "admin「Banners Home」页配置至少 1 张；上传组件已就绪"
+  },
+  {
+    "name": "商品运营（mx_meta 编辑端点）",
+    "ok": true,
+    "hint": "端点已就绪（/admin/boxmeta/:boxId）——恒 ✔，运营入口 /mx/box_meta"
+  },
+  {
+    "name": "登录通道（验证码登录可达+微信扫码）",
+    "ok": true,
+    "hint": "验证码端点已就绪（恒 ✔）；微信扫码需开放平台凭证后接入（当前 Pronto 占位）"
+  },
+  {
+    "name": "MX 真实收款（编排 Provider=mock，非模拟适配器）",
+    "ok": false,
+    "hint": "设 PSP_MX=dlocal（+DLOCAL_* 凭证）或 PSP_MX=generic（+GENERIC_PSP_BASE_URL/API_KEY/SECRET，自有/D0 通道）——沙箱联调后开流量；缺省 MX 走模拟适配器，生产被 L03 mock-guard 拒"
+  },
+  {
+    "name": "回调验签密钥安全（MX_PSP_SECRET ≥32 位强随机）",
+    "ok": false,
+    "hint": "配 ≥32 位强随机 MX_PSP_SECRET（dev 默认值/短密钥在生产会拒绝启动与回调验签）"
+  },
+  {
+    "name": "出金真实通道（generic 代付插槽）",
+    "ok": false,
+    "hint": "PAYOUT_MODE=real + PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET（D0 通道带代付即填即用；回调 /api/callback/payout/generic）"
+  },
+  {
+    "name": "3PL 真实通道（Provider=mock）",
+    "ok": false,
+    "hint": "设 TPL_MODE=skydropx（推荐：SKYDROPX_API_KEY 一个 key 发 Estafeta/PaquetExpress/99minutos/DHL/FedEx）或 TPL_MODE=estafeta"
+  },
+  {
+    "name": "数字码真库存（非 seed_pool，digital SKU 全覆盖）",
+    "ok": false,
+    "hint": "以下 SKU 真实码为 0：1,5,7,10,11…；用 scripts/import-digital-codes.js --file codes.csv 导入"
+  }
+]

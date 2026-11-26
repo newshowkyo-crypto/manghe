@@ -1,0 +1,121 @@
+[
+  {
+    "id": "SEC-01",
+    "anonymousStatus": 200,
+    "seedRetired": false,
+    "serverSeedReturned": true,
+    "seedCharacters": 64
+  },
+  {
+    "id": "SEC-01-PREDICT",
+    "predictedTicket": 94949207,
+    "actualTicket": 94949207,
+    "predictionMatched": true
+  },
+  {
+    "id": "FUND-01",
+    "codes": [
+      200,
+      200
+    ],
+    "differentOpenIds": true,
+    "charged": 59800
+  },
+  {
+    "id": "FUND-02",
+    "code": 422,
+    "runBefore": 10,
+    "runAfterFailedRequest": 9
+  },
+  {
+    "id": "FUND-03",
+    "code": 200,
+    "awarded": 10,
+    "remainingRun": 8
+  },
+  {
+    "id": "INV-01",
+    "stockBefore": 0,
+    "stockAfter": 0,
+    "prizesAwarded": 10
+  },
+  {
+    "id": "SHIP-01",
+    "codes": [
+      200,
+      200
+    ],
+    "shippingRecords": 2,
+    "prizeStatus": 0,
+    "quotedFee": 12000,
+    "balanceDebited": 0
+  },
+  {
+    "id": "SHIP-02",
+    "recycleAfterShippingCode": 200,
+    "prizeCashAdded": 8000
+  },
+  {
+    "id": "FAIR-01",
+    "guaranteed": true,
+    "verificationMatch": false,
+    "ticket": 11681112,
+    "recordedGoods": 131,
+    "recomputedGoods": 130
+  },
+  {
+    "id": "FAIR-02",
+    "historicalVerificationAfterConfigChange": false,
+    "usesCurrentConfiguration": true
+  },
+  {
+    "id": "AUTH-01",
+    "registerWithoutAdultDeclaration": 200
+  },
+  {
+    "id": "AUTH-02",
+    "registerWithSmsStatus": 500,
+    "code": 500,
+    "msg": "服务器内部错误"
+  },
+  {
+    "id": "AUTH-03",
+    "ageConfirmationStatus": 500,
+    "code": 500
+  },
+  {
+    "id": "ADDR-01",
+    "invalidPhoneAndMissingPostcodeCodes": [
+      200,
+      200
+    ],
+    "numberOfDefaultAddresses": 3
+  },
+  {
+    "id": "PAY-01",
+    "configSaveCode": 200,
+    "userChannelsStillPresent": [
+      "spei",
+      "oxxo",
+      "card",
+      "usdt"
+    ],
+    "disabledChannelOrderCode": 200
+  },
+  {
+    "id": "ADM-01",
+    "correctPathCode": 500,
+    "frontendPathStatus": 404,
+    "frontendPathCode": 404
+  },
+  {
+    "id": "ADM-02",
+    "batchPricePatchCode": 200,
+    "savedPrice": 1
+  },
+  {
+    "id": "OPS-01",
+    "ready": 2,
+    "total": 12
+  }
+]

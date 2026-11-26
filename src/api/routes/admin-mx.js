@@ -48,9 +48,18 @@ function activeSlotStates(db, boxId, affected) {
     const aff = affected ? affected.get(row.id) : null;
     const mx = (aff && aff.mx) ? aff.mx : mxOfRow(row);
     const status = (aff && aff.status !== undefined) ? aff.status : row.status;
-    if (mx && Number(status) === 1) out.push({ odds_bps: Number(mx.odds_bps) || 0, value: Number(mx.value_cents) || 0 });
+    if (mx && Number(status) === 1) out.push({ odds_bps: Number(mx.odds_bps) || 0, value: Number(mx.value_cents) || 0, rate_bps: slotRateBps(mx) });
   }
   return out;
+}
+
+// N06/G-28：槽位回购率——读 mx_meta.cashout_rate_bps，缺省按履约类型（cash_direct 9000）
+const RATE_FALLBACK = { digital: 9200, dropship: 8500, stock: 8000 };
+function slotRateBps(mx) {
+  const v = Number(mx.cashout_rate_bps);
+  if (Number.isInteger(v) && v >= 8000 && v <= 9200) return v;
+  if (mx.special === 'cash_direct') return 9000;
+  return RATE_FALLBACK[mx.fulfill_type] || 8500;
 }
 
 /** 本次请求的「目标在售状态」（仅 blind_box 上架判据用） */
@@ -87,6 +96,8 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
       const cfg = body.extra_config || row.extra_config;
       const price = (() => { try { return (JSON.parse(cfg || '{}').mx || {}).price_cents || null; } catch { return null; } })();
       const items = activeSlotStates(db, id, null);
+      const rateBad = items.find((it) => it.rate_bps < 8000 || it.rate_bps > 9200);
+      if (rateBad) return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: 槽位回购率须为 8000..9200 bps（N06/G-28）', data: null });
       if (turningOn) {
         // 上架判据（G-26）：至少一个在售槽位 + Σodds_bps=10000 + EV≥price
         if (!price || items.length === 0) {
@@ -94,10 +105,14 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
         }
         const r = fair.validateBoxEV({ price, items });
         if (!r.ok) return res.json(evReject(db, r.reasons));
+        const rc = fair.validateRecycleEV({ price, items: items.map((it) => ({ odds_bps: it.odds_bps, value_cents: it.value, cashout_rate_bps: it.rate_bps })) });
+        if (!rc.ok) return res.json(evReject(db, rc.reasons)); // N06/G-28(2)：回购后期望 ≤ 售价×95%
       } else if (price && items.length > 0) {
-        // 非上架写：仍强制 Σ/EV 下限（数据不变）
+        // 非上架写：仍强制 Σ/EV 下限 + 回购后期望（数据不变）
         const r = fair.validateBoxEV({ price, items });
         if (!r.ok) return res.json(evReject(db, r.reasons));
+        const rc = fair.validateRecycleEV({ price, items: items.map((it) => ({ odds_bps: it.odds_bps, value_cents: it.value, cashout_rate_bps: it.rate_bps })) });
+        if (!rc.ok) return res.json(evReject(db, rc.reasons));
       }
     }
     return next();
@@ -120,7 +135,7 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
     if (boxId) {
       const mx = body.mx_meta ? (() => { try { return JSON.parse(body.mx_meta); } catch { return null; } })() : null;
       newSlot = (mx && Number(body.status === undefined ? 1 : body.status) === 1)
-        ? { odds_bps: Number(mx.odds_bps) || 0, value: Number(mx.value_cents) || 0 }
+        ? { odds_bps: Number(mx.odds_bps) || 0, value: Number(mx.value_cents) || 0, rate_bps: slotRateBps(mx) }
         : null;
       if (!byBox.has(boxId)) byBox.set(boxId, new Map());
       byBox.get(boxId).set('new', { mx, status: 1 });
@@ -131,8 +146,12 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
     const items = activeSlotStates(db, boxId, affected);
     if (newSlot) items.push(newSlot); // create 的新槽位不在 DB 里，单独并入
     if (!price || items.length === 0) continue; // 无盒价或无在售槽位的盒子不强制（上架时在 blind_box 分支拦）
+    const rateBad = items.find((it) => (it.rate_bps < 8000 || it.rate_bps > 9200));
+    if (rateBad) return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: 槽位回购率须为 8000..9200 bps（N06/G-28）', data: null });
     const r = fair.validateBoxEV({ price, items });
     if (!r.ok) return res.json(evReject(db, r.reasons));
+    const rcG = fair.validateRecycleEV({ price, items: items.map((it) => ({ odds_bps: it.odds_bps, value_cents: it.value, cashout_rate_bps: it.rate_bps })) });
+    if (!rcG.ok) return res.json(evReject(db, rcG.reasons)); // N06/G-28(2)
   }
   return next();
 });
@@ -173,7 +192,7 @@ router.get('/recycle/rates/list', adminAuth, requirePermission('list'), audit('l
   const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
   let rates;
   try { rates = row ? JSON.parse(row.value) : null; } catch { rates = null; }
-  if (!rates) rates = { digital: 9200, dropship: 8500, stock: 8000, cash_direct: 10000 };
+  if (!rates) rates = { digital: 9200, dropship: 8500, stock: 8000, cash_direct: 9000 }; // N06/G-28：现金直出缺省 9000
   return res.json({ code: 200, msg: 'success', data: { rates } });
 });
 
@@ -182,7 +201,7 @@ router.post('/recycle/rates/update', adminAuth, requirePermission('update'), aud
   const { rates } = req.body || {};
   if (!rates || typeof rates !== 'object') return res.json({ code: 400, msg: 'rates 必填', data: null });
   for (const [k, v] of Object.entries(rates)) {
-    if (!Number.isInteger(v) || v < 1000 || v > 10000) return res.json({ code: 422, msg: `${k} 回收率须为 1000..10000 bps`, data: null });
+    if (!Number.isInteger(v) || v < 8000 || v > 9200) return res.json({ code: 422, msg: `${k} 回收率须为 8000..9200 bps（N06/G-28 红线）`, data: null });
   }
   const before = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
   db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
@@ -327,9 +346,25 @@ router.post('/boxmeta/:boxId', adminAuth, requirePermission('update'), audit('up
   }
   // EV 守卫（红线：Σodds=10000、EV≥price 本国币口径——复用 fair 内核同款）
   const fair = require('../services/fair');
+  // N06/G-28：每个槽位的回购率须在 8000..9200（显式传入的才校验区间；缺省由履约类型补）
+  for (const it of items) {
+    const v = it.cashout_rate_bps;
+    if (v !== undefined && (!Number.isInteger(v) || v < 8000 || v > 9200)) {
+      return res.json({ code: 422, msg: 'ERR_RATE_OUT_OF_RANGE: cashout_rate_bps 须为 8000..9200 bps（N06/G-28）', data: null });
+    }
+  }
   const evr = fair.validateBoxEV({ price: price_cents, items: items.map((i) => ({ odds_bps: it0(i, 'odds_bps'), value: it0(i, 'value_cents') })) });
   function it0(o, k) { return Number(o[k]) || 0; }
   if (!evr.ok) return res.json({ code: 422, msg: 'ERR_EV_INVALID: ' + evr.reasons.join('; '), data: null });
+  // N06/G-28(2)：回购后期望 ≤ 售价×95%（缺省费率按槽位现有 mx_meta 的履约类型）
+  const rcItems = items.map((i) => {
+    const cur = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE id = ?').get(i.bg_id);
+    let mx = {}; try { mx = JSON.parse((cur && cur.mx_meta) || '{}'); } catch { mx = {}; }
+    const merged = { ...mx, ...i };
+    return { odds_bps: it0(i, 'odds_bps'), value_cents: it0(i, 'value_cents'), cashout_rate_bps: slotRateBps(merged) };
+  });
+  const rc = fair.validateRecycleEV({ price: price_cents, items: rcItems });
+  if (!rc.ok) return res.json({ code: 422, msg: 'ERR_RECYCLE_EV_OVER_CAP: ' + rc.reasons.join('; '), data: { recycle_ev: rc.recycle_ev, cap: rc.cap } });
   // 落库：extra_config.mx.price_cents + 各品 mx_meta（保留其他 mx 键合并写入）
   const tx = db.transaction(() => {
     let cfg = {};

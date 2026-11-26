@@ -201,7 +201,7 @@ test('N03 新建盒子：带 status:1 与不带 status 都落库为 0（显式�
   assert.strictEqual(JSON.stringify(db.prepare('SELECT id, status FROM blind_box WHERE id IN (?, ?) ORDER BY id').all(id1, 8100)), before, '两只盒子状态都不变');
   t.diagnostic('batchStatus 双盒上架（一只缺槽位）-> 422，两只均保持下架');
   // 给 id1 配齐合规槽位与盒价后上架 → 200
-  db.prepare("UPDATE blind_box SET extra_config = '{\"mx\":{\"price_cents\":10000}}' WHERE id = ?").run(id1);
+  db.prepare("UPDATE blind_box SET extra_config = '{\"mx\":{\"price_cents\":29900}}' WHERE id = ?").run(id1); // N06：29900 使回收后期望达标（30000×0.92=27600 ≤ 28405）
   db.prepare(`INSERT INTO blind_box_goods (id, box_id, goods_name, rate, status, mx_meta) VALUES (11, ?, 'OK', 10000, 1, '${okMx(10000, 30000)}')`).run(id1);
   const rok = await call(SUPER, 'POST', '/admin/blind_box/update', { id: id1, status: 1 });
   assert.strictEqual(rok.body && rok.body.code, 200, '配齐后上架应 200，实际 ' + JSON.stringify(rok.body).slice(0, 120));
@@ -232,11 +232,11 @@ test('N03 下架盒子的槽位改坏 EV → 422；boxmeta 对下架盒照常且
   assert.strictEqual(r.body && r.body.code, 422, '下架盒改价使 EV<price 应 422，实际 ' + JSON.stringify(r.body).slice(0, 120));
   assert.strictEqual(JSON.stringify(db.prepare('SELECT id, mx_meta FROM blind_box_goods WHERE box_id = 8001 ORDER BY id').all()), before, '数据不变');
   // boxmeta 合法保存：price 10000、槽位 1 面 30000（bets 5000）→ EV=15000 ≥ 10000
-  const rb = await call(SUPER, 'POST', '/admin/boxmeta/8001', { price_cents: 10000, items: [
+  const rb = await call(SUPER, 'POST', '/admin/boxmeta/8001', { price_cents: 29900, items: [ // N06：盒价 29900 使 recEV 27600 ≤ 28405
     { bg_id: 1, odds_bps: 5000, value_cents: 30000 },
     { bg_id: 2, odds_bps: 5000, value_cents: 30000 },
   ] });
-  assert.strictEqual(rb.body && rb.body.code, 200, 'boxmeta 合法保存应 200，实际 ' + JSON.stringify(rb.body).slice(0, 120));
+  assert.strictEqual(rb.body && rb.body.code, 200, 'boxmeta 合法保存应 200，实际 ' + JSON.stringify(rb.body).slice(0, 160));
   assert.strictEqual(db.prepare('SELECT status FROM blind_box WHERE id = 8001').get().status, 0, 'boxmeta 不改在售状态');
 });
 

@@ -122,8 +122,8 @@ function buildSkus() {
   for (const v of CASH_VALUES) {
     skus.push({
       category: 102, name: `Saldo SPEI MX$${v / 100}`,
-      msrp: v, fulfill: 'digital', rate: 10000, deliverable: ['*'], stock: -1,
-      age: 'all', special: 'cash_direct',
+      msrp: v, fulfill: 'digital', rate: 9000, deliverable: ['*'], stock: -1,
+      age: 'all', special: 'cash_direct', // N06/G-28：现金直出回购率 9000
     });
   }
   // 3) 大件 100（20%）
@@ -185,7 +185,7 @@ function pickItems(skus, box) {
   const picked = [];
   const used = new Set();
   const take = (arr) => {
-    const cand = arr.filter((s) => !used.has(s.id) && s.msrp >= P * 0.25 && s.msrp <= P * 40);
+    const cand = arr.filter((s) => !used.has(s.id) && s.msrp >= P * 0.05 && s.msrp <= P * 40); // N06：下限 0.05P——保留便宜锚品使 EV 可压到 1.025P
     if (!cand.length) return null;
     const s = cand[Math.floor(Math.random() * cand.length)];
     used.add(s.id);
@@ -208,17 +208,24 @@ function pickItems(skus, box) {
     const filler = skus.filter((s) => s.special === 'cash_direct' && !used.has(s.id)).slice(0, 8 - picked.length);
     filler.forEach((s) => { used.add(s.id); picked.push(s); });
   }
+  // N06/G-28：可行性锚——必须有一个 msrp ≤ 0.7P 的锚品，否则 EV 压不到 1.025P（回收后期望会破 0.95P 上限）
+  if (!picked.some((s) => s.msrp <= P * 0.7)) {
+    const anchorCand = skus.filter((s) => !used.has(s.id) && s.msrp <= P * 0.7).sort((a, b) => a.msrp - b.msrp)[0];
+    if (anchorCand) { used.add(anchorCand.id); picked.push(anchorCand); }
+  }
   return picked;
 }
 
 function solveOdds(items, price) {
-  const target = price * 1.08; // 目标 EV=price×1.08（余量），验收门槛 ×1.02
+  // N06/G-28：目标 EV=price×1.025——须同时满足 EV≥1.02P（验收）与 回购后期望 ≤0.95P
+  //（回购率上限 9200bps → recEV ≤ EV×0.92 ≤ 0.943P）；原 1.08 目标会突破回购上限
+  const target = price * 1.025;
   const evAt = (k) => {
     const w = items.map((it) => 1 / Math.pow(it.msrp, k));
     const tot = w.reduce((a, b) => a + b, 0);
     return items.reduce((s, it, i) => s + (w[i] / tot) * it.msrp, 0);
   };
-  let lo = 0.3, hi = 6.0; // k 越大越压低 EV
+  let lo = 0.3, hi = 40.0; // k 越大越压低 EV（N06：上限 40——同质价格选品需要大 k 才能压到 1.025P）
   for (let i = 0; i < 40; i++) {
     const mid = (lo + hi) / 2;
     if (evAt(mid) > target) lo = mid; else hi = mid;
@@ -297,9 +304,12 @@ function main() {
       odds_bps: bps[i], value: it.msrp,
     }));
     const evr = fair.validateBoxEV({ price: box.price, items: mxItems });
-    const pass = evr.ok && evr.ev >= box.price * 1.02;
+    // N06：回购后期望（rate 取 SKU 回购率；recEV ≤ 0.95×price）
+    const recEv = Math.floor(items.reduce((s2, it, i2) => s2 + bps[i2] * it.msrp * (it.rate / 10000), 0) / 10000); // rate 为 bps
+    const cap = Math.floor(box.price * 0.95);
+    const pass = evr.ok && evr.ev >= box.price * 1.02 && recEv <= cap;
     if (!pass) allPass = false;
-    console.log(`[盒 ${box.id}] ${box.name} price=${box.price} EV=${evr.ev} Σbps=${bps.reduce((a,b)=>a+b,0)} items=${items.length} ${pass ? 'PASS' : 'FAIL'}`);
+    console.log(`[盒 ${box.id}] ${box.name} price=${box.price} EV/P=${(evr.ev / box.price).toFixed(3)} recEV/P=${(recEv / box.price).toFixed(3)} Σbps=${bps.reduce((a,b)=>a+b,0)} items=${items.length} ${pass ? 'PASS' : 'FAIL'}`);
 
     insBox.run(box.id, box.name, 'normal', box.price / 100, box.id,
       JSON.stringify({ mx: { price_cents: box.price, guarantee: { enabled: true, max_draws: 30, top_percent: 20 } } }));
@@ -326,6 +336,7 @@ function main() {
   const badSum = Object.entries(sumByBox).filter(([b, s]) => s !== 10000);
   const ageBoxes = db.prepare("SELECT count(DISTINCT id) c FROM blind_box WHERE id >= 8001").get().c;
   console.log('[seed-prizes-mx] 自检: goods=' + cnt, 'boxes=' + boxCnt, 'Σbps异常盒=' + badSum.length, '全盒保底配置=YES');
+  console.log('[seed-prizes-mx] 每盒两比值（期望价值÷售价 | 回购后期望÷售价）见上 12 行 [盒 …] 行');
   if (cnt !== 500 || boxCnt !== 12 || badSum.length || !allPass) {
     console.error('[seed-prizes-mx] 自检 FAIL');
     process.exit(1);

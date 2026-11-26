@@ -4,7 +4,7 @@
       <template #header><b>品类Tasa de reciclaje表（bps）</b>（变更留痕；刷新 = 同步到全部 MX 商品 mx_meta）</template>
       <el-form label-width="180px" style="max-width: 520px">
         <el-form-item v-for="(label, key) in LABELS" :key="key" :label="label">
-          <el-input-number v-model="rates[key]" :min="1000" :max="10000" :step="100" />
+          <el-input-number v-model="rates[key]" :min="8000" :max="9200" :step="100" />
           <span class="hint">{{ (rates[key] / 100).toFixed(2) }}%</span>
         </el-form-item>
         <el-form-item>
@@ -19,11 +19,11 @@
 <script>
 import api from '../../utils/api'
 
-const LABELS = { digital: '数字品 (digital)', dropship: '代采 (dropship)', stock: '自囤 (stock)', cash_direct: '现金直出券（固定 100%）' }
+const LABELS = { digital: '数字品 (digital)', dropship: '代采 (dropship)', stock: '自囤 (stock)', cash_direct: '现金直出券（9000）' }
 
 export default {
   name: 'MxRecycleRates',
-  data() { return { rates: { digital: 9200, dropship: 8500, stock: 8000, cash_direct: 10000 }, LABELS, saving: false, refreshing: false } },
+  data() { return { rates: { digital: 9200, dropship: 8500, stock: 8000, cash_direct: 9000 }, LABELS, saving: false, refreshing: false } },
   async mounted() {
     try { const r = await api.get('/recycle/rates/list'); this.rates = r.data.rates } catch (e) { /* interceptor */ }
   },

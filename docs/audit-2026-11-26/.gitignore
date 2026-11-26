@@ -1,0 +1,5 @@
+evidence/local-runtime.json
+evidence/*.db
+evidence/*.db-wal
+evidence/*.db-shm
+evidence/*.db-journal

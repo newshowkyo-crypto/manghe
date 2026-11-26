@@ -38,13 +38,13 @@ test('H03：GET boxmeta（解析 mx_meta+EV 快照）', () => {
 test('H03：保存合法→落库（保留其他 mx 键）；Σ破坏/EV 破坏/负值 422', () => {
   // 合法保存必须全品提交（守卫按整盒 Σ=10000 校验——单品提交会被正确拒绝）
   call('/boxmeta/:boxId', 'post', { price_cents: 29900, items: [
-    { bg_id: 1, odds_bps: 5000, value_cents: 30000, cashout_rate_bps: 9300, fulfill_type: 'stock' },
+    { bg_id: 1, odds_bps: 5000, value_cents: 30000, cashout_rate_bps: 9000, fulfill_type: 'stock' },
     { bg_id: 2, odds_bps: 5000, value_cents: 30000 },
   ] }, { boxId: '8001' });
   const db = getDB();
   const mx = JSON.parse(db.prepare('SELECT mx_meta FROM blind_box_goods WHERE id=1').get().mx_meta);
   assert.strictEqual(mx.value_cents, 30000);
-  assert.strictEqual(mx.cashout_rate_bps, 9300);
+  assert.strictEqual(mx.cashout_rate_bps, 9000);
   assert.strictEqual(mx.fulfill_type, 'stock', 'fulfill 更新');
   assert.strictEqual(mx.odds_bps, 5000, '未传键保留');
   const cfg = JSON.parse(db.prepare('SELECT extra_config FROM blind_box WHERE id=8001').get().extra_config);

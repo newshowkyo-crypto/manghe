@@ -201,7 +201,14 @@ async function main() {
   // ---- 10 红线自检：prize_cash 变动仅回收/提现；赠送仅 balance ----
   const pc = m.prize_cash;
   const cashoutSum = db.prepare("SELECT COALESCE(SUM(amount+fee),0) s FROM cashout WHERE member_id = ? AND status IN ('review','approved','paid')").get(m.id).s;
-  const recycleSum = db.prepare('SELECT COALESCE(SUM(value_basis),0) s FROM prize_record WHERE member_id = ? AND status = 1').get(m.id).s;
+  // N06/G-28(3)：回购入账按回购时实际生效的费率折算（不再按 100% 面值求和）
+  const recycled = db.prepare('SELECT value_basis, goods_id FROM prize_record WHERE member_id = ? AND status = 1').all(m.id);
+  const recycleSum = recycled.reduce((sum, r) => {
+    const bg = db.prepare('SELECT mx_meta FROM blind_box_goods WHERE id = ?').get(r.goods_id);
+    let rateBps = 8500;
+    try { const mx = JSON.parse((bg && bg.mx_meta) || '{}'); rateBps = Number(mx.cashout_rate_bps) || ({ digital: 9200, dropship: 8500, stock: 8000 })[mx.fulfill_type] || 8500; } catch {}
+    return sum + Math.floor((Number(r.value_basis) || 0) * rateBps / 10000);
+  }, 0);
   assert('10 资金守恒 prize_cash', pc === recycleSum - cashoutSum, `pc=${pc} rec=${recycleSum} co=${cashoutSum}`);
   const bonusInCash = db.prepare("SELECT count(*) c FROM campaign_reward_log WHERE pool = 'prize_cash' AND config_key NOT IN ('__none__')").get().c;
   assert('10 赠送仅 balance（无活动进 prize_cash）', bonusInCash === 0, 'rows=' + bonusInCash);

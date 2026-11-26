@@ -1,5 +1,5 @@
 // 回购服务（任务卡 J16 / M3 / 红线 A1 + API规格 §2）
-// 回购价 = value_basis × 品类回收率（digital 9200 / dropship 8500 / stock 8000 bps；cash_direct 10000）
+// 回购价 = value_basis × 品类回收率（全部奖品 8000–9200 bps；LOOP-K N06/G-28：现金直出 100% 特例已删除）
 // 防并发红线：UPDATE ... WHERE status=0 条件更新，changes=0 → 409 整单回滚
 //   （参考 reference/blindbox-pay/app/service/BlindboxService.php recovery() 的 status=0 条件删除模式）
 const wallet = require('./wallet');
@@ -16,7 +16,10 @@ function loadRecycleParams(db, prizeId, memberId) {
   let mx = null;
   try { mx = bg && bg.mx_meta ? JSON.parse(bg.mx_meta) : null; } catch { mx = null; }
   if (!mx) return { error: 'MX_META_MISSING' };
-  const rateBps = mx.special === 'cash_direct' ? 10000 : (Number(mx.cashout_rate_bps) || FALLBACK_RATE_BY_FULFILL[mx.fulfill_type] || 8500);
+  // LOOP-K N06（G-28）：现金直出品与其它奖品一样读 mx_meta.cashout_rate_bps，缺省按履约类型；
+  // 越界（<8000 或 >9200）不按越界值回购——按履约类型缺省纠正
+  let rateBps = Number(mx.cashout_rate_bps) || FALLBACK_RATE_BY_FULFILL[mx.fulfill_type] || 8500;
+  if (rateBps < 8000 || rateBps > 9200) rateBps = FALLBACK_RATE_BY_FULFILL[mx.fulfill_type] || 8500;
   return {
     prize_id: prize.id,
     goods_id: prize.goods_id,

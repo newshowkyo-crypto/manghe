@@ -306,6 +306,15 @@ function makeSandbox() {
 /** 夹具库：schema.sql + 全部 .js 迁移 + 测试会员 / 管理员；返回句柄供快照用 */
 function buildFixtureDb(dbPath) {
   process.env.MX_DB_PATH = dbPath;
+  // lib/db 在模块加载时缓存 dbPath，且 middleware/auth、各路由都持有它的引用——
+  // 换库必须清掉整个 API 目录的 require 缓存重载（同进程多次 startApp 的坑，fund-redline 实测）
+  {
+    try { require(path.join(API_DIR, 'lib/db')).close(); } catch { /* 未开 */ }
+    const runtimeDirs = ['lib', 'middleware', 'routes', 'services', 'config'].map((d) => path.resolve(API_DIR, d) + path.sep);
+    for (const k of Object.keys(require.cache)) {
+      if (!k.includes('node_modules') && runtimeDirs.some((d) => k.startsWith(d))) delete require.cache[k];
+    }
+  }
   try { fs.unlinkSync(dbPath); } catch { /* 首次 */ }
   try { fs.unlinkSync(dbPath + '-wal'); } catch { /* 无 wal */ }
   try { fs.unlinkSync(dbPath + '-shm'); } catch { /* 无 shm */ }
@@ -367,7 +376,11 @@ function stopApp(handle) {
   if (!handle) return Promise.resolve();
   for (const t of handle.timers || []) clearInterval(t);
   return new Promise((resolve) => {
-    handle.server.close(() => resolve());
+    handle.server.close(() => {
+      // 同进程多次 startApp 必须重置 lib/db 单例（否则沿用被删文件的旧连接、夹具表全部失踪）
+      try { require(path.join(API_DIR, 'lib/db')).close(); } catch { /* 已关 */ }
+      resolve();
+    });
     try { handle.server.closeAllConnections(); } catch { /* 旧版本无此方法 */ }
   });
 }
