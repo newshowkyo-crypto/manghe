@@ -46,7 +46,7 @@ router.get('/get_agreement', (req, res) => {
 });
 
 // ==================== 盲盒 ====================
-router.get('/get_blind_box_by_type', (req, res) => {
+router.get('/get_blind_box_by_type', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const { type } = req.query;
   const db = getDB();
   let boxes;
@@ -77,7 +77,7 @@ router.get('/get_blind_box_odds', (req, res) => {
   res.json({ code: 200, msg: 'success', data: odds });
 });
 
-router.get('/get_blind_box_of_tower_max', (req, res) => {
+router.get('/get_blind_box_of_tower_max', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const db = getDB();
   // 爬塔盲盒：box_type=6（原 H5 PtIndex 用 box_type=6）
   const box = db.prepare("SELECT * FROM blind_box WHERE status=1 AND (box_type GLOB '[0-9]*' AND CAST(box_type AS REAL)=6) ORDER BY sort DESC, id DESC LIMIT 1").get();
@@ -183,7 +183,7 @@ router.get('/get_config/service', (req, res) => {
   res.json({ code: 200, msg: 'success', data: config ? JSON.parse(config.value || '{}') : {} });
 });
 
-router.get('/get_config/tower', (req, res) => {
+router.get('/get_config/tower', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const db = getDB();
   // tower_level 实际列名是 level_no（不是 level）
   const levels = db.prepare('SELECT * FROM tower_level ORDER BY level_no ASC').all();
@@ -243,7 +243,7 @@ router.get('/get_present_list', (req, res) => {
 });
 
 // ==================== PX 盲盒详情（擂台） ====================
-router.get('/get_pxbox_detail', handle(req=>ring.getDetail(getDB(), req.query.id, req.query.type)));
+router.get('/get_pxbox_detail', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>ring.getDetail(getDB(), req.query.id, req.query.type)));
 
 // ==================== 银行列表（LOOP-K N01：随上游提现链路下线，G-20） ====================
 router.get('/get_sys_bank', require('../lib/feature-retired').featureRetired);
@@ -261,13 +261,13 @@ router.get('/get_user_tasks', (req, res) => {
 });
 
 // ==================== Pata 配置（爬塔） ====================
-router.get('/pata_config', handle(req=>tower.getConfigDetail(getDB(), req.user?.id ?? null, req.query.blind_box_id ?? req.query.box_id ?? null)));
+router.get('/pata_config', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>tower.getConfigDetail(getDB(), req.user?.id ?? null, req.query.blind_box_id ?? req.query.box_id ?? null)));
 
 // ==================== Pata 等级详情（爬塔） ====================
-router.get('/pata_level_detail', handle(req=>tower.getLevelDetail(getDB(), req.query.level)));
+router.get('/pata_level_detail', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>tower.getLevelDetail(getDB(), req.query.level)));
 
 // ==================== 塔排行（爬塔） ====================
-router.get('/towerRank', handle(req=>tower.getRank(getDB())));
+router.get('/towerRank', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>tower.getRank(getDB())));
 
 // ==================== 爬塔挑战 ====================
 router.post('/tower_challenge', authMiddleware, require('../lib/feature-retired').featureRetired); // LOOP-K N02：爬塔写冻结字段，恒 410（G-91 例外）
@@ -281,22 +281,22 @@ router.get('/get_blind_source_box_goods', (req, res) => {
 });
 
 // ==================== LT 概率（擂台箱号） ====================
-router.get('/get_lt_odds', handle(req=>ring.getLtOdds(getDB(), req.query.box_id ?? req.query.blind_box_id, req.query.xiang_number)));
+router.get('/get_lt_odds', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>ring.getLtOdds(getDB(), req.query.box_id ?? req.query.blind_box_id, req.query.xiang_number)));
 
 // ==================== PK 房间列表（擂台） ====================
-router.get('/get_pkhouse_list', handle(req=>ring.getPkHouseList(getDB(), req.query.status)));
+router.get('/get_pkhouse_list', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>ring.getPkHouseList(getDB(), req.query.status)));
 
 // ==================== 擂台挑战 ====================
-router.post('/ring_challenge', authMiddleware, handle(req=>ring.challenge(getDB(), req.user.id, req.body.box_id ?? req.body.blind_box_id, req.body.pk_value ?? req.body.pk_integer)));
+router.post('/ring_challenge', authMiddleware, require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>ring.challenge(getDB(), req.user.id, req.body.box_id ?? req.body.blind_box_id, req.body.pk_value ?? req.body.pk_integer)));
 
 // ==================== 领主信息 ====================
-router.get('/lord_detail', handle(req=>lord.getLordDetail(getDB(), req.query.box_id ?? req.query.blind_box_id)));
+router.get('/lord_detail', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>lord.getLordDetail(getDB(), req.query.box_id ?? req.query.blind_box_id)));
 
 // ==================== 领主挑战者数量 ====================
-router.get('/get_challengers_count', handle(req=>lord.getChallengersCount(getDB(), req.query.blind_box_id ?? req.query.box_id)));
+router.get('/get_challengers_count', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>lord.getChallengersCount(getDB(), req.query.blind_box_id ?? req.query.box_id)));
 
 // ==================== 领主领取箱号 ====================
-router.post('/lord_acquire', authMiddleware, handle(req=>lord.acquireXiang(getDB(), req.user.id, req.body.box_id ?? req.body.blind_box_id, req.body.xiang_number)));
+router.post('/lord_acquire', authMiddleware, require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>lord.acquireXiang(getDB(), req.user.id, req.body.box_id ?? req.body.blind_box_id, req.body.xiang_number)));
 
 // ==================== 会员等级 ====================
 router.get('/get_member_level', require('../lib/feature-retired').featureRetired); // LOOP-K N22/N21 M7：上游 VIP 等级关闭（G-54）

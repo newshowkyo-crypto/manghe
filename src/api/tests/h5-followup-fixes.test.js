@@ -553,6 +553,7 @@ test('追加修复 4｜needAuth 追加的 7 个路由名：游客访问一律拦
   evalModule(read(path.join(H5SRC, 'router/index.js')), {
     'vue-router': { createRouter: (opts) => { routes = opts.routes; return { beforeEach: (fn) => guards.push(fn) }; }, createWebHashHistory: () => ({}) },
     './legacy': evalModule(read(path.join(H5SRC, 'router/legacy.js'))),
+    './legacy-gameplay': evalModule(read(path.join(H5SRC, 'router/legacy-gameplay.js'))),
   }, {});
   assert.ok(Array.isArray(routes) && routes.length > 50, 'createRouter 未收到路由表');
   const authGuard = guards.find((g) => g.toString().includes('mx:open-gate'));
@@ -1242,6 +1243,7 @@ test('LOOP-K N02｜My.vue：每日签到入口解析为 /campaign/signin；路�
   evalModule(read(path.join(H5SRC, 'router/index.js')), {
     'vue-router': { createRouter: (opts) => { routes = opts.routes; return { beforeEach: (fn) => guards.push(fn) }; }, createWebHashHistory: () => ({}) },
     './legacy': evalModule(read(path.join(H5SRC, 'router/legacy.js'))),
+    './legacy-gameplay': evalModule(read(path.join(H5SRC, 'router/legacy-gameplay.js'))),
   }, {});
   const flat = [];
   (function walk(rs) { for (const r of rs) { flat.push(r); if (r.children) walk(r.children); } })(routes);

@@ -8,7 +8,7 @@ const { getDB } = require('../lib/db');
 const router = express.Router();
 
 // ==================== 排行榜信息 ====================
-router.get('/get_rank_info', (req, res) => {
+router.get('/get_rank_info', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const { interval = 'daily', uid } = req.query;
   const db = getDB();
   
@@ -37,7 +37,7 @@ router.get('/get_rank_info', (req, res) => {
 });
 
 // ==================== 额外端点 ====================
-router.get('/get_rank_prize_info', (req, res) => {
+router.get('/get_rank_prize_info', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const db = getDB();
   const prizes = db.prepare('SELECT * FROM rank_prize_log ORDER BY id DESC LIMIT 10').all();
   res.json({ code: 200, msg: 'success', data: prizes });

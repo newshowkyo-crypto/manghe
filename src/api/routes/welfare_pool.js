@@ -15,13 +15,13 @@ function handle(action){return(req,res)=>{try{return res.json({code:200,msg:'suc
 
 // ==================== 福利池详情 ====================
 // R15-P0-03: 详情需要鉴权以获取会员资格/参与记录（原站契约 detail 带会员上下文）
-router.get('/detail', authMiddleware, handle(req=>pool.getDetail(getDB(), req.query.id, req.user?.id ?? null)));
+router.get('/detail', authMiddleware, require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>pool.getDetail(getDB(), req.query.id, req.user?.id ?? null)));
 
 // ==================== 福利池列表 ====================
-router.get('/list', handle(req=>pool.getList(getDB(), req.query.page, req.query.limit)));
+router.get('/list', require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>pool.getList(getDB(), req.query.page, req.query.limit)));
 
 // ==================== 参与福利池 ====================
-router.post('/join', authMiddleware, handle(req=>pool.join(getDB(), req.user.id, req.body.pool_id ?? req.body.id, req.body.num ?? 1)));
-router.get('/join', authMiddleware, handle(req=>pool.join(getDB(), req.user.id, req.query.pool_id ?? req.query.id, req.query.num ?? 1)));
+router.post('/join', authMiddleware, require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>pool.join(getDB(), req.user.id, req.body.pool_id ?? req.body.id, req.body.num ?? 1)));
+router.get('/join', authMiddleware, require('../lib/legacy-gameplay').legacyGameplayGuard, handle(req=>pool.join(getDB(), req.user.id, req.query.pool_id ?? req.query.id, req.query.num ?? 1)));
 
 module.exports=router;

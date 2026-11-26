@@ -8,7 +8,7 @@ const { getDB } = require('../lib/db');
 const router = express.Router();
 
 // ==================== 爬塔排行榜 ====================
-router.get('/tower', (req, res) => {
+router.get('/tower', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const db = getDB();
   const { uid } = req.query;
   
@@ -58,7 +58,7 @@ router.get('/tower', (req, res) => {
 });
 
 // ==================== 通用排行榜 ====================
-router.get('/index', (req, res) => {
+router.get('/index', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const db = getDB();
   const { type = 'consume', uid } = req.query;
   

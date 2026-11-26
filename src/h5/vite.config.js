@@ -15,6 +15,10 @@ const proxy = Object.fromEntries(['/api', '/uploads', '^/assets/(?:admin|data|h5
 
 // https://vite.dev/config/
 export default defineConfig({
+  // LOOP-K N23（G-91）：旧玩法开关经 define 注入 import.meta.env（Vite 只把 VITE_ 前缀变量交给 import.meta.env）
+  define: {
+    'import.meta.env.V6_LEGACY_GAMEPLAY': JSON.stringify(process.env.V6_LEGACY_GAMEPLAY || ''),
+  },
   plugins: [
     vue(),
     VitePWA({

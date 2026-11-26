@@ -8,7 +8,7 @@ const { getDB } = require('../lib/db');
 const router = express.Router();
 
 // ==================== 盲盒列表（R4-P1-04: 恢复） ====================
-router.get('/list', (req, res) => {
+router.get('/list', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const { page = 1, limit = 20, type, box_type, a_type, is_hot, is_new } = req.query;
   const db = getDB();
   

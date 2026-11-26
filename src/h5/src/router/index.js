@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { legacyDetail, legacyAddress } from './legacy'
+import { isLegacyGameplay } from './legacy-gameplay'
 
 const routes = [
   {
@@ -133,8 +134,9 @@ let _regionPolicy = null
 // P0 修复：process.env 在浏览器运行时不存在（Vite build 静态替换才通过，dev 直接白屏）→ import.meta.env
 const LEGACY_GAMEPLAY_ON = import.meta.env.V6_LEGACY_GAMEPLAY === 'on'
 router.beforeEach((to, from, next) => {
-  if (!LEGACY_GAMEPLAY_ON && /^(yfs|ddp|lord|ring|pt|welfarePool|welfare)/.test(to.path)) {
-    return next('/shop')
+  // LOOP-K N23（G-91）：旧玩法页未开开关时重定向到首页（名单见 legacy-gameplay.js；/gameplay/welfare/* 不受影响）
+  if (!LEGACY_GAMEPLAY_ON && isLegacyGameplay(to.path)) {
+    return next('/')
   }
   next()
 })

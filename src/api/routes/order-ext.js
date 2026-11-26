@@ -74,7 +74,7 @@ router.post('/recharge', (req, res) => {
 
 // ==================== 提现与旧开盒订单查询（LOOP-K N01：上游提现链路下线，G-20） ====================
 router.post('/withdraw', require('../lib/feature-retired').featureRetired);
-router.get('/list', require('../lib/feature-retired').featureRetired);
+router.get('/list', require('../lib/feature-retired').featureRetired); // LOOP-K N01：上游商城订单查询（G-20）；与旧玩法守卫无关，恒 410（N23 核对后保持）
 
 router.get('/detail/:order_no', (req, res) => {
   const memberId = req.user.id;

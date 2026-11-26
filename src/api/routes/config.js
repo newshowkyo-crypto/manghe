@@ -34,7 +34,7 @@ router.get('/agreement/:type', (req, res) => {
 });
 
 // R6-P1-02: 爬塔配置
-router.get('/tower', (req, res) => {
+router.get('/tower', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const db = getDB();
   // 查询 tower_level 表，获取所有塔层配置
   const levels = db.prepare(`
@@ -64,7 +64,7 @@ router.get('/tower', (req, res) => {
 });
 
 // R6-P1-02: 福利池配置
-router.get('/welfare_pool', (req, res) => {
+router.get('/welfare_pool', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const db = getDB();
   const { page = 1, limit = 200 } = req.query;
   

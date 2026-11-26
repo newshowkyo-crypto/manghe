@@ -9,7 +9,7 @@ const { getDB } = require('../lib/db');
 const router = express.Router();
 
 // ==================== 霸主记录列表 ====================
-router.get('/list', (req, res) => {
+router.get('/list', require('../lib/legacy-gameplay').legacyGameplayGuard, (req, res) => {
   const { page = 1, limit = 20 } = req.query;
   const db = getDB();
   
