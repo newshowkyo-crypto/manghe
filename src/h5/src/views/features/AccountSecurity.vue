@@ -23,7 +23,14 @@
         icon="warning-o"
         @click="$router.push('/features/selfExclusion')"
       />
-      <!-- N25 客服入口预留位 -->
+      <!-- N25（G-56）：客服入口——后台配置了 WhatsApp 号码才显示 -->
+      <van-cell
+        v-if="waLink"
+        :title="t('onlineService.whatsapp_service')"
+        is-link
+        icon="chat-o"
+        @click="openWhatsApp"
+      />
     </van-cell-group>
 
     <!-- 密码规则提示 -->
@@ -169,7 +176,31 @@ const loadData = async () => {
   }
 }
 
-onMounted(loadData)
+// N25（G-56）：客服 WhatsApp——读同一份配置；配置了才显示，新窗口打开
+const waLink = ref('')
+function normalizeWhatsApp(raw) {
+  const digits = String(raw || '').replace(/[\s\-()+]/g, '')
+  if (!/^\d+$/.test(digits)) return null
+  if (/^52\d{10}$/.test(digits)) return '521' + digits.slice(2)
+  if (/^\d{10}$/.test(digits)) return '521' + digits
+  return null
+}
+const openWhatsApp = () => {
+  if (waLink.value) window.open(waLink.value, '_blank', 'noopener,noreferrer')
+}
+
+const loadServiceConfig = async () => {
+  try {
+    const res = await api.get('/common/get_config/service')
+    const n = normalizeWhatsApp((res.data || {}).whatsapp)
+    waLink.value = n ? 'https://wa.me/' + n : ''
+  } catch (e) { /* 未配置时无入口 */ }
+}
+
+onMounted(() => {
+  loadData()
+  loadServiceConfig()
+})
 </script>
 
 <style scoped>

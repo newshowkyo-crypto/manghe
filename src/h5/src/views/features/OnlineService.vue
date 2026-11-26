@@ -2,19 +2,31 @@
   <div class="online-service">
     <van-nav-bar :title="$t('onlineService.title')" left-arrow @click-left="$router.back()" />
 
-    <!-- 客服入口 -->
-    <div class="service-grid">
-      <div
+    <!-- 客服入口（LOOP-K N25 / G-56：WhatsApp 链接由后台配置驱动；未配置时不渲染） -->
+    <div class="service-grid" v-if="waLink || servicePhone">
+      <a
+        v-if="waLink"
         class="service-card"
-        v-for="item in serviceItems"
-        :key="item.key"
-        @click="handleService(item)"
+        :href="waLink"
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <div class="service-icon-wrap" :style="{ background: item.bg }">
-          <van-icon :name="item.icon" size="28" :color="item.color" />
+        <div class="service-icon-wrap" style="background: rgba(7, 193, 96, 0.12)">
+          <van-icon name="chat-o" size="28" color="var(--success)" />
         </div>
-        <div class="service-name">{{ item.name }}</div>
-        <div class="service-desc">{{ item.desc }}</div>
+        <div class="service-name">{{ $t('onlineService.whatsapp_service') }}</div>
+        <div class="service-desc">{{ $t('onlineService.whatsapp_desc') }}</div>
+      </a>
+      <div
+        v-if="servicePhone"
+        class="service-card"
+        @click="handlePhone"
+      >
+        <div class="service-icon-wrap" style="background: rgba(25, 137, 250, 0.12)">
+          <van-icon name="phone-o" size="28" color="var(--info)" />
+        </div>
+        <div class="service-name">{{ $t('onlineService.phone_service') }}</div>
+        <div class="service-desc">{{ servicePhone }}</div>
       </div>
     </div>
 
@@ -43,11 +55,13 @@
       </van-collapse-item>
     </van-collapse>
 
-    <!-- 底部联系按钮 -->
-    <div class="bottom-bar">
-      <van-button type="primary" block round icon="service-o" @click="contactService">
-        {{ $t('onlineService.contact_online_service') }}
-      </van-button>
+    <!-- 底部联系按钮（N25：同一个 WhatsApp 链接；未配置时不渲染） -->
+    <div class="bottom-bar" v-if="waLink">
+      <a class="wa-btn" :href="waLink" target="_blank" rel="noopener noreferrer">
+        <van-button type="success" block round icon="chat-o">
+          {{ $t('onlineService.whatsapp_write_us') }}
+        </van-button>
+      </a>
     </div>
   </div>
 </template>
@@ -66,85 +80,37 @@ const activeFaq = ref('')
 const config = ref({})
 // 客服电话由 /common/get_config/service 提供；不再内置中国 400 号码兜底（MX 站未配置时留空）
 const servicePhone = ref('')
-const serviceWechat = ref('')
 const customFaqList = ref([])
 
-const serviceItems = computed(() => [
-  {
-    key: 'online',
-    name: t('onlineService.online_service'),
-    desc: t('onlineService.online_service_desc'),
-    icon: 'service-o',
-    color: 'var(--brand-primary-text)',
-    bg: 'rgba(255, 169, 51, 0.12)'
-  },
-  {
-    key: 'phone',
-    name: t('onlineService.phone_service'),
-    desc: servicePhone.value,
-    icon: 'phone-o',
-    color: 'var(--info)',
-    bg: 'rgba(25, 137, 250, 0.12)'
-  },
-  {
-    key: 'wechat',
-    name: t('onlineService.wechat_service'),
-    desc: serviceWechat.value || t('onlineService.wechat_service_desc'),
-    icon: 'wechat-o',
-    color: 'var(--success)',
-    bg: 'rgba(7, 193, 96, 0.12)'
-  }
-])
+// N25（G-56）：渲染前用与后端相同的规则校验号码——绕过保存接口写进去的非法值按未配置处理
+function normalizeWhatsApp(raw) {
+  const digits = String(raw || '').replace(/[\s\-()+]/g, '')
+  if (!/^\d+$/.test(digits)) return null
+  if (/^52\d{10}$/.test(digits)) return '521' + digits.slice(2)
+  if (/^\d{10}$/.test(digits)) return '521' + digits
+  return null
+}
+
+const waLink = computed(() => {
+  const n = normalizeWhatsApp(config.value.whatsapp)
+  return n ? 'https://wa.me/' + n : ''
+})
+
+const handlePhone = () => {
+  showToast(t('onlineService.phone_template', { phone: servicePhone.value }))
+}
 
 const faqList = computed(() => {
   if (customFaqList.value.length) return customFaqList.value
   return [
-    {
-      id: '1',
-      question: t('onlineService.faq_1_question'),
-      answer: t('onlineService.faq_1_answer')
-    },
-    {
-      id: '2',
-      question: t('onlineService.faq_2_question'),
-      answer: t('onlineService.faq_2_answer')
-    },
-    {
-      id: '3',
-      question: t('onlineService.faq_3_question'),
-      answer: t('onlineService.faq_3_answer')
-    },
-    {
-      id: '4',
-      question: t('onlineService.faq_4_question'),
-      answer: t('onlineService.faq_4_answer')
-    },
-    {
-      id: '5',
-      question: t('onlineService.faq_5_question'),
-      answer: t('onlineService.faq_5_answer')
-    },
-    {
-      id: '6',
-      question: t('onlineService.faq_6_question'),
-      answer: t('onlineService.faq_6_answer')
-    }
+    { id: '1', question: t('onlineService.faq_1_question'), answer: t('onlineService.faq_1_answer') },
+    { id: '2', question: t('onlineService.faq_2_question'), answer: t('onlineService.faq_2_answer') },
+    { id: '3', question: t('onlineService.faq_3_question'), answer: t('onlineService.faq_3_answer') },
+    { id: '4', question: t('onlineService.faq_4_question'), answer: t('onlineService.faq_4_answer') },
+    { id: '5', question: t('onlineService.faq_5_question'), answer: t('onlineService.faq_5_answer') },
+    { id: '6', question: t('onlineService.faq_6_question'), answer: t('onlineService.faq_6_answer') }
   ]
 })
-
-const handleService = (item) => {
-  if (item.key === 'online') {
-    contactService()
-  } else if (item.key === 'phone') {
-    showToast(t('onlineService.phone_template', { phone: item.desc }))
-  } else if (item.key === 'wechat') {
-    showToast(t('onlineService.wechat_scan_tip'))
-  }
-}
-
-const contactService = () => {
-  showToast(t('onlineService.connecting'))
-}
 
 const loadConfig = async () => {
   try {
@@ -160,9 +126,6 @@ const loadConfig = async () => {
     if (data.phone) {
       servicePhone.value = data.phone
     }
-    if (data.wechat) {
-      serviceWechat.value = data.wechat
-    }
     if (data.faq_list?.length) {
       customFaqList.value = data.faq_list
     }
@@ -177,94 +140,18 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.online-service {
-  min-height: 100vh;
-  background: var(--bg-page);
-  padding-bottom: 80px;
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 12px;
-}
-.service-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px 8px;
-  background: var(--bg-card-solid);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.2s;
-}
-.service-card:active { transform: scale(0.96); }
-.service-icon-wrap {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 8px;
-}
-.service-name {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--text-primary);
-}
-.service-desc {
-  font-size: var(--fs-2xs);
-  color: var(--text-placeholder);
-  margin-top: 2px;
-}
-
-.work-time-card {
-  margin: 12px;
-  padding: 14px 16px;
-  background: var(--bg-card-solid);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-}
-.card-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-bold);
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-.work-time-text {
-  font-size: var(--fs-sm);
-  color: var(--text-secondary);
-}
-
-.section-title-bar {
-  padding: 12px 16px 8px;
-}
-.section-title {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-bold);
-  color: var(--text-primary);
-}
-
-.faq-list {
-  margin: 0 12px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.bottom-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 10px 15px;
-  background: var(--bg-card-solid);
-  border-top: 1px solid var(--border-color);
-}
+.online-service { min-height: 100vh; background: var(--bg-page); padding-bottom: 80px; }
+.service-grid { display: flex; gap: 12px; padding: 16px 12px 0; }
+.service-card { flex: 1; background: var(--bg-card-solid); border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: var(--shadow-card); color: inherit; text-decoration: none; display: block; }
+.service-icon-wrap { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+.service-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.service-desc { font-size: 12px; color: var(--text-secondary); margin-top: 4px; word-break: break-all; }
+.work-time-card { margin: 16px 12px 0; padding: 14px 16px; background: var(--bg-card-solid); border-radius: 12px; box-shadow: var(--shadow-card); }
+.card-title { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.work-time-text { font-size: 14px; color: var(--text-primary); margin-top: 6px; }
+.section-title-bar { padding: 16px 16px 8px; }
+.section-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.faq-list { margin: 0 12px; }
+.bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px 16px; background: var(--bg-page); }
+.wa-btn { display: block; text-decoration: none; }
 </style>

@@ -190,6 +190,45 @@ router.post('/mxpsp/channels/update', adminAuth, requirePermission('update'), au
 // ============ /admin/recycle/rates 回收率表（变更留痕） ============
 const RATES_KEY = 'recycle_rates';
 
+// ============ /admin/mx/service_config 客服配置（LOOP-K N25 / G-56）：WhatsApp 号码读取与保存 ============
+const SERVICE_CONFIG_KEY = 'service_config';
+
+function normalizeWhatsAppDigits(raw) {
+  const digits = String(raw || '').replace(/[\s\-()+]/g, '');
+  if (!/^\d+$/.test(digits)) return null;
+  if (/^52\d{10}$/.test(digits)) return '521' + digits.slice(2); // 统一为 52 + 1 + 10 位（wa.me 墨西哥移动号标准形；任务卡验收 4(a) 样例 5215512345678）
+  if (/^\d{10}$/.test(digits)) return '521' + digits;
+  return null;
+}
+
+router.get('/mx/service_config', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const row = db.prepare('SELECT value FROM sys_config WHERE key = ?').get(SERVICE_CONFIG_KEY);
+  let cfg = {};
+  try { cfg = row ? JSON.parse(row.value || '{}') : {}; } catch { cfg = {}; }
+  return res.json({ code: 200, msg: 'success', data: { config: cfg, whatsapp: cfg.whatsapp || '' } });
+});
+
+router.post('/mx/service_config', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+  const db = getDB();
+  const { whatsapp } = req.body || {};
+  const row = db.prepare('SELECT value FROM sys_config WHERE key = ?').get(SERVICE_CONFIG_KEY);
+  let cfg = {};
+  try { cfg = row ? JSON.parse(row.value || '{}') : {}; } catch { cfg = {}; }
+  if (whatsapp === undefined) return res.json({ code: 400, msg: 'whatsapp 字段必填（空串表示取消配置）', data: null });
+  if (String(whatsapp).trim() === '') {
+    delete cfg.whatsapp; // 清空 = 取消配置
+  } else {
+    const digits = normalizeWhatsAppDigits(whatsapp);
+    if (!digits) return res.json({ code: 422, msg: 'ERR_BAD_WHATSAPP: el número debe tener 10 dígitos (o 52 + 10 dígitos)', data: null });
+    cfg.whatsapp = digits; // 10 位本地号补成 52 + 10 位
+  }
+  db.prepare(`INSERT INTO sys_config (key, value) VALUES (?, ?)
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value`)
+    .run(SERVICE_CONFIG_KEY, JSON.stringify(cfg));
+  return res.json({ code: 200, msg: 'success', data: { whatsapp: cfg.whatsapp || '' } });
+});
+
 // ============ /admin/mx/self_exclusion 自助排除名单（LOOP-K N24 / G-55；只读，后台不提供解除） ============
 router.get('/mx/self_exclusion/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
   const db = getDB();
