@@ -16,7 +16,14 @@
         icon="lock"
         @click="openPasswordDialog"
       />
-      <!-- N24 自助排除、N25 客服入口预留位 -->
+      <!-- N24（G-55/红线 8）：自助排除入口（只进不出，页面内无解除按钮） -->
+      <van-cell
+        :title="t('selfExclusion.title')"
+        is-link
+        icon="warning-o"
+        @click="$router.push('/features/selfExclusion')"
+      />
+      <!-- N25 客服入口预留位 -->
     </van-cell-group>
 
     <!-- 密码规则提示 -->

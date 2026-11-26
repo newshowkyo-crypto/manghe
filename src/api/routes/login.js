@@ -129,6 +129,10 @@ router.post('/sms_login', (req, res) => {
       member = db.prepare('SELECT * FROM member WHERE id = ?').get(created.id);
     }
     if (member.status !== 1) return res.json({ code: 403, msg: 'Cuenta deshabilitada', data: null });
+    // LOOP-K N24（G-55）：自助排除生效中拒绝登录（send_sms 不拦）
+    if (require('../lib/self-exclusion').isSelfExcluded(member)) {
+      return res.json({ code: 403, msg: require('../lib/self-exclusion').selfExclusionMsg(member), data: null });
+    }
     db.prepare('UPDATE sms_code_log SET used = 1 WHERE id = ?').run(row.id); // 单次消费（建号成功后）
     const token = jwt.sign({ id: member.id, mobile: m, auth_state: require('../lib/session-state').fingerprint('member', { id: member.id, password: member.password }, JWT_SECRET) }, JWT_SECRET, { expiresIn: '7d' }); // H05：对齐既有签发形状
     return res.json({ code: 200, msg: 'success', data: { token, id: member.id, mobile: m } });

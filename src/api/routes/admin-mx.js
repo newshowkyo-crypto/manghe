@@ -190,6 +190,23 @@ router.post('/mxpsp/channels/update', adminAuth, requirePermission('update'), au
 // ============ /admin/recycle/rates 回收率表（变更留痕） ============
 const RATES_KEY = 'recycle_rates';
 
+// ============ /admin/mx/self_exclusion 自助排除名单（LOOP-K N24 / G-55；只读，后台不提供解除） ============
+router.get('/mx/self_exclusion/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+  const db = getDB();
+  const excludedNow = require('../lib/self-exclusion');
+  const rows = db.prepare("SELECT id, mobile, nickname, self_excluded_at, self_excluded_until FROM member WHERE self_excluded_at IS NOT NULL ORDER BY self_excluded_at DESC LIMIT 500").all();
+  const list = rows.map((r) => ({
+    id: r.id,
+    mobile: r.mobile,
+    nickname: r.nickname,
+    self_excluded_at: r.self_excluded_until ? r.self_excluded_until : r.self_excluded_at,
+    self_excluded_until: r.self_excluded_until,
+    permanent: !r.self_excluded_until,
+    active: excludedNow.isSelfExcluded(r),
+  }));
+  return res.json({ code: 200, msg: 'success', data: { list } });
+});
+
 router.get('/recycle/rates/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
   const db = getDB();
   const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);

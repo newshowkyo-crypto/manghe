@@ -32,12 +32,16 @@ module.exports = function authMiddleware(req, res, next) {
 
     // 实时查询会员状态
     const db = getDB();
-    const member = db.prepare('SELECT id, status, password FROM member WHERE id = ?').get(decoded.id);
+    const member = db.prepare('SELECT id, status, password, self_excluded_at, self_excluded_until FROM member WHERE id = ?').get(decoded.id);
     if (!member) {
       return res.status(401).json({ code: 401, msg: '账号不存在' });
     }
     if (member.status !== 1) {
       return res.status(403).json({ code: 403, msg: '账号已被禁用' });
+    }
+    // LOOP-K N24（G-55）：自助排除生效中 → 令牌立即失效（充值下单/开盒/出金/回购/发货等入口一处覆盖）
+    if (require('../lib/self-exclusion').isSelfExcluded(member)) {
+      return res.status(403).json({ code: 403, msg: require('../lib/self-exclusion').selfExclusionMsg(member) });
     }
     if(!require('../lib/session-state').valid('member',member,JWT_SECRET,decoded.auth_state)) {
       return res.status(401).json({code:401,msg:'登录状态已失效，请重新登录'});

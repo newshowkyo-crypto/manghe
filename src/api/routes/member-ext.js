@@ -46,6 +46,26 @@ router.get('/security', (req, res) => {
   res.json({ code: 200, msg: 'success', data: member });
 });
 
+// 自助排除提交（LOOP-K N24 / G-55 / 红线 8）：期限三选一，提交后立即生效；排除期内不提供任何解除途径
+router.post('/self_exclusion', (req, res) => {
+  const memberId = req.user.id;
+  const { period } = req.body || {};
+  const db = getDB();
+  if (!['30d', '90d', 'permanent'].includes(period)) {
+    return res.json({ code: 422, msg: 'ERR_BAD_PERIOD: elige 30 días, 90 días o permanente', data: null });
+  }
+  const member = db.prepare('SELECT id, self_excluded_at, self_excluded_until FROM member WHERE id = ?').get(memberId);
+  if (!member) return res.json({ code: 404, msg: '用户不存在', data: null });
+  if (require('../lib/self-exclusion').isSelfExcluded(member)) {
+    // 排除期内重复提交被拒，截止时间不得缩短或取消
+    return res.json({ code: 409, msg: 'ERR_ALREADY_EXCLUDED: tu cuenta ya está en exclusión voluntaria', data: null });
+  }
+  const at = new Date().toISOString();
+  const until = period === 'permanent' ? null : new Date(Date.now() + (period === '30d' ? 30 : 90) * 24 * 60 * 60 * 1000).toISOString();
+  db.prepare('UPDATE member SET self_excluded_at = ?, self_excluded_until = ? WHERE id = ?').run(at, until, memberId);
+  res.json({ code: 200, msg: 'success', data: { self_excluded_at: at, self_excluded_until: until } });
+});
+
 // 首次设置密码（LOOP-K N18 / G-59）：验证码登录的账户没有旧密码——凭当前令牌即可设置，
 // 只对 has_password = 0 的账户生效；成功后返回新令牌（令牌绑定口令哈希，不返回当前会话会立即失效）
 router.post('/set_password', (req, res) => {

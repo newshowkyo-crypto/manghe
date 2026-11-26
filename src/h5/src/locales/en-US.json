@@ -1,5 +1,16 @@
 {
-  "common": {
+    "selfExclusion": {
+  "title": "Self-exclusion",
+  "30d": "30 days",
+  "90d": "90 days",
+  "permanent": "Permanent",
+  "consequence": "During the exclusion you will not be able to log in, deposit, open boxes or withdraw. It cannot be cancelled before it ends.",
+  "confirm_btn": "Confirm self-exclusion",
+  "confirm_title": "Confirm self-exclusion",
+  "confirm_yes": "Yes, exclude me",
+  "done": "Self-exclusion activated"
+  },
+"common": {
     "confirm": "Confirm",
     "cancel": "Cancel",
     "save": "Save",

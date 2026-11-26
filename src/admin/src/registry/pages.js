@@ -35,6 +35,7 @@ export const PAGES = [
   { path: '/mx/cashout_review', name: 'Revisión de retiros', module: 'MX Management', type: 'custom', component: 'mx/MxCashoutReview' },
   { path: '/mx/shipping_desk', name: 'Envíos', module: 'MX Management', type: 'custom', component: 'mx/MxShippingDesk' },
   { path: '/mx/recycle_rates', name: 'MXTasa de reciclaje表', module: 'MX Management', type: 'custom', component: 'mx/MxRecycleRates' },
+  { path: '/mx/self_exclusion', name: 'Exclusión voluntaria', module: 'MX Management', type: 'custom', component: 'mx/MxSelfExclusion' },
   { path: '/mx/ev_audit', name: 'Auditoría EV MX', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
   { path: '/mx/campaign_admin', name: 'Campañas MX', module: 'MX Management', type: 'custom', component: 'mx/MxCampaignAdmin' },
   { path: '/mx/agency_admin', name: 'Comisiones de agencia MX', module: 'MX Management', type: 'custom', component: 'mx/MxAgencyAdmin' },

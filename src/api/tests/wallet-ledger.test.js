@@ -29,6 +29,7 @@ function runMigrations(db, list) {
   for (const m of list) require('../migrations/' + m)(db);
   db.exec(fs.readFileSync(path.resolve(__dirname, '../../../database/mx-migrations/track-agency-campaign.sql'), 'utf-8'));
   require('../migrations/034_wallet_ledger')(db); // N05/G-77：夹具库补流水表（只补建表，不改断言）
+  require('../migrations/032_self_exclusion')(db); // N24/G-55：middleware/auth 现在会读 self_excluded_* 两列（执行书 §3 第 9(b)）
   return db;
 }
 

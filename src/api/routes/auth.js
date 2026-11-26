@@ -31,7 +31,7 @@ router.post('/login', loginLimiter, (req, res) => {
 
   const db = getDB();
   const user = db.prepare(`
-    SELECT id, mobile, password, nickname, avatar, balance, integral, status
+    SELECT id, mobile, password, nickname, avatar, balance, integral, status, self_excluded_at, self_excluded_until
     FROM member WHERE mobile = ?
   `).get(mobile);
   
@@ -42,7 +42,12 @@ router.post('/login', loginLimiter, (req, res) => {
   if (user.status === 0) {
     return res.json({ code: 403, msg: '账号已被禁用' });
   }
-  
+
+  // LOOP-K N24（G-55）：自助排除生效中拒绝登录
+  if (require('../lib/self-exclusion').isSelfExcluded(user)) {
+    return res.status(403).json({ code: 403, msg: require('../lib/self-exclusion').selfExclusionMsg(user) });
+  }
+
   if (!bcrypt.compareSync(password, user.password)) {
     return res.json({ code: 400, msg: '密码错误' });
   }

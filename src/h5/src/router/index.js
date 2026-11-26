@@ -65,6 +65,7 @@ const routes = [
   { path: '/features/address/edit/:id?', name: 'addressEditLegacy', redirect: (to) => to.params.id ? `/address/edit/${to.params.id}` : '/address/edit' },
   { path: '/features/realNameAuth', redirect: '/kyc' },
   { path: '/features/accountSecurity', name: 'accountSecurity', component: () => import('../views/features/AccountSecurity.vue') },
+  { path: '/features/selfExclusion', name: 'selfExclusion', component: () => import('../views/my/SelfExclusion.vue') },
   { path: '/features/onlineService', name: 'onlineService', component: () => import('../views/features/OnlineService.vue') },
 
   // ==================== 协议 / 帮助 ====================
@@ -170,7 +171,7 @@ router.beforeEach((to, from, next) => {
   const needAuth = [
     'balance', 'myOrders', 'address', 'invite',
     'addressEdit', 'kyc',
-    'accountSecurity', 'onlineService',
+    'accountSecurity', 'selfExclusion', 'onlineService',
     'welfareCreateRoom', 'welfareDetails', 'welfareChooseGift',
     'feedback', 'ddpPrizeList', 'ptRanking', 'rankingIndex',
     'agreement', 'privacy', 'setUp',

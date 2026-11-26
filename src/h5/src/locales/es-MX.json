@@ -1,5 +1,16 @@
 {
-  "common": {
+    "selfExclusion": {
+  "title": "Exclusión voluntaria",
+  "30d": "30 días",
+  "90d": "90 días",
+  "permanent": "Permanente",
+  "consequence": "Durante la exclusión no podrás iniciar sesión, recargar, abrir cajas ni retirar. No se puede cancelar antes de que termine.",
+  "confirm_btn": "Confirmar exclusión voluntaria",
+  "confirm_title": "Confirmar exclusión voluntaria",
+  "confirm_yes": "Sí, excluirme",
+  "done": "Exclusión voluntaria activada"
+  },
+"common": {
     "confirm": "Confirmar",
     "cancel": "Cancelar",
     "save": "Guardar",
