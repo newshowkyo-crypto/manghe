@@ -10,7 +10,8 @@
         <div class="q-row"><span>ETA</span><b>{{ quote.eta }}</b></div>
       </div>
 
-      <van-field v-model="amount" type="number" :label="$t('co.amount')" :placeholder="String(quote.min_mx || 20000)" />
+      <van-field v-model="amount" type="text" inputmode="decimal" :label="$t('co.amount')" :placeholder="fmt(quote.min_mx || 20000)" />
+      <div class="amount-hint">{{ $t('co.amount_hint', { min: fmt(quote.min_mx || 20000), fee: fmt(quote.fee_mx || 0) }) }}</div>
       <!-- F03：按国账号输入（MX=CLABE 18 位；CO=Nequi 手机；CL=RUT；PE=CCI 20 位） -->
       <van-field v-if="cur === 'MXN'" v-model="account" maxlength="18" :label="$t('co.clabe')" placeholder="0021 8000 0000 0000 09" />
       <van-field v-else-if="cur === 'COP'" v-model="account" maxlength="13" :label="$t('co.account_nequi')" placeholder="300 123 4567" />
@@ -30,7 +31,7 @@
 // F03：按国账号输入四态（权威校验在后端四国校验器——前端仅形态提示，MX 模37 保留）
 import api from '../../utils/api'
 import { showToast } from 'vant'
-import { fmtMinor, getActiveCurrency } from '../../utils/money'
+import { fmtMinor, majorToMinor, getActiveCurrency } from '../../utils/money'
 import { refreshCurrency } from '../../utils/currency-store'
 
 const FORM = {
@@ -70,8 +71,9 @@ export default {
       return s.length >= f.min && s.length <= f.max && f.re.test(s)
     },
     async submit() {
-      const amount = Number(this.amount)
-      if (!Number.isInteger(amount) || amount < (this.quote.min_mx || 20000)) { showToast(this.$t('co.err_min')); return }
+      const amount = majorToMinor(this.cur, this.amount)
+      if (amount === null) { showToast(this.$t('co.err_invalid')); return }
+      if (amount < (this.quote.min_mx || 20000)) { showToast(this.$t('co.err_min', { min: this.fmt(this.quote.min_mx || 20000) })); return }
       if (!this.accountValid(this.account)) { showToast(this.$t(this.form.err)); return }
       if (!this.clabeName.trim()) { showToast(this.$t('co.err_name')); return }
       this.loading = true
@@ -98,6 +100,7 @@ export default {
 .quote-card { background: var(--c-solid-success); color: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
 .q-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
 .q-row .free { color: #fff; }
+.amount-hint { font-size: 12px; color: var(--text-secondary); padding: 4px 16px; }
 .hint { font-size: 11px; color: var(--text-secondary); padding: 4px 16px; }
 .btn { margin-top: 14px; }
 .mt { margin-top: 10px; }

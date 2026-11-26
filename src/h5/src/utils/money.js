@@ -33,6 +33,17 @@ export function getActiveCurrency() { return _active }
 /** 活动币种格式化（组件模板/方法统一入口） */
 export function fmtMinor(minor) { return formatMinor(_active, minor) }
 
+export function majorToMinor(code, input) {
+  const d = CURRENCIES[String(code || 'MXN').toUpperCase()] || CURRENCIES.MXN
+  const value = String(input ?? '').trim()
+  if (!/^\d+(?:\.\d+)?$/.test(value)) return null
+  const [whole, fraction = ''] = value.split('.')
+  if (fraction.length > d.minor) return null
+  if (d.minor === 0 && fraction.length > 0) return null
+  const digits = fraction.padEnd(d.minor, '0')
+  const result = Number(whole) * (10 ** d.minor) + Number(digits || 0)
+  return Number.isSafeInteger(result) ? result : null
+}
 export function symbolOf(code) {
   return (CURRENCIES[String(code || 'MXN').toUpperCase()] || CURRENCIES.MXN).symbol
 }
