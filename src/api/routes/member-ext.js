@@ -21,133 +21,19 @@ function normalizeMemberCurrency(db, memberId) {
 }
 
 // ==================== 地址管理 ====================
-router.get('/address/list', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const addresses = db.prepare('SELECT * FROM member_address WHERE member_id = ? ORDER BY is_default DESC, id DESC').all(memberId);
-  res.json({ code: 200, msg: 'success', data: addresses });
-});
-
-router.get('/address/detail/:id', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const address = db.prepare('SELECT * FROM member_address WHERE id = ? AND member_id = ?').get(req.params.id, memberId);
-  if (!address) {
-    return res.json({ code: 404, msg: '地址不存在', data: null });
-  }
-  res.json({ code: 200, msg: 'success', data: address });
-});
-
-router.post('/address/create', (req, res) => {
-  const memberId = req.user.id;
-  const { name, phone, province, city, district, detail, is_default } = req.body;
-  const db = getDB();
-  
-  if (!name || !phone || !detail) {
-    return res.json({ code: 400, msg: '收货人、手机号、详细地址不能为空', data: null });
-  }
-  
-  const result = db.prepare(`
-    INSERT INTO member_address (member_id, consignee, mobile, province, city, district, detail, is_default)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(memberId, name, phone, province, city, district, detail, is_default || 0);
-  
-  res.json({ code: 200, msg: '创建成功', data: { id: result.lastInsertRowid } });
-});
-
-router.put('/address/update/:id', (req, res) => {
-  const memberId = req.user.id;
-  const { name, phone, province, city, district, detail, is_default } = req.body;
-  const db = getDB();
-  
-  if (!name || !phone || !detail) {
-    return res.json({ code: 400, msg: '收货人、手机号、详细地址不能为空', data: null });
-  }
-  
-  const result = db.prepare(`
-    UPDATE member_address SET consignee = ?, mobile = ?, province = ?, city = ?, district = ?, detail = ?, is_default = ?
-    WHERE id = ? AND member_id = ?
-  `).run(name, phone, province, city, district, detail, is_default || 0, req.params.id, memberId);
-  
-  if (result.changes === 0) {
-    return res.json({ code: 404, msg: '地址不存在', data: null });
-  }
-  
-  res.json({ code: 200, msg: '更新成功', data: null });
-});
-
-router.delete('/address/delete/:id', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  
-  const result = db.prepare('DELETE FROM member_address WHERE id = ? AND member_id = ?').run(req.params.id, memberId);
-  
-  if (result.changes === 0) {
-    return res.json({ code: 404, msg: '地址不存在', data: null });
-  }
-  
-  res.json({ code: 200, msg: '删除成功', data: null });
-});
-
-// 兼容原版路径
-router.get('/my_address', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const addresses = db.prepare('SELECT * FROM member_address WHERE member_id = ? ORDER BY is_default DESC, id DESC').all(memberId);
-  res.json({ code: 200, msg: 'success', data: addresses });
-});
-
-router.post('/add_address', (req, res) => {
-  const memberId = req.user.id;
-  const { name, phone, province, city, district, detail, is_default } = req.body;
-  const db = getDB();
-  
-  if (!name || !phone || !detail) {
-    return res.json({ code: 400, msg: '收货人、手机号、详细地址不能为空', data: null });
-  }
-  
-  const result = db.prepare(`
-    INSERT INTO member_address (member_id, consignee, mobile, province, city, district, detail, is_default)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(memberId, name, phone, province, city, district, detail, is_default || 0);
-  
-  res.json({ code: 200, msg: '创建成功', data: { id: result.lastInsertRowid } });
-});
-
-router.post('/edit_address', (req, res) => {
-  const memberId = req.user.id;
-  const { id, name, phone, province, city, district, detail, is_default } = req.body;
-  const db = getDB();
-  
-  if (!name || !phone || !detail) {
-    return res.json({ code: 400, msg: '收货人、手机号、详细地址不能为空', data: null });
-  }
-  
-  const result = db.prepare(`
-    UPDATE member_address SET consignee = ?, mobile = ?, province = ?, city = ?, district = ?, detail = ?, is_default = ?
-    WHERE id = ? AND member_id = ?
-  `).run(name, phone, province, city, district, detail, is_default || 0, id, memberId);
-  
-  if (result.changes === 0) {
-    return res.json({ code: 404, msg: '地址不存在', data: null });
-  }
-  
-  res.json({ code: 200, msg: '更新成功', data: null });
-});
-
-router.post('/delete_address', (req, res) => {
-  const memberId = req.user.id;
-  const { id } = req.body;
-  const db = getDB();
-  
-  const result = db.prepare('DELETE FROM member_address WHERE id = ? AND member_id = ?').run(id, memberId);
-  
-  if (result.changes === 0) {
-    return res.json({ code: 404, msg: '地址不存在', data: null });
-  }
-  
-  res.json({ code: 200, msg: '删除成功', data: null });
-});
+const addressHandlers = require('./address')
+const addressCreate = addressHandlers.stack.find((layer) => layer.route?.path === '/create' && layer.route.methods.post)?.route.stack.at(-1).handle
+const addressUpdate = addressHandlers.stack.find((layer) => layer.route?.path === '/update/:id' && layer.route.methods.put)?.route.stack.at(-1).handle
+const addressDelete = addressHandlers.stack.find((layer) => layer.route?.path === '/delete/:id' && layer.route.methods.delete)?.route.stack.at(-1).handle
+router.get('/address/list', (req, res) => addressHandlers.stack.find((layer) => layer.route?.path === '/list')?.route.stack.at(-1).handle(req, res))
+router.get('/address/detail/:id', (req, res) => addressHandlers.stack.find((layer) => layer.route?.path === '/detail/:id')?.route.stack.at(-1).handle(req, res))
+router.post('/address/create', addressCreate)
+router.put('/address/update/:id', addressUpdate)
+router.delete('/address/delete/:id', addressDelete)
+router.get('/my_address', (req, res) => addressHandlers.stack.find((layer) => layer.route?.path === '/list')?.route.stack.at(-1).handle(req, res))
+router.post('/add_address', addressCreate)
+router.post('/edit_address', (req, res) => addressUpdate({ ...req, params: { id: req.body.id }, body: req.body }, res))
+router.post('/delete_address', (req, res) => addressDelete({ ...req, params: { id: req.body.id } }, res))
 
 // ==================== 账号安全 ====================
 router.get('/security', (req, res) => {

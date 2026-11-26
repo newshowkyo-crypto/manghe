@@ -1,83 +1,30 @@
-/**
- * 地址管理路由
- * 从 member-ext.js 中分离出来，避免路由冲突
- */
-const express = require('express');
-const { getDB } = require('../lib/db');
-
-const router = express.Router();
-
-// 地址列表
+const express = require('express')
+const { getDB } = require('../lib/db')
+const { validateAddress, createAddress, updateAddress, deleteAddress } = require('../lib/mx-address')
+const router = express.Router()
+function error(res, result) { return res.status(result.code === 'ERR_NOT_FOUND' ? 404 : 422).json({ code: result.code === 'ERR_NOT_FOUND' ? 404 : 422, msg: result.msg, data: null }) }
 router.get('/list', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const addresses = db.prepare('SELECT * FROM member_address WHERE member_id = ? ORDER BY is_default DESC, id DESC').all(memberId);
-  res.json({ code: 200, msg: 'success', data: addresses });
-});
-
-// 地址详情
+  const rows = getDB().prepare('SELECT * FROM member_address WHERE member_id = ? ORDER BY is_default DESC, id DESC').all(req.user.id)
+  res.json({ code: 200, msg: 'success', data: rows })
+})
 router.get('/detail/:id', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  const address = db.prepare('SELECT * FROM member_address WHERE id = ? AND member_id = ?').get(req.params.id, memberId);
-  if (!address) {
-    return res.json({ code: 404, msg: '地址不存在', data: null });
-  }
-  res.json({ code: 200, msg: 'success', data: address });
-});
-
-// 创建地址
+  const row = getDB().prepare('SELECT * FROM member_address WHERE id = ? AND member_id = ?').get(req.params.id, req.user.id)
+  if (!row) return res.status(404).json({ code: 404, msg: 'ERR_NOT_FOUND: Dirección no encontrada', data: null })
+  res.json({ code: 200, msg: 'success', data: row })
+})
 router.post('/create', (req, res) => {
-  const memberId = req.user.id;
-  const { name, phone, province, city, district, detail, is_default } = req.body;
-  const db = getDB();
-  
-  if (!name || !phone || !detail) {
-    return res.json({ code: 400, msg: '收货人、手机号、详细地址不能为空', data: null });
-  }
-  
-  const result = db.prepare(`
-    INSERT INTO member_address (member_id, consignee, mobile, province, city, district, detail, is_default)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(memberId, name, phone, province, city, district, detail, is_default || 0);
-  
-  res.json({ code: 200, msg: '创建成功', data: { id: result.lastInsertRowid } });
-});
-
-// 更新地址
+  const result = createAddress(getDB(), req.user.id, req.body)
+  if (!result.ok) return error(res, result)
+  res.json({ code: 200, msg: 'Dirección creada', data: { id: result.id } })
+})
 router.put('/update/:id', (req, res) => {
-  const memberId = req.user.id;
-  const { name, phone, province, city, district, detail, is_default } = req.body;
-  const db = getDB();
-  
-  if (!name || !phone || !detail) {
-    return res.json({ code: 400, msg: '收货人、手机号、详细地址不能为空', data: null });
-  }
-  
-  const result = db.prepare(`
-    UPDATE member_address SET consignee = ?, mobile = ?, province = ?, city = ?, district = ?, detail = ?, is_default = ?
-    WHERE id = ? AND member_id = ?
-  `).run(name, phone, province, city, district, detail, is_default || 0, req.params.id, memberId);
-  
-  if (result.changes === 0) {
-    return res.json({ code: 404, msg: '地址不存在', data: null });
-  }
-  
-  res.json({ code: 200, msg: '更新成功', data: null });
-});
-
-// 删除地址
+  const result = updateAddress(getDB(), req.user.id, req.params.id, req.body)
+  if (!result.ok) return error(res, result)
+  res.json({ code: 200, msg: 'Dirección actualizada', data: null })
+})
 router.delete('/delete/:id', (req, res) => {
-  const memberId = req.user.id;
-  const db = getDB();
-  
-  const result = db.prepare('DELETE FROM member_address WHERE id = ? AND member_id = ?').run(req.params.id, memberId);
-  
-  if (result.changes === 0) {
-    return res.json({ code: 404, msg: '地址不存在', data: null });
-  }
-  
-  res.json({ code: 200, msg: '删除成功', data: null });
-});
-
-module.exports = router;
+  const result = deleteAddress(getDB(), req.user.id, req.params.id)
+  if (!result.ok) return error(res, result)
+  res.json({ code: 200, msg: 'Dirección eliminada', data: null })
+})
+module.exports = router

@@ -102,7 +102,7 @@ const ALLOWED_FIELDS = {
   integral_points_goods_category: ['name', 'status', 'sort'],
   // LOOP-K N03（G-26）：member 的资金列与口令列为「通用增删改永不可写」，已从白名单移除（只能经专用接口改动）
   member: ['mobile', 'email', 'username', 'nickname', 'avatar', 'gender', 'level_id', 'star_level', 'invite_code', 'inviter_id', 'status', 'is_demo', 'register_ip', 'last_login_ip', 'last_login_at', 'country_code', 'currency_code'],
-  member_address: ['member_id', 'consignee', 'mobile', 'country', 'province', 'city', 'district', 'detail', 'postcode', 'is_default', 'name', 'phone'],
+  member_address: ['member_id', 'consignee', 'mobile', 'country', 'province', 'city', 'district', 'detail', 'postcode', 'is_default'],
   member_bank: ['member_id', 'bank_name', 'account_name', 'account_no', 'bank_code', 'country', 'is_default'],
   member_card: ['member_id', 'card_id', 'quantity', 'status', 'used_at', 'expired_at', 'obtained_at'],
   member_coupon: ['member_id', 'coupon_id', 'template_id', 'status', 'used_at', 'expired_at', 'obtained_at'],
