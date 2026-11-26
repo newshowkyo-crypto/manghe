@@ -24,18 +24,18 @@ router.post('/recharge', (req, res) => {
   
   // M2: 获取会员币种
   const member = db.prepare('SELECT currency_code FROM member WHERE id=?').get(memberId);
-  if (!member) return res.json({ code: 404, msg: '会员不存在', data: null });
+  if (!member) return res.json({ code: 404, msg: 'El usuario no existe.', data: null });
   const currency = String(member.currency_code || 'CNY').trim().toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) return res.json({ code: 400, msg: '会员币种不合法', data: null });
+  if (!/^[A-Z]{3}$/.test(currency)) return res.json({ code: 400, msg: 'Moneda del usuario no válida.', data: null });
   
   // M1: 严格金额校验（使用 money.js 按币种处理）
   const money = require('../lib/money');
   const amountNum = Number(amount);
   if (!Number.isFinite(amountNum) || amountNum <= 0) {
-    return res.json({ code: 400, msg: '充值金额必须大于0', data: null });
+    return res.json({ code: 400, msg: 'El monto debe ser mayor a 0.', data: null });
   }
   if (amountNum > 100000) {
-    return res.json({ code: 400, msg: '单笔充值金额不能超过100000', data: null });
+    return res.json({ code: 400, msg: 'El monto por recarga no puede superar 100000.', data: null });
   }
   
   // M1: 校验小数位——金额必须符合币种精度
@@ -43,7 +43,7 @@ router.post('/recharge', (req, res) => {
   const factor = 10 ** decimals;
   const scaled = amountNum * factor;
   if (Math.abs(scaled - Math.round(scaled)) > 1e-9) {
-    return res.json({ code: 400, msg: `充值金额精度超过 ${decimals} 位小数`, data: null });
+    return res.json({ code: 400, msg: `El monto excede ${decimals} decimales permitidos`, data: null });
   }
   const amountCents = Math.round(scaled);
   
@@ -58,7 +58,7 @@ router.post('/recharge', (req, res) => {
     `).get(memberId, amountCents);
     
     if (existing) {
-      return { payment_no: existing.payment_no, status: 'pending', message: '已有待支付订单' };
+      return { payment_no: existing.payment_no, status: 'pending', message: 'Ya tienes un pago pendiente.' };
     }
     
     db.prepare(`
@@ -66,10 +66,10 @@ router.post('/recharge', (req, res) => {
       VALUES (?, ?, NULL, ?, ?, ?, ?, 'pending')
     `).run(paymentNo, memberId, amountNum, amountCents, currency, pay_type);
     
-    return { payment_no: paymentNo, status: 'pending', message: '请完成支付' };
+    return { payment_no: paymentNo, status: 'pending', message: 'Completa el pago.' };
   })();
   
-  res.json({ code: 200, msg: '请完成支付', data: result });
+  res.json({ code: 200, msg: 'Completa el pago.', data: result });
 });
 
 // ==================== 提现与旧开盒订单查询（LOOP-K N01：上游提现链路下线，G-20） ====================
@@ -88,7 +88,7 @@ router.get('/detail/:order_no', (req, res) => {
   `).get(req.params.order_no, memberId);
   
   if (!order) {
-    return res.json({ code: 404, msg: '订单不存在', data: null });
+    return res.json({ code: 404, msg: 'El pedido no existe.', data: null });
   }
   
   const prizes = db.prepare('SELECT * FROM prize_record WHERE order_no = ?').all(req.params.order_no);
@@ -120,7 +120,7 @@ router.post('/payment/callback',(req,res)=>{
  const db=getDB();
  try {
   const { payload, signature } = req.body || {};
-  if (!payload || !signature) return res.json({code:400,msg:'回调参数不完整',data:null});
+  if (!payload || !signature) return res.json({code:400,msg:'Parámetros de callback incompletos.',data:null});
   const result = callbackHandler.handlePaymentCallback(db, payload, signature);
   return res.json({code:200,msg:'success',data:result});
  } catch(e){ return res.json(require('../lib/security').errorBody(e, 500)); }
@@ -134,7 +134,7 @@ router.post('/attribution/process',(req,res)=>{
  const internalKey = req.headers['x-internal-key'] || req.body?.internal_key;
  const expectedKey = process.env.INTERNAL_API_KEY;
  if (!expectedKey || internalKey !== expectedKey) {
-   return res.json({code:403,msg:'需要内部密钥',data:null});
+   return res.json({code:403,msg:'Se requiere la clave interna.',data:null});
  }
  callbackHandler.processAttributionOutbox(db, Number(req.body?.limit) || 50)
   .then(results => res.json({code:200,msg:'success',data:results}))
@@ -149,7 +149,7 @@ router.post('/notification/process',(req,res)=>{
  const internalKey = req.headers['x-internal-key'] || req.body?.internal_key;
  const expectedKey = process.env.INTERNAL_API_KEY;
  if (!expectedKey || internalKey !== expectedKey) {
-   return res.json({code:403,msg:'需要内部密钥',data:null});
+   return res.json({code:403,msg:'Se requiere la clave interna.',data:null});
  }
  callbackHandler.processNotificationOutbox(db, Number(req.body?.limit) || 50)
   .then(results => res.json({code:200,msg:'success',data:results}))
@@ -266,12 +266,12 @@ router.get('/get_prize_detail', (req, res) => {
   const db = getDB();
   
   if (!prizeId || !Number.isInteger(prizeId)) {
-    return res.json({ code: 400, msg: 'prize_id 无效', data: null });
+    return res.json({ code: 400, msg: 'prize_id no válido.', data: null });
   }
   
   const prize = db.prepare('SELECT * FROM prize_record WHERE id = ? AND member_id = ?').get(prizeId, memberId);
   if (!prize) {
-    return res.json({ code: 404, msg: '奖品不存在或无权访问', data: null });
+    return res.json({ code: 404, msg: 'El premio no existe o no tienes acceso.', data: null });
   }
   
   res.json({ code: 200, msg: 'success', data: prize });

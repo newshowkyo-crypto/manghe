@@ -14,7 +14,7 @@ function shopAction(action) {
     try { return res.json({code:200,msg:'success',data:action(getDB(),req.user.id,req.body)}); }
     catch(e) {
       if (!e.businessCode) console.error('[shop]', e.code || 'STORAGE_ERROR');
-      return res.json({code:e.businessCode || 500,msg:e.businessCode ? e.message : '购买失败，请使用相同请求号重试',data:null});
+      return res.json({code:e.businessCode || 500,msg:e.businessCode ? e.message : 'Compra fallida. Reintenta con el mismo número de solicitud.',data:null});
     }
   };
 }
@@ -28,7 +28,7 @@ router.post('/get_box_price', (req, res) => {
   
   const box = db.prepare('SELECT price FROM blind_box WHERE id = ?').get(box_id);
   if (!box) {
-    return res.json({ code: 404, msg: '盲盒不存在', data: null });
+    return res.json({ code: 404, msg: 'La caja misteriosa no existe.', data: null });
   }
   
   res.json({ code: 200, msg: 'success', data: { price: box.price * count } });
@@ -41,22 +41,22 @@ router.post('/go_goods_pay', require('../lib/feature-retired').featureRetired);
 // R22-P0-01: 禁止普通会员直接到账。无真实供应商时停在 pending，不伪造 paid。
 // 真实到账只能由可信供应商确认或已验证签名/金额/币种/订单归属的事件进入同一事务。
 router.post('/go_pay', (req, res) => {
-  res.json({ code: 501, msg: '支付功能未实现，请使用余额支付或联系管理员', data: null });
+  res.json({ code: 501, msg: 'El pago no está implementado; usa tu saldo o contacta al soporte.', data: null });
 });
 
 // ==================== 聚合支付查询（未实现） ====================
 router.post('/juhepay_query', (req, res) => {
-  res.json({ code: 501, msg: '聚合支付查询未实现', data: null });
+  res.json({ code: 501, msg: 'La consulta de pago agregado no está implementada.', data: null });
 });
 
 // ==================== 新手支付（未实现） ====================
 router.post('/newer_pay', (req, res) => {
-  res.json({ code: 501, msg: '新手支付未实现', data: null });
+  res.json({ code: 501, msg: 'El pago de novato no está implementado.', data: null });
 });
 
 // ==================== PayPal 捕获（未实现） ====================
 router.post('/paypal_capture', (req, res) => {
-  res.json({ code: 501, msg: 'PayPal 支付未实现', data: null });
+  res.json({ code: 501, msg: 'El pago con PayPal no está implementado.', data: null });
 });
 
 // ==================== 余额充值（已关闭直接到账） ====================
@@ -70,18 +70,18 @@ router.post('/recharge_balance', (req, res) => {
   
   // M2: 获取会员币种
   const member = db.prepare('SELECT currency_code FROM member WHERE id=?').get(memberId);
-  if (!member) return res.json({ code: 404, msg: '会员不存在', data: null });
+  if (!member) return res.json({ code: 404, msg: 'El usuario no existe.', data: null });
   const currency = String(member.currency_code || 'CNY').trim().toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) return res.json({ code: 400, msg: '会员币种不合法', data: null });
+  if (!/^[A-Z]{3}$/.test(currency)) return res.json({ code: 400, msg: 'Moneda del usuario no válida.', data: null });
   
   // M1: 严格金额校验（使用 money.js 按币种处理）
   const money = require('../lib/money');
   const amountNum = Number(amount);
   if (!Number.isFinite(amountNum) || amountNum <= 0) {
-    return res.json({ code: 400, msg: '充值金额必须大于0', data: null });
+    return res.json({ code: 400, msg: 'El monto debe ser mayor a 0.', data: null });
   }
   if (amountNum > 100000) {
-    return res.json({ code: 400, msg: '单笔充值金额不能超过100000', data: null });
+    return res.json({ code: 400, msg: 'El monto por recarga no puede superar 100000.', data: null });
   }
   
   // M1: 校验小数位——金额必须符合币种精度
@@ -89,7 +89,7 @@ router.post('/recharge_balance', (req, res) => {
   const factor = 10 ** decimals;
   const scaled = amountNum * factor;
   if (Math.abs(scaled - Math.round(scaled)) > 1e-9) {
-    return res.json({ code: 400, msg: `充值金额精度超过 ${decimals} 位小数`, data: null });
+    return res.json({ code: 400, msg: `El monto excede ${decimals} decimales permitidos`, data: null });
   }
   const amountCents = Math.round(scaled);
   
@@ -101,20 +101,20 @@ router.post('/recharge_balance', (req, res) => {
       VALUES (?, ?, NULL, ?, ?, ?, 'balance', 'pending')
     `).run(paymentNo, memberId, amountNum, amountCents, currency);
     
-    return { payment_no: paymentNo, status: 'pending', message: '请完成支付' };
+    return { payment_no: paymentNo, status: 'pending', message: 'Completa el pago.' };
   })();
   
-  res.json({ code: 200, msg: '请完成支付', data: result });
+  res.json({ code: 200, msg: 'Completa el pago.', data: result });
 });
 
 // ==================== 风控检查（未实现） ====================
 router.post('/risk_check', (req, res) => {
-  res.json({ code: 501, msg: '风控检查功能未实现', data: null });
+  res.json({ code: 501, msg: 'La verificación de riesgo no está implementada.', data: null });
 });
 
 // ==================== 获取商品运费报价（未实现） ====================
 router.post('/get_goods_freight_quote', (req, res) => {
-  res.json({ code: 501, msg: '运费报价功能未实现', data: null });
+  res.json({ code: 501, msg: 'La cotización de envío no está implementada.', data: null });
 });
 
 // ==================== 获取订单状态（R4-P1-02: 必须校验归属） ====================

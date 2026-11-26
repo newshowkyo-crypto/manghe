@@ -60,11 +60,11 @@ router.post('/deposit_quote', authMiddleware, async (req, res) => {
     const db = getDB();
     const { channel, amount_mx } = req.body || {};
     if (!channel || !amount_mx) {
-      return res.json({ code: 400, msg: 'channel 与 amount_mx 必填', data: null });
+      return res.json({ code: 400, msg: 'channel y amount_mx son obligatorios.', data: null });
     }
     const amount = Number(amount_mx);
     if (!Number.isInteger(amount) || amount <= 0) {
-      return res.json({ code: 400, msg: 'amount_mx 须为正整数（MXN 分）', data: null });
+      return res.json({ code: 400, msg: 'amount_mx debe ser un entero positivo (centavos MXN).', data: null });
     }
     const pendingCount = db.prepare("SELECT count(*) c FROM mxpay_order WHERE member_id = ? AND status = 'pending'").get(req.user.id).c;
     if (pendingCount >= MAX_PENDING_ORDERS) {

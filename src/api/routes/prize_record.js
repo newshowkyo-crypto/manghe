@@ -72,11 +72,11 @@ router.post('/advanced_exchange_coupon', (req, res) => {
   
   const prize = db.prepare('SELECT * FROM prize_record WHERE id = ? AND member_id = ?').get(prize_id, memberId);
   if (!prize) {
-    return res.json({ code: 404, msg: '奖品不存在', data: null });
+    return res.json({ code: 404, msg: 'El premio no existe.', data: null });
   }
   
   if (prize.status !== 0) {
-    return res.json({ code: 400, msg: '奖品状态不允许兑换', data: null });
+    return res.json({ code: 400, msg: 'El estado del premio no permite el canje.', data: null });
   }
   
   // 查找可用优惠券模板
@@ -89,7 +89,7 @@ router.post('/advanced_exchange_coupon', (req, res) => {
   }
   
   if (!couponTemplate) {
-    return res.json({ code: 400, msg: '无可用优惠券模板', data: null });
+    return res.json({ code: 400, msg: 'No hay plantillas de cupón disponibles.', data: null });
   }
   
   const tx = db.transaction(() => {
@@ -113,13 +113,13 @@ router.post('/advanced_exchange_coupon', (req, res) => {
   
   try {
     const couponId = tx();
-    return res.json({ code: 200, msg: '兑换成功', data: { coupon_id: couponId, template_name: couponTemplate.name } });
+    return res.json({ code: 200, msg: 'Canjeado correctamente.', data: { coupon_id: couponId, template_name: couponTemplate.name } });
   } catch (e) {
     if (e.message === 'PRIZE_ALREADY_EXCHANGED') {
-      return res.json({ code: 400, msg: '该奖品已兑换', data: null });
+      return res.json({ code: 400, msg: 'El premio ya fue canjeado.', data: null });
     }
     console.error('[advanced_exchange_coupon]', e.message);
-    return res.json({ code: 500, msg: '兑换失败', data: null });
+    return res.json({ code: 500, msg: 'No se pudo canjear.', data: null });
   }
 });
 
@@ -137,32 +137,32 @@ router.post('/redraw_prize', (req, res) => {
   
   const prize = db.prepare('SELECT * FROM prize_record WHERE id = ? AND member_id = ?').get(prize_id, memberId);
   if (!prize) {
-    return res.json({ code: 404, msg: '奖品不存在', data: null });
+    return res.json({ code: 404, msg: 'El premio no existe.', data: null });
   }
   
   // 状态检查：只有未操作（status=0）的奖品才能重抽
   if (prize.status !== 0) {
-    return res.json({ code: 400, msg: '奖品状态不允许重抽', data: null });
+    return res.json({ code: 400, msg: 'El estado del premio no permite repetir la tirada.', data: null });
   }
   
   // R7修复: 使用redraw_count字段记录重抽次数（不用version_id）
   if (prize.redraw_count === null || prize.redraw_count === undefined) {
-    return res.json({code:400,msg:'历史奖品重抽次数待核对',data:null});
+    return res.json({code:400,msg:'Tiradas extra de premios históricos pendientes de verificar',data:null});
   }
   if (prize.redraw_count >= 1) {
-    return res.json({ code: 400, msg: '该奖品已重抽过，不能再次重抽', data: null });
+    return res.json({ code: 400, msg: 'Este premio ya tuvo su tirada extra y no puede repetirse otra vez.', data: null });
   }
   
   // 查找原盲盒信息
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ?').get(prize.box_id);
   if (!box || box.status !== 1) {
-    return res.json({ code: 400, msg: '盲盒不存在或已下架', data: null });
+    return res.json({ code: 400, msg: 'La caja misteriosa no existe o no está disponible.', data: null });
   }
   
   // R6-P0-01: 获取概率版本（必须使用版本快照）
   const version = getActiveVersion(db, prize.box_id);
   if (!version) {
-    return res.json({ code: 400, msg: '该盲盒暂无有效概率版本', data: null });
+    return res.json({ code: 400, msg: 'Esta caja no tiene versión de probabilidades vigente.', data: null });
   }
   
   // R9修复: 确定性候选池过滤排除原奖
@@ -184,7 +184,7 @@ router.post('/redraw_prize', (req, res) => {
   }
   
   if (validLevels.length === 0) {
-    return res.json({ code: 400, msg: '无可重抽商品（所有候选池仅含原奖或为空）', data: null });
+    return res.json({ code: 400, msg: 'No hay premio para repetir (sin candidatos disponibles).', data: null });
   }
   
   // 2. 从有效等级中按权重抽取
@@ -201,13 +201,13 @@ router.post('/redraw_prize', (req, res) => {
   // 3. 从候选池中等概率抽取
   const newPrize = drawPrizeInLevel(candidates);
   if (!newPrize) {
-    return res.json({ code: 400, msg: '无可重抽商品（抽取失败）', data: null });
+    return res.json({ code: 400, msg: 'No hay premio para repetir (la tirada falló).', data: null });
   }
   
   // R8修复: 使用 levelOdds.id 作为 odds_id（不再使用 newPrize.odds_id 导致 NULL）
   const finalOddsId = levelOdds ? levelOdds.id : null;
   if (!finalOddsId) {
-    return res.json({ code: 400, msg: '无法确定中奖等级', data: null });
+    return res.json({ code: 400, msg: 'No se pudo determinar el nivel del premio.', data: null });
   }
   
   // R7修复: 库存扣减 + 事务更新
@@ -288,7 +288,7 @@ router.post('/redraw_prize', (req, res) => {
   
   try {
     tx.immediate();
-    return res.json({ code: 200, msg: '重抽成功', data: { 
+    return res.json({ code: 200, msg: 'Nueva tirada exitosa.', data: { 
       prize_id, 
       new_goods_id: newPrize.id,
       new_goods_name: newPrize.goods_name,
@@ -302,16 +302,16 @@ router.post('/redraw_prize', (req, res) => {
     }});
   } catch (e) {
     if (e.message === 'PRIZE_ALREADY_OPERATED' || e.message === 'PRIZE_ALREADY_RE DRAWN') {
-      return res.json({ code: 400, msg: '该奖品已操作', data: null });
+      return res.json({ code: 400, msg: 'El premio ya fue procesado.', data: null });
     }
     if (e.message === 'OUT_OF_STOCK') {
-      return res.json({ code: 400, msg: '新奖品库存不足', data: null });
+      return res.json({ code: 400, msg: 'Sin stock del nuevo premio.', data: null });
     }
     if (e.message === 'PRIZE_NOT_OWNED' || e.message === 'PRIZE_BOX_MISMATCH') {
-      return res.json({ code: 400, msg: '奖品验证失败', data: null });
+      return res.json({ code: 400, msg: 'Error de validación del premio.', data: null });
     }
     console.error('[redraw_prize]', e.message);
-    return res.json({ code: 500, msg: '重抽失败', data: null });
+    return res.json({ code: 500, msg: 'No se pudo repetir la tirada.', data: null });
   }
 });
 

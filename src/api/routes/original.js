@@ -45,15 +45,15 @@ function getLocale(req) {
   return DEFAULT_LOCALE;
 }
 
-function success(data = {}, msg = '查询成功') {
+function success(data = {}, msg = 'Consulta exitosa.') {
   return { code: 1, msg, data };
 }
 
-function failure(msg = '操作失败', data = '', url = 'javascript:history.back(-1);', wait = 3) {
+function failure(msg = 'Error en la operación. Intenta de nuevo.', data = '', url = 'javascript:history.back(-1);', wait = 3) {
   return { code: 0, msg, data, url, wait };
 }
 
-function unauthorized(msg = '您暂未登录，请登录后操作！') {
+function unauthorized(msg = 'Inicia sesión para continuar.') {
   return { code: 401, msg };
 }
 
@@ -64,7 +64,7 @@ router.get('/common/config', (req, res) => {
   const db = getDB();
   const lang = getLocale(req);
   const config = db.prepare('SELECT * FROM sys_config WHERE id = 1').get();
-  if (!config) return res.json(failure('站点未配置'));
+  if (!config) return res.json(failure('El sitio no está configurado.'));
   res.json(success({
     site_name: config.site_name,
     site_logo: config.site_logo,
@@ -105,10 +105,10 @@ router.get('/blind_box/index', (req, res) => {
 router.get('/blind_box/detail', (req, res) => {
   const { id } = req.query;
   const lang = getLocale(req);
-  if (!id) return res.json(failure('缺少盲盒ID'));
+  if (!id) return res.json(failure('Falta el ID de la caja misteriosa.'));
   const db = getDB();
   const box = db.prepare('SELECT * FROM blind_box WHERE id = ? AND status = 1').get(id);
-  if (!box) return res.json(failure('盲盒不存在'));
+  if (!box) return res.json(failure('La caja misteriosa no existe.'));
   const goods = db.prepare('SELECT * FROM blind_box_goods WHERE box_id = ? AND status = 1').all(id);
   res.json(success({ ...box, goods, lang }));
 });
@@ -122,7 +122,7 @@ router.get('/member/info', authMiddleware, (req, res) => {
     SELECT id, mobile, nickname, avatar, balance, integral, commission_income
     FROM member WHERE id = ?
   `).get(req.user.id);
-  if (!member) return res.json(failure('用户不存在'));
+  if (!member) return res.json(failure('El usuario no existe.'));
   // LOOP-K N02（G-01）：冻结字段恒返回 0，字段名保留
   member.balance = 0; member.integral = 0; member.commission_income = 0;
   res.json(success(member));
