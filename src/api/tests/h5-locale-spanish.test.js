@@ -34,7 +34,7 @@ const REACHABLE_FILES = [ // 相对 src/h5/src，共 40 个点名文件（另加
   'views/pay/PayMx.vue',
   ...['FairOpen', 'BoxOdds', 'Verify', 'MaintenanceBr'].map((n) => `views/fair/${n}.vue`),
   ...['GoodsDetails'].map((n) => `views/shop/${n}.vue`), // N04：ConfirmOrder/PaySuccess.vue 已删
-  ...['OnlineService', 'AddressIndex', 'AddressEdit'].map((n) => `views/features/${n}.vue`),
+  ...['OnlineService', 'AddressEdit'].map((n) => `views/features/${n}.vue`),
   // N04：views/warehouse/PickOrder.vue 已删
 ];
 const NEW_KEYS = ['common.login_to_view', 'br.no_rooms', 'home.notice_top_win', 'labels.physical', 'labels.digital', 'labels.dropship', 'labels.cash', 'labels.waiting', 'labels.running', 'labels.settled'];
@@ -199,7 +199,7 @@ test('C5 口径自检：提取正则与英文判定在合成样例上按预期�
 
 test('C5 可达清单：40 个点名文件齐全、四个目录都有 .vue、提取到的键数不低于下限', (t) => {
   const { files, dirFiles, usedIn } = reachable();
-  assert.strictEqual(REACHABLE_FILES.length, 40, '点名文件数应为 40（契约：N04 再删 4 个后 40 + 四目录 15 = 55）');
+  assert.strictEqual(REACHABLE_FILES.length, 39, '点名文件数应为 39（N08 退役 AddressIndex.vue）');
   assert.strictEqual(files.length, REACHABLE_FILES.length + dirFiles.length);
   assert.strictEqual(new Set(files).size, files.length, '可达文件不得重复');
   for (const d of REACHABLE_DIRS) assert.ok(dirFiles.some((f) => f.startsWith(d + '/')), d + ' 下未找到任何 .vue');
