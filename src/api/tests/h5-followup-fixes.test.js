@@ -718,15 +718,15 @@ test('追加修复 5b｜后端登录 / 短信接口实际会返回的每一个 E
   const i18n = makeT('es-MX');
   const { userFacingMsg } = loadRealApi({ instance: axiosPipeline(async () => null), toasts: [], i18n });
   const literals = new Set();
-  for (const rel of ['routes/login.js', 'routes/auth.js']) {
+  for (const rel of ['routes/login.js', 'routes/auth.js', 'lib/mx-phone.js']) {
     const src = read(path.join(API_SRC, rel));
     for (const m of src.matchAll(/ERR_[A-Z0-9_]+/g)) literals.add(m[0]); // 所有技术码
     for (const m of src.matchAll(/msg:\s*'([^']*ERR_[A-Z0-9_]+[^']*)'/g)) literals.add(m[1]); // 带说明的实际 msg
   }
   const codes = [...literals].filter((x) => /^ERR_[A-Z0-9_]+$/.test(x));
-  const CONTRACT = ['ERR_CODE_WRONG', 'ERR_CODE_INVALID', 'ERR_CODE_EXPIRED', 'ERR_CODE_LOCKED', 'ERR_BAD_MOBILE', 'ERR_NOT_REGISTERED', 'ERR_ADULT_REQUIRED', 'ERR_SMS_COOLDOWN', 'ERR_SMS_DAILY_LIMIT'];
-  assert.ok(CONTRACT.every((c) => codes.includes(c)), '后端源码里应能找到契约点名的 9 个码，实际 ' + codes.join(','));
-  assert.ok(literals.size >= 13 && literals.has('ERR_SMS_COOLDOWN: espere 60s'), '提取自检：应取到带说明的 msg 字面量，实际 ' + JSON.stringify([...literals]));
+  const CONTRACT = ['ERR_CODE_WRONG', 'ERR_CODE_INVALID', 'ERR_CODE_EXPIRED', 'ERR_CODE_LOCKED', 'ERR_BAD_MOBILE', 'ERR_ADULT_REQUIRED', 'ERR_SMS_COOLDOWN', 'ERR_SMS_DAILY_LIMIT'];
+  assert.ok(CONTRACT.every((c) => codes.includes(c)), '后端源码里应能找到契约点名的 8 个码，实际 ' + codes.join(','));
+  assert.ok(literals.size >= 12 && literals.has('ERR_SMS_COOLDOWN: espere 60s'), '提取自检：应取到带说明的 msg 字面量，实际 ' + JSON.stringify([...literals]));
   const bad = [];
   for (const raw of literals) {
     const out = userFacingMsg(raw);

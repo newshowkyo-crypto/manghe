@@ -27,9 +27,9 @@ test('E08：countryFromReq 优先级（ctry > 头 > geoip > MX）', () => {
 });
 
 test('E08：锁定不可改语义（无更新接口=写点唯一性）', () => {
-  // 静态断言：全库只有 currency.js 的 applyMemberCurrency 写 currency_code（注册三入口只调 helper）
+  // 静态断言：全库只有 currency.js 的 applyMemberCurrency 写 currency_code（LOOP-K N18 后唯一注册入口在 sms_login，只调 helper）
   const fs = require('fs');
   const routes = fs.readFileSync('routes/auth.js', 'utf8') + fs.readFileSync('routes/login.js', 'utf8');
   assert.ok(!/UPDATE member SET currency_code/.test(routes), '路由层禁裸写币种');
-  assert.ok((routes.match(/applyMemberCurrency/g) || []).length >= 2, '注册入口经 helper');
+  assert.ok((routes.match(/applyMemberCurrency/g) || []).length >= 1, '注册入口经 helper');
 });

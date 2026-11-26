@@ -73,17 +73,19 @@ async function main() {
   const storeAttr = db.prepare("SELECT * FROM attribution WHERE landing = 'store_click' ORDER BY id DESC LIMIT 1").get();
   assert('2 store 归因', !!storeAttr && storeAttr.landing === 'store_click', '');
 
-  // ---- 2.5 上级会员（真裂变链） ----
+  // ---- 2.5 上级会员（真裂变链；N18：验证码登录即注册） ----
   const upMobile = '18' + String(Date.now() + 7).slice(-9); // 毫秒唯一+7ms
-  const upReg = await api('POST', '/api/auth/register', { mobile: upMobile, password: 'e2ePass123', adult_confirmed: true, click_id: clickId });
+  const upSms = await api('POST', '/api/login/send_sms', { mobile: upMobile });
+  const upReg = await api('POST', '/api/login/sms_login', { mobile: upMobile, code: upSms.body.data.mock_code, adult_confirmed: true, click_id: clickId });
   const upToken = upReg.body.data.token;
   const upInfo = await api('GET', '/api/member/info', null, upToken);
   const upInvite = (upInfo.body.data && upInfo.body.data.invite_code) || db.prepare('SELECT invite_code FROM member WHERE mobile = ?').get(upMobile).invite_code;
 
-  // ---- 3 注册（18+ 门 + welcome 奖） ----
-  const regNoAdult = await api('POST', '/api/auth/register', { mobile, password: 'e2ePass123' });
-  assert('3 18+ 门拦截', regNoAdult.body.code === 422, JSON.stringify(regNoAdult.body).slice(0, 80));
-  const reg = await api('POST', '/api/auth/register', { mobile, password: 'e2ePass123', adult_confirmed: true, invite_code: upInvite, click_id: clickId });
+  // ---- 3 注册（18+ 门 + welcome 奖；N18：验证码登录即注册） ----
+  const regNoAdult = await api('POST', '/api/login/send_sms', { mobile });
+  const regNoAdultLogin = await api('POST', '/api/login/sms_login', { mobile, code: regNoAdult.body.data.mock_code });
+  assert('3 18+ 门拦截', regNoAdultLogin.body.code === 422, JSON.stringify(regNoAdultLogin.body).slice(0, 80));
+  const reg = await api('POST', '/api/login/sms_login', { mobile, code: regNoAdult.body.data.mock_code, adult_confirmed: true, invite_code: upInvite, click_id: clickId });
   const token = reg.body.data && reg.body.data.token;
   assert('3 注册成功', reg.body.code === 200 && !!token, JSON.stringify(reg.body).slice(0, 80));
   const wallet0 = await api('GET', '/api/member/wallet', null, token);
@@ -222,7 +224,8 @@ async function main() {
   // ---- 13 多国 CO 全链（E11：注册 COP→dLocal 回调入账→开 CO 盒→回收本币） ----
   const dlocalHash = (date) => crypto.createHmac('sha256', 'dev-dlocal-secret').update('||' + date).digest('hex'); // 规范串=login|transKey|date（MOCK 空键）
   const coMobile = '18' + String(Date.now() + 13).slice(-9);
-  const coReg = await api('POST', '/api/auth/register?ctry=CO', { mobile: coMobile, password: 'e2ePass123', adult_confirmed: true }, null, { 'X-Geo-Country': 'CO' });
+  const coSms = await api('POST', '/api/login/send_sms?ctry=CO', { mobile: coMobile }, null, { 'X-Geo-Country': 'CO' });
+  const coReg = await api('POST', '/api/login/sms_login?ctry=CO', { mobile: coMobile, code: coSms.body.data.mock_code, adult_confirmed: true }, null, { 'X-Geo-Country': 'CO' });
   assert('13a CO 注册', coReg.body.code === 200, JSON.stringify(coReg.body).slice(0, 90));
   const coToken = coReg.body.data && coReg.body.data.token;
   const coWallet = await api('GET', '/api/member/wallet', null, coToken);

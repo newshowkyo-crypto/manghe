@@ -39,11 +39,36 @@ router.post('/delete_address', (req, res) => addressDelete({ ...req, params: { i
 router.get('/security', (req, res) => {
   const memberId = req.user.id;
   const db = getDB();
-  const member = db.prepare('SELECT id, mobile, email, username, nickname, avatar, gender FROM member WHERE id = ?').get(memberId);
+  const member = db.prepare('SELECT id, mobile, email, username, nickname, avatar, gender, has_password FROM member WHERE id = ?').get(memberId);
   if (!member) {
     return res.json({ code: 404, msg: '用户不存在', data: null });
   }
   res.json({ code: 200, msg: 'success', data: member });
+});
+
+// 首次设置密码（LOOP-K N18 / G-59）：验证码登录的账户没有旧密码——凭当前令牌即可设置，
+// 只对 has_password = 0 的账户生效；成功后返回新令牌（令牌绑定口令哈希，不返回当前会话会立即失效）
+router.post('/set_password', (req, res) => {
+  const memberId = req.user.id;
+  const { new_password } = req.body || {};
+  const db = getDB();
+  if (!new_password || String(new_password).length < 6) {
+    return res.json({ code: 422, msg: 'ERR_PASSWORD_WEAK: la contraseña debe tener al menos 6 caracteres', data: null });
+  }
+  const member = db.prepare('SELECT id, password, has_password FROM member WHERE id = ?').get(memberId);
+  if (!member) {
+    return res.json({ code: 404, msg: '用户不存在', data: null });
+  }
+  if (member.has_password === 1) {
+    return res.json({ code: 409, msg: 'ERR_PASSWORD_ALREADY_SET: la contraseña ya fue configurada, usa cambiar contraseña', data: null });
+  }
+  const hashed = bcrypt.hashSync(String(new_password), 10);
+  db.prepare('UPDATE member SET password = ?, has_password = 1 WHERE id = ?').run(hashed, memberId);
+  const token = require('jsonwebtoken').sign(
+    { id: memberId, role: 'member', auth_state: require('../lib/session-state').fingerprint('member', { id: memberId, password: hashed }, process.env.JWT_SECRET) },
+    process.env.JWT_SECRET, { expiresIn: '7d' }
+  );
+  res.json({ code: 200, msg: 'success', data: { token } });
 });
 
 router.post('/change_password', (req, res) => {
@@ -216,30 +241,36 @@ router.get('/privacy_center', (req, res) => {
   }});
 });
 
-// ==================== 绑定邀请码 ====================
+// ==================== 绑定邀请码（LOOP-K N18 / G-53：一次性，仅未绑定时可补填） ====================
 router.post('/bind_invite_code', (req, res) => {
   const memberId = req.user.id;
   const { invite_code } = req.body;
   const db = getDB();
-  
-  const inviter = db.prepare('SELECT id FROM member WHERE invite_code = ?').get(invite_code);
-  if (!inviter) {
-    return res.json({ code: 404, msg: '邀请码不存在', data: null });
+
+  const me = db.prepare('SELECT inviter_id FROM member WHERE id = ?').get(memberId);
+  const rel = db.prepare('SELECT id FROM agency_relation WHERE member_id = ?').get(memberId);
+  if ((me && me.inviter_id) || rel) {
+    return res.json({ code: 409, msg: 'ERR_INVITE_ALREADY_BOUND: tu cuenta ya tiene un código de invitación vinculado', data: null });
   }
-  
-  db.prepare('UPDATE member SET inviter_id = ? WHERE id = ?').run(inviter.id, memberId);
-  res.json({ code: 200, msg: '绑定成功', data: null });
+
+  const agency = require('../lib/agency');
+  const parent = agency.resolveReferrer(db, invite_code);
+  if (!parent) {
+    return res.json({ code: 404, msg: 'ERR_INVITE_INVALID: código de invitación no válido', data: null });
+  }
+  if (parent.id === memberId) {
+    return res.json({ code: 422, msg: 'ERR_INVITE_SELF: no puedes usar tu propio código', data: null });
+  }
+  const bound = agency.bindRelation(db, memberId, invite_code);
+  if (!bound.bound) {
+    return res.json({ code: 422, msg: 'ERR_INVITE_BIND_FAILED: no se pudo vincular el código de invitación', data: null });
+  }
+  db.prepare('UPDATE member SET inviter_id = ? WHERE id = ?').run(parent.id, memberId);
+  res.json({ code: 200, msg: 'success', data: null });
 });
 
-// ==================== 绑定手机 ====================
-router.post('/bind_mobile', (req, res) => {
-  const memberId = req.user.id;
-  const { mobile, code } = req.body;
-  const db = getDB();
-  
-  db.prepare('UPDATE member SET mobile = ? WHERE id = ?').run(mobile, memberId);
-  res.json({ code: 200, msg: '绑定成功', data: null });
-});
+// ==================== 绑定手机（LOOP-K N18 / G-53：本站不提供换绑手机号，关停） ====================
+router.post('/bind_mobile', require('../lib/feature-retired').featureRetired);
 
 // ==================== CDK 兑换（LOOP-K N02：CDK 奖励写冻结字段，G-22 关停） ====================
 router.post('/cdkey', require('../lib/feature-retired').featureRetired);
