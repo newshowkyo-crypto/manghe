@@ -25,18 +25,24 @@
       <div
         class="protocol-card"
         v-for="item in list"
-        :key="item.id"
+        :key="item.type"
         @click="goDetail(item)"
       >
         <div class="protocol-info">
-          <div class="protocol-title ellipsis">{{ item.title || item.name }}</div>
+          <div class="protocol-title ellipsis">{{ item.title }}</div>
           <div class="protocol-time">
             <van-icon name="clock-o" size="13" />
-            <span>{{ formatTime(item.updated_at || item.update_time) }}</span>
+            <span>{{ formatTime(item.updated_at) }}</span>
           </div>
         </div>
         <van-icon name="arrow" size="16" color="var(--text-placeholder)" />
       </div>
+    </div>
+
+    <!-- N29：常驻入口——常见问题与活动规则 -->
+    <div class="more-links">
+      <van-cell :title="$t('FaqIndex.title')" is-link to="/info/faq" />
+      <van-cell :title="$t('RulesIndex.title')" is-link to="/info/rules" />
     </div>
   </div>
 </template>
@@ -60,17 +66,16 @@ const formatTime = (ts) => {
 }
 
 const goDetail = (item) => {
-  router.push(`/info/protocol/${item.id}`)
+  router.push(`/info/protocol/${item.type}`)
 }
 
 const loadData = async () => {
   loading.value = true
   error.value = false
   try {
-    // 原版契约：/api/common/get_agreement 返回协议列表
-    const res = await api.get('/common/get_agreement')
-    const data = res.data || {}
-    list.value = data.list || data.items || data || []
+    // N29 契约：不带参数 → 仅五个单篇文档（status=1），按 sort 排序，不含 content
+    const res = await api.get('/common/get_agreement', { params: { group: 'docs' } })
+    list.value = Array.isArray(res.data) ? res.data : []
   } catch (e) {
     error.value = true
   } finally {
@@ -102,6 +107,7 @@ onMounted(loadData)
 }
 .skeleton-line.short { width: 50%; }
 
+.more-links { margin: 12px; }
 .list-wrap { padding: 12px; }
 .protocol-card {
   display: flex;

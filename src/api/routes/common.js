@@ -31,18 +31,21 @@ router.get('/get_advert', (req, res) => {
 });
 
 // ==================== 协议 ====================
+// N29/G-62：合规文档读取（五个单篇标识；name 为 type 的别名，兼容旧调用方）。家族（faq./campaign_rule.）由 N31 接入
+const legalDocs = require('../lib/legal-docs');
 router.get('/get_agreement', (req, res) => {
-  const { name } = req.query;
+  const { type, name, group } = req.query;
   const db = getDB();
-  if (name) {
-    const agreement = db.prepare('SELECT * FROM agreement WHERE type = ?').get(name);
-    if (!agreement) {
-      return res.json({ code: 404, msg: 'El documento no existe.', data: null });
-    }
-    return res.json({ code: 200, msg: 'success', data: agreement });
+  if (group !== undefined && group !== 'docs') {
+    return res.json({ code: 200, msg: 'success', data: [] });
   }
-  const agreements = db.prepare('SELECT * FROM agreement').all();
-  res.json({ code: 200, msg: 'success', data: agreements });
+  const key = type || name;
+  if (key) {
+    const doc = legalDocs.getDoc(db, String(key));
+    if (!doc) return res.json({ code: 404, msg: 'El documento no existe.', data: null });
+    return res.json({ code: 200, msg: 'success', data: { type: doc.type, title: doc.title, content: doc.content, updated_at: doc.updated_at } });
+  }
+  res.json({ code: 200, msg: 'success', data: legalDocs.listDocs(db) });
 });
 
 // ==================== 盲盒 ====================

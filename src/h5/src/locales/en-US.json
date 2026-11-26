@@ -2496,6 +2496,7 @@
     "xyb_change": "Lucky Coin Change"
   },
   "My": {
+    "legal_docs": "Legal & policies",
     "invite_code_label": "Invite Code:",
     "my_orders": "My Orders",
     "shipping_address": "Shipping Address",

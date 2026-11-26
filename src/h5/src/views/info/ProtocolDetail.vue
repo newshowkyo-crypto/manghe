@@ -75,7 +75,7 @@ const loadData = async () => {
   error.value = false
   try {
     // 原版契约：/api/common/get_agreement 返回协议内容
-    const res = await api.get('/common/get_agreement', { params: { type: route.params.id } })
+    const res = await api.get('/common/get_agreement', { params: { type: route.params.type } })
     detail.value = res.data || null
   } catch (e) {
     error.value = true

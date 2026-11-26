@@ -469,9 +469,12 @@ export const PAGES = [
     { label: 'Status', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: '待审核', value: 0 }, { label: '通过', value: 1 }, { label: '拒绝', value: 2 }] },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/agreement', name: '协议列表', module: '合作与协议', type: 'crud', table: 'agreement', fields: [
-    { label: '协议名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Content', prop: 'content', type: 'textarea', column: true, form: true, search: false },
+  { path: '/agreement', name: 'Documentos legales', module: '合作与协议', type: 'crud', table: 'agreement', fields: [
+    { label: 'Tipo', prop: 'type', type: 'text', column: true, form: true, search: true },
+    { label: 'Título', prop: 'title', type: 'text', column: true, form: true, search: true },
+    { label: 'Contenido', prop: 'content', type: 'textarea', column: true, form: true, search: false },
+    { label: 'Palabra clave', prop: 'keyword', type: 'text', column: false, form: true, search: false },
+    { label: 'Orden', prop: 'sort', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
 

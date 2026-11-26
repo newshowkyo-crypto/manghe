@@ -70,7 +70,7 @@ const routes = [
 
   // ==================== 协议 / 帮助 ====================
   { path: '/info/protocols', name: 'protocolList', component: () => import('../views/info/ProtocolList.vue') },
-  { path: '/info/protocol/:id', name: 'protocolDetail', component: () => import('../views/info/ProtocolDetail.vue') },
+  { path: '/info/protocol/:type', name: 'protocolDetail', component: () => import('../views/info/ProtocolDetail.vue') },
   { path: '/info/promotion', name: 'promotionIndex', component: () => import('../views/info/PromotionIndex.vue') },
   { path: '/info/promotion/:id', name: 'promotionDetail', component: () => import('../views/info/PromotionDetail.vue') },
   { path: '/info/rules', name: 'rulesIndex', component: () => import('../views/info/RulesIndex.vue') },

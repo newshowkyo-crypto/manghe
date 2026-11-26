@@ -134,11 +134,11 @@ const checkUpdate = () => {
 }
 
 const goProtocol = () => {
-  router.push('/info/protocol-list')
+  router.push('/info/protocols')
 }
 
 const goPrivacy = () => {
-  router.push('/info/protocol-list')
+  router.push('/info/protocols')
 }
 
 const loadData = async () => {
