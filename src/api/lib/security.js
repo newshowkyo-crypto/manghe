@@ -130,12 +130,16 @@ function setSecurityHeaders(res) {
  * 简单内存速率限制器
  * @param {number} windowMs - 时间窗口（毫秒）
  * @param {number} maxRequests - 最大请求数
+ * L14：限流键 = req.ip（可信客户端，见 L13 的 trust proxy 规则）。
+ * 环境变量覆盖：RATE_LIMIT_WINDOW_MS / RATE_LIMIT_MAX（测试与容量调参用；生产缺省 60s/100）。
+ * 语义：每键独立滑窗计数；窗口判定用「已过窗即重置」；429 带西语提示。
+ * 内存存储：单机部署形态（G-92）下的正确选择——多实例部署需换共享存储（Redis），届时此实现替换点在此函数。
  */
-function createRateLimiter(windowMs = 60000, maxRequests = 100) {
+function createRateLimiter(windowMs = Number(process.env.RATE_LIMIT_WINDOW_MS) || 60000, maxRequests = Number(process.env.RATE_LIMIT_MAX) || 100) {
   const clients = new Map();
 
   // 定期清理过期记录
-  setInterval(() => {
+  const cleaner = setInterval(() => {
     const now = Date.now();
     for (const [key, record] of clients.entries()) {
       if (now - record.start > windowMs) {
@@ -143,6 +147,7 @@ function createRateLimiter(windowMs = 60000, maxRequests = 100) {
       }
     }
   }, windowMs);
+  if (cleaner.unref) cleaner.unref();
 
   return (req, res, next) => {
     const key = req.ip || req.connection.remoteAddress;

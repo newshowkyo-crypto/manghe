@@ -84,9 +84,10 @@ app.use(cors((req, callback) => {
   return callback(null, opts);
 }));
 
-// 速率限制（开发环境放宽，生产环境严格）
-const rateLimitMax = isProd ? 100 : 1000;
-app.use(createRateLimiter(60000, rateLimitMax));
+// 速率限制（开发环境放宽，生产环境严格；RATE_LIMIT_WINDOW_MS/RATE_LIMIT_MAX 环境变量可覆盖，L14）
+const rateLimitMax = process.env.RATE_LIMIT_MAX ? Number(process.env.RATE_LIMIT_MAX) : (isProd ? 100 : 1000);
+const rateLimitWindow = process.env.RATE_LIMIT_WINDOW_MS ? Number(process.env.RATE_LIMIT_WINDOW_MS) : 60000;
+app.use(createRateLimiter(rateLimitWindow, rateLimitMax));
 
 // GeoIP 简版中间件（K21：region-policy/channels/prizes 消费 req.geoCountry）
 app.use(require('./services/fx-sync').geoip);
