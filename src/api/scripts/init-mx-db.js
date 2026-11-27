@@ -1,72 +1,123 @@
 /**
- * 初始化 MX 独立库（任务卡 J02；N54 将重写为全新库一条命令）
+ * N54（G-60）：全新库一条命令初始化——从空库到可运行。
  *
- * 1. schema.sql 全量建表（复用 lib/db.js init 逻辑）
- * 2. 跑 003_mx_funds_prizes.js 迁移（幂等）
- * 3. 最小启动数据：超级管理员 admin（bcrypt，登录走 /admin/login）
+ *   MX_DB_PATH=<库路径> node scripts/init-mx-db.js                  # 生产形态（种子后全部盒子下架）
+ *   NODE_ENV=production … 需显式 ADMIN_PASSWORD（≥12 位），否则报错退出且不创建任何库文件
+ *   MX_DB_PATH=<库路径> node scripts/init-mx-db.js --dev-fixtures   # 非生产 + 开发夹具链（盒子置回在售、测试账号、假码）
  *
- * 用法：MX_DB_PATH=<库路径> node scripts/init-mx-db.js
+ * 流程：建表（schema.sql）→ 逐个执行 migrations/ 全部 .js（打印文件名，数量=目录实际数）
+ *   → 生产种子链（盒子/奖品/分类、15+项活动、合规文档草稿）→ 再跑一遍 021（在售盒子才生成国别价）
+ *   → 盒子在售状态处理（生产形态统一下架 status=0；带 --dev-fixtures 置回在售）
+ *   → 建管理员与权限组 → 自检 → 收尾打印（迁移文件数、country_price 行数、两条链、在售盒子数）。
+ * 可重复执行：目标库已有盒子（blind_box id>=8001）时跳过种子链并打印原因。
  */
-require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径
 
 const path = require('path');
 const fs = require('fs');
-const bcrypt = require('bcryptjs');
 const { getDB, init, dbPath } = require('../lib/db');
 
+function applyAdminPasswordGuarded(db) {
+  const { applyAdminPassword, DEV_DEFAULT } = require('./lib/admin-password');
+  const r = applyAdminPassword(db, 'admin');
+  if (r.action === 'created' && r.password === DEV_DEFAULT && process.env.NODE_ENV === 'production') {
+    // G-93：生产初始化必须显式提供管理员口令——admin-password 的 DEV_DEFAULT 兜底在生产不允许
+    throw new Error('[init-mx-db] NODE_ENV=production 必须显式提供 ADMIN_PASSWORD（≥12 位），不带则拒绝初始化');
+  }
+  return r;
+}
+
 function main() {
+  const argv = process.argv.slice(2);
+  const devFixtures = argv.includes('--dev-fixtures');
+  const isProd = process.env.NODE_ENV === 'production';
+
+  // G-93/v1.7：生产环境必须显式带 ≥12 位 ADMIN_PASSWORD——在建任何文件之前检查
+  if (isProd) {
+    const pw = process.env.ADMIN_PASSWORD || '';
+    if (pw.length < 12) {
+      console.error('[init-mx-db] FATAL: NODE_ENV=production 必须显式提供 ADMIN_PASSWORD（≥12 位）；目标库未创建、未改动');
+      process.exit(1);
+    }
+    if (devFixtures) {
+      console.error('[init-mx-db] FATAL: 生产环境禁止 --dev-fixtures（开发夹具链）');
+      process.exit(1);
+    }
+  }
+
   const db = init(); // 建库 + 应用 schema.sql（member 表缺失时自动执行）
   console.log('[init-mx-db] DB:', dbPath);
 
-  const run003 = require('../migrations/003_mx_funds_prizes');
-  const applied = run003(db);
-  console.log('[init-mx-db] 003 迁移:', applied.length ? applied.join(', ') : '已应用过');
+  // ---- 逐个执行 migrations/ 目录下全部 .js（按文件名排序；.sql 不执行；数量以目录实际为准） ----
+  const migDir = path.join(__dirname, '../migrations');
+  const migFiles = fs.readdirSync(migDir).filter((f) => /^\d{3}_.*\.js$/.test(f)).sort();
+  const dirJsCount = fs.readdirSync(migDir).filter((f) => f.endsWith('.js')).length;
+  console.log(`[init-mx-db] 迁移文件数: ${migFiles.length}（目录内 .js 共 ${dirJsCount}）`);
+  let applied = 0;
+  for (const f of migFiles) {
+    const run = require(path.join(migDir, f));
+    run(db);
+    console.log('[init-mx-db] 迁移:', f);
+    applied++;
+  }
+  if (applied !== migFiles.length) {
+    console.error(`[init-mx-db] FATAL: 迁移执行数 ${applied} ≠ 目录文件数 ${migFiles.length}`);
+    process.exit(1);
+  }
 
-  const run004 = require('../migrations/004_mx_track_agency_campaign');
-  const r004 = run004(db);
-  console.log('[init-mx-db] 004 迁移:', JSON.stringify(r004));
+  // ---- 可重复执行：已有盒子则跳过种子链与状态处理 ----
+  const boxCount = db.prepare('SELECT count(*) c FROM blind_box WHERE id >= 8001').get().c;
+  let ranPrizes = false, ranCampaign = false, ranLegal = false;
+  if (boxCount > 0) {
+    console.log(`[init-mx-db] 跳过种子链（目标库已有盒子 ${boxCount} 只——可重复执行，不重复写入）`);
+  } else {
+    // 生产种子链（不含数字码、不产测试账号；生产拒跑由各种子自身的 NODE_ENV 守卫把关，
+    // 初始化命令经 MX_SEED_ALLOW_IN_PROD=1 显式放行——它们仍只被本命令调用）
+    process.env.MX_SEED_ALLOW_IN_PROD = '1'; // 经初始化命令调用（生产口令已校验），放行种子的生产拒跑守卫
+    require('./seed-prizes-mx').main();
+    ranPrizes = true;
+    require('./seed-campaign-defaults').main();
+    ranCampaign = true;
+    require('./seed-legal-docs').run(db);
+    ranLegal = true;
 
-  const run005 = require('../migrations/005_mx_blind_box_goods_meta');
-  const r005 = run005(db);
-  console.log('[init-mx-db] 005 迁移:', JSON.stringify(r005));
+    // 再跑一遍 021：迁移 021 只给运行当时已存在的在售盒子生成国别价（INSERT OR IGNORE），种子后必须补跑
+    require(path.join(migDir, '021_country_price.js'))(db);
+    console.log('[init-mx-db] 迁移: 021_country_price.js（种子后补跑）');
 
-  const run006 = require('../migrations/006_mx_balance_mx');
-  const r006 = run006(db);
-  console.log('[init-mx-db] 006 迁移:', JSON.stringify(r006));
+    // 盒子在售状态处理（G-14/v1.10）：种子照旧写在售（021 依赖它），随后
+    //  - 生产形态（NODE_ENV=production 或非生产但未带 --dev-fixtures）：全部下架 status=0
+    //  - 非生产且带 --dev-fixtures：seed-dev-fixtures 里置回在售
+    if (isProd || !devFixtures) {
+      const r = db.prepare('UPDATE blind_box SET status = 0 WHERE id >= 8001').run();
+      console.log(`[init-mx-db] 生产形态：盒子全部下架 status=0（changed=${r.changes}）——线上无在售盒子是导入估值来源前的合规状态`);
+    }
+  }
 
-  const run007 = require('../migrations/007_mx_kyc');
-  const r007 = run007(db);
-  console.log('[init-mx-db] 007 迁移:', JSON.stringify(r007));
+  // ---- 开发夹具链（仅非生产；生产在上方已拒） ----
+  let ranFixtures = false;
+  if (devFixtures && !isProd) {
+    if (boxCount > 0) {
+      // 已有盒子（重复执行）：夹具链的置在售与测试账号仍然幂等可跑
+      db.prepare('UPDATE blind_box SET status = 1 WHERE id >= 8001').run();
+      const mobile = '18800009999';
+      const bcrypt = require('bcryptjs');
+      const hash = bcrypt.hashSync('test123456', 10);
+      const exists = db.prepare('SELECT id FROM member WHERE mobile = ?').get(mobile);
+      if (exists) db.prepare('UPDATE member SET password = ?, has_password = 1, status = 1 WHERE id = ?').run(hash, exists.id);
+      else db.prepare("INSERT INTO member (mobile, password, has_password, balance, freeze_balance, integral, commission_income, balance_mx, prize_cash, status, currency_code) VALUES (?, ?, 1, 0, 0, 0, 0, 0, 0, 1, 'MXN')").run(mobile, hash);
+      require('./seed-digital-codes').main();
+      ranFixtures = true;
+      console.log('[init-mx-db] 开发夹具链（已初始化库上幂等补齐）：盒子在售 + 测试账号 + 假码');
+    } else {
+      require('./seed-dev-fixtures').main(); // 测试账号 + 假码 + 盒子置回在售
+      ranFixtures = true;
+    }
+  }
 
-  const run008 = require('../migrations/008_mx_shipping');
-  const r008 = run008(db);
-  console.log('[init-mx-db] 008 迁移:', JSON.stringify(r008));
-
-  const run009 = require('../migrations/009_mx_battle');
-  const r009 = run009(db);
-  console.log('[init-mx-db] 009 迁移:', JSON.stringify(r009));
-
-  const run010 = require('../migrations/010_mx_upgrade');
-  const r010 = run010(db);
-  console.log('[init-mx-db] 010 迁移:', JSON.stringify(r010));
-
-  const run013 = require('../migrations/013_mx_box_run');
-  const r013 = run013(db);
-  console.log('[init-mx-db] 013 迁移:', JSON.stringify(r013));
-
-  const run015 = require('../migrations/015_mx_br');
-  const r015 = run015(db);
-  console.log('[init-mx-db] 015 迁移:', JSON.stringify(r015));
-
-  const run016 = require('../migrations/016_mx_cashout_boost');
-  const r016 = run016(db);
-  console.log('[init-mx-db] 016 迁移:', JSON.stringify(r016));
-
-  // 最小启动数据：超级管理员（密码仅存 bcrypt 哈希）
-  // I01：口令策略抽至 scripts/lib/admin-password.js（env 解析+创建/重置决策，可测）
-  const adminPwd = require('./lib/admin-password').applyAdminPassword(db, 'admin');
+  // ---- 管理员与权限组 ----
+  const adminPwd = applyAdminPasswordGuarded(db);
   console.log('[init-mx-db] 管理员 admin:', adminPwd.action, '—', adminPwd.note);
-  // 权限组（adminAuth 实时校验 auth_group.status；空库下必须存在启用组）
   const grp = db.prepare('SELECT * FROM auth_group WHERE id = 1').get();
   if (!grp) {
     db.prepare("INSERT INTO auth_group (id, name, rules, status) VALUES (1, 'Superadministrador MX', '[\"*\"]', 1)").run();
@@ -76,24 +127,29 @@ function main() {
     console.log('[init-mx-db] 权限组 1 已启用');
   }
 
-  const tables = db
-    .prepare("SELECT count(*) c FROM sqlite_master WHERE type='table'")
-    .get().c;
+  // ---- 自检 ----
+  const tables = db.prepare("SELECT count(*) c FROM sqlite_master WHERE type='table'").get().c;
   const checks = {
     prize_cash: !!db.prepare('PRAGMA table_info(member)').all().find((c) => c.name === 'prize_cash'),
     mxpay_order: !!db.prepare("SELECT name FROM sqlite_master WHERE name='mxpay_order'").get(),
     cashout: !!db.prepare("SELECT name FROM sqlite_master WHERE name='cashout'").get(),
     digital_code: !!db.prepare("SELECT name FROM sqlite_master WHERE name='digital_code'").get(),
-    provider_txn_unique: !!db
-      .prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='sqlite_autoindex_mxpay_order_2'")
-      .get(),
+    provider_txn_unique: !!db.prepare("SELECT name FROM sqlite_master WHERE type='index' AND name='sqlite_autoindex_mxpay_order_2'").get(),
   };
   console.log('[init-mx-db] tables:', tables, JSON.stringify(checks));
   if (!Object.values(checks).every(Boolean)) {
     console.error('[init-mx-db] 校验失败');
     process.exit(1);
   }
+
+  // ---- 收尾打印 ----
+  const cp = db.prepare('SELECT count(*) c FROM country_price').get().c;
+  const onSale = db.prepare('SELECT count(*) c FROM blind_box WHERE id >= 8001 AND status = 1').get().c;
+  const memberCount = db.prepare('SELECT count(*) c FROM member').get().c;
+  const digitalCount = db.prepare("SELECT count(*) c FROM digital_code").get().c;
+  console.log(`[init-mx-db] 汇总: 迁移=${applied}/${migFiles.length} country_price=${cp} 在售盒子=${onSale} 种子链(奖品/活动/文档)=${ranPrizes}/${ranCampaign}/${ranLegal} 开发夹具链=${ranFixtures} member=${memberCount} digital_code=${digitalCount}`);
   console.log('[init-mx-db] OK');
 }
 
-main();
+if (require.main === module) main();
+module.exports = { main };

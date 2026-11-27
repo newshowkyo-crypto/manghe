@@ -42,4 +42,5 @@ function main() {
   console.log('[seed-digital-codes] OK');
 }
 
-main();
+if (require.main === module) main();
+module.exports = { main };

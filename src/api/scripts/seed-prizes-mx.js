@@ -3,11 +3,18 @@
 // 幂等：先清自建区（goods_category>=101、goods>=10000、blind_box>=8001 及其 blind_box_goods）再灌
 // EV 红线 A2：逐盒 validateBoxEV，EV < price×1.02 时幂律指数 k 二分重调 odds 直至达标
 // 用法：node scripts/seed-prizes-mx.js （需 MX_DB_PATH，见 init-mx-db.js 口径）
-require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
 const { getDB, init } = require('../lib/db');
 const fair = require('../services/fair');
 
-const db = init();
+// N54/v1.10（G-14）：生产环境拒跑单独执行——绕过初始化命令会得到没有估值来源的在售盒子。
+// 经 init-mx-db.js 调用时带 MX_SEED_ALLOW_IN_PROD=1（初始化命令自身已在生产口令/流程校验之后）。
+if (process.env.NODE_ENV === 'production' && process.env.MX_SEED_ALLOW_IN_PROD !== '1') {
+  console.error('[seed-prizes-mx] FATAL: 生产环境禁止单独执行本种子（盒子必须先带来源导入估值再由后台上架）；请走 scripts/init-mx-db.js');
+  process.exit(1);
+}
+
+let db = null;
+function ensureDb() { if (!db) db = init(); return db; }
 
 // ---------- 数据定义 ----------
 // 礼品卡品牌 × 面值（分）：20 品牌 × 10 档 = 200
@@ -265,6 +272,7 @@ function tuneBox(items, price) {
 
 // ---------- 执行 ----------
 function main() {
+  const db = ensureDb();
   console.log('[seed-prizes-mx] 清理自建区...');
   db.exec('DELETE FROM blind_box_goods WHERE box_id >= 8001');
   db.exec('DELETE FROM blind_box WHERE id >= 8001');
@@ -344,4 +352,5 @@ function main() {
   console.log('[seed-prizes-mx] OK（全部盒 EV≥price×1.02 PASS）');
 }
 
-main();
+if (require.main === module) main();
+module.exports = { main };

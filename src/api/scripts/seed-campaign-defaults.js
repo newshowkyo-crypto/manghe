@@ -68,4 +68,5 @@ function main() {
   console.log('[seed-campaign-defaults] OK:', DEFAULTS.map((d) => d.key).join(', '));
 }
 
-main();
+if (require.main === module) main();
+module.exports = { main };
