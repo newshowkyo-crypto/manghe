@@ -12,9 +12,18 @@ const path = require('path');
 // 复用同一路径会导致下一个测试 unlink 时 EBUSY。
 let dbCounter = 0;
 
+// L06：进程退出后清掉本进程产生的 task-idem-* 夹具（否则残留会让 regression-all 的
+// e2e/wiring 前置检查判 blocked——fixtures 残留是跨进程可观察状态，必须自清）。
+const FIXTURE_DIR = path.join(__dirname, 'fixtures');
+const myFixtures = [];
+process.on('exit', () => {
+  for (const f of myFixtures) { try { fs.rmSync(f, { force: true }); } catch { /* EBUSY 容忍 */ } }
+});
+
 function freshDb() {
   dbCounter += 1;
-  const TEST_DB = path.join(__dirname, 'fixtures', `task-idem-${process.pid}-${dbCounter}.db`);
+  const TEST_DB = path.join(FIXTURE_DIR, `task-idem-${process.pid}-${dbCounter}.db`);
+  myFixtures.push(TEST_DB, TEST_DB + '-wal', TEST_DB + '-shm');
   const dir = path.dirname(TEST_DB);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   const db = new Database(TEST_DB);
