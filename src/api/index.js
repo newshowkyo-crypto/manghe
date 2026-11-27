@@ -10,7 +10,7 @@ if (savedDbPath) {
 }
 
 // 打印实际使用的数据库路径（N55/G-93：显示 lib/db.js 实际解析的 MX_DB_PATH 值，不再打印 DB_PATH 的旧缺省链）
-const actualDbPath = require('./lib/db').resolveDbPath(process.env.MX_DB_PATH || process.env.DB_PATH) || '(未设置——lib/db 将拒绝打开任何库，G-90)';
+const actualDbPath = require('./lib/db').resolveDbPath(process.env.MX_DB_PATH || process.env.DB_PATH) || '(MX_DB_PATH not set - lib/db will refuse to open any database, G-90)';
 console.log('Actual DB path (MX_DB_PATH):', actualDbPath);
 const express = require('express');
 const cors = require('cors');

@@ -258,10 +258,12 @@ test('(g) 跨域判定（corsDecision 纯函数 + 行为级真实请求）', asy
 // ───────── 静态断言 ─────────
 test('静态：index.js 调用自检在 db.init 之前且非空即 exit(1)；不再出现 v6max 与旧无来源开关', () => {
   const src = fs.readFileSync(path.resolve(__dirname, '..', 'index.js'), 'utf8');
-  const startupIdx = src.indexOf('runStartupCheck');
+  // 第一段自检（checkSecrets+checkMockChannels，不需要库连接）必须先于 db.init()；第 3/4 项在 db.init 后补跑（注释已注明）
+  const startupIdx = src.indexOf('post.checkSecrets(process.env, null)');
   const initIdx = src.indexOf('db.init();');
-  assert.ok(startupIdx > -1 && initIdx > -1 && startupIdx < initIdx, '自检调用先于 db.init()');
+  assert.ok(startupIdx > -1 && initIdx > -1 && startupIdx < initIdx, '第一段自检（checkSecrets）先于 db.init()');
   assert.ok(/process\.exit\(1\)/.test(src.slice(startupIdx, startupIdx + 700)), '非空即 exit(1)');
+  assert.ok(/db\.init 之后补跑/.test(src.slice(initIdx, initIdx + 200)), '第 3/4 项在 db.init 后补跑有注释依据');
   assert.ok(!/v6max/.test(src), 'index.js 不再出现 v6max');
   assert.ok(!/CORS_ALLOW_NO_ORIGIN/.test(src), 'index.js 不再出现旧无来源开关变量');
   console.log('  静态断言 3 条全过');

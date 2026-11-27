@@ -317,6 +317,7 @@ function makeSandbox() {
     allowedOrigins: ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:5174', 'http://127.0.0.1:5174', 'http://localhost:3000', 'http://127.0.0.1:3000'],
     allowAnyOrigin: false,
     allowNoOrigin: true,
+    corsDecision: require(path.join(API_DIR, 'lib/prod-startup-check')).corsDecision, // N55：index.js CORS 段经此纯函数判定（缺它则所有请求 500，探测超时）
     ASSETS_DIR: path.join(ROOT, 'assets'),
     UPLOADS_DIR: process.env.UPLOAD_DIR || path.join(ROOT, 'uploads'),
     mxCallback: require(path.join(API_DIR, 'routes/callback-mx')),

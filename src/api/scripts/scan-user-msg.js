@@ -234,9 +234,15 @@ function listRuntimeFiles(root) {
   return files;
 }
 
+// 操作台豁免：这些文件的中文只到达管理员控制台/运维终端（启动自检 reason、非生产提示行），
+// 不进入任何用户可见响应——与 console/log 豁免同理（N55 审查裁决；user-msg-scan.test 同步断言）
+const OPS_CONSOLE_FILES = new Set(['lib/prod-startup-check.js']);
+
 function scanApi(root) {
   const out = [];
   for (const file of listRuntimeFiles(root)) {
+    const rel = path.relative(root, file).replace(/\\/g, '/');
+    if (OPS_CONSOLE_FILES.has(rel)) continue;
     const src = fs.readFileSync(file, 'utf8');
     const hits = scanSource(src);
     if (hits.length) out.push({ file: path.relative(root, file).replace(/\\/g, '/'), hits });
