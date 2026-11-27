@@ -28,11 +28,13 @@ if (!DB_PATH) {
 }
 const BACKUP_DIR = process.env.BACKUP_DIR || path.resolve(__dirname, '../../../backups');
 
-// 主库保护：拒绝直接恢复主库（非 production 环境）
-const mainDbPath = path.resolve(__dirname, '../../../database/v6max.db');
-if (process.env.NODE_ENV !== 'production' &&
-    path.resolve(DB_PATH).toLowerCase() === mainDbPath.toLowerCase()) {
-  console.error('ERROR: Refusing to restore main database in non-production mode');
+// 主库保护：拒绝恢复受保护的库目录里的任何库（G-90/L01：v6max.db 与 blindbox-mx.db 同目录同受保护；
+// 不再只比对单一文件名）。非 production 环境一律拒绝恢复到 <repo>/base/database/ 下的库文件。
+const REPO_DB_DIR = path.resolve(__dirname, '../../../database').toLowerCase();
+const resolvedTarget = path.resolve(DB_PATH).toLowerCase();
+const inProtectedDir = resolvedTarget.startsWith(REPO_DB_DIR + path.sep) || resolvedTarget.startsWith(REPO_DB_DIR + '/');
+if (process.env.NODE_ENV !== 'production' && inProtectedDir) {
+  console.error('ERROR: Refusing to restore into the protected database directory in non-production mode');
   console.error(`  DB_PATH: ${DB_PATH}`);
   process.exit(1);
 }
