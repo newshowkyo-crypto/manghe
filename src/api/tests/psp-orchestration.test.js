@@ -116,16 +116,16 @@ test('generic 回调端点：HMAC 验签 + 同构解析 + 原子入账（蛇形/
 test('readiness 第 8 项编排化：PSP_MX=generic 凭证齐 → MX 真实收款 ✔', () => {
   const { buildItems } = require('../scripts/commercial-readiness');
   const db = memDb();
-  const find = (items) => items.find((i) => i[0].includes('MX 真实收款'));
+  const find = (items) => items.find((i) => i.name.includes('MX 真实收款')); // N57：项改为对象
   process.env.PSP_MX = 'generic';
   process.env.GENERIC_PSP_BASE_URL = 'https://api.friend-d0.example';
   process.env.GENERIC_PSP_API_KEY = 'fk';
   process.env.GENERIC_PSP_SECRET = 's'.repeat(32);
-  assert.strictEqual(find(buildItems(db))[1], true);
+  assert.strictEqual(find(buildItems(db)).ok, true);
   delete process.env.GENERIC_PSP_SECRET;
-  assert.strictEqual(find(buildItems(db))[1], false); // 差 secret 如实 ✘
+  assert.strictEqual(find(buildItems(db)).ok, false); // 差 secret 如实 ✘
   delete process.env.PSP_MX;
   delete process.env.GENERIC_PSP_BASE_URL;
   delete process.env.GENERIC_PSP_API_KEY;
-  assert.strictEqual(find(buildItems(db))[1], false); // 缺省 mock ✘
+  assert.strictEqual(find(buildItems(db)).ok, false); // 缺省 mock ✘
 });
