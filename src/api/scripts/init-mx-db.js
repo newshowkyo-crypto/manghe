@@ -48,20 +48,20 @@ function main() {
   const db = init(); // 建库 + 应用 schema.sql（member 表缺失时自动执行）
   console.log('[init-mx-db] DB:', dbPath);
 
-  // ---- 逐个执行 migrations/ 目录下全部 .js（按文件名排序；.sql 不执行；数量以目录实际为准） ----
-  const migDir = path.join(__dirname, '../migrations');
-  const migFiles = fs.readdirSync(migDir).filter((f) => /^\d{3}_.*\.js$/.test(f)).sort();
-  const dirJsCount = fs.readdirSync(migDir).filter((f) => f.endsWith('.js')).length;
-  console.log(`[init-mx-db] 迁移文件数: ${migFiles.length}（目录内 .js 共 ${dirJsCount}）`);
-  let applied = 0;
-  for (const f of migFiles) {
-    const run = require(path.join(migDir, f));
-    run(db);
-    console.log('[init-mx-db] 迁移:', f);
-    applied++;
+  // ---- 执行 migrations/ 目录下全部 .js（按文件名排序；.sql 不执行）并写迁移台账（L02）----
+  // lib/migrate.runAllMigrations：幂等（台账已有且 checksum 一致 → skip），checksum 变化 → 中止。
+  // 首次接入的旧库（有效果无台账）按基线模式补账：迁移自身幂等，跑完写台账。
+  const { runAllMigrations } = require('../lib/migrate');
+  const mig = runAllMigrations(db, { appliedBy: 'init-mx-db', onFile: (name, isNew) => { if (isNew) console.log('[init-mx-db] 迁移:', name); } });
+  if (mig.checksumMismatch.length) {
+    console.error(`[init-mx-db] FATAL: 已记录迁移的文件内容与台账 checksum 不符（篡改或回填）——中止: ${mig.checksumMismatch.join(', ')}`);
+    process.exit(1);
   }
-  if (applied !== migFiles.length) {
-    console.error(`[init-mx-db] FATAL: 迁移执行数 ${applied} ≠ 目录文件数 ${migFiles.length}`);
+  const applied = mig.applied.length;
+  const migFiles = mig.files;
+  console.log(`[init-mx-db] 迁移文件数: ${migFiles.length}（本轮 applied=${applied} skipped=${mig.skipped.length}）`);
+  if (mig.ledgerRows !== migFiles.length) {
+    console.error(`[init-mx-db] FATAL: 台账行数 ${mig.ledgerRows} ≠ 目录文件数 ${migFiles.length}`);
     process.exit(1);
   }
 
@@ -82,7 +82,7 @@ function main() {
     ranLegal = true;
 
     // 再跑一遍 021：迁移 021 只给运行当时已存在的在售盒子生成国别价（INSERT OR IGNORE），种子后必须补跑
-    require(path.join(migDir, '021_country_price.js'))(db);
+    require(path.join(__dirname, '../migrations', '021_country_price.js'))(db);
     console.log('[init-mx-db] 迁移: 021_country_price.js（种子后补跑）');
 
     // 盒子在售状态处理（G-14/v1.10）：种子照旧写在售（021 依赖它），随后
