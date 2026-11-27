@@ -313,6 +313,8 @@ function makeSandbox() {
     sanitizeError: security.sanitizeError,
     isProd: false,
     rateLimitMax: 1000, // 与 index.js 的开发环境取值一致
+    rateLimitWindow: 60000, // L14：index.js 限流参数化后新增的自由变量
+    TRUST_PROXY_HOPS: 0, // L13：trust proxy 求值变量（沙箱缺省不信任代理链）
     SERVER_TO_SERVER_PREFIXES: ['/api/callback/', '/s2s/'],
     allowedOrigins: ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:5174', 'http://127.0.0.1:5174', 'http://localhost:3000', 'http://127.0.0.1:3000'],
     allowAnyOrigin: false,
