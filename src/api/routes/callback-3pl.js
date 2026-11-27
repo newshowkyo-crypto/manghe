@@ -6,7 +6,7 @@ const threePL = require('../services/3pl')
 const router = express.Router()
 const secret = () => process.env.TPL_CALLBACK_SECRET || ''
 const rank = { queued: 1, picked: 2, in_transit: 3, delivered: 4 }
-function verify(raw, signature) { const key=secret(); if(!key||!signature)return false; const expected=crypto.createHmac('sha256',key).update(raw).digest('hex'); return crypto.timingSafeEqual(Buffer.from(expected),Buffer.from(signature)) }
+function verify(raw, signature) { const key=secret(); if(!key||!signature)return false; const expected=crypto.createHmac('sha256',key).update(raw).digest('hex'); const a=Buffer.from(expected),b=Buffer.from(String(signature)); if(a.length!==b.length)return false; return crypto.timingSafeEqual(a,b) } // L35：长度守卫——错签长度不等时 401 而非 RangeError 500
 function parseEvent(body) { const id=body.event_id||body.eventId||body.id; const label=body.label_no||body.labelNo||body.tracking_number; const state=body.status||body.state; const mapped={queued:'queued',created:'queued',picked:'picked',in_transit:'in_transit',transit:'in_transit',delivered:'delivered'}[state]; return id&&label&&mapped?{id,label,status:mapped,body}:{error:true} }
 function handleCallback(db, req, res) {
   const raw=(req.rawBody||Buffer.from(JSON.stringify(req.body||{}))).toString(); if(!verify(raw,req.headers['x-signature']))return res.status(401).json({code:401,msg:'ERR_INVALID_SIGNATURE: Firma no válida',data:null}); const event=parseEvent(req.body||{}); if(event.error)return res.status(400).json({code:400,msg:'ERR_BAD_CALLBACK: Evento no válido',data:null})
