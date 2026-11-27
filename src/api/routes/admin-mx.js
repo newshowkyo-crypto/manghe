@@ -1012,6 +1012,12 @@ router.post('/kyc/:member_id/review', adminAuth, kycPermission('update'), (req, 
 router.get('/kyc/:member_id/image', adminAuth, kycPermission('detail'), (req, res) => {
   const db = getDB();
   const row = db.prepare('SELECT id_image_url FROM mx_kyc WHERE member_id = ?').get(Number(req.params.member_id));
+  // L40：短时签名 URL——提供 exp/sig 时校验（过期/无效 403）；审核页未提供时走 admin 鉴权直读（审计照记）
+  const kycStorage = require('../services/kyc-storage');
+  if (req.query.exp || req.query.sig) {
+    const v = kycStorage.verifySignedUrl(Number(req.params.member_id), row && row.id_image_url, req.query.exp, req.query.sig);
+    if (!v.ok) return res.status(403).json({ code: 403, msg: 'ERR_KYC_URL: ' + v.reason, data: null });
+  }
   if (!row || !row.id_image_url || row.id_image_url.includes('..') || path.basename(row.id_image_url) !== row.id_image_url) return res.status(404).json({ code: 404, msg: 'ERR_NOT_FOUND: Imagen no encontrada', data: null });
   const file = path.join(process.env.KYC_PRIVATE_DIR || path.join(__dirname, '../../private-kyc'), row.id_image_url);
   if (!fs.existsSync(file)) return res.status(404).json({ code: 404, msg: 'ERR_NOT_FOUND: Imagen no encontrada', data: null });
