@@ -7,7 +7,7 @@
       <div class="pool-label">{{ $t('mxpool.open_label') }}<span class="tag">{{ $t('mxpool.not_retirable') }}</span></div>
       <div class="pool-amount">{{ fmt(wallet.balance) }}</div>
       <div class="pool-actions">
-        <van-button size="small" type="danger" round to="/pay/mx">{{ $t('mxpool.recharge') }}</van-button>
+        <van-button size="small" type="primary" round to="/pay/mx">{{ $t('mxpool.recharge') }}</van-button>
         <van-button size="small" plain round to="/">{{ $t('mxpool.go_open') }}</van-button>
       </div>
     </div>
@@ -95,7 +95,7 @@ onMounted(async () => {
 <style scoped>
 .balance-page { min-height: 100vh; background: var(--bg-subtle); }
 .pool-card { border-radius: 12px; padding: 16px; margin: 12px; color: #fff; }
-.open-pool { background: var(--c-solid-danger); }
+.open-pool { background: var(--brand-primary); color: var(--c-on-light); }
 .retirable { background: var(--c-solid-success); }
 .pool-label { font-size: 13px; }
 .tag { background: rgba(0,0,0,.25); border-radius: 999px; padding: 2px 8px; font-size: 11px; margin-left: 6px; }

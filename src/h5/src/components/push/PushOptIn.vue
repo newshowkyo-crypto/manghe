@@ -3,7 +3,7 @@
     <template #title><b>🔔 {{ $t('push.title') }}</b></template>
     <div class="po-body">
       <p class="po-note">{{ $t('push.note') }}</p>
-      <van-button type="danger" block :loading="loading" @click="subscribe">{{ $t('push.enable') }}</van-button>
+      <van-button type="primary" block :loading="loading" @click="subscribe">{{ $t('push.enable') }}</van-button>
       <button class="po-skip" @click="$emit('close')">{{ $t('push.later') }}</button>
     </div>
   </van-dialog>

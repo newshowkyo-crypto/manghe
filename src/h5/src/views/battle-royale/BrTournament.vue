@@ -7,7 +7,7 @@
         <div class="champ" v-if="champ">Jugador {{ champ.member_id }}</div>
         <div class="next">{{ $t('trn.next') }}: {{ info.next }}</div>
       </div>
-      <van-button type="danger" block :disabled="enrolled || !info.window_active" :loading="loading" @click="enroll">
+      <van-button type="primary" block :disabled="enrolled || !info.window_active" :loading="loading" @click="enroll">
         {{ enrolled ? 'Ya inscrito esta semana' : (info.window_active ? 'INSCRIBIRME (16 plazas)' : 'Sábado 20:00') }}
       </van-button>
       <p class="note">Torneo por eliminación · Premio: Hero Car + Campeón de la Semana</p>

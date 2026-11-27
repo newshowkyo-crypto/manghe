@@ -14,7 +14,7 @@
       <div class="df-sub small">⏱ {{ $t('home.df_dwell') }}: {{ dwell }}s / 30s</div>
     </div>
     <div class="df-right">
-      <van-button size="small" type="danger" round :disabled="freeboxDone" :loading="loadingFb" @click="claimFreebox">
+      <van-button size="small" type="primary" round :disabled="freeboxDone" :loading="loadingFb" @click="claimFreebox">
         {{ freeboxDone ? '✓' : $t('home.df_claim') }}
       </van-button>
       <van-button size="small" plain round :disabled="dwell < 30 || dailyDone" :loading="loadingDf" @click="claimDaily">

@@ -25,7 +25,7 @@
             </div>
           </van-cell-group>
           <div class="btn-group">
-            <van-button type="danger" block round :loading="smsLoading" :disabled="!smsAdult" @click="handleSmsLogin">{{ $t('login.submit_login') }}</van-button>
+            <van-button type="primary" block round :loading="smsLoading" :disabled="!smsAdult" @click="handleSmsLogin">{{ $t('login.submit_login') }}</van-button>
           </div>
         </van-tab>
         <van-tab :title="$t('login.tab_password')">
@@ -34,7 +34,7 @@
             <van-field v-model="password" type="password" :label="$t('login.password')" :placeholder="$t('login.password_placeholder')" />
           </van-cell-group>
           <div class="btn-group">
-            <van-button type="danger" block round @click="handleLogin">{{ $t('login.submit_login') }}</van-button>
+            <van-button type="primary" block round @click="handleLogin">{{ $t('login.submit_login') }}</van-button>
           </div>
         </van-tab>
       </van-tabs>

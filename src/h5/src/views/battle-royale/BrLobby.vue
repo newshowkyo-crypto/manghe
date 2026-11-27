@@ -11,7 +11,7 @@
         </template>
         <div class="comm">15% comisión · probabilidades transparentes</div>
       </div>
-      <van-button type="danger" block :loading="loading" @click="create">Crear sala (8 jugadores)</van-button>
+      <van-button type="primary" block :loading="loading" @click="create">Crear sala (8 jugadores)</van-button>
       <div class="rooms">
         <h4>Salas abiertas</h4>
         <div v-for="r in rooms" :key="r.room_id" class="room-row" @click="$router.push('/br/' + r.room_id)">

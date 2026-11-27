@@ -59,7 +59,7 @@
           </div>
         </div>
         <div class="mx-total">{{ $t('mx.total') }}: <b>{{ fmtMx((mxCfg ? mxCfg.price_cents : 0) * mxCount) }}</b></div>
-        <van-button type="danger" round block :disabled="!canBuy" :loading="submitting" @click="handleMxOpen">
+        <van-button type="primary" round block :disabled="!canBuy" :loading="submitting" @click="handleMxOpen">
           {{ $t('mx.open_now') }}
         </van-button>
         <van-button v-if="wallet && wallet.balance < (mxCfg ? mxCfg.price_cents : 0) * mxCount" plain block class="mx-recharge" to="/pay/mx">
@@ -271,7 +271,7 @@ h2 { margin: 10px 0 5px; color: var(--text-primary); }
 .mx-odds-link { color: var(--info); cursor: pointer; }
 .mx-counts { display: flex; gap: 8px; margin-bottom: 8px; }
 .mx-count { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 8px 0; font-weight: 700; color: var(--text-primary); cursor: pointer; }
-.mx-count.active { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+.mx-count.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); color: var(--brand-primary-text); }
 .mx-total { font-size: 14px; margin-bottom: 8px; color: var(--text-primary); }
 .mx-recharge { margin-top: 8px; }
 </style>

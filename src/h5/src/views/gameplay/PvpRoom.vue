@@ -9,7 +9,7 @@
       </div>
       <div class="winner" v-if="winner">🏆 Ganador: Jugador {{ winner }}</div>
       <div class="actions" v-if="!settled">
-        <van-button type="danger" block :loading="loading" @click="create">Abrir sala ({{ fmt(10000) }})</van-button>
+        <van-button type="primary" block :loading="loading" @click="create">Abrir sala ({{ fmt(10000) }})</van-button>
         <van-field v-model="roomId" placeholder="Room ID" class="mt" />
         <van-button type="primary" block class="mt" :loading="joining" @click="join">Unirme</van-button>
       </div>

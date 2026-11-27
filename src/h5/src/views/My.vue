@@ -60,8 +60,8 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   padding: 20px;
-  background: var(--c-solid-danger);
-  color: #fff;
+  background: var(--brand-primary);
+  color: var(--c-on-light);
 }
 .user-info { margin-left: 15px; }
 .nickname { font-size: 18px; font-weight: bold; }

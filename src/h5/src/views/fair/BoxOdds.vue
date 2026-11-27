@@ -52,7 +52,7 @@
       </div>
 
       <div class="actions">
-        <van-button type="danger" block :to="`/box/${$route.params.id}`">{{ $t('fair.open_box') }}</van-button>
+        <van-button type="primary" block :to="`/box/${$route.params.id}`">{{ $t('fair.open_box') }}</van-button>
       </div>
     </div>
     <van-loading v-else class="loading" />

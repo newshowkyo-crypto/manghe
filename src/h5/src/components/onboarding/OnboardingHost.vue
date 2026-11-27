@@ -170,12 +170,12 @@ export default {
 @keyframes obSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .ob-card h2 { color: var(--brand-primary-text); font-size: 24px; margin: 8px 0 4px; }
 .ob-card p { color: var(--text-secondary); font-size: 13px; margin-bottom: 16px; }
-.ob-btn { width: 100%; background: linear-gradient(90deg,#f59e0b,#fbbf24); color: var(--c-on-light); border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.ob-btn { width: 100%; background: var(--brand-primary); color: var(--c-on-light); border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
 .ob-skip { background: none; border: none; color: var(--text-secondary); margin-top: 10px; font-size: 13px; cursor: pointer; }
 /* 三条浮条的 bottom 只是兜底值：实际位置由 placeBar 按当前页面底部固定栏的高度实测后内联给出 */
 .ob-guide { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #7c3aed; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .ob-urge { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #fff3c4; color: var(--c-on-light); border-radius: 12px; padding: 12px 14px; font-size: 13px; z-index: 9975; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
-.ob-charge { margin-left: auto; background: var(--c-solid-danger); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+.ob-charge { margin-left: auto; background: var(--brand-primary); color: var(--c-on-light); border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
 .ob-boost { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--c-solid-success); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 /* 关闭按钮：padding 把触控区撑到 ≥32×32，负 margin 抵消，不撑高浮条 */
 .ob-mini { margin: -8px 0 -8px auto; padding: 8px; min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; background: none; border: none; color: inherit; cursor: pointer; }

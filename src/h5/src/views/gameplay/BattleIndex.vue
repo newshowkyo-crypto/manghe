@@ -7,7 +7,7 @@
         <div class="counts">
           <div v-for="n in [1, 3, 4]" :key="n" class="cnt" :class="{ active: rounds === n }" @click="rounds = n">×{{ n }}</div>
         </div>
-        <van-button type="danger" block :loading="loading" @click="create">Crear sala</van-button>
+        <van-button type="primary" block :loading="loading" @click="create">Crear sala</van-button>
       </div>
       <div class="card">
         <h3>🚪 Unirse a una sala</h3>
@@ -57,6 +57,6 @@ export default {
 .card h3 { margin: 0 0 10px; }
 .counts { display: flex; gap: 8px; margin-bottom: 10px; }
 .cnt { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 10px 0; font-weight: 700; cursor: pointer; }
-.cnt.active { border-color: var(--danger); color: var(--danger); background: var(--danger-light); }
+.cnt.active { border-color: var(--brand-primary-text); color: var(--brand-primary-text); background: var(--brand-primary-light); }
 .mt { margin-top: 10px; }
 </style>

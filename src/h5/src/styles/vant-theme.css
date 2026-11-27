@@ -30,9 +30,11 @@
   --van-empty-description-color: #646566;
   --van-field-placeholder-text-color: #646566;
 
-  /* 实底按钮：固定深色底（定义在 tokens.css，两套主题同值）+ 白字 */
-  --van-button-primary-background: var(--c-solid-primary);
-  --van-button-primary-border-color: var(--c-solid-primary);
+  /* 实底按钮（N41/G-70）：主按钮全站统一橙色实底 + 深棕字（--c-on-light ≈6.6:1）；
+     success/danger/warning 仍引用各自语义实底令牌（红只用于危险/删除，G-70） */
+  --van-button-primary-background: var(--brand-primary);
+  --van-button-primary-border-color: var(--brand-primary);
+  --van-button-primary-color: var(--c-on-light);
   --van-button-success-background: var(--c-solid-success);
   --van-button-success-border-color: var(--c-solid-success);
   --van-button-danger-background: var(--c-solid-danger);
@@ -40,9 +42,27 @@
   --van-button-warning-background: var(--c-solid-warning);
   --van-button-warning-border-color: var(--c-solid-warning);
 
+  /* plain 主按钮：见 :root 块后的独立规则（CSS 变量块内不能嵌套规则） */
+
+  /* 选中态改品牌橙（N41/G-70）：链接与信息保持蓝（--van-primary-color 不动，tokens.css 有冻结断言）；
+     选中符号（复选/单选的勾）组件库默认白色，压亮橙只有 1.91:1 → 用 --c-on-light（G-73），见块后规则 */
+  --van-tabs-bottom-bar-color: var(--brand-primary);
+  --van-switch-on-background: var(--brand-primary);
+  --van-checkbox-checked-icon-color: var(--brand-primary);
+  --van-radio-checked-icon-color: var(--brand-primary);
+  --van-tabbar-item-active-color: var(--brand-primary-text);
+
   /* 「默认类型」标签（不带 type 的灰底标签）：默认底色 #969799 配白字仅 2.92:1，底色改深 */
   --van-tag-default-color: #646566;
 }
+
+/* N41（G-70/G-73）：plain 主按钮的文字色——组件库让描边按钮文字取「实底背景」变量，
+   浅色主题底色换成亮橙后文字会变成亮橙压白底（1.91:1），单独指定深橙变体（两主题 ≥4.5:1） */
+.van-button--plain.van-button--primary { color: var(--brand-primary-text); }
+
+/* N41（G-73）：复选框与单选选中态的勾选符号——组件库默认白色，压亮橙仅 1.91:1，改深棕 */
+.van-checkbox__icon--checked .van-icon { color: var(--c-on-light); }
+.van-radio__icon--checked .van-icon { color: var(--c-on-light); }
 
 /* ---------- 暗色主题 ---------- */
 /* 系统为深色且用户未手动选过主题时会进入（utils/theme.js initTheme 跟随系统偏好） */

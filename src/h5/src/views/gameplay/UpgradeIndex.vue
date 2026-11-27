@@ -15,7 +15,7 @@
         </div>
       </div>
       <div class="chance" v-if="q">Probabilidad: <b>{{ (q.chance_bps / 100).toFixed(2) }}%</b></div>
-      <van-button type="danger" block :disabled="!q" :loading="loading" @click="doRoll">MEJORAR</van-button>
+      <van-button type="primary" block :disabled="!q" :loading="loading" @click="doRoll">MEJORAR</van-button>
       <div class="res" v-if="result">{{ result.win ? '🎉 ¡MEJORADO!' : '😢 Perdiste el premio' }}</div>
     </div>
   </div>
@@ -68,7 +68,7 @@ export default {
 .pk { font-weight: 700; }
 .pv { color: var(--success); font-weight: 700; }
 .target { display: flex; justify-content: space-between; padding: 10px; border: 1px solid var(--border-color-strong); border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
-.target.active { border-color: var(--danger); background: var(--danger-light); }
+.target.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); }
 .chance { text-align: center; font-size: 15px; font-weight: 700; color: var(--brand-primary-text); }
 .res { text-align: center; font-weight: 800; font-size: 16px; }
 </style>

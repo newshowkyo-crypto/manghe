@@ -42,9 +42,9 @@
         {{ $t('setup.version', { version: '1.0.0' }) }}
       </div>
 
-      <!-- 退出登录 -->
+      <!-- 退出登录（N41/v1.10：不是危险操作，改中性描边——红色只用于危险、警示与删除，G-70） -->
       <div class="logout-btn" v-if="isLoggedIn">
-        <van-button type="danger" round block @click="handleLogout">
+        <van-button plain round block @click="handleLogout">
           {{ $t('setup.logout') }}
         </van-button>
       </div>

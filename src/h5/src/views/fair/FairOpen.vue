@@ -36,7 +36,7 @@
         </div>
       </div>
       <div class="actions">
-        <van-button type="danger" block :loading="againLoading" @click="openAgain">{{ $t('fo.again') }}</van-button>
+        <van-button type="primary" block :loading="againLoading" @click="openAgain">{{ $t('fo.again') }}</van-button>
         <van-button plain block class="mt" to="/pay/mx">{{ $t('fo.recharge') }}</van-button>
       </div>
     </div>

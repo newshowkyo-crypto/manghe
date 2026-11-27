@@ -45,7 +45,7 @@
           <div class="box-name ellipsis">{{ box.name }}</div>
           <div class="box-tags">
             <van-tag type="primary" size="mini" v-if="box.is_new">{{ $t('YfsList.new_tag') }}</van-tag>
-            <van-tag type="danger" size="mini" v-if="box.hot">{{ $t('YfsList.hot_tag') }}</van-tag>
+            <van-tag type="warning" size="mini" v-if="box.hot">{{ $t('YfsList.hot_tag') }}</van-tag>
           </div>
           <div class="box-bottom">
             <span class="box-price">{{ $formatCurrency(box.price, { divideBy100: false }) }}</span>

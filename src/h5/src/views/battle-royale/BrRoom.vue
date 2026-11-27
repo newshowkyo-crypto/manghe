@@ -17,7 +17,7 @@
           <van-tag v-else-if="st.status === 'settled'" type="success">GANADOR</van-tag>
         </div>
       </div>
-      <van-button v-if="st.status === 'running'" type="danger" block :loading="loading" @click="nextRound">Siguiente ronda</van-button>
+      <van-button v-if="st.status === 'running'" type="primary" block :loading="loading" @click="nextRound">Siguiente ronda</van-button>
       <div class="winner" v-if="st.status === 'settled'">🏆 ¡Sobreviviste la Batalla! Jugador {{ st.winner_member_id }}</div>
     </div>
     <van-loading v-else class="ld" />

@@ -6,7 +6,7 @@
       <div class="steps">
         <div v-for="n in 7" :key="n" class="step" :class="{ done: n <= streak, reward: n === 7 }">{{ n === 7 ? fmtMinor(5000) : 'Día ' + n }}</div>
       </div>
-      <van-button type="danger" block :disabled="done" :loading="loading" @click="signin">{{ done ? 'Ya registraste hoy' : 'Registrar hoy' }}</van-button>
+      <van-button type="primary" block :disabled="done" :loading="loading" @click="signin">{{ done ? 'Ya registraste hoy' : 'Registrar hoy' }}</van-button>
     </div>
   </div>
 </template>

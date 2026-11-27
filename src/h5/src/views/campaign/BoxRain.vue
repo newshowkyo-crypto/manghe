@@ -3,7 +3,7 @@
     <van-nav-bar title="Lluvia de cajas" left-arrow @click-left="$router.back()" />
     <div class="br-body">
       <p>🏢 Cae una lluvia de cajas gratis en cada hora en punto. ¡20 disponibles por ronda, primero en llegar gana!</p>
-      <van-button type="danger" block :loading="loading" @click="claim">Reclamar ahora</van-button>
+      <van-button type="primary" block :loading="loading" @click="claim">Reclamar ahora</van-button>
       <p class="res" v-if="msg">{{ msg }}</p>
     </div>
   </div>

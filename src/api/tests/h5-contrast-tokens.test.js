@@ -127,7 +127,8 @@ const VANT_DARK = { // vant-theme.css [data-theme='dark']（4c）
   '--van-orange': '#fbbf24', '--van-warning-color': '#fbbf24', '--van-orange-dark': '#fbbf24',
   '--van-text-color-2': '#A8ABB5', '--van-text-color-3': '#A8ABB5', '--van-empty-description-color': '#A8ABB5', '--van-field-placeholder-text-color': '#A8ABB5',
 };
-const BUTTONS = [['primary', '--c-solid-primary'], ['success', '--c-solid-success'], ['danger', '--c-solid-danger'], ['warning', '--c-solid-warning']]; // 实底按钮：类型 → 浅色底引用的实底令牌（4e）
+const BUTTONS = [['success', '--c-solid-success'], ['danger', '--c-solid-danger'], ['warning', '--c-solid-warning']]; // 实底按钮：类型 → 浅色底引用的实底令牌（4e）；primary 已改品牌橙（N41/G-70），见 BUTTONS_PRIMARY
+const BUTTONS_PRIMARY = { background: 'var(--brand-primary)', color: 'var(--c-on-light)' }; // 浅色主按钮：橙实底 + 深棕字（N41）
 const BUTTONS_DARK = [['primary', 'var(--brand-primary)', 'var(--c-on-light)'], ['success', '#4ade80', '#06210f'], ['danger', '#f87171', '#3b0a0a'], ['warning', '#fbbf24', '#3a2a00']]; // 暗色：亮底 + 深字（4e）
 const TEXT_TOKENS = ['--brand-primary-text', '--text-placeholder', '--success', '--danger', '--warning', '--info']; // 作文字的语义色
 
@@ -292,6 +293,18 @@ test('C1(e) 实底按钮：浅色引用实底令牌 + 白字；暗色亮底深�
     }
     if (`--van-button-${type}-color` in lightVant) bad.push(`:root 不应改写 --van-button-${type}-color（文字应为组件库默认白），现为 ${lightVant[`--van-button-${type}-color`]}`);
     if (token in themeVars(tokensCss, isRoot)) pairs.push([`${type} 白字压实底`, resolveLight(`var(${token})`), '承白字', WHITE, 4.5]);
+  }
+  { // N41/G-70：浅色主按钮 = 品牌橙实底 + 深棕字；plain 主按钮文字用深橙变体
+    for (const prop of ['background', 'border-color']) {
+      const name = `--van-button-primary-${prop}`;
+      if (!(name in lightVant)) { bad.push(`:root 缺 ${name}`); continue; }
+      if (norm(lightVant[name]) !== BUTTONS_PRIMARY.background) bad.push(`:root ${name} 现为 ${lightVant[name]}，应为 ${BUTTONS_PRIMARY.background}（G-70 主按钮橙实底）`);
+    }
+    if (norm(lightVant['--van-button-primary-color']) !== BUTTONS_PRIMARY.color) bad.push(`:root --van-button-primary-color 现为 ${lightVant['--van-button-primary-color']}，应为 ${BUTTONS_PRIMARY.color}（G-70 橙底深字）`);
+    const orangeBg = resolveLight(BUTTONS_PRIMARY.background), onLight = resolveLight(BUTTONS_PRIMARY.color);
+    pairs.push(['主按钮深棕字压橙底', onLight, '品牌橙底', orangeBg, 4.5]);
+    // N41 度量自检：白字压品牌橙必须不达标（≈1.91:1）——证明 plain 规则与选中符号深棕都是必需的
+    assert.ok(contrast(WHITE, orangeBg) < 4.5, `白字压品牌橙应为 ${contrast(WHITE, orangeBg).toFixed(2)} < 4.5（度量自检失效）`);
   }
   for (const [type, bgDecl, colorDecl] of BUTTONS_DARK) { // 暗色：亮底 + 深字
     const bgName = `--van-button-${type}-background`, colorName = `--van-button-${type}-color`;
