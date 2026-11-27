@@ -671,6 +671,25 @@ router.post('/banners', adminAuth, resourceAs('banner', 'update'), (req, res) =>
   return res.json({ code: 200, msg: 'success', data: { banners: clean } });
 });
 
+router.post('/cashout/:cashout_id/retry', adminAuth, resourceAs('cashout', 'update'), async (req, res) => {
+  const db = getDB();
+  const { cashout_id } = req.params;
+  try {
+    const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashout_id);
+    if (!row) return res.json({ code: 404, msg: 'cashout no encontrada', data: null });
+    if (row.status !== 'approved') return res.json({ code: 422, msg: `ERR_RETRY_NEEDS_APPROVED: status=${row.status}——重试仅对 approved 单`, data: null });
+    if (!['failed', 'retryable'].includes(row.provider_status || '')) {
+      return res.json({ code: 422, msg: `ERR_RETRY_NOT_FAILED: provider_status=${row.provider_status || 'null'}——仅 failed/retryable 可重试`, data: null });
+    }
+    const result = await require('../services/payout').real.payout(db, row); // 锁/幂等键/上限在 L28 实现
+    return res.json({ code: 200, msg: 'success', data: { spei_ref: result.spei_ref, provider_status: row.provider_status } });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    console.error('[admin/cashout/retry]', e.message);
+    return res.json({ code: 500, msg: 'Error interno del servidor', data: null });
+  }
+});
+
 // ============ admin cashout 审核动作（J17 状态机对接；D-J2 两步版） ============
 // real 代付态：先在事务外 async 创建代付单（网络调用）拿回执号，再 transition 落 paid（同步事务纯落库）；
 // 预创建失败 → 状态留 approved 可重试（不落无回执 paid）。mock 态：transition 内同步生成（现状不变）。
@@ -699,8 +718,21 @@ router.get('/cashout/queue', adminAuth, resourceAs('cashout', 'list'), (req, res
   const db = getDB();
   const status = req.query.status || 'review';
   const rows = db.prepare('SELECT * FROM cashout WHERE status = ? ORDER BY id DESC LIMIT 100').all(String(status));
-  return res.json({ code: 200, msg: 'success', data: { items: rows } });
+  // L29：脱敏（CLABE 中段打码）+ provider 派生视图（queued/processing/failed/settled 按卡面口径展示）
+  const items = rows.map((r) => ({
+    ...r,
+    clabe_masked: r.clabe ? String(r.clabe).slice(0, 3) + '****' + String(r.clabe).slice(-3) : '',
+    view_state: r.status === 'paid' ? 'settled'
+      : (r.provider_status === 'failed' ? 'failed'
+        : (r.provider_status === 'processing' || r.provider_status === 'accepted' ? 'processing'
+          : (r.provider_status === 'retryable' ? 'retryable' : r.status))),
+    can_retry: r.status === 'approved' && ['failed', 'retryable'].includes(r.provider_status),
+  }));
+  return res.json({ code: 200, msg: 'success', data: { items } });
 });
+
+// ============ L29 安全重试：approved 且 provider failed/retryable → 重新提交代付 ============
+// 权限同 cashout update；重试走 real.payout 同一路径（重试锁+幂等键+计数上限在 payout 内，L28）。
 
 // ============ admin 数字码导入（L07 工具的后台入口——运营免 CLI） ============
 // POST /admin/digital_codes/import  body {csv: "goods_id,vendor,code\n...", dry_run?:true}
