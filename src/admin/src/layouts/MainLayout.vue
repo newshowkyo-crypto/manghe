@@ -5,7 +5,7 @@
       <el-menu :default-active="$route.path" router>
         <el-menu-item index="/">
           <el-icon><DataBoard /></el-icon>
-          <span>Dashboard</span>
+          <span>Inicio</span>
         </el-menu-item>
         <el-sub-menu v-for="(pages, module) in modules" :key="module" :index="module">
           <template #title>
@@ -26,7 +26,7 @@
     <el-container>
       <el-header class="topbar">
         <span>{{ adminUser?.nickname || adminUser?.username || 'Admin' }}</span>
-        <el-button text @click="handleLogout">Logout</el-button>
+        <el-button text @click="handleLogout">Cerrar sesión</el-button>
       </el-header>
       <el-main>
         <CrudEngine v-if="isCrudPage" :key="$route.path" :page="currentPage" />
@@ -49,7 +49,7 @@ const modules = computed(() => {
   // 排除Home
   const m = { ...MODULES }
   delete m['Home']
-  delete m['Dashboard']
+  delete m['Inicio']
   return m
 })
 

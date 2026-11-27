@@ -1,9 +1,9 @@
 <template>
   <div class="region-overview">
     <el-card>
-      <template #header><b>Regiones y Monedas</b>（F05：开放名单 / 出金覆盖 / 通道注册表）</template>
+      <template #header><b>Regiones y monedas</b> (apertura / coberturas de retiro / canales)</template>
 
-      <h4>开放地区（open）— BR/AR 策略锁定不可开放</h4>
+      <h4>Países abiertos — BR/AR bloqueados por política</h4>
       <el-checkbox-group v-model="openList">
         <el-checkbox v-for="c in selectableCountries" :key="c" :label="c" :disabled="hardBlocked.includes(c)">{{ c }}</el-checkbox>
       </el-checkbox-group>
@@ -11,12 +11,12 @@
         <el-tag v-for="c in hardBlocked" :key="c" type="danger" effect="dark" style="margin-right:8px">{{ c }} · Bloqueado (política)</el-tag>
       </div>
 
-      <h4>维护名单（maintenance）</h4>
+      <h4>Países en mantenimiento</h4>
       <el-checkbox-group v-model="maintList">
         <el-checkbox v-for="c in selectableCountries" :key="c" :label="c">{{ c }}</el-checkbox>
       </el-checkbox-group>
 
-      <h4>出金费率覆盖（cashout_country，本币 minor unit）</h4>
+      <h4>Coberturas de retiro (unidad menor de la moneda)</h4>
       <el-table :data="cashoutRows" size="small" style="margin-bottom: 16px">
         <el-table-column prop="country" label="País" width="80" />
         <el-table-column prop="currency" label="Moneda" width="90" />
@@ -31,7 +31,7 @@
         </el-table-column>
       </el-table>
 
-      <h4>通道注册表（只读）</h4>
+      <h4>Canales por país (solo lectura)</h4>
       <el-table :data="channelRows" size="small" style="margin-bottom: 16px">
         <el-table-column prop="country" label="País" width="80" />
         <el-table-column prop="channel" label="Canal" width="110" />
@@ -46,14 +46,14 @@
     </el-card>
 
     <el-card style="margin-top: 12px">
-      <template #header><b>Reporte por país</b>（点击 / 注册 / 充值 USD 折算）</template>
-      <h4>归因按国</h4>
+      <template #header><b>Reporte por país</b> (clics / registros / recargas en USD)</template>
+      <h4>Atribución por país</h4>
       <el-table :data="reports.by_country || []" size="small" style="margin-bottom: 16px">
         <el-table-column prop="country" label="País" width="90" />
         <el-table-column prop="clicks" label="Clics" width="90" />
         <el-table-column prop="registered" label="Registros" width="100" />
       </el-table>
-      <h4>充值按国（USD 折算）</h4>
+      <h4>Recargas por país (convertidas a USD)</h4>
       <el-table :data="reports.by_country_deposits || []" size="small">
         <el-table-column prop="country" label="País" width="80" />
         <el-table-column prop="currency" label="Moneda" width="90" />

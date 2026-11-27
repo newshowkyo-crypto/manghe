@@ -2,37 +2,37 @@
   <div class="track-reports">
     <el-card>
       <template #header>
-        <b>归因报表</b>
+        <b>Reportes de atribución</b>
         <el-button size="small" style="float:right" @click="exportCsv">Exportar CSV</el-button>
       </template>
       <el-form inline>
-        <el-form-item label="从"><el-date-picker v-model="from" type="date" value-format="YYYY-MM-DD" /></el-form-item>
-        <el-form-item label="至"><el-date-picker v-model="to" type="date" value-format="YYYY-MM-DD" /></el-form-item>
-        <el-form-item><el-button @click="load">查询</el-button></el-form-item>
+        <el-form-item label="Desde"><el-date-picker v-model="from" type="date" value-format="YYYY-MM-DD" /></el-form-item>
+        <el-form-item label="Hasta"><el-date-picker v-model="to" type="date" value-format="YYYY-MM-DD" /></el-form-item>
+        <el-form-item><el-button @click="load">Consultar</el-button></el-form-item>
       </el-form>
 
-      <h4>按链接（short_link slug）</h4>
+      <h4>Por link (slug)</h4>
       <el-table :data="r.by_link" size="small" style="margin-bottom: 16px">
         <el-table-column prop="slug" label="slug" width="120" />
-        <el-table-column prop="clicks" label="点击" width="90" />
-        <el-table-column prop="registered" label="注册" width="90" />
+        <el-table-column prop="clicks" label="Clics" width="90" />
+        <el-table-column prop="registered" label="Registros" width="90" />
       </el-table>
 
-      <h4>按渠道</h4>
+      <h4>Por canal</h4>
       <el-table :data="r.by_channel" size="small" style="margin-bottom: 16px">
-        <el-table-column prop="channel" label="渠道" width="140" />
-        <el-table-column prop="clicks" label="点击" width="90" />
-        <el-table-column prop="registered" label="注册" width="90" />
+        <el-table-column prop="channel" label="Canal" width="140" />
+        <el-table-column prop="clicks" label="Clics" width="90" />
+        <el-table-column prop="registered" label="Registros" width="90" />
       </el-table>
 
-      <h4>按国别（F05：投流分国）</h4>
+      <h4>Por país</h4>
       <el-table :data="r.by_country || []" size="small" style="margin-bottom: 16px">
         <el-table-column prop="country" label="País" width="90" />
         <el-table-column prop="clicks" label="Clics" width="90" />
         <el-table-column prop="registered" label="Registros" width="100" />
       </el-table>
 
-      <h4>充值按国（USD 折算；FX pendiente=无汇率行）</h4>
+      <h4>Recargas por país (USD; FX pendiente = sin tipo de cambio)</h4>
       <el-table :data="r.by_country_deposits || []" size="small" style="margin-bottom: 16px">
         <el-table-column prop="country" label="País" width="80" />
         <el-table-column prop="currency" label="Moneda" width="90" />
@@ -46,12 +46,12 @@
         </el-table-column>
       </el-table>
 
-      <h4>按 KOL 码</h4>
+      <h4>Por código KOL</h4>
       <el-table :data="r.by_kol" size="small">
-        <el-table-column prop="code" label="码" width="120" />
-        <el-table-column prop="alias" label="别名" width="120" />
-        <el-table-column prop="registers" label="注册" width="80" />
-        <el-table-column label="应计佣金(MX$)" width="130">
+        <el-table-column prop="code" label="Código" width="120" />
+        <el-table-column prop="alias" label="Alias" width="120" />
+        <el-table-column prop="registers" label="Registros" width="80" />
+        <el-table-column label="Comisión acumulada (MX$)" width="130">
           <template #default="{ row }">{{ (row.commissions_mx / 100).toFixed(2) }}</template>
         </el-table-column>
         <el-table-column prop="status" label="Estado" width="90" />

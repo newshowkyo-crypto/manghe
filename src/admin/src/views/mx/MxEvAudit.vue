@@ -1,10 +1,10 @@
 <template>
   <div class="mx-ev-audit">
     <el-card>
-      <template #header><b>Probabilidades版本与 EV 校验报告</b>（红线 A2：EV ≥ price；odds Σbps = 10000）</template>
+      <template #header><b>Versiones de probabilidades y reporte EV</b> (línea roja A2: EV ≥ precio; Σodds = 10000)</template>
       <el-table :data="boxes" v-loading="loading" :row-class-name="rowClass">
-        <el-table-column prop="box_id" label="盒ID" width="90" />
-        <el-table-column prop="name" label="盒名" width="180" />
+        <el-table-column prop="box_id" label="ID de caja" width="90" />
+        <el-table-column prop="name" label="Caja" width="180" />
         <el-table-column label="price" width="120">
           <template #default="{ row }">MX${{ (row.price_mx / 100).toFixed(2) }}</template>
         </el-table-column>
@@ -15,7 +15,7 @@
           <template #default="{ row }">{{ row.delta === null ? '—' : 'MX$' + (row.delta / 100).toFixed(2) }}</template>
         </el-table-column>
         <el-table-column prop="sum_bps" label="Σbps" width="100" />
-        <el-table-column label="结论">
+        <el-table-column label="Veredicto">
           <template #default="{ row }">
             <el-tag :type="row.verdict === 'PASS' ? 'success' : 'danger'">{{ row.verdict }}</el-tag>
           </template>

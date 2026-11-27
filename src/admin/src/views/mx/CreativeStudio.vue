@@ -1,7 +1,7 @@
 <template>
   <div class="creative-studio">
     <el-card>
-      <template #header><b>Generador de creativos MX</b>（真实流水打码 · DEMO 无数据）</template>
+      <template #header><b>Generador de creativos MX</b> (datos ofuscados; demo sin datos)</template>
       <el-form inline>
         <el-form-item label="Campaña">
           <el-select v-model="campaign" style="width: 160px">

@@ -1,24 +1,24 @@
 <template>
   <div class="track-settings">
     <el-card>
-      <template #header><b>追踪与回传配置</b>（MOCK 模式默认开启——联调期换凭证关 mock）</template>
+      <template #header><b>Tracking y postback</b> (TRACK_MOCK activo por defecto; se apaga al cargar credenciales)</template>
       <el-form label-width="200px" style="max-width: 760px">
-        <el-form-item label="TRACK_MOCK（只落日志不外发）"><el-switch v-model="f.track_mock" /></el-form-item>
+        <el-form-item label="TRACK_MOCK (solo bitácora, sin envío)"><el-switch v-model="f.track_mock" /></el-form-item>
         <el-divider content-position="left">Meta CAPI</el-divider>
         <el-form-item label="Pixel ID"><el-input v-model="f.meta.pixel_id" /></el-form-item>
         <el-form-item label="Access Token">
-          <el-input v-model="f.meta.access_token" :placeholder="f.meta.access_token_masked || '未配置'" show-password />
-          <div class="hint" v-if="f.meta.has_token && !f.meta.access_token">已配置（尾4位 {{ f.meta.access_token_masked }}）——留空保持不变</div>
+          <el-input v-model="f.meta.access_token" :placeholder="f.meta.access_token_masked || 'No configurado'" show-password />
+          <div class="hint" v-if="f.meta.has_token && !f.meta.access_token">Configurado (últimos 4: {{ f.meta.access_token_masked }}) — déjalo vacío para conservarlo</div>
         </el-form-item>
         <el-form-item label="test_event_code"><el-input v-model="f.meta.test_event_code" /></el-form-item>
         <el-divider content-position="left">TikTok Events API 2.0</el-divider>
         <el-form-item label="Pixel ID"><el-input v-model="f.tiktok.pixel_id" /></el-form-item>
         <el-form-item label="Access Token">
-          <el-input v-model="f.tiktok.access_token" :placeholder="f.tiktok.access_token_masked || '未配置'" show-password />
+          <el-input v-model="f.tiktok.access_token" :placeholder="f.tiktok.access_token_masked || 'No configurado'" show-password />
         </el-form-item>
         <el-form-item label="test_event"><el-input v-model="f.tiktok.test_event" /></el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="saving" @click="save">保存</el-button>
+          <el-button type="primary" :loading="saving" @click="save">Guardar</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -53,7 +53,7 @@ export default {
         if (this.f.meta.access_token) payload.meta.access_token = this.f.meta.access_token
         if (this.f.tiktok.access_token) payload.tiktok.access_token = this.f.tiktok.access_token
         await api.post('/track/settings', payload)
-        this.$message.success('已保存')
+        this.$message.success('Guardado')
         await this.load()
       } catch (e) { /* interceptor */ }
       this.saving = false

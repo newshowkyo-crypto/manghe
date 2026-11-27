@@ -6,21 +6,21 @@
         <div class="cover-brand">
           <h1>Caja Misteriosa MX</h1>
         </div>
-        <p class="cover-slogan">致力于打造最安全、高效的企业级数字化管理平台。</p>
-        <p class="cover-slogan-en">Empowering your business with intelligence.</p>
+        <p class="cover-slogan">Cajas misteriosas con premios reales.</p>
+        
       </div>
     </div>
 
     <!-- 右侧登录表单 -->
     <div class="login-form">
-      <h2 class="form-title">欢迎回来</h2>
-      <p class="form-subtitle">Escribe您的账号密码以访问控制台</p>
+      <h2 class="form-title">Bienvenido de nuevo</h2>
+      <p class="form-subtitle">Escribe tu usuario y contraseña para entrar</p>
 
       <el-form :model="form" class="login-form-body" @submit.prevent="handleLogin">
         <el-form-item>
           <el-input
             v-model="form.username"
-            placeholder="账号"
+            placeholder="Usuario"
             size="large"
             :prefix-icon="User"
           />
@@ -29,14 +29,14 @@
           <el-input
             v-model="form.password"
             type="password"
-            placeholder="密码"
+            placeholder="Contraseña"
             size="large"
             show-password
             :prefix-icon="Lock"
           />
         </el-form-item>
         <el-form-item>
-          <el-checkbox v-model="form.remember">30天内自动登录</el-checkbox>
+          <el-checkbox v-model="form.remember">Mantener la sesión en este dispositivo</el-checkbox>
         </el-form-item>
         <el-button
           type="primary"
@@ -45,11 +45,11 @@
           style="width: 100%"
           @click="handleLogin"
         >
-          立即登录
+          Entrar
         </el-button>
       </el-form>
 
-      <p class="copyright">© 2026 盲盒系统 Inc. All rights reserved.</p>
+      <p class="copyright">© 2026 Caja Misteriosa MX. Todos los derechos reservados.</p>
     </div>
   </div>
 </template>
@@ -71,7 +71,7 @@ const form = ref({
 
 const handleLogin = async () => {
   if (!form.value.username || !form.value.password) {
-    ElMessage.warning('Escribe账号和密码')
+    ElMessage.warning('Escribe tu usuario y contraseña')
     return
   }
 
@@ -87,7 +87,7 @@ const handleLogin = async () => {
       if (form.value.remember) {
         localStorage.setItem('admin_remember', '1')
       }
-      ElMessage.success('登录成功')
+      ElMessage.success('Sesión iniciada')
       router.push('/')
     } else {
       ElMessage.error(res.msg)

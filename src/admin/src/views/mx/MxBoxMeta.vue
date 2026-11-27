@@ -1,7 +1,7 @@
 <template>
   <div class="box-meta">
     <el-card>
-      <template #header><b>Meta de productos MX</b>（H03：price/odds/value/cashout 编辑；EV 守卫服务端强制）</template>
+      <template #header><b>Meta de productos MX</b> (precio/odds/valor/tasa; la validación EV la aplica el servidor)</template>
       <el-select v-model="boxId" placeholder="Seleccionar caja" style="width: 260px" @change="load">
         <el-option v-for="b in boxes" :key="b.id" :label="`${b.id} · ${b.name}`" :value="b.id" />
       </el-select>

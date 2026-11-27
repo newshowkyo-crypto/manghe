@@ -45,13 +45,13 @@
       <el-tab-pane label="PaymentSwitch" name="payment">
         <el-alert type="warning" :closable="false" style="margin-bottom: 16px">
           <template #title>
-            <strong>注意：</strong> 以下支付渠道配置项<strong>尚未实现</strong>。当前系统仅支持Saldo支付。
-            Stripe、PayPal、Mock Payment 等配置仅保存在数据库中，服务端不会读取或使用这些密钥。
-            请勿在此配置真实生产密钥，以免误导运营人员。
+            <strong>Aviso:</strong> los siguientes canales de pago <strong>no están implementados</strong>. El sistema solo usa los canales MX (SPEI/OXXO vía proveedor).
+            Stripe, PayPal y otros solo se guardan en la base de datos; el servidor no los lee ni los usa.
+            No registres credenciales de producción aquí.
           </template>
         </el-alert>
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">PaymentSwitchConfiguration（未实现）</el-divider>
+          <el-divider content-position="left">Canales de pago (sin implementar)</el-divider>
           <el-form-item label="PaymentSwitch">
             <el-switch v-model="config.payment_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>

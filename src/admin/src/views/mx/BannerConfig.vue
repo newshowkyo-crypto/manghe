@@ -1,7 +1,7 @@
 <template>
   <div class="banner-config">
     <el-card>
-      <template #header><b>Banners Home</b>（H02：空配置=前台静态 3 张兜底）</template>
+      <template #header><b>Banners de inicio</b> (sin configuración se muestran 3 banners estáticos)</template>
       <!-- N38：比例与建议尺寸说明（比例来自 sys_config.banner_ratio，缺省 16 / 9；建议宽 1280，高按比例取整） -->
       <p class="ratio-hint">{{ ratioHint }}</p>
       <el-table :data="rows" size="small">

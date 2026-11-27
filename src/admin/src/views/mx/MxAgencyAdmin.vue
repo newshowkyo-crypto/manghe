@@ -2,33 +2,33 @@
   <div class="mx-agency-admin">
     <el-card>
       <template #header>
-        <b>MX 裂变佣金管理</b>
-        <el-button size="small" style="float:right" @click="exportCsv">T+7 结算 CSV</el-button>
+        <b>Comisiones de afiliados MX</b>
+        <el-button size="small" style="float:right" @click="exportCsv">Liquidación T+7 (CSV)</el-button>
       </template>
       <el-table :data="items" v-loading="loading" size="small">
-        <el-table-column prop="member_id" label="代理ID" width="90" />
-        <el-table-column label="累计(MX$)" width="110">
+        <el-table-column prop="member_id" label="ID de agente" width="90" />
+        <el-table-column label="Total (MX$)" width="110">
           <template #default="{ row }">{{ (row.total / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column label="冻结" width="90">
+        <el-table-column label="Congelado" width="90">
           <template #default="{ row }">{{ (row.frozen / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column label="已结" width="90">
+        <el-table-column label="Liquidado" width="90">
           <template #default="{ row }">{{ (row.settled / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column label="Cancelar" width="90">
+        <el-table-column label="Cancelado" width="90">
           <template #default="{ row }">{{ (row.cancelled / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column prop="entries" label="笔数" width="70" />
+        <el-table-column prop="entries" label="Registros" width="70" />
       </el-table>
     </el-card>
 
     <el-card style="margin-top: 16px">
-      <template #header><b>物料生成</b>（短链 + 二维码 PNG + 西语文案包 → zip）</template>
+      <template #header><b>Generación de materiales</b> (link corto + QR PNG + paquete de textos → zip)</template>
       <el-form inline>
-        <el-form-item label="KOL 码"><el-input v-model="refCode" placeholder="KOL01" /></el-form-item>
+        <el-form-item label="Código KOL"><el-input v-model="refCode" placeholder="KOL01" /></el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="generating" @click="material">生成并下载 zip</el-button>
+          <el-button type="primary" :loading="generating" @click="material">Generar y descargar zip</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -53,7 +53,7 @@ export default {
     },
     async exportCsv() { try { await downloadFile('/agency/settlement.csv', 'agency_settlement.csv') } catch (e) { /* interceptor */ } },
     async material() {
-      if (!this.refCode) { this.$message.warning('输入 KOL 码'); return }
+      if (!this.refCode) { this.$message.warning('Escribe el código KOL'); return }
       this.generating = true
       try {
         const r = await api.post('/agency/material', { ref_code: this.refCode }, { responseType: 'blob' })
