@@ -4,7 +4,7 @@
       <div class="rg-lock">🔒</div>
       <p class="rg-text">{{ cfg.text || 'Crea tu cuenta para abrir' }}</p>
       <button class="rg-cta" @click="$emit('cta')">{{ cfg.cta || 'Crear cuenta' }}</button>
-      <button class="rg-close" @click="$emit('close')">✕</button>
+      <button class="rg-close" :aria-label="$t('common.close')" @click="$emit('close')"><van-icon name="cross" /></button>
     </div>
   </div>
 </template>

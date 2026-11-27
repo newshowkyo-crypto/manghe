@@ -4,9 +4,9 @@
       💸 {{ mxMoney(paidToday) }} pagados hoy
     </div>
     <div class="entries">
-      <div class="entry" @click="go('/campaign/signin')">📅 {{ $t('home.mx_act_signin') }}</div>
-      <div class="entry" :class="{ hot: rainSoon }" @click="go('/campaign/box_rain')">🌧️ {{ rainText }}</div>
-      <div class="entry" @click="go('/pay/mx')">💳 {{ $t('home.mx_act_recharge') }}</div>
+      <div class="entry" @click="go('/campaign/signin')"><van-icon name="calendar-o" /> {{ $t('home.mx_act_signin') }}</div>
+      <div class="entry" :class="{ hot: rainSoon }" @click="go('/campaign/box_rain')"><van-icon name="gift-o" /> {{ rainText }}</div>
+      <div class="entry" @click="go('/pay/mx')"><van-icon name="balance-pay" /> {{ $t('home.mx_act_recharge') }}</div>
     </div>
   </div>
 </template>
@@ -19,7 +19,7 @@ export default {
   name: 'ActivityBanner',
   data() { return { paidToday: 0, rainSoon: false, timer: null } },
   computed: {
-    rainText() { return this.rainSoon ? '🌧️ ¡Lluvia AHORA!' : this.$t('home.mx_act_rain') },
+    rainText() { return this.rainSoon ? this.$t('home.mx_act_rain_now') : this.$t('home.mx_act_rain') },
     visible() { return this.paidToday > 0 || true }, // 活动入口恒显；金额行按真数据
   },
   async mounted() {

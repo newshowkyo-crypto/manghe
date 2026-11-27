@@ -4,7 +4,7 @@
       <div class="wg-gift">🎁</div>
       <p class="wg-text">{{ cfg.text || '¡Bienvenido! Tu primer caja GRATIS te espera' }}</p>
       <button class="wg-cta" @click="$emit('cta')">{{ cfg.cta || 'Reclamar' }}</button>
-      <button class="wg-close" @click="$emit('close')">✕</button>
+      <button class="wg-close" :aria-label="$t('common.close')" @click="$emit('close')"><van-icon name="cross" /></button>
     </div>
   </div>
 </template>

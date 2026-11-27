@@ -15,20 +15,20 @@
     <!-- 首开引导（未首开）：点条身去首页开盒并立即收起；不点则 10 秒自动收起 -->
     <div v-else-if="guideTurn && !dismissed.guide" class="ob-guide" :style="barStyle" @click="dismiss('guide'); $router.push('/')">
       <span>👆 {{ guideText }}</span>
-      <button class="ob-mini" @click.stop="dismiss('guide')">✕</button>
+      <button class="ob-mini" :aria-label="$t('common.close')" @click.stop="dismiss('guide')"><van-icon name="cross" /></button>
     </div>
 
     <!-- T+5min 未充逼充横幅（券锁定中）：点条身或「Recargar」去充值并立即收起；不点则 10 秒自动收起 -->
     <div v-else-if="urgeTurn && !dismissed.urge" class="ob-urge" :style="barStyle" @click="dismiss('urge'); $router.push('/pay/mx')">
       Tus {{ fmtMinor(2000) }} expiran en <b>{{ lockLeft }}</b> — recarga para abrir la caja Premium
-      <button class="ob-mini" @click.stop="dismiss('urge')">✕</button>
+      <button class="ob-mini" :aria-label="$t('common.close')" @click.stop="dismiss('urge')"><van-icon name="cross" /></button>
       <button class="ob-charge" @click.stop="dismiss('urge'); $router.push('/pay/mx')">Recargar</button>
     </div>
 
     <!-- 首充完成 → Premium 入口 + x2：点条身去首页并立即收起；关闭 / 点击 / 10 秒自动收起后持久记住 -->
     <div v-else-if="boostTurn && !dismissed.boost" class="ob-boost" :style="barStyle" @click="dismiss('boost'); $router.push('/')">
       ¡Recarga lista! Apertura Premium x2 desbloqueada
-      <button class="ob-mini" @click.stop="dismiss('boost')">✕</button>
+      <button class="ob-mini" :aria-label="$t('common.close')" @click.stop="dismiss('boost')"><van-icon name="cross" /></button>
     </div>
   </div>
 </template>

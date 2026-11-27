@@ -5,7 +5,7 @@
     <div class="info">
       <div class="name">{{ box.name }}</div>
       <div class="price">{{ fmt(box.price_cents) }}</div>
-      <div class="odds-link" @click.stop="$emit('odds', box.id)">🔗 {{ $t('home.mx_view_odds') }}</div>
+      <div class="odds-link" @click.stop="$emit('odds', box.id)"><van-icon name="link-o" /> {{ $t('home.mx_view_odds') }}</div>
     </div>
   </div>
 </template>
