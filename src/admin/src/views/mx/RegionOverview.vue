@@ -21,10 +21,13 @@
         <el-table-column prop="country" label="País" width="80" />
         <el-table-column prop="currency" label="Moneda" width="90" />
         <el-table-column label="Comisión (minor)" width="160">
-          <template #default="{ row }"><el-input-number v-model="row.fee" :min="0" size="small" controls-position="right" /></template>
+          <template #default="{ row }"><el-input-number v-model="row.fee" :min="0" size="small" controls-position="right" @change="markEdited(row)" /></template>
         </el-table-column>
         <el-table-column label="Mínimo (minor)" width="160">
-          <template #default="{ row }"><el-input-number v-model="row.min" :min="0" size="small" controls-position="right" /></template>
+          <template #default="{ row }"><el-input-number v-model="row.min" :min="0" size="small" controls-position="right" @change="markEdited(row)" /></template>
+        </el-table-column>
+        <el-table-column label="Estado" width="110">
+          <template #default="{ row }"><el-tag v-if="row.overridden" size="small" type="warning">Editado</el-tag><el-tag v-else size="small" type="info">Base</el-tag></template>
         </el-table-column>
       </el-table>
 
@@ -73,7 +76,6 @@
 import api from '../../utils/api'
 
 const ALL = ['MX', 'CO', 'CL', 'PE', 'BR', 'AR']
-const POLICY = { MX: { currency: 'MXN', fee: 1500, min: 20000 }, CO: { currency: 'COP', fee: 300000, min: 2000000 }, CL: { currency: 'CLP', fee: 100000, min: 1000000 }, PE: { currency: 'PEN', fee: 500, min: 5000 } }
 
 export default {
   name: 'RegionOverview',
@@ -81,9 +83,10 @@ export default {
     return {
       hardBlocked: ['BR', 'AR'],
       openList: ['MX'], maintList: [], channelRows: [],
-      cashoutRows: ALL.filter((c) => POLICY[c]).map((c) => ({ country: c, currency: POLICY[c].currency, fee: POLICY[c].fee, min: POLICY[c].min })),
+      cashoutRows: [],
       reports: {},
       saving: false,
+      editedCountries: [], // N47：只提交运营真正改过的国家
     }
   },
   computed: {
@@ -91,23 +94,25 @@ export default {
   },
   async mounted() {
     try {
-      const cfg = await api.get('/admin/region/config')
+      const cfg = await api.get('/region/config')
       if (cfg.data.region_policy) {
         this.openList = cfg.data.region_policy.open || ['MX']
         this.maintList = cfg.data.region_policy.maintenance || []
       }
-      for (const row of this.cashoutRows) {
-        const ov = cfg.data.cashout_country && cfg.data.cashout_country[row.country]
-        if (ov) { row.fee = ov.fee; row.min = ov.min }
-      }
+      // N47：行来自服务端 effectivePolicy（基础策略 + 覆盖），不再写死缺省
+      const eff = cfg.data.effective || {}
+      this.cashoutRows = Object.entries(eff).map(([country, v]) => ({ country, currency: v.currency, fee: v.fee, min: v.min, overridden: !!v.overridden }))
       this.channelRows = Object.entries(cfg.data.channels || {}).flatMap(([country, list]) => list.map((ch) => ({ country, ...ch })))
     } catch (e) { /* interceptor */ }
     try {
-      const rep = await api.get('/admin/track/reports')
+      const rep = await api.get('/track/reports')
       this.reports = rep.data || {}
     } catch (e) { /* interceptor */ }
   },
   methods: {
+    markEdited(row) {
+      if (!this.editedCountries.includes(row.country)) this.editedCountries.push(row.country)
+    },
     async save() {
       if (this.openList.some((c) => this.hardBlocked.includes(c))) {
         this.$message.error('BR/AR no pueden abrirse (política)')
@@ -115,9 +120,12 @@ export default {
       }
       this.saving = true
       try {
+        // N47：只写运营改过的国家——未编辑国家的覆盖不被整表写回
         const cashout_country = {}
-        for (const row of this.cashoutRows) cashout_country[row.country] = { fee: row.fee, min: row.min }
-        await api.post('/admin/region/config', { region_policy: { maintenance: this.maintList, open: this.openList }, cashout_country })
+        for (const row of this.cashoutRows) {
+          if (this.editedCountries.includes(row.country)) cashout_country[row.country] = { fee: row.fee, min: row.min }
+        }
+        await api.post('/region/config', { region_policy: { maintenance: this.maintList, open: this.openList }, cashout_country })
         this.$message.success('Configuración guardada')
       } catch (e) { /* interceptor */ }
       this.saving = false

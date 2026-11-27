@@ -54,12 +54,14 @@ export const PAGES = [
   { path: '/mx/recycles', name: 'Reciclajes', module: 'MX Management', type: 'custom', component: 'mx/MxRecycles' },
   { path: '/mx/payments', name: 'Pagos', module: 'MX Management', type: 'custom', component: 'mx/MxPayments' },
   { path: '/mx/wallet_ledger', name: 'Movimientos', module: 'MX Management', type: 'custom', component: 'mx/MxWalletLedger' },
+  // N47 系统参数：运费 / 出金参数 / 横幅比例 / 客服
+  { path: '/mx/system_settings', name: 'Parámetros del sistema MX', module: 'MX Management', type: 'custom', component: 'mx/MxSystemSettings' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Dashboard', module: 'Dashboard', type: 'dashboard', component: 'Dashboard' },
 
   // ==================== Sistema ====================
   { path: '/config/website', name: 'Configuración básica', module: 'System Settings', type: 'custom', component: 'config/WebsiteConfig' },
-  { path: '/config/overseas_overview', name: 'Resumen de adaptación', module: 'System Settings', type: 'dashboard', component: 'config/OverseasOverview' },
+  // N47（G-81）：/config/overseas_overview 移除——页面主体是写死的演示数据（多站点改版进度看板，本站只有 MX 一个站点，无对应事实）
   { path: '/config/overseas', name: 'Configuración del sitio', module: 'System Settings', type: 'custom', component: 'config/OverseasConfig' },
   { path: '/config/base', name: 'Parámetros del sistema', module: 'System Settings', type: 'config', table: 'config_base', fields: [
     { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
@@ -191,6 +193,24 @@ export const PAGES = [
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
   { path: '/complaint', name: 'Complaints & After-sales', module: '订单', type: 'custom', component: 'order/ComplaintManage' },
+
+  // ==================== 商品 ====================
+  // N47（红线 14/G-35）：估值 msrp_mx 与来源 msrp_source、重量尺寸（迁移 028 列）可编辑；来源守卫在 admin-mx（缺来源/形式不合法/尺寸非正 → 422）
+  // 分类列表（/goods/menu）为上游遗留且无消费方，随 N46 的域内清理一并移除
+  { path: '/goods/index', name: 'Lista de productos', module: '商品', type: 'crud', table: 'goods', fields: [
+    { label:'封面',prop:'cover',type:'image',column:true,form:true,search:false },
+    { label: 'Nombre', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: 'Categoría', prop: 'category_id', type: 'number', column: true, form: true, search: true },
+    { label: 'Precio', prop: 'price', type: 'number', column: true, form: true, search: false },
+    { label: 'Stock', prop: 'stock', type: 'number', column: true, form: true, search: false },
+    { label: 'Valor de referencia (centavos)', prop: 'msrp_mx', type: 'number', column: true, form: true, search: false },
+    { label: 'Fuente del valor (http(s) o nominal)', prop: 'msrp_source', type: 'text', column: true, form: true, search: false },
+    { label: 'Peso (kg)', prop: 'weight_kg', type: 'number', column: true, form: true, search: false },
+    { label: 'Largo (cm)', prop: 'length_cm', type: 'number', column: true, form: true, search: false },
+    { label: 'Ancho (cm)', prop: 'width_cm', type: 'number', column: true, form: true, search: false },
+    { label: 'Alto (cm)', prop: 'height_cm', type: 'number', column: true, form: true, search: false },
+    F.status, F.sort,
+  ]},
 
   // ==================== 客户管理 ====================
   { path: '/member/index', name: 'Customer List', module: '客户管理', type: 'custom', component: 'member/MemberList' },

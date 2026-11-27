@@ -2,6 +2,7 @@
   <div class="mx-digital-codes">
     <el-card>
       <template #header><b>Códigos digitales — Inventario real</b>（生产只发真实供应商码；seed_pool 仅联调假码）</template>
+      <div class="hint" style="margin-bottom:8px">El goods_id del CSV es el id del slot (blind_box_goods.id), no el id del premio (goods).</div>
       <el-table :data="stock" v-loading="loading" size="small">
         <el-table-column prop="goods_id" label="SKU" width="80" />
         <el-table-column prop="name" label="Producto" min-width="160" />
@@ -39,7 +40,7 @@ export default {
     async load() {
       this.loading = true
       try {
-        const r = await api.get('/admin/digital_codes/stock')
+        const r = await api.get('/digital_codes/stock')
         this.stock = (r.data && r.data.items) || []
       } catch (e) { /* interceptor */ }
       this.loading = false
@@ -49,7 +50,7 @@ export default {
       this.loading2 = true
       this.result = ''
       try {
-        const r = await api.post('/admin/digital_codes/import', { csv: this.csv, dry_run: dryRun })
+        const r = await api.post('/digital_codes/import', { csv: this.csv, dry_run: dryRun })
         if (r.code === 200) {
           const d = r.data
           this.result = `${dryRun ? '(dry-run) ' : ''}total=${d.total} insertados=${d.inserted} duplicados=${d.dup} inválidos=${d.bad_rows} · 真实码库存=${d.real_stock_total}`

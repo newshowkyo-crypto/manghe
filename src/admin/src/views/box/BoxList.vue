@@ -47,8 +47,9 @@ const page = ref(1)
 const pageSize = 20
 
 const formatMoney = (val) => {
-  if (!val) return '¥0.00'
-  return '¥' + (Number(val) / 100).toFixed(2)
+  // N47：金额按本站口径显示（MXN 主单位，无 ¥）；旧字段 price 是元语义的历史列
+  if (!val) return 'MXN 0.00'
+  return 'MXN ' + (Number(val) / 100).toFixed(2)
 }
 
 const loadList = async () => {

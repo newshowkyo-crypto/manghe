@@ -57,3 +57,4 @@ router.get('/api/prize/shipping',authMiddleware,(req,res)=>{const rows=getDB().p
 module.exports = router
 module.exports.compensation = compensation
 module.exports.markDelivered = markDelivered
+module.exports.mxConfig = mxConfig // N47：重新挂载——:57 的 `module.exports = router` 覆盖了 :11 的挂载；运费配置读取函数（N10/G-35）须对外可用

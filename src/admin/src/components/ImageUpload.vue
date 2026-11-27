@@ -28,6 +28,7 @@ watch(() => props.modelValue, (v) => { inner.value = v || '' })
 function emitValue() { emit('update:modelValue', inner.value || '') }
 
 async function onChange(file) {
+  const previous = props.modelValue || ''
   try {
     const fd = new FormData()
     fd.append('file', file.raw)
@@ -36,13 +37,14 @@ async function onChange(file) {
       inner.value = res.data.url
       emit('update:modelValue', res.data.url)
     } else {
-      inner.value = URL.createObjectURL(file.raw)
-      emit('update:modelValue', inner.value)
+      // N47：失败保留原值并提示，不把本地 blob: 预览地址写进表单/配置
+      inner.value = previous
+      emit('update:modelValue', previous)
       ElMessage.warning('Upload failed, using local preview')
     }
   } catch (e) {
-    inner.value = URL.createObjectURL(file.raw)
-    emit('update:modelValue', inner.value)
+    inner.value = previous
+    emit('update:modelValue', previous)
     ElMessage.warning('Upload failed, using local preview')
   }
 }

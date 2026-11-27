@@ -24,7 +24,8 @@
               <van-tag :type="levelColor(it.fulfill_type)">{{ fulfillLabel(it.fulfill_type) }}</van-tag>
             </div>
             <div class="odds-nums">
-              <span>{{ $t('fair.msrp') }}: {{ fmt(it.msrp_mx) }}</span>
+              <!-- N47（G-14）：估值为 null（奖品无合法来源）时不显示金额 -->
+              <span v-if="it.msrp_mx != null">{{ $t('fair.msrp') }}: {{ fmt(it.msrp_mx) }}</span>
               <span class="pct">{{ pct(it.odds_bps) }}</span>
             </div>
           </div>

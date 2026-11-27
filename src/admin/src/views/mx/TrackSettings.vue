@@ -37,12 +37,15 @@ export default {
     }
   },
   async mounted() {
-    try {
-      const r = await api.get('/track/settings')
-      this.f = { ...this.f, ...r.data, meta: { ...r.data.meta }, tiktok: { ...r.data.tiktok } }
-    } catch (e) { /* interceptor */ }
+    await this.load()
   },
   methods: {
+    async load() {
+      try {
+        const r = await api.get('/track/settings')
+        this.f = { ...this.f, ...r.data, meta: { ...r.data.meta }, tiktok: { ...r.data.tiktok } }
+      } catch (e) { /* interceptor */ }
+    },
     async save() {
       this.saving = true
       try {
@@ -51,7 +54,7 @@ export default {
         if (this.f.tiktok.access_token) payload.tiktok.access_token = this.f.tiktok.access_token
         await api.post('/track/settings', payload)
         this.$message.success('已保存')
-        this.load()
+        await this.load()
       } catch (e) { /* interceptor */ }
       this.saving = false
     },

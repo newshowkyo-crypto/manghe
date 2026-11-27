@@ -31,7 +31,16 @@ router.get('/list', (req, res) => {
   params.push(limit, offset);
   
   const list = db.prepare(sql).all(...params);
-  
+  // N47（红线 14/G-14）：橱窗的参考价只对有合法来源的奖品可见——无来源的行 msrp_mx 置 null（列缺失时整列置 null，不抛错）
+  try {
+    const msrpLib = require('../lib/msrp-source');
+    const map = msrpLib.sourcesForGoods(db, list.map((g) => g.id));
+    for (const g of list) {
+      const m = map.get(Number(g.id));
+      g.msrp_mx = m && m.source && Number(m.msrp_mx) > 0 ? m.msrp_mx : null;
+    }
+  } catch { for (const g of list) g.msrp_mx = null; }
+
   res.json({ code: 200, data: { list } });
 });
 
@@ -69,7 +78,7 @@ router.get('/boxes/:id', (req, res) => {
     boxes.push({ box_id: row.box_id, box_name: row.box_name, odds_bps: Number(mx.odds_bps) || 0, value_cents: Number(mx.value_cents) || 0, goods_level: row.goods_level });
   }
   if (!boxes.length) return res.json({ code: 404, msg: 'Premio no encontrado', data: null });
-  return res.json({ code: 200, data: { goods: { id: goods.id, name: goods.name, cover: goods.cover, msrp_mx: goods.msrp_mx ?? null, fulfill_type: goods.fulfill_type ?? null }, boxes } });
+  return res.json({ code: 200, data: { goods: { id: goods.id, name: goods.name, cover: goods.cover, msrp_mx: require('../lib/msrp-source').publicMsrp(db, goodsId), fulfill_type: goods.fulfill_type ?? null }, boxes } });
 });
 
 module.exports = router;

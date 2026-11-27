@@ -92,7 +92,7 @@ const ALLOWED_FIELDS = {
   probability_version: ['odds_group_id', 'version_code', 'snapshot_hash', 'snapshot_data', 'rate_sum', 'is_active'],
   prize_record: ['order_no', 'member_id', 'box_id', 'goods_id', 'goods_name', 'goods_image', 'goods_level', 'prize_value', 'status', 'exchange_integral', 'from_give_id', 'version_id', 'odds_id', 'odds_group_id', 'snapshot_hash', 'rate_at_draw', 'in_safe_box', 'address_id', 'goods_source_type'],
   prize_give_log: ['from_uid', 'to_uid', 'prize_id', 'note'],
-  goods: ['category_id', 'name', 'cover', 'images', 'price', 'original_price', 'stock', 'sales', 'desc_text', 'status', 'sort'],
+  goods: ['category_id', 'name', 'cover', 'images', 'price', 'original_price', 'stock', 'sales', 'desc_text', 'status', 'sort', 'msrp_mx', 'msrp_source', 'weight_kg', 'length_cm', 'width_cm', 'height_cm'], // N47（G-14/G-35）：估值、来源与重量尺寸后台可编辑（写入口守卫在 admin-mx）
   goods_category: ['name', 'icon', 'sort', 'status', 'parent_id'],
   goods_menu: ['name', 'parent_id', 'status', 'sort'],
   goods_order: ['order_no', 'member_id', 'goods_id', 'qty', 'price', 'total', 'address_id', 'status', 'tracking_no'],

@@ -77,19 +77,19 @@ async function load() {
 }
 
 async function save() {
-  if (!previewEv.value.ok) { ElMessage.error(`EV guard: Σodds=${previewSum.value}/10000, EV=${previewEv.ev} < precio=${price.value}`); return }
+  // 页面预览只作提示（N47）：以服务端守卫为准，被拒时把返回原因显示出来
   saving.value = true
   try {
     const r = await api.post(`/boxmeta/${boxId.value}`, { price_cents: price.value, items: rows.value.map((r) => ({ bg_id: r.bg_id, odds_bps: r.odds_bps, value_cents: r.value_cents, cashout_rate_bps: r.cashout_rate_bps, fulfill_type: r.fulfill_type })) })
     if (r.code === 200) ElMessage.success('Guardado (EV válido)')
     else ElMessage.error(r.msg)
-  } catch (e) { /* interceptor */ }
+  } catch (e) { /* interceptor（无权限/网络） */ }
   saving.value = false
 }
 
 onMounted(async () => {
   try {
-    const fl = await api.get('/mx/boxes_lite')
+    const fl = await api.get('/boxes_lite')
     boxes.value = (fl.data && fl.data.boxes) || []
   } catch { /* 降级：手动输入盒 ID */ }
 })

@@ -13,6 +13,12 @@ const fs = require('fs');
 const path = require('path');
 
 const router = express.Router();
+const msrp = require('../lib/msrp-source'); // N47（红线 14）：估值来源形式判定与只读查询
+// 具名资源绑定（N46/N47 共用）：req.params.table ← resource，再走 requirePermission + audit
+const resourceAs = (resource, action) => (req, res, next) => {
+  req.params.table = resource;
+  return requirePermission(action)(req, res, () => audit(action)(req, res, next));
+};
 
 // ============ EV 保存铁律守卫（拦截 admin-crud 的盒子保存） ============
 function boxEVSnapshots(db) {
@@ -79,8 +85,69 @@ function evReject(db, reasons) {
 const GUARD_TABLES = ['blind_box', 'blind_box_goods'];
 const GUARD_ACTIONS = ['create', 'update', 'batchUpdate', 'batchStatus'];
 
+// N47（红线 14 / G-14 / G-35）：goods 写入口的来源与包裹尺寸守卫（先于 admin-crud；import 走同一路由 :table/:action）
+// - msrp_mx > 0 的行必须带合法来源（http(s) 链接或 nominal），缺失 422 ERR_MSRP_SOURCE_REQUIRED、形式不合法 ERR_MSRP_SOURCE_INVALID
+// - msrp_mx / 重量尺寸必须是非负数；重量尺寸（weight_kg/length_cm/width_cm/height_cm）必须为正数，否则 422 ERR_BAD_PARCEL
+// - 任何命中 → 整笔不写入
+const PARCEL_COLS = ['weight_kg', 'length_cm', 'width_cm', 'height_cm'];
+function goodsGuardObjects(action, body) {
+  if (action === 'batchUpdate') return body.data ? [body.data] : [];
+  if (action === 'batchStatus') return [];
+  if (action === 'import') return Array.isArray(body.rows) ? body.rows : [];
+  return [body];
+}
 router.post('/:table/:action', adminAuth, (req, res, next) => {
   const { table, action } = req.params;
+  if (table === 'goods' && ['create', 'update', 'batchUpdate', 'import'].includes(action)) {
+    const db = getDB();
+    for (const obj of goodsGuardObjects(action, req.body || {})) {
+      if (!obj || typeof obj !== 'object') continue;
+      const has = (k) => Object.prototype.hasOwnProperty.call(obj, k);
+      if (has('msrp_mx')) {
+        const v = Number(obj.msrp_mx);
+        if (!Number.isFinite(v) || v < 0) return res.json({ code: 422, msg: 'ERR_BAD_MSRP: msrp_mx debe ser un número no negativo', data: null });
+      }
+      for (const c of PARCEL_COLS) {
+        if (has(c)) {
+          const v = Number(obj[c]);
+          if (!Number.isFinite(v) || v <= 0) return res.json({ code: 422, msg: `ERR_BAD_PARCEL: ${c} debe ser un número positivo`, data: null });
+        }
+      }
+      if (has('msrp_source')) {
+        if (obj.msrp_source === null) continue; // 清空允许（配合 msrp_mx=0）
+        const norm = msrp.normalizeMsrpSource(obj.msrp_source);
+        if (!norm) {
+          return res.json({ code: 422, msg: 'ERR_MSRP_SOURCE_INVALID: la fuente del valor de referencia debe ser un enlace http(s) absoluto o la marca "nominal"', data: null });
+        }
+        obj.msrp_source = norm; // 归一化写回（nominal 统一小写；链接 trim）——admin-crud 落库的即归一值
+      }
+    }
+    // 逐行「保存后」口径：本请求带 msrp_mx>0（或库里已是 >0）就必须带合法来源
+    const db2 = getDB();
+    for (const obj of goodsGuardObjects(action, req.body || {})) {
+      if (!obj || typeof obj !== 'object') continue;
+      const has = (k) => Object.prototype.hasOwnProperty.call(obj, k);
+      const incomingMsrp = has('msrp_mx') ? Number(obj.msrp_mx) : null;
+      const incomingSource = has('msrp_source') ? msrp.normalizeMsrpSource(obj.msrp_source) : undefined;
+      const ids = Array.isArray(req.body && req.body.ids) ? req.body.ids : (req.body && req.body.id ? [req.body.id] : []);
+      if (action === 'create' || action === 'import') {
+        if (incomingMsrp != null && incomingMsrp > 0 && !incomingSource) {
+          return res.json({ code: 422, msg: 'ERR_MSRP_SOURCE_REQUIRED: los premios con valor de referencia deben indicar su fuente (enlace http(s) o "nominal")', data: null });
+        }
+        continue;
+      }
+      for (const id of ids) {
+        const row = db2.prepare('SELECT msrp_mx FROM goods WHERE id = ?').get(id);
+        if (!row) continue;
+        const finalMsrp = incomingMsrp != null ? incomingMsrp : Number(row.msrp_mx) || 0;
+        const finalSource = incomingSource !== undefined ? incomingSource : null;
+        if (finalMsrp > 0 && !finalSource) {
+          return res.json({ code: 422, msg: 'ERR_MSRP_SOURCE_REQUIRED: los premios con valor de referencia deben indicar su fuente (enlace http(s) o "nominal")', data: null });
+        }
+      }
+    }
+    return next();
+  }
   if (!GUARD_TABLES.includes(table) || !GUARD_ACTIONS.includes(action)) return next();
   const db = getDB();
   const body = req.body || {};
@@ -105,6 +172,21 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
         // 上架判据（G-26）：至少一个在售槽位 + Σodds_bps=10000 + EV≥price
         if (!price || items.length === 0) {
           return res.json(evReject(db, [`Criterios de publicación no cumplidos: ${!price ? 'falta mx.price_cents' : ''}${!price && items.length === 0 ? '; ' : ''}${items.length === 0 ? 'sin slots en venta' : ''}`]));
+        }
+        // N47 追加①（红线 14/G-14）：全部在售槽位的奖品必须有合法来源（槽位 → 奖品按 mx_meta.goods_id，取法同 open-service：status=1 且 mx_meta 非空）
+        const onSaleSlots = db.prepare('SELECT id, mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1 AND mx_meta IS NOT NULL').all(id)
+          .map((r) => ({ id: r.id, mx: mxOfRow(r) }))
+          .filter((s) => s.mx && s.mx.goods_id != null);
+        const goodsIds = onSaleSlots.map((s) => Number(s.mx.goods_id));
+        const srcMap = msrp.sourcesForGoods(db, goodsIds);
+        const missingSrc = onSaleSlots.filter((s) => { const g = srcMap.get(Number(s.mx.goods_id)); return !g || !g.source; });
+        if (missingSrc.length) {
+          return res.json({ code: 422, msg: `ERR_MSRP_SOURCE_REQUIRED: estos premios no tienen fuente de valor: ${missingSrc.map((s) => s.mx.goods_id).join(', ')}`, data: null });
+        }
+        // N47 追加②：每个在售槽位的 mx_meta.value_cents 必须等于它引用 goods 行的 msrp_mx（底账一致）
+        const mism = onSaleSlots.filter((s) => { const g = srcMap.get(Number(s.mx.goods_id)); return !g || Number(s.mx.value_cents) !== Number(g.msrp_mx); });
+        if (mism.length) {
+          return res.json({ code: 422, msg: `ERR_MSRP_MISMATCH: el valor del slot no coincide con el valor de referencia del premio (slots: ${mism.map((s) => s.id).join(', ')})`, data: null });
         }
         const r = fair.validateBoxEV({ price, items });
         if (!r.ok) return res.json(evReject(db, r.reasons));
@@ -319,7 +401,14 @@ router.get('/region/config', adminAuth, requirePermission('list'), audit('list')
   let cashoutCountry = {};
   try { if (rp) regionPolicy = { ...regionPolicy, ...JSON.parse(rp.value) }; } catch { /* 默认 */ }
   try { if (cc) cashoutCountry = JSON.parse(cc.value); } catch { /* 默认 */ }
-  return res.json({ code: 200, msg: 'success', data: { region_policy: regionPolicy, cashout_country: cashoutCountry, hard_blocked: REGION_HARD_BLOCKED_E15, channels: require('../services/psp-gateway').CHANNELS_BY_COUNTRY } });
+  // N47：每国的「当前有效值」（effectivePolicy：基础策略 + 覆盖）与是否被运营覆盖
+  const ccLib = require('../lib/cashout-country');
+  const effective = {};
+  for (const [code, base] of Object.entries(ccLib.POLICIES)) {
+    const eff = ccLib.effectivePolicy(db, code);
+    effective[code] = { currency: base.currency, fee: eff.fee, min: eff.min, overridden: !!(cashoutCountry[code] && (Number(cashoutCountry[code].fee) !== Number(base.fee) || Number(cashoutCountry[code].min) !== Number(base.min))) };
+  }
+  return res.json({ code: 200, msg: 'success', data: { region_policy: regionPolicy, cashout_country: cashoutCountry, effective, hard_blocked: REGION_HARD_BLOCKED_E15, channels: require('../services/psp-gateway').CHANNELS_BY_COUNTRY } });
 });
 
 router.post('/region/config', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
@@ -337,18 +426,102 @@ router.post('/region/config', adminAuth, requirePermission('update'), audit('upd
                 ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(clean));
   }
   if (cashout_country && typeof cashout_country === 'object') {
+    // N47：只写运营改过的国家（前端只提交被编辑的国家）；fee/min 必须是非负整数
     const clean = {};
     for (const [k, v] of Object.entries(cashout_country)) {
       const kk = String(k).toUpperCase();
       if (!/^[A-Z]{2}$/.test(kk)) continue;
-      clean[kk] = { fee: Number(v.fee) | 0, min: Number(v.min) | 0 };
+      const fee = Number(v.fee); const min = Number(v.min);
+      if (!Number.isInteger(fee) || fee < 0 || !Number.isInteger(min) || min < 0) {
+        return res.json({ code: 422, msg: `ERR_BAD_COUNTRY_POLICY: ${kk} fee/min deben ser enteros no negativos`, data: null });
+      }
+      clean[kk] = { fee, min };
     }
+    const cur = db.prepare("SELECT value FROM track_settings WHERE key = 'cashout_country'").get();
+    let merged = {};
+    try { if (cur) merged = JSON.parse(cur.value) || {}; } catch { merged = {}; }
+    merged = { ...merged, ...clean };
     db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('cashout_country', ?, datetime('now'))
-                ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(clean));
+                ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(merged));
   }
   const rp = db.prepare("SELECT value FROM track_settings WHERE key = 'region_policy'").get();
   const cco = db.prepare("SELECT value FROM track_settings WHERE key = 'cashout_country'").get();
   return res.json({ code: 200, msg: 'success', data: { region_policy: rp && JSON.parse(rp.value), cashout_country: cco && JSON.parse(cco.value) } });
+});
+
+// ============ N47 系统参数（G-80/G-82；运费 / 出金参数 / 横幅比例） ============
+// 运费：读写 track_settings.shipping_mx（复用 shipping-mx.js 导出的 mxConfig，不另抄缺省值）
+router.get('/settings/shipping', adminAuth, resourceAs('shipping_setting', 'list'), (req, res) => {
+  const cfg = require('./shipping-mx').mxConfig(getDB());
+  return res.json({ code: 200, msg: 'success', data: cfg });
+});
+router.post('/settings/shipping', adminAuth, resourceAs('shipping_setting', 'update'), (req, res) => {
+  const db = getDB();
+  const cur = require('./shipping-mx').mxConfig(db);
+  const next = { ...cur };
+  for (const k of ['free_threshold_cents', 'freight_cents']) {
+    if (req.body && req.body[k] !== undefined) {
+      const v = Number(req.body[k]);
+      if (!Number.isInteger(v) || v < 0) return res.json({ code: 422, msg: `ERR_BAD_SHIPPING: ${k} debe ser un entero no negativo (centavos)`, data: null });
+      next[k] = v;
+    }
+  }
+  for (const k of ['eta_days_min', 'eta_days_max']) {
+    if (req.body && req.body[k] !== undefined) {
+      const v = Number(req.body[k]);
+      if (!Number.isInteger(v) || v < 0) return res.json({ code: 422, msg: `ERR_BAD_SHIPPING: ${k} debe ser un entero no negativo (días)`, data: null });
+      next[k] = v;
+    }
+  }
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('shipping_mx', ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(next));
+  return res.json({ code: 200, msg: 'success', data: next });
+});
+
+// 出金参数：fee/min/kyc 阈值/clabe 校验位开关——经 cashoutLib.getSettings/setSettings，不另起第二份配置
+router.get('/settings/cashout', adminAuth, resourceAs('cashout_setting', 'list'), (req, res) => {
+  return res.json({ code: 200, msg: 'success', data: cashoutLib.getSettings(getDB()) });
+});
+router.post('/settings/cashout', adminAuth, resourceAs('cashout_setting', 'update'), (req, res) => {
+  const db = getDB();
+  const patch = {};
+  for (const k of ['fee_cents', 'min_cents']) {
+    if (req.body && req.body[k] !== undefined) {
+      const v = Number(req.body[k]);
+      if (!Number.isInteger(v) || v < 0) return res.json({ code: 422, msg: `ERR_BAD_CASHOUT: ${k} debe ser un entero no negativo (centavos)`, data: null });
+      patch[k] = v;
+    }
+  }
+  if (req.body && req.body.kyc_threshold_cents !== undefined) {
+    const v = Number(req.body.kyc_threshold_cents);
+    // 红线 8：身份验证阈值不得高于 MX$2,000（200000 分）
+    if (!Number.isInteger(v) || v < 0 || v > 200000) return res.json({ code: 422, msg: 'ERR_BAD_KYC_THRESHOLD: kyc_threshold_cents debe ser 0..200000 (MX$2,000, línea roja 8)', data: null });
+    patch.kyc_threshold_cents = v;
+  }
+  if (req.body && req.body.clabe_check_digit !== undefined) patch.clabe_check_digit = !!req.body.clabe_check_digit;
+  const next = cashoutLib.setSettings(db, patch);
+  return res.json({ code: 200, msg: 'success', data: next });
+});
+
+// 横幅比例：sys_config.banner_ratio（N38 的键；合法形如 "16 / 9"；缺省 16 / 9）
+const BANNER_RATIO_RE = /^([1-9]\d{0,3})\s*\/\s*([1-9]\d{0,3})$/;
+router.get('/settings/banner_ratio', adminAuth, resourceAs('banner_setting', 'list'), (req, res) => {
+  const db = getDB();
+  let ratio = '16 / 9';
+  try {
+    const row = db.prepare("SELECT value FROM sys_config WHERE key = 'banner_ratio'").get();
+    if (row && typeof row.value === 'string' && BANNER_RATIO_RE.test(row.value.trim())) ratio = row.value.trim();
+  } catch { /* sys_config 表可能不存在 */ }
+  return res.json({ code: 200, msg: 'success', data: { ratio } });
+});
+router.post('/settings/banner_ratio', adminAuth, resourceAs('banner_setting', 'update'), (req, res) => {
+  const db = getDB();
+  const raw = String((req.body || {}).ratio || '').trim();
+  if (!BANNER_RATIO_RE.test(raw)) return res.json({ code: 422, msg: 'ERR_BAD_RATIO: el formato debe ser "ancho / alto" (p. ej. "16 / 9")', data: null });
+  const clean = raw.replace(/\s+/g, ' ');
+  db.prepare(`INSERT INTO sys_config (key, value) VALUES ('banner_ratio', ?)
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run(clean);
+  return res.json({ code: 200, msg: 'success', data: { ratio: clean } });
 });
 
 // ============ 商品 mx_meta 编辑（H03 / LOOP-G） ============
@@ -802,10 +975,6 @@ router.get('/uif/export.csv', adminAuth, uifPermission('export'), (req, res) => 
 // ============ N46 交易与履约域（G-80/G-82）：只读接口 + 对账 ============
 // 五个接口全部只读（交易记录不提供后台改写）；资源权限 = 表名（requirePermission 按 req.params.table 校验）。
 const ledgerLib = require('../lib/wallet-ledger');
-const resourceAs = (resource, action) => (req, res, next) => {
-  req.params.table = resource;
-  return requirePermission(action)(req, res, () => audit(action)(req, res, next));
-};
 const paginate = (req) => {
   let page = Number(req.query.page || 1);
   let limit = Number(req.query.limit || 20);

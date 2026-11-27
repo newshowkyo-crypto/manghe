@@ -83,10 +83,16 @@ router.get('/box/:id', (req, res) => {
         price_mx: mx.price_cents,
         ev_mx: evr.ev,
         guarantee: mx.guarantee || null,
-        items: items.map((i) => ({
-          goods_id: i.bg_id, goods_name: i.goods_name, goods_image: i.goods_image,
-          odds_bps: i.odds_bps, msrp_mx: i.value_cents, fulfill_type: i.fulfill_type,
-        })),
+        items: items.map((i) => {
+          // N47（红线 14/G-14）：槽位对应的奖品没有合法估值来源时，对外不给估值（msrp_mx: null）；
+          // 打款基数（槽位面值 value_basis，开盒时快照进 prize_record）不受影响。列不存在/行不存在按无来源处理。
+          const goodsId = i.goods_id != null ? Number(i.goods_id) : null;
+          const shown = goodsId != null ? require('../lib/msrp-source').publicMsrp(db, goodsId) : null;
+          return {
+            goods_id: i.bg_id, goods_name: i.goods_name, goods_image: i.goods_image,
+            odds_bps: i.odds_bps, msrp_mx: shown, fulfill_type: i.fulfill_type,
+          };
+        }),
         server_seed_hash: seed.seed_hash,
       },
     });
