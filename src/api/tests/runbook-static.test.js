@@ -15,7 +15,7 @@ test('I02：RUNBOOK 六节+env 模板+nginx+上线序列存在', () => {
   const envItems = (s.match(/^[A-Z_]+=/gm) || []).length;
   assert.ok(envItems >= 20, `env 模板 ${envItems} 项（需 ≥20）`);
   assert.ok(/proxy_pass http:\/\/127\.0\.0\.1:3000/.test(s), 'nginx 样例');
-  assert.ok(/CORS_ALLOW_NO_ORIGIN=false/.test(s), '生产 CORS 收紧值');
+  assert.ok(!/CORS_ALLOW_NO_ORIGIN/.test(s), 'N55/G-78：旧的无来源开关已废止——RUNBOOK §1 不再出现该变量');
   assert.ok(/init-mx-db\.js/.test(s) && /ADMIN_PASSWORD/.test(s), '建库+口令序列');
 });
 

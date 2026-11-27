@@ -9,12 +9,9 @@ if (savedDbPath) {
   process.env.DB_PATH = savedDbPath;
 }
 
-// 调试：打印 DB_PATH
-console.log('DB_PATH after dotenv:', process.env.DB_PATH);
-
-// 打印实际使用的数据库路径
-const actualDbPath = require('path').resolve(__dirname, '../..', process.env.DB_PATH || 'database/v6max.db');
-console.log('Actual DB path:', actualDbPath);
+// 打印实际使用的数据库路径（N55/G-93：显示 lib/db.js 实际解析的 MX_DB_PATH 值，不再打印 DB_PATH 的旧缺省链）
+const actualDbPath = require('./lib/db').resolveDbPath(process.env.MX_DB_PATH || process.env.DB_PATH) || '(未设置——lib/db 将拒绝打开任何库，G-90)';
+console.log('Actual DB path (MX_DB_PATH):', actualDbPath);
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -29,11 +26,21 @@ if (!portGroup) throw new Error('Unknown V6_PROFILE');
 const PORT = Number(process.env.PORT === undefined ? portGroup.api : process.env.PORT);
 if(!Number.isInteger(PORT) || PORT<0 || PORT>65535)throw new Error('Invalid API port');
 const isProd = process.env.NODE_ENV === 'production';
-// L03：启动自检——生产环境回调验签密钥不安全 → FATAL 拒绝启动（宁可起不来也不裸奔收回调）
-// 逃生门 ALLOW_MOCK_IN_PROD=1（预发联调）放行启动，commercial-readiness 会对此亮 ✘（L09）
-if (isProd && !require('./lib/mock-guard').mockAllowedInProd() && require('./lib/mock-guard').pspSecretUnsafe()) {
-  console.error('[FATAL] NODE_ENV=production 但 MX_PSP_SECRET 未配置/为 dev 默认值/不足 32 位；配置 ≥32 位强随机密钥后重启');
-  process.exit(1);
+// N55（G-93）：启动日志开头打印非生产提示 / 生产四项自检（不设逃生门）。
+// 既有 L03 检查并入 prod-startup-check（判定不变：MX_PSP_SECRET 不安全即拒）。
+if (isProd) {
+  const post = require('./lib/prod-startup-check');
+  // 第一段（不需要库连接）：第 1 项除「库已初始化」外的全部 + 第 2 项模拟通道
+  const failures = post.checkSecrets(process.env, null)
+    .map((r) => ({ id: 'secrets', reason: r }))
+    .concat(post.checkMockChannels().map((r) => ({ id: 'mock', reason: r })));
+  if (failures.length) {
+    console.error('[FATAL] NODE_ENV=production 启动自检未通过（不设逃生门，G-93）——逐项如下，全部修复后重启：');
+    for (const f of failures) console.error('  [' + f.id + '] ' + f.reason);
+    process.exit(1);
+  }
+} else {
+  console.log(require('./lib/prod-startup-check').nonProdNoticeLine(process.env));
 }
 
 // 安全响应头
@@ -42,33 +49,26 @@ app.use((req, res, next) => {
   next();
 });
 
-// CORS 配置（限制来源）
-// R22-P1-02: 原实现 `if (!origin || allowedOrigins.includes(origin))` 会放行所有
-// 无 Origin 头的请求（curl / 移动端 / 服务端），而 credentials:true 又允许携带凭证，
-// 等于完全绕过白名单。现改为：显式配置 CORS_ALLOW_NO_ORIGIN=true 才放行无来源请求，
-// 且 wildcard(*) 不再与 credentials 同时生效（浏览器会拒绝该组合）。
-// P0 修复（总审查实测）：Vite dev proxy 转发浏览器请求时会把 Origin 改写为 target（http://127.0.0.1:3000）
-// 导致 CORS 拒绝 → H5 dev 全接口 500。把 API 自身 origin 一并加入 dev 白名单（生产同域反代不受影响）。
+// CORS 配置（G-78，N55 重写）：
+// 不带 Origin 的请求不是跨域请求——一律放行且不注入任何跨域响应头（浏览器对同源 GET 不带 Origin；
+// 地址栏直达的短链、分享页与服务端回调也不带。旧实现按「无来源开关」拒掉这一切（生产取值下整页 500）——该开关已废止。
+// 带 Origin 的才做白名单：在名单内放行（允许凭证），不在名单内拒绝；通配 * 不与凭证同时生效。
+// 旧的「无来源开关」废止：代码不再读取它（RUNBOOK §1 与测试已同步）——检索本文件不得再出现该变量名。
 const defaultOrigins = [portGroup.h5, portGroup.admin, `http://127.0.0.1:${portGroup.api}`, `http://localhost:${portGroup.api}`].flatMap(port => [`http://localhost:${port}`, `http://127.0.0.1:${port}`]).join(',');
 const allowedOrigins = (process.env.CORS_ORIGIN || defaultOrigins).split(',').map(s => s.trim()).filter(Boolean);
-const allowNoOrigin = process.env.CORS_ALLOW_NO_ORIGIN === 'true';
-const allowAnyOrigin = allowedOrigins.includes('*');
 // 服务端到服务端端点（PSP 回调 / S2S postback）不受浏览器 CORS 约束：
-// 真实供应商回调不携带 Origin，凭 HMAC 验签保护（J14/J09）；浏览器 CORS 白名单照常生效。
+// 真实供应商回调不携带 Origin，凭 HMAC 验签保护（J14/J09）。
 const SERVER_TO_SERVER_PREFIXES = ['/api/callback/', '/s2s/', '/api/share/']; // N39：分享页给抓取工具（不带 Origin）读，同回调走豁免
+const corsDecision = require('./lib/prod-startup-check').corsDecision;
 app.use(cors((req, callback) => {
-  // 服务端路径：origin:false = 不注入 CORS 头并放行（非浏览器调用本不需要 CORS 头）
-  if (SERVER_TO_SERVER_PREFIXES.some((p) => (req.url || '').startsWith(p))) {
-    return callback(null, { origin: false });
+  const d = corsDecision(req.headers && req.headers.origin, req.url, { allowedOrigins, serverToServerPrefixes: SERVER_TO_SERVER_PREFIXES });
+  if (!d.allow) {
+    console.error('[CORS] rejected origin=', JSON.stringify(req.headers && req.headers.origin), 'url=', req.url, 'allowed=', JSON.stringify(allowedOrigins));
+    return callback(new Error('Not allowed by CORS'));
   }
-  const origin = req.headers && req.headers.origin;
-  // wildcard 场景：不返回具体来源，避免与 credentials 冲突
-  if (allowAnyOrigin) return callback(null, { origin: true, credentials: false });
-  if (origin && allowedOrigins.includes(origin)) return callback(null, { origin, credentials: true });
-  // 无来源请求仅在显式开启时放行（移动端/服务端直连场景）
-  if (!origin && allowNoOrigin) return callback(null, { origin: false });
-  console.error('[CORS-DEBUG] rejected origin=', JSON.stringify(origin), 'url=', req.url, 'allowed=', JSON.stringify(allowedOrigins));
-  return callback(new Error('Not allowed by CORS'));
+  if (!d.headers) return callback(null, { origin: false }); // 放行但不注入任何 CORS 头
+  const opts = { origin: d.headers['access-control-allow-origin'], credentials: d.headers['access-control-allow-credentials'] === 'true' };
+  return callback(null, opts);
 }));
 
 // 速率限制（开发环境放宽，生产环境严格）
@@ -85,6 +85,19 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // 初始化数据库
 db.init();
+// G-93 第 3/4 项与「库已初始化」判定需要库连接——生产环境在 db.init 之后补跑（第 1/2 项已在上方拦截）
+if (isProd) {
+  const post = require('./lib/prod-startup-check');
+  const late = []
+    .concat(post.checkAdminPassword(db.getDB()))
+    .concat(post.checkNotDevDb(db.getDB()));
+  if (late.length) {
+    console.error('[FATAL] NODE_ENV=production 启动自检（库相关项）未通过——逐项如下：');
+    for (const f of late) console.error('  ' + f);
+    db.close();
+    process.exit(1);
+  }
+}
 require('./lib/session-state').ensureSchema(db.getDB());
 const welfareRooms=require('./lib/welfare-room');
 welfareRooms.ensureSchema(db.getDB());
@@ -303,5 +316,5 @@ const server=app.listen(PORT, process.env.HOST || '0.0.0.0', (error) => {
   console.log('RUNTIME_IDENTITY ' + JSON.stringify({ pid:process.pid,run_id:process.env.RUN_ID || null,
     profile:process.env.V6_PROFILE || 'dev',port:server.address().port,db_path:require('fs').realpathSync(db.dbPath) }));
   console.log(`V6MAX API Server running on http://localhost:${PORT}`);
-  console.log(`Database: ${process.env.DB_PATH || '../../database/v6max.db'}`);
+  console.log(`Database: ${require('fs').realpathSync(db.dbPath)}`);
 });
