@@ -17,6 +17,82 @@ function headers() {
   return { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.SKYDROPX_API_KEY };
 }
 
+/**
+ * LOOP-L L32：Skydropx OAuth2 client_credentials 客户端。
+ * 官方 pro API 用 OAuth token（[SKYDROPX-NOT-VERIFIED] 端点 /v1/oauth/token 以沙箱实测为准）：
+ *   POST /v1/oauth/token  application/x-www-form-urlencoded
+ *   grant_type=client_credentials&client_id=…&client_secret=…&scope=…
+ *   → { access_token, token_type:'Bearer', expires_in }
+ * 行为（卡面）：
+ *   - token 缓存至过期（提前 60s 余量）；同 client 复用
+ *   - 资源请求 401 → 刷新一次重试；刷新后仍 401 → 显式失败（不循环）
+ *   - OAuth 端点 400/429/5xx → ERR_3PL_AUTH 显式失败
+ *   - secret redaction：错误消息只含响应 error 字段与状态码，不含 client_secret/access_token
+ * 凭证来源：SKYDROPX_CLIENT_ID / SKYDROPX_CLIENT_SECRET（未配则回退 SKYDROPX_API_KEY 作为 Bearer 直用——
+ * 旧 API Key 形态兼容；两者都缺 → createOAuthClient 的 client 不可用，ready() 维持原语义）
+ */
+function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scope } = {}) {
+  let cached = null; // { token, expiresAt }
+  let refreshing = null; // 并发去重：同 client 并发请求共享一次刷新
+  const base = () => (baseOverride || baseUrl()).replace(/\/+$/, '');
+
+  async function fetchToken() {
+    const body = new URLSearchParams({
+      grant_type: 'client_credentials',
+      client_id: clientId || '',
+      client_secret: clientSecret || '',
+      ...(scope ? { scope } : {}),
+    }).toString();
+    const resp = await fetch(base() + '/v1/oauth/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body,
+      signal: AbortSignal.timeout(10000),
+    }).catch((e) => {
+      throw Object.assign(new Error('ERR_3PL_AUTH: oauth http error (' + e.message.slice(0, 40) + ')'), { code: 'ERR_3PL_AUTH', businessCode: 503 });
+    });
+    const j = await resp.json().catch(() => null);
+    if (!resp.ok || !j || !j.access_token) {
+      const reason = (j && (j.error || j.message)) || ('http ' + resp.status);
+      throw Object.assign(new Error('ERR_3PL_AUTH: oauth failed (' + String(reason).slice(0, 60) + ')'), { code: 'ERR_3PL_AUTH', businessCode: 502 });
+    }
+    cached = { token: String(j.access_token), expiresAt: Date.now() + Math.max(60, Number(j.expires_in) || 3600) * 1000 - 60000 };
+    return cached.token;
+  }
+
+  async function getToken(force) {
+    if (!force && cached && Date.now() < cached.expiresAt) return cached.token;
+    if (refreshing) return refreshing; // 并发去重
+    refreshing = fetchToken().finally(() => { refreshing = null; });
+    return refreshing;
+  }
+
+  /** 资源请求：带 Bearer；401 → 强制刷新一次重试；再 401 → 显式失败 */
+  async function request(method, path, bodyObj) {
+    const doReq = async (token) => fetch(base() + path, {
+      method,
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: bodyObj ? JSON.stringify(bodyObj) : undefined,
+      signal: AbortSignal.timeout(15000),
+    });
+    let resp = await doReq(await getToken(false)).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
+    if (resp.status === 401) {
+      resp = await doReq(await getToken(true)).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
+      if (resp.status === 401) {
+        throw Object.assign(new Error('ERR_3PL_AUTH: resource 401 after token refresh (no retry loop)'), { code: 'ERR_3PL_AUTH', businessCode: 502 });
+      }
+    }
+    const j = await resp.json().catch(() => null);
+    return { status: resp.status, ok: resp.ok, body: j };
+  }
+
+  return {
+    request,
+    getToken: () => getToken(false),
+    expireToken: () => { if (cached) cached.expiresAt = Date.now() - 1; },
+  };
+}
+
 /** 创建面单：返回 label_no（= tracking_number）。形状不符显式失败（不造假面单）
  *  payload 由调用方（3pl/index.js）传 { address: {name,phone,street,city,state,postcode,country}, parcel: {weight_kg, description} } */
 async function createLabel(carrier, payload = {}) {
@@ -86,4 +162,4 @@ async function trackView(shippingRow) {
   };
 }
 
-module.exports = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView };
+module.exports = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView, createOAuthClient };
