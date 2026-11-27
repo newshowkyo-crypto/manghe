@@ -1,10 +1,9 @@
 // P0 接线冒烟（任务卡 K06）：静态断言（前端接线 grep）+ 动态契约（起 API 验端点）+ 双端 build
 // 用法：node scripts/wiring-check.js（前导 MX_DB_PATH + node PATH）
 const { execSync, spawn } = require('child_process');
-require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
-require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'wiring-check'); // I02：测试库防线
 const fs = require('fs');
 const path = require('path');
+// G-90 与 I02 检查在 main() 开头执行（tests/ 只取 staticAssertions，不触发连库）
 
 const REPO = path.resolve(__dirname, '../../../..');
 const H5_SRC = path.join(REPO, 'base/src/h5/src');
@@ -20,38 +19,54 @@ function check(name, cond, detail) {
 function readFile(rel) { return fs.readFileSync(path.join(H5_SRC, rel), 'utf-8'); }
 function has(rel, needle) { return readFile(rel).includes(needle); }
 
+// N53：静态断言的纯判定版（可测）——传入「读文件函数」，无副作用，供反向验证用：
+// 临时副本里去掉被断言的接线 → 对应断言必须变红（tests/wiring-static-assertions.test.js）。
+function staticAssertions(readRel) {
+  const hasR = (rel, needle) => { try { return readRel(rel).includes(needle); } catch { return false; } };
+  const out = [];
+  const add = (name, cond) => out.push({ name, pass: !!cond });
+  add('Home→fair/list', hasR('views/Home.vue', 'fair/list'));
+  add('Home→paid_today(组件)', hasR('components/home/ActivityBanner.vue', 'paid_today'));
+  add('Home→leaderboard(组件)', hasR('components/home/TopWinners.vue', 'leaderboard'));
+  add('Home→campaign/signin(组件)', hasR('components/home/ActivityBanner.vue', '/campaign/signin'));
+  add('Home→fair/box 公示链接', hasR('views/Home.vue', '/fair/box/'));
+  add('Home→freebox join', hasR('components/home/DailyFreeTimer.vue', "key: 'freebox'"));
+  add('Home→daily_free_box', hasR('components/home/DailyFreeTimer.vue', 'daily_free_box'));
+  add('BoxDetail→fair/open', hasR('views/BoxDetail.vue', 'fair/open'));
+  add('BoxDetail→wallet', hasR('views/BoxDetail.vue', 'member/wallet'));
+  add('BoxDetail→/pay/mx', hasR('views/BoxDetail.vue', '/pay/mx'));
+  add('BoxDetail→公示链接', hasR('views/BoxDetail.vue', '/fair/box/'));
+  add('Warehouse→recycle(对话框)', hasR('components/warehouse/RecycleDialog.vue', '/recycle'));
+  add('Warehouse→redeem(对话框)', hasR('components/warehouse/RedeemDialog.vue', 'redeem_digital'));
+  add('Warehouse→shipping(对话框)', hasR('components/warehouse/ShipDialog.vue', 'shipping_request'));
+  add('Balance→wallet', hasR('views/Balance.vue', 'member/wallet'));
+  add('Cashout→quote', hasR('views/my/Cashout.vue', 'cashout_quote'));
+  add('Cashout→submit', hasR('views/my/Cashout.vue', '/user/cashout'));
+  add('router→/cashout', hasR('router/index.js', "path: '/cashout'"));
+  add('router→/pay/mx', hasR('router/index.js', "path: '/pay/mx'"));
+  add('router→/campaign/signin', hasR('router/index.js', '/campaign/signin'));
+  add('Invite→invite_summary', hasR('views/Invite.vue', 'invite_summary'));
+  add('UI审计 拦截器 401 不得整页跳转', !hasR('utils/api.js', "window.location.href = '/login'"));
+  add('UI审计 区域策略请求路径', hasR('router/index.js', "api.get('/track/region-policy'") && !hasR('router/index.js', "'/api/track/region-policy'"));
+  add('UI审计 根组件全局宿主已引入', ['WelcomeStack', 'OnboardingHost', 'FlashAlert'].every((c) => hasR('App.vue', 'import ' + c + ' from')));
+  add('UI审计 仓库页对话框接线', ['RecycleDialog', 'RedeemDialog', 'ShipDialog'].every((c) => hasR('views/Warehouse.vue', 'import ' + c)));
+  return out;
+}
+
 function run(cmd, cwd) {
   try { execSync(cmd, { cwd, stdio: 'pipe', shell: 'bash' }); return 0; } catch (e) { return e.status || 1; }
 }
 
 async function main() {
+  require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
+  require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'wiring-check'); // I02：测试库防线
   console.log('[wiring] 1. h5 build…');
   check('h5 build', run('npm run build', path.join(REPO, 'base/src/h5')) === 0);
   console.log('[wiring] 2. admin build…');
   check('admin build', run('npm run build', path.join(REPO, 'base/src/admin')) === 0);
 
   console.log('[wiring] 3. 静态接线断言…');
-  check('Home→fair/list', has('views/Home.vue', 'fair/list'));
-  check('Home→paid_today(组件)', has('components/home/ActivityBanner.vue', 'paid_today'));
-  check('Home→leaderboard(组件)', has('components/home/TopWinners.vue', 'leaderboard'));
-  check('Home→campaign/signin(组件)', has('components/home/ActivityBanner.vue', '/campaign/signin'));
-  check('Home→fair/box 公示链接', has('views/Home.vue', '/fair/box/'));
-  check('Home→freebox join', has('components/home/DailyFreeTimer.vue', "key: 'freebox'"));
-  check('Home→daily_free_box', has('components/home/DailyFreeTimer.vue', 'daily_free_box'));
-  check('BoxDetail→fair/open', has('views/BoxDetail.vue', 'fair/open'));
-  check('BoxDetail→wallet', has('views/BoxDetail.vue', 'member/wallet'));
-  check('BoxDetail→/pay/mx', has('views/BoxDetail.vue', '/pay/mx'));
-  check('BoxDetail→公示链接', has('views/BoxDetail.vue', '/fair/box/'));
-  check('Warehouse→recycle(对话框)', has('components/warehouse/RecycleDialog.vue', '/recycle'));
-  check('Warehouse→redeem(对话框)', has('components/warehouse/RedeemDialog.vue', 'redeem_digital'));
-  check('Warehouse→shipping(对话框)', has('components/warehouse/ShipDialog.vue', 'shipping_request'));
-  check('Balance→wallet', has('views/Balance.vue', 'member/wallet'));
-  check('Cashout→quote', has('views/my/Cashout.vue', 'cashout_quote'));
-  check('Cashout→submit', has('views/my/Cashout.vue', '/user/cashout'));
-  check('router→/cashout', has('router/index.js', "path: '/cashout'"));
-  check('router→/pay/mx', has('router/index.js', "path: '/pay/mx'"));
-  check('router→/campaign/signin', has('router/index.js', '/campaign/signin'));
-  check('Invite→invite_summary', has('views/Invite.vue', 'invite_summary'));
+  for (const a of staticAssertions(readFile)) check(a.name, a.pass);
 
   console.log('[wiring] 3.5 L01 h5-ref-check…');
   const ref = require('./h5-ref-check').check();
@@ -130,3 +145,4 @@ async function main() {
 }
 
 main().catch((e) => { console.error('[wiring] FATAL', e.message); process.exit(1); });
+module.exports = { staticAssertions };

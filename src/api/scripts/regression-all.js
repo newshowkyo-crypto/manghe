@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+// N53（执行书 §7）：一次跑完全部回归并输出各项数字与判定；基线唯一来源。
+// G-90：不带 MX_DB_PATH 即报错退出（它会启动连库的 e2e/接线/测试）；环境变量原样传给子命令。
+// 输出格式（写死）：
+//   [regression-all] i/8 <项名> $ <命令>
+//   [regression-all] ✔|✘ i/8 <项名> exit=<码> <通过数>
+//   [regression-all] 结果: 通过 K/8（不过的项名列在后面）
+//   [regression-all] JSON {...}
+// 完整输出写入 docs/reports/LOOP-K/regression-all.txt。
+
+const path = require('path');
+
+// G-90：不带 MX_DB_PATH 即拒绝——但仅在直接运行时退出（tests/ 会 require 本文件取 judge/summarize）
+function requireDbPath() {
+  if (!process.env.MX_DB_PATH) {
+    console.error('未指定 MX_DB_PATH：拒绝运行（G-90——本脚本会启动连库的回归项，不设默认库路径）');
+    process.exit(1);
+  }
+}
+
+const fs = require('fs');
+const { execSync, spawn } = require('child_process');
+
+const REPO = path.resolve(__dirname, '../../../..');
+const API = path.join(REPO, 'base/src/api');
+const OUT_FILE = path.join(REPO, 'docs/reports/LOOP-K/regression-all.txt');
+
+/** 单项判定（可测）：由项号 + 退出码 + 输出判通过 */
+function judge(no, code, out) {
+  const s = String(out || '');
+  switch (no) {
+    case 1: return { pass: code === 0 && /# fail 0/.test(s), passCount: (() => { const p = s.match(/# pass (\d+)/); const f = s.match(/# fail (\d+)/); return `pass=${p ? p[1] : '?'} fail=${f ? f[1] : '?'}`; })() };
+    case 2: { const m = s.match(/\[e2e\] 结果: (\d+)\/(\d+) PASS/); return { pass: code === 0 && !!m && m[1] === m[2], passCount: m ? `${m[1]}/${m[2]}` : 'N/A' }; }
+    case 3: { const m = s.match(/\[wiring\] 结果: (\d+)\/(\d+) PASS/); return { pass: code === 0 && !!m && m[1] === m[2], passCount: m ? `${m[1]}/${m[2]}` : 'N/A' }; }
+    case 4: case 5: return { pass: code === 0, passCount: code === 0 ? 'OK' : String(s.split('\n').filter(Boolean).pop() || '').slice(0, 80) };
+    case 6: { const lines = s.trim().split('\n'); return { pass: code === 0 && lines[lines.length - 1].startsWith('[scan-keys] OK'), passCount: code === 0 && lines[lines.length - 1].startsWith('[scan-keys] OK') ? 'OK' : String(lines[lines.length - 1] || '').slice(0, 80) }; }
+    case 7: return { pass: code === 0 && s.includes('个 SFC 全部通过'), passCount: code === 0 ? 'OK' : String(s.split('\n').filter(Boolean).pop() || '').slice(0, 80) };
+    case 8: return { pass: code === 0 && s.includes('0 可疑引用'), passCount: code === 0 ? 'OK' : String(s.split('\n').filter(Boolean).pop() || '').slice(0, 80) };
+    default: return { pass: false, passCount: '?' };
+  }
+}
+
+/** 汇总（可测）：传入 8 项结果数组，返回退出码与 JSON 对象 */
+function summarize(items, { npmTestOut = '' } = {}) {
+  const failed = items.filter((i) => !i.pass).map((i) => i.name);
+  const pass1 = items.find((i) => i.name === '全量测试');
+  const pm = String(npmTestOut).match(/# pass (\d+)/);
+  const sm = String(npmTestOut).match(/# skipped (\d+)/);
+  const e2e = items.find((i) => i.name === 'e2e');
+  const wiring = items.find((i) => i.name === '接线检查');
+  const json = {
+    npm_test: pass1 && pass1.pass ? `pass=${pm ? pm[1] : '?'}/fail=0` : (pass1 ? `fail (${pass1.passCount})` : 'not run'),
+    tests_total: pm ? Number(pm[1]) : (pass1 && !pass1.pass ? 0 : null),
+    tests_skipped: sm ? Number(sm[1]) : 0,
+    e2e: e2e ? (e2e.pass ? e2e.passCount : `fail (${e2e.passCount})`) : 'not run',
+    wiring: wiring ? (wiring.pass ? wiring.passCount : `fail (${wiring.passCount})`) : 'not run',
+    h5_build: (items.find((i) => i.name === 'H5 构建') || { pass: false }).pass ? '0 errors' : 'fail',
+    admin_build: (items.find((i) => i.name === '后台构建') || { pass: false }).pass ? '0 errors' : 'fail',
+    new_failures: failed,
+    scan_keys: (items.find((i) => i.name === '缺键扫描') || { pass: false }).pass ? 'OK' : 'fail',
+    h5_undef: (items.find((i) => i.name === 'SFC 未定义引用') || { pass: false }).pass ? 'OK' : 'fail',
+    h5_ref: (items.find((i) => i.name === '引用检查') || { pass: false }).pass ? 'OK' : 'fail',
+  };
+  return { exitCode: failed.length ? 1 : 0, json };
+}
+
+const ITEMS = [
+  { name: '全量测试', cmd: 'npm test', cwd: API },
+  { name: 'e2e', cmd: 'node scripts/e2e-smoke.js', cwd: API },
+  { name: '接线检查', cmd: 'node scripts/wiring-check.js', cwd: API },
+  { name: 'H5 构建', cmd: 'npm run build', cwd: path.join(REPO, 'base/src/h5') },
+  { name: '后台构建', cmd: 'npm run build', cwd: path.join(REPO, 'base/src/admin') },
+  { name: '缺键扫描', cmd: 'node scripts/scan-missing-keys.js', cwd: API },
+  { name: 'SFC 未定义引用', cmd: 'node scripts/h5-undef-check.js', cwd: API },
+  { name: '引用检查', cmd: 'node scripts/h5-ref-check.js', cwd: API },
+];
+
+function runItem(item) {
+  // 同步跑够用：每一项输出最后 40 行进缓冲供判定；完整输出由 npm test 等自身写文件，本脚本写汇总
+  try {
+    const out = execSync(item.cmd, { cwd: item.cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: process.env, shell: 'bash' });
+    return { code: 0, out };
+  } catch (e) {
+    return { code: e.status || 1, out: String(e.stdout || '') + String(e.stderr || '') };
+  }
+}
+
+function preflightE2eBlocked() {
+  const reasons = [];
+  // 3000/5173 端口占用检查（不结束任何进程）
+  try {
+    const netstat = execSync('netstat -ano', { encoding: 'utf8', shell: 'cmd.exe' });
+    for (const port of [3000, 5173]) {
+      const busy = netstat.split('\n').some((l) => l.includes(':' + port) && /LISTENING/i.test(l));
+      if (busy) reasons.push(`端口 ${port} 已有监听`);
+    }
+  } catch { /* netstat 失败不阻塞 */ }
+  // fixtures 残留
+  const fx = path.join(API, 'tests/fixtures');
+  try {
+    for (const f of fs.readdirSync(fx)) if (f.startsWith('task-idem-')) reasons.push('fixtures 残留: ' + f);
+  } catch { /* 无目录 */ }
+  return reasons;
+}
+
+function main() {
+  requireDbPath();
+  const lines = [];
+  const emit = (s) => { lines.push(s); console.log(s); };
+  const t0 = Date.now();
+  emit(`[regression-all] 开始 ${new Date().toISOString()}（MX_DB_PATH=${process.env.MX_DB_PATH}）`);
+  // e2e/接线前置检查
+  const blocked = preflightE2eBlocked();
+  const results = [];
+  let npmTestOut = '';
+  for (let i = 0; i < ITEMS.length; i++) {
+    const item = ITEMS[i];
+    emit(`[regression-all] ${i + 1}/8 ${item.name} $ ${item.cmd}`);
+    if ((i === 1 || i === 2) && blocked.length) {
+      // e2e 与接线：环境不干净判不过，不结束任何进程、不删任何目录（执行书 §8 第 5–7 条）
+      emit(`[regression-all] ✘ ${i + 1}/8 ${item.name} exit=blocked ${blocked.join('; ')}`);
+      results.push({ name: item.name, pass: false, passCount: 'blocked: ' + blocked.join('; ') });
+      continue;
+    }
+    const { code, out } = runItem(item);
+    if (i === 0) npmTestOut = out;
+    const j = judge(i + 1, code, out);
+    emit(`[regression-all] ${j.pass ? '✔' : '✘'} ${i + 1}/8 ${item.name} exit=${code} ${j.passCount}`);
+    results.push({ name: item.name, pass: j.pass, passCount: j.passCount });
+  }
+  const sum = summarize(results, { npmTestOut });
+  const failedNames = sum.json.new_failures;
+  emit(`[regression-all] 结果: 通过 ${results.filter((r) => r.pass).length}/8` + (failedNames.length ? `（不过: ${failedNames.join(', ')}）` : ''));
+  emit(`[regression-all] JSON ${JSON.stringify(sum.json)}`);
+  emit(`[regression-all] 耗时 ${Math.round((Date.now() - t0) / 1000)}s`);
+  fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
+  fs.writeFileSync(OUT_FILE, lines.join('\n') + '\n');
+  process.exit(sum.exitCode);
+}
+
+if (require.main === module) main();
+module.exports = { judge, summarize, ITEMS };
