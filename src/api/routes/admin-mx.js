@@ -799,4 +799,143 @@ router.get('/uif/export.csv', adminAuth, uifPermission('export'), (req, res) => 
   return res.send([columns.join(','), ...rows.map((r) => columns.map((c) => csvValue(r[c])).join(','))].join('\n'));
 });
 
+// ============ N46 交易与履约域（G-80/G-82）：只读接口 + 对账 ============
+// 五个接口全部只读（交易记录不提供后台改写）；资源权限 = 表名（requirePermission 按 req.params.table 校验）。
+const ledgerLib = require('../lib/wallet-ledger');
+const resourceAs = (resource, action) => (req, res, next) => {
+  req.params.table = resource;
+  return requirePermission(action)(req, res, () => audit(action)(req, res, next));
+};
+const paginate = (req) => {
+  let page = Number(req.query.page || 1);
+  let limit = Number(req.query.limit || 20);
+  if (!Number.isSafeInteger(page) || page < 1) page = 1;
+  if (!Number.isSafeInteger(limit) || limit < 1) limit = 20;
+  if (limit > 100) limit = 100;
+  return { page, limit, offset: (page - 1) * limit };
+};
+// 日期筛选按墨西哥城日界（G-08）：列名传调用方自己的时间列
+function mxDayFilter(column, query) {
+  const { clauses, args } = ledgerLib.mxDayRange(query.from, query.to);
+  return { sql: clauses.map((c) => c.replace('created_at', column)).join(' AND '), args };
+}
+
+// 开盒记录（fair_open_record 联盒子名与槽位名）
+router.get('/opens/list', adminAuth, resourceAs('fair_open_record', 'list'), (req, res) => {
+  const db = getDB();
+  const { page, limit, offset } = paginate(req);
+  const where = [];
+  const args = [];
+  if (req.query.member_id) { where.push('f.member_id = ?'); args.push(Number(req.query.member_id)); }
+  if (req.query.box_id) { where.push('f.box_id = ?'); args.push(Number(req.query.box_id)); }
+  const day = mxDayFilter('f.created_at', req.query);
+  if (day.sql) { where.push(day.sql); args.push(...day.args); }
+  const whereSql = where.length ? 'WHERE ' + where.join(' AND ') : '';
+  const total = db.prepare(`SELECT COUNT(*) c FROM fair_open_record f ${whereSql}`).get(...args).c;
+  const list = db.prepare(`
+    SELECT f.id, f.created_at, f.member_id, f.box_id, b.name AS box_name, f.goods_id, g.goods_name AS goods_name, f.open_id
+    FROM fair_open_record f
+    LEFT JOIN blind_box b ON b.id = f.box_id
+    LEFT JOIN blind_box_goods g ON g.id = f.goods_id
+    ${whereSql} ORDER BY f.id DESC LIMIT ? OFFSET ?`).all(...args, limit, offset);
+  return res.json({ code: 200, msg: 'success', data: { total, page, limit, list } });
+});
+
+// 回购记录（prize_record.status=1；金额只取流水 meta.lines，不推算）
+router.get('/recycles/list', adminAuth, resourceAs('prize_record', 'list'), (req, res) => {
+  const db = getDB();
+  const { page, limit, offset } = paginate(req);
+  const where = ['p.status = 1'];
+  const args = [];
+  if (req.query.member_id) { where.push('p.member_id = ?'); args.push(Number(req.query.member_id)); }
+  if (req.query.box_id) { where.push('p.box_id = ?'); args.push(Number(req.query.box_id)); }
+  const day = mxDayFilter('p.updated_at', req.query);
+  if (day.sql) { where.push(day.sql); args.push(...day.args); }
+  const whereSql = 'WHERE ' + where.join(' AND ');
+  const total = db.prepare(`SELECT COUNT(*) c FROM prize_record p ${whereSql}`).get(...args).c;
+  const rows = db.prepare(`
+    SELECT p.id, p.updated_at AS recycled_at, p.member_id, p.box_id, p.goods_id, p.goods_name, p.value_basis,
+      g.mx_meta AS slot_mx_meta, l.id AS ledger_id, l.amount_cents, l.meta_json
+    FROM prize_record p
+    LEFT JOIN blind_box_goods g ON g.id = p.goods_id
+    LEFT JOIN mx_wallet_ledger l ON l.pool = 'prize_cash' AND l.source = 'recycle'
+      AND EXISTS (SELECT 1 FROM json_each(l.meta_json, '$.lines') je WHERE je.value->>'prize_id' = CAST(p.id AS TEXT))
+    ${whereSql} ORDER BY p.id DESC LIMIT ? OFFSET ?`).all(...args, limit, offset);
+  const list = rows.map((r) => {
+    let line = null;
+    if (r.ledger_id != null) {
+      try {
+        const meta = JSON.parse(r.meta_json || '{}');
+        line = (meta.lines || []).find((x) => Number(x.prize_id) === Number(r.id)) || null;
+      } catch { line = null; }
+    }
+    let fulfill_type = null;
+    try { fulfill_type = (JSON.parse(r.slot_mx_meta || '{}') || {}).fulfill_type || null; } catch { fulfill_type = null; }
+    return {
+      id: r.id, recycled_at: r.recycled_at, member_id: r.member_id, box_id: r.box_id,
+      goods_id: r.goods_id, goods_name: r.goods_name, value_basis: r.value_basis, fulfill_type,
+      ledger_id: line ? r.ledger_id : null,
+      amount_cents: line ? line.amount_cents : null,
+      rate_bps: line ? line.rate_bps : null,
+    };
+  });
+  return res.json({ code: 200, msg: 'success', data: { total, page, limit, list } });
+});
+
+// 支付流水（mxpay_order；不返回 voucher_json）
+router.get('/payments/list', adminAuth, resourceAs('mxpay_order', 'list'), (req, res) => {
+  const db = getDB();
+  const { page, limit, offset } = paginate(req);
+  const where = [];
+  const args = [];
+  if (req.query.member_id) { where.push('o.member_id = ?'); args.push(Number(req.query.member_id)); }
+  if (req.query.status) { where.push('o.status = ?'); args.push(String(req.query.status)); }
+  if (req.query.channel) { where.push('o.channel = ?'); args.push(String(req.query.channel)); }
+  const day = mxDayFilter('o.created_at', req.query);
+  if (day.sql) { where.push(day.sql); args.push(...day.args); }
+  const whereSql = where.length ? 'WHERE ' + where.join(' AND ') : '';
+  const total = db.prepare(`SELECT COUNT(*) c FROM mxpay_order o ${whereSql}`).get(...args).c;
+  const list = db.prepare(`
+    SELECT o.pay_id, o.member_id, o.channel, o.amount, o.bonus, o.currency, o.status, o.provider_txn_id,
+      o.country_code, o.created_at, o.paid_at
+    FROM mxpay_order o ${whereSql} ORDER BY o.rowid DESC LIMIT ? OFFSET ?`).all(...args, limit, offset);
+  return res.json({ code: 200, msg: 'success', data: { total, page, limit, list } });
+});
+
+// 钱包流水（mx_wallet_ledger；不返回 request_key）
+router.get('/wallet_ledger/list', adminAuth, resourceAs('mx_wallet_ledger', 'list'), (req, res) => {
+  const db = getDB();
+  const { page, limit, offset } = paginate(req);
+  const where = [];
+  const args = [];
+  if (req.query.member_id) { where.push('l.member_id = ?'); args.push(Number(req.query.member_id)); }
+  if (req.query.pool) { where.push('l.pool = ?'); args.push(String(req.query.pool)); }
+  if (req.query.source) { where.push('l.source = ?'); args.push(String(req.query.source)); }
+  const day = mxDayFilter('l.created_at', req.query);
+  if (day.sql) { where.push(day.sql); args.push(...day.args); }
+  const whereSql = where.length ? 'WHERE ' + where.join(' AND ') : '';
+  const total = db.prepare(`SELECT COUNT(*) c FROM mx_wallet_ledger l ${whereSql}`).get(...args).c;
+  const rows = db.prepare(`
+    SELECT l.id, l.member_id, l.pool, l.direction, l.amount_cents, l.source, l.biz_ref,
+      l.balance_after_cents, l.meta_json, l.created_at, m.currency_code
+    FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id
+    ${whereSql} ORDER BY l.id DESC LIMIT ? OFFSET ?`).all(...args, limit, offset);
+  const list = rows.map((r) => {
+    let meta = null;
+    try { meta = r.meta_json ? JSON.parse(r.meta_json) : null; } catch { meta = null; }
+    return {
+      id: r.id, member_id: r.member_id, pool: r.pool, direction: r.direction, amount_cents: r.amount_cents,
+      source: r.source, biz_ref: r.biz_ref, balance_after_cents: r.balance_after_cents,
+      currency_code: r.currency_code || null, meta, created_at: r.created_at,
+    };
+  });
+  return res.json({ code: 200, msg: 'success', data: { total, page, limit, list } });
+});
+
+// 对账：全库校验「每个会员两池余额各等于其流水的有符号之和」（G-77；只读，复用 wallet-ledger 的函数）
+router.get('/wallet_ledger/reconcile', adminAuth, resourceAs('mx_wallet_ledger', 'list'), (req, res) => {
+  const result = ledgerLib.checkIdentity(getDB(), { limit: 100 });
+  return res.json({ code: 200, msg: 'success', data: result });
+});
+
 module.exports = router;

@@ -49,6 +49,11 @@ export const PAGES = [
   { path: '/mx/risk_rules', name: 'Riesgo MX', module: 'MX Management', type: 'custom', component: 'mx/RiskRules' },
   { path: '/mx/wallet_grant', name: 'Abono de saldo', module: 'MX Management', type: 'custom', component: 'mx/MxWalletGrant' },
   { path: '/mx/track_reports', name: 'Reportes de atribución MX', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
+  // N46 交易与履约域（只读）：开盒记录 / 回购记录 / 支付流水 / 钱包流水
+  { path: '/mx/opens', name: 'Aperturas', module: 'MX Management', type: 'custom', component: 'mx/MxOpens' },
+  { path: '/mx/recycles', name: 'Reciclajes', module: 'MX Management', type: 'custom', component: 'mx/MxRecycles' },
+  { path: '/mx/payments', name: 'Pagos', module: 'MX Management', type: 'custom', component: 'mx/MxPayments' },
+  { path: '/mx/wallet_ledger', name: 'Movimientos', module: 'MX Management', type: 'custom', component: 'mx/MxWalletLedger' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Dashboard', module: 'Dashboard', type: 'dashboard', component: 'Dashboard' },
 
@@ -172,109 +177,20 @@ export const PAGES = [
     { label: '状态', prop: 'status', type: 'switch', column: true, form: true },
     { label: '排序', prop: 'sort', type: 'number', column: true, form: true },
   ] },
-  { path: '/box/buy', name: '购买方案', module: 'Blind Box Management', type: 'crud', table: 'blind_box_buy', fields: [
-    { label: '盲盒ID', prop: 'box_id', type: 'number', column: true, form: true, search: true },
-    { label: '方案Name', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Price', prop: 'price', type: 'number', column: true, form: true, search: false },
-    { label: 'Quantity', prop: 'quantity', type: 'number', column: true, form: true, search: false },
-  ]},
-  { path: '/box/odds_group', name: '概率分组', module: 'Blind Box Management', type: 'crud', table: 'odds_group', fields: [
-    { label: 'ID', prop: 'id', type: 'number', column: true, form: false, search: true },
-    { label: '组名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    F.status,
-  ]},
+  // N46（G-81）：对应已关停功能的本域条目已移除——/box/buy（上游购买方案，本站一次一只）、
+  // /box/odds_group（上游概率分组，本站概率走 mx_meta.odds_bps）、/box/prize_give_log（转赠 N04）、
+  // /box/order（旧开盒订单 N02）、/box/match_*（对碰 N23）、/box/lord_record（领主 N23）、
+  // /general/tower_levels（爬塔 N23）、/goods/order（原商城订单 N04）、/recharge（上游充值 N04）、
+  // /integral_points_goods*（积分商城 N22/N02）。新交易页见 MX Management 的 Aperturas/Reciclajes/Pagos/Movimientos。
   { path: '/box/prize_record', name: 'Medium奖记录', module: 'Blind Box Management', type: 'crud', table: 'prize_record', fields: [
     { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: '盲盒ID', prop: 'box_id', type: 'number', column: true, form: false, search: true },
     { label: 'Premios', prop: 'goods_name', type: 'text', column: true, form: false, search: false },
     { label: 'Level', prop: 'goods_level', type: 'text', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  ]},
-  { path: '/box/prize_give_log', name: '转增记录', module: 'Blind Box Management', type: 'crud', table: 'prize_give_log', fields: [
-    { label: '赠出人', prop: 'from_uid', type: 'number', column: true, form: false, search: true },
-    { label: '接收人', prop: 'to_uid', type: 'number', column: true, form: false, search: true },
-    { label: 'PremiosID', prop: 'prize_id', type: 'number', column: true, form: false, search: false },
+    { label: 'Estado del premio', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: 'En espera', value: 0 }, { label: 'Reciclado', value: 1 }, { label: 'En envío', value: 2 }, { label: 'Recibido', value: 3 }] },
     { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
   { path: '/complaint', name: 'Complaints & After-sales', module: '订单', type: 'custom', component: 'order/ComplaintManage' },
-  { path: '/box/order', name: '盲盒Lista de pedidos', module: 'Blind Box Management', type: 'crud', table: 'blind_box_order', fields: [
-    { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Amount', prop: 'total_price', type: 'number', column: true, form: false, search: false },
-    { label: 'Status', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: '待支付', value: 0 }, { label: '已支付', value: 1 }, { label: '已完成', value: 2 }, { label: '已Cancel', value: 3 }] },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  ]},
-  { path: '/box/match_probability', name: '对碰Probabilidades', module: 'Blind Box Management', type: 'crud', table: 'blind_box_match_probability', fields: [
-    { label: '配置名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: '概率', prop: 'rate', type: 'number', column: true, form: true, search: false },
-    F.status,
-  ]},
-  { path: '/box/match_win_record', name: '对碰Medium奖记录', module: 'Blind Box Management', type: 'crud', table: 'blind_box_match_win_record', fields: [
-    { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
-    { label: '对碰ID', prop: 'match_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Premios', prop: 'prize_name', type: 'text', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  ]},
-  { path: '/box/match_guarantee_goods', name: '对碰次Lista de productos', module: 'Blind Box Management', type: 'crud', table: 'blind_box_match_guarantee_goods', fields: [
-    { label: '商品名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: '概率', prop: 'rate', type: 'number', column: true, form: true, search: false },
-    F.status,
-  ]},
-  { path: '/box/lord_record', name: '领主记录', module: 'Blind Box Management', type: 'crud', table: 'blind_box_lord_record', fields: [
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: '盲盒ID', prop: 'box_id', type: 'number', column: true, form: false, search: true },
-    { label: 'PremiosID', prop: 'prize_id', type: 'number', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  ]},
-
-  // ==================== 爬塔 ====================
-  { path: '/general/tower_levels', name: '爬塔配置', module: '爬塔', type: 'crud', table: 'tower_levels', fields: [
-    { label: '层数', prop: 'level', type: 'number', column: true, form: true, search: false },
-    { label: 'Name', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: '通关概率', prop: 'pass_rate', type: 'number', column: true, form: true, search: false },
-    { label: '奖励', prop: 'reward', type: 'text', column: true, form: true, search: false },
-    F.status, F.sort,
-  ]},
-
-  // ==================== 订单 ====================
-  { path: '/goods/order', name: '发货Lista de pedidos', module: '订单', type: 'crud', table: 'goods_order', fields: [
-    { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: '物流Status', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: '待发货', value: 0 }, { label: '已发货', value: 1 }, { label: '已签收', value: 2 }] },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  ]},
-  { path: '/recharge', name: '支付Lista de pedidos', module: '订单', type: 'crud', table: 'recharge_order', fields: [
-    { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Amount', prop: 'amount', type: 'number', column: true, form: false, search: false },
-    { label: '支付Status', prop: 'pay_status', type: 'select', column: true, form: false, search: true, options: [{ label: '待支付', value: 0 }, { label: '已支付', value: 1 }, { label: '已Cancel', value: 2 }] },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  ]},
-
-  // ==================== 商品 ====================
-  { path: '/goods/menu', name: '分类列表', module: '商品', type: 'crud', table: 'goods_menu', fields: [
-    { label: '分类名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: '父ID', prop: 'parent_id', type: 'number', column: true, form: true, search: false },
-    F.status, F.sort,
-  ]},
-  { path: '/goods/index', name: 'Lista de productos', module: '商品', type: 'crud', table: 'goods', fields: [
-    { label:'封面',prop:'cover',type:'image',column:true,form:true,search:false },
-    { label: '商品名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Category', prop: 'category_id', type: 'number', column: true, form: true, search: true },
-    { label: 'Price', prop: 'price', type: 'number', column: true, form: true, search: false },
-    { label: 'Stock', prop: 'stock', type: 'number', column: true, form: true, search: false },
-    F.status, F.sort,
-  ]},
-  { path: '/integral_points_goods', name: 'Tienda de puntos管理', module: '商品', type: 'crud', table: 'integral_points_goods', fields: [
-    { label: '商品名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Points', prop: 'points', type: 'number', column: true, form: true, search: false },
-    { label: 'Stock', prop: 'stock', type: 'number', column: true, form: true, search: false },
-    F.status,
-  ]},
-  { path: '/integral_points_goods_category', name: 'Puntos点Categorías', module: '商品', type: 'crud', table: 'integral_points_goods_category', fields: [
-    { label: '分类名', prop: 'name', type: 'text', column: true, form: true, search: true },
-    F.status, F.sort,
-  ]},
 
   // ==================== 客户管理 ====================
   { path: '/member/index', name: 'Customer List', module: '客户管理', type: 'custom', component: 'member/MemberList' },

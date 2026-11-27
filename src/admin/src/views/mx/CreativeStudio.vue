@@ -38,8 +38,9 @@ export default {
     async generate() {
       this.loading = true
       try {
-        const resp = await api.post('/admin/creative/generate', { campaign_key: this.campaign, template: this.template }, { responseType: 'blob' })
-        const url = URL.createObjectURL(resp)
+        const resp = await api.post('/creative/generate', { campaign_key: this.campaign, template: this.template }, { responseType: 'blob' })
+        const blob = resp && resp.data instanceof Blob ? resp.data : new Blob([resp])
+        const url = URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = url
         a.download = `creative_${this.template}.zip`

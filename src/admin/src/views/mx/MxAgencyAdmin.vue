@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import api from '../../utils/api'
+import api, { downloadFile } from '../../utils/api'
 
 export default {
   name: 'MxAgencyAdmin',
@@ -51,13 +51,14 @@ export default {
       } catch (e) { /* interceptor */ }
       this.loading = false
     },
-    exportCsv() { window.open('/admin/agency/settlement.csv', '_blank') },
+    async exportCsv() { try { await downloadFile('/agency/settlement.csv', 'agency_settlement.csv') } catch (e) { /* interceptor */ } },
     async material() {
       if (!this.refCode) { this.$message.warning('输入 KOL 码'); return }
       this.generating = true
       try {
         const r = await api.post('/agency/material', { ref_code: this.refCode }, { responseType: 'blob' })
-        const url = URL.createObjectURL(r)
+        const blob = r && r.data instanceof Blob ? r.data : new Blob([r])
+        const url = URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = url
         a.download = 'material_' + this.refCode + '.zip'

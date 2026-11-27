@@ -61,7 +61,7 @@
 </template>
 
 <script>
-import api from '../../utils/api'
+import api, { downloadFile } from '../../utils/api'
 
 export default {
   name: 'TrackReports',
@@ -74,7 +74,7 @@ export default {
         this.r = r.data
       } catch (e) { /* interceptor */ }
     },
-    exportCsv() { window.open('/admin/track/reports.csv?from=' + (this.from || '') + '&to=' + (this.to || ''), '_blank') },
+    async exportCsv() { try { await downloadFile('/track/reports.csv', 'track_report.csv', { params: { from: this.from || '', to: this.to || '' } }) } catch (e) { /* interceptor */ } },
   },
 }
 </script>

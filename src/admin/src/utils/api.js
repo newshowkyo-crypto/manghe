@@ -16,16 +16,33 @@ api.interceptors.request.use(config => {
 
 api.interceptors.response.use(
   response => {
-    if (response.config?.responseType === 'blob') return response
+    if (response.config?.responseType === 'blob') {
+      // N46：二进制响应原样放行（Blob 直接可用）；若服务端实际回了 JSON 错误体，拒绝并提示，不存成文件
+      const headers = response.headers || {}
+      let ct = ''
+      try { ct = String(typeof headers.get === 'function' ? (headers.get('content-type') || '') : (headers['content-type'] || '')) } catch { ct = '' }
+      const looksJson = /application\/json/i.test(ct)
+        || (response.data && typeof response.data.text === 'function' && !(response.data instanceof Blob) && !response.data.type)
+      if (looksJson) {
+        return Promise.resolve(response.data && response.data.text ? response.data.text() : Promise.resolve('')).then((text) => {
+          let body = null
+          try { body = JSON.parse(text) } catch { body = null }
+          const message = (body && body.msg) || 'La solicitud falló'
+          ElMessage.error(message)
+          return Promise.reject(Object.assign(new Error(message), { businessCode: body && body.code }))
+        })
+      }
+      return response
+    }
     const body=response.data
     if ([0,1,200].includes(body?.code)) return body
-    const message=body?.msg || 'Request failed'
+    const message=body?.msg || 'La solicitud falló'
     ElMessage.error(message)
     if(body?.code===401){localStorage.removeItem('admin_token');window.location.href='/login'}
     return Promise.reject(Object.assign(new Error(message),{businessCode:body?.code}))
   },
   error => {
-    const msg = error.response?.data?.msg || 'Network error'
+    const msg = error.response?.data?.msg || 'Error de red'
     ElMessage.error(msg)
     if (error.response?.status === 401) {
       localStorage.removeItem('admin_token')
@@ -34,5 +51,20 @@ api.interceptors.response.use(
     return Promise.reject(error)
   }
 )
+
+// N46：带令牌下载二进制（CSV/ZIP），触发浏览器下载后释放对象 URL；JSON 错误体由拦截器拒绝并提示，不落文件
+export async function downloadFile(url, filename, options = {}) {
+  const resp = await api.get(url, { responseType: 'blob', params: options.params })
+  const blob = resp.data instanceof Blob ? resp.data : new Blob([resp.data])
+  const objUrl = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = objUrl
+  a.download = filename
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  URL.revokeObjectURL(objUrl)
+  return blob
+}
 
 export default api

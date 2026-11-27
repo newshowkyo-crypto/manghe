@@ -38,7 +38,7 @@
 </template>
 
 <script>
-import api from '../../utils/api'
+import api, { downloadFile } from '../../utils/api'
 
 export default {
   name: 'MxCampaignAdmin',
@@ -63,7 +63,7 @@ export default {
         this.$message.success('已保存')
       } catch (e) { this.$message.error('JSON 解析失败') }
     },
-    exportCsv() { window.open('/admin/campaign/report.csv', '_blank') },
+    async exportCsv() { try { await downloadFile('/campaign/report.csv', 'campaign_report.csv') } catch (e) { /* interceptor */ } },
   },
 }
 </script>

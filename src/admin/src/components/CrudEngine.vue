@@ -53,9 +53,9 @@
           <el-button v-if="canDelete" type="danger" :disabled="!selected.length" @click="handleBatchDelete">
             <el-icon><Delete /></el-icon>Batch Delete
           </el-button>
-          <el-button :disabled="!selected.length" @click="handleBatchStatus(1)">Batch Enable</el-button>
-          <el-button :disabled="!selected.length" @click="handleBatchStatus(0)">Batch Disable</el-button>
-          <el-button @click="handleImport">
+          <el-button v-if="canBatchStatus" :disabled="!selected.length" @click="handleBatchStatus(1)">Batch Enable</el-button>
+          <el-button v-if="canBatchStatus" :disabled="!selected.length" @click="handleBatchStatus(0)">Batch Disable</el-button>
+          <el-button v-if="canImport" @click="handleImport">
             <el-icon><Upload /></el-icon>Import
           </el-button>
           <el-button @click="handleExport">
@@ -217,13 +217,17 @@ const { page } = props
 const table = page.table
 const fields = page.fields || []
 
-// API 路径：admin-crud 挂载在 /admin，路由为 /:table/<action>
-const apiPath = (action) => `/admin/${table}/${action}`
+// API 路径：请求层 baseURL 已是 /admin（utils/api.js），路由为 /:table/<action——不再重复前缀（N45 实测 /admin/admin/… 404）
+const apiPath = (action) => `/${table}/${action}`
 
-// Permissions（默认全开，后续可接RolePermissions）
-const canAdd = computed(() => true)
-const canEdit = computed(() => true)
-const canDelete = computed(() => true)
+// N46：按钮可用性按 GET /:table/capabilities 决定；取不到时一律不可用
+const caps = ref(null)
+const can = (op) => !!(caps.value && Array.isArray(caps.value.operations) && caps.value.operations.includes(op))
+const canAdd = computed(() => can('create'))
+const canEdit = computed(() => can('update'))
+const canDelete = computed(() => can('delete'))
+const canImport = computed(() => can('import'))
+const canBatchStatus = computed(() => can('batchStatus'))
 
 // 字段Group
 const searchFields = computed(() => fields.filter(f => f.search))
@@ -304,6 +308,11 @@ const loadList = async () => {
   if (!table) return
   loading.value = true
   try {
+    // N46：能力集决定按钮（失败时 null → 全部不可用）
+    try {
+      const capRes = await api.get(apiPath('capabilities'))
+      caps.value = (capRes && capRes.data) || null
+    } catch (e) { caps.value = null }
     const params = {
       page: pageNum.value,
       limit: pageSize.value,
@@ -451,20 +460,30 @@ const handleSubmit = async () => {
   }
 }
 
-// Export
+// Export（N46：逐页取完全部行再生成 CSV——后端单页上限 100，limit:1000 恒 400）
 const handleExport = async () => {
   try {
-    const params = { ...filters.value, limit: 1000 }
-    const res = await api.get(apiPath('list'), { params })
-    const data = res.data?.list || res.data || []
-    if (!data.length) {
+    const keys = columnFields.value.map(f => f.prop)
+    const headers = columnFields.value.map(f => f.label)
+    const all = []
+    let page = 1
+    let count = 0
+    // 第一页拿 count；之后按页取直到取满 count
+    for (;;) {
+      const params = { ...filters.value, page, limit: 100 }
+      const res = await api.get(apiPath('list'), { params })
+      const data = res.data?.list || res.data || []
+      count = res.count != null ? res.count : count
+      all.push(...data)
+      if (data.length < 100 || (count && all.length >= count) || page > 100000) break
+      page++
+    }
+    if (!all.length) {
       ElMessage.warning('No data to export')
       return
     }
     // 生成 CSV
-    const headers = columnFields.value.map(f => f.label)
-    const keys = columnFields.value.map(f => f.prop)
-    const rows = data.map(row => keys.map(k => formatCell(row[k], columnFields.value.find(f => f.prop === k))))
+    const rows = all.map(row => keys.map(k => formatCell(row[k], columnFields.value.find(f => f.prop === k))))
     const csv = [headers.join(','), ...rows.map(r => r.map(c => `"${c}"`).join(','))].join('\n')
     const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)
@@ -479,24 +498,24 @@ const handleExport = async () => {
   }
 }
 
-// ImageUpload
+// ImageUpload（N46：路径与 ImageUpload.vue 一致为 /upload/image；失败保留原值并提示，不再写 blob: 地址）
 const handleImageChange = async (file, prop) => {
+  const previous = formData.value[prop]
   try {
-    // H01 修：局部 FormData 曾遮蔽外层表单对象 formData——上传成功却写不回表单
     const fd = new FormData()
     fd.append('file', file.raw)
-    const res = await api.post('/admin/upload/image', fd, {
+    const res = await api.post('/upload/image', fd, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
     if (res.code === 200 && res.data?.url) {
       formData.value[prop] = res.data.url
     } else {
-      // 降级：使用本地预览
-      formData.value[prop] = URL.createObjectURL(file.raw)
+      // 失败：保留原值（可能是空串或既有 /uploads/... 地址），绝不把本地 blob: 预览写进表单
+      formData.value[prop] = previous
       ElMessage.warning('Upload failed, using local preview')
     }
   } catch (e) {
-    formData.value[prop] = URL.createObjectURL(file.raw)
+    formData.value[prop] = previous
     ElMessage.warning('Upload failed, using local preview')
   }
 }
