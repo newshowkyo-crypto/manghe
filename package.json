@@ -5,7 +5,14 @@
     "dev:admin": "node scripts/start-service.cjs admin --profile dev",
     "audit:api": "node scripts/start-service.cjs api --profile audit",
     "audit:h5": "node scripts/start-service.cjs h5 --profile audit --preview",
-    "audit:admin": "node scripts/start-service.cjs admin --profile audit --preview"
+    "audit:admin": "node scripts/start-service.cjs admin --profile audit --preview",
+    "ci:install": "npm ci --prefix src/api && npm ci --prefix src/h5 && npm ci --prefix src/admin",
+    "test:api": "npm test --prefix src/api",
+    "build:h5": "npm run build --prefix src/h5",
+    "build:admin": "npm run build --prefix src/admin"
+  },
+  "engines": {
+    "node": ">=22 <25"
   },
   "devDependencies": {
     "axios": "^1.21.0"
