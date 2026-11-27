@@ -35,15 +35,14 @@ test('E05：限额按 minor unit 校验（COP 带 0.5 小数拒、超限拒）',
   assert.rejects(async () => await gateway.createDeposit('AR', 'card', 1000, 'X'), /ERR_REGION_NOT_OPEN/, 'AR 排除');
 });
 
-test('E05：dLocal 验签三态（正确/错误/缺头）', () => {
-  process.env.DLOGIN_TEST = '1';
-  const login = 'dl-login', transKey = 'dl-key', secret = 'dev-dlocal-secret';
+test('E05：dLocal 验签三态（正确/错误/缺头）——L20 通知形状（MOCK 夹具=dev||date）', () => {
+  // MOCK 态（无凭证缺省）：夹具形状 x-hash = HMAC('dev-dlocal-secret', '||'+date)
   const date = String(Date.now());
-  const hash = crypto.createHmac('sha256', secret).update(`${login}|${transKey}|${date}`).digest('hex');
-  assert.strictEqual(dlocal.verifySignature({ 'x-login': login, 'x-trans-key': transKey, 'x-date': date, 'x-hash': hash }), true);
-  const bad = crypto.createHmac('sha256', secret).update(`${login}|${transKey}|${date}x`).digest('hex');
-  assert.strictEqual(dlocal.verifySignature({ 'x-login': login, 'x-trans-key': transKey, 'x-date': date, 'x-hash': bad }), false);
-  assert.strictEqual(dlocal.verifySignature({ 'x-login': login, 'x-date': date }), false, '缺 hash 拒');
+  const hash = crypto.createHmac('sha256', 'dev-dlocal-secret').update('||' + date).digest('hex');
+  assert.strictEqual(dlocal.verifySignature({ 'x-date': date, 'x-hash': hash }, Buffer.from('{}')), true, 'MOCK 夹具形状通过');
+  const bad = crypto.createHmac('sha256', 'dev-dlocal-secret').update('||' + date + 'x').digest('hex');
+  assert.strictEqual(dlocal.verifySignature({ 'x-date': date, 'x-hash': bad }, Buffer.from('{}')), false, '签名错拒');
+  assert.strictEqual(dlocal.verifySignature({ 'x-date': date }, Buffer.from('{}')), false, '缺 hash 拒');
 });
 
 test('E05：parseCallback 四国同构五字段', () => {
