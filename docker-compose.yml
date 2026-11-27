@@ -1,21 +1,45 @@
-version: '3.8'
+# LOOP-L L09：单机 compose 形态——api（Node+双端产物）+ web（nginx 反代，按 deploy/nginx-mx.conf 拓扑分发）。
+# G-90/L01：库路径只有 MX_DB_PATH（指向挂卷）；无任何默认库路径。
+# 部署形态（RUNBOOK §3）：对外只有 nginx 一个入口——H5 静态、admin-dist 静态、动态前缀转 api；
+# 不再把 api 的 3000 端口直接暴露到宿主机（仅 compose 内网可达）。
+# JWT_SECRET 等凭证经 .env 注入（compose 自动读取同目录 .env）；.env 不入库（.env.example 是模板）。
 services:
   api:
     build: .
-    ports:
-      - "3000:3000"
     environment:
       - NODE_ENV=production
-      - DB_PATH=/app/data/v6max.db
-      - JWT_SECRET=${JWT_SECRET}
+      - MX_DB_PATH=/app/data/blindbox-mx.db
+      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET 必须在 .env 提供}
+      - CORS_ORIGIN=${CORS_ORIGIN:?CORS_ORIGIN 必须在 .env 提供}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:?PUBLIC_BASE_URL 必须在 .env 提供}
+      - PORT=3000
+      - HOST=0.0.0.0
     volumes:
-      - ./data:/app/data
+      - ./data:/app/data        # 库文件（MX_DB_PATH 指向卷内）与 WAL sidecar
+      - ./uploads:/app/uploads  # 媒体上传
+    expose:
+      - "3000"                  # 仅 compose 内网；对外经 web
     restart: unless-stopped
-  h5:
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  web:
     image: nginx:alpine
     ports:
       - "80:80"
+      - "443:443"
     volumes:
-      - ./src/h5/dist:/usr/share/nginx/html
+      # 反代配置（L07 拓扑：/health 精确、动态前缀转 api、/admin/ 与 / 静态）
+      - ./deploy/nginx-mx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/proxy-mx.conf:/etc/nginx/proxy-mx.conf:ro
+      # 双端静态产物（api 镜像 builder 阶段产出；这里直接挂宿主机构建产物，避免再建构建镜像）
+      - ./src/h5/dist:/var/www/mx/h5-dist:ro
+      - ./src/admin/dist:/var/www/mx/admin-dist:ro
     depends_on:
-      - api
+      api:
+        condition: service_healthy   # api 健康后 web 才起（健康依赖）
+    restart: unless-stopped
