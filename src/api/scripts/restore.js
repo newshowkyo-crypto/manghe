@@ -70,23 +70,9 @@ async function run() {
     
     console.log(`Backup verified: ${backupTables} tables`);
     
-    // 创建当前数据库的备份（如果存在且有效）
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const currentBackup = path.join(BACKUP_DIR, `pre-restore-${timestamp}.db`);
-    if (fs.existsSync(DB_PATH)) {
-      try {
-        const currentDb = new Database(DB_PATH, { readonly: true });
-        // 验证数据库完整性
-        currentDb.prepare("SELECT COUNT(*) c FROM sqlite_master WHERE type='table'").get();
-        const currentBackupPath = currentBackup.split(path.sep).join('/').replace(/'/g, "''");
-        currentDb.exec(`VACUUM INTO '${currentBackupPath}'`);
-        currentDb.close();
-        console.log(`Current database backed up to ${currentBackup}`);
-      } catch (e) {
-        console.log(`Current database is corrupted or unreadable: ${e.message}`);
-        console.log(`Skipping pre-restore backup of corrupted database`);
-      }
-    }
+    // N56 演练修复：不再打开现有目标库做 pre-restore 探测——better-sqlite3 打开损坏库失败时
+    // 会在 Windows 上泄漏句柄（OS 锁），之后的 rename 永远 EBUSY。
+    // 现有目标整体 rename 为 .rollback-（见下方受控切换），损坏现状本身随之留档。
     
     // 恢复数据库：先恢复到暂存文件，验证后再原子替换
     // 不在目标文件上直接清空/删除，保护在线库和失败回滚
@@ -127,10 +113,8 @@ async function run() {
     // 受控切换：备份当前目标（如果存在），然后原子替换
     if (fs.existsSync(DB_PATH)) {
       const rollbackPath = `${DB_PATH}.rollback-${Date.now()}`;
-      fs.renameSync(DB_PATH, rollbackPath);
-      console.log(`Current database moved to rollback: ${rollbackPath}`);
-      
-      // 同时移动 WAL/SHM（如果存在）
+      // N56 演练修复：WAL 模式库的 -wal/-shm 必须先于主文件移走——Windows 上 WAL 侧车还挂着
+      // 内部状态时会令主文件 rename EBUSY。
       const targetWal = `${DB_PATH}-wal`;
       const targetShm = `${DB_PATH}-shm`;
       if (fs.existsSync(targetWal)) {
@@ -139,6 +123,13 @@ async function run() {
       if (fs.existsSync(targetShm)) {
         try { fs.renameSync(targetShm, `${rollbackPath}-shm`); } catch (e) {}
       }
+      // Windows 上早前打开过该文件的连接关闭后句柄释放有延迟——短重试兜底
+      let renamed = false, lastErr = null;
+      for (let attempt = 0; attempt < 5 && !renamed; attempt++) {
+        try { fs.renameSync(DB_PATH, rollbackPath); renamed = true; }
+        catch (e) { lastErr = e; if (e.code === 'EBUSY' && attempt < 4) { const until = Date.now() + 250 * (attempt + 1); while (Date.now() < until) {} continue; } throw e; }
+      }
+      console.log(`Current database moved to rollback: ${rollbackPath}`);
     }
     
     // 原子替换：暂存文件 → 目标文件

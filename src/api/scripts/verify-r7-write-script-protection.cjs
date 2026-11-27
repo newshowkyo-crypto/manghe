@@ -186,7 +186,7 @@ try {
 
 // 4. 验证备份脚本配置
 console.log('\n--- 备份脚本配置验证 ---');
-const backupScripts = ['backup.js', 'backup-db.js', 'restore.js', 'rollback.js'];
+const backupScripts = ['backup.js', 'backup-db.js', 'restore.js']; // N56：删表式回滚脚本已退役，恢复只用 restore.js
 for (const script of backupScripts) {
   const scriptPath = path.resolve(__dirname, script);
   if (fs.existsSync(scriptPath)) {

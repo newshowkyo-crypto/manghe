@@ -79,7 +79,6 @@ const deployScripts = [
   'src/api/scripts/backup.js',
   'src/api/scripts/restore.js',
   'src/api/scripts/backup-db.js',
-  'src/api/scripts/rollback.js',
   'src/api/scripts/health-check.js',
 ];
 
