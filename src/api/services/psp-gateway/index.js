@@ -122,12 +122,12 @@ function parseCallback(country, raw) {
   return provider.parseCallback(raw);
 }
 
-/** 回调验签（转发到对应 Provider 的 verifySignature） */
-function verifySignature(country, headers) {
+/** 回调验签（转发到对应 Provider 的 verifySignature）——L20：rawBody 透传（dLocal 官方 Signature 头绑定原文） */
+function verifySignature(country, headers, rawBody) {
   const cc = String(country || '').toUpperCase();
   const provider = providerFor(cc);
   if (!provider || !provider.verifySignature) return false;
-  return provider.verifySignature(headers);
+  return provider.verifySignature(headers, rawBody);
 }
 
 // ==== 按 Provider 名直取（回调端点用，不经国别编排）====

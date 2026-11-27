@@ -75,22 +75,27 @@ test('生产+缺省 mock → MX createDeposit 抛 ERR_MOCK_IN_PROD（D-J1 不造
   await assert.rejects(() => gateway.createDeposit('MX', 'spei', 50000, 'PP1'), /ERR_MOCK_IN_PROD/);
 });
 
-test('MX_PROVIDER=dlocal：回调验签/解析对 MX 单成立（gateway 层转发 dLocal）', () => {
+test('MX_PROVIDER=dlocal：回调验签/解析对 MX 单成立（gateway 层转发 dLocal，官方 Signature 头绑定原文——L20）', () => {
   process.env.MX_PROVIDER = 'dlocal';
   process.env.DLOCAL_MOCK = 'off';
   process.env.DLOCAL_LOGIN = 'mx-login';
   process.env.DLOCAL_TRANS_KEY = 'mx-trans-key';
   process.env.DLOCAL_SECRET = 's'.repeat(32);
-  const date = new Date().toUTCString();
-  const hash = crypto.createHmac('sha256', 's'.repeat(32)).update(`mx-login|mx-trans-key|${date}`).digest('hex');
-  const headers = { 'x-login': 'mx-login', 'x-trans-key': 'mx-trans-key', 'x-date': date, 'x-hash': hash };
-  assert.strictEqual(gateway.verifySignature('MX', headers), true);
-  const parsed = gateway.parseCallback('MX', JSON.stringify({ order_id: 'PDL1', payment_id: 'PAY-MX1', status: 'PAID', currency: 'MXN', amount: 500 }));
+  const date = '2026-11-28T15:00:00.000Z';
+  const raw = JSON.stringify({ order_id: 'PDL1', payment_id: 'PAY-MX1', status: 'PAID', currency: 'MXN', amount: 500 });
+  // 官方 V2 通知形状：Signature = HMAC(secret, x-login + x-date + rawBody)（无前缀、恒时比对）
+  const signature = crypto.createHmac('sha256', 's'.repeat(32)).update('mx-login' + date + raw).digest('hex');
+  const headers = { 'x-login': 'mx-login', 'x-date': date, 'signature': signature };
+  assert.strictEqual(gateway.verifySignature('MX', headers, Buffer.from(raw)), true);
+  const parsed = gateway.parseCallback('MX', raw);
   assert.strictEqual(parsed.pay_id, 'PDL1');
   assert.strictEqual(parsed.provider_txn_id, 'PAY-MX1');
   assert.strictEqual(parsed.status, 'PAID');
   assert.strictEqual(parsed.currency, 'MXN');
-  // 错签名拒绝
-  const bad = { ...headers, 'x-hash': '0'.repeat(64) };
-  assert.strictEqual(gateway.verifySignature('MX', bad), false);
+  // 错签名拒绝（Signature 错值）
+  const bad = { ...headers, signature: '0'.repeat(64) };
+  assert.strictEqual(gateway.verifySignature('MX', bad, Buffer.from(raw)), false);
+  // 旧 x-hash 形状（旧实现成功分支）→ 真实态拒绝（L20 收口决策：旧格式仅作为明确拒绝）
+  const legacy = { 'x-login': 'mx-login', 'x-trans-key': 'mx-trans-key', 'x-date': date, 'x-hash': signature };
+  assert.strictEqual(gateway.verifySignature('MX', legacy, Buffer.from(raw)), false);
 });

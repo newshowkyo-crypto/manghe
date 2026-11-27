@@ -54,22 +54,15 @@ async function createDeposit(payId, channel, amountMinor, country, callbackUrl) 
   };
 }
 
-/** 回调验签：dLocal 规范头 x-login / x-trans-key / x-date / x-hash
- *  hash = HMAC-SHA256(secret, `${login}|${transKey}|${date}`) hex，timingSafeEqual 比对
- *  MOCK 态：DLOCAL_MOCK=on 时接受 dev-dlocal-secret 测试签名（E18 sandbox 验收） */
-function verifySignature(headers) {
+/** 回调验签（L20）：官方 V2 通知形状——Signature 头（无前缀）、原文=X-Login+X-Date+rawBody（恒时比对）。
+ *  旧 x-hash 形状（规范串 login|transKey|date、不含 body）只在 MOCK 态保留（端到端夹具），真实态是明确拒绝+诊断。
+ *  签名细节在 dlocal/notifications.js（L20 专项）；此处委托并保持 verifySignature(headers, rawBody) 签名兼容。 */
+function verifySignature(headers, rawBody) {
   const cfg = config();
-  const login = headers['x-login'] || '';
-  const transKey = headers['x-trans-key'] || '';
-  const date = headers['x-date'] || '';
-  const hash = headers['x-hash'] || '';
-  if (!hash || !date) return false;
-  if (cfg.realReady && (login !== cfg.login || transKey !== cfg.transKey)) return false;
-  const expected = crypto.createHmac('sha256', cfg.secret).update(`${login}|${transKey}|${date}`).digest('hex');
-  const a = Buffer.from(expected, 'utf-8');
-  const b = Buffer.from(String(hash), 'utf-8');
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
+  const notifications = require('./notifications');
+  const r = notifications.verifyNotification(headers || {}, rawBody || Buffer.from(''), cfg);
+  if (!r.ok) console.error('[dlocal/notify] rejected: ' + r.reason);
+  return r.ok;
 }
 
 /** 回调解析（同构五字段）：
