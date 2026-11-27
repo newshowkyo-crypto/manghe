@@ -144,4 +144,4 @@ function verifySignatureOf(name, headers, rawBody) {
   return provider.verifySignature(headers, rawBody);
 }
 
-module.exports = { CHANNELS_BY_COUNTRY, PROVIDERS_BY_COUNTRY, PSP_MODULES, PSP_DEFAULTS, resolvePsp, createDeposit, parseCallback, verifySignature, parseCallbackOf, verifySignatureOf, channelDef, checkLimit, channelsForCountry, mxProviderName };
+module.exports = { CHANNELS_BY_COUNTRY, PROVIDERS_BY_COUNTRY, PSP_MODULES, PSP_DEFAULTS, resolvePsp, providerFor, createDeposit, parseCallback, verifySignature, parseCallbackOf, verifySignatureOf, channelDef, checkLimit, channelsForCountry, mxProviderName };
