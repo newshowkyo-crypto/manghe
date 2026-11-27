@@ -293,6 +293,10 @@ if (process.env.V6_ISOLATED_TEST === '1' && !isProd) {
   app.get('/__test/shutdown', () => shutdown('TEST-PROBE'));
 }
 
+// L11 readiness 探针（/ready）：迁移台账、库可写、库初始化、provider 模拟态逐项检查（生产下模拟态→503）。
+// liveness 走上方 /health（无外部依赖）。两者都必须在 404 兜底之前。
+app.use(require('./routes/health'));
+
 // 404
 app.use((req, res) => {
   res.status(404).json({ code: 404, msg: 'Not Found' });
