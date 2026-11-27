@@ -77,24 +77,24 @@ function providerStatus(env) {
   return { items, blocking };
 }
 
-/** readiness 检查核心（可测）：返回 { ready, reasons, providers }——reasons 是脱敏诊断码 */
+/** readiness 检查核心（可测）：返回 { ready, reasons, providers }——reasons 是脱敏诊断码（西语摘要，G-61） */
 function readinessCore(env, db) {
   const reasons = [];
   if (!db) {
-    reasons.push('DB_UNAVAILABLE: 数据库不可用（未配置库路径或无法打开）');
+    reasons.push('DB_UNAVAILABLE: base de datos no disponible (ruta de BD no configurada o no se pudo abrir)');
   } else {
-    if (!dbWritable(db)) reasons.push('DB_READONLY: 数据库只读或写探测失败');
+    if (!dbWritable(db)) reasons.push('DB_READONLY: la base de datos es de solo lectura o la prueba de escritura fallo');
     const mig = migrationsLagging(db);
-    if (mig.lagging) reasons.push(`MIGRATIONS_LAGGING: 迁移台账落后（recorded=${mig.recorded} expected=${mig.expected}）`);
+    if (mig.lagging) reasons.push(`MIGRATIONS_LAGGING: bitacora de migraciones desactualizada (recorded=${mig.recorded} expected=${mig.expected})`);
     try {
       const t = db.prepare("SELECT count(*) c FROM sqlite_master WHERE type='table' AND name IN ('admin','member')").get().c;
-      if (t < 2) reasons.push('DB_NOT_INITIALIZED: 库未初始化（缺 admin/member 表）');
-    } catch { reasons.push('DB_CHECK_FAILED: 库结构检查失败'); }
+      if (t < 2) reasons.push('DB_NOT_INITIALIZED: base de datos sin inicializar (faltan tablas admin/member)');
+    } catch { reasons.push('DB_CHECK_FAILED: fallo en la verificacion de esquema'); }
   }
   const prov = providerStatus(env);
   if (prov.blocking) {
     const mockNames = prov.items.filter((i) => i.mock !== false).map((i) => i.name).join(',');
-    reasons.push('PROVIDERS_MOCK_IN_PROD: 生产环境存在模拟通道（' + mockNames + '）');
+    reasons.push('PROVIDERS_MOCK_IN_PROD: canales simulados activos en produccion (' + mockNames + ')');
   }
   return { ready: reasons.length === 0, reasons, providers: prov.items.map((i) => ({ name: i.name, mode: i.mock === false ? 'real' : (i.mock === true ? 'mock' : 'unknown') })) };
 }
