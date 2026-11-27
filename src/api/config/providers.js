@@ -11,4 +11,11 @@ function resolveProviderChoice(cc) {
   return gateway.resolvePsp(cc);
 }
 
-module.exports = { resolveProviderChoice };
+// （导出见文件末尾）
+/** L36：TPL_MODE 判定（与 services/3pl/index.js mode() 同源同值）——readiness/诊断取路由入口 */
+function resolveTplChoice() {
+  const threePL = require('../services/3pl');
+  return threePL.mode();
+}
+
+module.exports = { resolveProviderChoice, resolveTplChoice };
