@@ -16,7 +16,11 @@ const RUN_ID = r13TestContext.runId;
 const EVIDENCE_DIR = r13ScriptEvidenceDir;
 const DB_PATH = r13TestContext.dbPath;
 const API_URL = r13TestContext.apiUrl;
-const MAIN_DB = path.resolve(__dirname, '../../../database/v6max.db');
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const MAIN_DB = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH);
 
 const results = {};
 let totalPassed = 0, totalFailed = 0;

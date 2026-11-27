@@ -3,7 +3,7 @@
 // 幂等：先清自建区（goods_category>=101、goods>=10000、blind_box>=8001 及其 blind_box_goods）再灌
 // EV 红线 A2：逐盒 validateBoxEV，EV < price×1.02 时幂律指数 k 二分重调 odds 直至达标
 // 用法：node scripts/seed-prizes-mx.js （需 MX_DB_PATH，见 init-mx-db.js 口径）
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
 const { getDB, init } = require('../lib/db');
 const fair = require('../services/fair');
 

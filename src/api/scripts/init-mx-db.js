@@ -1,13 +1,13 @@
 /**
- * 初始化 MX 独立库 blindbox-mx.db（任务卡 J02）
+ * 初始化 MX 独立库（任务卡 J02；N54 将重写为全新库一条命令）
  *
  * 1. schema.sql 全量建表（复用 lib/db.js init 逻辑）
  * 2. 跑 003_mx_funds_prizes.js 迁移（幂等）
- * 3. 最小启动数据：超级管理员 admin / admin123456（bcrypt，登录走 /admin/login）
+ * 3. 最小启动数据：超级管理员 admin（bcrypt，登录走 /admin/login）
  *
- * 用法：node scripts/init-mx-db.js
+ * 用法：MX_DB_PATH=<库路径> node scripts/init-mx-db.js
  */
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
 
 const path = require('path');
 const fs = require('fs');

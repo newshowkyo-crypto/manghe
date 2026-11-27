@@ -19,6 +19,7 @@ const RUN_ID = (() => { const fs = require('fs'), path = require('path'); return
 const __r15run = (() => {
   const fs = require('fs'), path = require('path');
   const p = path.resolve(__dirname, '../../../docs/catpaw-r15-package/CURRENT_RUN.json');
+  if (!fs.existsSync(p)) return { run_id: 'adhoc', ports: {} }; // CURRENT_RUN.json 已不在仓库（G-90：库路径改由 DB_PATH/MX_DB_PATH 显式指定）
   const c = JSON.parse(fs.readFileSync(p, 'utf8'));
   if (c.status === 'FRESH_RUN_REQUIRED') throw new Error('FRESH_RUN_REQUIRED: 需先 prepare_run.py');
   return c;
@@ -86,7 +87,11 @@ async function main() {
   
   // 2. 准备测试塔：使用 box 35（有 goods），设置隐藏奖品为 box 35 的 goods
   const Database = require('better-sqlite3');
-  const dbPath = path.resolve(__dirname, '../../../docs/evidence/' + RUN_ID + '/runtime.db');
+  if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+    console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径）');
+    process.exit(1);
+  }
+  const dbPath = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH);
   const db = new Database(dbPath);
   // 获取 box 35 的一个 goods
   const sampleGoods = db.prepare('SELECT id FROM blind_box_goods WHERE box_id=35 AND status=1 LIMIT 1').get();

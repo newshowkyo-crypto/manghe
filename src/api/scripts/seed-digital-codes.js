@@ -1,6 +1,6 @@
 // 码池预灌（任务卡 J20）：J06 全部 digital SKU × 200 码（MX-XXXX-XXXX，crypto 随机），幂等
 // L07：生产环境拒绝执行——seed_pool 是联调假码，生产真实码走 scripts/import-digital-codes.js
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
 const crypto = require('crypto');
 const { getDB, init } = require('../lib/db');
 const guard = require('../lib/mock-guard');

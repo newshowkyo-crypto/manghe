@@ -13,7 +13,7 @@
 
 
 // R15-P0-04: 动态解析活跃 run，禁止硬编码旧 run/端口
-const RUN_ID = (() => { const fs = require('fs'), path = require('path'); return JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../docs/catpaw-r15-package/CURRENT_RUN.json'), 'utf8')).run_id; })();
+const RUN_ID = (() => { const fs = require('fs'), path = require('path'); const p = path.resolve(__dirname, '../../../docs/catpaw-r15-package/CURRENT_RUN.json'); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')).run_id : 'adhoc'; })(); // CURRENT_RUN.json 已不在仓库
 const __r15run = (() => {
   const fs = require('fs'), path = require('path');
   const p = path.resolve(__dirname, '../../../docs/catpaw-r15-package/CURRENT_RUN.json');
@@ -89,7 +89,11 @@ async function main() {
   
   // 给会员加余额（直接操作 DB）并重置箱号状态
   const Database = require('better-sqlite3');
-  const dbPath = path.resolve(__dirname, '../../../docs/evidence/' + RUN_ID + '/runtime.db');
+  if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+    console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径）');
+    process.exit(1);
+  }
+  const dbPath = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH);
   const db = new Database(dbPath);
   db.prepare('UPDATE member SET balance=100000 WHERE id=?').run(memberA.memberId);
   db.prepare('UPDATE member SET balance=100000 WHERE id=?').run(memberB.memberId);

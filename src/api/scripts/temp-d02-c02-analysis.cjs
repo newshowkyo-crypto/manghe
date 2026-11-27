@@ -1,5 +1,6 @@
+const __dbPath = require('./require-db-path')();
 const Database = require('better-sqlite3');
-const db = new Database(process.env.DB_PATH, { readonly: true });
+const db = new Database(__dbPath, { readonly: true });
 
 const orders = db.prepare('SELECT * FROM blind_box_order ORDER BY created_at DESC LIMIT 200').all();
 const contracts = db.prepare('SELECT order_no FROM blind_box_order_contract').all();

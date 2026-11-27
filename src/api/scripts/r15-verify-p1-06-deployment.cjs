@@ -14,6 +14,7 @@
 const __r15run = (() => {
   const fs = require('fs'), path = require('path');
   const p = path.resolve(__dirname, '../../../docs/catpaw-r15-package/CURRENT_RUN.json');
+  if (!fs.existsSync(p)) return { run_id: 'adhoc', ports: {} }; // CURRENT_RUN.json 已不在仓库（G-90：库路径改由 DB_PATH/MX_DB_PATH 显式指定）
   const c = JSON.parse(fs.readFileSync(p, 'utf8'));
   if (c.status === 'FRESH_RUN_REQUIRED') throw new Error('FRESH_RUN_REQUIRED: 需先 prepare_run.py');
   return c;
@@ -27,7 +28,11 @@ const crypto = require('crypto');
 
 const RUN_ID = __r15run.run_id;
 const EVIDENCE_DIR = path.resolve(__dirname, '../../../docs/evidence', RUN_ID);
-const RUNTIME_DB = path.join(EVIDENCE_DIR, 'runtime.db');
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径）');
+  process.exit(1);
+}
+const RUNTIME_DB = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH);
 const BACKUP_DIR = path.join(EVIDENCE_DIR, 'backup');
 const API_PORT = __r15run.ports?.api || 3650;
 const H5_PORT = __r15run.ports?.h5 || 5723;

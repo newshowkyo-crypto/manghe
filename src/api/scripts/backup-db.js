@@ -13,6 +13,7 @@ const path = require('path');
 const Database = require('better-sqlite3');
 const crypto = require('crypto');
 
+// G-90：库路径必须显式指定（MX_DB_PATH），不设默认值；相对路径按项目根解析（与 lib/db.js 一致）
 function resolveDbPath(dbPath) {
   if (!dbPath) return null;
   if (path.isAbsolute(dbPath)) return dbPath;
@@ -20,7 +21,11 @@ function resolveDbPath(dbPath) {
   return path.resolve(__dirname, '../../../', dbPath);
 }
 
-const DB_PATH = resolveDbPath(process.env.DB_PATH || 'database/v6max.db');
+const DB_PATH = resolveDbPath(process.env.MX_DB_PATH);
+if (!DB_PATH) {
+  console.error('未指定 MX_DB_PATH：备份脚本拒绝运行（G-90，不设默认库路径）');
+  process.exit(1);
+}
 const BACKUP_DIR = process.env.BACKUP_DIR || path.resolve(__dirname, '../../../backups');
 
 if (!fs.existsSync(BACKUP_DIR)) {

@@ -8,6 +8,7 @@
  * 4. 支付验签/退款/事件幂等各自证据
  */
 const Database = require('better-sqlite3');
+// G-90 说明：本文件的库路径由 lib/test-db 的隔离生成器产出（tests/fixtures/run-*/），不经环境变量缺省链。
 const { createTestDb, cleanupTestDb } = require('../lib/test-db');
 const money = require('../lib/money');
 

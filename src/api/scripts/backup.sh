@@ -1,6 +1,6 @@
 #!/bin/bash
 # 备份数据库
-DB_PATH=${DB_PATH:-./data/v6max.db}
+DB_PATH=${MX_DB_PATH:?未指定 MX_DB_PATH：拒绝运行（G-90，不设默认库路径）}
 BACKUP_DIR=${BACKUP_DIR:-./backups}
 mkdir -p "$BACKUP_DIR"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)

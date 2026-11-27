@@ -5,6 +5,9 @@
  * 1. DB_PATH 相对路径基于项目根目录（src/api 的上两级）解析，而非 lib 目录
  * 2. 与 start.js/backup.js/restore.js 路径解析保持一致
  * 3. 打印实际使用的数据库路径用于身份核验
+ *
+ * G-90（N52）：不设默认库路径——MX_DB_PATH / DB_PATH 都没有时，
+ * getDB() 在打开任何文件之前报错。旧缺省链（MX_DB_PATH || DB_PATH || 库目录缺省文件）已废止。
  */
 
 const Database = require('better-sqlite3');
@@ -21,14 +24,33 @@ function resolveDbPath(dbPath) {
   return path.resolve(__dirname, '../../../', dbPath);
 }
 
-// MX 二开：MX_DB_PATH 优先（独立库 blindbox-mx.db），未设置时保持原行为，不污染原测试库
-const dbPath = resolveDbPath(process.env.MX_DB_PATH || process.env.DB_PATH || 'database/v6max.db');
+// MX 二开：库路径治理（G-90）——只认显式指定的 MX_DB_PATH / DB_PATH，不设任何默认库路径。
+// 两个变量都没有时，getDB() 在打开任何文件之前报错；不再回落库目录里的任何缺省文件。
+function resolveDbPathFromEnv(env) {
+  const raw = env.MX_DB_PATH || env.DB_PATH;
+  if (!raw) {
+    console.error('未指定 MX_DB_PATH：拒绝使用默认库路径（G-90——请显式设置 MX_DB_PATH 指向目标库文件）');
+    const e = new Error('ERR_NO_DB_PATH: MX_DB_PATH is required (no default db path, G-90)');
+    e.code = 'ERR_NO_DB_PATH';
+    throw e;
+  }
+  return resolveDbPath(raw);
+}
+
+const dbPath = resolveDbPathFromEnv(process.env);
 const schemaPath = path.resolve(__dirname, '../../../database/schema.sql');
 
 let db = null;
 
 function getDB() {
   if (!db) {
+    // G-90：打开任何文件之前再查一次——防止模块加载后才改坏/清掉环境变量
+    if (!dbPath) {
+      console.error('未指定 MX_DB_PATH：拒绝使用默认库路径（G-90——请显式设置 MX_DB_PATH 指向目标库文件）');
+      const e = new Error('ERR_NO_DB_PATH: MX_DB_PATH is required (no default db path, G-90)');
+      e.code = 'ERR_NO_DB_PATH';
+      throw e;
+    }
     // 确保数据库目录存在
     const dbDir = path.dirname(dbPath);
     if (!fs.existsSync(dbDir)) {
@@ -74,4 +96,5 @@ module.exports = {
   close,
   dbPath,
   resolveDbPath,
+  resolveDbPathFromEnv,
 };

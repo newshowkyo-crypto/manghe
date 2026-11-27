@@ -3,7 +3,7 @@
 // CSV 格式（首行 header 可选，含 'goods_id' 视为有 header）：goods_id,vendor,code
 // 幂等：UNIQUE(code, vendor) + INSERT OR IGNORE，重跑只补缺；vendor='seed_pool' 拒绝（假码禁止入库）
 // 用法：node scripts/import-digital-codes.js --file codes.csv [--dry-run]
-//       MX_DB_PATH 前导（主库保护：遵守 prod-db-guard）
+//       MX_DB_PATH 前导（G-90：显式指定库路径；不带 prod-db-guard——生产运营工具）
 const fs = require('fs');
 
 /** 解析并导入 CSV；返回统计（供测试复用）。bad_rows：goods 不存在/非 digital SKU/字段缺失 */
@@ -49,12 +49,19 @@ function main() {
   const file = fileIdx >= 0 ? argv[fileIdx + 1] : null;
   if (!file) { console.error('用法: node scripts/import-digital-codes.js --file codes.csv [--dry-run]（前导 MX_DB_PATH）'); process.exit(1); }
 
-  process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+  // G-90（v1.8 N52 裁决）：生产运营工具不带 prod-db-guard（库里出现真实会员拒跑会逼人绕过）。
+  // 保护改为：必须显式指定 MX_DB_PATH + 写入前打印目标库与将写入的行数 + 支持 --dry-run。
+  const dbPath = require('./lib/require-db-path')('MX_DB_PATH');
+  const csvText = fs.readFileSync(file, 'utf8');
+  const lines = String(csvText).split(/\r?\n/).filter((l) => l.trim());
+  const hasHeader = lines.length && lines[0].toLowerCase().includes('goods_id');
+  const rowCount = Math.max(0, lines.length - (hasHeader ? 1 : 0));
+  console.log(`[import-digital-codes] 目标库: ${dbPath}${dryRun ? '（--dry-run，不落库）' : ''}`);
+  console.log(`[import-digital-codes] 将写入的行数: ${rowCount}${dryRun ? '（预检计数）' : ''}`);
   const { getDB } = require('../lib/db');
-  require('../lib/prod-db-guard').guard(getDB(), 'import-digital-codes'); // I02 主库保护
   const db = getDB();
 
-  const stats = importCodes(db, fs.readFileSync(file, 'utf8'), { dryRun });
+  const stats = importCodes(db, csvText, { dryRun });
   console.log(`[import-digital-codes] ${dryRun ? '(dry-run) ' : ''}total=${stats.total} inserted=${stats.inserted} dup=${stats.dup} bad_rows=${stats.bad_rows}`);
   const real = db.prepare("SELECT count(*) c FROM digital_code WHERE status = 'available' AND vendor != 'seed_pool'").get().c;
   console.log(`[import-digital-codes] 真实码库存 available=${real}`);

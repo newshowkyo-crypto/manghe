@@ -19,7 +19,11 @@ function resolveDbPath(dbPath) {
   return path.resolve(__dirname, '../../', dbPath);
 }
 
-const DB_PATH = resolveDbPath(process.env.DB_PATH || 'database/v6max.db');
+const DB_PATH = resolveDbPath(process.env.MX_DB_PATH);
+if (!DB_PATH) {
+  console.error('未指定 MX_DB_PATH：回滚脚本拒绝运行（G-90，不设默认库路径）');
+  process.exit(1);
+}
 const BACKUP_DIR = process.env.BACKUP_DIR || path.resolve(__dirname, '../../backups');
 
 // 获取最新的备份文件

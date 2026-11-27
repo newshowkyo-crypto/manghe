@@ -18,6 +18,7 @@
 const __r15run = (() => {
   const fs = require('fs'), path = require('path');
   const p = path.resolve(__dirname, '../../../docs/catpaw-r15-package/CURRENT_RUN.json');
+  if (!fs.existsSync(p)) return { run_id: 'adhoc', ports: {} }; // CURRENT_RUN.json 已不在仓库（G-90：库路径改由 DB_PATH/MX_DB_PATH 显式指定）
   const c = JSON.parse(fs.readFileSync(p, 'utf8'));
   if (c.status === 'FRESH_RUN_REQUIRED') throw new Error('FRESH_RUN_REQUIRED: 需先 prepare_run.py');
   return c;
@@ -33,9 +34,13 @@ const ADMIN_BASE = process.env.ADMIN_BASE || ('http://127.0.0.1:' + (__r15run.po
 
 const RUN_ID = __r15run.run_id;
 // 设置 DB_PATH 环境变量供 fixture-actors 使用
-process.env.DB_PATH = path.resolve(__dirname, '../../../docs/evidence', RUN_ID, 'runtime.db');
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径）');
+  process.exit(1);
+}
+process.env.DB_PATH = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH);
 process.env.RUN_ID = RUN_ID;
-const DB_PATH = path.resolve(__dirname, '../../../docs/evidence', RUN_ID, 'runtime.db');
+const DB_PATH = process.env.DB_PATH; // G-90：已由上方显式检查
 const EVIDENCE_DIR = path.resolve(__dirname, '../../../docs/evidence', RUN_ID);
 
 function request(baseUrl, method, path, body, token) {

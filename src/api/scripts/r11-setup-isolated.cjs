@@ -10,8 +10,16 @@ const Database = require('better-sqlite3');
 
 const RUN_ID = process.env.RUN_ID || 'r11-2026-11-08T19-39-05Z';
 const EVIDENCE_DIR = path.resolve(__dirname, '../../../docs/evidence', RUN_ID);
-const DB_PATH = process.env.DB_PATH || path.join(EVIDENCE_DIR, 'runtime.db');
-const SOURCE_DB = path.resolve(__dirname, '../../../database/v6max.db');
+if (!process.env.DB_PATH) {
+  console.error('未指定 DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const DB_PATH = process.env.DB_PATH;
+if (!process.env.SOURCE_DB) {
+  console.error('未指定 SOURCE_DB：拒绝运行（G-90——副本源库必须显式指定，不默认指向库目录里的库）');
+  process.exit(1);
+}
+const SOURCE_DB = require('path').resolve(process.env.SOURCE_DB);
 
 fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
 

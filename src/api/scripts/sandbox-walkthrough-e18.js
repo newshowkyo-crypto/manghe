@@ -1,8 +1,8 @@
 // E18：CO sandbox 全链走查（quote→dLocal 回调→COP 入账→开盒→回收→cashout→approved→paid/rejected）
 // 与 e2e-smoke 13a-13i 互补：本脚本补 cashout→admin 状态机段（e2e 卡 E12 前只到回收）
 // 用法：MX_DB_PATH=… node scripts/sandbox-walkthrough-e18.js → docs/reports/LOOP-E/sandbox-walkthrough.txt
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret';
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
 const crypto = require('crypto');
 const out = [];
 function step(n, name, ok, detail) { out.push(`${ok ? 'PASS' : 'FAIL'} ${n} ${name}${detail ? ' — ' + detail : ''}`); console.log(`${ok ? '✔' : '✘'} ${n} ${name}`); }

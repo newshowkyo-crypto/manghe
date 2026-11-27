@@ -8,6 +8,7 @@
  * 4. 候选池绑定具体奖品 ID
  */
 const Database = require('better-sqlite3');
+// G-90 说明：本文件的库路径由 lib/test-db 的隔离生成器产出（tests/fixtures/run-*/），不经环境变量缺省链。
 const crypto = require('crypto');
 const { createTestDb, cleanupTestDb } = require('../lib/test-db');
 

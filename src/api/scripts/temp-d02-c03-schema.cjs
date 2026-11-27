@@ -1,5 +1,6 @@
+const __dbPath = require('./require-db-path')();
 const Database = require('better-sqlite3');
-const db = new Database(process.env.DB_PATH, { readonly: true });
+const db = new Database(__dbPath, { readonly: true });
 
 console.log('blind_box_order columns:');
 const orderCols = db.prepare("PRAGMA table_info(blind_box_order)").all();

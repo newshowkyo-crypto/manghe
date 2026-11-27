@@ -7,7 +7,11 @@ const path = require('path');
 const crypto = require('crypto');
 const Database = require('better-sqlite3');
 
-const RUN = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../docs/catpaw-r15-package/CURRENT_RUN.json'), 'utf8'));
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const RUN = { database: require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH), run_id: process.env.RUN_ID || 'adhoc' }; // G-90：CURRENT_RUN.json 已不在仓库，改为显式环境变量
 const db = new Database(RUN.database);
 
 // 创建 odds_group

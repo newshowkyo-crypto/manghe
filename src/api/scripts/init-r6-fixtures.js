@@ -26,7 +26,11 @@ if (!DB_PATH) {
 }
 
 const resolved = path.resolve(DB_PATH);
-const mainDb = path.resolve(__dirname, '../../../database/v6max.db');
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const mainDb = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH);
 if (resolved === mainDb) {
   console.error('错误：拒绝使用主库作为测试库');
   process.exit(1);

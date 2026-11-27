@@ -1,8 +1,8 @@
 // 素材装配引擎（任务卡 C02 / LOOP-C 核心）：本地 2661 张真实图 → 全站填充 + 品类 SVG 兜底
 // 幂等：仅填 NULL；2661 原图只读引用（复制到 /assets/mx/ 规范命名）；红线：不外网采集
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
 const fs = require('fs');
 const path = require('path');
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
 const { getDB } = require('../lib/db');
 
 const REPO = path.resolve(__dirname, '../../../..');

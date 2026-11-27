@@ -4,7 +4,7 @@ const {spawn}=require('node:child_process');
 const Database=require('better-sqlite3'),bcrypt=require('bcryptjs');
 const root=path.resolve(__dirname,'../../..');
 const {getDbPath,assertNotMainDb}=require('../lib/test-config');
-const file=getDbPath();assertNotMainDb(file);
+const file=getDbPath(true);assertNotMainDb(file);
 if(!process.env.RUN_ID || !process.env.TEST_API_URL) throw Error('RUN_ID and TEST_API_URL required');
 const dir=path.dirname(file),bootstrap=JSON.parse(fs.readFileSync(path.join(dir,'bootstrap.json'),'utf8'));
 const assignedTarget=new URL(process.env.TEST_API_URL);

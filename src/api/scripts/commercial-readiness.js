@@ -3,7 +3,6 @@
 // L09 新增：MX 真实收款 / 回调验签密钥（复用 L03 判定）/ 出金真实通道 / 3PL 真实通道 / 数字码真库存
 //           + ALLOW_MOCK_IN_PROD=1 被设置时附加一条 ✘「生产逃生门已开」
 // exit 0 全绿 / exit 1 有阻塞
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'commercial-readiness-local-dev-key'; // 预检需要读 lib/db 依赖链（本地诊断用，不影响生产密钥）
 const fs = require('fs');
 const path = require('path');
@@ -117,6 +116,7 @@ function buildItems(db, { escapeHatch = null } = {}) {
 }
 
 function main() {
+  require('./lib/require-db-path')('MX_DB_PATH'); // G-90：直接运行时才检查库路径（被测试 require 时不退出）
   const db = getDB();
   const items = buildItems(db);
 

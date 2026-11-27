@@ -171,7 +171,11 @@ for (const tc of tableChecks) {
 
 // 6. 验证隔离性
 console.log('\n--- 隔离性 ---');
-const mainDbPath = path.resolve(__dirname, '../../../database/v6max.db');
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const mainDbPath = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH);
 const mainDb = new Database(mainDbPath, { readonly: true });
 const mainMemberCount = mainDb.prepare('SELECT COUNT(*) c FROM member').get().c;
 const fixtureMemberCount = db.prepare('SELECT COUNT(*) c FROM member').get().c;

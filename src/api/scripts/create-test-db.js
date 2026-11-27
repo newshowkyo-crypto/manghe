@@ -1,6 +1,7 @@
 // 创建隔离测试数据库
 const { createTestDb, TEST_DB_PATH, cleanupTestDb } = require('../lib/test-db');
 const Database = require('better-sqlite3');
+// G-90 说明：本文件的库路径由 lib/test-db 的隔离生成器产出（tests/fixtures/run-*/），不经环境变量缺省链。
 
 console.log('=== 创建隔离测试数据库 ===\n');
 

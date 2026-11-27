@@ -13,7 +13,11 @@ const fs = require('fs');
 const crypto = require('crypto');
 const Database = require('better-sqlite3');
 
-const MAIN_DB_PATH = path.resolve(__dirname, '../../../database/v6max.db');
+// G-90（N52）：快照源不再缺省指向库目录里的库——必须显式指定 MX_DB_PATH/DB_PATH；
+// 未指定时 createTestDb 走「空库」分支（隔离夹具自建表，不依赖上游库）。
+const MAIN_DB_PATH = (process.env.MX_DB_PATH || process.env.DB_PATH)
+  ? path.resolve(process.env.MX_DB_PATH || process.env.DB_PATH)
+  : null;
 const TEST_DB_DIR = path.resolve(__dirname, '../tests/fixtures');
 
 // 生成唯一的 run ID
@@ -72,7 +76,7 @@ function createTestDb(options = {}) {
   }
   
   // 使用 SQLite backup API 创建一致快照
-  if (fs.existsSync(MAIN_DB_PATH)) {
+  if (MAIN_DB_PATH && fs.existsSync(MAIN_DB_PATH)) {
     const sourceDb = new Database(MAIN_DB_PATH);
     
     try {

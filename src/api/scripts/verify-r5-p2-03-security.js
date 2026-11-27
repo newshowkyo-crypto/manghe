@@ -102,7 +102,11 @@ async function main() {
 
   // 3. 审计日志脱敏测试
   console.log('\n3. 审计日志脱敏测试');
-  const db = require('better-sqlite3')(path.resolve(__dirname, '../../../database/v6max.db'), { readonly: true });
+  if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+    console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径）');
+    process.exit(1);
+  }
+  const db = require('better-sqlite3')(require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH), { readonly: true });
   const auditLogs = db.prepare('SELECT * FROM admin_audit_log ORDER BY id DESC LIMIT 10').all();
   db.close();
   

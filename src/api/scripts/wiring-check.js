@@ -1,8 +1,8 @@
 // P0 接线冒烟（任务卡 K06）：静态断言（前端接线 grep）+ 动态契约（起 API 验端点）+ 双端 build
 // 用法：node scripts/wiring-check.js（前导 MX_DB_PATH + node PATH）
 const { execSync, spawn } = require('child_process');
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
-require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'wiring-check'); // I02：主库保护
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
+require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'wiring-check'); // I02：测试库防线
 const fs = require('fs');
 const path = require('path');
 
@@ -117,7 +117,7 @@ async function main() {
     check('E11 pricing 模块加载', typeof pricing.applyBox === 'function' && typeof pricing.countryOf === 'function');
     check('E11 callback-dlocal 挂载', fs.existsSync(path.join(__dirname, '../routes/callback-dlocal.js')));
     check('E11 migrations 018-022 齐', ['018_attribution_country','019_mxpay_currency','020_member_currency','021_country_price','022_commission_currency'].every((m) => fs.existsSync(path.join(__dirname, '../migrations', m + '.js'))));
-    check('E11 country_price 主库 seed', (() => { try { const { getDB } = require('../lib/db'); const n = getDB().prepare('SELECT count(*) c FROM country_price').get().c; return n >= 36; } catch (e) { return false; } })());
+    check('E11 country_price seed（当前库）', (() => { try { const { getDB } = require('../lib/db'); const n = getDB().prepare('SELECT count(*) c FROM country_price').get().c; return n >= 36; } catch (e) { return false; } })());
   } catch (e) {
     check('E11 多国接线扩项', false, e.message);
   }

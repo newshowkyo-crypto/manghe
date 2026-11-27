@@ -234,7 +234,11 @@ async function testWelfareDetail() {
     const bcrypt = require('bcryptjs');
     const Database = require('better-sqlite3');
     const path = require('path');
-    const dbPath = process.env.DB_PATH || path.resolve(__dirname, '../../../database/v6max.db');
+    if (!process.env.DB_PATH) {
+      console.error('未指定 DB_PATH：拒绝运行（G-90——本脚本不设默认库路径）');
+      process.exit(1);
+    }
+    const dbPath = process.env.DB_PATH;
     const db = new Database(dbPath);
     
     const newHash = bcrypt.hashSync('test123456', 10);

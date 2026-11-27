@@ -19,7 +19,7 @@ const args = process.argv.slice(2);
 const dbArgIdx = args.indexOf('--db');
 const testDbPath = dbArgIdx >= 0
   ? args[dbArgIdx + 1]
-  : (process.env.DB_PATH || path.resolve(__dirname, '../../../database/v6max.db'));
+  : (process.env.DB_PATH || (() => { console.error('未指定 --db 或 DB_PATH：拒绝运行（G-90——本脚本不设默认库路径）'); process.exit(1); })());
 
 let Database;
 try {

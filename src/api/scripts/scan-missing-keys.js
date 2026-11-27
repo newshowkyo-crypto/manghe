@@ -1,6 +1,5 @@
 // i18n 缺 key 扫描（任务卡 C04）：以 es-MX 为基准，跨 locale 一致性 + 代码引用存在性
-// 用法：node scripts/scan-missing-keys.js；exit 1 当有缺
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+// 用法：node scripts/scan-missing-keys.js；exit 1 当有缺。本脚本不碰库（N52 移除库路径设置）。
 const fs = require('fs');
 const path = require('path');
 
@@ -21,14 +20,16 @@ function flatKeys(obj, prefix = '') {
 const base = JSON.parse(fs.readFileSync(path.join(LOC_DIR, 'es-MX.json'), 'utf-8'));
 const baseKeys = new Set(flatKeys(base));
 
-// 1) 五语 key 集一致
+// 1) 三语 key 集一致（N20/G-04：基准 es-MX 之外只检查这两包）
+// 豁免清单与 tests/money-mirror.test.js / h5-locale-trim.test.js 的 ALLOWED 同一付（mx_brand.* 墨西哥专属、userInfo 点号键历史遗留）
+const MISSING_ALLOWED = new Set(['mx_brand.caja_misteriosa', 'mx_brand.premios_reales', 'mx_brand.saldo_no_retirable', 'mx_brand.canjeable_por_saldo', 'mx_brand.probabilidades_transparentes', 'mx_brand.abrir_caja', 'mx_brand.recargar', 'mx_brand.retirar_spei'].concat(['not_set', 'uid', 'invite_code', 'register_time', 'action_triggered', 'save_success', 'phone_invalid', 'code_sent', 'code_required', 'bind_success'].map((k) => 'userInfo.userInfo.' + k)));
 const issues = [];
-for (const lang of ['en-US', 'es-419']) { // N20（G-04）：只维护三语（基准 es-MX 之外检查这两包）
+for (const lang of ['en-US', 'es-419']) {
   const p = path.join(LOC_DIR, lang + '.json');
   if (!fs.existsSync(p)) continue;
   const j = JSON.parse(fs.readFileSync(p, 'utf-8'));
   const keys = new Set(flatKeys(j));
-  const missing = [...baseKeys].filter((k) => !keys.has(k));
+  const missing = [...baseKeys].filter((k) => !keys.has(k) && !MISSING_ALLOWED.has(k));
   if (missing.length) issues.push(`${lang} 缺 ${missing.length} key: ${missing.slice(0, 5).join(', ')}…`);
 }
 

@@ -1,5 +1,9 @@
 import Database from 'better-sqlite3';
-const db = new Database('E:/逆向/1/database/v6max.db', { readonly: true });
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const db = new Database(require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH), { readonly: true });
 const needle = 'dbchj.oss-cn-beijing.aliyuncs.com';
 
 const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(r => r.name);

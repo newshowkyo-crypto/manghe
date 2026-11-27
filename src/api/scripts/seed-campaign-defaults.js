@@ -1,6 +1,6 @@
 // 15 项活动默认配置灌入（任务卡 J11 / API规格 §12 + v2 D 节）
 // 幂等：INSERT OR IGNORE（后台改过的配置不被覆盖）
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
 const { getDB } = require('../lib/db');
 
 const DEFAULTS = [

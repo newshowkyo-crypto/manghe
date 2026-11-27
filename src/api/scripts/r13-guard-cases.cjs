@@ -20,7 +20,8 @@ module.exports=async({db,file,dir,primary,probeSecret,start,stop,freePort,reques
  }finally{if(fs.existsSync(hard))fs.unlinkSync(hard);}
  const alias=path.join(dir,'guard-main-alias.db');
  try{
-  fs.symlinkSync(path.join(root,'database/v6max.db'),alias,'file');const linked=probe({DB_PATH:alias});
+  const fakeMain=path.join(dir,'v6max.db');fs.writeFileSync(fakeMain,'fake'); // 负样本：同名假文件（拒绝判据是路径比对，不需要真库）
+  fs.symlinkSync(fakeMain,alias,'file');const linked=probe({DB_PATH:alias});
   check('write preflight refuses main database symlink without opening it',linked.status!==0 && linked.stderr.includes('resolves to main'),{exit:linked.status});
  }finally{if(fs.existsSync(alias))fs.unlinkSync(alias);}
  const occupied=spawnSync(process.execPath,[path.join(root,'src/api/scripts/r13-verify-shop.cjs')],{cwd:root,env:{...env,R13_HARNESS_DIAGNOSTIC:'1'},encoding:'utf8',timeout:7000,windowsHide:true});

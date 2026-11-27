@@ -1,5 +1,6 @@
+const __dbPath = require('./require-db-path')();
 const Database = require('better-sqlite3');
-const db = new Database(process.env.DB_PATH, { readonly: true });
+const db = new Database(__dbPath, { readonly: true });
 
 // 检查不匹配的 prize_record（排除版本31）
 const mismatches = db.prepare(`

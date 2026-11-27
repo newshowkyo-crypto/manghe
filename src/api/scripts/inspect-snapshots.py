@@ -1,6 +1,10 @@
 import json, sqlite3
 
-db = sqlite3.connect(r'E:\逆向\1\database\v6max.db')
+import os
+if not os.environ.get('DB_PATH') and not os.environ.get('MX_DB_PATH'):
+    print('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90，不设默认库路径）')
+    raise SystemExit(1)
+db = sqlite3.connect(os.environ.get('MX_DB_PATH') or os.environ['DB_PATH'])
 rows = db.execute('SELECT id, odds_group_id, version_code, snapshot_hash, snapshot_data FROM probability_version').fetchall()
 print('快照数:', len(rows))
 

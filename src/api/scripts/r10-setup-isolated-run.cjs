@@ -9,7 +9,11 @@ const crypto = require('crypto');
 const Database = require('better-sqlite3');
 
 const ROOT = path.resolve(__dirname, '../../../');
-const MAIN_DB = path.join(ROOT, 'database', 'v6max.db');
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const MAIN_DB = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH); // G-90：副本源必须显式指定
 const RUN_ID = process.env.RUN_ID || `r10-${new Date().toISOString().replace(/[:.]/g, '-')}`;
 const RUN_DIR = path.join(ROOT, 'docs', 'evidence', RUN_ID);
 const DB_PATH = path.join(RUN_DIR, 'runtime.db');

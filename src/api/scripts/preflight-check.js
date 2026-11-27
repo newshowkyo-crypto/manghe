@@ -1,10 +1,10 @@
 // 联调预备核查清单（任务卡 K21）
 const fs = require('fs');
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
 const { getDB } = require('../lib/db');
 const pushSvc = require('../services/push');
 
 function main() {
+  require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
   const db = getDB();
   const checks = [
     ['PSP 密钥', !!process.env.MX_PSP_SECRET && process.env.MX_PSP_SECRET !== 'dev-mx-psp-secret'],
@@ -20,4 +20,5 @@ function main() {
   const pass = checks.filter((c) => c[1]).length;
   console.log();
 }
-main();
+if (require.main === module) main();
+module.exports = { main };

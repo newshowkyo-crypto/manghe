@@ -10,6 +10,7 @@
 const __r15run = (() => {
   const fs = require('fs'), path = require('path');
   const p = path.resolve(__dirname, '../../../docs/catpaw-r15-package/CURRENT_RUN.json');
+  if (!fs.existsSync(p)) return { run_id: 'adhoc', ports: {} }; // CURRENT_RUN.json 已不在仓库
   const c = JSON.parse(fs.readFileSync(p, 'utf8'));
   if (c.status === 'FRESH_RUN_REQUIRED') throw new Error('FRESH_RUN_REQUIRED: 需先 prepare_run.py');
   return c;

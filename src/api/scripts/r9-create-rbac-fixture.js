@@ -5,7 +5,11 @@ const Database = require('../node_modules/better-sqlite3');
 const bcrypt = require('../node_modules/bcrypt' + 'js');
 const path = require('path');
 
-const DB_PATH = path.resolve(__dirname, '../../../docs/evidence/r9-s01-2026-11-09T00-16-11/r9-test.db');
+if (!process.env.DB_PATH && !process.env.MX_DB_PATH) {
+  console.error('未指定 DB_PATH/MX_DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const DB_PATH = require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH);
 const db = new Database(DB_PATH);
 
 // 创建四角色权限组

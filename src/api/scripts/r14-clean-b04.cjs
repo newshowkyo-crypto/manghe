@@ -1,5 +1,6 @@
+const __dbPath = require('./require-db-path')();
 const Database = require('better-sqlite3');
-const db = new Database(process.env.DB_PATH);
+const db = new Database(__dbPath);
 db.pragma('foreign_keys=OFF');
 db.exec('DELETE FROM member_qiandao_log');
 db.exec('DELETE FROM cdkey_redeem_log');

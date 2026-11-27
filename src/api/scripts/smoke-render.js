@@ -1,8 +1,8 @@
 // smoke-render（任务卡 C10 / P0 教训固化）：双端起服务 → 无 Origin 探活 → 逐页 vite transform 200 → 崩溃词扫描 → 素材闭环
 // 用法：node scripts/smoke-render.js（前导 MX_DB_PATH；自动杀残留 node）
 const { spawn, execSync } = require('child_process');
-process.env.MX_DB_PATH = process.env.MX_DB_PATH || 'database/blindbox-mx.db';
-require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'smoke-render'); // I02：主库保护
+require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
+require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'smoke-render'); // I02：测试库防线
 
 const results = [];
 let apiProc = null, h5Proc = null;

@@ -21,7 +21,12 @@ function resolveDbPath(dbPath) {
   return path.resolve(__dirname, '../../../', dbPath);
 }
 
-const DB_PATH = resolveDbPath(process.env.DB_PATH || 'database/v6max.db');
+// G-90：不设默认库路径——未显式指定 MX_DB_PATH 即报错退出
+const DB_PATH = resolveDbPath(process.env.MX_DB_PATH);
+if (!DB_PATH) {
+  console.error('未指定 MX_DB_PATH：启动脚本拒绝运行（G-90，不设默认库路径）');
+  process.exit(1);
+}
 const portProfiles = require('../../../config/ports.json');
 const portGroup = portProfiles[process.env.V6_PROFILE || 'dev'];
 if (!portGroup) {
@@ -45,7 +50,7 @@ console.log(`Profile: ${process.env.V6_PROFILE || 'dev'}`);
 
 const server = spawn('node', [path.join(__dirname, '../index.js')], {
   stdio: 'inherit',
-  env: { ...process.env, PORT: API_PORT, DB_PATH }
+  env: { ...process.env, PORT: API_PORT, DB_PATH, MX_DB_PATH: DB_PATH }
 });
 
 // 记录 PID 用于精确停止

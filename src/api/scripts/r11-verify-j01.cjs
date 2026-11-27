@@ -68,8 +68,8 @@ async function main() {
   }
 
   // 4. 92×10 fixture 验证（原项目规模 92 盒×10 奖，当前逆向项目部分复刻）
-  const mainDbPath = path.resolve(__dirname, '../../../database/v6max.db');
-  if (fs.existsSync(mainDbPath)) {
+  const mainDbPath = (process.env.DB_PATH || process.env.MX_DB_PATH) ? require('path').resolve(process.env.DB_PATH || process.env.MX_DB_PATH) : null;
+  if (mainDbPath && fs.existsSync(mainDbPath)) {
     const mainDb = new Database(mainDbPath, { readonly: true });
     const boxCount = mainDb.prepare('SELECT COUNT(*) as c FROM blind_box WHERE status = 1').get();
     check('主库有盲盒数据', boxCount.c > 0, 'count=' + boxCount.c + ' (原 92)');

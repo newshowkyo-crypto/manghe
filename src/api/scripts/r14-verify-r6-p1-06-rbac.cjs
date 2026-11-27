@@ -16,7 +16,11 @@ const Database = require('better-sqlite3');
 const root = path.resolve(__dirname, '../../..');
 const runId = process.env.RUN_ID || 'r14-20261109T105936Z-c3defa';
 const evidenceDir = path.join(root, 'docs/evidence', runId);
-const dbPath = process.env.DB_PATH || path.join(evidenceDir, 'runtime.db');
+if (!process.env.DB_PATH) {
+  console.error('未指定 DB_PATH：拒绝运行（G-90——本脚本不设默认库路径，防止误碰库目录里的库）');
+  process.exit(1);
+}
+const dbPath = process.env.DB_PATH;
 
 // 验证非主库
 const mainDb = path.join(root, 'database/v6max.db');

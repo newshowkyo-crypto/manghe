@@ -22,7 +22,11 @@ module.exports = runMigration;
 if (require.main === module) {
   const path = require('path');
   const Database = require('better-sqlite3');
-  const dbPath = process.env.MX_DB_PATH || path.resolve(__dirname, '../../../database/blindbox-mx.db');
+  if (!process.env.MX_DB_PATH) {
+    console.error('未指定 MX_DB_PATH：拒绝运行（G-90——迁移不设默认库路径，防止误碰受保护的库）');
+    process.exit(1);
+  }
+  const dbPath = process.env.MX_DB_PATH;
   const db = new Database(dbPath);
   db.pragma('legacy_alter_table = ON');
   const r = runMigration(db);
