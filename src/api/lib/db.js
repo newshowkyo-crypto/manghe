@@ -26,10 +26,12 @@ function resolveDbPath(dbPath) {
 
 // MX 二开：库路径治理（G-90）——只认显式指定的 MX_DB_PATH / DB_PATH，不设任何默认库路径。
 // 两个变量都没有时，getDB() 在打开任何文件之前报错；不再回落库目录里的任何缺省文件。
+// L01：缺失时不抛裸异常——以结构化方式打印原因并 process.exit(90)（与 docs/LOOP-K/review-tools/db-tripwire.cjs
+// 的「试图打开受保护库」同一退出码约定；清洁检出里所有入口不带库路径运行都得到同一个可判定结果）。
+// 测试路径：resolveDbPathFromEnv(env) 保持可测（throw 不变）；仅模块加载路径（process.env 直取）走 exit。
 function resolveDbPathFromEnv(env) {
   const raw = env.MX_DB_PATH || env.DB_PATH;
   if (!raw) {
-    console.error('未指定 MX_DB_PATH：拒绝使用默认库路径（G-90——请显式设置 MX_DB_PATH 指向目标库文件）');
     const e = new Error('ERR_NO_DB_PATH: MX_DB_PATH is required (no default db path, G-90)');
     e.code = 'ERR_NO_DB_PATH';
     throw e;
@@ -37,7 +39,18 @@ function resolveDbPathFromEnv(env) {
   return resolveDbPath(raw);
 }
 
-const dbPath = resolveDbPathFromEnv(process.env);
+const dbPath = (() => {
+  try {
+    return resolveDbPathFromEnv(process.env);
+  } catch (e) {
+    if (e.code === 'ERR_NO_DB_PATH' && !process.env.V6_DB_PATH_SOFT_FAIL) {
+      // 打开任何库之前退出；诊断打印到 stderr（与守卫/tripwire 的输出通道一致）
+      console.error('未指定 MX_DB_PATH：拒绝使用默认库路径（G-90——请显式设置 MX_DB_PATH 指向目标库文件）');
+      process.exit(90);
+    }
+    throw e;
+  }
+})();
 const schemaPath = path.resolve(__dirname, '../../../database/schema.sql');
 
 let db = null;
@@ -47,9 +60,7 @@ function getDB() {
     // G-90：打开任何文件之前再查一次——防止模块加载后才改坏/清掉环境变量
     if (!dbPath) {
       console.error('未指定 MX_DB_PATH：拒绝使用默认库路径（G-90——请显式设置 MX_DB_PATH 指向目标库文件）');
-      const e = new Error('ERR_NO_DB_PATH: MX_DB_PATH is required (no default db path, G-90)');
-      e.code = 'ERR_NO_DB_PATH';
-      throw e;
+      process.exit(90);
     }
     // 确保数据库目录存在
     const dbDir = path.dirname(dbPath);

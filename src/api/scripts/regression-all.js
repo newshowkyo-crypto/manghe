@@ -10,11 +10,12 @@
 
 const path = require('path');
 
-// G-90：不带 MX_DB_PATH 即拒绝——但仅在直接运行时退出（tests/ 会 require 本文件取 judge/summarize）
+// G-90：不带 MX_DB_PATH 即拒绝——但仅在直接运行时退出（tests/ 会 require 本文件取 judge/summarize）。
+// L01：退出码 90（与 lib/db.js / db-tripwire / require-db-path 的「未带库路径」约定一致）
 function requireDbPath() {
   if (!process.env.MX_DB_PATH) {
     console.error('未指定 MX_DB_PATH：拒绝运行（G-90——本脚本会启动连库的回归项，不设默认库路径）');
-    process.exit(1);
+    process.exit(90);
   }
 }
 

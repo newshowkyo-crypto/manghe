@@ -17,7 +17,13 @@ const path = require('path');
 const crypto = require('crypto');
 const fs = require('fs');
 
-const MAIN_DB_PATH = path.resolve(__dirname, '../../../database/v6max.db');
+// G-90（N52）+ L01：不再缺省指向库目录里的任何库文件（v6max.db 同在受保护的 base/database/
+// 目录里，只是文件名不同）。主库身份按需解析：显式 MX_DB_PATH/DB_PATH 即视为「当前主库」，
+// 用于写脚本拒绝主库路径；两者都没有时 MAIN_DB_PATH 为 null——写脚本本就要求显式 DB_PATH
+// （getDbPath(true) 抛错），assertNotMainDb 对 null 主库退化为不做主库比对。
+const MAIN_DB_PATH = (process.env.MX_DB_PATH || process.env.DB_PATH)
+  ? path.resolve(process.env.MX_DB_PATH || process.env.DB_PATH)
+  : null;
 
 /**
  * 获取 API URL
@@ -67,6 +73,14 @@ function getDbPath(required = true) {
  */
 function assertNotMainDb(dbPath) {
   const resolved = path.resolve(dbPath);
+  if (!MAIN_DB_PATH) {
+    // L01：无显式主库路径（MX_DB_PATH/DB_PATH 均未设）时没有可比对的主库——
+    // 不回落库目录缺省文件（G-90）；仍保留存在性与硬链接检查。
+    if (!fs.existsSync(resolved)) throw new Error('Test database must already exist');
+    const real = fs.realpathSync(resolved);
+    if (fs.statSync(real).nlink > 1) throw new Error('Write tests require a private database copy, not a hard link');
+    return;
+  }
   const main = path.resolve(MAIN_DB_PATH);
   if (resolved.toLowerCase() === main.toLowerCase()) {
     throw new Error('Refusing to use main database for write tests');
@@ -139,10 +153,12 @@ function verifyDbIdentity(dbPath, expectedRunId = null) {
     runId: expectedRunId,
   };
   
-  // 验证不是主库
-  const main = path.resolve(MAIN_DB_PATH);
-  if (resolved.toLowerCase() === main.toLowerCase()) {
-    throw new Error('Cannot use main database for write tests');
+  // 验证不是主库（MAIN_DB_PATH 为 null 时无从比对——getWriteContext 已要求显式 DB_PATH）
+  if (MAIN_DB_PATH) {
+    const main = path.resolve(MAIN_DB_PATH);
+    if (resolved.toLowerCase() === main.toLowerCase()) {
+      throw new Error('Cannot use main database for write tests');
+    }
   }
   
   // 检查run-id目录（如果提供）

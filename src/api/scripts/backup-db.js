@@ -24,7 +24,7 @@ function resolveDbPath(dbPath) {
 const DB_PATH = resolveDbPath(process.env.MX_DB_PATH);
 if (!DB_PATH) {
   console.error('未指定 MX_DB_PATH：备份脚本拒绝运行（G-90，不设默认库路径）');
-  process.exit(1);
+  process.exit(90); // L01：与 lib/db.js / db-tripwire 的「未带库路径」退出码约定一致
 }
 const BACKUP_DIR = process.env.BACKUP_DIR || path.resolve(__dirname, '../../../backups');
 
