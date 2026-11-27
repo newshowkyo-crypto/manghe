@@ -96,6 +96,48 @@ function payout(db, cashoutRow) {
 const ALLOWED_TRANSITIONS = { review: ['approved', 'rejected'], approved: ['paid', 'rejected'], paid: [], rejected: [] };
 
 /**
+ * L26：Provider 侧生命周期记录（cashout.provider_status/provider_txn/payout_events）。
+ * 业务状态机（cashout.status）不变；Provider 状态独立流转：
+ *   null → accepted → processing → paid / failed / retryable（→ processing 重试）
+ * 重复记录同一状态 = 幂等（不追加事件）；paid/failed 为终态（再记录同值幂等，异值拒绝）。
+ * 事件追加在同一 JSON 列（[{at, from, to, note}]）——状态迁移的审计事件 + provider txn 一并落库。
+ */
+const PROVIDER_TRANSITIONS = {
+  'null': ['accepted', 'failed'],        // 提交代付：受理（accepted）或同步拒绝（failed）
+  'accepted': ['processing', 'failed'],
+  'processing': ['paid', 'failed', 'retryable'],
+  'retryable': ['processing'],           // 重试回 processing
+  'paid': [],                            // 终态
+  'failed': [],                          // 终态（失败反转资金见 L27 回调）
+};
+
+function recordProviderStatus(db, cashoutId, toStatus, { providerTxn, note } = {}) {
+  // cashoutId = 数字主键 cashout.id（real.payout 拿到的 cashoutRow.id）
+  const row = db.prepare('SELECT * FROM cashout WHERE id = ?').get(cashoutId);
+  if (!row) { const e = new Error('El retiro no existe.'); e.businessCode = 404; throw e; }
+  const from = row.provider_status || null;
+  if (from === toStatus) return { idempotent: true, from, to: toStatus }; // 重复迁移幂等
+  const allowed = PROVIDER_TRANSITIONS[String(from)] || PROVIDER_TRANSITIONS['null'];
+  if (!allowed.includes(toStatus)) {
+    const e = new Error(`ERR_BAD_PROVIDER_TRANSITION: ${from || 'null'} → ${toStatus} no permitida`);
+    e.code = 'ERR_BAD_PROVIDER_TRANSITION';
+    e.businessCode = 422;
+    throw e;
+  }
+  let events = [];
+  try { events = row.payout_events ? JSON.parse(row.payout_events) : []; } catch { events = []; }
+  events.push({ at: new Date().toISOString(), from: from || 'null', to: toStatus, note: note || '', txn: providerTxn || row.provider_txn || null });
+  db.prepare("UPDATE cashout SET provider_status = ?, provider_txn = COALESCE(?, provider_txn), payout_events = ?, updated_at = datetime('now') WHERE id = ?")
+    .run(toStatus, providerTxn || null, JSON.stringify(events), row.id);
+  return { idempotent: false, from, to: toStatus, events: events.length };
+}
+
+/** Provider 状态是否终态（paid/failed）——L27 回调反转与 L28 重试的判据 */
+function providerSettled(status) {
+  return status === 'paid' || status === 'failed';
+}
+
+/**
  * 状态迁移（唯一入口；非法迁移 422）
  * @param action 'approved'|'paid'|'rejected'
  * @param opts {admin_id, note, payoutResult}（real 态 paid：路由层预创建的 {spei_ref, provider, eta}）
@@ -141,4 +183,4 @@ function transition(db, cashoutId, action, opts = {}) {
   return db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashoutId);
 }
 
-module.exports = { getSettings, setSettings, getUma, setUma, getAml, validateClabe, getKyc, submitKyc, reviewKyc, transition, payout, ALLOWED_TRANSITIONS };
+module.exports = { getSettings, setSettings, getUma, setUma, getAml, validateClabe, getKyc, submitKyc, reviewKyc, transition, payout, ALLOWED_TRANSITIONS, recordProviderStatus, providerSettled, PROVIDER_TRANSITIONS };

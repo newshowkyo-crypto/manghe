@@ -25,7 +25,6 @@ function ready() {
 }
 
 async function payout(db, cashoutRow) {
-  void db;
   const cfg = config();
   if (!ready()) {
     const e = new Error('ERR_PAYOUT_NOT_READY: PAYOUT_MODE=real pero faltan credenciales de pago (PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET)');
@@ -33,6 +32,10 @@ async function payout(db, cashoutRow) {
     e.businessCode = 503;
     throw e;
   }
+  // L26：提交前记录 Provider 状态 accepted（受理申报）；同步失败/超时在 catch 里记 failed。
+  // 禁止创建即 paid——paid 只能由 Provider 回调（callback-payout）经 recordProviderStatus 写入。
+  const cashout = require('../../lib/cashout');
+  cashout.recordProviderStatus(db, cashoutRow.id, 'accepted', { note: 'submit to provider' });
   const resp = await fetch(cfg.baseUrl + '/payouts', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.apiKey },
@@ -45,12 +48,18 @@ async function payout(db, cashoutRow) {
       callback_url: `${process.env.PUBLIC_BASE_URL || ''}/api/callback/payout/generic`,
     }),
     signal: AbortSignal.timeout(15000),
-  }).catch((e2) => { throw Object.assign(new Error('ERR_PAYOUT_HTTP: ' + e2.message), { code: 'ERR_PAYOUT_HTTP', businessCode: 503 }); });
+  }).catch((e2) => {
+    try { cashout.recordProviderStatus(db, cashoutRow.id, 'failed', { note: 'http error: ' + e2.message.slice(0, 80) }); } catch { /* 状态机拒绝时保留原始异常 */ }
+    throw Object.assign(new Error('ERR_PAYOUT_HTTP: ' + e2.message), { code: 'ERR_PAYOUT_HTTP', businessCode: 503 });
+  });
   const j = await resp.json().catch(() => null);
   const txn = j && (j.payout_txn_id || j.txn_id || j.transaction_id || j.id);
   if (!txn) {
+    try { cashout.recordProviderStatus(db, cashoutRow.id, 'failed', { note: 'shape error: no payout_txn_id' }); } catch { /* 保留原始异常 */ }
     throw Object.assign(new Error('ERR_PAYOUT_SHAPE: la respuesta del pago no trae payout_txn_id (verifica el nombre del campo con la documentación del proveedor)'), { code: 'ERR_PAYOUT_SHAPE', businessCode: 503 });
   }
+  // Provider 侧进入 processing（已受理有单号；paid 等回调）
+  cashout.recordProviderStatus(db, cashoutRow.id, 'processing', { providerTxn: String(txn), note: 'accepted by provider' });
   return { spei_ref: String(txn), provider: 'generic_payout', eta: 'D0-1d' };
 }
 
