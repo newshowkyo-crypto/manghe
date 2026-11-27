@@ -60,18 +60,18 @@ test('L26 (b) 非法迁移拒绝：创建即 paid（null→paid）422；paid 终
   } finally { db.close(); }
 });
 
-test('L26 (c) 重复迁移幂等：同状态重复记录 → idempotent=true，事件不追加', () => {
+test('L26 (c) 重复迁移幂等：processing 重复记录 idempotent=true 不追加；accepted→accepted 是重试计数（L28 特例，追加）', () => {
   const db = makeDb();
   try {
     cashout.recordProviderStatus(db, 1, 'accepted');
-    const r1 = cashout.recordProviderStatus(db, 1, 'accepted'); // 重复
-    assert.strictEqual(r1.idempotent, true);
+    const r1 = cashout.recordProviderStatus(db, 1, 'accepted'); // L28：重新提交 → 追加事件（计数）
+    assert.strictEqual(r1.resubmit, true, 'accepted→accepted = 重试计数语义');
     cashout.recordProviderStatus(db, 1, 'processing', { providerTxn: 'T1' });
-    const r2 = cashout.recordProviderStatus(db, 1, 'processing', { providerTxn: 'T1' }); // 重复
+    const r2 = cashout.recordProviderStatus(db, 1, 'processing', { providerTxn: 'T1' }); // 重复（幂等）
     assert.strictEqual(r2.idempotent, true);
     const row = db.prepare('SELECT payout_events FROM cashout WHERE id = 1').get();
     const events = JSON.parse(row.payout_events);
-    assert.strictEqual(events.length, 2, '事件恰好两条（accepted+processing），重复不追加');
+    assert.strictEqual(events.length, 3, '事件 3 条：accepted + resubmit + processing');
   } finally { db.close(); }
 });
 

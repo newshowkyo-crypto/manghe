@@ -104,9 +104,9 @@ const ALLOWED_TRANSITIONS = { review: ['approved', 'rejected'], approved: ['paid
  */
 const PROVIDER_TRANSITIONS = {
   'null': ['accepted', 'failed'],        // 提交代付：受理（accepted）或同步拒绝（failed）
-  'accepted': ['processing', 'failed'],
+  'accepted': ['processing', 'failed', 'retryable'], // L28：网络超时/429 → retryable（可重试，非终态）
   'processing': ['paid', 'failed', 'retryable'],
-  'retryable': ['processing'],           // 重试回 processing
+  'retryable': ['processing', 'accepted'], // L28：重试回 processing；人工重试重新提交（accepted 计数递增）
   'paid': [],                            // 终态
   'failed': [],                          // 终态（失败反转资金见 L27 回调）
 };
@@ -116,7 +116,17 @@ function recordProviderStatus(db, cashoutId, toStatus, { providerTxn, note } = {
   const row = db.prepare('SELECT * FROM cashout WHERE id = ?').get(cashoutId);
   if (!row) { const e = new Error('El retiro no existe.'); e.businessCode = 404; throw e; }
   const from = row.provider_status || null;
-  if (from === toStatus) return { idempotent: true, from, to: toStatus }; // 重复迁移幂等
+  // L28 特例：accepted→accepted 是「重新提交」（人工/自动重试）——每次都要计数（追加事件），不是幂等。
+  // 其余状态的重复记录保持幂等（不追加事件）。
+  if (from === toStatus && toStatus !== 'accepted') return { idempotent: true, from, to: toStatus };
+  if (from === toStatus && toStatus === 'accepted') {
+    // 重新提交：允许并追加事件（提交计数语义），provider_txn 不变
+    let evs = [];
+    try { evs = row.payout_events ? JSON.parse(row.payout_events) : []; } catch { evs = []; }
+    evs.push({ at: new Date().toISOString(), from: 'accepted', to: 'accepted', note: 'resubmit (retry count)', txn: providerTxn || row.provider_txn || null });
+    db.prepare("UPDATE cashout SET payout_events = ?, updated_at = datetime('now') WHERE id = ?").run(JSON.stringify(evs), row.id);
+    return { idempotent: false, resubmit: true, from, to: toStatus, events: evs.length };
+  }
   const allowed = PROVIDER_TRANSITIONS[String(from)] || PROVIDER_TRANSITIONS['null'];
   if (!allowed.includes(toStatus)) {
     const e = new Error(`ERR_BAD_PROVIDER_TRANSITION: ${from || 'null'} → ${toStatus} no permitida`);

@@ -35,10 +35,35 @@ async function payout(db, cashoutRow) {
   // L26：提交前记录 Provider 状态 accepted（受理申报）；同步失败/超时在 catch 里记 failed。
   // 禁止创建即 paid——paid 只能由 Provider 回调（callback-payout）经 recordProviderStatus 写入。
   const cashout = require('../../lib/cashout');
-  cashout.recordProviderStatus(db, cashoutRow.id, 'accepted', { note: 'submit to provider' });
+  // L28：重试锁——processing（在途未决）/paid（完成）拒绝重发；accepted（已提交失联）/failed/retryable/null 可重试。
+  // 防重复打款由 Idempotency-Key（Provider 侧返回首个受理结果）+ processing 锁共同保证。
+  const from = cashoutRow.provider_status || null;
+  const LOCKED = new Set(['processing', 'paid']);
+  if (LOCKED.has(from)) {
+    const e = new Error(`ERR_PAYOUT_RETRY_LOCKED: provider_status=${from}——重试锁生效（processing=在途不可重发；paid=已完成）。人工重发前先核查 Provider 侧状态`);
+    e.code = 'ERR_PAYOUT_RETRY_LOCKED';
+    e.businessCode = 422;
+    throw e;
+  }
+  // L28：重试上限（PAYOUT_MAX_RETRIES，缺省 5）——accepted 次数即提交次数；超限进死信（人工对账）
+  const maxRetries = Number(process.env.PAYOUT_MAX_RETRIES || 5);
+  let submitCount = 0;
+  try { submitCount = (JSON.parse(cashoutRow.payout_events || '[]').filter((ev) => ev.to === 'accepted')).length; } catch { submitCount = 0; }
+  if (submitCount >= maxRetries) {
+    const e = new Error(`ERR_PAYOUT_RETRY_EXHAUSTED: 已提交 ${submitCount} 次（上限 ${maxRetries}）——进入死信，人工对账处理`);
+    e.code = 'ERR_PAYOUT_RETRY_EXHAUSTED';
+    e.businessCode = 422;
+    throw e;
+  }
+  cashout.recordProviderStatus(db, cashoutRow.id, 'accepted', { note: submitCount > 0 ? `retry #${submitCount}` : 'submit to provider' });
   const resp = await fetch(cfg.baseUrl + '/payouts', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.apiKey },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + cfg.apiKey,
+      // L28：Provider 幂等键 = cashout_id（重试同键 → Provider 返回首个受理结果，不重复打款）
+      'Idempotency-Key': String(cashoutRow.cashout_id).slice(0, 64),
+    },
     body: JSON.stringify({
       payout_id: cashoutRow.cashout_id,
       amount_minor: Number(cashoutRow.amount),
@@ -49,9 +74,16 @@ async function payout(db, cashoutRow) {
     }),
     signal: AbortSignal.timeout(15000),
   }).catch((e2) => {
-    try { cashout.recordProviderStatus(db, cashoutRow.id, 'failed', { note: 'http error: ' + e2.message.slice(0, 80) }); } catch { /* 状态机拒绝时保留原始异常 */ }
+    // L28：网络超时/连接断开 → retryable（可重试），不是 failed 终态
+    const timedOut = e2.name === 'TimeoutError' || /abort|timeout|ECONNRESET|fetch failed/i.test(String(e2.message));
+    try { cashout.recordProviderStatus(db, cashoutRow.id, 'retryable', { note: (timedOut ? 'network timeout/disconnect: ' : 'http error: ') + e2.message.slice(0, 60) }); } catch { /* 状态机拒绝时保留原始异常 */ }
     throw Object.assign(new Error('ERR_PAYOUT_HTTP: ' + e2.message), { code: 'ERR_PAYOUT_HTTP', businessCode: 503 });
   });
+  // L28：429 Retry-After → retryable（限流退避；不进 failed 终态）
+  if (resp.status === 429) {
+    try { cashout.recordProviderStatus(db, cashoutRow.id, 'retryable', { note: 'provider 429 (rate limit), retry-after=' + (resp.headers.get('retry-after') || '?') }); } catch { /* 保留原异常 */ }
+    throw Object.assign(new Error('ERR_PAYOUT_RATE_LIMITED: provider 429——稍后重试'), { code: 'ERR_PAYOUT_RATE_LIMITED', businessCode: 429 });
+  }
   const j = await resp.json().catch(() => null);
   const txn = j && (j.payout_txn_id || j.txn_id || j.transaction_id || j.id);
   if (!txn) {
