@@ -33,6 +33,13 @@ function headers(cfg, body, { idempotencyKey } = {}) {
  * @param cfg {login,transKey,secret}
  * @param payer {name,email} 可选
  * @returns dLocal payment 对象（含 redirect_url/payment_id/status） */
+function resolveHost(sandbox) {
+  // L21：sandbox 参数为字符串时作为 baseUrl 覆盖（fake-provider 契约测试专用，指向 127.0.0.1 本地 fake；
+  // 生产调用方只传布尔——绝不指向真实主机以外的地址）
+  if (typeof sandbox === 'string') return sandbox;
+  return sandbox ? HOSTS.sandbox : HOSTS.prod;
+}
+
 async function createPayment(cfg, { payId, country, currencyCode, amountMajor, method, callbackUrl, payer, idempotencyKey }, sandbox) {
   const body = JSON.stringify({
     payment_method_id: method,           // 如 'PD'/PSE 等通道 ID——沙箱核对后由 dlocal/index.js 映射
@@ -44,7 +51,7 @@ async function createPayment(cfg, { payId, country, currencyCode, amountMajor, m
     order_id: payId,
     notification_url: callbackUrl,
   });
-  const resp = await fetch(`${sandbox ? HOSTS.sandbox : HOSTS.prod}/payments`, {
+  const resp = await fetch(`${resolveHost(sandbox)}/payments`, {
     method: 'POST', headers: headers(cfg, body, { idempotencyKey: idempotencyKey || payId }), body, signal: AbortSignal.timeout(15000),
   });
   const j = await resp.json().catch(() => null);
@@ -59,7 +66,7 @@ async function createPayment(cfg, { payId, country, currencyCode, amountMajor, m
 async function getPayment(cfg, paymentId, sandbox) {
   const h = headers(cfg, '');
   delete h['Content-Type']; // GET 无 body
-  const resp = await fetch(`${sandbox ? HOSTS.sandbox : HOSTS.prod}/payments/${paymentId}`, {
+  const resp = await fetch(`${resolveHost(sandbox)}/payments/${paymentId}`, {
     headers: h, signal: AbortSignal.timeout(15000),
   });
   const j = await resp.json().catch(() => null);
