@@ -11,12 +11,13 @@ const { getDB } = require('../lib/db');
 
 const router = express.Router();
 
-// 上传配置
+// 上传配置（N49 / G-82：限制常量对外导出，供测试断言；四个入口 /admin|api/upload × image|upload 共用）
 const UPLOAD_CONFIG = {
   maxFileSize: 5 * 1024 * 1024, // 5MB
-  allowedTypes: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+  allowedTypes: ['jpg', 'jpeg', 'png', 'webp', 'gif'], // SVG 不放开（可携带脚本）
   uploadDir: process.env.UPLOAD_DIR || path.join(__dirname, '../../../uploads'),
 };
+module.exports.UPLOAD_CONFIG = UPLOAD_CONFIG; // 提前挂载（文件尾的 module.exports = router 会覆盖整对象）
 
 // 确保上传目录存在
 if (!fs.existsSync(UPLOAD_CONFIG.uploadDir)) {
@@ -176,7 +177,9 @@ router.use((err, req, res, next) => {
     return res.json(require('../lib/security').errorBody(err, 400));
   }
   console.error('[upload error]', err.message);
-  res.json({ code: 500, msg: 'Error al subir.', data: null });
+  // N49（G-82）：类型不符（fileFilter 抛的普通 Error）按 400 返回；该路径 multer 未落盘，无残留
+  res.json({ code: 400, msg: 'Tipo de archivo no admitido.', data: null });
 });
 
 module.exports = router;
+module.exports.UPLOAD_CONFIG = UPLOAD_CONFIG; // N49：文件尾再挂一次，保证导出存活

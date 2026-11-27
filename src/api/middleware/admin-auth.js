@@ -63,8 +63,10 @@ const READONLY_TABLES = ['money_log', 'prize_record', 'blind_box_order', 'probab
 const PROTECTED_TABLES = ['blind_box', 'blind_box_goods'];
 
 // 通用增删改永不可写列（LOOP-K N03 / G-26）：资金列与会员口令列只能经专用接口改动
+// N49（G-26）：admin.password 同列——管理员改密只走 POST /admin/password/change
 const NEVER_WRITABLE_COLUMNS = {
   member: ['balance', 'freeze_balance', 'integral', 'commission_income', 'balance_mx', 'prize_cash', 'password'],
+  admin: ['password'],
 };
 
 // 审计日志表
@@ -315,7 +317,8 @@ function requirePermission(operation) {
     }
 
     // 只读表检查
-    if (READONLY_TABLES.includes(table) && ['create', 'update', 'delete', 'batchDelete'].includes(operation)) {
+    // 只读表检查（N49：七个写入口全拦——此前只拦四个）
+    if (READONLY_TABLES.includes(table) && ['create', 'update', 'delete', 'batchDelete', 'batchUpdate', 'batchStatus', 'import'].includes(operation)) {
       writeAudit(getDB(),req.admin,'permission_denied',table,req.body?.id || null,{operation,reason:'readonly'},req);
       return res.status(403).json({ code: 403, msg: `${table} es una tabla de solo lectura` });
     }
@@ -373,9 +376,74 @@ function audit(action) {
 
       return originalJson.call(this, body);
     };
+    // N49（G-82）：非 JSON 响应（res.send 送出的 CSV/ZIP）同样落一行审计——挂 send 钩子（幂等：json 与 send 只会走其一）
+    const originalSend = res.send;
+    res.send = function (body) {
+      res.send = originalSend;
+      try {
+        const db = getDB();
+        writeAudit(db, req.admin, action, req.params.table || req.path, null,
+          { method: req.method, http_code: res.statusCode, outcome: res.statusCode < 400 ? 'success' : 'failure', non_json: true }, req);
+      } catch { /* 审计失败不阻断响应 */ }
+      return originalSend.call(this, body);
+    };
     next();
   };
 }
+
+// ─────────── N49（G-82）：权限目录（页面与后端共用的唯一清单） ───────────
+// 资源.动作 → 方法 路径。包含：专用路由（admin-*.js）+ 通用增删改（表.动作，表取 admin-crud 的 ALLOWED_TABLES）。
+const CRUD_TABLES = require('../routes/admin-crud-tables');
+const CRUD_ACTIONS = ['list', 'detail', 'create', 'update', 'delete', 'batchDelete', 'batchUpdate', 'batchStatus', 'export', 'import'];
+const READONLY_CRUD_TABLES = ['prize_record', 'money_log', 'blind_box_order', 'probability_version', 'withdrawal', 'member_bank', 'admin_log', 'upload_files'];
+const SPECIAL_RESOURCES = {
+  cashout: ['list', 'update'],
+  boxmeta: ['list', 'update'],
+  digital_code: ['list', 'update'],
+  recycle_rate: ['list', 'update'],
+  mx_channel: ['list', 'update'],
+  region_config: ['list', 'update'],
+  banner: ['list', 'update'],
+  dashboard: ['list'],
+  agency: ['list', 'update', 'export'],
+  campaign: ['list', 'update', 'export'],
+  track: ['list', 'update', 'export'],
+  risk_rule: ['list', 'update'],
+  creative: ['list', 'update'],
+  wallet_grant: ['list', 'create', 'update'],
+  mx_shipping: ['list', 'detail', 'update'],
+  mx_kyc: ['list', 'detail', 'update'],
+  mx_uif_report: ['list', 'update', 'export'],
+  fair_open_record: ['list'],
+  mxpay_order: ['list'],
+  mx_wallet_ledger: ['list'],
+  shipping_setting: ['list', 'update'],
+  cashout_setting: ['list', 'update'],
+  banner_setting: ['list', 'update'],
+  service_config: ['list', 'update'],
+  self_exclusion: ['list'],
+  statistics_overall: ['list'],
+  statistics_user_game_summary: ['list'],
+
+  data_clean: ['list', 'update'],
+  complaint: ['list', 'update'],
+  complaint_reason: ['list', 'update'],
+  config_website: ['list', 'update'],
+  config_overseas: ['list', 'update'],
+  security_protect_settings: ['list', 'update'],
+};
+function buildPermissionCatalog() {
+  const catalog = {};
+  for (const [res, actions] of Object.entries(SPECIAL_RESOURCES)) {
+    for (const a of actions) catalog[`${res}.${a}`] = { resource: res, action: a };
+  }
+  for (const t of CRUD_TABLES) {
+    const actions = READONLY_CRUD_TABLES.includes(t) ? ['list', 'detail', 'export'] : CRUD_ACTIONS;
+    for (const a of actions) if (!catalog[`${t}.${a}`]) catalog[`${t}.${a}`] = { resource: t, action: a };
+  }
+  return catalog;
+}
+const PERMISSION_CATALOG = buildPermissionCatalog();
 
 module.exports = {
   adminAuth,
@@ -388,4 +456,10 @@ module.exports = {
   READONLY_TABLES,
   PROTECTED_TABLES,
   NEVER_WRITABLE_COLUMNS,
+  // N49：resourcePermission = resourceAs 的别名（admin.js 既有用法；路由文件统一从本文件取具名绑定器）
+  resourcePermission: (resource, action) => (req, res, next) => {
+    req.params.table = resource;
+    return requirePermission(action)(req, res, () => audit(action)(req, res, next));
+  },
+  PERMISSION_CATALOG,
 };

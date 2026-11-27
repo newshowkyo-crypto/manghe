@@ -109,12 +109,14 @@ router.get('/get_front_buttons', (req, res) => {
 });
 
 // ==================== 通用配置 ====================
+// N49（G-82）：与 /api/config/system 共用白名单（lib/public-config.js）——只出白名单键
 router.get('/get_general', (req, res) => {
   const db = getDB();
+  const { isPublicConfigKey } = require('../lib/public-config');
   const configs = db.prepare('SELECT * FROM sys_config').all();
   const configMap = {};
   for (const c of configs) {
-    configMap[c.key] = c.value;
+    if (isPublicConfigKey(c.key)) configMap[c.key] = c.value;
   }
   res.json({ code: 200, msg: 'success', data: configMap });
 });
@@ -169,13 +171,15 @@ router.get('/get_goods_menu', (req, res) => {
 router.get('/get_config', (req, res) => {
   const { type } = req.query;
   const db = getDB();
+  // N49（G-82）：同一份白名单——只出 key/value，且仅白名单键
+  const { isPublicConfigKey } = require('../lib/public-config');
   let configs;
   if (type) {
     configs = db.prepare('SELECT * FROM sys_config WHERE group_name = ?').all(type);
   } else {
     configs = db.prepare('SELECT * FROM sys_config').all();
   }
-  res.json({ code: 200, msg: 'success', data: configs });
+  res.json({ code: 200, msg: 'success', data: configs.filter((c) => isPublicConfigKey(c.key)).map((c) => ({ key: c.key, value: c.value })) });
 });
 
 router.get('/get_config/recharge', (req, res) => {

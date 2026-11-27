@@ -3,14 +3,14 @@
 const express = require('express');
 const crypto = require('crypto');
 const { getDB } = require('../lib/db');
-const { adminAuth, requirePermission, audit } = require('../middleware/admin-auth');
+const { adminAuth, resourcePermission: resourceAs } = require('../middleware/admin-auth');
 const QRCode = require('qrcode');
 const { buildZip } = require('../lib/zip-lite');
 
 const router = express.Router();
 
 // 层级树（按 member 展开 3 级）
-router.get('/agency/tree', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/agency/tree', adminAuth, resourceAs('agency', 'list'), (req, res) => {
   const db = getDB();
   const rootId = Number(req.query.member_id) || null;
   const rows = rootId
@@ -20,7 +20,7 @@ router.get('/agency/tree', adminAuth, requirePermission('list'), audit('list'), 
 });
 
 // 佣金报表：按代理汇总（应计/冻结/已结/取消）
-router.get('/agency/commissions', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/agency/commissions', adminAuth, resourceAs('agency', 'list'), (req, res) => {
   const db = getDB();
   const rows = db.prepare(`SELECT member_id,
     SUM(commission) total,
@@ -33,7 +33,7 @@ router.get('/agency/commissions', adminAuth, requirePermission('list'), audit('l
 });
 
 // 冻结/解冻/取消操作（写审计）
-router.post('/agency/commission/:id/:action', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/agency/commission/:id/:action', adminAuth, resourceAs('agency', 'update'), (req, res) => {
   const db = getDB();
   const { id, action } = req.params;
   const allowed = { freeze: 'frozen', unfreeze: 'settled', cancel: 'cancelled' };
@@ -48,7 +48,7 @@ router.post('/agency/commission/:id/:action', adminAuth, requirePermission('upda
 });
 
 // T+7 结算导出 CSV
-router.get('/agency/settlement.csv', adminAuth, requirePermission('export'), audit('export'), (req, res) => {
+router.get('/agency/settlement.csv', adminAuth, resourceAs('agency', 'export'), (req, res) => {
   const db = getDB();
   const rows = db.prepare(`SELECT l.id, l.member_id, m.mobile, l.from_member_id, l.base_amount, l.rate_bps, l.commission, l.status, l.created_at
     FROM commission_ledger_mx l LEFT JOIN member m ON m.id = l.member_id
@@ -61,7 +61,7 @@ router.get('/agency/settlement.csv', adminAuth, requirePermission('export'), aud
 });
 
 // 物料生成：ref_code → 短链 + 二维码 PNG + 西语文案包 → zip
-router.post('/agency/material', adminAuth, requirePermission('update'), audit('update'), async (req, res) => {
+router.post('/agency/material', adminAuth, resourceAs('agency', 'update'), async (req, res) => {
   try {
     const db = getDB();
     const { ref_code, base_url } = req.body || {};

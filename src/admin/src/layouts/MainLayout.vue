@@ -26,6 +26,7 @@
     <el-container>
       <el-header class="topbar">
         <span>{{ adminUser?.nickname || adminUser?.username || 'Admin' }}</span>
+        <el-button text @click="pwdVisible = true">Cambiar contraseña</el-button>
         <el-button text @click="handleLogout">Cerrar sesión</el-button>
       </el-header>
       <el-main>
@@ -33,17 +34,52 @@
         <router-view :key="$route.path" v-else />
       </el-main>
     </el-container>
+
+    <el-dialog v-model="pwdVisible" title="Cambiar contraseña" width="420px" :close-on-click-modal="false">
+      <el-form label-width="160px">
+        <el-form-item label="Contraseña actual"><el-input v-model="pwdForm.old_password" type="password" show-password /></el-form-item>
+        <el-form-item label="Nueva contraseña"><el-input v-model="pwdForm.new_password" type="password" show-password placeholder="Mín. 8 caracteres" /></el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="pwdVisible = false">Cancelar</el-button>
+        <el-button type="primary" :loading="pwdSaving" @click="changePassword">Guardar</el-button>
+      </template>
+    </el-dialog>
   </el-container>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { MODULES, PAGES } from '../registry/pages.js'
 import CrudEngine from '../components/CrudEngine.vue'
+import api from '../utils/api'
 
 const router = useRouter()
 const route = useRoute()
+
+const pwdVisible = ref(false)
+const pwdSaving = ref(false)
+const pwdForm = ref({ old_password: '', new_password: '' })
+
+const changePassword = async () => {
+  if (!pwdForm.value.old_password || pwdForm.value.new_password.length < 8) {
+    ElMessage.warning('La nueva contraseña debe tener al menos 8 caracteres')
+    return
+  }
+  pwdSaving.value = true
+  try {
+    await api.post('/password/change', pwdForm.value)
+    // 成功后现有会话已失效（session_version+1）：带新令牌回登录页重新登录
+    localStorage.removeItem('admin_token')
+    localStorage.removeItem('admin_user')
+    pwdVisible.value = false
+    ElMessage.success('Contraseña actualizada. Inicia sesión de nuevo.')
+    router.push('/login')
+  } catch (e) { /* interceptor */ }
+  pwdSaving.value = false
+}
 
 const modules = computed(() => {
   // 排除Home

@@ -2,12 +2,12 @@
 // /admin/campaign/*：列表 / 配置编辑 / 启停 / 参与报表（FirstOpen 关联）/ CSV 导出
 const express = require('express');
 const { getDB } = require('../lib/db');
-const { adminAuth, requirePermission, audit } = require('../middleware/admin-auth');
+const { adminAuth, resourcePermission: resourceAs } = require('../middleware/admin-auth');
 const engine = require('../lib/campaign-engine');
 
 const router = express.Router();
 
-router.get('/campaign/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/campaign/list', adminAuth, resourceAs('campaign', 'list'), (req, res) => {
   const db = getDB();
   const rows = db.prepare('SELECT * FROM campaign_config ORDER BY category, key').all();
   const data = rows.map((r) => {
@@ -27,7 +27,7 @@ router.get('/campaign/list', adminAuth, requirePermission('list'), audit('list')
   return res.json({ code: 200, msg: 'success', data: { campaigns: data } });
 });
 
-router.post('/campaign/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/campaign/update', adminAuth, resourceAs('campaign', 'update'), (req, res) => {
   const db = getDB();
   const { key, enabled, config_patch } = req.body || {};
   if (!key || !engine.getConfig(db, key)) return res.json({ code: 404, msg: 'La promoción no existe.', data: null });
@@ -35,7 +35,7 @@ router.post('/campaign/update', adminAuth, requirePermission('update'), audit('u
   return res.json({ code: 200, msg: 'success', data: updated });
 });
 
-router.get('/campaign/report.csv', adminAuth, requirePermission('export'), audit('export'), (req, res) => {
+router.get('/campaign/report.csv', adminAuth, resourceAs('campaign', 'export'), (req, res) => {
   const db = getDB();
   const rows = db.prepare(`SELECT config_key, count(*) participants, COALESCE(SUM(amount),0) granted
     FROM campaign_reward_log GROUP BY config_key`).all();

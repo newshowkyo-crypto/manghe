@@ -8,16 +8,17 @@ router.get('/index', (req, res) => {
   res.json({ code: 200, msg: 'success', data: { message: 'Config API' } });
 });
 
-// 系统配置
+// 系统配置（N49 / G-82：只返回白名单内的公开键——lib/public-config.js）
 router.get('/system', (req, res) => {
   const db = getDB();
+  const { isPublicConfigKey } = require('../lib/public-config');
   const configs = db.prepare('SELECT key, value FROM sys_config').all();
-  
+
   const data = {};
   configs.forEach(c => {
-    data[c.key] = c.value;
+    if (isPublicConfigKey(c.key)) data[c.key] = c.value;
   });
-  
+
   res.json({ code: 200, data });
 });
 

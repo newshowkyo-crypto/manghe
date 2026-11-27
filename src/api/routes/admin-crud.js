@@ -32,50 +32,8 @@ function rejectNeverWritable(table, objects) {
 // 排除系统表
 const EXCLUDED_TABLES = ['sqlite_sequence', 'admin_audit_log'];
 
-// 显式资源白名单（支持全部 93 页后台资源）
-const ALLOWED_TABLES = [
-  // 盲盒管理
-  'blind_box', 'blind_box_goods', 'blind_box_order', 'blind_box_buy',
-  'blind_box_lord_record', 'blind_box_match_guarantee_goods',
-  'blind_box_match_probability', 'blind_box_match_win_record',
-  'odds_group', 'odds_item', 'probability_version', 'prize_record', 'prize_give_log',
-  // 商品管理
-  'goods', 'goods_category', 'goods_menu', 'goods_order',
-  'integral_goods', 'integral_goods_category', 'integral_points_goods', 'integral_points_goods_category',
-  // 客户管理
-  'member', 'member_address', 'member_bank', 'member_card', 'member_coupon',
-  'member_level', 'member_consumption_level', 'member_tag', 'member_tag_rel',
-  'member_qiandao_log', 'money_log', 'popularize_log', 'withdrawal',
-  // 订单管理
-  'recharge_order', 'blind_box_order', 'goods_order',
-  // 营销管理
-  'coupon_template', 'coupon_shop', 'coupon_integral', 'coupon',
-  'card', 'cdkey', 'red_packet', 'sys_reward', 'task', 'newer_present',
-  // 系统管理
-  'sys_config', 'admin', 'admin_log', 'auth_group',
-  'front_button', 'advert', 'agreement', 'notice', 'news', 'news_category',
-  'short_link', 'upload_file', 'upload_files', 'app_version',
-  'currency', 'currency_rate', 'country_currency', 'exchange_rate',
-  'system_bank', 'version_manager',
-  'config_website', 'config_overseas', 'config_base', 'config_canshu',
-  'config_email', 'config_freight', 'config_upload', 'config_maintenance',
-  'config_recharge', 'config_transfer', 'config_qiandao', 'config_fenxiao',
-  'config_short_link', 'config_admin_safe',
-  // 福利管理
-  'welfare_pool', 'welfare_room', 'welfare_room_goods',
-  // 风控管理
-  'risk_alert', 'risk_settings', 'security_protect_log', 'security_protect_settings',
-  'security_log', 'payment_risk_log', 'payment_chargeback_log',
-  // 合规管理
-  'compliance_region', 'draw_audit',
-  // 投诉与售后
-  'complaint', 'complaint_reason', 'complaint_message',
-  // 其他
-  'tower_level', 'tower_levels', 'lord_record', 'ddp_guarantee_goods',
-  'ddp_probability', 'ddp_record', 'cooperation', 'cooperation_apply',
-  'buy_plan', 'qiandao_log', 'rank_info', 'rank_prize_log',
-  'consumption_level', 'idempotency_log',
-];
+// 显式资源白名单（N49：与 routes/admin-crud-tables.js 为同一份清单——PERMISSION_CATALOG 亦从它生成）
+const ALLOWED_TABLES = require('./admin-crud-tables');
 
 // 允许写入的字段白名单（按表）
 const ALLOWED_FIELDS = {
@@ -126,7 +84,7 @@ const ALLOWED_FIELDS = {
   task: ['name', 'reward', 'status'],
   newer_present: ['name', 'reward', 'status'],
   sys_config: ['key', 'value', 'group_name', 'label'],
-  admin: ['username', 'password', 'nickname', 'group_id', 'status', 'last_login'],
+  admin: ['username', 'nickname', 'group_id', 'status', 'last_login'], // N49（G-26/G-82）：password 出白名单——改密只走 POST /admin/password/change；通用写入口出现 admin.password → 400 整笔不写
   admin_log: ['admin_id', 'action', 'url', 'ip'],
   auth_group: ['name', 'rules', 'status'],
   front_button: ['key', 'label', 'icon', 'link', 'sort', 'status'],
@@ -302,7 +260,8 @@ router.post('/:table/create', adminAuth, requirePermission('create'), audit('cre
   const body = filterFields(req.body, allowed);
   // LOOP-K N03（G-26）：新建盒子一律下架——显式写入 status=0，不依赖表默认值，请求体带 status:1 也不生效
   if (table === 'blind_box') body.status = 0;
-  if(table==='admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password))body.password=require('bcryptjs').hashSync(body.password,10);
+  // N49（G-26）：新建管理员仍可带明文口令（password/create 专用路径），落库前哈希
+  if (table === 'admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password)) body.password = require('bcryptjs').hashSync(body.password, 10);
   const keys = Object.keys(body).filter(k => k !== 'id');
   if (!keys.length) return res.json({ code: 400, msg: 'Datos vacíos o campo no permitido.' });
   const cols = keys.join(', ');
@@ -333,11 +292,10 @@ router.post('/:table/update', adminAuth, requirePermission('update'), audit('upd
   if (nwHit) return res.json({ code: 400, msg: 'ERR_FIELD_NOT_WRITABLE', data: { field: nwHit } });
   const allowed = getWritableFields(db, table);
   const body = filterFields(rawBody, allowed);
-  if(table==='admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password))body.password=require('bcryptjs').hashSync(body.password,10);
   const keys = Object.keys(body).filter(k => k !== 'id');
   if (!keys.length) return res.json({ code: 400, msg: 'Datos vacíos o campo no permitido.' });
   let set = keys.map(k => `${k} = ?`).join(', ');
-  if(table==='admin' && keys.some(k=>['password','group_id','status'].includes(k)))set+=', session_version = session_version + 1';
+  if(table==='admin' && keys.some(k=>['group_id','status'].includes(k)))set+=', session_version = session_version + 1'; // N49：password 已出白名单（改密走专用接口）
   const params = keys.map(k => body[k]);
   // H4: 汇率修改审计——记录修改前后的值
   const rateAudit = {};

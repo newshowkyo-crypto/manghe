@@ -244,7 +244,7 @@ router.post('/:table/:action', adminAuth, (req, res, next) => {
 // ============ /admin/mxpsp/channels 通道配置 ============
 const CHANNELS_KEY = 'mx_channels';
 
-router.get('/mxpsp/channels/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/mxpsp/channels/list', adminAuth, resourceAs('mx_channel', 'list'), (req, res) => {
   const db = getDB();
   const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(CHANNELS_KEY);
   let channels;
@@ -255,7 +255,7 @@ router.get('/mxpsp/channels/list', adminAuth, requirePermission('list'), audit('
   return res.json({ code: 200, msg: 'success', data: { channels } });
 });
 
-router.post('/mxpsp/channels/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/mxpsp/channels/update', adminAuth, resourceAs('mx_channel', 'update'), (req, res) => {
   const db = getDB();
   const { channels } = req.body || {};
   if (!Array.isArray(channels)) return res.json({ code: 400, msg: 'El arreglo channels es obligatorio.', data: null });
@@ -283,7 +283,7 @@ function normalizeWhatsAppDigits(raw) {
   return null;
 }
 
-router.get('/mx/service_config', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/mx/service_config', adminAuth, resourceAs('service_config', 'list'), (req, res) => {
   const db = getDB();
   const row = db.prepare('SELECT value FROM sys_config WHERE key = ?').get(SERVICE_CONFIG_KEY);
   let cfg = {};
@@ -291,7 +291,7 @@ router.get('/mx/service_config', adminAuth, requirePermission('list'), audit('li
   return res.json({ code: 200, msg: 'success', data: { config: cfg, whatsapp: cfg.whatsapp || '' } });
 });
 
-router.post('/mx/service_config', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/mx/service_config', adminAuth, resourceAs('service_config', 'update'), (req, res) => {
   const db = getDB();
   const { whatsapp } = req.body || {};
   const row = db.prepare('SELECT value FROM sys_config WHERE key = ?').get(SERVICE_CONFIG_KEY);
@@ -312,7 +312,7 @@ router.post('/mx/service_config', adminAuth, requirePermission('update'), audit(
 });
 
 // ============ /admin/mx/self_exclusion 自助排除名单（LOOP-K N24 / G-55；只读，后台不提供解除） ============
-router.get('/mx/self_exclusion/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/mx/self_exclusion/list', adminAuth, resourceAs('self_exclusion', 'list'), (req, res) => {
   const db = getDB();
   const excludedNow = require('../lib/self-exclusion');
   const rows = db.prepare("SELECT id, mobile, nickname, self_excluded_at, self_excluded_until FROM member WHERE self_excluded_at IS NOT NULL ORDER BY self_excluded_at DESC LIMIT 500").all();
@@ -328,7 +328,7 @@ router.get('/mx/self_exclusion/list', adminAuth, requirePermission('list'), audi
   return res.json({ code: 200, msg: 'success', data: { list } });
 });
 
-router.get('/recycle/rates/list', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/recycle/rates/list', adminAuth, resourceAs('recycle_rate', 'list'), (req, res) => {
   const db = getDB();
   const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
   let rates;
@@ -337,7 +337,7 @@ router.get('/recycle/rates/list', adminAuth, requirePermission('list'), audit('l
   return res.json({ code: 200, msg: 'success', data: { rates } });
 });
 
-router.post('/recycle/rates/update', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/recycle/rates/update', adminAuth, resourceAs('recycle_rate', 'update'), (req, res) => {
   const db = getDB();
   const { rates } = req.body || {};
   if (!rates || typeof rates !== 'object') return res.json({ code: 400, msg: 'rates es obligatorio.', data: null });
@@ -352,7 +352,7 @@ router.post('/recycle/rates/update', adminAuth, requirePermission('update'), aud
 });
 
 // 刷新：把全局费率刷进全部 MX 商品 mx_meta.cashout_rate_bps（recycle.js 读取优先级：mx_meta > 全局）
-router.post('/recycle/rates/refresh', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/recycle/rates/refresh', adminAuth, resourceAs('recycle_rate', 'update'), (req, res) => {
   const db = getDB();
   const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(RATES_KEY);
   if (!row) return res.json({ code: 400, msg: 'Guarda rates primero.', data: null });
@@ -375,7 +375,7 @@ router.post('/recycle/rates/refresh', adminAuth, requirePermission('update'), au
 });
 
 // ============ /admin/fair/audit EV 实时报告 ============
-router.get('/fair/audit', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/fair/audit', adminAuth, resourceAs('boxmeta', 'list'), (req, res) => {
   const db = getDB();
   const rows = boxEVSnapshots(db).map((b) => ({
     box_id: b.box_id,
@@ -393,7 +393,7 @@ router.get('/fair/audit', adminAuth, requirePermission('list'), audit('list'), (
 // GET/POST /admin/region/config：region_policy（开放/维护名单）+ cashout_country（按国 fee/min 覆盖）
 // BR/AR 永不可开（服务端硬校验，同 region-policy 端点兜底——LOOP-E 红线 5）
 const REGION_HARD_BLOCKED_E15 = ['BR', 'AR'];
-router.get('/region/config', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/region/config', adminAuth, resourceAs('region_config', 'list'), (req, res) => {
   const db = getDB();
   const rp = db.prepare("SELECT value FROM track_settings WHERE key = 'region_policy'").get();
   const cc = db.prepare("SELECT value FROM track_settings WHERE key = 'cashout_country'").get();
@@ -411,7 +411,7 @@ router.get('/region/config', adminAuth, requirePermission('list'), audit('list')
   return res.json({ code: 200, msg: 'success', data: { region_policy: regionPolicy, cashout_country: cashoutCountry, effective, hard_blocked: REGION_HARD_BLOCKED_E15, channels: require('../services/psp-gateway').CHANNELS_BY_COUNTRY } });
 });
 
-router.post('/region/config', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/region/config', adminAuth, resourceAs('region_config', 'update'), (req, res) => {
   const db = getDB();
   const { region_policy, cashout_country } = req.body || {};
   if (region_policy) {
@@ -526,7 +526,7 @@ router.post('/settings/banner_ratio', adminAuth, resourceAs('banner_setting', 'u
 
 // ============ 商品 mx_meta 编辑（H03 / LOOP-G） ============
 // H04：7 日趋势（充值/注册/开盒三序列；adminAuth）
-router.get('/stats/daily', adminAuth, requirePermission('list'), (req, res) => {
+router.get('/stats/daily', adminAuth, resourceAs('dashboard', 'list'), (req, res) => {
   const days = Math.min(30, Math.max(1, Number(req.query.days) || 7));
   const db = getDB();
   const dayList = [];
@@ -538,14 +538,14 @@ router.get('/stats/daily', adminAuth, requirePermission('list'), (req, res) => {
   return res.json({ code: 200, msg: 'success', data: { days: dayList, deposits, registers, opens } });
 });
 
-router.get('/boxes_lite', adminAuth, requirePermission('list'), (req, res) => {
+router.get('/boxes_lite', adminAuth, resourceAs('boxmeta', 'list'), (req, res) => {
   const boxes = getDB().prepare('SELECT id, name FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id').all();
   return res.json({ code: 200, msg: 'success', data: { boxes } });
 });
 
 // GET /admin/boxmeta/:boxId：盒+品列表（解析 mx_meta）+ EV 快照
 // POST /admin/boxmeta/:boxId：批量保存——服务端守卫 Σodds=10000、EV≥price 本国币、非负整数（红线：运营可改不可改坏）
-router.get('/boxmeta/:boxId', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/boxmeta/:boxId', adminAuth, resourceAs('boxmeta', 'list'), (req, res) => {
   const db = getDB();
   const boxId = Number(req.params.boxId);
   const box = db.prepare('SELECT id, name, price, extra_config, status FROM blind_box WHERE id = ?').get(boxId);
@@ -561,7 +561,7 @@ router.get('/boxmeta/:boxId', adminAuth, requirePermission('list'), audit('list'
   return res.json({ code: 200, msg: 'success', data: { box_id: boxId, name: box.name, price_cents: price, items, ev: evr } });
 });
 
-router.post('/boxmeta/:boxId', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/boxmeta/:boxId', adminAuth, resourceAs('boxmeta', 'update'), (req, res) => {
   const db = getDB();
   const boxId = Number(req.params.boxId);
   const { price_cents, items } = req.body || {};
@@ -623,7 +623,7 @@ router.post('/boxmeta/:boxId', adminAuth, requirePermission('update'), audit('up
 });
 
 // ============ banner 管理（H02） ============
-router.get('/banners', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/banners', adminAuth, resourceAs('banner', 'list'), (req, res) => {
   const db = getDB();
   const row = db.prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
   let banners = [];
@@ -638,7 +638,7 @@ router.get('/banners', adminAuth, requirePermission('list'), audit('list'), (req
   return res.json({ code: 200, msg: 'success', data: { banners, ratio } });
 });
 
-router.post('/banners', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/banners', adminAuth, resourceAs('banner', 'update'), (req, res) => {
   const db = getDB();
   const { banners } = req.body || {};
   if (!Array.isArray(banners)) return res.json({ code: 400, msg: 'El arreglo banners es obligatorio.', data: null });
@@ -656,7 +656,7 @@ router.post('/banners', adminAuth, requirePermission('update'), audit('update'),
 // ============ admin cashout 审核动作（J17 状态机对接；D-J2 两步版） ============
 // real 代付态：先在事务外 async 创建代付单（网络调用）拿回执号，再 transition 落 paid（同步事务纯落库）；
 // 预创建失败 → 状态留 approved 可重试（不落无回执 paid）。mock 态：transition 内同步生成（现状不变）。
-router.post('/cashout/:cashout_id/:action', adminAuth, requirePermission('update'), audit('update'), async (req, res) => {
+router.post('/cashout/:cashout_id/:action', adminAuth, resourceAs('cashout', 'update'), async (req, res) => {
   const db = getDB();
   const { cashout_id, action } = req.params;
   if (!['approved', 'paid', 'rejected'].includes(action)) return res.json({ code: 400, msg: 'action debe ser approved|paid|rejected.', data: null });
@@ -677,7 +677,7 @@ router.post('/cashout/:cashout_id/:action', adminAuth, requirePermission('update
 });
 
 // ============ admin cashout 队列 ============
-router.get('/cashout/queue', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/cashout/queue', adminAuth, resourceAs('cashout', 'list'), (req, res) => {
   const db = getDB();
   const status = req.query.status || 'review';
   const rows = db.prepare('SELECT * FROM cashout WHERE status = ? ORDER BY id DESC LIMIT 100').all(String(status));
@@ -687,7 +687,7 @@ router.get('/cashout/queue', adminAuth, requirePermission('list'), audit('list')
 // ============ admin 数字码导入（L07 工具的后台入口——运营免 CLI） ============
 // POST /admin/digital_codes/import  body {csv: "goods_id,vendor,code\n...", dry_run?:true}
 // 幂等（UNIQUE(code,vendor) OR IGNORE）；seed_pool 拒绝；与 CLI scripts/import-digital-codes.js 同一实现
-router.post('/digital_codes/import', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/digital_codes/import', adminAuth, resourceAs('digital_code', 'update'), (req, res) => {
   const db = getDB();
   const { csv, dry_run: dryRun } = req.body || {};
   if (!csv || !String(csv).trim()) return res.json({ code: 422, msg: 'ERR_CSV_EMPTY: el contenido csv es obligatorio (formato goods_id,vendor,code)', data: null });
@@ -705,7 +705,7 @@ router.post('/digital_codes/import', adminAuth, requirePermission('update'), aud
 });
 
 // 码池库存总览（真实码/假码分列，运营补货依据）
-router.get('/digital_codes/stock', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/digital_codes/stock', adminAuth, resourceAs('digital_code', 'list'), (req, res) => {
   const db = getDB();
   const rows = db.prepare(`
     SELECT g.id AS goods_id, g.name,

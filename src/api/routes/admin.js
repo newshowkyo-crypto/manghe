@@ -11,7 +11,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { getDB } = require('../lib/db');
 const { adminAuth, filterSensitiveFields } = require('../middleware/admin-auth');
-const { createLoginRateLimiter } = require('../lib/security');
+// N49：共用限流器不再挂后台登录（连续失败锁定覆盖该防护；不改 lib/security 本身）
 
 const router = express.Router();
 function resourcePermission(resource,action){
@@ -23,27 +23,75 @@ function resourcePermission(resource,action){
 }
 const JWT_SECRET = require('../lib/secret').resolveJwtSecret();
 
-// 登录速率限制：15分钟内最多5次尝试
-const loginLimiter = createLoginRateLimiter(900000, 5);
+// N49（G-82）：后台登录连续失败锁定——按用户名计数（不论账号是否存在），连续失败 5 次锁 15 分钟。
+// 内存计数（无迁移）；时钟可注入（N49_ADMIN_LOCK_NOW 覆盖测试）。判断在共用限流器之前，只挂后台登录这一处。
+const ADMIN_LOCK_MAX_FAILS = 5;
+const ADMIN_LOCK_WINDOW_MS = 15 * 60 * 1000;
+const adminLockFails = new Map(); // username(小写) -> { count, until }（until 非空=锁定中）
+function adminLockNow() {
+  if (process.env.N49_ADMIN_LOCK_NOW) return Number(process.env.N49_ADMIN_LOCK_NOW);
+  return Date.now();
+}
+function adminLockCheck(username) {
+  const key = String(username || '').toLowerCase();
+  const rec = adminLockFails.get(key);
+  if (!rec) return { locked: false };
+  if (rec.until != null) {
+    if (adminLockNow() < rec.until) return { locked: true, retry_after_s: Math.ceil((rec.until - adminLockNow()) / 1000) };
+    adminLockFails.delete(key); // 锁定期满恢复
+  }
+  return { locked: false };
+}
+function adminLockRecordFail(username) {
+  const key = String(username || '').toLowerCase();
+  const rec = adminLockFails.get(key) || { count: 0, until: null };
+  rec.count += 1;
+  if (rec.count >= ADMIN_LOCK_MAX_FAILS) { rec.until = adminLockNow() + ADMIN_LOCK_WINDOW_MS; rec.count = 0; }
+  adminLockFails.set(key, rec);
+}
+function adminLockReset(username) { adminLockFails.delete(String(username || '').toLowerCase()); }
+function auditLogin(req, action) {
+  try {
+    const db = getDB();
+    const uname = String((req.body || {}).username || '');
+    db.prepare(`INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
+      VALUES (?, ?, ?, 'admin_login', NULL, ?, ?, ?)`)
+      .run(null, uname, action, JSON.stringify({ username: uname }), req.ip || null, (req.headers['user-agent'] || '').substring(0, 500) || null);
+  } catch { /* 审计失败不阻断登录 */ }
+}
 
 // 后台登录
-router.post('/login', loginLimiter, (req, res) => {
+router.post('/login', (req, res) => {
   const { username, password } = req.body;
 
   if (!username || !password) {
     return res.json({ code: 400, msg: 'Usuario y contraseña son obligatorios.' });
   }
 
+  // N49（G-82）：连续失败锁定先于限流器——期间口令正确也拒绝
+  const lock = adminLockCheck(username);
+  if (lock.locked) {
+    auditLogin(req, 'login_locked');
+    return res.status(429).json({ code: 429, msg: 'ERR_ADMIN_LOCKED: Cuenta bloqueada temporalmente por intentos fallidos. Intenta de nuevo en ' + lock.retry_after_s + ' segundos.' });
+  }
+
   const db = getDB();
   const admin = db.prepare('SELECT * FROM admin WHERE username = ?').get(username);
 
   if (!admin || admin.status !== 1) {
+    adminLockRecordFail(username);
+    auditLogin(req, 'login_failed');
     return res.json({ code: 400, msg: 'El administrador no existe o está desactivado.' });
   }
 
   if (!bcrypt.compareSync(password, admin.password)) {
+    adminLockRecordFail(username);
+    auditLogin(req, 'login_failed');
     return res.json({ code: 400, msg: 'Contraseña incorrecta.' });
   }
+
+  adminLockReset(username);
+  auditLogin(req, 'login_success');
 
   // 更新登录时间
   db.prepare(`UPDATE admin SET last_login = datetime('now') WHERE id = ?`).run(admin.id);
@@ -71,7 +119,7 @@ router.post('/login', loginLimiter, (req, res) => {
   const token = jwt.sign(
     { id: admin.id, username: admin.username, role, group_id: admin.group_id,auth_state:require('../lib/session-state').fingerprint('admin',admin,JWT_SECRET) },
     JWT_SECRET,
-    { expiresIn: '24h' }
+    { expiresIn: '12h' } // N49（G-82）：管理员令牌有效期 ≤ 12 小时，过期重新登录
   );
 
   const safeAdmin = filterSensitiveFields(admin);
@@ -397,7 +445,7 @@ router.get('/data_clean/list', adminAuth, resourcePermission('data_clean','list'
 });
 
 // 执行数据清理
-router.post('/data_clean/execute', adminAuth, resourcePermission('data_clean','execute'), (req, res) => {
+router.post('/data_clean/execute', adminAuth, resourcePermission('data_clean','update'), (req, res) => {
   const db = getDB();
   try {
     const { key } = req.body;
@@ -567,6 +615,50 @@ router.get('/auth/permissions', adminAuth, resourcePermission('auth_group','list
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
   }
+});
+
+// N49（G-82）：权限目录下发——权限管理页与后端共用的唯一清单（PERMISSION_CATALOG）
+router.get('/auth/catalog', adminAuth, resourcePermission('auth_group','list'), (req, res) => {
+  const { PERMISSION_CATALOG } = require('../middleware/admin-auth');
+  return res.json({ code: 200, msg: 'success', data: { catalog: PERMISSION_CATALOG } });
+});
+
+// ==================== N49（G-26/G-82）：管理员改密专用接口 ====================
+// 当前管理员凭旧口令改自己的口令；通用增删改的 admin.password 已出白名单（admin-crud.js）。
+// 成功：写审计、session_version+1（现有会话全部失效）、返回新令牌。
+router.post('/password/change', adminAuth, (req, res) => {
+  const db = getDB();
+  const { old_password, new_password } = req.body || {};
+  if (!old_password || !new_password) return res.json({ code: 400, msg: 'La contraseña actual y la nueva son obligatorias.', data: null });
+  if (typeof new_password !== 'string' || new_password.length < 8) return res.json({ code: 422, msg: 'ERR_BAD_PASSWORD: la nueva contraseña debe tener al menos 8 caracteres', data: null });
+  const row = db.prepare('SELECT * FROM admin WHERE id = ?').get(req.admin.id);
+  if (!row || !bcrypt.compareSync(old_password, row.password)) {
+    return res.json({ code: 422, msg: 'ERR_OLD_PASSWORD: la contraseña actual no es correcta', data: null });
+  }
+  if (bcrypt.compareSync(new_password, row.password)) {
+    return res.json({ code: 422, msg: 'ERR_SAME_PASSWORD: la nueva contraseña debe ser distinta de la actual', data: null });
+  }
+  const hash = bcrypt.hashSync(new_password, 10);
+  const tx = db.transaction(() => {
+    db.prepare('UPDATE admin SET password = ?, session_version = session_version + 1 WHERE id = ?').run(hash, req.admin.id);
+    db.prepare(`INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
+      VALUES (?, ?, 'password_change', 'admin', ?, ?, ?, ?)`)
+      .run(req.admin.id, req.admin.username, String(req.admin.id), JSON.stringify({ via: 'password/change' }), req.ip || null, (req.headers['user-agent'] || '').substring(0, 500) || null);
+  });
+  tx();
+  const fresh = db.prepare('SELECT * FROM admin WHERE id = ?').get(req.admin.id);
+  const group = db.prepare('SELECT * FROM auth_group WHERE id = ?').get(fresh.group_id);
+  let role = 'viewer';
+  try {
+    const rules = JSON.parse(group?.rules || '[]');
+    if (rules.includes('*')) role = 'superadmin';
+  } catch { /* keep viewer */ }
+  const token = jwt.sign(
+    { id: fresh.id, username: fresh.username, role, group_id: fresh.group_id, auth_state: require('../lib/session-state').fingerprint('admin', fresh, JWT_SECRET) },
+    JWT_SECRET,
+    { expiresIn: '12h' }
+  );
+  return res.json({ code: 200, msg: 'Contraseña actualizada. Inicia sesión de nuevo con la nueva contraseña.', data: { token } });
 });
 
 module.exports = router;

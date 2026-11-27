@@ -3,7 +3,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const { getDB } = require('../lib/db');
-const { adminAuth, requirePermission, audit } = require('../middleware/admin-auth');
+const { adminAuth, resourcePermission: resourceAs } = require('../middleware/admin-auth');
 const capi = require('../services/capi');
 
 const router = express.Router();
@@ -11,7 +11,7 @@ const router = express.Router();
 const maskToken = (t) => (t && t.length > 4 ? '*'.repeat(Math.max(0, String(t).length - 4)) + String(t).slice(-4) : '');
 
 // ============ settings（事件映射/测试码/TRACK_MOCK/凭证打码回显） ============
-router.get('/track/settings', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/track/settings', adminAuth, resourceAs('track', 'list'), (req, res) => {
   const db = getDB();
   const s = capi.getSettings(db);
   return res.json({
@@ -26,7 +26,7 @@ router.get('/track/settings', adminAuth, requirePermission('list'), audit('list'
   });
 });
 
-router.post('/track/settings', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/track/settings', adminAuth, resourceAs('track', 'update'), (req, res) => {
   const db = getDB();
   const { track_mock, meta, tiktok, events } = req.body || {};
   const s = capi.getSettings(db);
@@ -40,7 +40,7 @@ router.post('/track/settings', adminAuth, requirePermission('update'), audit('up
 });
 
 // ============ links：长链/短链生成 + 列表 + 暂停恢复 ============
-router.get('/track/links', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/track/links', adminAuth, resourceAs('track', 'list'), (req, res) => {
   const db = getDB();
   const origin = req.headers.origin || `http://localhost:${process.env.PORT || 3000}`;
   const rows = db.prepare('SELECT * FROM track_link ORDER BY id DESC LIMIT 200').all().map((r) => ({
@@ -51,7 +51,7 @@ router.get('/track/links', adminAuth, requirePermission('list'), audit('list'), 
   return res.json({ code: 200, msg: 'success', data: { links: rows } });
 });
 
-router.post('/track/links', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/track/links', adminAuth, resourceAs('track', 'update'), (req, res) => {
   const db = getDB();
   const { target_url, label, channel, kol_code } = req.body || {};
   if (!target_url) return res.json({ code: 400, msg: 'target_url es obligatorio.', data: null });
@@ -64,7 +64,7 @@ router.post('/track/links', adminAuth, requirePermission('update'), audit('updat
 });
 
 // 长链模板生成（§9 长链：utm/click_id 占位符）
-router.post('/track/links/longurl', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/track/links/longurl', adminAuth, resourceAs('track', 'update'), (req, res) => {
   const { base_url, utm_source, utm_campaign, ref_code, ttclid, fbclid, gclid } = req.body || {};
   if (!base_url) return res.json({ code: 400, msg: 'base_url es obligatorio.', data: null });
   const q = new URLSearchParams();
@@ -78,7 +78,7 @@ router.post('/track/links/longurl', adminAuth, requirePermission('update'), audi
   return res.json({ code: 200, msg: 'success', data: { long_url: `${base_url}?${q.toString()}` } });
 });
 
-router.post('/track/links/:id/:action', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/track/links/:id/:action', adminAuth, resourceAs('track', 'update'), (req, res) => {
   const db = getDB();
   const { id, action } = req.params;
   if (!['pause', 'resume'].includes(action)) return res.json({ code: 400, msg: 'action debe ser pause|resume.', data: null });
@@ -88,7 +88,7 @@ router.post('/track/links/:id/:action', adminAuth, requirePermission('update'), 
 });
 
 // ============ kol 码 CRUD ============
-router.get('/track/kol', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/track/kol', adminAuth, resourceAs('track', 'list'), (req, res) => {
   const db = getDB();
   const rows = db.prepare('SELECT * FROM kol_code ORDER BY id DESC LIMIT 200').all().map((r) => ({
     ...r,
@@ -97,7 +97,7 @@ router.get('/track/kol', adminAuth, requirePermission('list'), audit('list'), (r
   return res.json({ code: 200, msg: 'success', data: { kols: rows } });
 });
 
-router.post('/track/kol', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/track/kol', adminAuth, resourceAs('track', 'update'), (req, res) => {
   const db = getDB();
   const { code, alias, rate_bps, owner_member_id } = req.body || {};
   const finalCode = code || 'KOL' + crypto.randomBytes(3).toString('hex').toUpperCase();
@@ -110,7 +110,7 @@ router.post('/track/kol', adminAuth, requirePermission('update'), audit('update'
   return res.json({ code: 200, msg: 'success', data: db.prepare('SELECT * FROM kol_code WHERE code = ?').get(finalCode) });
 });
 
-router.post('/track/kol/:id/:action', adminAuth, requirePermission('update'), audit('update'), (req, res) => {
+router.post('/track/kol/:id/:action', adminAuth, resourceAs('track', 'update'), (req, res) => {
   const db = getDB();
   const { id, action } = req.params;
   if (action === 'suspend' || action === 'activate') {
@@ -125,7 +125,7 @@ router.post('/track/kol/:id/:action', adminAuth, requirePermission('update'), au
 });
 
 // ============ reports：按链接 / 按渠道 / 按 KOL 码（日期区间） ============
-router.get('/track/reports', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
+router.get('/track/reports', adminAuth, resourceAs('track', 'list'), (req, res) => {
   const db = getDB();
   const from = req.query.from || '2000-01-01';
   const to = req.query.to || '2099-12-31';
@@ -163,7 +163,7 @@ router.get('/track/reports', adminAuth, requirePermission('list'), audit('list')
   return res.json({ code: 200, msg: 'success', data: { by_link: byLink, by_channel: byChannel, by_country: byCountry, by_country_deposits: byCountryDeposits, fx_missing: fxMissing, by_kol: byKol } });
 });
 
-router.get('/track/reports.csv', adminAuth, requirePermission('export'), audit('export'), (req, res) => {
+router.get('/track/reports.csv', adminAuth, resourceAs('track', 'export'), (req, res) => {
   const db = getDB();
   const from = req.query.from || '2000-01-01';
   const to = req.query.to || '2099-12-31';
