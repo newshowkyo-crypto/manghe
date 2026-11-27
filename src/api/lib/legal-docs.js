@@ -11,16 +11,34 @@ const DOC_SET = new Set(DOC_TYPES);
 
 /** 单篇文档列表：只含五个单篇标识里 status=1 的行，按 sort,id 排序；不带 content */
 function listDocs(db) {
-  const rows = db.prepare(`SELECT type, title, sort, updated_at FROM agreement WHERE status = 1 ORDER BY sort, id`).all();
+  // L45：只列 legal_status='approved' 的行（draft/pending_legal 不下发 H5）
+  const rows = db.prepare(`SELECT type, title, sort, updated_at, version, language, legal_status FROM agreement WHERE status = 1 AND (legal_status = 'approved' OR legal_status IS NULL) ORDER BY sort, id`).all();
   return rows.filter((r) => DOC_SET.has(r.type));
 }
 
 /** 取单篇文档（含 content）；不存在或 status≠1 → null */
 function getDoc(db, type) {
   if (!DOC_SET.has(type)) return null;
-  const row = db.prepare(`SELECT type, title, content, sort, status, updated_at FROM agreement WHERE type = ?`).get(type);
+  const row = db.prepare(`SELECT type, title, content, sort, status, updated_at, version, language, legal_status, effective_at FROM agreement WHERE type = ?`).get(type);
   if (!row || row.status !== 1) return null;
-  return { type: row.type, title: row.title, content: row.content, sort: row.sort, updated_at: row.updated_at };
+  // L45：法务状态守卫——draft/pending_legal 不下发 content（legal_reason 供诊断）
+  const legalStatus = row.legal_status || 'approved'; // 旧行（列后加）视为已批准
+  if (legalStatus !== 'approved') return { type: row.type, title: row.title, content: null, sort: row.sort, updated_at: row.updated_at, version: row.version, language: row.language, legal_status: legalStatus, unavailable: true };
+  return { type: row.type, title: row.title, content: row.content, sort: row.sort, updated_at: row.updated_at, version: row.version || 1, language: row.language || 'es-MX', legal_status: legalStatus, effective_at: row.effective_at };
+}
+
+/** 用户接受记录（幂等：UNIQUE(member,type,version)） */
+function acceptDoc(db, memberId, type) {
+  const row = getDoc(db, type);
+  if (!row || row.unavailable || !row.version) return { ok: false, reason: row && row.legal_status !== 'approved' ? 'pending_legal' : 'not-found' };
+  db.prepare('INSERT OR IGNORE INTO agreement_acceptance (member_id, agreement_type, version) VALUES (?, ?, ?)').run(memberId, type, row.version);
+  const got = db.prepare('SELECT accepted_at FROM agreement_acceptance WHERE member_id = ? AND agreement_type = ? AND version = ?').get(memberId, type, row.version);
+  return { ok: true, version: row.version, accepted_at: got && got.accepted_at };
+}
+
+/** 查询用户对某协议的接受记录 */
+function getAcceptance(db, memberId, type) {
+  return db.prepare('SELECT agreement_type, version, accepted_at FROM agreement_acceptance WHERE member_id = ? AND agreement_type = ? ORDER BY version DESC LIMIT 1').get(memberId, type) || null;
 }
 
 // ───────── N31：占位符渲染 ─────────
@@ -123,4 +141,4 @@ function listCampaignRules(db) {
   return { items, missing };
 }
 
-module.exports = { DOC_TYPES, FAMILIES, listDocs, getDoc, renderText, listFaq, listCampaignRules, cfgValues, pctFromBps };
+module.exports = { DOC_TYPES, FAMILIES, listDocs, getDoc, acceptDoc, getAcceptance, renderText, listFaq, listCampaignRules, cfgValues, pctFromBps };
