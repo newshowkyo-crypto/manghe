@@ -1,6 +1,6 @@
 <template>
   <div class="user-summary">
-    <h2>User Balance Summary</h2>
+    <h2>Resumen de saldos</h2>
     <div class="stats-grid">
       <div class="stat-card" v-for="s in stats" :key="s.label">
         <div class="stat-value">{{ s.value }}</div>
@@ -8,12 +8,17 @@
       </div>
     </div>
     <el-table :data="tableData" border style="margin-top: 20px">
-      <el-table-column prop="user_id" label="User ID" width="100" />
-      <el-table-column prop="nickname" label="Nickname" width="150" />
-      <el-table-column prop="total_recharge" label="Total Recharge" width="120" />
-      <el-table-column prop="total_draw" label="Total Draw" width="120" />
-      <el-table-column prop="total_prize" label="TotalMediumPrize" width="120" />
-      <el-table-column prop="balance" label="Balance" width="120" />
+      <el-table-column prop="user_id" label="ID de socio" width="100" />
+      <el-table-column prop="nickname" label="Alias" width="150" />
+      <el-table-column label="Saldo de aperturas" width="140">
+        <template #default="{ row }">{{ fmtMoney(row.balance_mx, row.currency_code) }}</template>
+      </el-table-column>
+      <el-table-column label="Saldo retirable" width="140">
+        <template #default="{ row }">{{ fmtMoney(row.prize_cash, row.currency_code) }}</template>
+      </el-table-column>
+      <el-table-column prop="total_recharge" label="Recargas acumuladas" width="140" />
+      <el-table-column prop="total_draw" label="Aperturas" width="90" />
+      <el-table-column prop="total_prize" label="Premios" width="90" />
     </el-table>
   </div>
 </template>
@@ -22,13 +27,19 @@
 import { ref, onMounted } from 'vue'
 import api from '../../utils/api'
 
+// N50：本站口径——两池余额（主单位）与流水汇总；不再读旧表、无 ¥
 const stats = ref([
-  { label: 'TotalUser', value: 0 },
-  { label: 'Total Recharge', value: '¥0' },
-  { label: 'Total Draw', value: '¥0' },
-  { label: 'TotalMediumPrize', value: '¥0' },
+  { label: 'Total de socios', value: 0 },
+  { label: 'Recargas acumuladas', value: '—' },
+  { label: 'Aperturas acumuladas', value: 0 },
+  { label: 'Premios entregados', value: 0 },
 ])
 const tableData = ref([])
+
+const fmtMoney = (cents, currency) => {
+  if (cents == null) return '—'
+  return (currency || 'MXN') + ' ' + (Number(cents) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+}
 
 const loadData = async () => {
   try {

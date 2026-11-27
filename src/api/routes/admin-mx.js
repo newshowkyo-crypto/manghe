@@ -525,17 +525,35 @@ router.post('/settings/banner_ratio', adminAuth, resourceAs('banner_setting', 'u
 });
 
 // ============ 商品 mx_meta 编辑（H03 / LOOP-G） ============
-// H04：7 日趋势（充值/注册/开盒三序列；adminAuth）
+// H04：7 日趋势（充值/注册/开盒三序列；adminAuth）——N50：充值序列从钱包流水按来源汇总（只含 MXN 会员的 deposit 入账，
+// 另出 deposits_by_currency 分列）；日界为墨西哥城当日（UTC-6）：库里 created_at 是 UTC 串，城日 [d 06:00, d+1 06:00)
 router.get('/stats/daily', adminAuth, resourceAs('dashboard', 'list'), (req, res) => {
   const days = Math.min(30, Math.max(1, Number(req.query.days) || 7));
   const db = getDB();
   const dayList = [];
-  for (let i = days - 1; i >= 0; i--) dayList.push(new Date(Date.now() - i * 86400000).toISOString().slice(0, 10));
-  const q = (sql) => { const m = {}; for (const d of dayList) m[d] = sql(d); return m; };
-  const deposits = q((d) => db.prepare("SELECT COALESCE(SUM(amount),0) s FROM mxpay_order WHERE status='paid' AND date(created_at)=?").get(d).s);
-  const registers = q((d) => db.prepare('SELECT count(*) c FROM member WHERE date(created_at)=?').get(d).c);
-  const opens = q((d) => db.prepare('SELECT count(*) c FROM fair_open_record WHERE date(created_at)=?').get(d).c);
-  return res.json({ code: 200, msg: 'success', data: { days: dayList, deposits, registers, opens } });
+  for (let i = days - 1; i >= 0; i--) dayList.push(new Date(Date.now() - 6 * 3600 * 1000 - i * 86400000).toISOString().slice(0, 10));
+  const mxRange = (d) => {
+    const start = d + ' 06:00:00';
+    const nextDay = new Date(new Date(d + 'T06:00:00Z').getTime() + 86400000).toISOString().slice(0, 10);
+    return [start, nextDay + ' 06:00:00'];
+  };
+  const deposits = {}; const depositsByCurrency = {}; const registers = {}; const opens = {};
+  for (const d of dayList) {
+    const [s, e] = mxRange(d);
+    const rows = db.prepare(`
+      SELECT COALESCE(m.currency_code, 'MXN') AS currency,
+        SUM(CASE WHEN l.direction = 'credit' THEN l.amount_cents ELSE 0 END) AS total
+      FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id
+      WHERE l.source = 'deposit' AND l.created_at >= ? AND l.created_at < ?
+      GROUP BY m.currency_code`).all(s, e);
+    let mxnOnly = 0; const byCur = {};
+    for (const r of rows) { byCur[r.currency] = r.total || 0; if (r.currency === 'MXN') mxnOnly = r.total || 0; }
+    deposits[d] = mxnOnly;
+    depositsByCurrency[d] = byCur;
+    registers[d] = db.prepare('SELECT count(*) c FROM member WHERE created_at >= ? AND created_at < ?').get(s, e).c;
+    opens[d] = db.prepare('SELECT count(*) c FROM fair_open_record WHERE created_at >= ? AND created_at < ?').get(s, e).c;
+  }
+  return res.json({ code: 200, msg: 'success', data: { days: dayList, deposits, deposits_by_currency: depositsByCurrency, registers, opens } });
 });
 
 router.get('/boxes_lite', adminAuth, resourceAs('boxmeta', 'list'), (req, res) => {

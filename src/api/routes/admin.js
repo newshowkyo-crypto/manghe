@@ -128,31 +128,54 @@ router.post('/login', (req, res) => {
 });
 
 // 后台统计（需要管理员鉴权）
+// N50（G-08/G-77/G-80）：首页看板改为本站口径——当日按墨西哥城日界（UTC-6），金额从钱包流水按来源汇总（按会员币种分列，不相加）。
+function mxDayStartUtc() {
+  const mxNow = new Date(Date.now() - 6 * 3600 * 1000);
+  return mxNow.toISOString().slice(0, 10) + ' 06:00:00';
+}
+function ledgerTotalsByCurrency(db, source, sinceExpr, args) {
+  const rows = db.prepare(`
+    SELECT m.currency_code AS currency,
+      SUM(CASE WHEN l.direction = 'credit' THEN l.amount_cents ELSE -l.amount_cents END) AS total
+    FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id
+    WHERE l.source = ? ${sinceExpr}
+    GROUP BY m.currency_code`).all(source, ...args);
+  const out = {};
+  for (const r of rows) out[r.currency || 'MXN'] = r.total || 0;
+  return out;
+}
 router.get('/dashboard/stats', adminAuth, resourcePermission('dashboard','list'), (req, res) => {
   const db = getDB();
   try {
-    const today = new Date().toISOString().slice(0, 10);
-    const orderCount = db.prepare(`
-      SELECT COUNT(*) c FROM blind_box_order WHERE date(created_at) = date(?)
-    `).get(today).c;
-    const incomeResult = db.prepare(`
-      SELECT COALESCE(SUM(total_price), 0) total FROM blind_box_order
-      WHERE status >= 1 AND date(created_at) = date(?)
-    `).get(today);
-    const income = incomeResult.total;
-    const userCount = db.prepare('SELECT COUNT(*) c FROM member').get().c;
-    const boxCount = db.prepare('SELECT COUNT(*) c FROM blind_box WHERE status = 1').get().c;
-    const totalOrders = db.prepare('SELECT COUNT(*) c FROM blind_box_order').get().c;
-    const totalPrize = db.prepare('SELECT COUNT(*) c FROM prize_record').get().c;
+    const dayStart = mxDayStartUtc();
+    const opensToday = db.prepare('SELECT COUNT(*) c FROM fair_open_record WHERE created_at >= ?').get(dayStart).c;
+    const memberCount = db.prepare('SELECT COUNT(*) c FROM member').get().c;
+    const boxOnSale = db.prepare('SELECT COUNT(*) c FROM blind_box WHERE status = 1').get().c;
+    const totalOpens = db.prepare('SELECT COUNT(*) c FROM fair_open_record').get().c;
+    const totalPrizes = db.prepare('SELECT COUNT(*) c FROM prize_record').get().c;
+    const depositTotal = ledgerTotalsByCurrency(db, 'deposit', '', []);
+    const recycleTotal = ledgerTotalsByCurrency(db, 'recycle', '', []);
+    const cashoutTotal = ledgerTotalsByCurrency(db, 'cashout', '', []);
+    // 手续费：流水里本金与手续费是同一笔扣账拆不开——从已打款出金单取（fee 列），联会员币种
+    const feeRows = db.prepare(`
+      SELECT m.currency_code AS currency, SUM(c.fee) AS total
+      FROM cashout c LEFT JOIN member m ON m.id = c.member_id
+      WHERE c.status = 'paid' GROUP BY m.currency_code`).all();
+    const feeTotal = {};
+    for (const r of feeRows) feeTotal[r.currency || 'MXN'] = r.total || 0;
     res.json({
       code: 200,
       data: {
-        todayOrders: orderCount,
-        todayIncome: income,
-        userCount,
-        boxCount,
-        totalOrders,
-        totalPrize,
+        today_opens: opensToday,
+        today_deposit_by_currency: ledgerTotalsByCurrency(db, 'deposit', 'AND l.created_at >= ?', [dayStart]),
+        member_count: memberCount,
+        box_on_sale: boxOnSale,
+        total_opens: totalOpens,
+        total_prizes: totalPrizes,
+        deposit_total_by_currency: depositTotal,
+        recycle_total_by_currency: recycleTotal,
+        cashout_total_by_currency: cashoutTotal,
+        fee_total_by_currency: feeTotal,
       },
     });
   } catch (e) {
@@ -160,27 +183,38 @@ router.get('/dashboard/stats', adminAuth, resourcePermission('dashboard','list')
   }
 });
 
-// 平台出赏总览
+// 平台出赏总览（N50 / G-77/G-80：本站口径——开盒/奖品计数 + 流水金额按来源，金额不带 ¥）
 router.get('/statistics/overall', adminAuth, resourcePermission('statistics_overall','list'), (req, res) => {
   const db = getDB();
   try {
-    const today = new Date().toISOString().slice(0, 10);
-    const orderCount = db.prepare(`SELECT COUNT(*) c FROM blind_box_order WHERE date(created_at) = date(?)`).get(today).c;
-    const totalAmount = db.prepare(`SELECT COALESCE(SUM(total_price),0) t FROM blind_box_order WHERE status >= 1 AND date(created_at) = date(?)`).get(today).t;
-    const prizeAmount = db.prepare(`SELECT COALESCE(SUM(prize_value),0) t FROM prize_record WHERE date(created_at) = date(?)`).get(today).t;
-    const allOrders = db.prepare('SELECT COUNT(*) c FROM blind_box_order').get().c;
-    const allAmount = db.prepare('SELECT COALESCE(SUM(total_price),0) t FROM blind_box_order WHERE status >= 1').get().t;
-    const allPrize = db.prepare('SELECT COALESCE(SUM(prize_value),0) t FROM prize_record').get().t;
+    const dayStart = new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10) + ' 06:00:00';
+    const fmt = (m) => Object.entries(m || {}).map(([c, v]) => c + ' ' + (Number(v) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 })).join(' · ') || '—';
+    const totals = (source, todayOnly) => {
+      const sinceSql = todayOnly ? 'AND l.created_at >= ?' : '';
+      const rows = db.prepare(`
+        SELECT COALESCE(m.currency_code, 'MXN') AS currency,
+          SUM(CASE WHEN l.direction = 'credit' THEN l.amount_cents ELSE -l.amount_cents END) AS total
+        FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id
+        WHERE l.source = ? ${sinceSql}
+        GROUP BY m.currency_code`).all(source, ...(since ? [dayStart] : []));
+      const m = {};
+      for (const r of rows) m[r.currency] = r.total || 0;
+      return m;
+    };
+    const opensToday = db.prepare('SELECT COUNT(*) c FROM fair_open_record WHERE created_at >= ?').get(dayStart).c;
+    const prizesToday = db.prepare('SELECT COUNT(*) c FROM prize_record WHERE created_at >= ?').get(dayStart).c;
+    const allOpens = db.prepare('SELECT COUNT(*) c FROM fair_open_record').get().c;
+    const allPrizes = db.prepare('SELECT COUNT(*) c FROM prize_record').get().c;
     res.json({
       code: 0,
       data: {
         stats: [
-          { label: 'Pedidos de hoy', value: orderCount },
-          { label: 'Premios de hoy', value: '¥' + (prizeAmount / 100).toFixed(2) },
-          { label: 'Ganancia de hoy', value: '¥' + ((totalAmount - prizeAmount) / 100).toFixed(2) },
-          { label: 'Pedidos acumulados', value: allOrders },
-          { label: 'Premios acumulados', value: '¥' + (allPrize / 100).toFixed(2) },
-          { label: 'Ganancia acumulada', value: '¥' + ((allAmount - allPrize) / 100).toFixed(2) },
+          { label: 'Aperturas de hoy', value: opensToday },
+          { label: 'Premios de hoy', value: prizesToday },
+          { label: 'Recargas de hoy', value: fmt(totals('deposit', true)) },
+          { label: 'Aperturas totales', value: allOpens },
+          { label: 'Premios totales', value: allPrizes },
+          { label: 'Reciclajes acumulados', value: fmt(totals('recycle', false)) },
         ],
         list: [],
       },
@@ -190,19 +224,28 @@ router.get('/statistics/overall', adminAuth, resourcePermission('statistics_over
   }
 });
 
-// 用户金额汇总
+// 用户金额汇总（N50：本站口径——两池余额与流水汇总，不再读旧表）
 router.get('/statistics/user_game_summary', adminAuth, resourcePermission('statistics_user_game_summary','list'), (req, res) => {
   const db = getDB();
   try {
     const userCount = db.prepare('SELECT COUNT(*) c FROM member').get().c;
-    const totalRecharge = db.prepare(`SELECT COALESCE(SUM(amount),0) t FROM recharge_order WHERE pay_status = 1`).get().t;
-    const totalDraw = db.prepare(`SELECT COALESCE(SUM(total_price),0) t FROM blind_box_order WHERE status >= 1`).get().t;
-    const totalPrize = db.prepare('SELECT COALESCE(SUM(prize_value),0) t FROM prize_record').get().t;
+    const fmt = (m) => Object.entries(m || {}).map(([c, v]) => c + ' ' + (Number(v) / 100).toLocaleString('es-MX', { minimumFractionDigits: 2 })).join(' · ') || '—';
+    const totals = (source) => {
+      const rows = db.prepare(`
+        SELECT COALESCE(m.currency_code, 'MXN') AS currency,
+          SUM(CASE WHEN l.direction = 'credit' THEN l.amount_cents ELSE -l.amount_cents END) AS total
+        FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id
+        WHERE l.source = ? GROUP BY m.currency_code`).all(source);
+      const m = {};
+      for (const r of rows) m[r.currency] = r.total || 0;
+      return m;
+    };
     const list = db.prepare(`
-      SELECT m.id as user_id, m.nickname, m.balance,
-        COALESCE((SELECT SUM(amount) FROM recharge_order r WHERE r.member_id = m.id AND r.pay_status = 1), 0) as total_recharge,
-        COALESCE((SELECT SUM(total_price) FROM blind_box_order o WHERE o.member_id = m.id AND o.status >= 1), 0) as total_draw,
-        COALESCE((SELECT SUM(prize_value) FROM prize_record p WHERE p.member_id = m.id), 0) as total_prize
+      SELECT m.id as user_id, m.nickname, m.balance_mx, m.prize_cash, m.currency_code,
+        (SELECT COALESCE(SUM(CASE WHEN l.direction='credit' THEN l.amount_cents ELSE -l.amount_cents END),0)
+          FROM mx_wallet_ledger l WHERE l.member_id = m.id AND l.source = 'deposit') as total_recharge,
+        (SELECT COUNT(*) FROM fair_open_record f WHERE f.member_id = m.id) as total_draw,
+        (SELECT COUNT(*) FROM prize_record p WHERE p.member_id = m.id) as total_prize
       FROM member m ORDER BY m.id LIMIT 50
     `).all();
     res.json({
@@ -210,9 +253,9 @@ router.get('/statistics/user_game_summary', adminAuth, resourcePermission('stati
       data: {
         stats: [
           { label: 'Total de usuarios', value: userCount },
-          { label: 'Total recargado', value: '¥' + (totalRecharge / 100).toFixed(2) },
-          { label: 'Total de tiradas', value: '¥' + (totalDraw / 100).toFixed(2) },
-          { label: 'Total premiado', value: '¥' + (totalPrize / 100).toFixed(2) },
+          { label: 'Recargas acumuladas', value: fmt(totals('deposit')) },
+          { label: 'Aperturas acumuladas', value: db.prepare('SELECT COUNT(*) c FROM fair_open_record').get().c },
+          { label: 'Premios entregados', value: db.prepare('SELECT COUNT(*) c FROM prize_record').get().c },
         ],
         list,
       },
@@ -239,7 +282,7 @@ router.get('/member_tag/dashboard', adminAuth, resourcePermission('member_tag','
         stats: [
           { label: 'Total de etiquetas', value: tagCount },
           { label: 'Usuarios etiquetados', value: markedCount },
-          { label: 'Nuevos de hoy', value: 0 },
+          { label: 'Socios nuevos de hoy', value: db.prepare("SELECT COUNT(*) c FROM member WHERE created_at >= ?").get(new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10) + ' 06:00:00').c }, // N50：真实数（城日界），不再写死 0
         ],
         list,
       },

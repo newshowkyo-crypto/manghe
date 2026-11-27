@@ -48,41 +48,31 @@ function validateMemberId(id) {
 }
 
 /**
- * 对账：检查余额与流水一致性
+ * 对账（N50 / G-77）：identity 复用 N46 的恒等式对账函数；checks 为有记录可查的核对项
  */
 router.get('/reconciliation', adminAuth, requirePermission('list'), audit('reconciliation'), (req, res) => {
   const db = getDB();
   try {
-    const members = db.prepare('SELECT id, mobile, balance FROM member ORDER BY id').all();
-    
-    const issues = [];
-    let checked = 0;
-    
-    for (const member of members) {
-      checked++;
-      const logs = db.prepare(`
-        SELECT COALESCE(SUM(amount), 0) as total 
-        FROM money_log 
-        WHERE member_id = ?
-      `).get(member.id);
-      
-      const logTotal = logs.total || 0;
-      
-      if (Math.abs(member.balance - logTotal) > 1) {
-        issues.push({
-          member_id: member.id,
-          mobile: member.mobile,
-          current_balance: member.balance,
-          log_total: logTotal,
-          diff: member.balance - logTotal
-        });
-      }
-    }
-    
+    const identity = require('../lib/wallet-ledger').checkIdentity(db, { limit: 100 });
+
+    const checks = [];
+    // paid_order_missing_txn：paid 却没有 provider_txn_id 或 paid_at 的充值单
+    const q1 = db.prepare(`SELECT pay_id, member_id FROM mxpay_order WHERE status = 'paid' AND (provider_txn_id IS NULL OR paid_at IS NULL) LIMIT 20`).all();
+    checks.push({ name: 'paid_order_missing_txn', count: q1.length, sample: q1 });
+    // negative_balance：任一池余额为负的会员
+    const q2 = db.prepare('SELECT id, balance_mx, prize_cash FROM member WHERE balance_mx < 0 OR prize_cash < 0 LIMIT 20').all();
+    checks.push({ name: 'negative_balance', count: q2.length, sample: q2 });
+    // paid_cashout_missing_ref：已打款却没有 spei_ref 的出金单
+    const q3 = db.prepare(`SELECT cashout_id, member_id FROM cashout WHERE status = 'paid' AND (spei_ref IS NULL OR spei_ref = '') LIMIT 20`).all();
+    checks.push({ name: 'paid_cashout_missing_ref', count: q3.length, sample: q3 });
+    // cashout_stuck_approved：置为 approved 超过 24 小时仍未打款
+    const q4 = db.prepare(`SELECT cashout_id, member_id FROM cashout WHERE status = 'approved' AND updated_at < datetime('now', '-24 hours') LIMIT 20`).all();
+    checks.push({ name: 'cashout_stuck_approved', count: q4.length, sample: q4 });
+
     res.json({
       code: 200,
       msg: 'success',
-      data: { checked, issue_count: issues.length, issues: issues.slice(0, 100) }
+      data: { identity, checks }
     });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));
@@ -98,33 +88,41 @@ router.post('/arbitrate', adminAuth, audit('arbitrate'), require('../lib/feature
 router.post('/batch_compensate', adminAuth, audit('batch_compensate'), require('../lib/feature-retired').featureRetired);
 
 /**
- * 获取对账/仲裁统计
+ * 获取对账/仲裁统计（N50 / G-77：流水口径；两池余额按会员币种分列；当日按墨西哥城日界）
  */
 router.get('/stats', adminAuth, requirePermission('list'), (req, res) => {
   const db = getDB();
   try {
+    const dayStart = new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10) + ' 06:00:00';
     const memberCount = db.prepare('SELECT COUNT(*) as cnt FROM member').get().cnt;
-    const totalBalance = db.prepare('SELECT COALESCE(SUM(balance), 0) as total FROM member').get().total;
-    const todayLogs = db.prepare(`
-      SELECT COUNT(*) as cnt, COALESCE(SUM(amount), 0) as total
-      FROM money_log
-      WHERE created_at >= date('now')
-    `).get();
-    const todayRecharge = db.prepare(`
-      SELECT COALESCE(SUM(amount_cents), 0) as total
-      FROM payment_log
-      WHERE payment_status = 'paid' AND verified_at >= date('now')
-    `).get();
+    const totals = (source, todayOnly) => {
+      const sinceSql = todayOnly ? 'AND l.created_at >= ?' : '';
+      const rows = db.prepare(`
+        SELECT m.currency_code AS currency,
+          SUM(CASE WHEN l.direction = 'credit' THEN l.amount_cents ELSE -l.amount_cents END) AS total
+        FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id
+        WHERE l.source = ? ${sinceSql}
+        GROUP BY m.currency_code`).all(source, ...(todayOnly ? [dayStart] : []));
+      const out = {};
+      for (const r of rows) out[r.currency || 'MXN'] = r.total || 0;
+      return out;
+    };
+    const balanceRows = db.prepare(`
+      SELECT m.currency_code AS currency, SUM(m.balance_mx) AS balance_total, SUM(m.prize_cash) AS prize_total
+      FROM member m GROUP BY m.currency_code`).all();
+    const balanceTotal = {}; const prizeCashTotal = {};
+    for (const r of balanceRows) { balanceTotal[r.currency || 'MXN'] = r.balance_total || 0; prizeCashTotal[r.currency || 'MXN'] = r.prize_total || 0; }
 
     res.json({
       code: 200,
       msg: 'success',
       data: {
         member_count: memberCount,
-        total_balance: totalBalance,
-        today_logs: todayLogs.cnt,
-        today_log_amount: todayLogs.total,
-        today_recharge: todayRecharge.total
+        balance_total_by_currency: balanceTotal,
+        prize_cash_total_by_currency: prizeCashTotal,
+        today_deposit_by_currency: totals('deposit', true),
+        today_recycle_by_currency: totals('recycle', true),
+        today_cashout_by_currency: totals('cashout', true)
       }
     });
   } catch (e) {

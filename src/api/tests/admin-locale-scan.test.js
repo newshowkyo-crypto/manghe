@@ -89,7 +89,7 @@ const IDLE = ['views/mx/MxChannels.vue']; // 未注册的自定义页（N45 §5 
 const ORPHAN_HINT = ['views/CrudPage.vue', 'views/components/CrudList.vue', 'views/crud-config.js', 'components/HelloWorld.vue']; // 已删除；出现在磁盘上即失败
 
 // ¥ 豁免（N48 留给 N50，N50 完成后此清单必须为空——由 N50 的断言钉住；这里读它）
-const YEN_EXEMPT = ['views/Dashboard.vue', 'views/statistics/OverallStatistics.vue', 'views/statistics/UserGameSummary.vue'];
+const YEN_EXEMPT = []; // N50 已完成：三个看板文件的 ¥ 已清（金额走币种格式化）
 
 // 英文界面词黑名单（公共部分的字符串与模板文字不得等于这些词）
 const EN_BANNED = ['Search', 'Reset', 'Add', 'Edit', 'Delete', 'Batch Delete', 'Batch Enable', 'Batch Disable', 'Import', 'Export', 'Enabled', 'Disabled', 'Actions', 'No data', 'Add New', 'Confirm', 'Cancel', 'Save', 'Dashboard', 'Logout', 'Upload Image'];
@@ -181,12 +181,9 @@ test('N48 ¥ 命中为 0（豁免清单内文件除外；豁免清单当前应�
   assert.deepStrictEqual(offenders, [], '¥ 出现在非豁免文件: ' + offenders.join(', '));
 });
 
-test('N48 双向自测：¥ 豁免判定（在豁免内的不报、不在的必报）', () => {
-  const withYen = 'views/statistics/OverallStatistics.vue'; // 在豁免清单里
-  const without = 'views/box/BoxList.vue'; // 不在豁免清单里
-  assert.ok(YEN_EXEMPT.includes(withYen), '夹具前提：该文件在豁免清单');
-  assert.ok(!YEN_EXEMPT.includes(without), '夹具前提：该文件不在豁免清单');
-  // 反向样例：若把豁免判定改成恒不报，非豁免文件带 ¥ 会被漏——由上一用例的 offenders 断言保证（BoxList 已无 ¥）。
+test('N48 双向自测：¥ 豁免判定（N50 后豁免清单为空——任何文件带 ¥ 都必报）', () => {
+  assert.deepStrictEqual(YEN_EXEMPT, [], '豁免清单必须为空（N50 修完看板金额后由本断言钉住）');
+  // 反向样例：若把豁免判定改成恒不报，任何文件带 ¥ 会被漏——由上一用例的 offenders 断言保证。
 });
 
 test('N48 公共部分不含英文界面词（整词命中才报）', () => {
