@@ -101,6 +101,8 @@ router.post('/api/user/cashout', authMiddleware, async (req, res) => {
         VALUES (?, ?, ?, ?, ?, ?, 'review', ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))`)
         .run(cashoutId, req.user.id, amount, fee, clabe, String(clabe_name).trim(), kycRequired ? 1 : 0, uifRequired, aml.mode === 'uma' ? uma.uma_mxn : 0, firstBoost, coCountry, (mC && mC.currency_code) || 'MXN');
       if (uifRequired && db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='mx_uif_report'").get()) db.prepare('INSERT INTO mx_uif_report (cashout_id, member_id, amount_cents, currency, country, fee_cents, clabe, clabe_name, uma_mxn, threshold_uma, threshold_cents, determination_mode) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(cashoutId, req.user.id, amount, (mC && mC.currency_code) || 'MXN', coCountry, fee, clabe, String(clabe_name).trim(), aml.mode === 'uma' ? uma.uma_mxn : 0, aml.mode === 'uma' ? uma.uif_threshold_uma : 0, uifThreshold, aml.mode);
+      // L44：AML 风险标记（同事务）——仅 UIF 申报阈值命中时标记；admin paid 前须人工 aml_resolve
+      if (uifRequired) require('../config/aml').markRisk(db, cashoutId, req.user.id, 'uif_threshold', 'Monto superior al umbral de reporte UIF — revisión obligatoria antes del pago');
     });
     tx();
     return res.json({

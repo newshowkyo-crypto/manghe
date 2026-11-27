@@ -690,6 +690,21 @@ router.post('/cashout/:cashout_id/retry', adminAuth, resourceAs('cashout', 'upda
   }
 });
 
+// ============ L44 AML 风险人工解除 ============
+router.post('/cashout/:cashout_id/aml_resolve', adminAuth, (req, res) => {
+  const db = getDB();
+  console.error('[DBG-srv] body:', JSON.stringify(req.body || null));
+  const aml = require('../config/aml');
+  try {
+    const ok = aml.resolveRisk(db, req.params.cashout_id, req.admin && req.admin.id, (req.body || {}).note);
+    if (!ok) return res.json({ code: 404, msg: 'ERR_RISK_NOT_FOUND: No hay riesgo sin resolver para esta orden', data: null });
+    return res.json({ code: 200, msg: 'Riesgo resuelto', data: { cashout_id: req.params.cashout_id } });
+  } catch (e) {
+    if (e.businessCode) return res.json({ code: e.businessCode, msg: e.message, data: null });
+    throw e;
+  }
+});
+
 // ============ admin cashout 审核动作（J17 状态机对接；D-J2 两步版） ============
 // real 代付态：先在事务外 async 创建代付单（网络调用）拿回执号，再 transition 落 paid（同步事务纯落库）；
 // 预创建失败 → 状态留 approved 可重试（不落无回执 paid）。mock 态：transition 内同步生成（现状不变）。
@@ -699,6 +714,12 @@ router.post('/cashout/:cashout_id/:action', adminAuth, resourceAs('cashout', 'up
   if (!['approved', 'paid', 'rejected'].includes(action)) return res.json({ code: 400, msg: 'action debe ser approved|paid|rejected.', data: null });
   try {
     let payoutResult = null;
+    // L44：AML 风险闸门——标记未解除的出金单不可 paid（须人工 resolveRisk）
+    if (action === 'paid') {
+      const aml = require('../config/aml');
+      const risk = aml.hasUnresolvedRisk(db, cashout_id);
+      if (risk) return res.json({ code: 423, msg: 'ERR_AML_RISK: ' + risk.reason + '（须人工解除后打款）', data: { rule: risk.rule } });
+    }
     if (action === 'paid' && require('../services/payout').mode() === 'real') {
       const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashout_id);
       if (!row) return res.json({ code: 404, msg: 'cashout no encontrada', data: null });
@@ -712,6 +733,7 @@ router.post('/cashout/:cashout_id/:action', adminAuth, resourceAs('cashout', 'up
     throw e;
   }
 });
+
 
 // ============ L31 日终对账：出金单状态汇总 + 钱包恒等式 + 超时挂账清点 ============
 // GET /admin/cashout/reconciliation?date=YYYY-MM-DD（缺省今天，墨西哥城日界 G-08）
