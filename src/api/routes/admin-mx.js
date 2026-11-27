@@ -677,9 +677,9 @@ router.post('/cashout/:cashout_id/retry', adminAuth, resourceAs('cashout', 'upda
   try {
     const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashout_id);
     if (!row) return res.json({ code: 404, msg: 'cashout no encontrada', data: null });
-    if (row.status !== 'approved') return res.json({ code: 422, msg: `ERR_RETRY_NEEDS_APPROVED: status=${row.status}——重试仅对 approved 单`, data: null });
+    if (row.status !== 'approved') return res.json({ code: 422, msg: `ERR_RETRY_NEEDS_APPROVED: status=${row.status} — solo se puede reintentar una orden approved`, data: null });
     if (!['failed', 'retryable'].includes(row.provider_status || '')) {
-      return res.json({ code: 422, msg: `ERR_RETRY_NOT_FAILED: provider_status=${row.provider_status || 'null'}——仅 failed/retryable 可重试`, data: null });
+      return res.json({ code: 422, msg: `ERR_RETRY_NOT_FAILED: provider_status=${row.provider_status || 'null'} — solo failed/retryable pueden reintentarse`, data: null });
     }
     const result = await require('../services/payout').real.payout(db, row); // 锁/幂等键/上限在 L28 实现
     return res.json({ code: 200, msg: 'success', data: { spei_ref: result.spei_ref, provider_status: row.provider_status } });

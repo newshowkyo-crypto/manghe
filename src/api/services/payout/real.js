@@ -40,7 +40,7 @@ async function payout(db, cashoutRow) {
   const from = cashoutRow.provider_status || null;
   const LOCKED = new Set(['processing', 'paid']);
   if (LOCKED.has(from)) {
-    const e = new Error(`ERR_PAYOUT_RETRY_LOCKED: provider_status=${from}——重试锁生效（processing=在途不可重发；paid=已完成）。人工重发前先核查 Provider 侧状态`);
+    const e = new Error(`ERR_PAYOUT_RETRY_LOCKED: provider_status=${from} — bloqueo de reintento (processing=en curso; paid=completado). Verifica el estado en el Provider antes de reenviar`);
     e.code = 'ERR_PAYOUT_RETRY_LOCKED';
     e.businessCode = 422;
     throw e;
@@ -50,7 +50,7 @@ async function payout(db, cashoutRow) {
   let submitCount = 0;
   try { submitCount = (JSON.parse(cashoutRow.payout_events || '[]').filter((ev) => ev.to === 'accepted')).length; } catch { submitCount = 0; }
   if (submitCount >= maxRetries) {
-    const e = new Error(`ERR_PAYOUT_RETRY_EXHAUSTED: 已提交 ${submitCount} 次（上限 ${maxRetries}）——进入死信，人工对账处理`);
+    const e = new Error(`ERR_PAYOUT_RETRY_EXHAUSTED: ${submitCount} envíos (límite ${maxRetries}) — pasa a dead-letter, conciliación manual`);
     e.code = 'ERR_PAYOUT_RETRY_EXHAUSTED';
     e.businessCode = 422;
     throw e;
@@ -82,7 +82,7 @@ async function payout(db, cashoutRow) {
   // L28：429 Retry-After → retryable（限流退避；不进 failed 终态）
   if (resp.status === 429) {
     try { cashout.recordProviderStatus(db, cashoutRow.id, 'retryable', { note: 'provider 429 (rate limit), retry-after=' + (resp.headers.get('retry-after') || '?') }); } catch { /* 保留原异常 */ }
-    throw Object.assign(new Error('ERR_PAYOUT_RATE_LIMITED: provider 429——稍后重试'), { code: 'ERR_PAYOUT_RATE_LIMITED', businessCode: 429 });
+    throw Object.assign(new Error('ERR_PAYOUT_RATE_LIMITED: provider 429 — reintenta más tarde'), { code: 'ERR_PAYOUT_RATE_LIMITED', businessCode: 429 });
   }
   const j = await resp.json().catch(() => null);
   const txn = j && (j.payout_txn_id || j.txn_id || j.transaction_id || j.id);

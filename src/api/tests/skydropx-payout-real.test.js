@@ -32,6 +32,7 @@ function memDb() {
   require('../migrations/016_mx_cashout_boost')(db);
   require('../migrations/019_mxpay_currency')(db);
   require('../migrations/023_cashout_country')(db);
+  require('../migrations/039_payout_state_machine')(db);
   require('../migrations/027_cashout_response')(db); // 代付回执列
   db.prepare('INSERT INTO member (id, balance_mx, prize_cash, status) VALUES (1, 0, 100000, 1)').run();
   db.prepare(`INSERT INTO cashout (cashout_id, member_id, amount, fee, clabe, clabe_name, status, country, currency, created_at, updated_at)

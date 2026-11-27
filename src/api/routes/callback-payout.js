@@ -48,8 +48,19 @@ async function handleCallback(db, req, res) {
     // provider 终态 failed：重复失败幂等忽略
     providerAction = 'duplicate-failed-ignored';
   } else if (isPaid) {
-    cashout.recordProviderStatus(db, row.id, 'paid', { providerTxn: p.txn_id || undefined, note: reasonNote });
-    providerAction = 'provider-paid';
+    if (!row.provider_status) {
+      // L28 兼容：历史单（admin 在 mock 态直接 paid、未走状态机）收到 PAID 回执——补记 provider 终态
+      // （跳级容错：直接写 paid + 事件标注 late-record，不经 null→paid 状态机拒绝）
+      let evs = [];
+      try { evs = row.payout_events ? JSON.parse(row.payout_events) : []; } catch { evs = []; }
+      evs.push({ at: new Date().toISOString(), from: 'null', to: 'paid', note: 'late-record (legacy paid row)', txn: p.txn_id || null });
+      db.prepare("UPDATE cashout SET provider_status = 'paid', provider_txn = COALESCE(?, provider_txn), payout_events = ?, updated_at = datetime('now') WHERE id = ?")
+        .run(p.txn_id || null, JSON.stringify(evs), row.id);
+      providerAction = 'late-record-legacy';
+    } else {
+      cashout.recordProviderStatus(db, row.id, 'paid', { providerTxn: p.txn_id || undefined, note: reasonNote });
+      providerAction = 'provider-paid';
+    }
   } else if (isFailure) {
     cashout.recordProviderStatus(db, row.id, 'failed', { providerTxn: p.txn_id || undefined, note: reasonNote });
     providerAction = 'provider-failed';
