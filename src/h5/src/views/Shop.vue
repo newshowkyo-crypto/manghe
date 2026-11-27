@@ -35,7 +35,8 @@ const goDetail = (id) => {
 const keyword = ref('')
 const loading = ref(true)
 const goodsList = ref([])
-const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="150" height="150"%3E%3Crect fill="%23eee" width="150" height="150"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="12" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EImage%3C/text%3E%3C/svg%3E'
+// N38：占位图换成程序生成的 1:1 品牌橙浅底图（public/assets/mx/placeholder.svg）
+const placeholder = '/assets/mx/placeholder.svg'
 
 const filtered = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
@@ -68,7 +69,7 @@ onMounted(loadGoods)
 .shop { min-height: 100vh; padding-bottom: 50px; background: var(--bg-page); }
 .goods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
 .goods-card { background: var(--bg-card-solid); border-radius: 10px; overflow: hidden; padding: 8px; }
-.goods-img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; }
+.goods-img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
 .goods-name { font-size: 14px; color: var(--text-primary); margin: 6px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .goods-price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .ref-label { font-size: 11px; color: var(--text-secondary); }

@@ -3,7 +3,7 @@
     <!-- 下拉刷新 -->
     <van-pull-refresh v-model="refreshing" @refresh="onRefresh">
       <!-- 轮播 -->
-      <van-swipe class="banner" :autoplay="3000" indicator-color="#ee0a24">
+      <van-swipe class="banner" :style="{ aspectRatio: bannerRatio }" :autoplay="3000" indicator-color="#ee0a24">
         <van-swipe-item v-for="img in banners" :key="img.id" @click="img.link ? goBanner(img.link) : null" :style="img.link ? 'cursor:pointer' : ''">
           <img :src="img.url" class="banner-img" loading="lazy" />
         </van-swipe-item>
@@ -68,6 +68,18 @@ const BANNER_FALLBACK = [
 ]
 const banners = ref([...BANNER_FALLBACK])
 const bannerLink = ref(null)
+// N38（G-74）：轮播容器宽高比经公开配置键 banner_ratio 下发（sys_config，值形如 "16 / 9"）；
+// 键不存在、非字符串或不合法一律回落 16 / 9；请求失败同样静默回落
+const bannerRatio = ref('16 / 9')
+const BANNER_RATIO_RE = /^\s*([1-9]\d{0,3})\s*\/\s*([1-9]\d{0,3})\s*$/
+async function loadBannerRatio() {
+  try {
+    const r = await api.get('/config/system')
+    const v = r.data && r.data.banner_ratio
+    if (typeof v === 'string' && BANNER_RATIO_RE.test(v)) bannerRatio.value = v.trim()
+  } catch (e) { /* 静默回落 16 / 9 */ }
+}
+loadBannerRatio()
 async function loadBanners() {
   try {
     const r = await api.get('/config/banners')
@@ -133,7 +145,8 @@ onMounted(loadData)
 }
 
 .banner {
-  height: 150px;
+  /* N38：容器高度由 aspect-ratio 内联绑定（banner_ratio 配置，缺省 16 / 9），不写死高度 */
+  width: 100%;
 }
 
 .banner-img {

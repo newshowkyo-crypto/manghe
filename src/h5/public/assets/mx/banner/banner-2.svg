@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="750" height="360" viewBox="0 0 750 360">
-  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a34a"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
-  <rect width="750" height="360" fill="url(#g1)"/>
-  <text x="375" y="150" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-weight="900" font-size="42">Premios reales · SPEI 24/7</text>
-  <text x="375" y="210" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="22">Recicla tu premio y retira a tu CLABE</text>
-  <rect x="285" y="250" width="180" height="52" rx="26" fill="#22c55e"/>
-  <text x="375" y="284" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="800" font-size="20">JUGAR AHORA</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#FFA933"/><circle cx="80" cy="80" r="220" fill="#FFFFFF" opacity="0.12"/><circle cx="1180" cy="640" r="240" fill="#FFFFFF" opacity="0.10"/><text x="640" y="380" text-anchor="middle" fill="#4a2c00" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="58">Probabilidades públicas y verificables</text></svg>

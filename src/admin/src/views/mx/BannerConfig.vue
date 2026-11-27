@@ -2,6 +2,8 @@
   <div class="banner-config">
     <el-card>
       <template #header><b>Banners Home</b>（H02：空配置=前台静态 3 张兜底）</template>
+      <!-- N38：比例与建议尺寸说明（比例来自 sys_config.banner_ratio，缺省 16 / 9；建议宽 1280，高按比例取整） -->
+      <p class="ratio-hint">{{ ratioHint }}</p>
       <el-table :data="rows" size="small">
         <el-table-column label="Imagen" width="220">
           <template #default="{ row }"><image-upload v-model="row.url" /></template>
@@ -31,11 +33,18 @@ import ImageUpload from '../../components/ImageUpload.vue'
 
 const rows = ref([])
 const saving = ref(false)
+const ratioHint = ref('')
 
 onMounted(async () => {
   try {
     const r = await api.get('/banners')
     rows.value = (r.data && r.data.banners) || []
+    // N38：比例与建议尺寸说明（西语）
+    const ratio = (r.data && r.data.ratio) || '16 / 9'
+    const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(ratio))
+    const w = 1280
+    const h = m ? Math.round(w * Number(m[2]) / Number(m[1])) : 720
+    ratioHint.value = `Proporción: ${ratio} · Tamaño sugerido: ${w} × ${h} px · La imagen se recorta al centro, no se estira.`
   } catch (e) { /* interceptor */ }
 })
 
@@ -54,4 +63,5 @@ async function save() {
 
 <style scoped>
 .banner-config { padding: 4px; }
+.ratio-hint { margin: 0 0 8px; font-size: 13px; color: #606266; }
 </style>

@@ -451,10 +451,18 @@ router.post('/boxmeta/:boxId', adminAuth, requirePermission('update'), audit('up
 
 // ============ banner 管理（H02） ============
 router.get('/banners', adminAuth, requirePermission('list'), audit('list'), (req, res) => {
-  const row = getDB().prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
+  const db = getDB();
+  const row = db.prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
   let banners = [];
   try { if (row) banners = JSON.parse(row.value) || []; } catch { banners = []; }
-  return res.json({ code: 200, msg: 'success', data: { banners } });
+  // N38（G-74）：当前轮播比例随配置返回（sys_config.banner_ratio，形如 "16 / 9"）；
+  // 键缺失、非字符串、不合法或读表失败一律回落 16 / 9，不得抛错（夹具库可能没有 sys_config 表）
+  let ratio = '16 / 9';
+  try {
+    const cfg = db.prepare("SELECT value FROM sys_config WHERE key = 'banner_ratio'").get();
+    if (cfg && typeof cfg.value === 'string' && /^\s*([1-9]\d{0,3})\s*\/\s*([1-9]\d{0,3})\s*$/.test(cfg.value)) ratio = cfg.value.trim();
+  } catch { /* sys_config 表不存在：保持缺省 */ }
+  return res.json({ code: 200, msg: 'success', data: { banners, ratio } });
 });
 
 router.post('/banners', adminAuth, requirePermission('update'), audit('update'), (req, res) => {

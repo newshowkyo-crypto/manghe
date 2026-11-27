@@ -74,13 +74,12 @@ function main() {
   const db = getDB();
   fs.mkdirSync(path.join(MX_DIR, 'goods'), { recursive: true });
   fs.mkdirSync(path.join(MX_DIR, 'box'), { recursive: true });
-  fs.mkdirSync(path.join(MX_DIR, 'banner'), { recursive: true });
   fs.mkdirSync(path.join(MX_DIR, 'cat'), { recursive: true });
 
   const pool = buildPool();
   console.log('[asset-mapper] 本地图池:', pool.length, '张');
 
-  const manifest = { generated_at: new Date().toISOString(), goods: {}, boxes: {}, banners: [] };
+  const manifest = { generated_at: new Date().toISOString(), goods: {}, boxes: {} };
 
   // ---- 1) 品类 SVG 兜底（每个品类一张，固定路径）----
   for (const [kind, meta] of Object.entries(CAT_SVG_META)) {
@@ -153,25 +152,9 @@ function main() {
   }
   console.log('[asset-mapper] blind_box_goods 图:', bgFilled);
 
-  // ---- 5) banner 三张（es-MX 文案 SVG 750×360）----
-  const banners = [
-    ['Tu primera caja GRATIS', 'Regístrate y abre tu primera caja', '#7c3aed'],
-    ['Premios reales · SPEI 24/7', 'Recicla tu premio y retira a tu CLABE', '#16a34a'],
-    ['Batalla Real cada sábado', 'Sobrevive las rondas · gana la pool', '#b45309'],
-  ];
-  banners.forEach(([head, sub, color], i) => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="750" height="360" viewBox="0 0 750 360">
-  <defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
-  <rect width="750" height="360" fill="url(#g${i})"/>
-  <text x="375" y="150" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-weight="900" font-size="42">${head}</text>
-  <text x="375" y="210" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="22">${sub}</text>
-  <rect x="285" y="250" width="180" height="52" rx="26" fill="#22c55e"/>
-  <text x="375" y="284" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="800" font-size="20">JUGAR AHORA</text>
-</svg>`;
-    const file = path.join(MX_DIR, 'banner', 'banner-' + (i + 1) + '.svg');
-    fs.writeFileSync(file, svg);
-    manifest.banners.push('/assets/mx/banner/banner-' + (i + 1) + '.svg');
-  });
+  // LOOP-K N38：旧的 750×360 轮播图生成段已删除——默认轮播图由 scripts/gen-icons.js 程序生成
+  // （1280×720、文案定死、不带活动承诺），本脚本不再触碰它们。
+
   fs.writeFileSync(path.join(MX_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
   // ---- 自检 ----
