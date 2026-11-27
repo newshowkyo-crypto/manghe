@@ -9,6 +9,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 
+const { loadFromH5 } = require('./helpers/repo-paths');
 const ADM = path.resolve(__dirname, '../../admin');
 const ADM_SRC = path.join(ADM, 'src');
 
@@ -54,7 +55,7 @@ function scanVueFile(src) {
   return hits;
 }
 let _sfc = null;
-function loadSfc() { if (!_sfc) _sfc = require(require.resolve('@vue/compiler-sfc', { paths: ['E:/海外盲盒/base/src/h5'] })); return _sfc; }
+function loadSfc() { if (!_sfc) _sfc = loadFromH5('@vue/compiler-sfc'); return _sfc; } // L04
 
 // ─── 三张清单（以 N45 清单 + N46/N47 终态为准）───
 const IN_USE = [

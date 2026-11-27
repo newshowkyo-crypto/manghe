@@ -10,6 +10,7 @@ const bcrypt = require('bcryptjs');
 
 const check = require('../lib/prod-startup-check');
 const { corsDecision, runStartupCheck, nonProdNoticeLine, checkSecrets, checkMockChannels, checkAdminPassword, checkNotDevDb } = check;
+const { fixtureDbPath } = require('./helpers/repo-paths'); // L04
 
 const ENV_KEYS = ['NODE_ENV', 'JWT_SECRET', 'MX_PSP_SECRET', 'CORS_ORIGIN', 'PUBLIC_BASE_URL', 'MX_DB_PATH',
   'SMS_PROVIDER', 'SMS_ALIYUN_ACCESS_KEY_ID', 'SMS_ALIYUN_ACCESS_KEY_SECRET', 'SMS_ALIYUN_SIGN_NAME', 'SMS_ALIYUN_TEMPLATE_CODE',
@@ -214,7 +215,7 @@ test('(g) 跨域判定（corsDecision 纯函数 + 行为级真实请求）', asy
   // 行为级：起真实服务发请求（临时端口、一次性副本库、NODE_ENV=staging 不触发生产自检）
   const T = fs.mkdtempSync(path.join(os.tmpdir(), 'n55-svc-'));
   const dbFile = path.join(T, 'svc.db');
-  fs.copyFileSync('E:/海外盲盒/base/database/loopj-e2e.db', dbFile);
+  fs.copyFileSync(fixtureDbPath(), dbFile); // L04：夹具库路径从检出位置推导（可经 LOOP_L_FIXTURE_DB 覆盖）
   const port = 3777;
   const child = require('child_process').spawn(process.execPath, ['index.js'], {
     cwd: path.resolve(__dirname, '..'),

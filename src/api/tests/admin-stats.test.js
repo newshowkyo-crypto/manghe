@@ -9,6 +9,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const { loadFromH5 } = require('./helpers/repo-paths');
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'n50-stats-'));
 process.env.MX_DB_PATH = path.join(TMP, 'main.db');
@@ -111,7 +112,7 @@ test('N50 (b) /reconciliation：identity 与直接调用 N46 函数一致；四�
 
 test('N50 (d) Dashboard.vue 真实挂载：十个键渲染、Conciliación 五项、无 ¥、403 静默', async () => {
   const ADM_SRC = path.resolve(__dirname, '../../admin/src');
-  const load = (m) => require(require.resolve(m, { paths: ['E:/海外盲盒/base/src/h5'] }));
+  const load = (m) => loadFromH5(m); // L04：模块解析走 helper（h5 依赖树，从检出位置推导）
   const sfc = load('@vue/compiler-sfc');
   const vue = load('vue');
   const { renderToString } = load('vue/server-renderer');

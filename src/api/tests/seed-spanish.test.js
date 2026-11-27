@@ -14,8 +14,8 @@ process.env.MX_DB_PATH = FRESH;
 const API_DIR = path.join(__dirname, '..');
 const { getDB } = require('../lib/db');
 const { scanDb } = require('../scripts/scan-db-chinese');
-const tripwire = fs.existsSync('E:/海外盲盒/docs/LOOP-K/review-tools/db-tripwire.cjs')
-  ? 'E:/海外盲盒/docs/LOOP-K/review-tools/db-tripwire.cjs' : null;
+const { tripwirePath } = require('./helpers/repo-paths'); // L04：从检出位置推导
+const tripwire = tripwirePath();
 
 // 种子链清单（N54 调整时改这一处）
 const SEED_CHAIN = ['scripts/seed-prizes-mx.js', 'scripts/seed-campaign-defaults.js', 'scripts/seed-legal-docs.js'];

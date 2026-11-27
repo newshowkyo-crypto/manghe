@@ -7,8 +7,9 @@ const path = require('path');
 const os = require('os');
 
 const { staticAssertions } = require('../scripts/wiring-check');
+const { repoPath } = require('./helpers/repo-paths');
 
-const H5_SRC = 'E:/海外盲盒/base/src/h5/src';
+const H5_SRC = repoPath('base', 'src', 'h5', 'src'); // L04：从检出位置推导，不再写死盘符
 
 function makeFixture(dir) {
   const cp = (rel) => {

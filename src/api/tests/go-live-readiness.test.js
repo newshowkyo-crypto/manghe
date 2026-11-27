@@ -9,6 +9,7 @@ const { spawnSync } = require('child_process');
 
 const API = path.resolve(__dirname, '..');
 const { buildItems, subtotals } = require('../scripts/commercial-readiness');
+const { fixtureDbPath } = require('./helpers/repo-paths'); // L04
 
 const ENV_KEYS = ['NODE_ENV', 'JWT_SECRET', 'MX_PSP_SECRET', 'CORS_ORIGIN', 'PUBLIC_BASE_URL',
   'SMS_PROVIDER', 'SMS_TWILIO_ACCOUNT_SID', 'SMS_TWILIO_AUTH_TOKEN', 'SMS_TWILIO_FROM',
@@ -173,7 +174,7 @@ test('N57 (f) preflight-check 子进程三态 + 无 Origin 请求可达三项', 
   const T = fs.mkdtempSync(path.join(os.tmpdir(), 'n57-pf-'));
   // 用一个预建的小库（dev-fixture 库的副本——有 12 盒在售与测试账号）
   const dbFile = path.join(T, 'pf.db');
-  fs.copyFileSync('E:/海外盲盒/base/database/loopj-e2e.db', dbFile);
+  fs.copyFileSync(fixtureDbPath(), dbFile); // L04：夹具库路径从检出位置推导（可经 LOOP_L_FIXTURE_DB 覆盖）
   const run = (env) => spawnSync(process.execPath, ['scripts/preflight-check.js'], {
     cwd: API, encoding: 'utf8', timeout: 120000,
     env: { ...process.env, MX_DB_PATH: dbFile, PREFLIGHT_PORT: '3811', JWT_SECRET: 'preflight-test-secret-16+', ...env },

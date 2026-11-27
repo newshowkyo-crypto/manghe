@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const bcrypt = require('bcryptjs');
+const { API_DIR } = require('./helpers/repo-paths'); // L04：jwt 从本 api 的依赖树解析，路径从检出位置推导
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'n49-lock-'));
 process.env.JWT_SECRET = 'n49-lock-secret-16+;';
@@ -80,7 +81,7 @@ const bcrypt = require(${JSON.stringify(require.resolve('bcryptjs'))});
     console.log('BU_REJ=' + (bu.body && bu.body.code===400));
     const im = await request('POST', base+'/admin/admin/import', {token:newTok, body:{rows:[{username:'n1', password:'x3'}]}});
     console.log('IM_REJ=' + (im.body && im.body.code===400));
-    const dec = require("E:/海外盲盒/base/src/api/node_modules/jsonwebtoken/index.js").decode(newTok);
+    const dec = require(require.resolve('jsonwebtoken', { paths: [${JSON.stringify(API_DIR)}]})).decode(newTok);
     console.log('JWT12H=' + (dec.exp - dec.iat <= 43200));
     await stopApp(h);
   }

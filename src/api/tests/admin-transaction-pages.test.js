@@ -10,12 +10,13 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
+const { loadFromH5 } = require('./helpers/repo-paths');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'n46-txn-'));
 process.env.JWT_SECRET = 'n46-txn-secret-16+;';
 const API_DIR = path.resolve(__dirname, '..');
 const ADM_SRC = path.resolve(API_DIR, '../admin/src');
 
-const load = (m, from) => require(require.resolve(m, { paths: [from || 'E:/海外盲盒/base/src/h5'] })); // vue 编译器取自 h5 的依赖树（与 h5-followup-fixes 同法）
+const load = (m) => loadFromH5(m); // L04：vue 编译器取自 h5 的依赖树（从检出位置推导）
 const sfc = load('@vue/compiler-sfc');
 const babelParse = load('@babel/parser').parse;
 const vue = load('vue');
