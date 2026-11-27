@@ -1,6 +1,13 @@
 <template>
   <div class="box-detail">
-    <van-nav-bar :title="$t('boxDetails.title')" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('boxDetails.title')" left-arrow @click-left="$router.back()">
+      <template #right>
+        <!-- N39（G-75）：分享入口——系统分享面板优先，不支持/失败则复制链接并提示（AbortError 用户取消不提示） -->
+        <button class="share-btn" type="button" :aria-label="$t('common.share')" @click="shareBox">
+          <van-icon name="share-o" />
+        </button>
+      </template>
+    </van-nav-bar>
     
     <div v-if="box" class="detail-content">
       <img :src="box.cover_image || localPlaceholder" class="cover" loading="lazy" />
@@ -97,6 +104,25 @@ const mxSeed = ref('mx-' + Math.random().toString(36).slice(2, 10))
 
 const fmtMx = (cents) => fmtMinor(cents)
 
+// N39（G-75）：分享固定走不含 hash 的服务端分享页（抓取工具可见 og 标签）；
+// 优先系统分享面板；不支持或以非 AbortError 失败 → 复制到剪贴板并提示 Copiado；用户取消不提示
+const shareBox = async () => {
+  const url = window.location.origin + '/api/share/box/' + route.params.id
+  const title = box.value ? box.value.name : 'Caja Misteriosa MX'
+  try {
+    if (navigator.share) {
+      await navigator.share({ title, url })
+      return
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return // 用户取消：不提示也不复制
+  }
+  try {
+    await navigator.clipboard.writeText(url)
+    showToast(t('common.copy_success'))
+  } catch (e) { /* 剪贴板不可用：静默 */ }
+}
+
 const loadMx = async () => {
   try {
     const r = await api.get(`/fair/box/${route.params.id}`)
@@ -192,6 +218,8 @@ onMounted(async () => {
 
 <style scoped>
 .box-detail { min-height: 100vh; background: var(--bg-subtle); padding-bottom: 60px; }
+/* N39：分享按钮可点元素本体 ≥44x44（G-72），图标颜色跟随导航栏文字 */
+.share-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: none; padding: 0; color: inherit; cursor: pointer; font-size: 18px; }
 .detail-content { padding: 15px; }
 .cover { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
 h2 { margin: 10px 0 5px; color: var(--text-primary); }

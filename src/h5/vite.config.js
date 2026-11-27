@@ -21,6 +21,14 @@ export default defineConfig({
   },
   plugins: [
     vue(),
+    // N39（G-92）：站点对外地址只有 PUBLIC_BASE_URL 一个配置——构建期替换 index.html 里的 %PUBLIC_BASE_URL%
+    //（分享标签的绝对地址）；未设置时回落成根相对路径。不另设同义变量。
+    {
+      name: 'public-base-url',
+      transformIndexHtml(html) {
+        return html.replaceAll('%PUBLIC_BASE_URL%', process.env.PUBLIC_BASE_URL || '');
+      },
+    },
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icons/*.svg', 'icons/*.png', 'offline.html'], // N36：favicon.svg 从不存在，已从清单移除；share/ 由 N39 另行处理

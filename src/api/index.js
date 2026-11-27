@@ -55,7 +55,7 @@ const allowNoOrigin = process.env.CORS_ALLOW_NO_ORIGIN === 'true';
 const allowAnyOrigin = allowedOrigins.includes('*');
 // 服务端到服务端端点（PSP 回调 / S2S postback）不受浏览器 CORS 约束：
 // 真实供应商回调不携带 Origin，凭 HMAC 验签保护（J14/J09）；浏览器 CORS 白名单照常生效。
-const SERVER_TO_SERVER_PREFIXES = ['/api/callback/', '/s2s/'];
+const SERVER_TO_SERVER_PREFIXES = ['/api/callback/', '/s2s/', '/api/share/']; // N39：分享页给抓取工具（不带 Origin）读，同回调走豁免
 app.use(cors((req, callback) => {
   // 服务端路径：origin:false = 不注入 CORS 头并放行（非浏览器调用本不需要 CORS 头）
   if (SERVER_TO_SERVER_PREFIXES.some((p) => (req.url || '').startsWith(p))) {
@@ -167,6 +167,7 @@ app.use(require('./routes/cashout'));  // MX 出金（J17）
 app.use(require('./routes/shipping-mx'));  // MX 履约（J19）
 app.use(require('./routes/pwa-reward'));  // PWA 安装奖励（J23）
 app.use(require('./routes/popup-config'));  // 注册前弹窗配置（J25）
+app.use('/api/share', require('./routes/share'));  // 盒子分享页（N39，G-75；无鉴权只读，CORS 豁免见 :58）
 app.use(require('./routes/campaign'));  // 用户侧活动（J27；路由内全路径，勿加前缀——K05 修复双重挂载 404）
 app.use(require('./routes/digital-redeem'));  // 数字品发码（J20）
 app.use(require('./routes/battle'));  // Battles/PVP（K07/K09）
