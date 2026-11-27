@@ -90,6 +90,22 @@ function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scop
     request,
     getToken: () => getToken(false),
     expireToken: () => { if (cached) cached.expiresAt = Date.now() - 1; },
+    // L34：自定义头请求（Idempotency-Key 等）——复用 token 缓存与 401 刷新语义
+    async requestWithHeaders(method, path, bodyObj, extraHeaders = {}) {
+      const doReq = async (token) => fetch(base() + path, {
+        method,
+        headers: { ...extraHeaders, Authorization: 'Bearer ' + token },
+        body: bodyObj ? JSON.stringify(bodyObj) : undefined,
+        signal: AbortSignal.timeout(15000),
+      });
+      let resp = await doReq(await getToken(false)).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
+      if (resp.status === 401) {
+        resp = await doReq(await getToken(true)).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
+        if (resp.status === 401) throw Object.assign(new Error('ERR_3PL_AUTH: resource 401 after token refresh'), { code: 'ERR_3PL_AUTH', businessCode: 502 });
+      }
+      const j = await resp.json().catch(() => null);
+      return { status: resp.status, ok: resp.ok, body: j };
+    },
   };
 }
 
@@ -224,4 +240,45 @@ async function createQuotation(client, { address, parcel } = {}) {
   return r.body;
 }
 
-module.exports = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView, createOAuthClient, createQuotation, selectRate, validateShipmentFields };
+// = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView, createOAuthClient, createQuotation, selectRate, validateShipmentFields };
+
+/**
+ * LOOP-L L34：建单（带 Provider 幂等键 + 响应持久化字段）。
+ * createShipment(client, carrier, payload, { idempotencyKey }) → POST /v1/shipments
+ *   头 Idempotency-Key=idempotencyKey（重试同键 Provider 返回首个建单，不重复出面单）
+ *   → { tracking_number|data.tracking_number, label_url|data.label_url, id|data.id, status|data.status }
+ * 返回 { labelNo, providerRequestId, labelUrl, rawStatus, raw }（raw 不含凭证）。
+ * 409 重复 / 422 字段错 / 5xx / 超时映射为 ERR_3PL_* 业务错误。
+ */
+async function createShipment(client, carrier, payload = {}, { idempotencyKey } = {}) {
+  const a = payload.address || {};
+  const body = {
+    carrier: carrier === 'dhl' ? 'DHL' : carrier === 'fedex' ? 'FEDEX' : 'ESTAFETA',
+    origin_address: { name: process.env.SHIP_FROM_NAME || 'Blindbox MX', phone: process.env.SHIP_FROM_PHONE || '', street: process.env.SHIP_FROM_STREET || '', city: process.env.SHIP_FROM_CITY || 'CDMX', state: process.env.SHIP_FROM_STATE || 'CDMX', postal_code: process.env.SHIP_FROM_ZIP || '01000', country: 'MX' },
+    destination_address: { name: a.name, phone: a.phone, street: a.street, city: a.city, state: a.state, postal_code: a.postcode, country: a.country || 'MX' },
+    parcel: { weight: String(payload.parcel && payload.parcel.weight_kg || 1), height: String(payload.parcel && payload.parcel.height_cm || 10), width: String(payload.parcel && payload.parcel.width_cm || 10), length: String(payload.parcel && payload.parcel.length_cm || 10), content: (payload.parcel && payload.parcel.description) || 'premio' },
+  };
+  const headers = { 'Content-Type': 'application/json' };
+  if (idempotencyKey) headers['Idempotency-Key'] = String(idempotencyKey).slice(0, 64);
+  const resp = await client.requestWithHeaders('POST', '/v1/shipments', body, headers);
+  if (!resp.ok) {
+    // L34：非 2xx（409 重复 / 422 字段错 / 5xx / …）→ 显式业务错误（含状态码与 provider error），不造假面单
+    const reason = (resp.body && (resp.body.error || resp.body.message)) || ('http ' + resp.status);
+    throw Object.assign(new Error(`ERR_3PL_CREATE: ${resp.status} (${String(reason).slice(0, 60)})`), { code: 'ERR_3PL_CREATE', businessCode: 502, httpStatus: resp.status });
+  }
+  const j = resp.body;
+  const labelNo = j && (j.tracking_number || (j.data && (j.data.tracking_number || j.data.trackingNumber)) || j.trackingNumber);
+  if (!labelNo) {
+    throw Object.assign(new Error('ERR_3PL_SHAPE: la respuesta de Skydropx no trae tracking_number (verifica el nombre del campo en sandbox; api-docs: pro.skydropx.com/es-MX/api-docs)'), { code: 'ERR_3PL_SHAPE', businessCode: 503 });
+  }
+  const data = (j && j.data) || {};
+  return {
+    labelNo: String(labelNo),
+    providerRequestId: String(j.id || data.id || j.request_id || labelNo),
+    labelUrl: j.label_url || data.label_url || null,
+    rawStatus: String(j.status || data.status || '') || null,
+    raw: j,
+  };
+}
+
+module.exports = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView, createOAuthClient, createQuotation, selectRate, validateShipmentFields, createShipment };
