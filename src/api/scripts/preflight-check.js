@@ -22,7 +22,18 @@ function buildChecks(db, env) {
     ['UMA 年调值（LFPIORPI 已显式配置且 uma_mxn 为正数）', (() => { try { const r = db.prepare("SELECT value FROM track_settings WHERE key = 'lfpiorpi'").get(); if (!r) return false; const v = JSON.parse(r.value); return v.uma_mxn !== undefined && v.uma_mxn !== null && Number(v.uma_mxn) > 0; } catch { return false; } })()],
     ['VAPID 密钥（推送真发）', !pushSvc.mockMode()],
     ['汇率源', !!e.FX_URL],
-    ['dLocal 凭证（多国 PSP 真实化）', !!(e.DLOCAL_LOGIN && e.DLOCAL_TRANS_KEY && e.DLOCAL_SECRET && e.DLOCAL_MOCK === 'off')],
+    // L24：收款 Provider 判定按实际路由（config/providers 委托 gateway.resolvePsp）——
+    // 仅当任一开放国启用 dlocal 时才要求 DLOCAL_* 凭证；generic 四国无 dLocal 也通过。
+    ['收款 Provider 凭证（按路由）', (() => {
+      const choice = require('../config/providers');
+      const anyDlocal = ['MX', 'CO', 'CL', 'PE'].some((cc) => choice.resolveProviderChoice(cc) === 'dlocal');
+      if (!anyDlocal) {
+        // 无 dLocal：各启用 generic 的国要求 GENERIC_PSP_* 三件套
+        const anyGeneric = ['MX', 'CO', 'CL', 'PE'].some((cc) => choice.resolveProviderChoice(cc) === 'generic');
+        return anyGeneric ? !!(e.GENERIC_PSP_BASE_URL && e.GENERIC_PSP_API_KEY && e.GENERIC_PSP_SECRET) : false;
+      }
+      return !!(e.DLOCAL_LOGIN && e.DLOCAL_TRANS_KEY && e.DLOCAL_SECRET && e.DLOCAL_MOCK === 'off');
+    })()],
     ['短信通道（验证码登录真实化）', (() => { const c = require('../services/sms').config(); return !c.mock && c.realReady; })()],
   ];
 }
