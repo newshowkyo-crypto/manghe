@@ -287,6 +287,12 @@ if (!isProd) {
   });
 }
 
+// 停机探针（仅隔离测试实例）：触发同一 shutdown 全路径——停止接新、排空、关库、exit 0。
+// 必须在 404 处理器之前注册（404 是兜底 app.use）。
+if (process.env.V6_ISOLATED_TEST === '1' && !isProd) {
+  app.get('/__test/shutdown', () => shutdown('TEST-PROBE'));
+}
+
 // 404
 app.use((req, res) => {
   res.status(404).json({ code: 404, msg: 'Not Found' });
@@ -318,3 +324,56 @@ const server=app.listen(PORT, process.env.HOST || '0.0.0.0', (error) => {
   console.log(`V6MAX API Server running on http://localhost:${PORT}`);
   console.log(`Database: ${require('fs').realpathSync(db.dbPath)}`);
 });
+
+// L10 优雅停机：SIGTERM/SIGINT → 停止接新请求 → 排空在途请求（有上限）→ 关 SQLite（WAL checkpoint）→ 0 退出。
+// - 防重入：首个信号后的重复信号只缩短等待（第二次 SIGTERM 立即强退，进程管理器用它兜底）。
+// - 排空上限 SHUTDOWN_TIMEOUT_MS（缺省 10s）：容器/K8s 的 grace period 对齐；超时视为有请求挂死，强退。
+// - in-flight 计数：请求进入 +1、res finish +1=0 时提前完成排空（不必干等超时）。
+// - WAL sidecar：better-sqlite3 的 db.close() 对 WAL 库做 checkpoint 并删除 -wal/-shm——端口与文件都干净后进程才退出。
+// - Windows 测试触发：非生产 + V6_ISOLATED_TEST=1 挂 /__test/shutdown 探针（同一 shutdown() 全路径；
+//   OS 信号在 Windows 子进程上不可靠派发，Linux/容器走真实 SIGTERM，行为由 L76 矩阵复核）。
+const SHUTDOWN_TIMEOUT_MS = Number(process.env.SHUTDOWN_TIMEOUT_MS || 10000);
+let shuttingDown = false;
+let inflight = 0;
+app.use((req, res, next) => {
+  if (shuttingDown) {
+    // 排空开始后拒绝新请求（503 + Retry-After），在途的继续
+    res.setHeader('Retry-After', '5');
+    return res.status(503).json({ code: 503, msg: 'Servidor en apagado. Intenta de nuevo en unos segundos.' });
+  }
+  inflight++;
+  res.on('finish', () => { inflight = Math.max(0, inflight - 1); if (shuttingDown && inflight === 0) drainDone(); });
+  next();
+});
+let drainTimer = null;
+function finishShutdown() {
+  try { db.close(); } catch (e) { console.error('[shutdown] db.close:', e.message); }
+  process.exit(0);
+}
+function drainDone() {
+  if (drainTimer) { clearTimeout(drainTimer); drainTimer = null; }
+  console.log('[shutdown] 排空完成，关闭数据库');
+  finishShutdown();
+}
+function shutdown(signal) {
+  if (shuttingDown) {
+    // 二次信号：立即强退（不再等排空；数据一致性由 SQLite 单事务性保证，不会留下半写事务）
+    console.log('[shutdown] 收到第二次 ' + signal + '——立即退出');
+    finishShutdown();
+    return;
+  }
+  shuttingDown = true;
+  console.log('[shutdown] 收到 ' + signal + '——停止接新请求，排空在途 ' + inflight + ' 个（上限 ' + SHUTDOWN_TIMEOUT_MS + 'ms）');
+  // keep-alive 空闲连接不阻塞排空（server.close 默认等全部连接，包括 idle——必须主动关掉它们）
+  if (typeof server.closeIdleConnections === 'function') server.closeIdleConnections();
+  server.close(() => { if (inflight === 0) drainDone(); }); // 停止接受新连接；在途请求继续
+  drainTimer = setTimeout(() => {
+    if (inflight === 0) return drainDone();
+    console.log('[shutdown] 排空超时（在途 ' + inflight + '）——强制退出');
+    finishShutdown();
+  }, SHUTDOWN_TIMEOUT_MS);
+  // 顽固进程由进程管理器以 SIGKILL 兜底（这里不再捕获后续信号）
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
+
