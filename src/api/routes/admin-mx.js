@@ -713,6 +713,24 @@ router.post('/cashout/:cashout_id/:action', adminAuth, resourceAs('cashout', 'up
   }
 });
 
+// ============ L31 日终对账：出金单状态汇总 + 钱包恒等式 + 超时挂账清点 ============
+// GET /admin/cashout/reconciliation?date=YYYY-MM-DD（缺省今天，墨西哥城日界 G-08）
+router.get('/cashout/reconciliation', adminAuth, resourceAs('cashout', 'list'), (req, res) => {
+  const db = getDB();
+  const date = String(req.query.date || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' }));
+  const from = date + ' 06:00:00'; // CDMX 零点 = UTC 06:00（无夏令时，G-08）
+  const endDay = new Date(new Date(date + 'T06:00:00Z').getTime() + 86400000).toISOString().slice(0, 10);
+  const to = endDay + ' 06:00:00';
+  const byStatus = {};
+  for (const r of db.prepare('SELECT status, count(*) c FROM cashout WHERE created_at >= ? AND created_at < ? GROUP BY status').all(from, to)) {
+    byStatus[r.status] = r.c;
+  }
+  const stale = db.prepare(`SELECT cashout_id, provider_status, updated_at FROM cashout
+    WHERE provider_status = 'processing' AND updated_at < datetime('now', '-20 minutes') ORDER BY updated_at`).all();
+  const identity = require('../lib/wallet-ledger').checkIdentity(db, { limit: 20 });
+  return res.json({ code: 200, msg: 'success', data: { date, by_status: byStatus, stale_processing: stale, identity } });
+});
+
 // ============ admin cashout 队列 ============
 router.get('/cashout/queue', adminAuth, resourceAs('cashout', 'list'), (req, res) => {
   const db = getDB();
