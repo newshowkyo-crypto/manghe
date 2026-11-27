@@ -20,6 +20,19 @@ const authMiddleware = require('./middleware/auth');
 const { setSecurityHeaders, createRateLimiter, sanitizeError } = require('./lib/security');
 
 const app = express();
+// L13：反代信任边界——默认不信任任何代理链（req.ip = TCP 对端，客户端自声明 XFF 无效）。
+// 部署在 nginx/CDN 之后时由 TRUST_PROXY_HOPS 显式声明可信跳数（1=单层 nginx；2=CDN+nginx）：
+// Express 按「从右往左」的跳数采信 XFF——只有可信跳写入的条目生效，客户端伪造的链头被丢弃。
+// 与 deploy/proxy-mx.conf 配套：nginx 写 $remote_addr 覆盖入站 XFF，链上只有一跳可信条目。
+// 未设（缺省）= 信任 0 跳；非法取值（非正整数）按 0 处理并告警。解析规则见 RUNBOOK §3。
+const TRUST_PROXY_HOPS = (() => {
+  const raw = process.env.TRUST_PROXY_HOPS;
+  if (!raw) return 0;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 0) { console.error('[trust-proxy] TRUST_PROXY_HOPS invalid, treating as 0:', raw); return 0; }
+  return n;
+})();
+app.set('trust proxy', TRUST_PROXY_HOPS);
 const portProfiles = require('../../config/ports.json');
 const portGroup = portProfiles[process.env.V6_PROFILE || 'dev'];
 if (!portGroup) throw new Error('Unknown V6_PROFILE');
@@ -256,6 +269,10 @@ if(process.env.V6_ISOLATED_TEST==='1' && process.env.NODE_ENV==='test' && proces
     try{marker=db.getDB().prepare('SELECT marker FROM r13_fixture_identity WHERE run_id=?').get(process.env.RUN_ID)?.marker || null;}catch{}
     return res.json({pid:process.pid,run_id:process.env.RUN_ID,profile:process.env.V6_PROFILE,port:req.socket.localPort,db_path:require('fs').realpathSync(db.dbPath),marker});
   });
+}
+// L13：req.ip 探针（仅隔离测试实例；非生产）——反代信任边界行为测试读它
+if (process.env.V6_ISOLATED_TEST === '1' && !isProd) {
+  app.get('/__test/ip', (req, res) => res.json({ ip: req.ip }));
 }
 
 // R6-P2-03: 生产环境禁用调试路由
