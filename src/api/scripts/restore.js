@@ -28,7 +28,7 @@ if (!DB_PATH) {
 }
 const BACKUP_DIR = process.env.BACKUP_DIR || path.resolve(__dirname, '../../../backups');
 
-// 主库保护：拒绝恢复受保护的库目录里的任何库（G-90/L01：v6max.db 与 blindbox-mx.db 同目录同受保护；
+// 主库保护：拒绝恢复受保护的库目录里的任何库（G-90/L01：库目录里的库文件同受保护；
 // 不再只比对单一文件名）。非 production 环境一律拒绝恢复到 <repo>/base/database/ 下的库文件。
 const REPO_DB_DIR = path.resolve(__dirname, '../../../database').toLowerCase();
 const resolvedTarget = path.resolve(DB_PATH).toLowerCase();
