@@ -87,7 +87,7 @@ export default {
     }
   },
   async mounted() {
-    try { const r = await api.get('/admin/wallet_grant/limits'); this.limits = { max_single_pesos: r.data.max_single_cents / 100, max_daily_pesos: r.data.max_daily_cents / 100 } } catch (e) { /* interceptor */ }
+    try { const r = await api.get('/wallet_grant/limits'); this.limits = { max_single_pesos: r.data.max_single_cents / 100, max_daily_pesos: r.data.max_daily_cents / 100 } } catch (e) { /* interceptor */ }
     this.loadLogs()
   },
   methods: {
@@ -99,7 +99,7 @@ export default {
       }
       this.granting = true
       try {
-        await api.post('/admin/wallet_grant', {
+        await api.post('/wallet_grant', {
           member_id: this.form.member_id,
           amount_cents: Math.round(this.form.amount_pesos * 100), // G-03：后端契约=分；界面按主单位输入
           reason: (this.form.reason || '').trim(),
@@ -113,7 +113,7 @@ export default {
     async saveLimits() {
       this.savingLimits = true
       try {
-        await api.post('/admin/wallet_grant/limits', {
+        await api.post('/wallet_grant/limits', {
           max_single_cents: Math.round(this.limits.max_single_pesos * 100),
           max_daily_cents: Math.round(this.limits.max_daily_pesos * 100),
         })
@@ -127,7 +127,7 @@ export default {
         if (this.filters.member_id) params.member_id = this.filters.member_id
         if (this.filters.admin_id) params.admin_id = this.filters.admin_id
         if (this.filters.date) params.date = this.filters.date
-        const r = await api.get('/admin/wallet_grant/logs', { params })
+        const r = await api.get('/wallet_grant/logs', { params })
         this.logs = r.data.list; this.total = r.data.total; this.sumCents = r.data.sum_cents
       } catch (e) { /* interceptor */ }
     },
