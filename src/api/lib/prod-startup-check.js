@@ -25,6 +25,18 @@ function checkSecrets(env, db) {
   if (require('./mock-guard').pspSecretUnsafe()) {
     reasons.push('1.2 MX_PSP_SECRET 未配置/为 dev 默认值/不足 32 位——配置 ≥32 位强随机密钥');
   }
+  // L18：统一 env schema（lib/env-schema.js 单一判定源）——必填缺失/格式错/组合缺凭证逐项稳定诊断码
+  const schema = require('./env-schema').validateEnv(env);
+  const schemaProblems = schema.items.filter((i) => i.diagnostic).map((i) => i.diagnostic)
+    .concat(schema.comboIssues.map((c) => c.diagnostic));
+  // 1.3/1.4（CORS_ORIGIN/PUBLIC_BASE_URL）保留键名诊断（下方 1.3/1.4 检查保持兼容），schema 其余项追加
+  for (const p of schemaProblems) {
+    if (p.startsWith('ERR_ENV_FORMAT:CORS_ORIGIN') || p.startsWith('ERR_ENV_MISSING:CORS_ORIGIN')) continue; // 1.3 已报
+    if (p.startsWith('ERR_ENV_FORMAT:PUBLIC_BASE_URL') || p.startsWith('ERR_ENV_MISSING:PUBLIC_BASE_URL')) continue; // 1.4 已报
+    if (p.startsWith('ERR_ENV_MISSING:JWT_SECRET') || p.startsWith('ERR_ENV_FORMAT:JWT_SECRET')) continue; // 1.1 已报
+    if (p.startsWith('ERR_ENV_MISSING:MX_PSP_SECRET') || p.startsWith('ERR_ENV_FORMAT:MX_PSP_SECRET')) continue; // 1.2 已报
+    reasons.push('1.7 ' + p);
+  }
   // CORS_ORIGIN：同源写请求带 Origin（G-78 后仍必配）
   if (!env.CORS_ORIGIN || !String(env.CORS_ORIGIN).trim()) {
     reasons.push('1.3 CORS_ORIGIN 未配置——同源的写请求带 Origin，值必须是站点自己的地址（https://…）');

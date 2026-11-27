@@ -41,7 +41,7 @@ function applyGood(env, dbFile) {
     PUBLIC_BASE_URL: 'https://example.test',
     MX_DB_PATH: dbFile,
     SMS_PROVIDER: 'twilio',
-    SMS_TWILIO_ACCOUNT_SID: 'AC' + 'x'.repeat(30),
+    SMS_TWILIO_ACCOUNT_SID: 'AC' + 'x'.repeat(32), // L18：真实 Twilio SID 形状 AC+32
     SMS_TWILIO_AUTH_TOKEN: 't'.repeat(32),
     SMS_TWILIO_FROM: '+5215512345678',
     PSP_MX: 'generic',
