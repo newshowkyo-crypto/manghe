@@ -67,7 +67,7 @@ export default {
 .card h3 { margin: 0 0 8px; font-size: 14px; }
 .pk { font-weight: 700; }
 .pv { color: var(--success); font-weight: 700; }
-.target { display: flex; justify-content: space-between; padding: 10px; border: 1px solid var(--border-color-strong); border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+.target { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid var(--border-color-strong); border-radius: 8px; margin-bottom: 6px; cursor: pointer; min-height: 44px; }
 .target.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); }
 .chance { text-align: center; font-size: 15px; font-weight: 700; color: var(--brand-primary-text); }
 .res { text-align: center; font-weight: 800; font-size: 16px; }

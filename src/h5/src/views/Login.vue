@@ -14,7 +14,7 @@
                 </van-button>
               </template>
             </van-field>
-            <van-checkbox v-model="smsAdult" shape="square" style="padding: 8px 16px">
+            <van-checkbox v-model="smsAdult" shape="square" style="min-height: 44px; display: flex; align-items: center; padding: 8px 16px">
               <span style="font-size: 12px">{{ $t('login.adult_confirm') }}</span>
             </van-checkbox>
             <div style="padding: 0 16px 4px; font-size: 12px; line-height: 1.8; color: var(--text-secondary)">

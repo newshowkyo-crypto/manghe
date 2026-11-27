@@ -38,5 +38,5 @@ export default {
 .info { padding: 8px 12px 10px; }
 .name { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-primary); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .price { font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--brand-primary-text); margin-top: 2px; }
-.odds-link { font-size: 11px; color: var(--info); margin-top: 4px; cursor: pointer; }
+.odds-link { font-size: 11px; color: var(--info); margin-top: 4px; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 </style>

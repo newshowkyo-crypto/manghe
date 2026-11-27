@@ -268,9 +268,9 @@ h2 { margin: 10px 0 5px; color: var(--text-primary); }
   padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
 }
 .mx-wallet { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: var(--text-primary); }
-.mx-odds-link { color: var(--info); cursor: pointer; }
+.mx-odds-link { color: var(--info); cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
 .mx-counts { display: flex; gap: 8px; margin-bottom: 8px; }
-.mx-count { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 8px 0; font-weight: 700; color: var(--text-primary); cursor: pointer; }
+.mx-count { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 8px 0; font-weight: 700; color: var(--text-primary); cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; }
 .mx-count.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); color: var(--brand-primary-text); }
 .mx-total { font-size: 14px; margin-bottom: 8px; color: var(--text-primary); }
 .mx-recharge { margin-top: 8px; }

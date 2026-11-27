@@ -2,7 +2,7 @@
   <div class="address-page">
     <van-nav-bar :title="$t('addressPage.title')" left-arrow @click-left="$router.back()">
       <template #right>
-        <van-icon name="add-o" size="18" @click="goAdd" />
+        <button class="nav-add-btn" :aria-label="$t('addressPage.add') || 'Añadir'" @click="goAdd"><van-icon name="add-o" size="18" /></button>
       </template>
     </van-nav-bar>
 
@@ -116,6 +116,7 @@ onMounted(loadData)
 </script>
 
 <style scoped>
+.nav-add-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: none; padding: 0; color: inherit; cursor: pointer; }
 .address-page {
   min-height: 100vh;
   background: var(--bg-page);

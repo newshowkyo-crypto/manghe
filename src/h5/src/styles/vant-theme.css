@@ -64,6 +64,27 @@
 .van-checkbox__icon--checked .van-icon { color: var(--c-on-light); }
 .van-radio__icon--checked .van-icon { color: var(--c-on-light); }
 
+/* N43（G-72）：输入框本体不小于 44px 高——输入框撑进单元格的上下内边距，单元格视觉高度不变；
+   含 van-search 内部的 field。标签、按钮插槽、报错文案排布不受影响（只动 input/textarea 本体） */
+.van-field .van-field__control {
+  min-height: 44px;
+}
+
+/* N43（G-72）：small 按钮本体高度提到 44px（组件库默认 32px）——一条变量改掉全站所有
+   size="small" 按钮，同一组内的按钮天然同高（仓库页一件奖品的成组操作按钮不高低不齐） */
+:root {
+  --van-button-small-height: 44px;
+}
+
+/* N43（G-72）：搜索框清除/右侧图标的触控区 ≥32×32（工具栏紧凑处）；图标视觉大小不变 */
+.van-field__clear, .van-field__right-icon {
+  min-width: 32px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ---------- 暗色主题 ---------- */
 /* 系统为深色且用户未手动选过主题时会进入（utils/theme.js initTheme 跟随系统偏好） */
 [data-theme='dark'] {

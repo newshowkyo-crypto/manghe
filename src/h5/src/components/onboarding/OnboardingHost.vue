@@ -178,6 +178,6 @@ export default {
 .ob-charge { margin-left: auto; background: var(--brand-primary); color: var(--c-on-light); border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
 .ob-boost { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--c-solid-success); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 /* 关闭按钮：padding 把触控区撑到 ≥32×32，负 margin 抵消，不撑高浮条 */
-.ob-mini { margin: -8px 0 -8px auto; padding: 8px; min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; background: none; border: none; color: inherit; cursor: pointer; }
+.ob-mini { margin: -8px 0 -8px auto; padding: 8px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; background: none; border: none; color: inherit; cursor: pointer; }
 .ob-mini:last-child { margin-right: -8px; }
 </style>

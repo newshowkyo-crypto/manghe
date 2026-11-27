@@ -28,7 +28,7 @@
           <van-cell
             :title="$t('privacy.pref_email')"
             :label="$t('privacy.pref_email_desc')"
-            clickable
+            @click="prefs.email = !prefs.email"
           >
             <template #right-icon>
               <van-switch v-model="prefs.email" size="20" />
@@ -37,7 +37,7 @@
           <van-cell
             :title="$t('privacy.pref_sms')"
             :label="$t('privacy.pref_sms_desc')"
-            clickable
+            @click="prefs.sms = !prefs.sms"
           >
             <template #right-icon>
               <van-switch v-model="prefs.sms" size="20" />
@@ -46,7 +46,7 @@
           <van-cell
             :title="$t('privacy.pref_personalized')"
             :label="$t('privacy.pref_personalized_desc')"
-            clickable
+            @click="prefs.personalized = !prefs.personalized"
           >
             <template #right-icon>
               <van-switch v-model="prefs.personalized" size="20" />
@@ -55,7 +55,7 @@
           <van-cell
             :title="$t('privacy.pref_analytics')"
             :label="$t('privacy.pref_analytics_desc')"
-            clickable
+            @click="prefs.analytics = !prefs.analytics"
           >
             <template #right-icon>
               <van-switch v-model="prefs.analytics" size="20" />

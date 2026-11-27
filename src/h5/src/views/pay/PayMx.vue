@@ -188,13 +188,13 @@ export default {
 .section { background: var(--bg-card-solid); border-radius: 10px; margin: 12px; padding: 14px; }
 .section-title { font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.chip { border: 1px solid #e5e6eb; border-radius: 8px; padding: 8px 12px; display: flex; flex-direction: column; min-width: 108px; }
+.chip { border: 1px solid #e5e6eb; border-radius: 8px; padding: 8px 12px; display: flex; flex-direction: column; min-width: 108px; min-height: 44px; justify-content: center; }
 .chip.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); }
 /* 通道名、未选中金额、凭证标题 / 值 / 条码原先靠继承 body 的文字色，小节标题靠全局同名类：一律显式写成令牌，暗色主题下不依赖继承 */
 .chip-name { font-weight: 600; font-size: 14px; color: var(--text-primary); }
 .chip-limit { font-size: 12px; color: var(--text-secondary); }
 .amounts { display: flex; flex-wrap: wrap; gap: 8px; }
-.amount { border: 1px solid #e5e6eb; border-radius: 8px; padding: 10px 14px; font-weight: 600; color: var(--text-primary); }
+.amount { border: 1px solid #e5e6eb; border-radius: 8px; padding: 10px 14px; font-weight: 600; color: var(--text-primary); min-height: 44px; display: flex; align-items: center; justify-content: center; }
 .amount.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); color: var(--brand-primary-text); }
 .usd-hint { color: var(--info); font-size: 12px; margin: 10px 0; }
 .foreign-note { color: var(--brand-primary-text); font-size: 12px; margin: 8px 0; }
