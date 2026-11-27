@@ -162,4 +162,66 @@ async function trackView(shippingRow) {
   };
 }
 
-module.exports = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView, createOAuthClient };
+// = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView, createOAuthClient };
+
+/**
+ * LOOP-L L33：报价与 rate 选择。
+ * createQuotation(client, { address, parcel }) → POST /v1/quotations（[SKYDROPX-NOT-VERIFIED] 沙箱实测为准）
+ *   body { origin_address, destination_address, parcel }（与 createLabel 同形状）
+ *   → { data: [{ total, carrier, service, …}, …] }
+ * selectRate(quotation, { carrier, service }) → 命中项；未命中返回 null（调用方阻断建单，不猜测）。
+ * validateShipmentFields({ address, parcel }) → 字段校验错误数组（空=合法）：
+ *   address: name/phone/street/city/state/postcode 非空；postcode 5 位数字（MX）
+ *   parcel: weight_kg 0<w≤30；尺寸 1≤cm≤120
+ */
+function validateShipmentFields({ address = {}, parcel = {} } = {}) {
+  const errs = [];
+  for (const k of ['name', 'phone', 'street', 'city', 'state', 'postcode']) {
+    if (!String(address[k] || '').trim()) errs.push('address.' + k + ' es obligatorio');
+  }
+  if (address.postcode && !/^\d{5}$/.test(String(address.postcode))) errs.push('address.postcode debe ser 5 dígitos (MX)');
+  const w = Number(parcel.weight_kg);
+  if (!(w > 0 && w <= 30)) errs.push('parcel.weight_kg debe estar en (0, 30]');
+  for (const k of ['height_cm', 'width_cm', 'length_cm']) {
+    const v = Number(parcel[k]);
+    if (!(v >= 1 && v <= 120)) errs.push('parcel.' + k + ' debe estar en [1, 120]');
+  }
+  return errs;
+}
+
+/** 从报价响应选 rate：carrier 大写匹配（dhl→DHL/fedex→FEDEX/estafeta→ESTAFETA 等），service 可选精确匹配 */
+function selectRate(quotation, { carrier, service } = {}) {
+  const rows = (quotation && (quotation.data || quotation.rates || quotation)) || [];
+  const list = Array.isArray(rows) ? rows : [];
+  const wantCarrier = String(carrier || '').toUpperCase();
+  const wantService = String(service || '').toUpperCase();
+  for (const r of list) {
+    const rc = String(r.carrier || r.carrier_name || '').toUpperCase();
+    const rs = String(r.service || r.service_name || r.name || '').toUpperCase();
+    if (rc === wantCarrier && (!wantService || rs === wantService)) return r;
+  }
+  return null;
+}
+
+/** 报价（经 OAuth client）；字段不合法直接 422 抛出（不发起网络） */
+async function createQuotation(client, { address, parcel } = {}) {
+  const errs = validateShipmentFields({ address, parcel });
+  if (errs.length) {
+    const e = new Error('ERR_3PL_FIELDS: ' + errs.join('; '));
+    e.code = 'ERR_3PL_FIELDS';
+    e.businessCode = 422;
+    throw e;
+  }
+  const body = {
+    origin_address: { name: process.env.SHIP_FROM_NAME || 'Blindbox MX', phone: process.env.SHIP_FROM_PHONE || '', street: process.env.SHIP_FROM_STREET || '', city: process.env.SHIP_FROM_CITY || 'CDMX', state: process.env.SHIP_FROM_STATE || 'CDMX', postal_code: process.env.SHIP_FROM_ZIP || '01000', country: 'MX' },
+    destination_address: { name: address.name, phone: address.phone, street: address.street, city: address.city, state: address.state, postal_code: address.postcode, country: address.country || 'MX' },
+    parcel: { weight: String(parcel.weight_kg || 1), height: String(parcel.height_cm || 10), width: String(parcel.width_cm || 10), length: String(parcel.length_cm || 10), content: parcel.description || 'premio' },
+  };
+  const r = await client.request('POST', '/v1/quotations', body);
+  if (!r.ok) {
+    throw Object.assign(new Error('ERR_3PL_QUOTE: quotation http ' + r.status), { code: 'ERR_3PL_QUOTE', businessCode: 502 });
+  }
+  return r.body;
+}
+
+module.exports = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView, createOAuthClient, createQuotation, selectRate, validateShipmentFields };
