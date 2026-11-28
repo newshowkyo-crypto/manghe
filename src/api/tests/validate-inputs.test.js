@@ -24,6 +24,11 @@ function makeSampleDir(overrides = {}) {
     DLOCAL_LOGIN: 'login-x', DLOCAL_TRANS_KEY: 'tk-1234567890abcdef', DLOCAL_SECRET: 's'.repeat(40),
     SKYDROPX_CLIENT_ID: 'cid-12345', SKYDROPX_CLIENT_SECRET: 'cs-1234567890abcdef',
     VAPID_PUBLIC_KEY: 'B'.repeat(65), FX_URL: 'https://open.er-api.com/v6/latest/USD',
+    // M02 扩键：payout/SMS/VAPID（完备样例需覆盖全清单）
+    PAYOUT_MODE: 'real', PAYOUT_PROVIDER: 'generic',
+    GENERIC_PAYOUT_BASE_URL: 'https://payout.example.com', GENERIC_PAYOUT_API_KEY: 'k'.repeat(24), GENERIC_PAYOUT_SECRET: 'g'.repeat(40),
+    SMS_PROVIDER: 'twilio', SMS_TWILIO_ACCOUNT_SID: 'AC' + 'x'.repeat(32), SMS_TWILIO_AUTH_TOKEN: 't'.repeat(32), SMS_TWILIO_FROM: '+5215512345678',
+    VAPID_PRIVATE_KEY: 'v'.repeat(43), VAPID_SUBJECT: 'mailto:ops@mx.example.com',
     ...overrides,
   };
   fs.writeFileSync(path.join(dir, 'env.sample'), Object.entries(env).map(([k, v]) => `${k}=${v}`).join('\n') + '\n');

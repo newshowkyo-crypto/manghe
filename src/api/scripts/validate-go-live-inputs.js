@@ -10,7 +10,8 @@
 const fs = require('fs');
 const path = require('path');
 
-// 11 项 env 凭证（形状校验器）：{ key, shape, hint }
+// env 凭证清单（形状校验器）：{ key, shape, hint, when? }
+//   when(env) 返回 false 时该键跳过判 pending（如 mock 模式下真实凭证不要求）——M02：payout/SMS/VAPID 按模式条件要求
 const ENV_ITEMS = [
   { key: 'JWT_SECRET', shape: (v) => typeof v === 'string' && v.length >= 16, hint: '≥16 字符强随机' },
   { key: 'MX_PSP_SECRET', shape: (v) => typeof v === 'string' && v.length >= 32 && v !== 'dev-mx-psp-secret', hint: '≥32 字符且非 dev 默认' },
@@ -22,17 +23,49 @@ const ENV_ITEMS = [
   { key: 'SKYDROPX_CLIENT_ID', shape: (v) => v.length >= 8, hint: 'Skydropx client id' },
   { key: 'SKYDROPX_CLIENT_SECRET', shape: (v) => v.length >= 16, hint: 'Skydropx client secret' },
   { key: 'VAPID_PUBLIC_KEY', shape: (v) => v.length >= 40, hint: 'VAPID 公钥' },
+  // M02：真实出金（generic 插槽，payout/real.js 事实源）——PAYOUT_MODE=real 时要求
+  { key: 'PAYOUT_MODE', shape: (v) => ['real', 'mock'].includes(v), hint: 'real|mock' },
+  { key: 'PAYOUT_PROVIDER', shape: (v) => ['generic', 'mock'].includes(v), hint: 'generic|mock' },
+  { key: 'GENERIC_PAYOUT_BASE_URL', shape: (v) => /^https?:\/\//.test(v), hint: 'generic 代付 base URL', when: (kv) => kv.PAYOUT_MODE === 'real' },
+  { key: 'GENERIC_PAYOUT_API_KEY', shape: (v) => v.length >= 16, hint: 'generic 代付 API key', when: (kv) => kv.PAYOUT_MODE === 'real' },
+  { key: 'GENERIC_PAYOUT_SECRET', shape: (v) => v.length >= 32, hint: 'generic 代付签名 secret（回调 x-signature HMAC）', when: (kv) => kv.PAYOUT_MODE === 'real' },
+  // M02：SMS（sms.js 事实源）——SMS_PROVIDER 选定分支时要求对应凭证；mock 态不要求
+  { key: 'SMS_PROVIDER', shape: (v) => ['twilio', 'aliyun', 'mock'].includes(v), hint: 'twilio|aliyun|mock' },
+  { key: 'SMS_TWILIO_ACCOUNT_SID', shape: (v) => /^AC[a-z0-9]{32}$/i.test(v), hint: 'Twilio AC+32', when: (kv) => kv.SMS_PROVIDER === 'twilio' },
+  { key: 'SMS_TWILIO_AUTH_TOKEN', shape: (v) => v.length >= 32, hint: 'Twilio auth token ≥32', when: (kv) => kv.SMS_PROVIDER === 'twilio' },
+  { key: 'SMS_TWILIO_FROM', shape: (v) => v.length >= 8, hint: 'Twilio 发送号', when: (kv) => kv.SMS_PROVIDER === 'twilio' },
+  { key: 'SMS_ALIYUN_ACCESS_KEY_ID', shape: (v) => v.length >= 8, hint: '阿里云 AccessKey ID', when: (kv) => kv.SMS_PROVIDER === 'aliyun' },
+  { key: 'SMS_ALIYUN_ACCESS_KEY_SECRET', shape: (v) => v.length >= 24, hint: '阿里云 AccessKey Secret ≥24', when: (kv) => kv.SMS_PROVIDER === 'aliyun' },
+  { key: 'SMS_ALIYUN_SIGN_NAME', shape: (v) => v.length >= 2, hint: '阿里云短信签名（需报备）', when: (kv) => kv.SMS_PROVIDER === 'aliyun' },
+  { key: 'SMS_ALIYUN_TEMPLATE_CODE', shape: (v) => /^SMS_\d+$/.test(v), hint: '阿里云模板码 SMS_xxxxxxxx', when: (kv) => kv.SMS_PROVIDER === 'aliyun' },
+  // M02：VAPID（push.js 事实源）——公钥已列；私钥/subject 补齐
+  { key: 'VAPID_PRIVATE_KEY', shape: (v) => v.length >= 40, hint: 'VAPID 私钥（Base64url ≥40）' },
+  { key: 'VAPID_SUBJECT', shape: (v) => /^mailto:.+@.+/.test(v), hint: 'mailto: 联系地址' },
   { key: 'FX_URL', shape: (v) => /^https?:\/\//.test(v), hint: '汇率源 URL' },
 ];
 
 // 6 项后台配置（track_settings/sys_config 形状——样例 JSON 文件核对）
+//   M02：capi 形状升级——track_mock=false（真实回传态）时 meta/tiktok 至少一路 pixel_id+access_token 齐，
+//   否则 pending（真实模式缺凭证不算代码缺口）；track_mock=true（mock 态）不要求 token。
 const CONFIG_ITEMS = [
   { key: 'aml_co_cl_pe', file: 'aml-config.json', shape: (j) => j && j.CO && j.CL && j.PE && j.CO.provisional === false, hint: 'CO/CL/PE provisional=false（合规复核完成）' },
   { key: 'cashout', file: 'cashout-config.json', shape: (j) => j && j.fee_cents > 0 && j.min_cents > 0, hint: 'fee/min 正数（分）' },
   { key: 'shipping_mx', file: 'shipping-config.json', shape: (j) => j && j.freight_cents > 0 && j.eta_days_min > 0, hint: '运费/ETA' },
   { key: 'lfpiorpi', file: 'lfpiorpi-config.json', shape: (j) => j && Number(j.uma_mxn) > 0, hint: 'UMA 年调值正数' },
   { key: 'service_config', file: 'service-config.json', shape: (j) => j && (j.whatsapp || j.support_url), hint: 'whatsapp 或 support_url（至少一项）' },
-  { key: 'capi', file: 'capi-config.json', shape: (j) => j && typeof j.track_mock === 'boolean', hint: 'track_mock 显式（生产应 false）' },
+  { key: 'capi', file: 'capi-config.json', shape: (j) => {
+      if (!j || typeof j.track_mock !== 'boolean') return false;
+      if (j.track_mock) return true; // mock 态：只要求显式布尔
+      const PH = /^(CHANGE_ME|PLACEHOLDER|xxx+|<[^>]*>|\$\{[^}]+\})$/i;
+      // one = 一路配齐真实 token（非占位、≥20）且 pixel/test_event_code 在
+      const one = (s) => s && !PH.test((s.access_token || '').trim()) && (s.access_token || '').trim().length >= 20 && ((s.pixel_id || '').trim() || s.test_event_code);
+      // 真实态：无任何一路配齐真实 token → 'pending'（真实模式缺凭证/占位不算代码缺口）；
+      // 有真实 token 但 pixel 全空且 test_event_code 也空 → false（invalid）
+      const anyReal = one(j.meta) || one(j.tiktok);
+      if (!anyReal) return 'pending';
+      const anyPixel = [j.meta, j.tiktok].some((s) => s && ((s.pixel_id || '').trim() || s.test_event_code || ''));
+      return anyPixel ? true : false;
+    }, hint: 'track_mock 显式（生产应 false）；真实态需 Meta/TikTok 至少一路 pixel+token' },
 ];
 
 const PLACEHOLDER = /^(CHANGE_ME|PLACEHOLDER|xxx+|<[^>]+>|\$\{[^}]+\})$/i;
@@ -47,6 +80,8 @@ function validateEnvSample(dir) {
     if (m) kv[m[1]] = m[2].trim();
   }
   return ENV_ITEMS.map((i) => {
+    // M02：when 条件——mock/未选分支的凭证不判 pending（如 SMS_PROVIDER=twilio 时不要求 aliyun 四件）
+    if (i.when && !i.when(kv)) return { key: i.key, state: 'ready', why: null, skipped: '模式未启用' };
     const v = kv[i.key];
     if (v === undefined || v === '') return { key: i.key, state: 'pending', why: '缺项' };
     if (PLACEHOLDER.test(v)) return { key: i.key, state: 'pending', why: '占位值' };
@@ -61,7 +96,9 @@ function validateConfigSamples(dir) {
     if (!fs.existsSync(f)) return { key: i.key, state: 'pending', why: i.file + ' 缺失' };
     let j = null;
     try { j = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return { key: i.key, state: 'invalid', why: 'JSON 解析失败' }; }
-    if (!i.shape(j)) return { key: i.key, state: 'invalid', why: '形状不符（' + i.hint + '）' };
+    const shape = i.shape(j);
+    if (shape === 'pending') return { key: i.key, state: 'pending', why: i.hint + '——真实态凭证缺配' };
+    if (!shape) return { key: i.key, state: 'invalid', why: '形状不符（' + i.hint + '）' };
     return { key: i.key, state: 'ready' };
   });
 }
