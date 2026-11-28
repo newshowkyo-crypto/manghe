@@ -685,17 +685,41 @@ router.get('/banners', adminAuth, resourceAs('banner', 'list'), (req, res) => {
 
 router.post('/banners', adminAuth, resourceAs('banner', 'update'), (req, res) => {
   const db = getDB();
-  const { banners } = req.body || {};
+  const { banners, confirm } = req.body || {};
   if (!Array.isArray(banners)) return res.json({ code: 400, msg: 'El arreglo banners es obligatorio.', data: null });
+  // L53（G-88）：防脚本/误操作覆盖运营内容——整批清空需显式 confirm=true
+  if (!banners.length) {
+    const row = db.prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
+    let existing = [];
+    try { if (row) existing = JSON.parse(row.value) || []; } catch { existing = []; }
+    if (existing.length && confirm !== true) {
+      return res.json({ code: 422, msg: 'ERR_BANNER_WIPE_NEEDS_CONFIRM: el borrado total requiere confirm=true', data: null });
+    }
+  }
   const clean = banners.filter((b) => b && typeof b.url === 'string' && b.url).map((b, i) => ({
     id: Number(b.id) || i + 1,
     url: String(b.url).slice(0, 500),
     link: String(b.link || '').slice(0, 500),
     sort: Number(b.sort) || i + 1,
+    enabled: b.enabled === undefined ? 1 : (b.enabled ? 1 : 0), // L53：启停（缺省启用——既有行为）
+    ...(b.start_at ? { start_at: String(b.start_at).slice(0, 40) } : {}),
+    ...(b.end_at ? { end_at: String(b.end_at).slice(0, 40) } : {}),
   }));
   db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('banner_config', ?, datetime('now'))
               ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(clean));
   return res.json({ code: 200, msg: 'success', data: { banners: clean } });
+});
+
+// L53（G-88）：轮播比例独立写口（N38 读侧已有；写侧此前只能改库）——形如 "16 / 9"，非法 422
+router.post('/banners/ratio', adminAuth, resourceAs('banner', 'update'), (req, res) => {
+  const db = getDB();
+  const raw = String((req.body || {}).ratio || '').trim();
+  if (!/^[1-9]\d{0,3}\s*\/\s*[1-9]\d{0,3}$/.test(raw)) {
+    return res.json({ code: 422, msg: 'ERR_BAD_RATIO: formato esperado "ancho / alto", p. ej. "16 / 9"', data: null });
+  }
+  db.prepare(`INSERT INTO sys_config (key, value) VALUES ('banner_ratio', ?)
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run(raw);
+  return res.json({ code: 200, msg: 'success', data: { ratio: raw } });
 });
 
 router.post('/cashout/:cashout_id/retry', adminAuth, resourceAs('cashout', 'update'), async (req, res) => {

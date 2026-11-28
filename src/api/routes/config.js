@@ -98,13 +98,29 @@ router.get('/welfare_pool', require('../lib/legacy-gameplay').legacyGameplayGuar
 });
 
 // H02：banner 配置（匿名；track_settings.banner_config JSON，无配置返回空数组——H5 静态兜底）
+// L53（G-88）：启停窗过滤——enabled=0 / start_at 未到 / end_at 已过 的条目不下发（保存即生效，无缓存滞后）
 router.get('/banners', (req, res) => {
   try {
-    const row = getDB().prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
+    const db = getDB();
+    const row = db.prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
     let banners = [];
     if (row) { try { banners = JSON.parse(row.value) || []; } catch { banners = []; } }
-    banners = banners.filter((b) => b && b.url).sort((a, b) => (a.sort || 0) - (b.sort || 0));
-    return res.json({ code: 200, msg: 'success', data: { banners } });
+    const now = Date.now();
+    const inWindow = (b) => {
+      if (b.enabled === 0 || b.enabled === false) return false;
+      try {
+        if (b.start_at && new Date(b.start_at).getTime() > now) return false;
+        if (b.end_at && new Date(b.end_at).getTime() < now) return false;
+      } catch { /* 非法时间串视为无窗 */ }
+      return true;
+    };
+    banners = banners.filter((b) => b && b.url && inWindow(b)).sort((a, b) => (a.sort || 0) - (b.sort || 0));
+    let ratio = '16 / 9';
+    try {
+      const cfg = db.prepare("SELECT value FROM sys_config WHERE key = 'banner_ratio'").get();
+      if (cfg && typeof cfg.value === 'string' && /^\s*([1-9]\d{0,3})\s*\/\s*([1-9]\d{0,3})\s*$/.test(cfg.value)) ratio = cfg.value.trim();
+    } catch { /* sys_config 表不存在：保持缺省 */ }
+    return res.json({ code: 200, msg: 'success', data: { banners, ratio } });
   } catch (e) {
     return res.json({ code: 200, msg: 'success', data: { banners: [] } }); // 兜底：H5 落静态默认
   }
