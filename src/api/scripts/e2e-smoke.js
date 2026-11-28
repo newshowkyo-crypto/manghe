@@ -279,7 +279,24 @@ function finish() {
 function cleanupOrphanListeners() {
   const { execSync } = require('child_process');
   let out = '';
-  try { out = execSync('netstat -ano -p tcp', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], shell: 'cmd.exe' }); } catch { return; }
+  try {
+    if (process.platform === 'win32') {
+      out = execSync('netstat -ano -p tcp', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    } else {
+      // N13：POSIX 用 ss（netstat 可能不存在）；输出行形态不同，直接按端口 grep PID 列
+      out = execSync('ss -ltnp 2>/dev/null || true', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      const pids = new Set();
+      for (const line of out.split('\n')) {
+        if (/:(3000|5173)\s/.test(line)) {
+          for (const m of line.matchAll(/pid=(\d+)/g)) if (Number(m[1]) !== process.pid) pids.add(Number(m[1]));
+        }
+      }
+      for (const pid of pids) {
+        try { process.kill(pid); console.log(`[e2e] 清理残留监听进程 pid=${pid}`); } catch { /* 已退出 */ }
+      }
+      return;
+    }
+  } catch { return; }
   const pids = new Set();
   for (const line of out.split('\n')) {
     const m = line.match(/\sTCP\s+\S+:(3000|5173)\s+\S+\s+LISTENING\s+(\d+)\s*$/i);
