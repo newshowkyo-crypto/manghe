@@ -38,7 +38,7 @@ test('L79 (b) report：未授权全 PENDING；批准后 AUTHORIZED（M35 语义�
   // 前置齐（twilio SMS 三键）+ G4 授权 → AUTHORIZED（等价旧行为的正确成立条件）
   const auth4 = path.join(os.tmpdir(), 'l79-auth4.json');
   fs.writeFileSync(auth4, JSON.stringify({ G4: true }));
-  const twilioEnv = fullEnv({ SMS_PROVIDER: 'twilio', SMS_TWILIO_ACCOUNT_SID: 'ACxx', SMS_TWILIO_AUTH_TOKEN: 'tk', SMS_TWILIO_FROM: '+52' });
+  const twilioEnv = fullEnv({ SMS_PROVIDER: 'twilio', SMS_TWILIO_ACCOUNT_SID: 'AC' + 'x'.repeat(32), SMS_TWILIO_AUTH_TOKEN: 't'.repeat(32), SMS_TWILIO_FROM: '+5215512345678' });
   const r3 = report(auth4, { env: twilioEnv, evidence: {} });
   assert.strictEqual(r3.rows.find((r) => r.id === 'G4').state, 'AUTHORIZED', '前置齐+授权生效');
 });
@@ -66,14 +66,15 @@ test('L79 (d) 小额联调计划：≤200 MXN（G8 依赖 G1）', () => {
 // ── LOOP-M M35：闸门解锁链强制化（G-142）——手签只在条件满足后生效 ──
 const { checkPrerequisites, report: reportM35 } = require('../scripts/external-gate-report');
 
-// 满配环境：G1-G7 所需凭证全给（缺省值满足「非空即过」的 validate 静态检查）
+// 满配环境：G1-G7 所需凭证全给（N40：假值长度对齐 validate-go-live-inputs 形状——N20 起
+// evalRequires 走实际形状判定，假值形状不合规会被拦；三态测试要的是「形状合规的假凭证」）
 function fullEnv(over = {}) {
   return {
-    JWT_SECRET: 'x'.repeat(20), MX_PSP_SECRET: 'x'.repeat(20),
+    JWT_SECRET: 'x'.repeat(20), MX_PSP_SECRET: 'x'.repeat(40),
     CORS_ORIGIN: 'https://m.cajamisteriosa.mx', PUBLIC_BASE_URL: 'https://m.cajamisteriosa.mx',
-    DLOCAL_LOGIN: 'dl-login', DLOCAL_TRANS_KEY: 'dl-trans', DLOCAL_SECRET: 'dl-secret',
-    SKYDROPX_CLIENT_ID: 'sk-id', SKYDROPX_CLIENT_SECRET: 'sk-secret',
-    VAPID_PUBLIC_KEY: 'vk-pub', VAPID_PRIVATE_KEY: 'vk-priv', VAPID_SUBJECT: 'mailto:ops@example.com',
+    DLOCAL_LOGIN: 'dl-login-mx-01', DLOCAL_TRANS_KEY: 'd'.repeat(20), DLOCAL_SECRET: 'd'.repeat(40),
+    SKYDROPX_CLIENT_ID: 'sk-id-n40-01', SKYDROPX_CLIENT_SECRET: 's'.repeat(20),
+    VAPID_PUBLIC_KEY: 'v'.repeat(44), VAPID_PRIVATE_KEY: 'v'.repeat(44), VAPID_SUBJECT: 'mailto:ops@example.com',
     PAYOUT_MODE: 'mock', SMS_PROVIDER: 'mock', FX_URL: 'https://fx.example.com',
     DLOCAL_MOCK: 'on', TPL_MODE: 'mock', track_mock: 'true',
     ...over,
@@ -82,7 +83,7 @@ function fullEnv(over = {}) {
 
 test('M35 (a) 三态：缺前置 PENDING / 前置齐未授权 READY / 前置齐且授权 AUTHORIZED', () => {
   // G4 走 twilio 形态：SMS_TWILIO_* 三键全给 = validate:SMS_* 前置齐
-  const twilioEnv = fullEnv({ SMS_PROVIDER: 'twilio', SMS_TWILIO_ACCOUNT_SID: 'AC' + 'x'.repeat(22), SMS_TWILIO_AUTH_TOKEN: 't'.repeat(20), SMS_TWILIO_FROM: '+5215512345678' });
+  const twilioEnv = fullEnv({ SMS_PROVIDER: 'twilio', SMS_TWILIO_ACCOUNT_SID: 'AC' + 'x'.repeat(32), SMS_TWILIO_AUTH_TOKEN: 't'.repeat(32), SMS_TWILIO_FROM: '+5215512345678' });
   const authFile = path.join(os.tmpdir(), 'm35-auth.json');
   fs.writeFileSync(authFile, JSON.stringify({ G4: true }));
   // 空环境：前置缺 + 已授权 → 授权不生效，仍 PENDING
@@ -159,7 +160,7 @@ test('M36 (b) G9 三态行为：PAYOUT_MODE=real 缺三件套 → 授权被拦 P
   assert.strictEqual(g9a.state, 'PENDING', '缺 payout 凭证授权不生效');
   assert.ok(g9a.blockedBy.some((b) => /GENERIC_PAYOUT/.test(b)), 'blockedBy 点名 payout 三件套');
   // 齐备 + payout sandbox 证据 + 授权 → AUTHORIZED
-  const real = fullEnv({ PAYOUT_MODE: 'real', PAYOUT_PROVIDER: 'generic', GENERIC_PAYOUT_BASE_URL: 'https://payout.example.com', GENERIC_PAYOUT_API_KEY: 'pk', GENERIC_PAYOUT_SECRET: 'ps' });
+  const real = fullEnv({ PAYOUT_MODE: 'real', PAYOUT_PROVIDER: 'generic', GENERIC_PAYOUT_BASE_URL: 'https://payout.example.com', GENERIC_PAYOUT_API_KEY: 'p'.repeat(20), GENERIC_PAYOUT_SECRET: 'p'.repeat(40) });
   const r2 = checkPrerequisites({ G9: true }, { env: real, evidence: { 'sandbox:payout': true } });
   assert.strictEqual(r2.rows.find((r) => r.id === 'G9').state, 'AUTHORIZED', '前置齐+证据+授权生效');
   // sandbox 证据缺 → PENDING（授权在场也拦）
@@ -168,7 +169,7 @@ test('M36 (b) G9 三态行为：PAYOUT_MODE=real 缺三件套 → 授权被拦 P
 });
 
 test('M36 (c) G9 与 G8 独立：G8（收款联调）授权不连带放行 G9（出金是独立资金动作）', () => {
-  const real = fullEnv({ PAYOUT_MODE: 'real', PAYOUT_PROVIDER: 'generic', GENERIC_PAYOUT_BASE_URL: 'https://payout.example.com', GENERIC_PAYOUT_API_KEY: 'pk', GENERIC_PAYOUT_SECRET: 'ps' });
+  const real = fullEnv({ PAYOUT_MODE: 'real', PAYOUT_PROVIDER: 'generic', GENERIC_PAYOUT_BASE_URL: 'https://payout.example.com', GENERIC_PAYOUT_API_KEY: 'p'.repeat(20), GENERIC_PAYOUT_SECRET: 'p'.repeat(40) });
   const ev = { 'sandbox:payments': true, 'sandbox:payout': true };
   const r = checkPrerequisites({ G1: true, G8: true }, { env: real, evidence: ev });
   assert.strictEqual(r.rows.find((r) => r.id === 'G8').state, 'AUTHORIZED', 'G8 独立闭合');
