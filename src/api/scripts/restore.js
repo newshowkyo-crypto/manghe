@@ -139,13 +139,21 @@ async function run() {
     console.log(`Staging file atomically moved to target`);
     
     // 验证恢复后的数据库
+    // N34：版本兼容语义——member 是业务基座表，无它的备份视为版本不兼容（L60(c)），默认拒绝；
+    // 演练/通用库经 --allow-generic 显式豁免（restore/backup 演练不绑业务表，但豁免必须显式声明）。
+    const allowGeneric = process.argv.includes('--allow-generic');
     const verifyDb = new Database(DB_PATH, { readonly: true });
     const restoredTables = verifyDb.prepare("SELECT COUNT(*) c FROM sqlite_master WHERE type='table'").get().c;
-    const memberCount = verifyDb.prepare('SELECT COUNT(*) c FROM member').get().c;
+    const hasMember = verifyDb.prepare("SELECT COUNT(*) c FROM sqlite_master WHERE type='table' AND name='member'").get().c;
+    if (!hasMember && !allowGeneric) {
+      verifyDb.close();
+      throw new Error('Restored database has no member table (version-incompatible backup); pass --allow-generic for drill/generic dbs');
+    }
+    const memberCount = hasMember ? verifyDb.prepare('SELECT COUNT(*) c FROM member').get().c : null;
     verifyDb.close();
-    
+
     console.log(`Restore completed successfully`);
-    console.log(`Restored: ${restoredTables} tables, ${memberCount} members`);
+    console.log(`Restored: ${restoredTables} tables` + (memberCount !== null ? `, ${memberCount} members` : ' (generic drill db — no member table)'));
   } catch (error) {
     console.error('Restore failed:', error);
     process.exit(1);
