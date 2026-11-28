@@ -62,6 +62,7 @@ gate G5 "推送 VAPID 密钥对 + FX_URL 真实源"
 gate G6 "生产域名 + TLS 证书 + CORS_ORIGIN/PUBLIC_BASE_URL"
 gate G7 "法务确认（legal_status 翻转）+ AML 阈值合规复核（provisional=false）"
 gate G8 "真实小额支付联调（依赖 G1；≤200 MXN 计划见 external-gate-report --dry-run）"
+gate G9 "真实出金联调（PAYOUT_MODE=real 三件套 + payout sandbox 实测；≤200 MXN 计划见 external-gate-report --dry-run）"
 
 echo "=== GO-LIVE dry-run 结果: $PASS PASS / $FAIL FAIL / $GATES external gates ==="
 [ "$FAIL" -eq 0 ] || exit 1

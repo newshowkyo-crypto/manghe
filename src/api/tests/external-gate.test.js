@@ -16,8 +16,8 @@ process.env.JWT_SECRET = 'l79-gate-secret-16+;';
 process.env.MX_DB_PATH = process.env.MX_DB_PATH || path.join(os.tmpdir(), 'l79-dummy.db');
 const { GATES, report } = require('../scripts/external-gate-report');
 
-test('L79 (a) 8 闸门总表：每项带 requires 解锁链与 rollback', () => {
-  assert.strictEqual(GATES.length, 8);
+test('L79 (a) 9 闸门总表：每项带 requires 解锁链与 rollback（M36：8→9，G9 出金独立闸门）', () => {
+  assert.strictEqual(GATES.length, 9);
   for (const g of GATES) {
     assert.ok(g.requires && g.requires.length >= 1, g.id + ' 解锁链在');
     assert.ok(g.rollback, g.id + ' rollback 在');
@@ -139,4 +139,51 @@ test('M35 (d) report 集成三态 + CLI 证据含 READY/授权边界声明（授
   assert.ok(r.rows.every((r) => r.state === 'PENDING'), '空环境全 PENDING（授权被前置拦住）');
   const txt = (r.rows.map((r2) => `${r2.state} ${r2.id} blockedBy=${r2.blockedBy.join('|')}`).join('\n'));
   assert.ok(txt.includes('DLOCAL'), '缺项明细在行内');
+});
+
+// ── LOOP-M M36：真实出金 G9 独立闸门（G-143）——真实资金只由用户授权 ──
+test('M36 (a) G9 在总表：真实出金闸门带完整解锁链（payout-real-kit 条件组 + sandbox + 授权）与 rollback', () => {
+  const g9 = GATES.find((g) => g.id === 'G9');
+  assert.ok(g9, 'G9 在总表');
+  assert.ok(g9.requires.some((r) => r === 'payout-real-kit'), '解锁链含 payout-real-kit（PAYOUT_MODE=real ⇒ 三件套必查，与 M13 readiness 同判）');
+  assert.ok(g9.requires.some((r) => /^sandbox:/.test(r)), '解锁链含 payout sandbox 实测');
+  assert.strictEqual(g9.auth, true, '需用户明确授权（真实资金）');
+  assert.ok(g9.rollback && /冻结|回退|退回/.test(g9.rollback), 'rollback 定义在');
+  assert.strictEqual(GATES.length, 9, '总表 8→9');
+});
+
+test('M36 (b) G9 三态行为：PAYOUT_MODE=real 缺三件套 → 授权被拦 PENDING；齐备+sandbox 证据+授权 → AUTHORIZED', () => {
+  // 缺凭证：PAYOUT_MODE=real 但 GENERIC_PAYOUT_* 空 → validate 缺项拦授权
+  const r1 = checkPrerequisites({ G9: true }, { env: fullEnv({ PAYOUT_MODE: 'real' }) });
+  const g9a = r1.rows.find((r) => r.id === 'G9');
+  assert.strictEqual(g9a.state, 'PENDING', '缺 payout 凭证授权不生效');
+  assert.ok(g9a.blockedBy.some((b) => /GENERIC_PAYOUT/.test(b)), 'blockedBy 点名 payout 三件套');
+  // 齐备 + payout sandbox 证据 + 授权 → AUTHORIZED
+  const real = fullEnv({ PAYOUT_MODE: 'real', PAYOUT_PROVIDER: 'generic', GENERIC_PAYOUT_BASE_URL: 'https://payout.example.com', GENERIC_PAYOUT_API_KEY: 'pk', GENERIC_PAYOUT_SECRET: 'ps' });
+  const r2 = checkPrerequisites({ G9: true }, { env: real, evidence: { 'sandbox:payout': true } });
+  assert.strictEqual(r2.rows.find((r) => r.id === 'G9').state, 'AUTHORIZED', '前置齐+证据+授权生效');
+  // sandbox 证据缺 → PENDING（授权在场也拦）
+  const r3 = checkPrerequisites({ G9: true }, { env: real, evidence: {} });
+  assert.strictEqual(r3.rows.find((r) => r.id === 'G9').state, 'PENDING', 'payout sandbox 证据缺→拦');
+});
+
+test('M36 (c) G9 与 G8 独立：G8（收款联调）授权不连带放行 G9（出金是独立资金动作）', () => {
+  const real = fullEnv({ PAYOUT_MODE: 'real', PAYOUT_PROVIDER: 'generic', GENERIC_PAYOUT_BASE_URL: 'https://payout.example.com', GENERIC_PAYOUT_API_KEY: 'pk', GENERIC_PAYOUT_SECRET: 'ps' });
+  const ev = { 'sandbox:payments': true, 'sandbox:payout': true };
+  const r = checkPrerequisites({ G1: true, G8: true }, { env: real, evidence: ev });
+  assert.strictEqual(r.rows.find((r) => r.id === 'G8').state, 'AUTHORIZED', 'G8 独立闭合');
+  const g9 = r.rows.find((r) => r.id === 'G9');
+  assert.notStrictEqual(g9.state, 'AUTHORIZED', 'G9 未单独授权→不 AUTHORIZED（不连带）');
+  assert.strictEqual(g9.granted, false, 'G9 授权位未签');
+  // G9 前置齐 + 授权才闭合（M35 三态语义：READY=等手签）
+  const r2 = checkPrerequisites({ G1: true, G8: true, G9: true }, { env: real, evidence: ev });
+  assert.strictEqual(r2.rows.find((r) => r.id === 'G9').state, 'AUTHORIZED', 'G9 单独授权后闭合');
+});
+
+test('M36 (d) 系统级：小额出金计划可审计——G9 解锁链与 ≤200 MXN 计划文本在 report 输出', () => {
+  const r = reportM35(null, { env: {} });
+  const g9 = r.rows.find((x) => x.id === 'G9');
+  assert.ok(g9, 'report 行含 G9');
+  assert.match(g9.next, /GENERIC_PAYOUT|PAYOUT/, 'next 文案点缺项');
+  assert.ok(r.plan.join('\n').includes('出金'), '小额计划含出金步骤（可审计）');
 });

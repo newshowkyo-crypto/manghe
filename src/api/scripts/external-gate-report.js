@@ -20,6 +20,9 @@ const GATES = [
   { id: 'G6', name: '生产域名 + TLS + CORS/PUBLIC_BASE_URL', requires: ['validate:CORS_ORIGIN|PUBLIC_BASE_URL', 'cert:>=14 days'], auth: true, rollback: 'DNS 切回维护页' },
   { id: 'G7', name: '法务确认 + AML 阈值合规定值', requires: ['legal:approved', 'aml:provisional=false'], auth: true, rollback: 'legal_status=pending_legal（协议不可读）+ AML provisional=true' },
   { id: 'G8', name: '真实小额支付联调（首个真实订单）', requires: ['G1', 'amount:<=200 MXN'], auth: true, rollback: '全额退款 + 回退 G1' },
+  // M36（G-143）：真实出金独立闸门——出金是真金流出的第二个资金面，与收款联调（G8）互不连带。
+  // requires 条件组语义：PAYOUT_MODE=real ⇒ 三件套（BASE_URL/API_KEY/SECRET）逐键必查（与 M13 readiness 同判）
+  { id: 'G9', name: '真实出金联调（SPEI 首笔打款）', requires: ['payout-real-kit', 'sandbox:payout', 'amount:<=200 MXN'], auth: true, rollback: '冻结出金队列 + 已打款项人工追回 + 回退 PAYOUT_MODE=mock' },
 ];
 
 function readAuthorizations(p) {
@@ -45,6 +48,10 @@ function report(authFile, opts = {}) {
     '  2. 全额退款该笔 → 确认 refund 落账',
     '  3. Skydropx 真实面单 1 单 → 确认 label_url + 轨迹拉取',
     '  4. 每步截图+单号入 evidence；任一步失败立即 rollback（见闸门 rollback 列）',
+    '小额出金计划（G9 解锁后）：',
+    '  1. 出金申请 1 笔 ≤200 MXN（SPEI，测试 CLABE）→ payout_events accepted→processing',
+    '  2. 确认 provider 回执 + 银行到账（或原路退回）→ 对账恒等式（冻结/退回恰一次）',
+    '  3. 任一步失败 → 立即冻结出金队列（rollback），证据+单号入 docs/reports',
   ];
   return { rows, plan };
 }
@@ -84,6 +91,17 @@ function evalRequires(g, authMap, env, evidence, seen) {
     // 外部证据类：sandbox/mock-check/cert/legal/aml——由 opts.evidence 映射放行（真实联调时用户提供单据）
     else if (/^(sandbox|mock-check|cert|legal|aml):/.test(req)) {
       if (evidence[req] !== true) blockedBy.push(req + '(待外部证据)');
+    }
+    // payout-real-kit（M36/G-143）：PAYOUT_MODE=real ⇒ GENERIC_PAYOUT 三件套逐键必查（与 M13 readiness 同判）；
+    // PAYOUT_MODE 非 real（mock/未配）时不拦（gate 归 external——真实联调时才要求 real）
+    else if (req === 'payout-real-kit') {
+      if (String(env.PAYOUT_MODE || '').trim() === 'real') {
+        const kit = ['GENERIC_PAYOUT_BASE_URL', 'GENERIC_PAYOUT_API_KEY', 'GENERIC_PAYOUT_SECRET'];
+        const empty = kit.filter((k) => String(env[k] || '').trim() === '');
+        if (empty.length) empty.forEach((k) => blockedBy.push('validate:' + k + '(PAYOUT_MODE=real 必填)'));
+      } else if (!String(env.PAYOUT_MODE || '').trim()) {
+        blockedBy.push('validate:PAYOUT_MODE(未配置——真实出金需 PAYOUT_MODE=real)');
+      }
     }
     // amount:* → 静态 ok（计划 ≤200 MXN 已固化），不拦
   }
