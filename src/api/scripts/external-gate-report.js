@@ -56,15 +56,32 @@ function report(authFile, opts = {}) {
   return { rows, plan };
 }
 
-// ── LOOP-M M35（G-142）：闸门解锁链强制化——手签只在条件满足后生效 ──
+// ── LOOP-M M35（G-142）→ LOOP-N N20 增强一一手签只在条件满足后生效 ──
 // 前置判定（静态可判部分，真实动作仍归 --dry-run 报告边界之外）：
-//   validate:<KEY 正则>   → env 中该键非空即 ok（值有效性由 validate-go-live-inputs 管道复核）；
-//     '|' = 或（形态组二选一，如 SKYDROPX_*|ESTAFETA_KEY）；X_* 通配须至少 1 键且全非空；
-//     失败时 blockedBy 点名具体空键（不报通配模式）
+//   validate:<KEY 正则>   → N20：不只查非空——取 validate-go-live-inputs 的实际形状结果
+//     （ENV_ITEMS 的 shape 校验器；CHANGE_ME/尖括号/格式错/长度不足 → PENDING 并点名键+原因）；
+//     '|' = 或（形态组二选一）；X_* 通配须至少 1 键且全形状合规；
 //   sandbox:<name>        → 需外部证据：opts.evidence['sandbox:payments']===true 才通过（沙箱实测单据）
 //   mock-check/cert/legal/aml:* → 同上，外部证据映射放行
 //   G#                    → 依赖闸门必须先 AUTHORIZED（递归，seen 防环）
 //   amount:*              → 静态 ok（计划文本已固化 ≤200 MXN）
+
+// N20：形状校验器索引（key → shape(v)）——与 validate-go-live-inputs 单一事实源同步
+const ENV_SHAPES = (() => {
+  let items = [];
+  try { items = require('./validate-go-live-inputs').ENV_ITEMS || []; } catch { /* 依赖缺失时退回兜底 */ }
+  return Object.fromEntries(items.map((i) => [i.key, i.shape]));
+})();
+
+// 形状判定：显式配了校验器的键走 shape；未配的键退回「非空且非占位符」兜底（CHANGE_ME/尖括号/xxx+/${}）
+function shapeOk(key, value) {
+  const v = String(value == null ? '' : value).trim();
+  if (!v) return { ok: false, reason: '(空)' };
+  if (ENV_SHAPES[key]) return ENV_SHAPES[key](v) ? { ok: true } : { ok: false, reason: '(形状不合规——validate-go-live-inputs 校验器)' };
+  if (/^(CHANGE_ME|PLACEHOLDER|xxx+|<[^>]*>|\$\{[^}]+\})$/i.test(v)) return { ok: false, reason: '(占位符)' };
+  return { ok: true };
+}
+
 function evalRequires(g, authMap, env, evidence, seen) {
   const blockedBy = [];
   for (const req of g.requires) {
@@ -76,8 +93,10 @@ function evalRequires(g, authMap, env, evidence, seen) {
           : grp.endsWith('*') ? Object.keys(env).filter((k) => k.startsWith(grp.slice(0, -1)) && !/_?(PROVIDER|MODE)$/.test(k))
           : [];
         if (!keys.length) { missing.push('validate:' + grp + '(无匹配键)'); return false; }
-        const empty = keys.filter((k) => String(env[k] || '').trim() === '');
-        if (empty.length) { empty.forEach((k) => missing.push('validate:' + k + '(空)')); return false; }
+        for (const k of keys) {
+          const s = shapeOk(k, env[k]);
+          if (!s.ok) { missing.push('validate:' + k + s.reason); return false; }
+        }
         return true;
       });
       // 或组：任一组满足即前置满足（missing 只在全部组失败时点名首个失败组的具体键）
@@ -97,8 +116,11 @@ function evalRequires(g, authMap, env, evidence, seen) {
     else if (req === 'payout-real-kit') {
       if (String(env.PAYOUT_MODE || '').trim() === 'real') {
         const kit = ['GENERIC_PAYOUT_BASE_URL', 'GENERIC_PAYOUT_API_KEY', 'GENERIC_PAYOUT_SECRET'];
-        const empty = kit.filter((k) => String(env[k] || '').trim() === '');
-        if (empty.length) empty.forEach((k) => blockedBy.push('validate:' + k + '(PAYOUT_MODE=real 必填)'));
+        // N20：kit 逐键形状判定（不只查非空——占位符/格式错也拦）
+        for (const k of kit) {
+          const s = shapeOk(k, env[k]);
+          if (!s.ok) blockedBy.push('validate:' + k + s.reason + '(PAYOUT_MODE=real 必填)');
+        }
       } else if (!String(env.PAYOUT_MODE || '').trim()) {
         blockedBy.push('validate:PAYOUT_MODE(未配置——真实出金需 PAYOUT_MODE=real)');
       }
@@ -148,4 +170,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { GATES, report, checkPrerequisites };
+module.exports = { GATES, report, checkPrerequisites, evalRequires, shapeOk };
