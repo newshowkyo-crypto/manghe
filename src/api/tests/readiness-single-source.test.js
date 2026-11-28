@@ -30,7 +30,7 @@ const ENV_PROD = {
   CORS_ORIGIN: 'https://mx.example.com',
   PUBLIC_BASE_URL: 'https://mx.example.com',
   TRACK_MOCK: 'false', DLOCAL_MOCK: 'off', MX_PSP_MOCK: 'false', TPL_MODE: 'skydropx',
-  DLOCAL_LOGIN: 'lg', DLOCAL_TRANS_KEY: 'tk', DLOCAL_SECRET: 'sk', DLOCAL_XLOGIN: 'xl',
+  DLOCAL_LOGIN: 'lg', DLOCAL_TRANS_KEY: 'tk', DLOCAL_SECRET: 'sk',
   SKYDROPX_CLIENT_ID: 'cid', SKYDROPX_CLIENT_SECRET: 'cs',
   FX_URL: 'https://open.er-api.com/v6/latest/USD',
 };

@@ -21,7 +21,7 @@ function makeSampleDir(overrides = {}) {
   const env = {
     JWT_SECRET: 'a-good-sample-secret-32chars-plus;', MX_PSP_SECRET: 'm'.repeat(40),
     CORS_ORIGIN: 'https://mx.example.com', PUBLIC_BASE_URL: 'https://mx.example.com',
-    DLOCAL_LOGIN: 'login-x', DLOCAL_TRANS_KEY: 'tk-1234567890abcdef', DLOCAL_SECRET_KEY: 's'.repeat(40),
+    DLOCAL_LOGIN: 'login-x', DLOCAL_TRANS_KEY: 'tk-1234567890abcdef', DLOCAL_SECRET: 's'.repeat(40),
     SKYDROPX_CLIENT_ID: 'cid-12345', SKYDROPX_CLIENT_SECRET: 'cs-1234567890abcdef',
     VAPID_PUBLIC_KEY: 'B'.repeat(65), FX_URL: 'https://open.er-api.com/v6/latest/USD',
     ...overrides,
@@ -49,12 +49,12 @@ test('L77 (a) 完备样例：全部 ready（19 项清单）', () => {
 });
 
 test('L77 (b) 缺项/占位值/格式错三态识别', () => {
-  const dir = makeSampleDir({ DLOCAL_SECRET_KEY: 'CHANGE_ME', FX_URL: '' });
+  const dir = makeSampleDir({ DLOCAL_SECRET: 'CHANGE_ME', FX_URL: '' });
   // 删 env 里一行（缺项）：重写 env.sample
   const lines = fs.readFileSync(path.join(dir, 'env.sample'), 'utf8').split('\n').filter((l) => !l.startsWith('SKYDROPX_CLIENT_ID='));
   fs.writeFileSync(path.join(dir, 'env.sample'), lines.join('\n') + '\n');
   const env = validateEnvSample(dir);
-  const dloc = env.find((i) => i.key === 'DLOCAL_SECRET_KEY');
+  const dloc = env.find((i) => i.key === 'DLOCAL_SECRET');
   assert.strictEqual(dloc.state, 'pending', '占位值 → pending：' + JSON.stringify(dloc));
   const sky = env.find((i) => i.key === 'SKYDROPX_CLIENT_ID');
   assert.strictEqual(sky.state, 'pending', '缺项 → pending');

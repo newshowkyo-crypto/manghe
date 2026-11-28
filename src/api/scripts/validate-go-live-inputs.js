@@ -18,7 +18,7 @@ const ENV_ITEMS = [
   { key: 'PUBLIC_BASE_URL', shape: (v) => /^https:\/\//.test(v), hint: 'https:// 对外基址' },
   { key: 'DLOCAL_LOGIN', shape: (v) => v.length >= 4, hint: 'dLocal X-Login' },
   { key: 'DLOCAL_TRANS_KEY', shape: (v) => v.length >= 16, hint: 'dLocal X-Trans-Key-2' },
-  { key: 'DLOCAL_SECRET_KEY', shape: (v) => v.length >= 32, hint: 'dLocal Secret' },
+  { key: 'DLOCAL_SECRET', shape: (v) => v.length >= 32, hint: 'dLocal Secret（X-Signature 签名密钥；运行时字段名，M01 统一）' },
   { key: 'SKYDROPX_CLIENT_ID', shape: (v) => v.length >= 8, hint: 'Skydropx client id' },
   { key: 'SKYDROPX_CLIENT_SECRET', shape: (v) => v.length >= 16, hint: 'Skydropx client secret' },
   { key: 'VAPID_PUBLIC_KEY', shape: (v) => v.length >= 40, hint: 'VAPID 公钥' },
