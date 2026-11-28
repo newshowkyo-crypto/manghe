@@ -68,11 +68,13 @@ router.post('/recharge_balance', (req, res) => {
   
   const db = getDB();
   
-  // M2: 获取会员币种
+  // M2: 获取会员币种——L59（G-90e）：不得静默兜底 CNY（演示币种隔离）；只认四开放国币种
   const member = db.prepare('SELECT currency_code FROM member WHERE id=?').get(memberId);
   if (!member) return res.json({ code: 404, msg: 'El usuario no existe.', data: null });
-  const currency = String(member.currency_code || 'CNY').trim().toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) return res.json({ code: 400, msg: 'Moneda del usuario no válida.', data: null });
+  const currency = String(member.currency_code || '').trim().toUpperCase();
+  if (!/^[A-Z]{3}$/.test(currency) || !['MXN', 'COP', 'CLP', 'PEN'].includes(currency)) {
+    return res.json({ code: 400, msg: 'Moneda del usuario no válida.', data: null });
+  }
   
   // M1: 严格金额校验（使用 money.js 按币种处理）
   const money = require('../lib/money');

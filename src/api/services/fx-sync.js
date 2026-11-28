@@ -44,9 +44,14 @@ const fx = {
     return t;
   },
   /** 读最新汇率（1 USD = X from_code）；无行返回 null（调用方跳过并标 fx_missing） */
+  /** 读最新汇率（1 USD = X from_code）；无行或过期（>25h——同步周期 1h 的宽限上限）返回 null（调用方跳过并标 fx_missing） */
   latest(db, fromCode) {
-    const r = db.prepare('SELECT rate FROM currency_rate WHERE from_code = ? AND to_code = ? ORDER BY id DESC LIMIT 1').get(String(fromCode).toUpperCase(), 'USD');
-    return r && r.rate > 0 ? r.rate : null;
+    const r = db.prepare("SELECT rate, updated_at FROM currency_rate WHERE from_code = ? AND to_code = ? ORDER BY id DESC LIMIT 1").get(String(fromCode).toUpperCase(), 'USD');
+    if (!r || !(r.rate > 0)) return null;
+    // L59（G-90e）：过期汇率拒用——陈旧价展示错误金额比缺价更糟；同步失败 25h 内仍可用（容忍单次失败重试窗）
+    const ageMs = Date.now() - new Date(r.updated_at.replace(' ', 'T') + 'Z').getTime();
+    if (!Number.isFinite(ageMs) || ageMs > 25 * 3600 * 1000) return null;
+    return r.rate;
   },
   /** minor（本币）→ USD 数值（报表折算；无汇率返回 null） */
   toUsd(db, currency, minor) {
