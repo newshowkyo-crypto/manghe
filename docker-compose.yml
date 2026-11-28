@@ -9,9 +9,67 @@ services:
     environment:
       - NODE_ENV=production
       - MX_DB_PATH=/app/data/blindbox-mx.db
+      # 必需三件（M20：fail-fast——缺即在 compose config 阶段失败）
       - JWT_SECRET=${JWT_SECRET:?JWT_SECRET 必须在 .env 提供}
       - CORS_ORIGIN=${CORS_ORIGIN:?CORS_ORIGIN 必须在 .env 提供}
       - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:?PUBLIC_BASE_URL 必须在 .env 提供}
+      # 签名密钥（M20：运行时注入，不进镜像）
+      - MX_PSP_SECRET=${MX_PSP_SECRET:-}
+      - CALLBACK_SECRET=${CALLBACK_SECRET:-}
+      # 模式开关（生产形态显式声明——缺省值不静默 mock；readiness 会拦生产 mock）
+      - TRACK_MOCK=${TRACK_MOCK:-false}
+      - DLOCAL_MOCK=${DLOCAL_MOCK:-off}
+      - MX_PSP_MOCK=${MX_PSP_MOCK:-false}
+      - TPL_MODE=${TPL_MODE:-mock}
+      - PAYOUT_MODE=${PAYOUT_MODE:-mock}
+      - SMS_PROVIDER=${SMS_PROVIDER:-mock}
+      # 收款 PSP（M01 单一清单：PSP_<CC> 路由 + dLocal/generic 两插槽）
+      - PSP_MX=${PSP_MX:-}
+      - PSP_CO=${PSP_CO:-}
+      - PSP_CL=${PSP_CL:-}
+      - PSP_PE=${PSP_PE:-}
+      - DLOCAL_LOGIN=${DLOCAL_LOGIN:-}
+      - DLOCAL_TRANS_KEY=${DLOCAL_TRANS_KEY:-}
+      - DLOCAL_SECRET=${DLOCAL_SECRET:-}
+      - DLOCAL_SANDBOX=${DLOCAL_SANDBOX:-}
+      - GENERIC_PSP_BASE_URL=${GENERIC_PSP_BASE_URL:-}
+      - GENERIC_PSP_API_KEY=${GENERIC_PSP_API_KEY:-}
+      - GENERIC_PSP_SECRET=${GENERIC_PSP_SECRET:-}
+      # 出金（M13/M14：generic 插槽）
+      - PAYOUT_PROVIDER=${PAYOUT_PROVIDER:-}
+      - GENERIC_PAYOUT_BASE_URL=${GENERIC_PAYOUT_BASE_URL:-}
+      - GENERIC_PAYOUT_API_KEY=${GENERIC_PAYOUT_API_KEY:-}
+      - GENERIC_PAYOUT_SECRET=${GENERIC_PAYOUT_SECRET:-}
+      # 物流（M07/M08/M11：Skydropx OAuth 主凭证 + 旧 key 回退 + Estafeta）
+      - SKYDROPX_CLIENT_ID=${SKYDROPX_CLIENT_ID:-}
+      - SKYDROPX_CLIENT_SECRET=${SKYDROPX_CLIENT_SECRET:-}
+      - SKYDROPX_API_KEY=${SKYDROPX_API_KEY:-}
+      - TPL_CARRIER=${TPL_CARRIER:-estafeta}
+      - ESTAFETA_KEY=${ESTAFETA_KEY:-}
+      - TPL_CALLBACK_SECRET=${TPL_CALLBACK_SECRET:-}
+      - SHIP_FROM_NAME=${SHIP_FROM_NAME:-}
+      - SHIP_FROM_PHONE=${SHIP_FROM_PHONE:-}
+      - SHIP_FROM_STREET=${SHIP_FROM_STREET:-}
+      - SHIP_FROM_CITY=${SHIP_FROM_CITY:-}
+      - SHIP_FROM_STATE=${SHIP_FROM_STATE:-}
+      - SHIP_FROM_ZIP=${SHIP_FROM_ZIP:-}
+      # 短信（M16：双 provider 分支凭证）
+      - SMS_TWILIO_ACCOUNT_SID=${SMS_TWILIO_ACCOUNT_SID:-}
+      - SMS_TWILIO_AUTH_TOKEN=${SMS_TWILIO_AUTH_TOKEN:-}
+      - SMS_TWILIO_FROM=${SMS_TWILIO_FROM:-}
+      - SMS_ALIYUN_ACCESS_KEY_ID=${SMS_ALIYUN_ACCESS_KEY_ID:-}
+      - SMS_ALIYUN_ACCESS_KEY_SECRET=${SMS_ALIYUN_ACCESS_KEY_SECRET:-}
+      - SMS_ALIYUN_SIGN_NAME=${SMS_ALIYUN_SIGN_NAME:-}
+      - SMS_ALIYUN_TEMPLATE_CODE=${SMS_ALIYUN_TEMPLATE_CODE:-}
+      # 推送/汇率（M17）
+      - VAPID_PUBLIC_KEY=${VAPID_PUBLIC_KEY:-}
+      - VAPID_PRIVATE_KEY=${VAPID_PRIVATE_KEY:-}
+      - VAPID_SUBJECT=${VAPID_SUBJECT:-}
+      - FX_URL=${FX_URL:-}
+      # 限流/反代（L13/L14）
+      - TRUST_PROXY_HOPS=${TRUST_PROXY_HOPS:-0}
+      - RATE_LIMIT_WINDOW_MS=${RATE_LIMIT_WINDOW_MS:-}
+      - RATE_LIMIT_MAX=${RATE_LIMIT_MAX:-}
       - PORT=3000
       - HOST=0.0.0.0
     volumes:
