@@ -2,6 +2,7 @@ const { normalizeMxPhone } = require('./mx-phone')
 
 const LIMITS = { name: 120, province: 80, city: 120, district: 120, detail: 240, postcode: 5 }
 function validateAddress(input = {}) {
+  if (!input || typeof input !== 'object') input = {} // M27：null/非对象按空地址处理（显式阻断不 throw——shipping 入口传 addr&&{...} 的 null 形态）
   const fields = ['name', 'phone', 'province', 'city', 'district', 'detail', 'postcode']
   for (const field of fields) {
     if (typeof input[field] !== 'string' || !input[field].trim()) return { ok: false, code: 'ERR_BAD_FIELD', msg: `ERR_BAD_FIELD: ${field} es obligatorio` }
