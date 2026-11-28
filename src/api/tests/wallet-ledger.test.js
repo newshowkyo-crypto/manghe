@@ -57,8 +57,8 @@ test('来源→调用点盘点（需求 3 的 notes 断言：真实调用与清�
       if (src) { if (!found.has(src)) found.set(src, []); found.get(src).push(path.relative(fsRoot, f).replace(/\\/g, '/') + ':' + (i + 1)); }
     });
   }
-  // L30/L27：cashout_refund 增至 2（后台 rejected + 失败回调反转）
-  const EXPECT = { deposit: 2, commission: 1, campaign_grant: 1, game_refund: 2, admin_grant: 1, fair_open: 6, recycle: 1, cashout_refund: 2, br_pool: 1, cashout: 1 };
+  // L30/L27：cashout_refund 增至 2（后台 rejected + 失败回调反转）；M06：dLocal reconcile 补偿入账 deposit 2→3
+  const EXPECT = { deposit: 3, commission: 1, campaign_grant: 1, game_refund: 2, admin_grant: 1, fair_open: 6, recycle: 1, cashout_refund: 2, br_pool: 1, cashout: 1 };
   for (const [src, n] of Object.entries(EXPECT)) {
     assert.ok(found.has(src), `来源 ${src} 应有调用点`);
     assert.strictEqual(found.get(src).length, n, `来源 ${src} 调用点数（现：${found.get(src).join(',')}）`);

@@ -20,7 +20,7 @@ process.env.MX_DB_PATH = process.env.MX_DB_PATH || path.join(os.tmpdir(), 'm04-d
 
 const { verifyLoopResultConsistency } = require('../scripts/loop-result-consistency');
 
-const LOOP_L_DIR = 'E:/海外盲盒/docs/reports/LOOP-L';
+const LOOP_L_DIR = path.resolve(__dirname, '../../../../docs/reports/LOOP-L');
 const FINAL = path.join(LOOP_L_DIR, 'FINAL-LOOP-L.md');
 
 function fixtureDir() {

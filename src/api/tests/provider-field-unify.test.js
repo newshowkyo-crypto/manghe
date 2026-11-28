@@ -78,7 +78,7 @@ test('M01 (d) Skydropx OAuth 边界：CLIENT_ID/SECRET 是主凭证，API_KEY �
 });
 
 test('M01 (e) 系统：env.sample 样例键与 validate/readiness/env-schema 三方一致（无 SECRET_KEY 变体）', () => {
-  const sample = fs.readFileSync('E:/海外盲盒/docs/templates/sample/env.sample', 'utf8');
+  const sample = fs.readFileSync(path.resolve(__dirname, '../../../../docs/templates/sample/env.sample'), 'utf8');
   assert.ok(!/DLOCAL_SECRET_KEY=/.test(sample), '样例不再用 DLOCAL_SECRET_KEY');
   assert.match(sample, /^DLOCAL_SECRET=/m, '样例使用 DLOCAL_SECRET');
 });

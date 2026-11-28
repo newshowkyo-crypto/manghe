@@ -30,14 +30,19 @@ test('M31 (a) 映射规则：三语言 → vant 两卷（es 系→es-ES、en-US�
   assert.strictEqual(toVantLang(''), 'es-ES', '未知回落西语（主站 es-MX）');
   assert.strictEqual(toVantLang('zh-CN'), 'es-ES', '中文 locale 不再映射中文 vant（G-04 不回 zh）');
   // 实现与映射规则一致
-  assert.match(vantLocaleSrc, /startsWith\('es'\) \? 'es-ES' : lang\.startsWith\('en'\) \? 'en-US' : 'es-ES'/, '实现同构');
-});
+  assert.match(vantLocaleSrc, /startsWith\('es'\) \? 'es-ES' : lang\.startsWith\('en'\) \? 'en-US' : 'es-ES'/, '实现同构');});
 
 test('M31 (b) 接线：main.js 启动初始化 + i18n.setLocale 动态同步 + Locale.use 全局配置', () => {
   assert.match(mainSrc, /initVantLocale\(i18n\.global\.locale\.value\)/, 'main.js 启动初始化');
   assert.match(i18nSrc, /import\('\.\/vant-locale'\)\.then\(\(m\) => m\.initVantLocale\(locale\)\)/, 'setLocale 动态同步');
   assert.match(vantLocaleSrc, /Locale\.use\(/, 'Locale.use 全局配置');
-  assert.match(vantLocaleSrc, /Locale\.setLocale\(vantLang\)/, 'setLocale 应用');
+  // M33 浏览器实跑修正：vant 4 Locale 无 setLocale（只有 use/messages/add）——调用会在启动链抛
+  // TypeError 炸掉 app 挂载。断言反转：禁止出现 setLocale，use(lang, messages) 即完整生效路径。
+  assert.ok(!/Locale\.setLocale/.test(vantLocaleSrc), '禁止 Locale.setLocale（vant 4 无此 API，启动即炸）');
+  // M33 浏览器实跑修正：vant 语言包 CJS module.exports={default:{...}}——Vite interop 下
+  // import 进来带 default 包裹层，不剥层则 cancel 键查空、picker 工具栏按钮整排不渲染。
+  assert.match(vantLocaleSrc, /function unwrap\(/, '语言包 unwrap 剥 default 包裹层');
+  assert.ok(!/Locale\.use\(vantLang,\s*vantLang === 'es-ES' \? esESRaw : enUSRaw\)/.test(vantLocaleSrc), 'use 不直接吃原始包裹层');
 });
 
 test('M31 (c) 覆盖组件面：vant 语言包含 picker/dialog/calendar/uploader 的西语键', () => {

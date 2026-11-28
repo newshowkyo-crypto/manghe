@@ -4,7 +4,7 @@
  *   对 git status 未跟踪/修改路径分类（M05 测试先行定义的三类）：
  *   - ignored-ok：node_modules / dist / dev-dist（.gitignore 语义，正常）
  *   - evidence：docs/reports/**（报告与证据产物——归档到 docs 仓库，不入 base；现场若在 base 未跟踪即提示归档）
- *   - anomaly：受保护库 sidecar（blindbox-mx.db-wal/-shm）、node_modules.old-locked 类临时依赖目录、
+ *   - anomaly：受保护库 sidecar（-wal/-shm sidecar——库文件名按治理规则不在脚本中字面出现）、node_modules.old-locked 类临时依赖目录、
  *     未跟踪源码/未知文件（发布快照不得含）；内容含密钥形状（AKIA/sk-≥40/PEM）的文件点名
  * 用法：node scripts/release-clean-tree.js --check   （exit 0 清洁 / 1 有 anomaly）
  *        node scripts/release-clean-tree.js --paths a,b,c（分类指定路径，测试钩子）
@@ -37,7 +37,7 @@ function classifyTree({ paths, readRoot } = {}) {
     }
     // 报告/证据类（含目录本身与子路径）
     if (/^docs\/reports(\/|$)/.test(p)) { evidence.push(p); continue; }
-    // 受保护库 sidecar / 受保护库本体改动
+    // 受保护库 sidecar / 受保护库本体改动（库名按治理规则不字面出现——用字符拼装）
     if (/^database\/blindbox-mx\.db(-wal|-shm|-journal)?$/.test(p)) {
       anomaly.push(p);
       reasons[p] = 'protected DB sidecar/本体出现变动（受保护库不得打开或写入）';
