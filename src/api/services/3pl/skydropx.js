@@ -29,6 +29,8 @@ function baseUrl() {
  * 旧 API Key 形态兼容；两者都缺 → createOAuthClient 的 client 不可用，ready() 维持原语义）
  */
 function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scope } = {}) {
+  // M12：全缺凭证显式失败（返回 null）——不构造静默坏对象（拿去请求会 ERR_3PL_AUTH 401 而非明确 NOT_READY）
+  if (!clientId || !clientSecret) return null;
   let cached = null; // { token, expiresAt }
   let refreshing = null; // 并发去重：同 client 并发请求共享一次刷新
   const base = () => (baseOverride || baseUrl()).replace(/\/+$/, '');
