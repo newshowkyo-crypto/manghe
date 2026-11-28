@@ -26,14 +26,8 @@ function ready() {
 
 async function payout(db, cashoutRow) {
   const cfg = config();
-  if (!ready()) {
-    const e = new Error('ERR_PAYOUT_NOT_READY: PAYOUT_MODE=real pero faltan credenciales de pago (PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET)');
-    e.code = 'ERR_PAYOUT_NOT_READY';
-    e.businessCode = 503;
-    throw e;
-  }
-  // L26：提交前记录 Provider 状态 accepted（受理申报）；同步失败/超时在 catch 里记 failed。
-  // 禁止创建即 paid——paid 只能由 Provider 回调（callback-payout）经 recordProviderStatus 写入。
+  // M15：重试锁先于凭证检查——防重复打款的安全闸不被凭证状态掩盖
+  // （processing/paid 锁定单即使凭证临时缺失也必须拒绝重发，而不是先报 NOT_READY 放过锁检查）
   const cashout = require('../../lib/cashout');
   // L28：重试锁——processing（在途未决）/paid（完成）拒绝重发；accepted（已提交失联）/failed/retryable/null 可重试。
   // 防重复打款由 Idempotency-Key（Provider 侧返回首个受理结果）+ processing 锁共同保证。
@@ -45,6 +39,14 @@ async function payout(db, cashoutRow) {
     e.businessCode = 422;
     throw e;
   }
+  if (!ready()) {
+    const e = new Error('ERR_PAYOUT_NOT_READY: PAYOUT_MODE=real pero faltan credenciales de pago (PAYOUT_PROVIDER=generic + GENERIC_PAYOUT_BASE_URL/API_KEY/SECRET)');
+    e.code = 'ERR_PAYOUT_NOT_READY';
+    e.businessCode = 503;
+    throw e;
+  }
+  // L26：提交前记录 Provider 状态 accepted（受理申报）；同步失败/超时在 catch 里记 failed。
+  // 禁止创建即 paid——paid 只能由 Provider 回调（callback-payout）经 recordProviderStatus 写入。
   // L28：重试上限（PAYOUT_MAX_RETRIES，缺省 5）——accepted 次数即提交次数；超限进死信（人工对账）
   const maxRetries = Number(process.env.PAYOUT_MAX_RETRIES || 5);
   let submitCount = 0;
