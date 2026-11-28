@@ -58,8 +58,16 @@ router.post('/api/prize/shipping_request', authMiddleware, async (req,res)=>{
       if (process.env.TPL_MODE==='skydropx' && threePL.skydropx && threePL.skydropx.createShipment) {
         const client = threePL.skydropx.createOAuthClient({ clientId: process.env.SKYDROPX_CLIENT_ID, clientSecret: process.env.SKYDROPX_CLIENT_SECRET });
         if (!client) throw Object.assign(new Error('ERR_3PL_NOT_READY: TPL_MODE=skydropx pero faltan credenciales (SKYDROPX_CLIENT_ID/CLIENT_SECRET o SKYDROPX_API_KEY)'), { code:'ERR_3PL_NOT_READY', businessCode:503 });
-        const r = await threePL.skydropx.createShipment(client, carrier, {address, parcel}, { idempotencyKey: shippingId });
-        label=r.labelNo; providerRequestId=r.providerRequestId; labelUrl=r.labelUrl; providerRaw=JSON.stringify(r.raw||{}).slice(0,2000);
+        // N01：真实主链 quotation → selectRate → createShipment——先报价选 rate，再带选中承运商建单；
+        // 未命中 carrier/service（selectRate=null）→ ERR_3PL_NO_RATE 显式阻断，不建单（补偿事务回滚奖品/运费/发货单）。
+        const quotation = await threePL.skydropx.createQuotation(client, { address, parcel });
+        const rate = threePL.skydropx.selectRate(quotation, { carrier });
+        if (!rate) {
+          throw Object.assign(new Error('ERR_3PL_NO_RATE: No hay tarifa disponible para ' + carrier + ' en la cotización de Skydropx'), { code:'ERR_3PL_NO_RATE', businessCode:409 });
+        }
+        const rateCarrier = String(rate.carrier || rate.carrier_name || carrier).toLowerCase();
+        const r = await threePL.skydropx.createShipment(client, rateCarrier, { address, parcel, rate }, { idempotencyKey: shippingId });
+        label=r.labelNo; providerRequestId=r.providerRequestId; labelUrl=r.labelUrl; providerRaw=JSON.stringify({ ...(r.raw||{}), selected_rate: { carrier: rate.carrier || rate.carrier_name || null, service: rate.service || rate.service_name || null, total: rate.total ?? null } }).slice(0,2000);
       } else {
         label = await threePL.createLabel(carrier, {address, parcel});
       }

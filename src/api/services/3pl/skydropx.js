@@ -289,6 +289,19 @@ async function createShipment(client, carrier, payload = {}, { idempotencyKey } 
     destination_address: { name: a.name, phone: a.phone, street: a.street, city: a.city, state: a.state, postal_code: a.postcode, country: a.country || 'MX' },
     parcel: { weight: String(payload.parcel && payload.parcel.weight_kg || 1), height: String(payload.parcel && payload.parcel.height_cm || 10), width: String(payload.parcel && payload.parcel.width_cm || 10), length: String(payload.parcel && payload.parcel.length_cm || 10), content: (payload.parcel && payload.parcel.description) || 'premio' },
   };
+  // N01：主链 quotation → rate → shipment——调用方传入选中 rate 时，把 rate 溯源字段带进建单 body
+  //（[SKYDROPX-NOT-VERIFIED] 官方字段名以沙箱实测为准；rate 引用保证建单用的是报价返回的 rate 而非本地猜测）
+  if (payload.rate && typeof payload.rate === 'object') {
+    const rt = payload.rate;
+    body.rate = {
+      reference: rt.id || rt.rate_id || rt.reference || null,
+      carrier: rt.carrier || rt.carrier_name || null,
+      service: rt.service || rt.service_name || null,
+      total: rt.total ?? rt.amount ?? null,
+      currency: rt.currency || rt.currency_code || 'MXN',
+      destination: { postal_code: a.postcode || null },
+    };
+  }
   const headers = { 'Content-Type': 'application/json' };
   if (idempotencyKey) headers['Idempotency-Key'] = String(idempotencyKey).slice(0, 64);
   const resp = await client.requestWithHeaders('POST', '/v1/shipments', body, headers);
