@@ -10,16 +10,32 @@
 const SENSITIVE_KEYS = ['password', 'new_password', 'old_password', 'password_hash', 'token', 'access_token',
   'secret', 'api_key', 'apikey', 'authorization', 'clabe', 'pin', 'cvv'];
 
-// 递归脱敏：命中敏感键的值替换为 [REDACTED]（不改变形状；数组逐项处理）
+// L71（G-101）：形状脱敏——键名未命中但值像 PII 的也遮盖：
+//   手机号（恰 10 位数字）、CLABE（恰 18 位数字）、JWT（eyJ 三段）、证件号（3-4 字母+5-8 数字）
+const SHAPE_RES = [
+  /^\d{10}$/,                    // MX 手机号（5512345678）
+  /^\d{18}$/,                    // CLABE
+  /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/, // JWT
+  /^[A-Z]{3,4}\d{5,8}$/,         // 证件号（GABC123456 / INE 形）
+];
+
+function shapeSensitive(v) {
+  if (typeof v !== 'string') return false;
+  return SHAPE_RES.some((re) => re.test(v));
+}
+
+// 递归脱敏：敏感键 → [REDACTED]；键名未命中但值形状像 PII → [REDACTED]（不改变形状；数组逐项处理）
 function redact(value) {
   if (Array.isArray(value)) return value.map(redact);
   if (value && typeof value === 'object') {
     const out = {};
     for (const [k, v] of Object.entries(value)) {
-      out[k] = SENSITIVE_KEYS.includes(String(k).toLowerCase()) ? '[REDACTED]' : redact(v);
+      if (SENSITIVE_KEYS.includes(String(k).toLowerCase())) out[k] = '[REDACTED]';
+      else out[k] = redact(v);
     }
     return out;
   }
+  if (shapeSensitive(value)) return '[REDACTED]';
   return value;
 }
 
