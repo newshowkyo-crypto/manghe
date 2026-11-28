@@ -30,7 +30,15 @@ const OUT_FILE = path.join(REPO, 'docs/reports/LOOP-K/regression-all.txt');
 function judge(no, code, out) {
   const s = String(out || '');
   switch (no) {
-    case 1: return { pass: code === 0 && /# fail 0/.test(s), passCount: (() => { const p = s.match(/# pass (\d+)/); const f = s.match(/# fail (\d+)/); return `pass=${p ? p[1] : '?'} fail=${f ? f[1] : '?'}`; })() };
+    case 1: {
+      // L80：兼容两种 reporter——TAP（# pass/# fail）与 spec（ℹ pass/ℹ fail，pipe 下 node --test 默认）
+      const p = s.match(/# pass (\d+)/) || s.match(/ℹ pass (\d+)/);
+      const f = s.match(/# fail (\d+)/) || s.match(/ℹ fail (\d+)/);
+      const passN = p ? Number(p[1]) : null;
+      const failN = f ? Number(f[1]) : null;
+      const ok = code === 0 && (failN === 0 || (failN === null && /# fail 0/.test(s)));
+      return { pass: ok, passCount: `pass=${passN !== null ? passN : '?'} fail=${failN !== null ? failN : '?'}` };
+    }
     case 2: { const m = s.match(/\[e2e\] 结果: (\d+)\/(\d+) PASS/); return { pass: code === 0 && !!m && m[1] === m[2], passCount: m ? `${m[1]}/${m[2]}` : 'N/A' }; }
     case 3: { const m = s.match(/\[wiring\] 结果: (\d+)\/(\d+) PASS/); return { pass: code === 0 && !!m && m[1] === m[2], passCount: m ? `${m[1]}/${m[2]}` : 'N/A' }; }
     case 4: case 5: return { pass: code === 0, passCount: code === 0 ? 'OK' : String(s.split('\n').filter(Boolean).pop() || '').slice(0, 80) };
@@ -45,8 +53,8 @@ function judge(no, code, out) {
 function summarize(items, { npmTestOut = '' } = {}) {
   const failed = items.filter((i) => !i.pass).map((i) => i.name);
   const pass1 = items.find((i) => i.name === '全量测试');
-  const pm = String(npmTestOut).match(/# pass (\d+)/);
-  const sm = String(npmTestOut).match(/# skipped (\d+)/);
+  const pm = String(npmTestOut).match(/# pass (\d+)/) || String(npmTestOut).match(/ℹ pass (\d+)/);
+  const sm = String(npmTestOut).match(/# skipped (\d+)/) || String(npmTestOut).match(/ℹ skipped (\d+)/);
   const e2e = items.find((i) => i.name === 'e2e');
   const wiring = items.find((i) => i.name === '接线检查');
   const json = {
