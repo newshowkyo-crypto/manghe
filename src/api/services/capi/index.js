@@ -129,4 +129,39 @@ async function emit(db, event, ctx = {}) {
   return { event_id: eventId, dispatched, deduped: false };
 }
 
-module.exports = { emit, getSettings, setSettings, defaultSettings, SETTINGS_KEY };
+/**
+ * L50（G-85）：失败回传重试——按 track_event_log.id 重发（仅 channel='capi' 且 status='failed' 可重试）。
+ * 用与原行相同的事件/上下文（response 里留存的平台结果不携带 ctx → 从原行取 event/click_id/member_id/value/event_id）。
+ * 新落一行 channel='capi_retry'（原行不动——审计保留失败现场）；成功 status=sent。
+ */
+async function retryDispatch(db, logId) {
+  const row = db.prepare("SELECT * FROM track_event_log WHERE id = ? AND channel = 'capi' AND status = 'failed'").get(logId);
+  if (!row) {
+    const e = new Error('ERR_CAPI_RETRY_NOT_ELIGIBLE');
+    e.code = 'ERR_CAPI_RETRY_NOT_ELIGIBLE';
+    e.businessCode = 422;
+    throw e;
+  }
+  const settings = getSettings(db);
+  const mapping = settings.events && settings.events[row.event];
+  if (!mapping || !mapping.on) {
+    const e = new Error('ERR_CAPI_RETRY_EVENT_OFF');
+    e.code = 'ERR_CAPI_RETRY_EVENT_OFF';
+    e.businessCode = 422;
+    throw e;
+  }
+  const results = {};
+  const canMeta = !(settings.track_mock) && (settings.meta.access_token || '').trim() && settings.meta.pixel_id;
+  const canTT = !(settings.track_mock) && (settings.tiktok.access_token || '').trim() && settings.tiktok.pixel_id;
+  if (canMeta) results.meta = await meta.send(settings, row.event, mapping.meta, { member_id: row.member_id, value: row.value, click_id: row.click_id }, row.event_id);
+  if (canTT) results.tiktok = await tiktok.send(settings, row.event, mapping.tt, { member_id: row.member_id, value: row.value, click_id: row.click_id }, row.event_id);
+  const worst = Object.values(results).some((r) => r && r.status === 'failed') ? 'failed' : 'sent';
+  const logId2 = insertLog(db, {
+    event: row.event, click_id: row.click_id, member_id: row.member_id,
+    value: row.value, event_id: row.event_id + ':retry', channel: 'capi_retry', status: worst,
+    response: JSON.stringify(results),
+  });
+  return { status: worst, log_id: logId2, results };
+}
+
+module.exports = { emit, retryDispatch, getSettings, setSettings, defaultSettings, SETTINGS_KEY };
