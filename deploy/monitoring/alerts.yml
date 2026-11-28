@@ -1,0 +1,35 @@
+# LOOP-L L68（G-100a）告警阈值模板——只提交配置模板，不提交真实监控地址（收口决策）。
+# 部署时由运维填入真实 receiver（Alertmanager/PagerDuty），本文件不含任何 endpoint。
+groups:
+  - name: mx-api-slo
+    rules:
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.05
+        for: 5m          # 重复告警抑制：持续 5 分钟才触发
+        labels: { severity: page }
+        annotations: { summary: "API 5xx 错误率 >5%（5 分钟窗口）" }
+      - alert: LatencyP95High
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[10m])) > 0.8
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: "p95 延迟 >800ms（10 分钟窗口）" }
+      - alert: CashoutQueueBacklog
+        expr: cashout_queue_depth{status="review"} > 20
+        for: 15m
+        labels: { severity: ticket }
+        annotations: { summary: "出金待审积压 >20（15 分钟）" }
+      - alert: ProviderFailureSpike
+        expr: rate(provider_calls_total{status="failed"}[5m]) > 0.2
+        for: 5m
+        labels: { severity: page }
+        annotations: { summary: "provider 失败率突增（dLocal/Skydropx fake 态排除后）" }
+      - alert: DiskAlmostFull
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes < 0.15
+        for: 10m
+        labels: { severity: page }
+        annotations: { summary: "磁盘剩余 <15%（备份与 WAL 增长风险——L72 阈值）" }
+      - alert: CertExpiringSoon
+        expr: probe_ssl_earliest_cert_expiry - time() < 14 * 86400
+        for: 1h
+        labels: { severity: ticket }
+        annotations: { summary: "TLS 证书 <14 天到期" }

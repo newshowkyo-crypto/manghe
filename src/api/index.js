@@ -315,6 +315,9 @@ if (process.env.V6_ISOLATED_TEST === '1' && !isProd) {
 // liveness 走上方 /health（无外部依赖）。两者都必须在 404 兜底之前。
 app.use(require('./routes/health'));
 
+// L68（G-100a）：/metrics——默认 404 不暴露；METRICS_TOKEN 设置且 ?token= 匹配才输出（404 兜底之前）。
+app.use(require('./observability/metrics-router'));
+
 // 404（L67/G-99：统一 envelope——code/msg/data/request_id）
 app.use((req, res) => {
   res.status(404).json(require('./lib/security').errorBody(new Error('Not Found'), 404, req));
