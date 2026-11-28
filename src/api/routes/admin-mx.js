@@ -293,22 +293,49 @@ router.get('/mx/service_config', adminAuth, resourceAs('service_config', 'list')
 
 router.post('/mx/service_config', adminAuth, resourceAs('service_config', 'update'), (req, res) => {
   const db = getDB();
-  const { whatsapp } = req.body || {};
+  const { whatsapp, support_url, work_time, message } = req.body || {};
   const row = db.prepare('SELECT value FROM sys_config WHERE key = ?').get(SERVICE_CONFIG_KEY);
   let cfg = {};
   try { cfg = row ? JSON.parse(row.value || '{}') : {}; } catch { cfg = {}; }
-  if (whatsapp === undefined) return res.json({ code: 400, msg: 'El campo whatsapp es obligatorio (cadena vacía para quitar la configuración).', data: null });
-  if (String(whatsapp).trim() === '') {
-    delete cfg.whatsapp; // 清空 = 取消配置
-  } else {
-    const digits = normalizeWhatsAppDigits(whatsapp);
-    if (!digits) return res.json({ code: 422, msg: 'ERR_BAD_WHATSAPP: el número debe tener 10 dígitos (o 52 + 10 dígitos)', data: null });
-    cfg.whatsapp = digits; // 10 位本地号补成 52 + 10 位
+  // L51（G-86）：whatsapp 与扩展字段按「提供了才校验/保存」——两者可独立维护
+  const touchedWa = whatsapp !== undefined;
+  const touchedExt = support_url !== undefined || work_time !== undefined || message !== undefined;
+  if (!touchedWa && !touchedExt) return res.json({ code: 400, msg: 'Nada que guardar: whatsapp / support_url / work_time / message.', data: null });
+  if (touchedWa) {
+    if (String(whatsapp).trim() === '') {
+      delete cfg.whatsapp; // 清空 = 取消配置
+    } else {
+      const digits = normalizeWhatsAppDigits(whatsapp);
+      if (!digits) return res.json({ code: 422, msg: 'ERR_BAD_WHATSAPP: el número debe tener 10 dígitos (o 52 + 10 dígitos)', data: null });
+      cfg.whatsapp = digits; // 10 位本地号补成 52 + 10 位
+    }
+  }
+  // L51（G-86）：客服 URL 仅 http(s)——javascript:/data:/ftp:/相对串一律 422 ERR_BAD_SUPPORT_URL
+  if (support_url !== undefined) {
+    const u = String(support_url).trim();
+    if (u === '') {
+      delete cfg.support_url;
+    } else {
+      let parsed = null;
+      try { parsed = new URL(u); } catch { parsed = null; }
+      if (!parsed || !['http:', 'https:'].includes(parsed.protocol)) {
+        return res.json({ code: 422, msg: 'ERR_BAD_SUPPORT_URL: solo se permite URL http(s)', data: null });
+      }
+      cfg.support_url = u;
+    }
+  }
+  if (work_time !== undefined) {
+    const w = String(work_time).trim();
+    if (w) cfg.work_time = w.slice(0, 120); else delete cfg.work_time;
+  }
+  if (message !== undefined) {
+    const m = String(message).trim();
+    if (m) cfg.message = m.slice(0, 500); else delete cfg.message;
   }
   db.prepare(`INSERT INTO sys_config (key, value) VALUES (?, ?)
               ON CONFLICT(key) DO UPDATE SET value = excluded.value`)
     .run(SERVICE_CONFIG_KEY, JSON.stringify(cfg));
-  return res.json({ code: 200, msg: 'success', data: { whatsapp: cfg.whatsapp || '' } });
+  return res.json({ code: 200, msg: 'success', data: { whatsapp: cfg.whatsapp || '', support_url: cfg.support_url || '', work_time: cfg.work_time || '', message: cfg.message || '' } });
 });
 
 // ============ /admin/mx/self_exclusion 自助排除名单（LOOP-K N24 / G-55；只读，后台不提供解除） ============
