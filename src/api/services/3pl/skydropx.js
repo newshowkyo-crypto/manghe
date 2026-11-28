@@ -178,7 +178,9 @@ async function queryStatus(carrier, shippingRow) {
     const r = await authedFetch('GET', `/v1/shipments/${encodeURIComponent(shippingRow.label_no)}/track`)
     const body = r.body
     const value = String(body?.status || body?.data?.status || '').toLowerCase()
-    return { queued: 'queued', picked: 'picked', in_transit: 'in_transit', en_transito: 'in_transit', delivered: 'delivered', entregado: 'delivered' }[value] || null
+    // M09：与 webhook parseEvent 同一张映射表（callback-3pl.STATUS_MAP 导出）——双入口同判
+    const { STATUS_MAP } = require('../../routes/callback-3pl');
+    return STATUS_MAP[value] || null
   } catch { return { code: 'ERR_3PL_NOT_READY', status: null } }
 }
 
