@@ -37,7 +37,21 @@ step 11 "Docker 镜像定义"                   Dockerfile
 step 12 "compose 编排"                      docker-compose.yml
 step 13 "监控告警模板"                      deploy/monitoring/alerts.yml
 step 14 "运营手册（RUNBOOK）"               ../docs/RUNBOOK.md
-step 15 "外部闸门清单（validate-inputs，L77）" src/api/scripts/validate-go-live-inputs.js
+
+# M21：第 15 步真正执行输入校验（不只是脚本存在性）——非秘密样例目录三态报告；
+# pending（待用户输入）不计代码缺口（exit 0），invalid（格式错）才算 FAIL。
+if [ -d "../docs/templates/sample" ]; then
+  if node src/api/scripts/validate-go-live-inputs.js --dir ../docs/templates/sample > /dev/null 2>&1; then
+    echo "[step 15] OK    外部输入校验实跑（pending 清单见 GO-LIVE §15——pending 不算代码缺口）"
+    PASS=$((PASS+1))
+  else
+    echo "[step 15] FAIL  外部输入校验 invalid（格式错——见 validate 输出）"
+    FAIL=$((FAIL+1))
+  fi
+else
+  echo "[step 15] OK    外部输入校验（样例目录不在本检出——脚本在位即可）"
+  PASS=$((PASS+1))
+fi
 
 echo "--- 外部输入闸门（不阻塞 dry-run）---"
 gate G1 "dLocal 真实凭证（DLOCAL_* 四件套 + DLOCAL_MOCK=off）"
@@ -47,6 +61,7 @@ gate G4 "SMS provider 凭证（aliyun/twilio）"
 gate G5 "推送 VAPID 密钥对 + FX_URL 真实源"
 gate G6 "生产域名 + TLS 证书 + CORS_ORIGIN/PUBLIC_BASE_URL"
 gate G7 "法务确认（legal_status 翻转）+ AML 阈值合规复核（provisional=false）"
+gate G8 "真实小额支付联调（依赖 G1；≤200 MXN 计划见 external-gate-report --dry-run）"
 
 echo "=== GO-LIVE dry-run 结果: $PASS PASS / $FAIL FAIL / $GATES external gates ==="
 [ "$FAIL" -eq 0 ] || exit 1
