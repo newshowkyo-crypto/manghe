@@ -90,6 +90,7 @@ async function main() {
   const pass = checks.filter((c) => c[1]).length;
   console.log();
   console.log(`[preflight] ${pass}/${checks.length}`);
+  console.log(require('./readiness-core').summarize(require('./readiness-core').runChecks({ env: process.env, db })) + '（L54 单一真相：gate=待用户输入不计失败）'); // 三入口同判
   if (pass < checks.length) process.exitCode = 1;
 }
 if (require.main === module) main();

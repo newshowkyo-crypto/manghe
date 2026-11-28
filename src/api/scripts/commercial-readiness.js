@@ -2,11 +2,14 @@
 // 12 项逐条 ✔/✘：全 ✔ = 可商业化（凭证全配）；当前 MOCK 态如实 ✘ 并附「如何点亮」
 // L09 新增：MX 真实收款 / 回调验签密钥（复用 L03 判定）/ 出金真实通道 / 3PL 真实通道 / 数字码真库存
 //           + ALLOW_MOCK_IN_PROD=1 被设置时附加一条 ✘「生产逃生门已开」
+// L54（G-89）：cross-entry 单一真相——结论/分类（ok|gate|fail）经 scripts/readiness-core.runChecks；
+//           本脚本保留 12 项明细输出（点亮指引），summary 行引用 core 结果（三入口同判）。
 // exit 0 全绿 / exit 1 有阻塞
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'commercial-readiness-local-dev-key'; // 预检需要读 lib/db 依赖链（本地诊断用，不影响生产密钥）
 const fs = require('fs');
 const path = require('path');
 const { getDB } = require('../lib/db');
+const core = require('./readiness-core');
 
 function pathResolve(rel) { return path.resolve(__dirname, rel); }
 
@@ -211,6 +214,7 @@ function main() {
   require('./lib/require-db-path')('MX_DB_PATH'); // G-90：直接运行时才检查库路径（被测试 require 时不退出）
   const db = getDB();
   const items = buildItems(db);
+  const coreResult = core.runChecks({ env: process.env, db }); // L54：单一真相结论
 
   let allOk = true;
   for (const it of items) {
@@ -221,10 +225,11 @@ function main() {
   const st = subtotals(items);
   for (const l of st.lines) console.log(l);
   console.log(`[commercial] ${items.filter((i) => i.ok).length}/${items.length} ` + (allOk ? '✔ 全部就绪：可商业化运作（真实凭证态）' : '✘ 存在阻塞项（当前 MOCK/占位态——如实标注）'));
+  console.log(core.summarize(coreResult) + '（L54 单一真相：gate=待用户输入不计失败）'); // 三入口同判
   const dir = path.resolve(__dirname, '../../../../docs/reports/LOOP-G'); // E18 同款：四级=仓库 docs
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'commercial-readiness.txt'),
-    `# commercial-readiness ${new Date().toISOString()}（${items.filter((i) => i.ok).length}/${items.length}）\n` + items.map((it) => (it.ok ? 'PASS [' + it.kind + '] ' : 'BLOCK [' + it.kind + '] ') + it.name + (it.ok ? '' : ' — 点亮: ' + it.hint)).join('\n') + '\n' + st.lines.join('\n'));
+    `# commercial-readiness ${new Date().toISOString()}（${items.filter((i) => i.ok).length}/${items.length}）\n` + items.map((it) => (it.ok ? 'PASS [' + it.kind + '] ' : 'BLOCK [' + it.kind + '] ') + it.name + (it.ok ? '' : ' — 点亮: ' + it.hint)).join('\n') + '\n' + st.lines.join('\n') + '\n' + core.summarize(coreResult) + '\n');
   process.exit(allOk ? 0 : 1);
 }
 
