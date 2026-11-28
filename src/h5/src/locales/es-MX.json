@@ -5,18 +5,18 @@
     "adult_self_exclusion": "Mayoría de edad y autoexclusión",
     "purchase_shipping": "Términos de compra y envío"
   },
-    "selfExclusion": {
-  "title": "Exclusión voluntaria",
-  "30d": "30 días",
-  "90d": "90 días",
-  "permanent": "Permanente",
-  "consequence": "Durante la exclusión no podrás iniciar sesión, recargar, abrir cajas ni retirar. No se puede cancelar antes de que termine.",
-  "confirm_btn": "Confirmar exclusión voluntaria",
-  "confirm_title": "Confirmar exclusión voluntaria",
-  "confirm_yes": "Sí, excluirme",
-  "done": "Exclusión voluntaria activada"
+  "selfExclusion": {
+    "title": "Exclusión voluntaria",
+    "30d": "30 días",
+    "90d": "90 días",
+    "permanent": "Permanente",
+    "consequence": "Durante la exclusión no podrás iniciar sesión, recargar, abrir cajas ni retirar. No se puede cancelar antes de que termine.",
+    "confirm_btn": "Confirmar exclusión voluntaria",
+    "confirm_title": "Confirmar exclusión voluntaria",
+    "confirm_yes": "Sí, excluirme",
+    "done": "Exclusión voluntaria activada"
   },
-"common": {
+  "common": {
     "confirm": "Confirmar",
     "cancel": "Cancelar",
     "save": "Guardar",
@@ -2873,7 +2873,19 @@
     "account_hint_CLP": "Verifica que la cuenta de destino sea tuya",
     "account_hint_PEN": "Verifica que la cuenta de destino sea tuya"
   },
-  "kyc": { "title": "Verificación de identidad", "form": "Verifica tu identidad", "doc": "Tipo de documento", "name": "Nombre completo", "image": "Imagen de identificación", "submit": "Enviar verificación", "pending": "Tu verificación está en revisión.", "approved": "Identidad verificada.", "rejected": "Verificación rechazada", "retry": "Enviar de nuevo", "reason": "Motivo" },
+  "kyc": {
+    "title": "Verificación de identidad",
+    "form": "Verifica tu identidad",
+    "doc": "Tipo de documento",
+    "name": "Nombre completo",
+    "image": "Imagen de identificación",
+    "submit": "Enviar verificación",
+    "pending": "Tu verificación está en revisión.",
+    "approved": "Identidad verificada.",
+    "rejected": "Verificación rechazada",
+    "retry": "Enviar de nuevo",
+    "reason": "Motivo"
+  },
   "mxpool": {
     "open_label": "Saldo para abrir cajas",
     "not_retirable": "NO RETIRABLE",
@@ -2927,5 +2939,10 @@
     "open_box": "Abrir esta caja",
     "odds_label": "Probabilidad",
     "empty": "Este premio no está en ninguna caja en venta"
-  }
+  },
+  "error_403": "No tienes permiso para realizar esta acción",
+  "error_410": "Esta función ya no está disponible",
+  "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
+  "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
+  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo"
 }

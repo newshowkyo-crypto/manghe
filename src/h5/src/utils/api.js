@@ -23,6 +23,13 @@ api.interceptors.request.use(config => {
 api.interceptors.response.use(
   response => response.data,
   error => {
+    // L65（G-97）：技术码留日志不外显（收口决策）——toast 只出人话
+    console.error('[api]', error.response?.status || '-', error.config?.url || '-', error.response?.data?.msg || error.message || '')
+    // L65：断网（离线）可行动提示优先
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      showToast(i18n.global.t('error_offline'))
+      return Promise.reject(Object.assign(error, { handled: true }))
+    }
     if (error.response?.status === 401) {
       const h = error.config?.headers
       const hadToken = !!(h && (h.Authorization || (typeof h.get === 'function' && h.get('Authorization'))))
@@ -48,7 +55,10 @@ api.interceptors.response.use(
       }
       return Promise.reject(Object.assign(error, { handled: true }))
     }
-    showToast(userFacingMsg(error.response?.data?.msg))
+    // L65：状态码分档——410 退役/403 禁止/422 校验/500 服务器各自西语可行动提示（缺键回落 network_error）
+    const status = error.response?.status
+    const statusKey = { 403: 'error_403', 410: 'error_410', 422: 'error_422', 500: 'error_500' }[status]
+    showToast(userFacingMsg(error.response?.data?.msg, statusKey || 'common.network_error'))
     // N28：给 reject 出去的错误打「拦截器已提示」标记——页面 catch 据此不再弹第二次
     return Promise.reject(Object.assign(error, { handled: true }))
   }

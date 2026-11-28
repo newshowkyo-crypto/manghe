@@ -5,18 +5,18 @@
     "adult_self_exclusion": "Age requirement and self-exclusion",
     "purchase_shipping": "Purchase and shipping terms"
   },
-    "selfExclusion": {
-  "title": "Self-exclusion",
-  "30d": "30 days",
-  "90d": "90 days",
-  "permanent": "Permanent",
-  "consequence": "During the exclusion you will not be able to log in, deposit, open boxes or withdraw. It cannot be cancelled before it ends.",
-  "confirm_btn": "Confirm self-exclusion",
-  "confirm_title": "Confirm self-exclusion",
-  "confirm_yes": "Yes, exclude me",
-  "done": "Self-exclusion activated"
+  "selfExclusion": {
+    "title": "Self-exclusion",
+    "30d": "30 days",
+    "90d": "90 days",
+    "permanent": "Permanent",
+    "consequence": "During the exclusion you will not be able to log in, deposit, open boxes or withdraw. It cannot be cancelled before it ends.",
+    "confirm_btn": "Confirm self-exclusion",
+    "confirm_title": "Confirm self-exclusion",
+    "confirm_yes": "Yes, exclude me",
+    "done": "Self-exclusion activated"
   },
-"common": {
+  "common": {
     "confirm": "Confirm",
     "cancel": "Cancel",
     "save": "Save",
@@ -2863,7 +2863,19 @@
     "account_hint_CLP": "Make sure the payout account is your own",
     "account_hint_PEN": "Make sure the payout account is your own"
   },
-  "kyc": { "title": "Identity verification", "form": "Verify your identity", "doc": "Document type", "name": "Full name", "image": "Identification image", "submit": "Submit verification", "pending": "Your verification is under review.", "approved": "Identity verified.", "rejected": "Verification rejected", "retry": "Submit again", "reason": "Reason" },
+  "kyc": {
+    "title": "Identity verification",
+    "form": "Verify your identity",
+    "doc": "Document type",
+    "name": "Full name",
+    "image": "Identification image",
+    "submit": "Submit verification",
+    "pending": "Your verification is under review.",
+    "approved": "Identity verified.",
+    "rejected": "Verification rejected",
+    "retry": "Submit again",
+    "reason": "Reason"
+  },
   "mxpool": {
     "open_label": "Open-box balance",
     "not_retirable": "NOT WITHDRAWABLE",
@@ -2917,5 +2929,10 @@
     "open_box": "Open this box",
     "odds_label": "Odds",
     "empty": "This prize is not in any box on sale"
-  }
+  },
+  "error_403": "No tienes permiso para realizar esta acción",
+  "error_410": "Esta función ya no está disponible",
+  "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
+  "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
+  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo"
 }
