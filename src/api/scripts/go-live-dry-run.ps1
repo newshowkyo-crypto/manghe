@@ -1,9 +1,12 @@
 ﻿# LOOP-N N07：GO-LIVE dry-run PowerShell 入口——与 go-live-dry-run.sh 同一语义（步骤/闸门清单共享
 # scripts/lib/go-live-steps.js 单一事实源，不内嵌第二份清单）。15 步命令逐步可执行性核对 +
 # 9 external gates 声明；不验证真实凭证（真实联调列 external gate）。
-# 用法：powershell -NoProfile -ExecutionPolicy Bypass -File src\api\scripts\go-live-dry-run.ps1 [-Base <repo 根>]
+# 用法：powershell -NoProfile -ExecutionPolicy Bypass -File src\api\scripts\go-live-dry-run.ps1 [-Base <repo 根>] [-Docs <docs 仓根>]
 # 编码：本文件必须带 UTF-8 BOM（Windows PowerShell 5.1 无 BOM 按 ANSI 读）；共享清单经 base64 传输避免控制台代码页毁坏中文
-param([string]$Base = "")
+param(
+  [string]$Base = "",
+  [string]$Docs = "" # N09：docs 仓位置可覆盖（克隆目录名任意/含空格）
+)
 $ErrorActionPreference = 'Continue'
 
 $entryDir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -20,7 +23,9 @@ $defs = $rawJson | ConvertFrom-Json
 if ($Base -ne "") { $baseRoot = (Resolve-Path $Base).Path }
 else { $baseRoot = (Resolve-Path (Join-Path $entryDir '..\..\..')).Path }
 Set-Location $baseRoot
-$docsRoot = (Resolve-Path (Join-Path $baseRoot '..\docs')).Path
+# docs 根：-Docs 覆盖（N09），缺省 base 旁的 docs（路径不存在不立即炸——step14/15 会按 FAIL 报告）
+if ($Docs -ne "") { $docsRoot = (Resolve-Path $Docs).Path }
+else { $docsRoot = Join-Path $baseRoot '..\docs' }
 
 $nodeVer = "n/a"
 try { $nodeVer = (& node -v 2>$null) } catch { }

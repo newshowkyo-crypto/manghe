@@ -54,7 +54,8 @@ function staticAssertions(readRel) {
 }
 
 function run(cmd, cwd) {
-  try { execSync(cmd, { cwd, stdio: 'pipe', shell: 'bash' }); return 0; } catch (e) { return e.status || 1; }
+  // N09：shell 不写死 bash——命令为 npm/node 形态，平台默认 shell 即可
+  try { execSync(cmd, { cwd, stdio: 'pipe' }); return 0; } catch (e) { return e.status || 1; }
 }
 
 async function main() {

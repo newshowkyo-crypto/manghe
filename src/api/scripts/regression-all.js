@@ -85,9 +85,10 @@ const ITEMS = [
 ];
 
 function runItem(item) {
-  // 同步跑够用：每一项输出最后 40 行进缓冲供判定；完整输出由 npm test 等自身写文件，本脚本写汇总
+  // 同步跑够用：每一项输出最后 40 行进缓冲供判定；完整输出由 npm test 等自身写文件，本脚本写汇总。
+  // N09：shell 不写死 bash——命令都是 npm/node 形态，平台默认 shell 即可（Windows cmd.exe / POSIX sh）
   try {
-    const out = execSync(item.cmd, { cwd: item.cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: process.env, shell: 'bash' });
+    const out = execSync(item.cmd, { cwd: item.cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: process.env });
     return { code: 0, out };
   } catch (e) {
     return { code: e.status || 1, out: String(e.stdout || '') + String(e.stderr || '') };
@@ -98,7 +99,10 @@ function preflightE2eBlocked() {
   const reasons = [];
   // 3000/5173 端口占用检查（不结束任何进程）
   try {
-    const netstat = execSync('netstat -ano', { encoding: 'utf8', shell: 'cmd.exe' });
+    // N09：netstat 只在 Windows 有意义；POSIX 用 ss -ltn。平台分派，不写死单一 shell
+    let netstat = '';
+    if (process.platform === 'win32') netstat = execSync('netstat -ano', { encoding: 'utf8' });
+    else netstat = execSync('ss -ltn 2>/dev/null || netstat -an 2>/dev/null || true', { encoding: 'utf8', shell: '/bin/sh' });
     for (const port of [3000, 5173]) {
       const busy = netstat.split('\n').some((l) => l.includes(':' + port) && /LISTENING/i.test(l));
       if (busy) reasons.push(`端口 ${port} 已有监听`);

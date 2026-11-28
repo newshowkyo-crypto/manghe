@@ -38,15 +38,20 @@ const GATES = [
   { id: 'G9', desc: '真实出金联调（PAYOUT_MODE=real 三件套 + payout sandbox 实测；≤200 MXN 计划见 external-gate-report --dry-run）' },
 ];
 
-/** 解析 base 根：入口脚本在 <base>/src/api/scripts/ 下，向上三层；--base/--Base 参数优先 */
+/** 解析 base 根：入口脚本在 <base>/src/api/scripts/ 下，向上三层；--base/--Base 参数优先。
+ *  docsRoot 覆盖：--docs 参数（N09——克隆目录名可带空格/任意名，base 与 docs 不必同名兄弟目录） */
 function resolveBase(entryDir, override) {
   if (override) return path.resolve(override);
   return path.resolve(entryDir, '..', '..', '..');
 }
 
-/** 解析步骤目标绝对路径：root='docs' → <base>/../docs/<target>（双仓布局）；缺省 <base>/<target> */
-function resolveTarget(baseRoot, step) {
-  if (step.root === 'docs') return path.join(path.resolve(baseRoot, '..'), 'docs', step.target);
+/** 解析步骤目标绝对路径：root='docs' → <docsRoot>/<target>（docsRoot=--docs 覆盖，缺省 <base>/../docs）；
+ *  缺省 <base>/<target> */
+function resolveTarget(baseRoot, step, docsRootOverride) {
+  if (step.root === 'docs') {
+    const docsRoot = docsRootOverride ? path.resolve(docsRootOverride) : path.join(path.resolve(baseRoot, '..'), 'docs');
+    return path.join(docsRoot, step.target);
+  }
   return path.join(baseRoot, ...(step.target.split('/')));
 }
 

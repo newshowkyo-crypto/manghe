@@ -43,16 +43,15 @@ test('M37 (a) 验证器支持 M 前缀：LOOP-M 逐卡 result 与 FINAL-LOOP-M �
   assert.strictEqual(r.inconsistent.length, 0, '不一致清零：' + r.inconsistent.join('; '));
 });
 
-test('M37 (b) gate 数字由脚本生成：GATES.length=9 与 dry-run 声明数、GO-LIVE.md 文本数字三方一致', () => {
+test('M37 (b) gate 数字由脚本生成：GATES.length=9 与 dry-run 声明数、GO-LIVE.md 文本数字三方一致（N07 起清单在共享模块）', () => {
   const reportCount = GATES.length;
   assert.strictEqual(reportCount, 9, 'M36 后 9 gates');
-  // dry-run gate 声明数（gate  G\d 调用）
-  const dryRun = fs.readFileSync(path.join(API, 'scripts', 'go-live-dry-run.sh'), 'utf8');
-  const dryGates = (dryRun.match(/gate\s+G\d/g) || []).length;
-  assert.strictEqual(dryGates, reportCount, `dry-run ${dryGates} = report ${reportCount}`);
+  // N07：dry-run gate 声明在共享模块（sh/ps1 消费它）
+  const { GATES: sharedGates } = require('../scripts/lib/go-live-steps');
+  assert.strictEqual(sharedGates.length, reportCount, `共享模块 ${sharedGates.length} = report ${reportCount}`);
   // GO-LIVE.md 文本数字
   const goLive = fs.readFileSync(path.join(DOCS, 'GO-LIVE.md'), 'utf8');
-  assert.match(goLive, new RegExp(`${dryGates} external gates`), `GO-LIVE 文本 ${dryGates} external gates`);
+  assert.match(goLive, new RegExp(`${reportCount} external gates`), `GO-LIVE 文本 ${reportCount} external gates`);
   // FINAL-M6 报告里的旧数字不再引用（若有 FINAL-LOOP-M 也查）
   const finalM6 = path.join(LOOP_M_DIR, 'FINAL-M6.md');
   if (fs.existsSync(finalM6)) {
@@ -70,7 +69,8 @@ test('M37 (c) 逐卡 commit 可溯：M35/M36 result 的 commit 与 git log 对�
   const m36 = JSON.parse(fs.readFileSync(path.join(LOOP_M_DIR, 'M36-result.json'), 'utf8'));
   assert.strictEqual(m35.commit, 'a61829f', 'M35 result commit 与 git 一致');
   assert.strictEqual(m36.commit, '7adb7a6', 'M36 result commit 与 git 一致');
-  const log = require('child_process').execFileSync('git', ['log', '--oneline', '-12'], { cwd: path.resolve(API, '..', '..'), encoding: 'utf8' });
+  // N09：窗口放宽到 -400（LOOP-N 等后续 loop 提交把 M35/M36 推出 12 条窗口——可溯性断言不应受提交深度影响）
+  const log = require('child_process').execFileSync('git', ['log', '--oneline', '-400'], { cwd: path.resolve(API, '..', '..'), encoding: 'utf8' });
   assert.ok(log.includes('a61829f'), 'git log 含 M35 提交');
   assert.ok(log.includes('7adb7a6'), 'git log 含 M36 提交');
 });

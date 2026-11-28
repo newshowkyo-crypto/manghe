@@ -57,7 +57,9 @@ function verifyLoopResultConsistency({ dir, finalMd }) {
 function main() {
   const argv = process.argv.slice(2);
   const get = (k, dflt) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : dflt; };
-  const dir = get('--dir', 'E:/海外盲盒/docs/reports/LOOP-L');
+  // N09：默认目录按本仓库推导（api→src→base→仓库根/docs/reports/LOOP-L），不写死盘符
+  const defaultDir = path.resolve(__dirname, '..', '..', '..', '..', 'docs', 'reports', 'LOOP-L');
+  const dir = get('--dir', defaultDir);
   const finalMd = get('--final', path.join(dir, 'FINAL-LOOP-L.md'));
   const r = verifyLoopResultConsistency({ dir, finalMd });
   const line = `[loop-consistency] cards=${r.cards} zeroClaimed=${r.zeroLeftoversClaimed} nonEmptyLeftovers=${r.nonEmptyLeftovers} inconsistent=${r.inconsistent.length} externalGates=${r.externalGates}`;

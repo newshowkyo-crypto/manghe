@@ -6,7 +6,14 @@
 set -u
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 BASE=$(cd "$SCRIPT_DIR/../../.." && pwd)
-if [ "${1:-}" = "--base" ]; then BASE="$2"; fi
+DOCS=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --base) BASE="$2"; shift 2 ;;
+    --docs) DOCS="$2"; shift 2 ;; # N09：docs 仓位置可覆盖（克隆目录名任意/含空格）
+    *) shift ;;
+  esac
+done
 cd "$BASE"
 
 STEPS_LIB="$SCRIPT_DIR/lib/go-live-steps.js"
@@ -24,14 +31,15 @@ while IFS=$'\t' read -r kind n desc target root; do
       if command -v "$cmd" >/dev/null 2>&1; then ok=1; else detail="命令缺失: $target"; fi
       ;;
     file)
-      # root=docs → 目标在仓库根旁的 docs 仓库（双仓布局）；node 求值统一解析
-      tpath=$(node -e "const { resolveTarget } = require(process.argv[1]); console.log(resolveTarget(process.argv[2], JSON.parse(process.argv[3])));" "$STEPS_LIB" "$BASE" "{\"kind\":\"file\",\"target\":\"$target\",\"root\":\"$root\"}")
+      # root=docs → 目标在 docs 仓（--docs 覆盖，缺省 base 旁 docs）；node 求值统一解析
+      tpath=$(node -e "const { resolveTarget } = require(process.argv[1]); console.log(resolveTarget(process.argv[2], JSON.parse(process.argv[3]), process.argv[4]));" "$STEPS_LIB" "$BASE" "{\"kind\":\"file\",\"target\":\"$target\",\"root\":\"$root\"}" "$DOCS")
       if [ -f "$tpath" ]; then ok=1; else detail="文件缺失: $target"; fi
       ;;
     node-inputs)
       # M21/N07：第 15 步真正执行输入校验——pending 不算代码缺口（exit 0），invalid 才 FAIL
-      if [ -d "docs/templates/sample" ]; then
-        if node "$target" --dir docs/templates/sample > /dev/null 2>&1; then
+      SAMPLE_DIR="$DOCS/templates/sample"; [ -z "$DOCS" ] && SAMPLE_DIR="docs/templates/sample"
+      if [ -d "$SAMPLE_DIR" ]; then
+        if node "$target" --dir "$SAMPLE_DIR" > /dev/null 2>&1; then
           ok=1; detail="（pending 清单见 GO-LIVE §15）"
         else
           detail="输入校验 invalid（格式错——见 validate 输出）"
