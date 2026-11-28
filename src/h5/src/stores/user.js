@@ -6,7 +6,7 @@ export const useUserStore = defineStore('user', {
   state: () => ({
     token: localStorage.getItem('token') || '',
     userInfo: null,
-    locale: localStorage.getItem('locale') || 'zh-CN'
+    locale: localStorage.getItem('locale') || 'es-MX' // M34：旧默认 zh-CN——主站西语（i18n.detectLocale 同判）
   }),
   
   getters: {

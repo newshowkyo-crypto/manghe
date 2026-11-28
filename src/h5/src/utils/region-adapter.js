@@ -8,7 +8,7 @@ import { getCurrentSite, getSiteCompliance, isFeatureAvailable } from './sites'
 // 地区配置
 const REGION_CONFIG = {
   CN: {
-    name: '中国大陆',
+    name: 'China Mainland', // M34：旧值「中国大陆」为中文技术文案——bundle 内不露中文
     nameEn: 'China Mainland',
     locales: ['zh-CN', 'zh-TW', 'en-US'],
     currencies: ['CNY'],
@@ -53,7 +53,7 @@ const REGION_CONFIG = {
     supportUrl: 'https://support.v6max.com/br',
   },
   JP: {
-    name: '日本',
+    name: 'Japan', // M34：旧值「日本」为中文技术文案
     nameEn: 'Japan',
     locales: ['ja-JP', 'en-US'],
     currencies: ['JPY', 'USD'],
@@ -249,7 +249,7 @@ export function getRegionComplianceNotice(regionCode = null) {
   if (config.requiresRealName) {
     return {
       type: 'real_name',
-      message: '该地区要求实名认证',
+      message: 'Se requiere verificación de identidad en esta región', // M34：旧值中文技术文案，用户可见字段统一西语
       messageEn: 'Real-name verification required in this region',
       required: true,
     }

@@ -4,13 +4,14 @@
  */
 
 const sites = {
-  // 主站（默认）
+  // 主站（默认）——M34：旧默认 zh-CN/CNY/Asia-Shanghai 是复刻底库遗留，主站即墨西哥站
+  // （运行时真实站点底座是 utils/sites.js 的 SITES.default=es-MX/MXN，本文件与它对齐）
   default: {
-    name: 'Main Site',
+    name: 'Caja Misteriosa MX',
     domain: 'localhost',
-    defaultLocale: 'zh-CN',
-    defaultCurrency: 'CNY',
-    timezone: 'Asia/Shanghai',
+    defaultLocale: 'es-MX',
+    defaultCurrency: 'MXN',
+    timezone: 'America/Mexico_City',
     theme: 'light',
     features: {
       blindBox: true,
