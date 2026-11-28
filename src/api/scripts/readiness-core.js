@@ -73,6 +73,21 @@ function runChecks({ env, db }) {
     add('psp', '收款 Provider 凭证（按路由）', bad.length ? 'fail' : 'ok', bad);
   } catch (err) { add('psp', '收款 Provider', 'fail', ['ERR_PSP_CHECK:' + err.message]); }
 
+  // 3.5 出金 Provider（M13 独立检查项，与 psp/3pl 平级）：
+  //   显式 PAYOUT_MODE=real → GENERIC_PAYOUT_* 三件套缺一 fail（稳定码 ERR_ENV_MISSING:<KEY>）；
+  //   显式 PAYOUT_MODE=mock（生产）→ ERR_MOCK_IN_PROD:PAYOUT_MODE；
+  //   未配置 → 与其他通道缺省语义一致（不算 mock-in-prod fail；真实出金闸门在 external gate G9）。
+  {
+    const payoutMode = String(e.PAYOUT_MODE || '');
+    const reasons = [];
+    if (payoutMode === 'real') {
+      for (const k of ['GENERIC_PAYOUT_BASE_URL', 'GENERIC_PAYOUT_API_KEY', 'GENERIC_PAYOUT_SECRET']) if (!has(e, k)) reasons.push('ERR_ENV_MISSING:' + k);
+    } else if (payoutMode === 'mock' && isProd) {
+      reasons.push('ERR_MOCK_IN_PROD:PAYOUT_MODE');
+    }
+    add('payout', '出金 Provider 凭证（PAYOUT_MODE=' + (payoutMode || 'unset') + '）', reasons.length ? 'fail' : 'ok', reasons);
+  }
+
   // 4. 3PL（按 TPL_MODE 取键；mock 不要求凭证）
   {
     const tplMode = e.TPL_MODE === 'skydropx' ? 'skydropx' : (e.TPL_MODE === 'estafeta' ? 'estafeta' : 'mock');
