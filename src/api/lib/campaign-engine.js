@@ -32,16 +32,25 @@ function setConfig(db, key, patch) {
   const merged = { ...patch };
   const nextCfg = merged.config !== undefined ? { ...cfg, ...merged.config } : cfg;
   delete merged.config;
+  // L58（G-90d）：显式传 null = 清空该字段（停用动作/撤窗）；未传（undefined）= 保持原值。
+  // COALESCE(?, x) 无法区分「未传」与「清空」——三态以 CASE isnull 标记位表达。
+  const pick = (v) => (v === undefined ? null : 1); // 1 = 本字段被触碰
   db.prepare(`UPDATE campaign_config SET
-    name = COALESCE(?, name), category = COALESCE(?, category), enabled = COALESCE(?, enabled),
-    config = ?, budget_total = COALESCE(?, budget_total), start_at = COALESCE(?, start_at),
-    end_at = COALESCE(?, end_at), updated_at = datetime('now')
+    name = CASE WHEN ? THEN ? ELSE name END, category = CASE WHEN ? THEN ? ELSE category END,
+    enabled = COALESCE(?, enabled),
+    config = ?, budget_total = CASE WHEN ? THEN ? ELSE budget_total END,
+    start_at = CASE WHEN ? THEN ? ELSE start_at END,
+    end_at = CASE WHEN ? THEN ? ELSE end_at END, updated_at = datetime('now')
     WHERE key = ?`)
     .run(
-      merged.name ?? null, merged.category ?? null,
+      pick(merged.name), merged.name ?? null,
+      pick(merged.category), merged.category ?? null,
       merged.enabled === undefined ? null : (merged.enabled ? 1 : 0),
       JSON.stringify(nextCfg),
-      merged.budget_total ?? null, merged.start_at ?? null, merged.end_at ?? null, key,
+      pick(merged.budget_total), merged.budget_total ?? null,
+      pick(merged.start_at), merged.start_at === undefined ? null : String(merged.start_at ?? ''),
+      pick(merged.end_at), merged.end_at === undefined ? null : String(merged.end_at ?? ''),
+      key,
     );
   return getConfig(db, key);
 }
@@ -118,6 +127,11 @@ function grant(db, key, memberId, amount, opts = {}) {
     // pool: balance —— 活动赠送只进不可提池（红线 A1）；wallet 唯一入口（J15）
     wallet.credit(db, memberId, grantAmount, 'balance', 'campaign_grant', key);
     db.prepare("UPDATE campaign_config SET budget_used = budget_used + ?, updated_at = datetime('now') WHERE key = ?").run(grantAmount, key);
+    // L58（G-90d）：打满即停——发放后预算恰好用尽也自动停用（isEnabled 下一请求必拒，但 enabled 落 0 让后台报表如实）
+    const after = getConfig(db, key);
+    if (after.budget_total > 0 && after.budget_used >= after.budget_total) {
+      db.prepare("UPDATE campaign_config SET enabled = 0, updated_at = datetime('now') WHERE key = ?").run(key);
+    }
     db.prepare("INSERT INTO campaign_reward_log (config_key, member_id, amount, pool, biz_ref, created_at) VALUES (?, ?, ?, 'balance', ?, datetime('now'))")
       .run(key, memberId, grantAmount, opts.bizRef || null);
   });
