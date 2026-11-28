@@ -313,11 +313,8 @@ router.post('/receive_coupon', (req, res) => {
 });
 
 // ==================== 获取任务信息 ====================
-router.post('/get_task_info', (req, res) => {
-  const db = getDB();
-  const tasks = db.prepare('SELECT * FROM task WHERE status = 1').all();
-  res.json({ code: 200, msg: 'success', data: tasks });
-});
+// L61（G-94）：任务中心读端点随 G-22 关停退役（上游任务体系关闭；H5 零调用——旧链路清扫）
+router.post('/get_task_info', require('../lib/feature-retired').featureRetired);
 
 // ==================== 提现（LOOP-K N01：上游提现链路下线，G-20） ====================
 router.post('/withdrawal', require('../lib/feature-retired').featureRetired);
