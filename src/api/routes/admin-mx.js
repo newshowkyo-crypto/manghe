@@ -1067,9 +1067,8 @@ const uifPermission = (operation) => (req, res, next) => {
   return requirePermission(operation)(req, res, () => audit(operation)(req, res, next));
 };
 function explicitAudit(db, req, action, resource, resourceId, details) {
-  db.prepare(`INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(req.admin?.id || null, req.admin?.username || 'anonymous', action, resource,
-    resourceId == null ? null : String(resourceId), details ? JSON.stringify(details) : null, req.ip || null, req.headers['user-agent'] || null);
+  // M32：统一出口（logEvent——脱敏/request_id/截断；调用点签名不变）
+  require('../lib/audit').logEvent(db, { req, admin: req.admin, action, resource, resourceId, details });
 }
 router.get('/kyc/queue', adminAuth, kycPermission('list'), (req, res) => {
   const status = ['pending', 'approved', 'rejected'].includes(req.query.status) ? req.query.status : 'pending';

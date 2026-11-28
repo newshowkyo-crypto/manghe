@@ -54,9 +54,8 @@ function auditLogin(req, action) {
   try {
     const db = getDB();
     const uname = String((req.body || {}).username || '');
-    db.prepare(`INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
-      VALUES (?, ?, ?, 'admin_login', NULL, ?, ?, ?)`)
-      .run(null, uname, action, JSON.stringify({ username: uname }), req.ip || null, (req.headers['user-agent'] || '').substring(0, 500) || null);
+    // M32：统一出口（logEvent——脱敏/request_id/截断）
+    require('../lib/audit').logEvent(db, { req, admin: { id: null, username: uname }, action, resource: 'admin_login', resourceId: null, details: { username: uname } });
   } catch { /* 审计失败不阻断登录 */ }
 }
 
@@ -517,8 +516,8 @@ router.post('/data_clean/execute', adminAuth, resourcePermission('data_clean','u
         return res.json({ code: 400, msg: 'Tipo de limpieza no válido.' });
     }
     // 记录审计
-    db.prepare('INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, details, created_at) VALUES (?, ?, ?, ?, ?, datetime(\'now\'))')
-      .run(req.admin?.id || 0, req.admin?.username || 'system', 'data_clean', key, `deleted:${deleted}`);
+    // M32：统一出口
+    require('../lib/audit').logEvent(db, { req, admin: req.admin, action: 'data_clean', resource: key, resourceId: null, details: { deleted } });
     res.json({ code: 200, msg: `Limpieza completa: ${deleted} registros eliminados`, data: { key, deleted } });
   } catch (e) {
     res.json(require('../lib/security').errorBody(e, 500));

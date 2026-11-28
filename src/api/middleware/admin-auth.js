@@ -183,21 +183,10 @@ function ensureAuditTable(db) {
   `);
 }
 
-// 写审计日志
-function writeAudit(db, admin, action, resource, resourceId, details, req) {  try {
-    db.prepare(`
-      INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    `).run(
-      admin?.id || null,
-      admin?.username || 'anonymous',
-      action,
-      resource,
-      resourceId ? String(resourceId) : null,
-      details ? JSON.stringify(details).substring(0, 2000) : null,
-      req.ip || req.connection?.remoteAddress,
-      req.headers['user-agent']?.substring(0, 500)
-    );
+// 写审计日志（M32 统一出口：委托 lib/audit.logEvent——脱敏/X-Request-Id/截断统一；调用点签名不变）
+function writeAudit(db, admin, action, resource, resourceId, details, req) {
+  try {
+    require('../lib/audit').logEvent(db, { req, admin, action, resource, resourceId, details });
   } catch (e) {
     console.error('Audit log write failed:', e.message);
   }

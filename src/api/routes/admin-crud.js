@@ -322,12 +322,8 @@ router.post('/:table/update', adminAuth, requirePermission('update'), audit('upd
     if(updated.changes && table==='auth_group' && keys.includes('status'))db.prepare('UPDATE admin SET session_version=session_version+1 WHERE group_id=?').run(id);
     // H4: 写入汇率修改审计日志
     if (table === 'currency_rate' && updated.changes && rateAudit.before) {
-      db.prepare(`INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
-        VALUES (?, ?, 'currency_rate_change', 'currency_rate', ?, ?, ?, ?)`).run(
-        req.admin?.id || null, req.admin?.username || 'anonymous', String(id),
-        JSON.stringify(rateAudit), req.ip || req.connection?.remoteAddress,
-        req.headers['user-agent']?.substring(0, 500)
-      );
+      // M32：统一出口
+      require('../lib/audit').logEvent(db, { req, admin: req.admin, action: 'currency_rate_change', resource: 'currency_rate', resourceId: String(id), details: rateAudit });
     }
     return updated;
   }).immediate();
