@@ -689,9 +689,11 @@ router.post('/password/change', adminAuth, (req, res) => {
   const hash = bcrypt.hashSync(new_password, 10);
   const tx = db.transaction(() => {
     db.prepare('UPDATE admin SET password = ?, session_version = session_version + 1 WHERE id = ?').run(hash, req.admin.id);
-    db.prepare(`INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
-      VALUES (?, ?, 'password_change', 'admin', ?, ?, ?, ?)`)
-      .run(req.admin.id, req.admin.username, String(req.admin.id), JSON.stringify({ via: 'password/change' }), req.ip || null, (req.headers['user-agent'] || '').substring(0, 500) || null);
+    // L52（G-87）：统一审计出口——request_id 透传、口令类键自动脱敏（不落任何明文/哈希）
+    require('../lib/audit').logEvent(db, {
+      req, admin: req.admin, action: 'password_change', resource: 'admin', resourceId: String(req.admin.id),
+      details: { via: 'password/change' },
+    });
   });
   tx();
   const fresh = db.prepare('SELECT * FROM admin WHERE id = ?').get(req.admin.id);

@@ -443,10 +443,11 @@ function snapshotDb(db, { skipAudit = true } = {}) {
   return JSON.stringify(out);
 }
 
-async function request(method, url, { token, body } = {}) {
+async function request(method, url, { token, body, headers: extraHeaders } = {}) {
   const headers = {};
   if (token) headers.Authorization = 'Bearer ' + token;
   if (body !== undefined) headers['Content-Type'] = 'application/json'; // 无此头 express.json 不解析，req.body 会是 undefined
+  Object.assign(headers, extraHeaders || {}); // L52：X-Request-Id 等自定义头透传
   const resp = await fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await resp.text();
   let json = null;
