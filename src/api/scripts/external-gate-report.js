@@ -27,16 +27,18 @@ function readAuthorizations(p) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return {}; }
 }
 
-function report(authFile) {
+function report(authFile, opts = {}) {
   const auth = readAuthorizations(authFile);
-  const rows = GATES.map((g) => {
-    const granted = auth[g.id] === true || auth[g.id] === 'approved';
-    return {
-      id: g.id, name: g.name, requires: g.requires, rollback: g.rollback,
-      state: granted ? 'AUTHORIZED' : 'PENDING',
-      next: granted ? '可执行真实动作（责任在授权人）' : `待用户授权（解锁链：${g.requires.join(' → ')}）`,
-    };
-  });
+  // M35：report 集成三态（默认 env=process.env、无外部证据——CLI 场景授权文件不能绕过缺前置）
+  const { rows: checked } = checkPrerequisites(auth, { env: opts.env || process.env, evidence: opts.evidence || {} });
+  const rows = checked.map((c) => ({
+    id: c.id, name: c.name, requires: c.requires, rollback: c.rollback,
+    state: c.state,
+    blockedBy: c.blockedBy,
+    next: c.state === 'AUTHORIZED' ? '可执行真实动作（责任在授权人）'
+      : c.state === 'READY' ? '前置齐备——待用户授权（gate-authorizations.json）'
+      : `前置未满足，授权不生效（缺：${c.blockedBy.join('；')}）`,
+  }));
   const plan = [
     '小额联调计划（G8 解锁后）：',
     '  1. MX 真实收款 1 笔 ≤200 MXN → 确认回调 paid + 对账一致',
@@ -45,6 +47,63 @@ function report(authFile) {
     '  4. 每步截图+单号入 evidence；任一步失败立即 rollback（见闸门 rollback 列）',
   ];
   return { rows, plan };
+}
+
+// ── LOOP-M M35（G-142）：闸门解锁链强制化——手签只在条件满足后生效 ──
+// 前置判定（静态可判部分，真实动作仍归 --dry-run 报告边界之外）：
+//   validate:<KEY 正则>   → env 中该键非空即 ok（值有效性由 validate-go-live-inputs 管道复核）；
+//     '|' = 或（形态组二选一，如 SKYDROPX_*|ESTAFETA_KEY）；X_* 通配须至少 1 键且全非空；
+//     失败时 blockedBy 点名具体空键（不报通配模式）
+//   sandbox:<name>        → 需外部证据：opts.evidence['sandbox:payments']===true 才通过（沙箱实测单据）
+//   mock-check/cert/legal/aml:* → 同上，外部证据映射放行
+//   G#                    → 依赖闸门必须先 AUTHORIZED（递归，seen 防环）
+//   amount:*              → 静态 ok（计划文本已固化 ≤200 MXN）
+function evalRequires(g, authMap, env, evidence, seen) {
+  const blockedBy = [];
+  for (const req of g.requires) {
+    if (req.startsWith('validate:')) {
+      const pat = req.slice('validate:'.length);
+      const missing = [];
+      const ok = pat.split('|').some((grp) => {
+        const keys = /^[A-Z][A-Z0-9_]+$/.test(grp) ? [grp]
+          : grp.endsWith('*') ? Object.keys(env).filter((k) => k.startsWith(grp.slice(0, -1)) && !/_?(PROVIDER|MODE)$/.test(k))
+          : [];
+        if (!keys.length) { missing.push('validate:' + grp + '(无匹配键)'); return false; }
+        const empty = keys.filter((k) => String(env[k] || '').trim() === '');
+        if (empty.length) { empty.forEach((k) => missing.push('validate:' + k + '(空)')); return false; }
+        return true;
+      });
+      // 或组：任一组满足即前置满足（missing 只在全部组失败时点名首个失败组的具体键）
+      if (!ok) blockedBy.push(missing[0]);
+    } else if (/^G\d+$/.test(req)) {
+      const dep = GATES.find((x) => x.id === req);
+      const depGranted = authMap[req] === true || authMap[req] === 'approved';
+      const st = dep ? evalRequires(dep, authMap, env, evidence, [...seen, g.id]) : { state: 'PENDING', blockedBy: ['unknown:' + req] };
+      if (!(depGranted && st.state === 'READY')) blockedBy.push(req + '(未 AUTHORIZED)');
+    }
+    // 外部证据类：sandbox/mock-check/cert/legal/aml——由 opts.evidence 映射放行（真实联调时用户提供单据）
+    else if (/^(sandbox|mock-check|cert|legal|aml):/.test(req)) {
+      if (evidence[req] !== true) blockedBy.push(req + '(待外部证据)');
+    }
+    // amount:* → 静态 ok（计划 ≤200 MXN 已固化），不拦
+  }
+  // seen 防环：正常表无环，防御性保留
+  if (seen.filter((s) => s === g.id).length > 1) blockedBy.push('cycle:' + g.id);
+  return { state: blockedBy.length ? 'PENDING' : 'READY', blockedBy };
+}
+
+function checkPrerequisites(authMap, { env, evidence } = {}) {
+  const e = env || process.env;
+  const ev = evidence || {};
+  const rows = GATES.map((g) => {
+    const granted = authMap[g.id] === true || authMap[g.id] === 'approved';
+    const { state: prereqState, blockedBy } = evalRequires(g, authMap || {}, e, ev, [g.id]);
+    // 三态（G-142）：PENDING=前置缺（授权在场也被拦——手签只在条件满足后生效）；
+    // READY=前置齐未授权；AUTHORIZED=前置齐且手签。
+    const state = prereqState === 'PENDING' ? 'PENDING' : (granted ? 'AUTHORIZED' : 'READY');
+    return { id: g.id, name: g.name, requires: g.requires, rollback: g.rollback, granted, prereqState, blockedBy, state };
+  });
+  return { rows };
 }
 
 function main() {
@@ -57,15 +116,18 @@ function main() {
   console.log('[external-gate-report] 闸门授权表（--dry-run：只出报告不执行真实动作）');
   for (const r of rows) console.log(`  ${r.state.padEnd(10)} ${r.id} ${r.name} | ${r.next}`);
   console.log(plan.join('\n'));
-  const pending = rows.filter((r) => r.state === 'PENDING').length;
-  console.log(`[external-gate-report] ${rows.length} gates: AUTHORIZED=${rows.length - pending} PENDING=${pending} → 证据归 docs/reports/LOOP-L/external-gates.txt`);
+  const count = (s) => rows.filter((r) => r.state === s).length;
+  console.log(`[external-gate-report] ${rows.length} gates: AUTHORIZED=${count('AUTHORIZED')} READY=${count('READY')} PENDING=${count('PENDING')} → 证据归 docs/reports/LOOP-L/external-gates.txt`);
+  console.log('[external-gate-report] 手签只在条件满足后生效：授权文件不能绕过缺前置（G-142）');
   const dir = path.resolve(__dirname, '..', '..', '..', '..', 'docs', 'reports', 'LOOP-L'); // scripts→api→src→base→根/docs
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'external-gates.txt'),
     `# external gates ${new Date().toISOString()}（--dry-run 报告；真实动作由用户触发）\n` +
-    rows.map((r) => `${r.state} ${r.id} ${r.name} — requires: ${r.requires.join(', ')} — rollback: ${r.rollback}`).join('\n') + '\n' + plan.join('\n') + '\n');
+    `# 解锁链强制化（M35/G-142）：手签只在条件满足后生效——授权文件不能绕过缺前置\n` +
+    rows.map((r) => `${r.state} ${r.id} ${r.name} — requires: ${r.requires.join(', ')} — rollback: ${r.rollback}` +
+      (r.blockedBy && r.blockedBy.length ? ` — 缺: ${r.blockedBy.join('；')}` : '')).join('\n') + '\n' + plan.join('\n') + '\n');
   process.exit(0);
 }
 
 if (require.main === module) main();
-module.exports = { GATES, report };
+module.exports = { GATES, report, checkPrerequisites };
