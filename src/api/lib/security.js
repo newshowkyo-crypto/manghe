@@ -62,9 +62,15 @@ function isSafeBusinessError(err) {
  * 路由级 catch 的统一出口：只透出白名单错误，其余返回通用提示。
  * 返回可直接 res.json 的 body。
  */
-function errorBody(err, fallbackCode = 500) {
+function errorBody(err, fallbackCode = 500, req = null) {
   const code = (err && (err.businessCode || err.status)) || fallbackCode;
-  return { code, msg: sanitizeError(err), data: null };
+  const body = { code, msg: sanitizeError(err), data: null };
+  // L67（G-99）：request_id——X-Request-Id 透传；无头时生成 32-hex；无 req 向后兼容（不带键）
+  if (req) {
+    const incoming = req.headers && (req.headers['x-request-id'] || req.headers['X-Request-Id']);
+    body.request_id = (incoming && String(incoming).slice(0, 100)) || require('crypto').randomBytes(16).toString('hex');
+  }
+  return body;
 }
 
 /**

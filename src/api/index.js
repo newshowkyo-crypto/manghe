@@ -315,9 +315,9 @@ if (process.env.V6_ISOLATED_TEST === '1' && !isProd) {
 // liveness 走上方 /health（无外部依赖）。两者都必须在 404 兜底之前。
 app.use(require('./routes/health'));
 
-// 404
+// 404（L67/G-99：统一 envelope——code/msg/data/request_id）
 app.use((req, res) => {
-  res.status(404).json({ code: 404, msg: 'Not Found' });
+  res.status(404).json(require('./lib/security').errorBody(new Error('Not Found'), 404, req));
 });
 
 // 错误处理（脱敏）
@@ -329,11 +329,7 @@ app.use((err, req, res, next) => {
     console.error('Error:', err);
   }
   const status = err.status || 500;
-  const message = sanitizeError(err, isProd);
-  res.status(status).json({
-    code: status,
-    msg: message
-  });
+  res.status(status).json(require('./lib/security').errorBody(err, status, req));
 });
 
 // P0 修复（总审查实测）：Windows 下未显式 HOST 时 Node 监听 :: 导致 127.0.0.1（vite proxy）被拒 502
