@@ -2934,5 +2934,10 @@
   "error_410": "Esta función ya no está disponible",
   "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
   "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo"
+  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved",
+    "go_home": "Go home"
+  }
 }

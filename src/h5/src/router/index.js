@@ -119,7 +119,12 @@ const routes = [
   { path: '/pages/tabbar/welfare', redirect: '/welfare' },
   { path: '/pages/welfare/chooseGift', redirect: '/gameplay/welfare/chooseGift' },
   { path: '/pages/welfare/createRoom', redirect: '/gameplay/welfare/createRoom' },
-  { path: '/pages/welfare/details', redirect: legacyDetail('welfareDetails', ['id','room_id']) }
+  { path: '/pages/welfare/details', redirect: legacyDetail('welfareDetails', ['id','room_id']) },
+
+  // ==================== 404 兜底（LOOP-N N03）====================
+  // 未匹配路径（如错误深链 /myOrders，正确路由是 /order）不再静默空渲染（matched:0）：
+  // catch-all 显示 NotFound 页（西语文案 + 回首页）；不进 needAuth 名单——游客与登录态一致可见。
+  { path: '/:pathMatch(.*)*', name: 'notFound', component: () => import('../views/NotFound.vue') }
 ]
 
 const router = createRouter({

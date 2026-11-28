@@ -5,23 +5,39 @@
  *   「归后续卡闭合」的项移入 decisions（附目标卡与闭合证据），未完成外部动作转 external_gate。
  *   双向自测：人为塞遗留 → inconsistent 非空（G-83）。
  * 用法：node scripts/loop-result-consistency.js --dir <result 目录> --final <FINAL.md> [--json]
+ *
+ * LOOP-N N04 修复：
+ *   1. 卡名前缀放宽 [LMN]\d+——LOOP-N 逐卡（N##-result.json）纳入同一验证器；LOOP-L/M 语义不变。
+ *   2. 零遗留声明识别覆盖表格与机器标记形态：反引号 `leftovers: []`、无反引号 leftovers=[]、
+ *      「leftovers 为零/为空/清零」等中文短语——修复前只匹配三种反引号字面模式，
+ *      FINAL-LOOP-M 表格「全部卡 leftovers=[]」漏检（M33 非空遗留漏报假绿）。
  */
 'use strict';
 const fs = require('fs');
 const path = require('path');
+
+/** 零遗留声明识别：反引号机器标记、无反引号表格值、中文短语、加粗形态 */
+function matchesZeroLeftoversClaim(finalText) {
+  const t = String(finalText || '');
+  if (/实现遗留为零/.test(t)) return true;
+  if (/leftovers\s*[:=]\s*\[\]/.test(t)) return true; // `leftovers: []`、leftovers=[]、leftovers=[]
+  if (/leftovers\s*(为零|为空|全空|清零|全部为空|均为空)/.test(t)) return true;
+  if (/零\s*遗留|遗留\s*为零|遗留清零/.test(t)) return true;
+  return false;
+}
 
 /**
  * @param {{dir: string, finalMd: string}} p
  * @returns {{cards:number, zeroLeftoversClaimed:boolean, nonEmptyLeftovers:number, inconsistent:string[], externalGates:number}}
  */
 function verifyLoopResultConsistency({ dir, finalMd }) {
-  // M37（G-144）：卡名放宽 [LM]\d+——LOOP-M 逐卡（M##-result.json）复用同一验证器；
+  // N04：卡名放宽 [LMN]\d+——LOOP-M（M##）/LOOP-N（N##）复用同一验证器；
   // LOOP-L 语义不变（L##）——不覆盖 LOOP-L 原始证据
   const files = fs.existsSync(dir)
-    ? fs.readdirSync(dir).filter((f) => /^[LM]\d+-result\.json$/.test(f)).sort()
+    ? fs.readdirSync(dir).filter((f) => /^[LMN]\d+-result\.json$/.test(f)).sort()
     : [];
   const finalText = fs.existsSync(finalMd) ? fs.readFileSync(finalMd, 'utf8') : '';
-  const zeroClaimed = /实现遗留为零|全部 \d+ 张卡 `leftovers: \[\]`|leftovers: \[\]`（实现遗留为零）/.test(finalText);
+  const zeroClaimed = matchesZeroLeftoversClaim(finalText);
   const inconsistent = [];
   let nonEmpty = 0;
   let gates = 0;
@@ -54,4 +70,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { verifyLoopResultConsistency };
+module.exports = { verifyLoopResultConsistency, matchesZeroLeftoversClaim };
