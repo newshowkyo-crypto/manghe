@@ -70,6 +70,7 @@ function getDB() {
     db = new Database(dbPath);
     db.pragma('journal_mode = WAL');
     db.pragma('foreign_keys = ON');
+    db.pragma('busy_timeout = 5000'); // L69（G-100b）：高延迟/锁冲突容忍——并发写等待 5s 而非立即 SQLITE_BUSY
   }
   return db;
 }
