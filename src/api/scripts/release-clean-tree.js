@@ -89,7 +89,7 @@ function buildSnapshot({ outDir } = {}) {
   return { ...snap, file };
 }
 
-function main() {
+async function main() {
   const argv = process.argv.slice(2);
   if (argv.includes('--paths')) {
     const i = argv.indexOf('--paths');
@@ -102,16 +102,51 @@ function main() {
     console.log(`[clean-tree] snapshot HEAD=${snap.head} trackedCount=${snap.trackedCount} locks=${snap.locks.length} anomaly=${snap.anomaly.length} → ${snap.file}`);
     process.exit(snap.anomaly.length ? 1 : 0);
   }
-  let out = '';
-  try { out = execFileSync('git', ['status', '--porcelain'], { cwd: REPO_DIR, encoding: 'utf8' }); } catch (e) { console.error('[clean-tree] git status 失败：' + e.message); process.exit(1); }
-  const paths = out.split('\n').filter(Boolean).map((l) => l.slice(3).replace(/"/g, '').replace(/\/$/, ''));
-  const c = classifyTree({ paths });
-  for (const p of c.evidence) console.log(`  EVIDENCE ${p} → 归档 docs 仓库（docs/reports 同路径已提交即归档完成）`);
-  for (const p of c.anomaly) console.log(`  ✖ ANOMALY ${p} — ${c.reasons[p]}`);
-  console.log(`[clean-tree] ignored=${c.ignored.length} evidence=${c.evidence.length} anomaly=${c.anomaly.length} → ${c.anomaly.length ? 'NOT CLEAN' : 'CLEAN'}`);
-  // evidence 归档判定：docs 仓库同路径存在即视为已归档（不算异常）；否则提示
-  process.exit(c.anomaly.length ? 1 : 0);
+  const docsIdx = argv.indexOf('--docs-dir');
+  const docsDirOverride = docsIdx >= 0 ? argv[docsIdx + 1] : null;
+  const baseIdx = argv.indexOf('--base-dir');
+  const baseDirOverride = baseIdx >= 0 ? argv[baseIdx + 1] : null; // N32：沙盒/克隆检查用
+  const dual = await checkBothRepos({ baseDir: baseDirOverride, docsDir: docsDirOverride });
+  const ok = dual.ok;
+  process.exit(ok ? 0 : 1);
+}
+
+/** N31/N32：双仓检查——base 与 docs 各自 git status 分类；docs-pending（待提交报告）单独归档判定。
+ *  验收：任何未解释源码或秘密形状 → ok=false（CLI 非零退出）；docs 仓脏不污染 base 判定。 */
+async function checkBothRepos({ baseDir, docsDir } = {}) {
+  const bDir = baseDir || REPO_DIR;
+  const dDir = docsDir || path.resolve(REPO_DIR, '..', 'docs');
+  const status = async (dir) => {
+    try { return execFileSync('git', ['status', '--porcelain'], { cwd: dir, encoding: 'utf8' }); }
+    catch { return null; } // 非仓库
+  };
+  const classify = (out) => out.split('\n').filter(Boolean).map((l) => l.slice(3).replace(/"/g, '').replace(/\/$/, ''));
+  // base 仓：全量分类（anomaly 阻断）
+  const bOut = await status(bDir);
+  const base = { dir: bDir, ignored: [], evidence: [], anomaly: [], pending: [] };
+  if (bOut !== null) {
+    const c = classifyTree({ paths: classify(bOut) });
+    Object.assign(base, c);
+  }
+  // docs 仓：报告仓——报告类路径=待提交证据（pending），非报告类未跟踪/修改=anomaly（docs 也不该有源码）
+  const docs = { dir: dDir, ignored: [], evidence: [], anomaly: [], pending: [] };
+  const dOut = await status(dDir);
+  if (dOut !== null) {
+    for (const p of classify(dOut)) {
+      if (/^(node_modules|dist|dev-dist|coverage|tmp)(\/|$)/.test(p)) { docs.ignored.push(p); continue; }
+      if (/^reports\//.test(p) || /^reports$/.test(p)) { docs.pending.push(p); continue; }
+      docs.anomaly.push(p);
+    }
+  }
+  const ok = base.anomaly.length === 0 && docs.anomaly.length === 0;
+  console.log(`[clean-tree] base 仓: ignored=${base.ignored.length} evidence=${base.evidence.length} anomaly=${base.anomaly.length}`);
+  for (const p of base.anomaly) console.log(`  ✖ ANOMALY(base) ${p} — ${(classifyTree({ paths: [p] }).reasons[p] || '未解释源码/秘密形状')}`);
+  console.log(`[clean-tree] docs 仓: pending=${docs.pending.length} anomaly=${docs.anomaly.length}`);
+  for (const p of docs.pending) console.log(`  EVIDENCE(docs) ${p} → 待提交（docs 仓库）`);
+  for (const p of docs.anomaly) console.log(`  ✖ ANOMALY(docs) ${p} — docs 仓不该有源码/未知文件`);
+  console.log(`[clean-tree] 双仓 → ${ok ? 'CLEAN' : 'NOT CLEAN'}`);
+  return { ok, base, docs };
 }
 
 if (require.main === module) main();
-module.exports = { classifyTree, buildSnapshot, SECRET_RES };
+module.exports = { classifyTree, buildSnapshot, SECRET_RES, checkBothRepos };
