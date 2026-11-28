@@ -58,7 +58,8 @@ function buildItems(db, { escapeHatch = null } = {}) {
   const bannerRow = db.prepare("SELECT value FROM track_settings WHERE key = 'banner_config'").get();
   let bannerCount = 0;
   try { bannerCount = bannerRow ? (JSON.parse(bannerRow.value) || []).length : 0; } catch { /* 0 */ }
-  items.push(['素材运营（banner 配置+上传组件）', bannerCount > 0 && fs.existsSync(pathResolve('../admin/src/components/ImageUpload.vue')),
+  // L47：组件相对路径修正——scripts/ → api → src → base/src/admin（旧相对路径少一级，恒 false）
+  items.push(['素材运营（banner 配置+上传组件）', bannerCount > 0 && fs.existsSync(pathResolve('../../admin/src/components/ImageUpload.vue')),
     'admin「Banners Home」页配置至少 1 张；上传组件已就绪']);
 
   // 6. 商品运营（mx_meta 编辑端点）
