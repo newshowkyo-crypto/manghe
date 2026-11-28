@@ -17,7 +17,8 @@ const seed = require('../scripts/seed-legal-docs');
 function ensureTables(db) {
   db.exec(`CREATE TABLE IF NOT EXISTS agreement (
     id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT UNIQUE NOT NULL, title TEXT, content TEXT,
-    updated_at TEXT DEFAULT (datetime('now')), keyword TEXT, sort INTEGER DEFAULT 0, status INTEGER DEFAULT 1, name TEXT
+    updated_at TEXT DEFAULT (datetime('now')), keyword TEXT, sort INTEGER DEFAULT 0, status INTEGER DEFAULT 1, name TEXT,
+    version INTEGER NOT NULL DEFAULT 1, effective_at TEXT, legal_status TEXT NOT NULL DEFAULT 'approved', language TEXT NOT NULL DEFAULT 'es-MX'
   )`);
   db.exec(`CREATE TABLE IF NOT EXISTS track_settings (id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT UNIQUE, value TEXT, updated_at TEXT)`);
   db.exec(`CREATE TABLE IF NOT EXISTS campaign_config (

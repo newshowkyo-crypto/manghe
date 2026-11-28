@@ -11,7 +11,7 @@ function ensureSchema(db) {
     cashout_id TEXT UNIQUE NOT NULL,
     member_id INTEGER NOT NULL,
     rule TEXT NOT NULL,             -- uif_threshold | frequent_reports
-    reason TEXT NOT NULL
+    reason TEXT NOT NULL,
     resolved_by INTEGER,
     resolved_at TEXT,
     resolve_note TEXT,
