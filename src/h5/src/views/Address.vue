@@ -67,7 +67,7 @@ const error = ref(false)
 const addressList = ref([])
 
 const goAdd = () => {
-  router.push('/address')
+  router.push('/address/edit') // L63 修复：表单路由是 /address/edit/:id?（push '/address' 是列表自身——新增按钮回到原页打不开表单）
 }
 
 const goEdit = (addr) => {
