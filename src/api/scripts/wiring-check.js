@@ -58,9 +58,49 @@ function run(cmd, cwd) {
   try { execSync(cmd, { cwd, stdio: 'pipe' }); return 0; } catch (e) { return e.status || 1; }
 }
 
+/** N11：wiring 前置探测（可单测）——端口空闲 + seed 可就绪，失败给明确原因（不把 41/46 写成 47/47）。
+ *  opts.port：动态契约目标端口（缺省 3000）；opts.port=0 表示只验「能找到空闲端口」不验具体值。
+ *  端口探测是异步真实绑定（listen 成功/失败即占用判定），不是同步假探测。 */
+async function prerequisites(opts = {}) {
+  const reasons = [];
+  // 1) MX_DB_PATH 在位（动态契约连库必须）
+  if (!process.env.MX_DB_PATH) reasons.push('MX_DB_PATH 未设置（wiring 动态契约需要显式临时库——G-90 不设默认）');
+  // 2) 动态契约端口空闲（3000 被占 → 起 API 失败或打到别人的服务，契约结果失真）
+  const port = opts.port || 3000;
+  if (port > 0) {
+    const busy = await portBusy(port);
+    if (busy) reasons.push(`端口 ${port} 已被占用（先停掉占用进程，或设 PORT 换空闲端口）——wiring 拒绝在失真环境里跑动态契约`);
+  }
+  return { ok: reasons.length === 0, reasons };
+}
+
+/** 真实绑定探测：尝试 listen 该端口；成功→空闲（关闭后返回 false）；EADDRINUSE→占用（true） */
+function portBusy(port) {
+  return new Promise((resolve) => {
+    const { createServer } = require('http');
+    const srv = createServer();
+    srv.once('error', (e) => { if (e.code === 'EADDRINUSE') resolve(true); else resolve(false); });
+    srv.listen(port, '127.0.0.1', () => { srv.close(() => resolve(false)); });
+  });
+}
+
 async function main() {
   require('./lib/require-db-path')('MX_DB_PATH'); // G-90：不设默认库路径，未显式指定即报错退出
   require('../lib/prod-db-guard').guard(require('../lib/db').getDB(), 'wiring-check'); // I02：测试库防线
+  // N11：前置自备——(a) seed 幂等补齐（12 盒在售 + dev 夹具账号 + 15 活动），(b) 端口探测。
+  // 前置不满足时逐条给原因并以 blocked 退出（exit 2 区分于「真跑失败」的 exit 1）。
+  const pre = await prerequisites({ port: Number(process.env.PORT) || 3000 });
+  if (!pre.ok) {
+    console.error('[wiring] 前置不满足（blocked，不执行动态契约——避免把前置缺失写成契约失败）:');
+    for (const r of pre.reasons) console.error('  ✘ ' + r);
+    process.exit(2);
+  }
+  console.log('[wiring] 0. 前置 seed（init-mx-db --dev-fixtures 幂等）…');
+  const seedOut = run('node scripts/init-mx-db.js --dev-fixtures', path.join(REPO, 'base/src/api'));
+  if (seedOut !== 0) {
+    console.error('[wiring] 前置 seed 失败（blocked）：init-mx-db --dev-fixtures 非零退出');
+    process.exit(2);
+  }
   console.log('[wiring] 1. h5 build…');
   check('h5 build', run('npm run build', path.join(REPO, 'base/src/h5')) === 0);
   console.log('[wiring] 2. admin build…');
@@ -145,5 +185,9 @@ async function main() {
   process.exit(exitCode);
 }
 
-main().catch((e) => { console.error('[wiring] FATAL', e.message); process.exit(1); });
-module.exports = { staticAssertions };
+// N11：require 无副作用——只有直接执行（node scripts/wiring-check.js）才跑 main；
+// tests/ 只取 staticAssertions / prerequisites（否则 require 即起 API+seed，测试环境互踩）
+if (require.main === module) {
+  main().catch((e) => { console.error('[wiring] FATAL', e.message); process.exit(1); });
+}
+module.exports = { staticAssertions, prerequisites };
