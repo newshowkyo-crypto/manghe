@@ -73,3 +73,35 @@ test('M05 (e) CLI：--check 全绿 exit 0（现场）', () => {
   try { execFileSync(process.execPath, ['scripts/release-clean-tree.js', '--check'], { cwd: API, stdio: 'pipe' }); } catch (e) { code = e.status; }
   assert.strictEqual(code, 0, '现场 --check exit 0');
 });
+
+// ── LOOP-M M38（G-145）：发布快照——clean clone 边界 + 快照清单落盘 ──
+const { buildSnapshot } = require('../scripts/release-clean-tree');
+
+test('M38 (a) buildSnapshot：git ls-files 受控清单分类——无 anomaly、含 lock/build 边界声明、写快照文件', () => {
+  const snap = buildSnapshot({ outDir: os.tmpdir() });
+  assert.ok(snap.tracked.length > 500, '受控文件清单 500+（现：' + snap.tracked.length + '）');
+  assert.deepStrictEqual(snap.anomaly, [], '受控清单无 anomaly（.db 受保护库不入 git）');
+  assert.ok(snap.locks.length >= 5, 'lock 边界：5 个 package-lock 受控提交');
+  assert.ok(snap.head && /^[0-9a-f]{7,}$/.test(snap.head), '快照锚定 git HEAD');
+  // 快照文件落盘（JSON，含清单与 HEAD）
+  const data = JSON.parse(fs.readFileSync(snap.file, 'utf8'));
+  assert.strictEqual(data.head, snap.head);
+  assert.ok(data.trackedCount >= 500, '快照含 trackedCount');
+});
+
+test('M38 (b) 保护库不入快照：git ls-files 无 blindbox-mx.db / *.db（受控层面阻断）', () => {
+  const snap = buildSnapshot({ outDir: os.tmpdir() });
+  assert.ok(!snap.tracked.some((p) => /\.db$/.test(p)), '受控清单零 .db');
+  assert.ok(!snap.tracked.some((p) => /-wal$|-shm$/.test(p)), '零 sidecar');
+});
+
+test('M38 (c) CLI --snapshot exit 0 并落 docs/reports/LOOP-M/release-snapshot.json', () => {
+  const { execFileSync } = require('child_process');
+  let code = 0;
+  try { execFileSync(process.execPath, ['scripts/release-clean-tree.js', '--snapshot'], { cwd: API, stdio: 'pipe' }); } catch (e) { code = e.status; }
+  assert.strictEqual(code, 0, '--snapshot exit 0');
+  const snap = path.resolve(API, '..', '..', '..', 'docs', 'reports', 'LOOP-M', 'release-snapshot.json');
+  assert.ok(fs.existsSync(snap), '快照落盘 docs/reports/LOOP-M/');
+  const data = JSON.parse(fs.readFileSync(snap, 'utf8'));
+  assert.ok(data.head && data.trackedCount > 0, '快照含 head 与 trackedCount');
+});

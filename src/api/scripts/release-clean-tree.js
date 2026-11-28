@@ -64,6 +64,31 @@ function classifyTree({ paths, readRoot } = {}) {
   return { ignored, evidence, anomaly, reasons };
 }
 
+// ── LOOP-M M38（G-145）：发布快照——git ls-files 受控清单 + lock/build 边界声明 + HEAD 锚定 ──
+// 快照语义：发布物 = 受控提交（git ls-files），.db/.gitignore 产物天然不入；受控层面出现 .db 即 anomaly。
+function buildSnapshot({ outDir } = {}) {
+  const trackedOut = execFileSync('git', ['ls-files'], { cwd: REPO_DIR, encoding: 'utf8' });
+  const tracked = trackedOut.split('\n').filter(Boolean);
+  const head = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], { cwd: REPO_DIR, encoding: 'utf8' }).trim();
+  const anomaly = tracked.filter((p) => /(^|\/)blindbox-mx\.db(-wal|-shm|-journal)?$/.test(p) || (/\.db$/.test(p) && /^database\//.test(p)));
+  const locks = tracked.filter((p) => /package-lock\.json$/.test(p));
+  const snap = {
+    generatedAt: new Date().toISOString(),
+    head,
+    trackedCount: tracked.length,
+    locks,
+    boundary: { lock: 'package-lock.json 受控提交（npm ci 可复现）', build: 'dist/ dev-dist/ node_modules/ 经 .gitignore 排除', protectedDb: 'database/*.db 永不入 git（受控层面阻断）' },
+    anomaly,
+    tracked: anomaly.length ? tracked : tracked, // 完整清单
+  };
+  // 落盘：outDir 或 docs/reports/LOOP-M（快照 JSON 只含摘要+anomaly，完整 tracked 清单随 git 自身存在）
+  const dir = outDir || path.resolve(REPO_DIR, '..', 'docs', 'reports', 'LOOP-M');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, 'release-snapshot.json');
+  fs.writeFileSync(file, JSON.stringify({ ...snap, tracked: undefined, trackedCount: tracked.length }, null, 2));
+  return { ...snap, file };
+}
+
 function main() {
   const argv = process.argv.slice(2);
   if (argv.includes('--paths')) {
@@ -71,6 +96,11 @@ function main() {
     const paths = argv[i + 1].split(',');
     console.log(JSON.stringify(classifyTree({ paths }), null, 2));
     return;
+  }
+  if (argv.includes('--snapshot')) {
+    const snap = buildSnapshot({});
+    console.log(`[clean-tree] snapshot HEAD=${snap.head} trackedCount=${snap.trackedCount} locks=${snap.locks.length} anomaly=${snap.anomaly.length} → ${snap.file}`);
+    process.exit(snap.anomaly.length ? 1 : 0);
   }
   let out = '';
   try { out = execFileSync('git', ['status', '--porcelain'], { cwd: REPO_DIR, encoding: 'utf8' }); } catch (e) { console.error('[clean-tree] git status 失败：' + e.message); process.exit(1); }
@@ -84,4 +114,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { classifyTree, SECRET_RES };
+module.exports = { classifyTree, buildSnapshot, SECRET_RES };
