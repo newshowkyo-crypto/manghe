@@ -157,11 +157,18 @@ function buildItems(db, { escapeHatch = null } = {}) {
       '后台「客服配置」（/admin mx/service_config）保存 WhatsApp 号码——H5 客服入口读取它']);
   } catch (e) { items.push(['客服 WhatsApp', false, e.message]); }
   try {
+    // L46：查 agreement 表（真实表名——旧查询的 legal_doc 表不存在，恒 ✘）+ legal_status 法务状态
     const TYPES = ['terms', 'privacy', 'faq', 'campaign_rule', 'age_policy', 'lfpiorpi', 'self_exclusion'];
-    const have = new Set(db.prepare('SELECT DISTINCT type FROM legal_doc').all().map((r) => r.type));
+    const rows = db.prepare('SELECT type, legal_status FROM agreement').all();
+    const have = new Set(rows.map((r) => r.type));
     const missing = TYPES.filter((t) => !have.has(t));
-    items.push(['合规文档齐备（terms/privacy/faq/campaign_rule/age_policy/lfpiorpi/self_exclusion）', missing.length === 0,
-      missing.length ? '缺类型：' + missing.join(',') + '——种子已带草稿，后台补齐后经法务确认' : '草稿已齐；上线前须法务终审']);
+    const pendingLegal = rows.filter((r) => TYPES.includes(r.type) && r.legal_status && r.legal_status !== 'approved').map((r) => r.type);
+    const ok = missing.length === 0 && pendingLegal.length === 0;
+    let hint = '';
+    if (missing.length) hint = '缺类型：' + missing.join(',') + '——种子已带草稿，后台补齐后经法务确认';
+    else if (pendingLegal.length) hint = '待法务终审：' + pendingLegal.join(',') + '（legal_status 翻转 approved 后即可上线）';
+    else hint = '文档齐备且经法务批准';
+    items.push(['合规文档齐备且经法务批准（terms/privacy/faq/campaign_rule/age_policy/lfpiorpi/self_exclusion）', ok, hint]);
   } catch (e) { items.push(['合规文档', false, e.message]); }
   try {
     const valid = (s) => s === 'nominal' || /^https?:/i.test(String(s || ''));
