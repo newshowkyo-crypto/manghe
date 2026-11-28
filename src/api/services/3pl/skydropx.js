@@ -6,15 +6,12 @@
 const FLOW = ['queued', 'picked', 'in_transit', 'delivered'];
 
 function ready() {
-  return !!(process.env.SKYDROPX_API_KEY || '');
+  // M07：OAuth 主凭证（CLIENT_ID/SECRET）或旧 API_KEY 任一即可——主链凭证路径统一后语义不变
+  return !!((process.env.SKYDROPX_CLIENT_ID && process.env.SKYDROPX_CLIENT_SECRET) || process.env.SKYDROPX_API_KEY);
 }
 
 function baseUrl() {
   return (process.env.SKYDROPX_URL || 'https://pro.skydropx.com').replace(/\/+$/, '');
-}
-
-function headers() {
-  return { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.SKYDROPX_API_KEY };
 }
 
 /**
@@ -109,11 +106,41 @@ function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scop
   };
 }
 
+/** M07：主链凭证路径统一——OAuth 主凭证优先，旧 API_KEY 兼容回退。
+ *  有 SKYDROPX_CLIENT_ID/SECRET → 共享 OAuth client（token 缓存/401 刷新由 client 承担）；
+ *  仅 SKYDROPX_API_KEY → Bearer 直用（旧形态兼容）；两者全缺 → null（调用方 NOT_READY 阻断）。 */
+let _sharedOAuthClient = null; // 模块级共享（token 缓存跨请求复用）
+function oauthClient() {
+  const clientId = process.env.SKYDROPX_CLIENT_ID || '';
+  const clientSecret = process.env.SKYDROPX_CLIENT_SECRET || '';
+  if (!clientId || !clientSecret) return null;
+  if (!_sharedOAuthClient) _sharedOAuthClient = createOAuthClient({ clientId, clientSecret });
+  return _sharedOAuthClient;
+}
+
+/** 统一请求入口：OAuth 态走 client.requestWithHeaders（含 401 单次重试）；旧 key 态 Bearer 直用 */
+async function authedFetch(method, path, bodyObj, extraHeaders = {}) {
+  const client = oauthClient();
+  if (client) {
+    const resp = await client.requestWithHeaders(method, path, bodyObj, extraHeaders);
+    return { ok: resp.ok, status: resp.status, body: resp.body };
+  }
+  const hasBody = method !== 'GET' && bodyObj !== undefined;
+  const resp = await fetch(baseUrl() + path, {
+    method,
+    headers: { ...extraHeaders, ...(hasBody ? { 'Content-Type': 'application/json' } : {}), Authorization: 'Bearer ' + (process.env.SKYDROPX_API_KEY || '') },
+    ...(hasBody ? { body: JSON.stringify(bodyObj) } : {}),
+    signal: AbortSignal.timeout(15000),
+  }).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
+  const body = await resp.json().catch(() => null);
+  return { ok: resp.ok, status: resp.status, body };
+}
+
 /** 创建面单：返回 label_no（= tracking_number）。形状不符显式失败（不造假面单）
  *  payload 由调用方（3pl/index.js）传 { address: {name,phone,street,city,state,postcode,country}, parcel: {weight_kg, description} } */
 async function createLabel(carrier, payload = {}) {
   if (!ready()) {
-    const e = new Error('ERR_3PL_NOT_READY: TPL_MODE=skydropx pero SKYDROPX_API_KEY no está configurada (se genera en el panel de skydropx.com)');
+    const e = new Error('ERR_3PL_NOT_READY: TPL_MODE=skydropx pero faltan credenciales (SKYDROPX_CLIENT_ID/CLIENT_SECRET o SKYDROPX_API_KEY)');
     e.code = 'ERR_3PL_NOT_READY';
     e.businessCode = 503;
     throw e;
@@ -125,10 +152,12 @@ async function createLabel(carrier, payload = {}) {
     destination_address: { name: a.name, phone: a.phone, street: a.street, city: a.city, state: a.state, postal_code: a.postcode, country: a.country || 'MX' },
     parcel: { weight: String(payload.parcel && payload.parcel.weight_kg || 1), height: String(payload.parcel && payload.parcel.height_cm || 10), width: String(payload.parcel && payload.parcel.width_cm || 10), length: String(payload.parcel && payload.parcel.length_cm || 10), content: (payload.parcel && payload.parcel.description) || 'premio' },
   };
-  const resp = await fetch(baseUrl() + '/v1/shipments', {
-    method: 'POST', headers: headers(), body: JSON.stringify(body), signal: AbortSignal.timeout(15000),
-  }).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
-  const j = await resp.json().catch(() => null);
+  const resp = await authedFetch('POST', '/v1/shipments', body);
+  if (!resp.ok) {
+    const reason = (resp.body && (resp.body.error || resp.body.message)) || ('http ' + resp.status);
+    throw Object.assign(new Error(`ERR_3PL_CREATE: ${resp.status} (${String(reason).slice(0, 60)})`), { code: 'ERR_3PL_CREATE', businessCode: 502, httpStatus: resp.status });
+  }
+  const j = resp.body;
   const labelNo = j && (j.tracking_number || (j.data && (j.data.tracking_number || j.data.trackingNumber)) || j.trackingNumber);
   if (!labelNo) {
     throw Object.assign(new Error('ERR_3PL_SHAPE: la respuesta de Skydropx no trae tracking_number (verifica el nombre del campo en sandbox; api-docs: pro.skydropx.com/es-MX/api-docs)'), { code: 'ERR_3PL_SHAPE', businessCode: 503 });
@@ -146,8 +175,8 @@ async function queryStatus(carrier, shippingRow) {
   if (!ready()) return { code: 'ERR_3PL_NOT_READY', status: null }
   // [SKYDROPX-NOT-VERIFIED] 沙箱联调须核对状态字段映射
   try {
-    const resp = await fetch(`${baseUrl()}/v1/shipments/${encodeURIComponent(shippingRow.label_no)}/track`, { headers: headers(), signal: AbortSignal.timeout(8000) })
-    const body = await resp.json().catch(() => null)
+    const r = await authedFetch('GET', `/v1/shipments/${encodeURIComponent(shippingRow.label_no)}/track`)
+    const body = r.body
     const value = String(body?.status || body?.data?.status || '').toLowerCase()
     return { queued: 'queued', picked: 'picked', in_transit: 'in_transit', en_transito: 'in_transit', delivered: 'delivered', entregado: 'delivered' }[value] || null
   } catch { return { code: 'ERR_3PL_NOT_READY', status: null } }
@@ -158,10 +187,8 @@ async function trackView(shippingRow) {
   let providerStatus = null;
   if (ready() && shippingRow.label_no) {
     try {
-      const resp = await fetch(`${baseUrl()}/v1/shipments/${encodeURIComponent(shippingRow.label_no)}/track`, {
-        headers: headers(), signal: AbortSignal.timeout(8000),
-      });
-      const j = await resp.json().catch(() => null);
+      const r = await authedFetch('GET', `/v1/shipments/${encodeURIComponent(shippingRow.label_no)}/track`);
+      const j = r.body;
       // [SKYDROPX-NOT-VERIFIED] 状态字段/枚举以实测为准（Skydropx 用西班牙语状态如 'en_transito'）
       providerStatus = (j && (j.status || (j.data && j.data.status))) || null;
     } catch { /* provider 不可用 → 回退本地 */ }
