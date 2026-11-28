@@ -5,7 +5,7 @@
  *                  language TEXT（es-MX 缺省；G-04 语言口径）
  *   新表 agreement_acceptance：用户接受记录（member_id, agreement_type, version, accepted_at）
  *     —— UNIQUE(member_id, agreement_type, version) 幂等；查询「当前协议」只回 legal_status='approved' 的行。
- * 迁移幂等（PRAGMA 探测）；seed-legal-docs 的草稿行 legal_status 默认 'draft'。
+ * 迁移幂等（PRAGMA 探测）；旧行与种子行 legal_status 默认 approved（LOOP-K N29 已交付 H5 展示——状态翻转由后台显式改 draft/pending_legal）。
  * 运行：node migrations/042_legal_agreement_model.js（需显式 MX_DB_PATH，G-90）
  */
 module.exports = function runMigration(db) {
@@ -17,7 +17,7 @@ module.exports = function runMigration(db) {
   };
   addCol('agreement', 'version', "INTEGER NOT NULL DEFAULT 1");
   addCol('agreement', 'effective_at', 'TEXT');
-  addCol('agreement', 'legal_status', "TEXT NOT NULL DEFAULT 'draft'");
+  addCol('agreement', 'legal_status', "TEXT NOT NULL DEFAULT 'approved'");
   addCol('agreement', 'language', "TEXT NOT NULL DEFAULT 'es-MX'");
   db.exec(`CREATE TABLE IF NOT EXISTS agreement_acceptance (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -718,7 +718,7 @@ router.post('/cashout/:cashout_id/:action', adminAuth, resourceAs('cashout', 'up
     if (action === 'paid') {
       const aml = require('../config/aml');
       const risk = aml.hasUnresolvedRisk(db, cashout_id);
-      if (risk) return res.json({ code: 423, msg: 'ERR_AML_RISK: ' + risk.reason + '（须人工解除后打款）', data: { rule: risk.rule } });
+      if (risk) return res.json({ code: 423, msg: 'ERR_AML_RISK: ' + risk.reason + ' — requiere desbloqueo manual antes del pago', data: { rule: risk.rule } });
     }
     if (action === 'paid' && require('../services/payout').mode() === 'real') {
       const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(cashout_id);

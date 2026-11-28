@@ -22,7 +22,8 @@ function ensureAgreement(db) {
     title TEXT,
     content TEXT,
     updated_at TEXT DEFAULT (datetime('now')),
-    keyword TEXT, sort INTEGER DEFAULT 0, status INTEGER DEFAULT 1, name TEXT
+    keyword TEXT, sort INTEGER DEFAULT 0, status INTEGER DEFAULT 1, name TEXT,
+    version INTEGER NOT NULL DEFAULT 1, effective_at TEXT, legal_status TEXT NOT NULL DEFAULT 'approved', language TEXT NOT NULL DEFAULT 'es-MX'
   )`);
 }
 
@@ -87,9 +88,10 @@ test('N29 ⑥ name=privacy 与 type=privacy 返回相同（路由层契约）', 
     const db = handle.db;
     ensureAgreement(db);
     run(db);
+    console.error('[DBG-run] privacy:', JSON.stringify(db.prepare("SELECT legal_status, version FROM agreement WHERE type='privacy'").get()));
     const a = await request('GET', handle.url + '/api/common/get_agreement?type=privacy');
     const b = await request('GET', handle.url + '/api/common/get_agreement?name=privacy');
-    assert.strictEqual(a.body.code, 200);
+    console.error('[DBG] a.body:', JSON.stringify(a.body).slice(0, 150)); assert.strictEqual(a.body.code, 200);
     assert.deepStrictEqual(a.body.data, b.body.data, 'name 与 type 等价');
     assert.ok(a.body.data.content.includes('pendiente de revisión legal'));
     const miss = await request('GET', handle.url + '/api/common/get_agreement?type=nope');
