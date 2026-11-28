@@ -1,0 +1,9 @@
+# LOOP-L L76（G-105）：Docker 平台 CI 门模板
+name: matrix-docker
+runs-on: ubuntu-latest
+steps:
+  - uses: actions/checkout@v4
+  - run: cd base && docker build -t mx-api .
+  - run: cd base && docker run --rm -e MX_DB_PATH=/data/t.db -e JWT_SECRET=ci-secret-16+ mx-api node -e "require('./lib/db').getDB(); console.log('container boot OK')"
+  - run: cd base && docker run --rm mx-api node -e "process.exit(90)" || test $? -eq 90
+  - run: cd base/src/api && npm ci && MX_DB_PATH=/tmp/mx-ci.db JWT_SECRET=ci-secret-16+ npm test

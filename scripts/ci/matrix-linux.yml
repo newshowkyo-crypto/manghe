@@ -1,0 +1,13 @@
+# LOOP-L L76（G-105）：Linux 平台 CI 门模板——真实容器跑在 CI（本机 Windows 不跑，external gate 形态）
+name: matrix-linux
+runs-on: ubuntu-latest
+steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-node@v4
+    with: { node-version: 24 }
+  - run: cd base/src/api && npm ci
+  - run: cd base/src/api && MX_DB_PATH=/tmp/mx-ci.db JWT_SECRET=ci-secret-16+ npm test
+  - run: cd base/src/api && MX_DB_PATH=/tmp/mx-ci.db node scripts/wiring-check.js
+  - run: cd base/src/h5 && npm ci && npm run build
+  - run: cd base/src/admin && npm ci && npm run build
+  - run: cd base && docker build -t mx-api .

@@ -1,0 +1,5 @@
+# LOOP-L L76（G-105）：跨平台差异吸收——仓库内文本统一 LF（CRLF 只在 Windows 专属脚本可接受）
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.db binary
