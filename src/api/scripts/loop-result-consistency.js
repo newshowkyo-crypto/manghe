@@ -15,11 +15,13 @@ const path = require('path');
  * @returns {{cards:number, zeroLeftoversClaimed:boolean, nonEmptyLeftovers:number, inconsistent:string[], externalGates:number}}
  */
 function verifyLoopResultConsistency({ dir, finalMd }) {
+  // M37（G-144）：卡名放宽 [LM]\d+——LOOP-M 逐卡（M##-result.json）复用同一验证器；
+  // LOOP-L 语义不变（L##）——不覆盖 LOOP-L 原始证据
   const files = fs.existsSync(dir)
-    ? fs.readdirSync(dir).filter((f) => /^L\d+-result\.json$/.test(f)).sort()
+    ? fs.readdirSync(dir).filter((f) => /^[LM]\d+-result\.json$/.test(f)).sort()
     : [];
   const finalText = fs.existsSync(finalMd) ? fs.readFileSync(finalMd, 'utf8') : '';
-  const zeroClaimed = /实现遗留为零|全部 80 张卡 `leftovers: \[\]`/.test(finalText);
+  const zeroClaimed = /实现遗留为零|全部 \d+ 张卡 `leftovers: \[\]`|leftovers: \[\]`（实现遗留为零）/.test(finalText);
   const inconsistent = [];
   let nonEmpty = 0;
   let gates = 0;
