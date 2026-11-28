@@ -23,9 +23,12 @@ process.env.MX_DB_PATH = process.env.MX_DB_PATH || path.join(os.tmpdir(), 'm21-d
 const goLive = fs.readFileSync(path.join(DOCS, 'GO-LIVE.md'), 'utf8');
 const dryRun = fs.readFileSync(path.join(API, 'scripts', 'go-live-dry-run.sh'), 'utf8');
 
-test('M21 (a) 第 15 步真正执行：dry-run 有 step 15 validate-go-live-inputs 且 GO-LIVE.md 命令与样例目录一致', () => {
-  assert.match(dryRun, /step 15/, 'dry-run 有 step 15');
-  assert.match(dryRun, /validate-go-live-inputs/, 'step 15 = 输入校验');
+test('M21 (a) 第 15 步真正执行：dry-run 有 step 15 validate-go-live-inputs 且 GO-LIVE.md 命令与样例目录一致（N07 起清单在共享模块）', () => {
+  const { STEPS } = require('../scripts/lib/go-live-steps');
+  const step15 = STEPS.find((s) => s.n === 15);
+  assert.ok(step15, '共享模块有 step 15');
+  assert.match(step15.target, /validate-go-live-inputs/, 'step 15 = 输入校验');
+  // sh 入口实现 node-inputs 语义（docs/templates/sample 或脚本在位即可）
   assert.match(dryRun, /docs\/templates\/sample/, '模板目录指向非秘密样例');
   assert.match(goLive, /validate-go-live-inputs\.js --dir docs\/templates\/sample/, 'GO-LIVE 第 15 步命令');
 });
@@ -40,7 +43,7 @@ test('M21 (b) 路径两层可解析：GO-LIVE 命令相对 base 可执行（无�
   }
 });
 
-test('M21 (c) 7/8 数字统一：GO-LIVE 文本、dry-run 声明、external-gate-report 三方一致（8 gates）', () => {
+test('M21 (c) 7/8 数字统一：GO-LIVE 文本、共享模块 gate 声明、external-gate-report 三方一致（9 gates）', () => {
   // external-gate-report 总表条目数（唯一事实源）
   const { buildGateTable } = require('../scripts/external-gate-report');
   const gates = buildGateTable ? buildGateTable() : null;
@@ -50,11 +53,11 @@ test('M21 (c) 7/8 数字统一：GO-LIVE 文本、dry-run 声明、external-gate
     const src = fs.readFileSync(path.join(API, 'scripts', 'external-gate-report.js'), 'utf8');
     reportCount = (src.match(/\{ id: 'G\d+'/g) || []).length;
   }
-  // dry-run gate 声明数（gate  G\d 调用）
-  const dryGates = (dryRun.match(/gate\s+G\d/g) || []).length;
-  assert.strictEqual(dryGates, reportCount, `dry-run ${dryGates} gates = report ${reportCount} gates`);
-  // GO-LIVE 文本数字与 dry-run 输出形态一致
-  assert.match(goLive, new RegExp(`${dryGates} external gates`), `GO-LIVE 文本声明 ${dryGates} external gates`);
+  // N07：dry-run gate 声明在共享模块（sh/ps1 消费它）
+  const { GATES } = require('../scripts/lib/go-live-steps');
+  assert.strictEqual(GATES.length, reportCount, `dry-run 共享模块 ${GATES.length} gates = report ${reportCount} gates`);
+  // GO-LIVE 文本数字与共享模块一致
+  assert.match(goLive, new RegExp(`${GATES.length} external gates`), `GO-LIVE 文本声明 ${GATES.length} external gates`);
 });
 
 test('M21 (d) 系统级：dry-run 实跑 15 步全 OK（临时库形态；M36 后 9 gates）', () => {

@@ -44,10 +44,13 @@ test('L78 (c) 回滚剧本唯一性：restore.js 是唯一数据恢复路径（r
   assert.ok(rollbackCtx.every((l) => /不使用|不用|退役|只用 restore/.test(l)), 'rollback.sql 只出现在否定语境：' + rollbackCtx.join(' | ').slice(0, 120));
 });
 
-test('L78 (d) GO-LIVE 15 步与 dry-run 脚本步骤一致（go-live-dry-run.sh 15 步）', () => {
+test('L78 (d) GO-LIVE 15 步与 dry-run 脚本步骤一致（N07 起清单在共享模块 lib/go-live-steps.js）', () => {
+  // N07 重构：sh/ps1 消费共享模块（单一事实源）——断言模块本身（步骤数），sh/ps1 只实现执行
+  const { STEPS } = require('../scripts/lib/go-live-steps');
+  assert.strictEqual(STEPS.length, 15, '共享模块 15 步：' + STEPS.length);
+  // sh 入口仍引用共享模块（不内嵌第二份）
   const sh = fs.readFileSync(path.join(API, 'scripts', 'go-live-dry-run.sh'), 'utf8');
-  const steps = sh.match(/step \d+/g) || [];
-  assert.strictEqual(new Set(steps).size, 15, 'dry-run 15 步：' + new Set(steps).size);
+  assert.ok(sh.includes('go-live-steps.js'), 'sh 消费共享模块');
   const gl = fs.readFileSync(path.join(docsDir, 'GO-LIVE.md'), 'utf8');
   assert.ok(/\| 1 \|/.test(gl) && /\| 15 \|/.test(gl), 'GO-LIVE.md 15 步表');
 });
