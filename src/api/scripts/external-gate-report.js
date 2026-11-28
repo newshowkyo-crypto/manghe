@@ -30,6 +30,34 @@ function readAuthorizations(p) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return {}; }
 }
 
+// ── LOOP-N N36：授权文件 schema 校验（G-142 配套——手签文件本身也要结构合法）──
+// 形态：{ generatedAt, operator, contact, gates: { G#: { approved, at, amount_limit_mxn, valid_until } } }
+// 纪律：G8/G9 金额上限 ≤200 MXN；gate 白名单 G1-G9；gate 条目必须结构化对象（手写 true 不收）。
+function validateAuthorizations(auth) {
+  const issues = [];
+  if (!auth || typeof auth !== 'object') return ['授权文件不是对象'];
+  for (const k of ['generatedAt', 'operator', 'contact']) {
+    if (!auth[k] || String(auth[k]).trim().length < 2) issues.push(`${k} 缺失或过短（操作者可追溯性）`);
+    else if (k === 'generatedAt' && isNaN(Date.parse(auth[k]))) issues.push('generatedAt 非 ISO 时间');
+  }
+  const gates = auth.gates || {};
+  const GATE_IDS = new Set(['G1','G2','G3','G4','G5','G6','G7','G8','G9']);
+  for (const [gid, g] of Object.entries(gates)) {
+    if (!GATE_IDS.has(gid)) { issues.push(`gate 白名单外: ${gid}（G1-G9）`); continue; }
+    if (!g || typeof g !== 'object' || Array.isArray(g)) { issues.push(`${gid} 授权条目必须是结构化对象（手写 true 不是授权）`); continue; }
+    if (g.approved !== true) issues.push(`${gid} approved 必须显式 true`);
+    if (!g.at || isNaN(Date.parse(g.at))) issues.push(`${gid} 缺 at（授权时间）`);
+    if (!g.valid_until || isNaN(Date.parse(g.valid_until))) issues.push(`${gid} 缺 valid_until（时间窗）`);
+    else if (Date.parse(g.valid_until) < Date.now()) issues.push(`${gid} valid_until 已过期（时间窗外授权无效）`);
+    if (gid === 'G8' || gid === 'G9') {
+      const lim = g.amount_limit_mxn;
+      if (typeof lim !== 'number' || !Number.isFinite(lim)) issues.push(`${gid} amount_limit_mxn 必须是数字（真实小额联调上限）`);
+      else if (lim > 200) issues.push(`${gid} amount_limit_mxn=${lim} 超过 200 MXN 上限`);
+    }
+  }
+  return issues;
+}
+
 function report(authFile, opts = {}) {
   const auth = readAuthorizations(authFile);
   // M35：report 集成三态（默认 env=process.env、无外部证据——CLI 场景授权文件不能绕过缺前置）
@@ -170,4 +198,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { GATES, report, checkPrerequisites, evalRequires, shapeOk };
+module.exports = { GATES, report, checkPrerequisites, evalRequires, shapeOk, validateAuthorizations };
