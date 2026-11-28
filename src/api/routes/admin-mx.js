@@ -1016,6 +1016,12 @@ router.get('/shipping/detail', adminAuth, shippingRoutePermission('detail'), (re
     FROM mx_shipping s LEFT JOIN prize_record p ON p.id = s.prize_record_id
     WHERE s.shipping_id = ?`).get(String(req.query.shipping_id || ''));
   if (!row) return res.json({ code: 404, msg: 'ERR_NOT_FOUND: Envío no encontrado', data: null });
+  // M28：地址电话脱敏——后台运营需要识别单据但不需要完整联系方式（真实地址不进报告/日志）
+  const maskPhone = (p) => { const s = String(p || ''); return s.length >= 8 ? s.slice(0, 3) + '****' + s.slice(-2) : '****'; };
+  const maskStreet = (s) => { const t = String(s || ''); return t.length > 8 ? t.slice(0, 8) + '…' : t; };
+  row.recipient_phone = maskPhone(row.recipient_phone);
+  row.recipient_street = maskStreet(row.recipient_street);
+  row.recipient_district = maskStreet(row.recipient_district);
   return res.json({ code: 200, msg: 'success', data: row });
 });
 
