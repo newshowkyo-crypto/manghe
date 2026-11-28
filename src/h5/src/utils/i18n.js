@@ -68,6 +68,9 @@ export const i18n = createI18n({
 
 export function setLocale(locale) {
   i18n.global.locale.value = locale
+  // M31：Vant 组件库按钮文案随语言同步（避免切换语言后 vant 仍是旧 locale）
+  // 动态 import（ESM）：切换是用户手势低频操作，异步同步可接受
+  import('./vant-locale').then((m) => m.initVantLocale(locale)).catch(() => {})
   try { localStorage.setItem(STORAGE_KEY, locale) } catch (e) { /* ignore */ }
   document.documentElement.setAttribute('lang', locale)
   // RTL支持

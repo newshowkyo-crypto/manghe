@@ -35,6 +35,9 @@ const currentRegion = initRegionAdapter()
 
 // 首屏同步一次文档语言标记
 setLocale(i18n.global.locale.value)
+// M31：Vant 组件库 locale 与 i18n 同步（picker/dialog/calendar/uploader 不露中文默认按钮）
+import { initVantLocale } from './utils/vant-locale'
+initVantLocale(i18n.global.locale.value)
 
 // 初始化主题（暗色模式支持）
 initTheme()
