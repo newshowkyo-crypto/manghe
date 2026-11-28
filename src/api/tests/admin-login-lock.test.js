@@ -78,9 +78,9 @@ const bcrypt = require(${JSON.stringify(require.resolve('bcryptjs'))});
     const l2 = await request('POST', base+'/admin/login', {body:{username:'root',password:'new-pass-123456'}});
     console.log('NEW_LOGIN=' + (l2.body.code===200));
     const bu = await request('POST', base+'/admin/admin/batchUpdate', {token:newTok, body:{ids:[1], data:{password:'x2'}}});
-    console.log('BU_REJ=' + (bu.body && bu.body.code===400));
+    console.log('BU_REJ=' + (bu.body && bu.body.code!==200)); // L48：admin 批量整体封禁 403 ERR_ADMIN_BULK_FORBIDDEN（此前 N49 列级 400）
     const im = await request('POST', base+'/admin/admin/import', {token:newTok, body:{rows:[{username:'n1', password:'x3'}]}});
-    console.log('IM_REJ=' + (im.body && im.body.code===400));
+    console.log('IM_REJ=' + (im.body && im.body.code!==200)); // L48：admin 导入封禁 403（同上）
     const dec = require(require.resolve('jsonwebtoken', { paths: [${JSON.stringify(API_DIR)}]})).decode(newTok);
     console.log('JWT12H=' + (dec.exp - dec.iat <= 43200));
     await stopApp(h);

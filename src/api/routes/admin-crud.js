@@ -13,7 +13,7 @@
  */
 const express = require('express');
 const { getDB } = require('../lib/db');
-const { adminAuth, requirePermission, filterSensitiveFields, audit, PROTECTED_TABLES, NEVER_WRITABLE_COLUMNS } = require('../middleware/admin-auth');
+const { adminAuth, requirePermission, filterSensitiveFields, audit, PROTECTED_TABLES, NEVER_WRITABLE_COLUMNS, escalationGuard } = require('../middleware/admin-auth');
 
 const router = express.Router();
 
@@ -264,6 +264,11 @@ router.post('/:table/create', adminAuth, requirePermission('create'), audit('cre
   if (table === 'admin' && body.password && !/^\$2[aby]\$\d{2}\$/.test(body.password)) body.password = require('bcryptjs').hashSync(body.password, 10);
   const keys = Object.keys(body).filter(k => k !== 'id');
   if (!keys.length) return res.json({ code: 400, msg: 'Datos vacíos o campo no permitido.' });
+  // L48（G-83）：自我扩权封堵——create 裁决（非超管建超管等）
+  if (table === 'admin' || table === 'auth_group') {
+    const esc = escalationGuard(db, req, { table, ids: [], changes: keys, op: 'create' });
+    if (esc) return res.json({ code: esc.code, msg: esc.msg, data: null });
+  }
   const cols = keys.join(', ');
   const vals = keys.map(() => '?').join(', ');
   const params = keys.map(k => body[k]);
@@ -294,6 +299,11 @@ router.post('/:table/update', adminAuth, requirePermission('update'), audit('upd
   const body = filterFields(rawBody, allowed);
   const keys = Object.keys(body).filter(k => k !== 'id');
   if (!keys.length) return res.json({ code: 400, msg: 'Datos vacíos o campo no permitido.' });
+  // L48（G-83）：自我扩权封堵——update 裁决（改动列作为 changes）
+  if (table === 'admin' || table === 'auth_group') {
+    const esc = escalationGuard(db, req, { table, ids: [id], changes: keys, op: 'update' });
+    if (esc) return res.json({ code: esc.code, msg: esc.msg, data: null });
+  }
   let set = keys.map(k => `${k} = ?`).join(', ');
   if(table==='admin' && keys.some(k=>['group_id','status'].includes(k)))set+=', session_version = session_version + 1'; // N49：password 已出白名单（改密走专用接口）
   const params = keys.map(k => body[k]);
@@ -335,6 +345,11 @@ router.post('/:table/delete', adminAuth, requirePermission('delete'), audit('del
   if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
   const { id } = req.body;
   if (!id) return res.json({ code: 400, msg: 'Falta el ID.' });
+  // L48（G-83）：自我扩权封堵——delete 裁决（最后管理员）
+  if (table === 'admin' || table === 'auth_group') {
+    const esc = escalationGuard(db, req, { table, ids: [id], changes: [], op: 'delete' });
+    if (esc) return res.json({ code: esc.code, msg: esc.msg, data: null });
+  }
   const result = db.prepare(`DELETE FROM ${table} WHERE id = ?`).run(id);
   if (result.changes === 0) return res.json({ code: 404, msg: 'El registro no existe.' });
   res.json({ code: 200, msg: 'Eliminado correctamente.' });
@@ -349,6 +364,11 @@ router.post('/:table/batchDelete', adminAuth, requirePermission('batchDelete'), 
   }
   // LOOP-K N03（G-26）：盒表只能经专用接口改动
   if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
+  // L48（G-83）：admin/auth_group 批量删除封死
+  if (table === 'admin' || table === 'auth_group') {
+    const esc = escalationGuard(db, req, { table, ids: req.body.ids || [], changes: [], op: 'bulk' });
+    if (esc) return res.json({ code: esc.code, msg: esc.msg, data: null });
+  }
   const { ids } = req.body;
   if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: 'Falta la lista de IDs.' });
   const placeholders = ids.map(() => '?').join(', ');
@@ -361,6 +381,11 @@ router.post('/:table/batchUpdate', adminAuth, requirePermission('update'), audit
   const { table } = req.params;
   const db = getDB();
   if (!isValidTable(table)) return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
+  // L48（G-83）：admin/auth_group 批量更新封死（绕过单行守卫的通路）
+  if (table === 'admin' || table === 'auth_group') {
+    const esc = escalationGuard(db, req, { table, ids: req.body.ids || [], changes: [], op: 'bulk' });
+    if (esc) return res.json({ code: esc.code, msg: esc.msg, data: null });
+  }
   const { ids, data } = req.body;
   if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: 'Falta la lista de IDs.' });
   if (!data || typeof data !== 'object') return res.json({ code: 400, msg: 'Faltan los datos a actualizar.' });
@@ -385,6 +410,11 @@ router.post('/:table/batchStatus', adminAuth, requirePermission('update'), audit
   const { table } = req.params;
   const db = getDB();
   if (!isValidTable(table)) return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
+  // L48（G-83）：admin/auth_group 批量启停封死（最后管理员不可被批量停用绕过）
+  if (table === 'admin' || table === 'auth_group') {
+    const esc = escalationGuard(db, req, { table, ids: req.body.ids || [], changes: ['status'], op: 'bulk' });
+    if (esc) return res.json({ code: esc.code, msg: esc.msg, data: null });
+  }
   const { ids, status } = req.body;
   if (!Array.isArray(ids) || !ids.length) return res.json({ code: 400, msg: 'Falta la lista de IDs.' });
   if (status !== 0 && status !== 1) return res.json({ code: 400, msg: 'Valor de estado no válido.' });
@@ -402,6 +432,11 @@ router.post('/:table/import', adminAuth, requirePermission('create'), audit('imp
   if (!isValidTable(table)) return res.json({ code: 400, msg: 'Nombre de tabla no válido.' });
   // LOOP-K N03（G-26）：盒表只能经专用接口改动
   if (PROTECTED_TABLES.includes(table)) return res.json({ code: 403, msg: 'ERR_PROTECTED_TABLE', data: null });
+  // L48（G-83）：admin/auth_group 批量导入封死（卡面：批量导入均拒绝）
+  if (table === 'admin' || table === 'auth_group') {
+    const esc = escalationGuard(db, req, { table, ids: [], changes: [], op: 'import' });
+    if (esc) return res.json({ code: esc.code, msg: esc.msg, data: null });
+  }
   const { rows } = req.body;
   if (!Array.isArray(rows) || !rows.length) return res.json({ code: 400, msg: 'Faltan los datos de importación.' });
   // LOOP-K N03（G-26）：永不可写列整单拒绝 + 走字段白名单（此前按表真实列放行）

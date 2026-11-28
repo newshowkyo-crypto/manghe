@@ -69,6 +69,102 @@ const NEVER_WRITABLE_COLUMNS = {
   admin: ['password'],
 };
 
+// L48（G-83）：角色层级——rank 从 auth_group.rules 实时推导（与登录角色判定同形状；不信任 JWT role——令牌可陈旧）
+function groupRank(rulesJson) {
+  let rules = [];
+  try { rules = JSON.parse(rulesJson || '[]'); } catch { return 0; }
+  if (!Array.isArray(rules)) return 0;
+  if (rules.includes('*')) return 3; // superadmin
+  if (rules.some((r) => typeof r === 'string' && (r.endsWith('.*') || r.includes('.delete') || r.includes('.batchDelete')))) return 2; // admin
+  if (rules.some((r) => typeof r === 'string' && (r.includes('.list') || r.includes('.detail') || r.includes('.create') || r.includes('.update')))) return 1; // editor
+  return 0;
+}
+
+// L48（G-83）：启用中的超管 id 列表（逐行解析 rules，不做 LIKE 匹配）
+function enabledSuperIds(db) {
+  return db.prepare('SELECT id, group_id FROM admin WHERE status = 1').all()
+    .filter((a) => {
+      const g = db.prepare('SELECT rules FROM auth_group WHERE id = ?').get(a.group_id);
+      return groupRank(g && g.rules) === 3;
+    })
+    .map((a) => a.id);
+}
+
+// L48（G-83）：拒绝写审计（action=escalation_blocked）——守卫拒绝均留痕
+function logEscalationBlock(db, req, reason, info) {
+  try {
+    ensureAuditTable(db);
+    writeAudit(db, req.admin, 'escalation_blocked', info.table, (info.ids || []).join(','), { reason, ...info }, req);
+  } catch (e) {
+    console.error('escalation audit failed:', e.message);
+  }
+}
+
+/**
+ * L48（G-83）：自我扩权封堵守卫。返回 null=放行；否则 { code, msg }（业务码随 res.json 下发）。
+ *   语义：①admin/auth_group 批量与导入一律拒绝；②非超管不得做角色指派（group_id）/角色规则（auth_group 写）；
+ *        ③任何角色（含超管）不得经通用写入口改自己的 group_id；④目标 rank 高于自身 → 拒；
+ *        ⑤操作后不得留下零启用超管（delete/停用）→ 409。
+ * rank 全部按库实况（auth_group.rules）推导，逐请求裁决——并发下无 TOCTOU 宽窗（better-sqlite3 同步执行）。
+ */
+function escalationGuard(db, req, { table, ids, changes, op }) {
+  const actor = req.admin || {};
+  const actorGroup = db.prepare('SELECT rules FROM auth_group WHERE id = ?').get(actor.group_id);
+  const actorRank = groupRank(actorGroup && actorGroup.rules);
+  const actorIsSuper = actorRank === 3;
+  const targetIds = (ids || []).map(Number).filter((n) => !Number.isNaN(n));
+  const deny = (code, msg) => {
+    logEscalationBlock(db, req, msg, { table, op, ids: targetIds, changes: changes || [], self: targetIds.includes(Number(actor.id)) });
+    return { code, msg };
+  };
+  // ① 批量面封死（含批量导入）
+  if ((table === 'admin' || table === 'auth_group') && (op === 'bulk' || op === 'import')) {
+    return deny(403, 'ERR_ADMIN_BULK_FORBIDDEN: operacion masiva no permitida sobre ' + table);
+  }
+  // ② 角色规则改动仅超管
+  if (table === 'auth_group' && !actorIsSuper) {
+    return deny(403, 'ERR_ROLE_HIERARCHY: solo un superadministrador edita roles');
+  }
+  if (table === 'admin') {
+    // ② 角色指派仅超管（create 场景无目标行，单独裁决——非超管建任何带组账号即拒）
+    if (op === 'create' && (changes || []).includes('group_id') && !actorIsSuper) {
+      return deny(403, 'ERR_ROLE_HIERARCHY: solo un superadministrador asigna grupos');
+    }
+    for (const id of targetIds) {
+      // ③ 自改权限封堵（先于层级判定：改自己的组无论角色一律拒；口令已出白名单走专用接口）
+      if (id === Number(actor.id) && op !== 'delete' && (changes || []).includes('group_id')) {
+        return deny(403, 'ERR_ADMIN_SELF_LOCKED: no puedes modificar tu propio grupo');
+      }
+      // ② 角色指派仅超管（update 场景）
+      if ((changes || []).includes('group_id') && !actorIsSuper) {
+        return deny(403, 'ERR_ROLE_HIERARCHY: solo un superadministrador asigna grupos');
+      }
+      // ④ 越权目标：不得改动高于自身的管理员
+      const t = db.prepare('SELECT group_id, status FROM admin WHERE id = ?').get(id);
+      if (!t) continue;
+      const tg = db.prepare('SELECT rules FROM auth_group WHERE id = ?').get(t.group_id);
+      if (groupRank(tg && tg.rules) > actorRank) {
+        return deny(403, 'ERR_ADMIN_TARGET_TOO_HIGH: objetivo con rango superior');
+      }
+    }
+    // ⑤ 最后管理员：删除或停用后不得留下零启用超管
+    const disabling = op === 'delete' || ((changes || []).includes('status') && Number(req.body && req.body.status) !== 1);
+    if (disabling) {
+      const involvedSuper = targetIds.some((id) => {
+        const t = db.prepare('SELECT group_id, status FROM admin WHERE id = ?').get(id);
+        if (!t) return false;
+        const tg = db.prepare('SELECT rules FROM auth_group WHERE id = ?').get(t.group_id);
+        return groupRank(tg && tg.rules) === 3;
+      }) || (op === 'update' && targetIds.includes(Number(actor.id)) && groupRank(actorGroup && actorGroup.rules) === 3);
+      if (involvedSuper) {
+        const rest = enabledSuperIds(db).filter((id) => !targetIds.includes(id));
+        if (!rest.length) return deny(409, 'ERR_LAST_ADMIN: no puede quedar sin superadministradores activos');
+      }
+    }
+  }
+  return null;
+}
+
 // 审计日志表
 function ensureAuditTable(db) {
   db.exec(`
@@ -88,8 +184,7 @@ function ensureAuditTable(db) {
 }
 
 // 写审计日志
-function writeAudit(db, admin, action, resource, resourceId, details, req) {
-  try {
+function writeAudit(db, admin, action, resource, resourceId, details, req) {  try {
     db.prepare(`
       INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -456,6 +551,10 @@ module.exports = {
   READONLY_TABLES,
   PROTECTED_TABLES,
   NEVER_WRITABLE_COLUMNS,
+  // L48（G-83）：自我扩权封堵
+  groupRank,
+  enabledSuperIds,
+  escalationGuard,
   // N49：resourcePermission = resourceAs 的别名（admin.js 既有用法；路由文件统一从本文件取具名绑定器）
   resourcePermission: (resource, action) => (req, res, next) => {
     req.params.table = resource;

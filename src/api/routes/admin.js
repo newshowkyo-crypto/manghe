@@ -550,6 +550,11 @@ router.get('/auth/permissions/:id', adminAuth, resourcePermission('auth_group','
 router.post('/auth/permissions', adminAuth, resourcePermission('auth_group','update'), (req, res) => {
   const db = getDB();
   try {
+    // L48（G-83）：角色规则改动仅超管（按库实况推导 rank——不信任 JWT role）
+    const actorGroup = db.prepare('SELECT rules FROM auth_group WHERE id = ?').get(req.admin.group_id);
+    if (require('../middleware/admin-auth').groupRank(actorGroup && actorGroup.rules) !== 3) {
+      return res.json({ code: 403, msg: 'ERR_ROLE_HIERARCHY: solo un superadministrador edita roles.', data: null });
+    }
     const { role_id, permissions } = req.body;
     if (!role_id) return res.json({ code: 400, msg: 'Falta el ID del rol.' });
     if (!Array.isArray(permissions)) return res.json({ code: 400, msg: 'Formato de permisos no válido.' });
