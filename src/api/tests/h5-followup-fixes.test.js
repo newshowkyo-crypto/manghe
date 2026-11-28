@@ -675,7 +675,7 @@ test('追加修复 5a｜非 401 错误：只弹 userFacingMsg 处理后的文案
   const toasts = [];
   const cn = await withRequest({ token: 'tok', status: 500, body: { code: 500, msg: '服务器内部错误' }, toasts });
   assert.ok(cn.error, 'HTTP 500 应 reject');
-  assert.deepStrictEqual(toasts, [NETWORK_ERROR], '中文技术文案应换成界面语言的通用提示');
+  assert.deepStrictEqual(toasts, ['Error del servidor. Intenta de nuevo en unos momentos'], 'L65 分档：HTTP 500 → error_500 专属西语话术（原 network_error 兜底升级）');
   assert.strictEqual(cn.hash, '#/');
   assert.strictEqual(cn.b.storage.getItem('token'), 'tok', '非 401 不清 token');
   const es = await withRequest({ token: 'tok', status: 500, body: { code: 500, msg: 'Saldo insuficiente' }, toasts: [] });
@@ -916,7 +916,7 @@ test('追加修复 7｜密码登录：HTTP 层错误只由拦截器提示一次�
   const fail = loadLogin({ responses: () => new HttpError(500, { code: 500, msg: '服务器内部错误' }) });
   fail.mobile.value = '18800009999'; fail.password.value = 'pw';
   await fail.handleLogin();
-  assert.deepStrictEqual(fail.toasts, [NETWORK_ERROR], 'HTTP 500：只有拦截器的那一次提示');
+  assert.deepStrictEqual(fail.toasts, ['Error del servidor. Intenta de nuevo en unos momentos'], 'HTTP 500：只有拦截器的那一次提示（L65 分档 error_500 话术）');
   assert.strictEqual(b.storage.getItem('token'), null);
   const ok = loadLogin({ responses: () => ({ code: 200, msg: '登录成功', data: { token: 'pw-tok', user: { id: 9, mobile: '18800009999' } } }) });
   ok.mobile.value = '18800009999'; ok.password.value = 'correct-pw';
