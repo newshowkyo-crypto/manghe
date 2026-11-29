@@ -69,7 +69,7 @@ const IN_USE = [
   'views/mx/BannerConfig.vue', 'views/mx/CreativeStudio.vue', 'views/mx/MxAgencyAdmin.vue', 'views/mx/MxBoxMeta.vue',
   'views/mx/MxCampaignAdmin.vue', 'views/mx/MxCashoutReview.vue', 'views/mx/MxDigitalCodes.vue', 'views/mx/MxEvAudit.vue',
   'views/mx/MxKycReview.vue', 'views/mx/MxOpens.vue', 'views/mx/MxPayments.vue', 'views/mx/MxRecycleRates.vue',
-  'views/mx/MxRecycles.vue', 'views/mx/MxSelfExclusion.vue', 'views/mx/MxShippingDesk.vue', 'views/mx/MxSystemSettings.vue', 'views/mx/MxConfigCenter.vue',
+  'views/mx/MxRecycles.vue', 'views/mx/MxSelfExclusion.vue', 'views/mx/MxShippingDesk.vue', 'views/mx/MxSystemSettings.vue', 'views/mx/MxConfigCenter.vue', 'views/mx/MxOpsCenter.vue',
   'views/mx/MxUifReports.vue', 'views/mx/MxWalletGrant.vue', 'views/mx/MxWalletLedger.vue', 'views/mx/RegionOverview.vue',
   'views/mx/RiskRules.vue', 'views/mx/TrackLinks.vue', 'views/mx/TrackReports.vue', 'views/mx/TrackSettings.vue',
   // box / config / member / order / risk / statistics / system

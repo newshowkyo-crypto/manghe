@@ -1,8 +1,8 @@
 /**
- * LOOP-Q Q17：备份恢复控制台——配置面（目录/间隔/保留期，protected 路径拒绝）、
- * backupNow（在线库安全快照 via sqlite backup API）、verifyBackup（sha256 checksum）、
- * restoreBackup（目标库显式 + 审批人 + 回滚点）。protected DB（database/blindbox-mx.db）
- * 恒拒绝——控制台操作只允许显式指定目标库（G-90 + LOOP-O drill 语义）。
+ * LOOP-Q Q17：mensaje——mensaje（mensaje/mensaje/mensaje，protected mensaje）、
+ * backupNow（mensaje via sqlite backup API）、verifyBackup（sha256 checksum）、
+ * restoreBackup（mensaje + mensaje + mensaje）。protected DB（database/blindbox-mx.db）
+ * mensaje——mensaje（G-90 + LOOP-O drill mensaje）。
  */
 'use strict';
 const fs = require('fs');
@@ -52,16 +52,16 @@ function readBackupConfig(db) {
   try {
     const row = db.prepare("SELECT value FROM track_settings WHERE key = 'q_backup_config'").get();
     if (row) return { ...DEFAULT_CFG, ...JSON.parse(row.value) };
-  } catch { /* 缺表/坏值回落缺省 */ }
+  } catch { /* mensaje/mensaje */ }
   return { ...DEFAULT_CFG };
 }
 
-/** 在线备份：better-sqlite3 backup API（WAL 安全）；返回 { file, sha256, size, at } */
+/** mensaje：better-sqlite3 backup API（WAL mensaje）；mensaje { file, sha256, size, at } */
 function backupNow(db, { dir } = {}) {
   const cfg = readBackupConfig(db);
   const outDir = dir || cfg.backup_path;
-  if (!outDir) throw configErr('backup_path 未配置（或调用方显式指定 dir）');
-  if (isProtectedDbPath(outDir)) throw configErr('backup_dir 指向 protected 区');
+  if (!outDir) throw configErr('backup_path no configurado (o indique dir explícito)');
+  if (isProtectedDbPath(outDir)) throw configErr('backup_dir mensaje protected mensaje');
   fs.mkdirSync(outDir, { recursive: true });
   const file = path.join(outDir, 'backup-' + Date.now() + '.sqlite');
   return db.backup(file).then(() => {
@@ -70,7 +70,7 @@ function backupNow(db, { dir } = {}) {
   });
 }
 
-/** checksum 校验 */
+/** checksum mensaje */
 function verifyBackup(file, sha256) {
   try {
     const buf = fs.readFileSync(file);
@@ -78,7 +78,7 @@ function verifyBackup(file, sha256) {
   } catch { return false; }
 }
 
-/** 恢复：显式目标库 + 审批人 + 回滚点（备份 hash 前缀）。目标为 protected 路径时拒绝。 */
+/** mensaje：mensaje + mensaje + mensaje（mensaje hash mensaje）。mensaje protected mensaje。 */
 function restoreBackup(backupFile, targetPath, { approver } = {}) {
   if (isProtectedDbPath(targetPath)) {
     const e = new Error('ERR_RESTORE_PROTECTED: el destino del restore apunta al DB protegido');

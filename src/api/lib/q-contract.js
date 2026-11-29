@@ -28,7 +28,7 @@ const Q_CONFIG_CONTRACT = [
   ].map((key) => ({ key, storage: 'env', ui_visibility: 'editable' })),
   // server-only（永不经后台表单）
   ...['JWT_SECRET', 'CONFIG_ENCRYPTION_KEY', 'MX_DB_PATH', 'DB_PATH', 'NODE_ENV', 'PORT', 'HOST',
-    'TRUST_PROXY_HOPS', 'RATE_LIMIT_WINDOW_MS', 'RATE_LIMIT_MAX', 'UPLOAD_DIR', 'KYC_PRIVATE_DIR', 'DEPLOY_PRIVATE_DIR', 'MATERIAL_PRIVATE_DIR',
+    'TRUST_PROXY_HOPS', 'RATE_LIMIT_WINDOW_MS', 'RATE_LIMIT_MAX', 'UPLOAD_DIR', 'KYC_PRIVATE_DIR', 'DEPLOY_PRIVATE_DIR', 'MATERIAL_PRIVATE_DIR', 'EVIDENCE_DIR',
   ].map((key) => ({ key, storage: 'server-only', ui_visibility: 'hidden' })),
   // 部署代理面（agent 协议键——Q14）
   ...['DEPLOY_AGENT_URL', 'DEPLOY_AGENT_TOKEN'].map((key) => ({ key, storage: 'server-only', ui_visibility: 'hidden' })),

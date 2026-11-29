@@ -23,7 +23,7 @@ function main() {
     .map((r) => ({ id: r.id, mx: JSON.parse(r.mx_meta) }))
     .filter((r) => r.mx.fulfill_type === 'digital');
   console.log(`[seed-digital-codes] digital SKU: ${rows.length}`);
-  const ins = db.prepare("INSERT INTO digital_code (goods_id, vendor, code, status) VALUES (?, 'seed_pool', ?, 'available')");
+  const ins = db.prepare("INSERT OR IGNORE INTO digital_code (goods_id, vendor, code, status) VALUES (?, 'seed_pool', ?, 'available')");
   const cnt = db.prepare("SELECT count(*) c FROM digital_code WHERE goods_id = ? AND status = 'available'");
   let inserted = 0;
   const tx = db.transaction(() => {
