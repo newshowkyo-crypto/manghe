@@ -270,4 +270,71 @@ router.post('/config/center/value', adminAuth, (req, res, next) => {
   return res.json({ code: 200, msg: 'success', data: { key, state } });
 });
 
+// ───────────────────────── SMS / VAPID / FX 通道（P10：条件表单/dry-run/保存） ─────────────────────────
+
+// 通道状态总览（sms/push/fx 三通道；条件组字段视图）
+router.get('/config/center/channels', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const cg = require('../lib/channel-groups');
+  const db = getDB();
+  const channels = {};
+  for (const ch of ['sms', 'push', 'fx']) channels[ch] = cg.channelStatus(process.env, db, ch);
+  return res.json({ code: 200, msg: 'success', data: { channels } });
+});
+
+// 通道 dry-run（本地形状 + 生产 mock 闸；无真实外呼）
+router.post('/config/center/channels/dry-run', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const cg = require('../lib/channel-groups');
+  const db = getDB();
+  const channel = String((req.body || {}).channel || '');
+  if (!['sms', 'push', 'fx'].includes(channel)) return res.json({ code: 404, msg: 'ERR_CHANNEL_UNKNOWN: canal desconocido ' + channel, data: null });
+  return res.json({ code: 200, msg: 'success', data: cg.dryRunChannel(process.env, db, channel) });
+});
+
+// 通道凭证保存（复用 provider save 的闸门形状：格式校验→vault→审计；键白名单=通道组键）
+router.post('/config/center/channels/save', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, requireReauth, (req, res) => {
+  const cg = require('../lib/channel-groups');
+  const db = getDB();
+  const { channel, values } = req.body || {};
+  if (!['sms', 'push', 'fx'].includes(channel)) return res.json({ code: 404, msg: 'ERR_CHANNEL_UNKNOWN: canal desconocido ' + channel, data: null });
+  if (!values || typeof values !== 'object') return res.json({ code: 422, msg: 'ERR_BAD_VALUES: values debe ser un objeto', data: null });
+  // 键白名单：只有通道组的已注册键可写；SMS_PROVIDER（路由）拒改
+  const validKeys = new Set(Object.values(cg.CHANNEL_GROUPS).flatMap((g) => g.keys.map((k) => k.key)));
+  const badKeys = Object.keys(values).filter((k) => !validKeys.has(k));
+  if (badKeys.length) {
+    return res.json({ code: 422, msg: 'ERR_KEY_NOT_IN_CHANNEL: claves ajenas al canal → ' + badKeys.join(','), data: null });
+  }
+  // 逐键格式校验（通道组定义）
+  const fmtErrors = [];
+  for (const [k, v] of Object.entries(values)) {
+    const def = Object.values(cg.CHANNEL_GROUPS).flatMap((g) => g.keys).find((d) => d.key === k);
+    const err = cg.checkFormat(def.format, v);
+    if (err) fmtErrors.push({ key: k, code: err });
+  }
+  if (fmtErrors.length) {
+    return res.json({ code: 422, msg: 'ERR_FORMAT: valores con formato inválido → ' + fmtErrors.map((b) => b.key).join(','), data: { errors: fmtErrors } });
+  }
+  const vault = vaultHandle(db);
+  const saved = [];
+  for (const [k, v] of Object.entries(values)) {
+    const s = String(v === undefined || v === null ? '' : v);
+    if (!s.trim()) continue;
+    const out = vault.set(k, s, { updatedBy: req.admin.username });
+    saved.push({ key: k, version: out.version, masked: vault.status(db, k).masked });
+  }
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'channel_save', resource: 'config_center', resourceId: channel,
+    details: { channel, saved_keys: saved.map((s) => s.key), outcome: 'success' },
+  });
+  return res.json({ code: 200, msg: 'success', data: { channel, saved } });
+});
+
 module.exports = router;
