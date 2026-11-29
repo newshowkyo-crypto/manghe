@@ -160,6 +160,71 @@ router.post('/config/center/secret/rollback', adminAuth, (req, res, next) => {
   }
 });
 
+// ───────────────────────── provider 分组（P09：分组表单/dry-run/保存） ─────────────────────────
+
+// 分组状态总览（无明文——public 键显值、secret/internal 键掩码）
+router.get('/config/center/providers', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const pg = require('../lib/provider-groups');
+  const db = getDB();
+  const groups = {};
+  for (const name of Object.keys(pg.PROVIDER_GROUPS)) {
+    groups[name] = pg.groupState(process.env, db, name);
+  }
+  return res.json({ code: 200, msg: 'success', data: { groups } });
+});
+
+// 分组 dry-run（本地形状检查；不发真实请求——真实联调属 G1–G9）
+router.post('/config/center/providers/dry-run', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const pg = require('../lib/provider-groups');
+  const db = getDB();
+  const group = String((req.body || {}).group || '');
+  if (!pg.PROVIDER_GROUPS[group]) return res.json({ code: 404, msg: 'ERR_GROUP_UNKNOWN: grupo desconocido ' + group, data: null });
+  return res.json({ code: 200, msg: 'success', data: pg.dryRunGroup(process.env, db, group) });
+});
+
+// 分组凭证保存：逐键格式校验（ERR_FORMAT 拒整单）→ vault.set（每键版本+1）→ 审计
+router.post('/config/center/providers/save', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, requireReauth, (req, res) => {
+  const pg = require('../lib/provider-groups');
+  const db = getDB();
+  const { group, values } = req.body || {};
+  if (!pg.PROVIDER_GROUPS[group]) return res.json({ code: 404, msg: 'ERR_GROUP_UNKNOWN: grupo desconocido ' + group, data: null });
+  if (!values || typeof values !== 'object') return res.json({ code: 422, msg: 'ERR_BAD_VALUES: values debe ser un objeto', data: null });
+  // 服务器边界键绝不经表单
+  const serverOnly = require('../lib/config-inventory').CONFIG_INVENTORY.filter((i) => Object.keys(values).includes(i.key)).filter((i) => ['JWT_SECRET', 'CONFIG_ENCRYPTION_KEY', 'MX_DB_PATH', 'NODE_ENV'].includes(i.key));
+  if (serverOnly.length) return res.json({ code: 422, msg: 'ERR_CONFIG_KEY_SERVER_ONLY: ' + serverOnly.map((s) => s.key).join(','), data: null });
+  // 格式校验（只校验提交的键）
+  const bad = pg.validateGroupValues(values, group);
+  if (bad.length) {
+    return res.json({ code: 422, msg: 'ERR_FORMAT: valores con formato inválido → ' + bad.map((b) => b.key).join(','), data: { errors: bad } });
+  }
+  const vault = vaultHandle(db);
+  const saved = [];
+  const rejected = [];
+  for (const [k, v] of Object.entries(values)) {
+    const def = pg.PROVIDER_GROUPS[group].keys.find((d) => d.key === k);
+    if (!def) { rejected.push(k); continue; }
+    if (def.routing) { rejected.push(k); continue; } // 路由开关（PSP_<CC>/PAYOUT_MODE/TPL_MODE）属 env 部署面，不经表单改
+    const s = String(v === undefined || v === null ? '' : v);
+    if (!s.trim()) { rejected.push(k); continue; }
+    const out = vault.set(k, s, { updatedBy: req.admin.username });
+    saved.push({ key: k, version: out.version, masked: vault.status(db, k).masked });
+  }
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'provider_save', resource: 'config_center', resourceId: group,
+    details: { group, saved_keys: saved.map((s) => s.key), rejected_keys: rejected, outcome: 'success' },
+  });
+  return res.json({ code: 200, msg: 'success', data: { group, saved, rejected } });
+});
+
 // ───────────────────────── 路由 ─────────────────────────
 
 // 总览：盘点 + 每键状态（只含状态布尔与掩码位，无值）
