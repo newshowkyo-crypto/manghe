@@ -956,4 +956,36 @@ router.get('/config/center/readiness', adminAuth, (req, res, next) => {
   return res.json({ code: 200, msg: 'success', data: dashboardSummary(getDB(), process.env) });
 });
 
+// ───────────────────────── 验证动作（P22：显式点击才执行的本地验证面） ─────────────────────────
+
+// POST verify：动作白名单（provider_health/channels_health/fx_check/cert_check/config_audit 本地 dry-run；
+// real_* 恒 blocked——显示金额/目标/回滚/授权状态但不执行）
+router.post('/config/center/verify', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const { runVerification } = require('../lib/verification-actions');
+  const { action } = req.body || {};
+  try {
+    const out = runVerification(process.env, getDB(), String(action || ''), { group: (req.body || {}).group, channel: (req.body || {}).channel, admin: req.admin });
+    return res.json({ code: 200, msg: 'success', data: out });
+  } catch (e) {
+    if (e.code === 'ERR_ACTION_UNKNOWN') return res.json({ code: 422, msg: e.message, data: null });
+    throw e;
+  }
+});
+
+// GET verify/evidence：验证证据（滚动 50 条，脱敏）
+router.get('/config/center/verify/evidence', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  let list = [];
+  try {
+    const row = getDB().prepare("SELECT value FROM track_settings WHERE key = 'verification_evidence'").get();
+    if (row) list = JSON.parse(row.value);
+  } catch { /* 缺省 */ }
+  return res.json({ code: 200, msg: 'success', data: { items: list } });
+});
+
 module.exports = router;
