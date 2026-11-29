@@ -25,6 +25,8 @@ const WORKFLOW_KINDS = new Set([
   'provider_onboarding', 'gate_authorization', 'sandbox_execution', 'dns_tls', 'kms_health',
   'backup_restore', 'deployment', 'legal_review', 'aml_finalization', 'evidence_record',
   'small_payment', 'small_payout', 'traffic_switch',
+  // Q5/Q7 operational workflow families
+  'valuation_import', 'digital_inventory', 'material_asset', 'fulfillment_queue', 'ops_config',
 ]);
 
 // 转移表：state → { action → next }；未列出 = 原态
@@ -34,6 +36,7 @@ const TRANSITIONS = {
   },
   configured: {
     request_verification: () => 'pending_verification',
+    block: () => 'blocked',
     restart_required: () => 'restart_required',
     configure: (c) => (c.formatOk === false ? 'invalid_format' : 'configured'),
     revoke: () => 'revoked',
@@ -49,6 +52,7 @@ const TRANSITIONS = {
   pending_verification: {
     verification_passed: () => 'verified',
     verification_failed: () => 'configured',
+    block: () => 'blocked',
     revoke: () => 'revoked',
   },
   verified: {
