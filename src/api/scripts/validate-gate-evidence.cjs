@@ -55,8 +55,15 @@ function validateEvidence(ev, { requireFilesExist = true } = {}) {
         const st = fs.statSync(f);
         if (st.size === 0) issues.push('证据文件为空: ' + f);
         else {
-          const h = crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+          const content = fs.readFileSync(f);
+          const h = crypto.createHash('sha256').update(content).digest('hex');
           if (ev.evidence_hash && h !== String(ev.evidence_hash).toLowerCase()) issues.push('evidence_hash 与文件内容不匹配: ' + f);
+          // O16：脱敏扫描扩到 files 内容——只扫对象自身文本会漏「secret 在证据文件里」的入库路径
+          // （hash 只保证内容没被换，不保证内容已脱敏——两件事分别断言）
+          const text = content.toString('utf8');
+          for (const { name, re } of SECRET_SHAPES) {
+            if (re.test(text)) issues.push(`证据文件疑似未脱敏 ${name}: ${path.basename(f)}——文件只收 provider id/单号/尾 4 形态`);
+          }
         }
       } catch { issues.push('证据文件不存在: ' + f); }
     }
