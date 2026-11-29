@@ -67,8 +67,22 @@ app.use((req, res, next) => {
 // 地址栏直达的短链、分享页与服务端回调也不带。旧实现按「无来源开关」拒掉这一切（生产取值下整页 500）——该开关已废止。
 // 带 Origin 的才做白名单：在名单内放行（允许凭证），不在名单内拒绝；通配 * 不与凭证同时生效。
 // 旧的「无来源开关」废止：代码不再读取它（RUNBOOK §1 与测试已同步）——检索本文件不得再出现该变量名。
-const defaultOrigins = [portGroup.h5, portGroup.admin, `http://127.0.0.1:${portGroup.api}`, `http://localhost:${portGroup.api}`].flatMap(port => [`http://localhost:${port}`, `http://127.0.0.1:${port}`]).join(',');
-const allowedOrigins = (process.env.CORS_ORIGIN || defaultOrigins).split(',').map(s => s.trim()).filter(Boolean);
+// O11 修复：defaultOrigins 必须包含「实际监听端口」的 localhost/127.0.0.1 形态——
+// 旧实现只算 portGroup.api（profile 静态端口 3000）：PORT 覆盖（audit/r6/r15 等 profile、
+// 动态端口 smoke、未来生产换端口）时同源 Origin 落在白名单外，被自家 CORS 拒成 500。
+const defaultOrigins = Array.from(new Set([
+  `http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`,
+  `http://localhost:${portGroup.api}`, `http://127.0.0.1:${portGroup.api}`,
+  `http://localhost:${portGroup.h5}`, `http://127.0.0.1:${portGroup.h5}`,
+  `http://localhost:${portGroup.admin}`, `http://127.0.0.1:${portGroup.admin}`,
+])).join(',');
+// O11 修复（续）：显式 CORS_ORIGIN 优先，但「实际监听端口的同源形态」永远并入——
+// 环境配置名单过时（.env 固定 3000/5173/5174，而 PORT 换了）不能把同源请求拒成 500；
+// 其余 Origin 的准入边界仍以显式名单为准（本 union 只加 PORT 自身的 localhost/127.0.0.1）。
+const allowedOrigins = Array.from(new Set([
+  ...(process.env.CORS_ORIGIN || defaultOrigins).split(',').map((s) => s.trim()).filter(Boolean),
+  `http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`,
+]));
 // 服务端到服务端端点（PSP 回调 / S2S postback）不受浏览器 CORS 约束：
 // 真实供应商回调不携带 Origin，凭 HMAC 验签保护（J14/J09）。
 const SERVER_TO_SERVER_PREFIXES = ['/api/callback/', '/s2s/', '/api/share/']; // N39：分享页给抓取工具（不带 Origin）读，同回调走豁免
