@@ -15,7 +15,10 @@ const credentials = require('./credential-resolver');
 
 // H3: 不再硬编码默认密钥。必须通过环境变量提供。
 // R22-P1-03: 加强校验——长度过短或模板占位符一律拒绝，避免部署时随手填弱值。
-const DEFAULT_CALLBACK_SECRET = process.env.CALLBACK_SECRET || null;
+// The secret is resolved lazily for each callback so vault rotation applies
+// without restarting the process. The exported legacy marker stays null and
+// never contains a secret value.
+const DEFAULT_CALLBACK_SECRET = null;
 function callbackSecret() { return credentials.readRuntime('CALLBACK_SECRET'); }
 const DEFAULT_FIXTURE_PORT = Number(process.env.FIXTURE_PORT || 3651);
 const DEFAULT_TIMEOUT_MS = Number(process.env.FIXTURE_TIMEOUT_MS || 5000);
