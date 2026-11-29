@@ -116,7 +116,7 @@ function validateMatrix(matrix, overrides = {}) {
   const wrong_gate = [];
   for (const r of matrix.rows) {
     if (!known.has(r.key)) orphans.push(r.key);
-    if (r.storage === 'vault' && !r.resolver_group && !MATRIX_PLANED_EXEMPT.has(r.key)) orphans.push(r.key + '(vault 无 resolver_group)');
+    if (r.storage === 'vault' && !r.resolver_group && !MATRIX_PLANED_EXEMPT.has(r.key)) orphans.push(r.key + '(vault resolver_group missing)');
     const declared = r.gates || [];
     for (const g of declared) {
       const inputs = gateInputs[g];
