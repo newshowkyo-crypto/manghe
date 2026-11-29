@@ -19,10 +19,17 @@ const { UPLOAD_CONFIG } = require('../routes/upload');
 let handle = null;
 let SUPER = null;
 
-// 真 PNG（sharp 生成）：上传管线会做 magic + 图片元数据双重复核，假头会被拒
-const PNG_BYTES = (() => {
-  try { return fs.readFileSync('C:/Users/Administrator/AppData/Local/Temp/n49-real-png.png'); } catch { return Buffer.from([0x89, 0x50, 0x4e, 0x47]); }
-})();
+// 真 PNG（sharp 生成）：上传管线会做 magic + 图片元数据双重复核，假头会被拒。
+// O01 收口：夹具自足——测试内用 sharp 现场生成，不再依赖手工放在 Temp 顶层的
+// n49-real-png.png（clean clone / Temp 清理后 readFileSync 必 fallback 成 4 字节假头，
+// magic 复核拒 → 「合法 PNG 应 200」假失败；LOOP-K 执行期曾在该机手工放置过此文件）。
+let PNG_BYTES = null;
+async function realPngBytes() {
+  if (PNG_BYTES) return PNG_BYTES;
+  const sharp = require('sharp');
+  PNG_BYTES = await sharp({ create: { width: 8, height: 8, channels: 3, background: { r: 255, g: 120, b: 0 } } }).png().toBuffer();
+  return PNG_BYTES;
+}
 
 function multipart(filename, bytes, boundary) {
   return Buffer.concat([
@@ -38,6 +45,7 @@ test('N49-up 常量导出：白名单五类型、5MB、无 svg', () => {
 });
 
 test('N49-up 四个入口：合法 PNG 200；svg/html/pdf/超限/伪装扩展名各 400 且不残留文件', async () => {
+  const PNG_BYTES = await realPngBytes();
   handle = await startApp({ dbPath: path.join(TMP, 'main.db') });
   const db = handle.db;
   SUPER = signAdmin(1, process.env.JWT_SECRET);
