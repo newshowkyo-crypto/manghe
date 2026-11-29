@@ -19,6 +19,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { getDB } = require('../lib/db');
 const { adminAuth, requirePermission, audit } = require('../middleware/admin-auth');
 const inventory = require('../lib/config-inventory');
@@ -753,5 +754,83 @@ function logOpsAudit(db, req, resourceId, extra) {
     details: { ...extra, outcome: 'success' },
   });
 }
+
+// ───────────────────────── 估值来源 CSV 向导（P17：预览/导入/错误行下载） ─────────────────────────
+
+// 预览会话（内存暂存，30 秒后由下次调用惰性清理；错误行下载用）
+const msrpPreviews = new Map(); // id → { rows: [{ raw, error?, matched? }], at: Date.now() }
+function pruneMsrpPreviews() {
+  const cutoff = Date.now() - 10 * 60 * 1000;
+  for (const [k, v] of msrpPreviews) if (v.at < cutoff) msrpPreviews.delete(k);
+}
+
+// POST msrp/preview：逐行匹配/校验（复用 import-msrp-sources 的解析器——单一事实源），零写入
+router.post('/config/center/msrp/preview', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const csv = String((req.body || {}).csv || '');
+  if (!csv.trim()) return res.json({ code: 422, msg: 'ERR_CSV_EMPTY: el contenido csv es obligatorio', data: null });
+  const msrp = require('../scripts/import-msrp-sources');
+  const rows = msrp.parseCsv(csv);
+  const details = [];
+  let matched = 0, unmatched = 0, invalid = 0;
+  for (const row of rows) {
+    if (row.error) { invalid++; details.push({ raw: row.raw, status: 'invalid', error: row.error }); continue; }
+    const cents = msrp.toCents(row.pesos);
+    const srcOk = msrp.isValidSource(String(row.source || ''));
+    if (!cents) { invalid++; details.push({ raw: row.raw, status: 'invalid', error: 'precio inválido' }); continue; }
+    if (!srcOk) { invalid++; details.push({ raw: row.raw, status: 'invalid', error: 'fuente inválida (http(s) o nominal)' }); continue; }
+    let hit = null;
+    if (row.id) hit = db.prepare('SELECT id, name FROM goods WHERE id = ?').get(row.id);
+    if (!hit && row.name) {
+      const hits = db.prepare('SELECT id, name FROM goods WHERE name = ?').all(row.name);
+      if (hits.length === 1) hit = hits[0];
+    }
+    if (!hit) { unmatched++; details.push({ raw: row.raw, status: 'unmatched', error: 'premio no encontrado' }); continue; }
+    matched++;
+    details.push({ raw: row.raw, status: 'matched', goods_id: hit.id, name: hit.name, msrp_cents: cents, source: String(row.source) });
+  }
+  pruneMsrpPreviews();
+  const previewId = crypto.randomBytes(8).toString('hex');
+  msrpPreviews.set(previewId, { at: Date.now(), details });
+  return res.json({ code: 200, msg: 'success', data: { preview_id: previewId, total: rows.length, matched, unmatched, invalid, details: details.slice(0, 50), imported: 0 } });
+});
+
+// GET msrp/preview/:id/errors.csv：错误行下载（原文 + 原因）
+router.get('/config/center/msrp/preview/:id/errors.csv', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const p = msrpPreviews.get(String(req.params.id));
+  if (!p) return res.json({ code: 404, msg: 'ERR_PREVIEW_NOT_FOUND: la vista previa expiró o no existe', data: null });
+  const bad = p.details.filter((d) => d.status !== 'matched');
+  const lines = ['raw_line,status,error'];
+  for (const d of bad) lines.push(`"${d.raw.replace(/"/g, '""')}",${d.status},"${d.error || ''}"`);
+  res.set('Content-Type', 'text/csv; charset=utf-8');
+  res.set('Content-Disposition', 'attachment; filename="msrp-errors.csv"');
+  return res.send(lines.join('\n'));
+});
+
+// POST msrp/import：confirm=true 正式事务导入；否则 dry-run（同一 importer 实现）
+router.post('/config/center/msrp/import', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const { csv, confirm } = req.body || {};
+  if (!csv || !String(csv).trim()) return res.json({ code: 422, msg: 'ERR_CSV_EMPTY: el contenido csv es obligatorio', data: null });
+  const msrp = require('../scripts/import-msrp-sources');
+  const dryRun = !confirm;
+  const stats = msrp.importSources(db, String(csv), { dryRun, operator: 'admin:' + req.admin.username });
+  if (!dryRun) {
+    require('../lib/audit').logEvent(db, {
+      req, admin: req.admin, action: 'msrp_import', resource: 'config_center', resourceId: 'msrp',
+      details: { total: stats.total, imported: stats.matched, unmatched: stats.unmatched, invalid: stats.invalid, slots_updated: stats.slots_updated, outcome: 'success' },
+    });
+  }
+  return res.json({ code: 200, msg: 'success', data: { ...stats, dry_run: dryRun } });
+});
 
 module.exports = router;
