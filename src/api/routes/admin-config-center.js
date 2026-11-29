@@ -26,12 +26,21 @@ const router = express.Router();
 
 // P01 盘点 → 后台索引（一次构建；secret/sensitive/internal 的可见性在 visibilityFor）
 function centerIndex(db) {
+  const vault = vaultHandle(db);
   const rows = [];
   for (const item of inventory.CONFIG_INVENTORY) {
     const visibility = inventory.visibilityFor(item);
-    const state = visibility === 'hidden'
-      ? 'unconfigured' // 服务器内部参数不进后台——恒不可见状态
-      : stateOf(db, { key: item.key, store: item.store, sensitivity: item.sensitivity, validate: undefined });
+    let state;
+    if (visibility === 'hidden') {
+      state = 'unconfigured'; // 服务器内部参数不进后台——恒不可见状态
+    } else if (item.store === 'vault' || item.sensitivity === 'secret' || item.sensitivity === 'sensitive') {
+      // secret/sensitive 面（vault 键或尚未迁移的 env secret）：以 vault 状态为准
+      const st = vault.status(db, item.key);
+      state = st.configured ? 'pending_verification' : (st.revoked ? 'revoked' : 'unconfigured');
+      if (st.revoked) state = 'revoked';
+    } else {
+      state = stateOf(db, { key: item.key, store: item.store, sensitivity: item.sensitivity, validate: undefined });
+    }
     rows.push({
       key: item.key,
       domain: item.domain,
@@ -66,6 +75,90 @@ function requireReauth(req, res, next) {
   delete req.body.confirm_password; // 口令不进后续管线/审计
   return next();
 }
+
+// ───────────────────────── vault（P05/P07：secret 写入/轮换/撤销） ─────────────────────────
+
+// 服务器边界键（P01 盘点 internal/JWT/master key 面）——永不经后台写（README 安全边界）
+const SERVER_ONLY_KEYS = new Set(['JWT_SECRET', 'CONFIG_ENCRYPTION_KEY', 'MX_DB_PATH', 'DB_PATH', 'NODE_ENV', 'PORT', 'HOST']);
+
+function vaultHandle(db) {
+  return require('../lib/config-vault').withDb({ getDB: () => db });
+}
+
+// secret 写入/轮换：config_center.update + 重新认证；值只进 vault（AES-256-GCM），响应只回 masked/version
+router.post('/config/center/secret', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, requireReauth, (req, res) => {
+  const db = getDB();
+  const { key, value } = req.body || {};
+  const item = inventory.CONFIG_INVENTORY.find((i) => i.key === key);
+  if (!item) return res.json({ code: 404, msg: 'ERR_CONFIG_KEY_UNKNOWN: la clave no existe en el inventario', data: null });
+  if (SERVER_ONLY_KEYS.has(key)) {
+    return res.json({ code: 422, msg: 'ERR_CONFIG_KEY_SERVER_ONLY: ' + key + ' solo se gestiona en el entorno/KMS del servidor (nunca por el panel)', data: null });
+  }
+  const v = String(value === undefined || value === null ? '' : value);
+  if (!v.trim()) return res.json({ code: 422, msg: 'ERR_CONFIG_VALUE_EMPTY: el valor del secreto no puede estar vacío', data: null });
+  try {
+    const vault = vaultHandle(db);
+    const out = vault.set(key, v, { updatedBy: req.admin.username });
+    const st = vault.status(db, key);
+    require('../lib/audit').logEvent(db, {
+      req, admin: req.admin, action: 'secret_set', resource: 'config_center', resourceId: key,
+      details: { version: out.version, masked: st.masked, outcome: 'success' },
+    });
+    return res.json({ code: 200, msg: 'success', data: { key, version: out.version, masked: st.masked, updated_at: st.updated_at } });
+  } catch (e) {
+    return res.json({ code: 500, msg: 'ERR_VAULT_WRITE: ' + e.message, data: null });
+  }
+});
+
+// secret 撤销：config_center.update + 重新认证；撤销后读取拒绝（ERR_VAULT_REVOKED）
+router.post('/config/center/secret/revoke', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, requireReauth, (req, res) => {
+  const db = getDB();
+  const key = String((req.body || {}).key || '');
+  const item = inventory.CONFIG_INVENTORY.find((i) => i.key === key);
+  if (!item) return res.json({ code: 404, msg: 'ERR_CONFIG_KEY_UNKNOWN: la clave no existe en el inventario', data: null });
+  try {
+    vaultHandle(db).revoke(key, { updatedBy: req.admin.username });
+    require('../lib/audit').logEvent(db, {
+      req, admin: req.admin, action: 'secret_revoke', resource: 'config_center', resourceId: key,
+      details: { outcome: 'success' },
+    });
+    return res.json({ code: 200, msg: 'success', data: { key, revoked: true } });
+  } catch (e) {
+    const code = e.code === 'ERR_VAULT_MISSING' ? 404 : 500;
+    return res.json({ code, msg: e.message, data: null });
+  }
+});
+
+// secret 版本回滚：config_center.update + 重新认证；回滚产生新版本（历史不可覆盖）
+router.post('/config/center/secret/rollback', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, requireReauth, (req, res) => {
+  const db = getDB();
+  const { key, version } = req.body || {};
+  const item = inventory.CONFIG_INVENTORY.find((i) => i.key === key);
+  if (!item) return res.json({ code: 404, msg: 'ERR_CONFIG_KEY_UNKNOWN: la clave no existe en el inventario', data: null });
+  const ver = Number(version);
+  if (!Number.isInteger(ver) || ver < 1) return res.json({ code: 422, msg: 'ERR_BAD_VERSION: la versión debe ser un entero ≥ 1', data: null });
+  try {
+    const out = vaultHandle(db).rollback(key, ver, { updatedBy: req.admin.username });
+    const st = vaultHandle(db).status(db, key);
+    require('../lib/audit').logEvent(db, {
+      req, admin: req.admin, action: 'secret_rollback', resource: 'config_center', resourceId: key,
+      details: { from_version: ver, to_version: out.version, masked: st.masked, outcome: 'success' },
+    });
+    return res.json({ code: 200, msg: 'success', data: { key, version: out.version, masked: st.masked } });
+  } catch (e) {
+    const code = e.code === 'ERR_VAULT_VERSION_MISSING' ? 404 : 500;
+    return res.json({ code, msg: e.message, data: null });
+  }
+});
 
 // ───────────────────────── 路由 ─────────────────────────
 
