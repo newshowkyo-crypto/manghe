@@ -164,6 +164,8 @@ const CONFIG_INVENTORY = [
   { key: 'TRUST_PROXY_HOPS', domain: 'deployment', store: 'env', sensitivity: 'internal', consumers: ['index.js'], restart_required: true, notes: 'saltos de proxy inverso, leído al arrancar' },
   { key: 'UPLOAD_DIR', domain: 'deployment', store: 'env', sensitivity: 'internal', consumers: ['routes/upload.js'], restart_required: true, notes: 'directorio público de subidas' },
   { key: 'KYC_PRIVATE_DIR', domain: 'deployment', store: 'env', sensitivity: 'internal', consumers: ['routes/admin-mx.js:1100'], restart_required: false, notes: 'directorio privado de imágenes KYC (no público)' },
+  { key: 'DEPLOY_PRIVATE_DIR', domain: 'deployment', store: 'env', sensitivity: 'internal', consumers: ['routes/admin-config-center.js'], restart_required: false, notes: 'directorio privado de materiales TLS (no público)' },
+  { key: 'MATERIAL_PRIVATE_DIR', domain: 'deployment', store: 'env', sensitivity: 'internal', consumers: ['lib/material-upload.js'], restart_required: false, notes: 'directorio privado de materiales operativos (no público)' },
   { key: 'GEOIP_CIDR_FILE', domain: 'deployment', store: 'env', sensitivity: 'internal', consumers: ['services/fx-sync.js'], restart_required: false, notes: 'archivo CIDR de geolocalización' },
   { key: 'NODE_ENV', domain: 'deployment', store: 'env', sensitivity: 'internal', consumers: ['lib/env-schema.js', 'scripts/readiness-core.js', 'lib/prod-startup-check.js'], restart_required: true, notes: 'interruptor raíz de producción; requiere reinicio (G-93)' },
   { key: 'MX_KYC_THRESHOLD_MX', domain: 'compliance', store: 'env', sensitivity: 'public', consumers: ['routes/member-ext.js'], restart_required: false, notes: 'override de umbral KYC por entorno' },
