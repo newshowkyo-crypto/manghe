@@ -58,6 +58,7 @@ export const PAGES = [
   { path: '/mx/system_settings', name: 'Parámetros del sistema MX', module: 'MX Management', type: 'custom', component: 'mx/MxSystemSettings' },
   // LOOP-P 配置中心：readiness 总览 + 配置盘点 + provider 分组状态
   { path: '/mx/config_center', name: 'Centro de configuración', module: 'MX Management', type: 'custom', component: 'mx/MxConfigCenter' },
+  { path: '/mx/ops_center', name: 'Centro de infraestructura', module: 'MX Management', type: 'custom', component: 'mx/MxOpsCenter' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Inicio', module: 'Inicio', type: 'dashboard', component: 'Dashboard' },
 
