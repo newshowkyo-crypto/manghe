@@ -22,6 +22,11 @@ const ENV_ITEMS = [
   { key: 'DLOCAL_SECRET', shape: (v) => v.length >= 32, hint: 'dLocal Secret（X-Signature 签名密钥；运行时字段名，M01 统一）' },
   { key: 'SKYDROPX_CLIENT_ID', shape: (v) => v.length >= 8, hint: 'Skydropx client id' },
   { key: 'SKYDROPX_CLIENT_SECRET', shape: (v) => v.length >= 16, hint: 'Skydropx client secret' },
+  // O14 四方对账补：G2 或组的另一分支 SKYDROPX_API_KEY（skydropx.js ready() 判据——一个 key 发全承运商）
+  // 与 ESTAFETA_KEY（estafeta.js ready() 判据）此前无形状校验器，shapeOk 退回「非空非占位」兜底——弱校验
+  { key: 'SKYDROPX_API_KEY', shape: (v) => v.length >= 16, hint: 'Skydropx API key（OAuth 或 API Key 二选一，多承运商推荐）' },
+  { key: 'ESTAFETA_KEY', shape: (v) => v.length >= 16, hint: 'Estafeta API key（TPL_MODE=estafeta 分支）' },
+  { key: 'TPL_MODE', shape: (v) => ['mock', 'skydropx', 'estafeta'].includes(v), hint: 'mock|skydropx|estafeta（G-35；生产禁 mock）' },
   { key: 'VAPID_PUBLIC_KEY', shape: (v) => v.length >= 40, hint: 'VAPID 公钥' },
   // M02：真实出金（generic 插槽，payout/real.js 事实源）——PAYOUT_MODE=real 时要求
   { key: 'PAYOUT_MODE', shape: (v) => ['real', 'mock'].includes(v), hint: 'real|mock' },

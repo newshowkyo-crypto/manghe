@@ -90,12 +90,23 @@ function runChecks({ env, db }) {
 
   // 4. 3PL（按 TPL_MODE 取键；mock 不要求凭证）
   {
-    const tplMode = e.TPL_MODE === 'skydropx' ? 'skydropx' : (e.TPL_MODE === 'estafeta' ? 'estafeta' : 'mock');
-    const reasons = [];
-    if (tplMode === 'skydropx') { if (!has(e, 'SKYDROPX_CLIENT_ID') || !has(e, 'SKYDROPX_CLIENT_SECRET')) reasons.push('ERR_ENV_MISSING:SKYDROPX_CLIENT_*'); }
-    else if (tplMode === 'estafeta') { if (!has(e, 'ESTAFETA_KEY')) reasons.push('ERR_ENV_MISSING:ESTAFETA_KEY'); }
-    else if (isProd) reasons.push('ERR_MOCK_IN_PROD:TPL_MODE');
-    add('3pl', '物流 Provider 凭证（TPL_MODE=' + tplMode + '）', reasons.length ? 'fail' : 'ok', reasons);
+    const knownMode = e.TPL_MODE === 'skydropx' || e.TPL_MODE === 'estafeta' || e.TPL_MODE === 'mock';
+    if (e.TPL_MODE && !knownMode) {
+      // O14：未知模式不再静默当 mock——TPL_MODE 非法值显式报格式错（防错拼模式时凭证面全跳过的假 ok）
+      add('3pl', '物流 Provider 凭证（TPL_MODE=' + String(e.TPL_MODE) + '）', 'fail', ['ERR_ENV_FORMAT:TPL_MODE']);
+    } else {
+      const tplMode = e.TPL_MODE === 'skydropx' ? 'skydropx' : (e.TPL_MODE === 'estafeta' ? 'estafeta' : 'mock');
+      const reasons = [];
+      // O14：skydropx 分支对齐运行时 ready() 判据（services/3pl/skydropx.js——OAuth 二件或 API_KEY 任一）；
+      // 旧实现只查 OAuth 二件，只配 API_KEY 的部署被 readiness 假报缺凭证（运行时其实 ready）
+      if (tplMode === 'skydropx') {
+        const oauthOk = has(e, 'SKYDROPX_CLIENT_ID') && has(e, 'SKYDROPX_CLIENT_SECRET');
+        const apiKeyOk = has(e, 'SKYDROPX_API_KEY');
+        if (!oauthOk && !apiKeyOk) reasons.push('ERR_ENV_MISSING:SKYDROPX_CLIENT_*/SKYDROPX_API_KEY');
+      } else if (tplMode === 'estafeta') { if (!has(e, 'ESTAFETA_KEY')) reasons.push('ERR_ENV_MISSING:ESTAFETA_KEY'); }
+      else if (isProd) reasons.push('ERR_MOCK_IN_PROD:TPL_MODE');
+      add('3pl', '物流 Provider 凭证（TPL_MODE=' + tplMode + '）', reasons.length ? 'fail' : 'ok', reasons);
+    }
   }
 
   // 5. 数据外发（CAPI 配置态 + 汇率源）——凭证未配 = gate（用户待填）

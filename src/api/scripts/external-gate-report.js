@@ -13,7 +13,7 @@ const path = require('path');
 // 闸门总表：{ id, name, unlock 条件链, rollback }
 const GATES = [
   { id: 'G1', name: 'dLocal 真实收款（MX/CO/CL/PE）', requires: ['validate:DLOCAL_*', 'sandbox:payments'], auth: true, rollback: '回退 DLOCAL_MOCK=on + 停收款入口（feature flag）' },
-  { id: 'G2', name: 'Skydropx/Estafeta 真实物流', requires: ['validate:SKYDROPX_*|ESTAFETA_KEY', 'sandbox:shipping'], auth: true, rollback: '回退 TPL_MODE=mock + 停发货入口' },
+  { id: 'G2', name: 'Skydropx/Estafeta 真实物流', requires: ['validate:TPL_MODE', 'validate:SKYDROPX_*|ESTAFETA_KEY', 'sandbox:shipping'], auth: true, rollback: '回退 TPL_MODE=mock + 停发货入口' },
   { id: 'G3', name: 'Meta/TikTok CAPI 真实回传', requires: ['validate:capi token', 'mock-check:track_mock=false'], auth: true, rollback: '回退 track_mock=true（事件只落日志）' },
   { id: 'G4', name: 'SMS 真实短信（验证码登录）', requires: ['validate:SMS_*'], auth: true, rollback: '回退 SMS_PROVIDER=mock' },
   { id: 'G5', name: '推送 VAPID + FX_URL 真实源', requires: ['validate:VAPID_*|FX_URL'], auth: true, rollback: 'FX 缺省 mock 参考值（不入定价链）' },
@@ -127,8 +127,9 @@ function evalRequires(g, authMap, env, evidence, seen) {
         }
         return true;
       });
-      // 或组：任一组满足即前置满足（missing 只在全部组失败时点名首个失败组的具体键）
-      if (!ok) blockedBy.push(missing[0]);
+      // 或组：任一组满足即前置满足；全部失败时把每组的失败原因并报（O14：只报 missing[0] 会吞掉
+      // 第二分支的具体失败——如 SKYDROPX_* 无匹配键掩盖了 ESTAFETA_KEY 形状错误，用户看不到错在哪）
+      if (!ok) blockedBy.push(missing.join('; '));
     } else if (/^G\d+$/.test(req)) {
       const dep = GATES.find((x) => x.id === req);
       const depGranted = authMap[req] === true || authMap[req] === 'approved';
