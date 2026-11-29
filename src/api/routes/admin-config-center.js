@@ -908,4 +908,41 @@ router.get('/config/center/codes/stock', adminAuth, (req, res, next) => {
   return res.json({ code: 200, msg: 'success', data: { items: rows } });
 });
 
+// ───────────────────────── banner 与素材安全上传（P19） ─────────────────────────
+
+// POST materials：统一素材上传（分类白名单 + magic bytes 复核；私有类落不可公开目录）
+router.post('/config/center/materials', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('create')(req, res, next);
+}, (req, res) => {
+  const mu = require('../lib/material-upload');
+  const { kind, filename, content_b64 } = req.body || {};
+  let buf;
+  try {
+    buf = Buffer.from(String(content_b64 || ''), 'base64');
+  } catch {
+    return res.json({ code: 422, msg: 'ERR_MATERIAL_B64: content_b64 inválido', data: null });
+  }
+  const v = mu.validateMaterial({ filename, buffer: buf, kind });
+  if (!v.ok) return res.json({ code: 422, msg: v.reason, data: null });
+  const stored = mu.storeMaterial({ buffer: buf, ext: v.ext, kind });
+  require('../lib/audit').logEvent(getDB(), {
+    req, admin: req.admin, action: 'material_upload', resource: 'config_center', resourceId: kind,
+    details: { kind, stored_name: stored.stored_name, sha256: stored.sha256, size: stored.size, outcome: 'success' },
+  });
+  return res.json({
+    code: 200, msg: 'success',
+    data: { kind, stored_name: stored.stored_name, sha256: stored.sha256, size: stored.size, public: mu.MATERIAL_KINDS[kind].publicDir },
+  });
+});
+
+// GET materials：已上传素材清单（审计回放——含 sha256/kind/时间）
+router.get('/config/center/materials', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const rows = getDB().prepare("SELECT admin_username, resource_id, details, created_at FROM admin_audit_log WHERE action = 'material_upload' ORDER BY id DESC LIMIT 100").all();
+  return res.json({ code: 200, msg: 'success', data: { items: rows } });
+});
+
 module.exports = router;
