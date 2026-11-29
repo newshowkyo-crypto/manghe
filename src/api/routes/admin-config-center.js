@@ -833,4 +833,79 @@ router.post('/config/center/msrp/import', adminAuth, (req, res, next) => {
   return res.json({ code: 200, msg: 'success', data: { ...stats, dry_run: dryRun } });
 });
 
+// ───────────────────────── 数字码库存向导（P18：预览/导入/库存） ─────────────────────────
+
+// POST codes/preview：逐行校验（格式/库内重复/批内重复/seed_pool/未知商品）——零写入
+router.post('/config/center/codes/preview', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const csv = String((req.body || {}).csv || '');
+  if (!csv.trim()) return res.json({ code: 422, msg: 'ERR_CSV_EMPTY: el contenido csv es obligatorio', data: null });
+  const lines = csv.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const hasHeader = lines[0].toLowerCase().includes('goods_id');
+  const rows = (hasHeader ? lines.slice(1) : lines).map((l) => l.split(',').map((s) => s.trim()));
+  const seen = new Set();
+  const details = [];
+  let valid = 0;
+  const rejected_duplicates = [];
+  const rejected_unknown_goods = [];
+  let rejected_seed_pool = 0;
+  let rejected_format = 0;
+  for (const [gid, vendor, code] of rows) {
+    if (!gid || !vendor || !code) { rejected_format++; details.push({ goods_id: gid || null, code: code || null, status: 'invalid', error: 'campos incompletos' }); continue; }
+    if (String(vendor).toLowerCase() === 'seed_pool') { rejected_seed_pool++; details.push({ goods_id: gid, code, status: 'seed_pool', error: 'vendor seed_pool prohibido (código de ensayo)' }); continue; }
+    const g = db.prepare('SELECT id FROM blind_box_goods WHERE id = ?').get(Number(gid));
+    if (!g) { rejected_unknown_goods.push(Number(gid)); details.push({ goods_id: gid, code, status: 'unknown_goods', error: 'goods inexistente' }); continue; }
+    const key = vendor + '|' + code;
+    const inDb = db.prepare('SELECT 1 FROM digital_code WHERE code = ? AND vendor = ?').get(code, vendor);
+    if (inDb || seen.has(key)) {
+      if (!rejected_duplicates.includes(code)) rejected_duplicates.push(code);
+      details.push({ goods_id: gid, code, status: 'duplicate', error: inDb ? 'ya existe en la base' : 'duplicado en el lote' });
+      continue;
+    }
+    seen.add(key);
+    valid++;
+    details.push({ goods_id: gid, code, status: 'valid', vendor });
+  }
+  return res.json({ code: 200, msg: 'success', data: { total: rows.length, valid, rejected_duplicates, rejected_seed_pool, rejected_unknown_goods, rejected_format, details: details.slice(0, 80) } });
+});
+
+// POST codes/import：dry-run（缺省）或 confirm=true 正式导入（复用 importCodes 单一实现——seed_pool 拒绝/幂等/事务）
+router.post('/config/center/codes/import', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const { csv, confirm } = req.body || {};
+  if (!csv || !String(csv).trim()) return res.json({ code: 422, msg: 'ERR_CSV_EMPTY: el contenido csv es obligatorio (formato goods_id,vendor,code)', data: null });
+  const dryRun = !confirm;
+  const stats = require('../scripts/import-digital-codes').importCodes(db, String(csv), { dryRun });
+  if (!dryRun) {
+    require('../lib/audit').logEvent(db, {
+      req, admin: req.admin, action: 'codes_import', resource: 'config_center', resourceId: 'digital_code',
+      details: { total: stats.total, inserted: stats.inserted, dup: stats.dup, bad_rows: stats.bad_rows, outcome: 'success' },
+    });
+  }
+  const stock = require('../lib/digital-code').realStock(db);
+  return res.json({ code: 200, msg: 'success', data: { ...stats, dry_run: dryRun, real_stock_total: Object.values(stock).reduce((s, n) => s + n, 0) } });
+});
+
+// GET codes/stock：真实码库存（vendor != seed_pool；与既有 /admin/digital_codes/stock 同实现形状）
+router.get('/config/center/codes/stock', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const rows = db.prepare(`
+    SELECT g.id AS goods_id, g.goods_name AS name,
+      SUM(CASE WHEN c.vendor != 'seed_pool' AND c.status = 'available' THEN 1 ELSE 0 END) AS real_available,
+      SUM(CASE WHEN c.vendor = 'seed_pool' AND c.status = 'available' THEN 1 ELSE 0 END) AS seed_available
+    FROM blind_box_goods g LEFT JOIN digital_code c ON c.goods_id = g.id
+    WHERE g.status = 1 AND g.mx_meta IS NOT NULL AND g.mx_meta LIKE '%digital%'
+    GROUP BY g.id ORDER BY real_available ASC, g.id`).all();
+  return res.json({ code: 200, msg: 'success', data: { items: rows } });
+});
+
 module.exports = router;
