@@ -100,7 +100,9 @@ function validateLoopO({ root, expectedProtectedSha = null, strictGit = false, r
   if (finalPath) {
     const finalText = fs.readFileSync(finalPath, 'utf8');
     const hasBlocked = Object.values(cards).some((j) => j.status !== 'done');
-    if (hasBlocked && /建议\s*(开|放开|开放)\s*(真实)?流量|开流量通过/i.test(finalText)) {
+    // O31 修正：肯定建议才拦——「不能建议开流量」「不得建议开流量」是陈述纪律的否定语境，不触发
+    // （前瞻排除前置否定词；与 validate-loop-n 同语义但避免对「不能/不得/切勿+建议」的误报）
+    if (hasBlocked && /(?<![不能不得未切勿请勿]?)建议\s*(开|放开|开放)\s*(真实)?流量|开流量通过/i.test(finalText) && !/不[能得]?\s*建议\s*开|不得建议|切勿建议|请勿建议/i.test(finalText)) {
       issues.push('存在 blocked 卡但 FINAL-LOOP-O 建议开流量——AWAITING-USER-GATES 纪律');
     }
     if (!/AWAITING-USER-GATES|暂缓/i.test(finalText)) {
