@@ -645,4 +645,113 @@ router.post('/config/center/compliance/aml', adminAuth, (req, res, next) => {
   return res.json({ code: 200, msg: 'success', data: { country: cc, provisional: next.provisional, ...patch } });
 });
 
+// ───────────────────────── 客服 / 寄件人 / 运营参数（P15：统一视图与审计） ─────────────────────────
+
+const WHATSAPP_RE = /^(\+?52)?[\s\d]{10,16}$/;
+
+function readTrackJson(db, key, fallback) {
+  try {
+    const row = db.prepare('SELECT value, updated_at FROM track_settings WHERE key = ?').get(key);
+    if (!row) return { ...fallback, updated_at: null };
+    return { ...fallback, ...JSON.parse(row.value), updated_at: row.updated_at };
+  } catch { return { ...fallback, updated_at: null }; }
+}
+
+// GET operations：九类参数聚合（每类标注存储来源；值全部来自既有专用端点的同一存储）
+router.get('/config/center/operations', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const cashoutLib = require('../lib/cashout');
+  // ship_from：env 是运行面（skydropx.js 直接读 process.env），track_settings.ship_from 是后台面板面——面板值优先展示
+  const envShip = {
+    name: process.env.SHIP_FROM_NAME || '', phone: process.env.SHIP_FROM_PHONE || '',
+    street: process.env.SHIP_FROM_STREET || '', city: process.env.SHIP_FROM_CITY || '',
+    state: process.env.SHIP_FROM_STATE || '', zip: process.env.SHIP_FROM_ZIP || '',
+  };
+  const shipPanel = readTrackJson(db, 'ship_from', {});
+  const shipFrom = { ...envShip, ...shipPanel, store: 'track_settings+env (panel precedence)' };
+  // 回购率（recycle_rate 专用端点的同一存储）
+  let recycle = { store: 'track_settings', updated_at: null };
+  try {
+    const row = db.prepare("SELECT value, updated_at FROM track_settings WHERE key = 'recycle_rate'").get();
+    if (row) recycle = { ...recycle, ...JSON.parse(row.value) };
+  } catch { /* 缺省 */ }
+  // UIF/UMA（MX 现金线）
+  const uma = cashoutLib.getUma(db);
+  let ratio = '16 / 9';
+  try {
+    const row = db.prepare("SELECT value FROM sys_config WHERE key = 'banner_ratio'").get();
+    if (row && typeof row.value === 'string') ratio = row.value.trim();
+  } catch { /* 缺省 */ }
+  return res.json({
+    code: 200, msg: 'success',
+    data: {
+      service_config: readTrackJson(db, 'service_config', { whatsapp: '', store: 'track_settings' }),
+      ship_from: shipFrom,
+      shipping_mx: { ...readTrackJson(db, 'shipping_mx', { free_threshold_cents: 50000, freight_cents: 12000, eta_days_min: 2, eta_days_max: 5 }), store: 'track_settings' },
+      cashout: { ...cashoutLib.getSettings(db), store: 'track_settings' },
+      recycle_rate: { ...recycle, store: 'track_settings' },
+      region_policy: readTrackJson(db, 'region_policy', { store: 'track_settings' }),
+      banner_ratio: { ratio, store: 'sys_config' },
+      wallet_grant: { ...readTrackJson(db, 'wallet_grant', { max_single_cents: 50000, max_daily_cents: 200000 }), store: 'track_settings' },
+      uif_uma: { ...uma, store: 'track_settings(lfpiorpi)' },
+    },
+  });
+});
+
+// POST operations/service：客服 WhatsApp（清洗 +52；写 service_config 同一存储）
+router.post('/config/center/operations/service', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, () => require('../middleware/admin-auth').audit('update')(req, res, next));
+}, (req, res) => {
+  const db = getDB();
+  const raw = String((req.body || {}).whatsapp || '').trim();
+  if (!WHATSAPP_RE.test(raw)) return res.json({ code: 422, msg: 'ERR_BAD_WHATSAPP: el número debe ser 10 dígitos (con o sin +52)', data: null });
+  const clean = raw.replace(/[\s\-()+]/g, '').replace(/^52/, '');
+  const cur = readTrackJson(db, 'service_config', {});
+  const next = { ...cur, whatsapp: clean };
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('service_config', ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(next));
+  logOpsAudit(db, req, 'service_config', { whatsapp_set: true });
+  return res.json({ code: 200, msg: 'success', data: { whatsapp: clean } });
+});
+
+// POST operations/ship_from：寄件人六字段（电话/邮编清洗校验；写 track_settings.ship_from——
+// 运行时读取面 services/3pl/skydropx.js 仍是 env；面板值由部署层同步进 env，本端点负责采集与校验）
+router.post('/config/center/operations/ship_from', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, () => require('../middleware/admin-auth').audit('update')(req, res, next));
+}, (req, res) => {
+  const db = getDB();
+  const b = req.body || {};
+  const cur = readTrackJson(db, 'ship_from', {});
+  const next = { ...cur };
+  if (b.name !== undefined) next.name = String(b.name).slice(0, 80);
+  if (b.phone !== undefined) {
+    const cleanPhone = String(b.phone).replace(/[\s\-()+]/g, '').replace(/^52/, '');
+    if (!/^\d{10}$/.test(cleanPhone)) return res.json({ code: 422, msg: 'ERR_BAD_PHONE: el teléfono debe ser 10 dígitos', data: null });
+    next.phone = cleanPhone;
+  }
+  if (b.street !== undefined) next.street = String(b.street).slice(0, 120);
+  if (b.city !== undefined) next.city = String(b.city).slice(0, 60);
+  if (b.state !== undefined) next.state = String(b.state).slice(0, 40);
+  if (b.zip !== undefined) {
+    if (!/^\d{5}$/.test(String(b.zip).trim())) return res.json({ code: 422, msg: 'ERR_BAD_ZIP: el CP debe ser 5 dígitos (G-30)', data: null });
+    next.zip = String(b.zip).trim();
+  }
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES ('ship_from', ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(JSON.stringify(next));
+  logOpsAudit(db, req, 'ship_from', { fields: Object.keys(b) });
+  return res.json({ code: 200, msg: 'success', data: next });
+});
+
+function logOpsAudit(db, req, resourceId, extra) {
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'operations_update', resource: 'config_center', resourceId,
+    details: { ...extra, outcome: 'success' },
+  });
+}
+
 module.exports = router;
