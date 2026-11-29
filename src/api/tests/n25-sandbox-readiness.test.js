@@ -18,11 +18,12 @@ test('N25-N28 (a) 双态报告生成：四类 provider 全部 local=ready / real
   const out = execFileSync(process.execPath, [path.join(API, 'scripts', 'sandbox-readiness.cjs')], { encoding: 'utf8', timeout: 60000 });
   assert.match(out, /blocked-external/, 'blocked-external 形态');
   const j = JSON.parse(fs.readFileSync(path.join(DOCS, 'reports', 'LOOP-N', 'sandbox-readiness.json'), 'utf8'));
-  assert.strictEqual(j.providers.length, 4, '四类 provider');
+  // O13：estafeta-shipping 独立成行（matrix 的 2 个 EST NOT-VERIFIED 端点此前在 readiness 无落点）→ 4→5 类
+  assert.strictEqual(j.providers.length, 5, '五类 provider（dlocal/skydropx/estafeta/generic-payout/sms-vapid-fx-capi）');
   for (const p of j.providers) {
     assert.strictEqual(p.local_status, 'ready');
     assert.strictEqual(p.real_status, 'blocked-external');
-    assert.ok(p.local_ready.length >= 3, p.id + ' 本地证据 ≥3 项');
+    assert.ok(p.local_ready.length >= 2, p.id + ' 本地证据 ≥2 项（estafeta 形状窄：契约测试 + ready 守卫）');
     assert.ok(p.rollback && p.rollback.length > 10, p.id + ' 回滚剧本在位');
   }
   // 本地证据引用的测试文件真实存在

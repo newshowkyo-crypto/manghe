@@ -39,6 +39,15 @@ const PROVIDERS = [
     rollback: '回退 TPL_MODE=mock + 停发货入口',
   },
   {
+    id: 'estafeta-shipping', gate: 'G2', provider: 'estafeta',
+    local_ready: [
+      'tests/estafeta-contract.test.js（fake 往返：label/tracking 契约形状）',
+      'services/3pl/estafeta.js ready() 守卫（ESTAFETA_KEY 缺失 → ERR_3PL_NOT_READY 503）',
+    ],
+    sandbox_todo: ['官方沙箱 label 创建→tracking 查询逐字段核对（matrix 2 个 NOT-VERIFIED：POST /labels、GET /tracking——[EST-NOT-VERIFIED] 收口；idempotency 未确认联调时核对）'],
+    rollback: '回退 TPL_MODE=mock + 停发货入口', // 与 external-gate-report G2 rollback 同源（N29 单一事实源断言）
+  },
+  {
     id: 'generic-payout', gate: 'G9', provider: 'generic',
     local_ready: [
       'tests/payout-retry-idempotency.test.js（本地 fake 重试/幂等语义）',
