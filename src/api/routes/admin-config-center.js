@@ -542,4 +542,107 @@ router.post('/config/center/deployment/install-bundle', adminAuth, (req, res, ne
   return res.json({ code: 200, msg: 'success', data: { host, steps, executed: false, note: 'El paquete es una lista de verificación; la ejecución pertenece a la capa de despliegue' } });
 });
 
+// ───────────────────────── 法务与 AML 资料中心（P14） ─────────────────────────
+
+// 文档类型全集：readiness 七类（L46）+ legal-docs 五单篇 + 两族（faq/campaign_rules 下发面）
+const LEGAL_TYPES = ['terms', 'privacy', 'faq', 'campaign_rule', 'age_policy', 'lfpiorpi', 'self_exclusion',
+  'fairness', 'adult_self_exclusion', 'purchase_shipping', 'campaign_rules'];
+const AML_COUNTRIES = ['CO', 'CL', 'PE'];
+
+// GET compliance：文档视图 + AML 三国 + G7 gate
+router.get('/config/center/compliance', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const cashoutLib = require('../lib/cashout');
+  const documents = db.prepare(`SELECT type, title, version, status, legal_status, language, updated_at FROM agreement WHERE type IN (${LEGAL_TYPES.map(() => '?').join(',')}) ORDER BY type`).all(...LEGAL_TYPES);
+  const pending_legal_count = documents.filter((d) => d.legal_status !== 'approved').length;
+  const aml = AML_COUNTRIES.map((cc) => {
+    const cfg = cashoutLib.getAml(db, cc);
+    return { country: cc, provisional: cfg.provisional !== false, mode: cfg.mode || null, kyc_threshold_minor: cfg.kyc_threshold_minor || null, uif_threshold_minor: cfg.uif_threshold_minor || null };
+  });
+  const allApproved = pending_legal_count === 0;
+  const amlFinal = aml.every((a) => !a.provisional);
+  const gate = { G7: (allApproved && amlFinal)
+    ? { state: 'READY', reason: 'documentos approved + AML provisional=false', next: 'pendiente autorización humana (gate-authorizations.json)' }
+    : { state: 'PENDING', reason: allApproved ? 'AML provisional pendiente de revisión' : 'documentos pendientes de aprobación legal', next: 'legal aprueba documentos / compliance cierra AML provisional' } };
+  return res.json({ code: 200, msg: 'success', data: { documents, pending_legal_count, aml, gate } });
+});
+
+// POST compliance：草稿更新（version+1）与 approve 翻转（reauth 闸 + 操作者入审计）
+router.post('/config/center/compliance', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res, next) => {
+  const { action } = req.body || {};
+  if (action === 'approve') return requireReauth(req, res, next); // 法务确认是敏感动作
+  return next();
+}, (req, res) => {
+  const db = getDB();
+  const { type, title, content, action } = req.body || {};
+  if (!LEGAL_TYPES.includes(type)) return res.json({ code: 422, msg: 'ERR_BAD_DOC_TYPE: tipo de documento fuera de catálogo', data: null });
+  const row = db.prepare('SELECT * FROM agreement WHERE type = ?').get(type);
+  if (!row) return res.json({ code: 404, msg: 'ERR_DOC_NOT_FOUND: documento inexistente', data: null });
+  if (action === 'approve') {
+    db.prepare("UPDATE agreement SET legal_status = 'approved', effective_at = datetime('now') WHERE type = ?").run(type);
+    require('../lib/audit').logEvent(db, {
+      req, admin: req.admin, action: 'legal_approve', resource: 'config_center', resourceId: type,
+      details: { approved_by: req.admin.username, type, outcome: 'success' },
+    });
+    return res.json({ code: 200, msg: 'success', data: { type, legal_status: 'approved', approved_by: req.admin.username } });
+  }
+  // 草稿更新
+  const nextVersion = (row.version || 1) + 1;
+  db.prepare("UPDATE agreement SET title = COALESCE(?, title), content = COALESCE(?, content), version = ?, legal_status = CASE WHEN legal_status = 'approved' THEN 'pending_legal' ELSE legal_status END, updated_at = datetime('now') WHERE type = ?")
+    .run(title || null, content || null, nextVersion, type);
+  const upd = db.prepare('SELECT type, title, version, legal_status FROM agreement WHERE type = ?').get(type);
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'legal_draft_save', resource: 'config_center', resourceId: type,
+    details: { version: upd.version, outcome: 'success' },
+  });
+  return res.json({ code: 200, msg: 'success', data: upd });
+});
+
+// POST compliance/aml：阈值更新（无 reauth）与 provisional 定稿（reauth 闸）
+router.post('/config/center/compliance/aml', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res, next) => {
+  const body = req.body || {};
+  if (body.provisional === false) return requireReauth(req, res, next); // 合规定稿是敏感动作
+  return next();
+}, (req, res) => {
+  const db = getDB();
+  const cashoutLib = require('../lib/cashout');
+  const { country, provisional } = req.body || {};
+  const cc = String(country || '').toUpperCase();
+  if (!AML_COUNTRIES.includes(cc)) return res.json({ code: 422, msg: 'ERR_BAD_COUNTRY: país fuera de catálogo (CO/CL/PE)', data: null });
+  // 数值白名单（负/非数拒绝）
+  const numKeys = ['kyc_threshold_minor', 'id_image_threshold_minor', 'uif_threshold_minor'];
+  const patch = {};
+  for (const k of numKeys) {
+    if (req.body[k] !== undefined) {
+      const v = Number(req.body[k]);
+      if (!Number.isFinite(v) || v <= 0) return res.json({ code: 422, msg: 'ERR_BAD_THRESHOLD: ' + k + ' debe ser un número positivo', data: null });
+      patch[k] = v;
+    }
+  }
+  if (req.body.mode !== undefined) patch.mode = String(req.body.mode);
+  const cur = cashoutLib.getAml(db, cc);
+  let next = { ...cur, ...patch };
+  if (provisional !== undefined) {
+    next.provisional = !!provisional;
+    if (provisional === true) next.provisional_reviewed_by = null;
+  }
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run('aml_' + cc.toLowerCase(), JSON.stringify(next));
+  const action = provisional === false ? 'aml_finalize' : 'aml_update';
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action, resource: 'config_center', resourceId: cc,
+    details: { finalized_by: action === 'aml_finalize' ? req.admin.username : undefined, fields: Object.keys(patch), provisional: next.provisional, outcome: 'success' },
+  });
+  return res.json({ code: 200, msg: 'success', data: { country: cc, provisional: next.provisional, ...patch } });
+});
+
 module.exports = router;

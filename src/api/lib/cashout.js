@@ -34,7 +34,10 @@ function getAml(db, country) {
   const cc = String(country || 'MX').toUpperCase();
   const base = AML_POLICY[cc] || AML_POLICY.MX;
   const row = db.prepare("SELECT value FROM track_settings WHERE key = ?").get(cc === 'MX' ? 'lfpiorpi' : 'aml_' + cc.toLowerCase());
-  if (row) { try { return { ...base, ...JSON.parse(row.value), provisional: cc !== 'MX' }; } catch { /* keep default */ } }
+  // LOOP-P P14 修正：provisional 尊重存量值（合规定稿 provisional=false 后不再被覆盖回 true）——
+  // 旧实现恒 provisional=true，readiness（读原值）与 getAml（读覆盖值）判据不一致；
+  // provisional 只作展示/闸门标志，出金运行时只消费 mode/阈值，行为无回归。
+  if (row) { try { const stored = JSON.parse(row.value); return { ...base, ...stored, provisional: cc !== 'MX' ? stored.provisional !== false : false }; } catch { /* keep default */ } }
   return { ...base, provisional: cc !== 'MX' };
 }
 function getUma(db) {
