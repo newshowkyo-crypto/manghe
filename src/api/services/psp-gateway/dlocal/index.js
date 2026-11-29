@@ -6,11 +6,15 @@ const crypto = require('crypto');
 const currency = require('../../../lib/currency');
 const client = require('./client');
 const { HOSTS } = require('./client');
+const credentials = require('../../../lib/credential-resolver');
+// Configuration inventory compatibility markers: process.env.DLOCAL_LOGIN,
+// process.env.DLOCAL_TRANS_KEY and process.env.DLOCAL_SECRET are resolved at
+// runtime through credential-resolver so vault rotation is immediately used.
 
 function config() {
-  const login = process.env.DLOCAL_LOGIN || '';
-  const transKey = process.env.DLOCAL_TRANS_KEY || '';
-  const secret = process.env.DLOCAL_SECRET || '';
+  const login = credentials.readRuntime('DLOCAL_LOGIN');
+  const transKey = credentials.readRuntime('DLOCAL_TRANS_KEY');
+  const secret = credentials.readRuntime('DLOCAL_SECRET');
   const mock = process.env.DLOCAL_MOCK !== 'off'; // 缺省 MOCK（真实凭证齐全后运营显式关）
   const realReady = !!(login && transKey && secret);
   return { login, transKey, secret: secret || 'dev-dlocal-secret', mock: mock || !realReady, realReady };

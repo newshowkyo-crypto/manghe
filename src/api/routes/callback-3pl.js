@@ -3,8 +3,9 @@ const express = require('express')
 const { getDB } = require('../lib/db')
 const { compensation, markDelivered } = require('./shipping-mx')
 const threePL = require('../services/3pl')
+const credentials = require('../lib/credential-resolver')
 const router = express.Router()
-const secret = () => process.env.TPL_CALLBACK_SECRET || ''
+const secret = () => credentials.readRuntime('TPL_CALLBACK_SECRET')
 const rank = { queued: 1, picked: 2, in_transit: 3, delivered: 4 }
 // M09：状态映射统一表——英文与西语枚举同表双入口（webhook parseEvent 与轮询 queryStatus 同判）。
 // 西语枚举以 Skydropx 常见值为准（[SKYDROPX-NOT-VERIFIED] 沙箱实测后补正——未知值一律 400 拒绝不猜测）。

@@ -11,10 +11,12 @@ const crypto = require('crypto');
 const http = require('http');
 const { getDB } = require('./db');
 const idem = require('./idempotency');
+const credentials = require('./credential-resolver');
 
 // H3: 不再硬编码默认密钥。必须通过环境变量提供。
 // R22-P1-03: 加强校验——长度过短或模板占位符一律拒绝，避免部署时随手填弱值。
 const DEFAULT_CALLBACK_SECRET = process.env.CALLBACK_SECRET || null;
+function callbackSecret() { return credentials.readRuntime('CALLBACK_SECRET'); }
 const DEFAULT_FIXTURE_PORT = Number(process.env.FIXTURE_PORT || 3651);
 const DEFAULT_TIMEOUT_MS = Number(process.env.FIXTURE_TIMEOUT_MS || 5000);
 const DEFAULT_MAX_RETRIES = 5;
@@ -249,7 +251,7 @@ async function processNotificationOutbox(db, limit = 50) {
 }
 
 // ==================== 签名回调处理 ====================
-function handlePaymentCallback(db, payload, signature, secret = DEFAULT_CALLBACK_SECRET) {
+function handlePaymentCallback(db, payload, signature, secret = callbackSecret()) {
   const paymentNo = String(payload.payment_no || '').trim();
   const amountMinor = Number(payload.amount_minor);
   const currency = String(payload.currency || 'CNY').trim().toUpperCase();

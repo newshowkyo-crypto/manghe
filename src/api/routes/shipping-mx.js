@@ -6,6 +6,7 @@ const wallet = require('../lib/wallet')
 const threePL = require('../services/3pl')
 const { receipt } = require('../lib/prize-actions')
 const { validateAddress } = require('../lib/mx-address')
+const credentials = require('../lib/credential-resolver')
 const router = express.Router()
 function mxConfig(db) { const row = db.prepare("SELECT value FROM track_settings WHERE key = 'shipping_mx'").get(); const def = { free_threshold_cents: 50000, freight_cents: 12000, eta_days_min: 2, eta_days_max: 5 }; try { return row ? { ...def, ...JSON.parse(row.value) } : def } catch { return def } }
 module.exports.mxConfig = mxConfig
@@ -56,7 +57,7 @@ router.post('/api/prize/shipping_request', authMiddleware, async (req,res)=>{
       const address = {name:addr.consignee,phone:checked.value.phone,street:`${addr.detail} ${addr.district}`,city:addr.city,state:addr.province,postcode:addr.postcode,country:'MX'};
       let label, providerRequestId=null, labelUrl=null, providerRaw=null;
       if (process.env.TPL_MODE==='skydropx' && threePL.skydropx && threePL.skydropx.createShipment) {
-        const client = threePL.skydropx.createOAuthClient({ clientId: process.env.SKYDROPX_CLIENT_ID, clientSecret: process.env.SKYDROPX_CLIENT_SECRET });
+        const client = threePL.skydropx.createOAuthClient({ clientId: credentials.readRuntime('SKYDROPX_CLIENT_ID'), clientSecret: credentials.readRuntime('SKYDROPX_CLIENT_SECRET') });
         if (!client) throw Object.assign(new Error('ERR_3PL_NOT_READY: TPL_MODE=skydropx pero faltan credenciales (SKYDROPX_CLIENT_ID/CLIENT_SECRET o SKYDROPX_API_KEY)'), { code:'ERR_3PL_NOT_READY', businessCode:503 });
         // N01：真实主链 quotation → selectRate → createShipment——先报价选 rate，再带选中承运商建单；
         // 未命中 carrier/service（selectRate=null）→ ERR_3PL_NO_RATE 显式阻断，不建单（补偿事务回滚奖品/运费/发货单）。

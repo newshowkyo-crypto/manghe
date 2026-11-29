@@ -3,8 +3,9 @@
 // ⚠ 具体端点路径/请求体/响应字段名须在沙箱联调时逐字段核对（标注 [EST-NOT-VERIFIED]），
 //   解析不到预期字段时抛 ERR_3PL_SHAPE 而非猜测兜底——宁可显式失败不造假面单。
 // TPL_MODE=estafeta 且 ESTAFETA_KEY 缺失 → ready()=false → ERR_3PL_NOT_READY(503)
+const credentials = require('../../lib/credential-resolver');
 function ready() {
-  return !!(process.env.ESTAFETA_KEY || '');
+  return !!credentials.readRuntime('ESTAFETA_KEY');
 }
 
 function baseUrl() {
@@ -24,7 +25,7 @@ async function createLabel(carrier, payload = {}) {
   if (!ready()) throw notReady();
   const resp = await fetch(`${baseUrl()}/labels`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `APIKey ${process.env.ESTAFETA_KEY}` },
+    headers: { 'Content-Type': 'application/json', Authorization: `APIKey ${credentials.readRuntime('ESTAFETA_KEY')}` },
     body: JSON.stringify({ carrier, service: payload.service || 'standard', ...payload }),
     signal: AbortSignal.timeout(10000),
   }).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
@@ -45,7 +46,7 @@ async function queryStatus(carrier, shippingRow) {
   if (!ready()) return { code: 'ERR_3PL_NOT_READY', status: null }
   // [EST-NOT-VERIFIED] 沙箱联调须核对状态字段映射
   try {
-    const resp = await fetch(`${baseUrl()}/tracking?trackingNumber=${encodeURIComponent(shippingRow.label_no)}`, { headers: { Authorization: `APIKey ${process.env.ESTAFETA_KEY}` }, signal: AbortSignal.timeout(8000) })
+    const resp = await fetch(`${baseUrl()}/tracking?trackingNumber=${encodeURIComponent(shippingRow.label_no)}`, { headers: { Authorization: `APIKey ${credentials.readRuntime('ESTAFETA_KEY')}` }, signal: AbortSignal.timeout(8000) })
     const body = await resp.json().catch(() => null)
     const value = String(body?.status || body?.state || '').toLowerCase()
     return { queued: 'queued', picked: 'picked', in_transit: 'in_transit', delivered: 'delivered' }[value] || null
@@ -60,7 +61,7 @@ async function trackView(shippingRow) {
   if (ready() && shippingRow.label_no) {
     try {
       const resp = await fetch(`${baseUrl()}/tracking?trackingNumber=${encodeURIComponent(shippingRow.label_no)}`, {
-        headers: { Authorization: `APIKey ${process.env.ESTAFETA_KEY}` },
+        headers: { Authorization: `APIKey ${credentials.readRuntime('ESTAFETA_KEY')}` },
         signal: AbortSignal.timeout(8000),
       });
       const j = await resp.json().catch(() => null);

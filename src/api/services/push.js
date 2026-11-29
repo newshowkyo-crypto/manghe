@@ -1,13 +1,14 @@
 // web-push VAPID 推送（任务卡 K11 / B07 / M15）
 // MOCK 优先：无 VAPID 私钥 env → 全部落日志（track_event_log channel=push）
 const crypto = require('crypto');
+const credentials = require('../lib/credential-resolver');
 
 function getVapid() {
   // 联调期：env VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY/VAPID_SUBJECT；MOCK 态空
   return {
-    publicKey: process.env.VAPID_PUBLIC_KEY || '',
-    privateKey: process.env.VAPID_PRIVATE_KEY || '',
-    subject: process.env.VAPID_SUBJECT || 'mailto:ops@cajamx.local',
+    publicKey: credentials.readRuntime('VAPID_PUBLIC_KEY'),
+    privateKey: credentials.readRuntime('VAPID_PRIVATE_KEY'),
+    subject: credentials.readRuntime('VAPID_SUBJECT', 'mailto:ops@cajamx.local'),
   };
 }
 

@@ -2,19 +2,20 @@
 // env SMS_PROVIDER = mock(默认) | aliyun | twilio；凭证未配一律自动降级 mock 并如实日志（MOCK 纪律：不得标真实通过）
 // preflight 第 8 项据 realReady 判定
 const crypto = require('crypto');
+const credentials = require('../lib/credential-resolver');
 
 function config() {
   const provider = String(process.env.SMS_PROVIDER || 'mock').toLowerCase();
   const aliyun = {
-    accessKeyId: process.env.SMS_ALIYUN_ACCESS_KEY_ID || '',
-    accessKeySecret: process.env.SMS_ALIYUN_ACCESS_KEY_SECRET || '',
-    signName: process.env.SMS_ALIYUN_SIGN_NAME || '',
-    templateCode: process.env.SMS_ALIYUN_TEMPLATE_CODE || '',
+    accessKeyId: credentials.readRuntime('SMS_ALIYUN_ACCESS_KEY_ID'),
+    accessKeySecret: credentials.readRuntime('SMS_ALIYUN_ACCESS_KEY_SECRET'),
+    signName: credentials.readRuntime('SMS_ALIYUN_SIGN_NAME'),
+    templateCode: credentials.readRuntime('SMS_ALIYUN_TEMPLATE_CODE'),
   };
   const twilio = {
-    accountSid: process.env.SMS_TWILIO_ACCOUNT_SID || '',
-    authToken: process.env.SMS_TWILIO_AUTH_TOKEN || '',
-    from: process.env.SMS_TWILIO_FROM || '',
+    accountSid: credentials.readRuntime('SMS_TWILIO_ACCOUNT_SID'),
+    authToken: credentials.readRuntime('SMS_TWILIO_AUTH_TOKEN'),
+    from: credentials.readRuntime('SMS_TWILIO_FROM'),
   };
   let realReady = false;
   if (provider === 'aliyun') realReady = !!(aliyun.accessKeyId && aliyun.accessKeySecret && aliyun.signName && aliyun.templateCode);

@@ -12,11 +12,12 @@
 // D-J2 说明：transition('paid') 保持同步单事务（create 成功+回执号落库才 paid）；
 //   异步到账由回调记录 response，真实到账时效以通道对账为准
 const crypto = require('crypto');
+const credentials = require('../../lib/credential-resolver');
 
 function config() {
-  const baseUrl = (process.env.GENERIC_PAYOUT_BASE_URL || '').replace(/\/+$/, '');
-  const apiKey = process.env.GENERIC_PAYOUT_API_KEY || '';
-  const secret = process.env.GENERIC_PAYOUT_SECRET || '';
+  const baseUrl = credentials.readRuntime('GENERIC_PAYOUT_BASE_URL').replace(/\/+$/, '');
+  const apiKey = credentials.readRuntime('GENERIC_PAYOUT_API_KEY');
+  const secret = credentials.readRuntime('GENERIC_PAYOUT_SECRET');
   return { baseUrl, apiKey, secret, realReady: !!(baseUrl && apiKey && secret) };
 }
 

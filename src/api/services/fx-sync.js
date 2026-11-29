@@ -2,11 +2,12 @@
 // fx：每小时刷 currency_rate 各币→USD；源 env FX_URL 可配，MOCK（无 env）写静态参考值
 // 汇率职责收窄（D-E4）：只用于 admin 报表折 USD 与 channels USD 旁注——绝不进定价/入账/结算
 const fs = require('fs');
+const credentials = require('../lib/credential-resolver');
 const MOCK_RATES = { MXN: 18.5, COP: 3950, CLP: 950, PEN: 3.75 }; // 本币→1 USD 的汇率（1 USD = X 本币）
 const fx = {
   MOCK_RATES,
   async sync(db) {
-    const url = process.env.FX_URL || '';
+    const url = credentials.readRuntime('FX_URL');
     const out = {};
     for (const code of Object.keys(MOCK_RATES)) {
       let rate = MOCK_RATES[code]; // MOCK 默认（1 USD = rate 本币）

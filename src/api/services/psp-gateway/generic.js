@@ -10,11 +10,12 @@
 //         body { order_id, payment_id, status, amount, currency }（同构五字段）
 // env：GENERIC_PSP_BASE_URL / GENERIC_PSP_API_KEY / GENERIC_PSP_SECRET / GENERIC_PSP_LABEL(显示名)
 const crypto = require('crypto');
+const credentials = require('../../lib/credential-resolver');
 
 function config() {
-  const baseUrl = (process.env.GENERIC_PSP_BASE_URL || '').replace(/\/+$/, '');
-  const apiKey = process.env.GENERIC_PSP_API_KEY || '';
-  const secret = process.env.GENERIC_PSP_SECRET || '';
+  const baseUrl = credentials.readRuntime('GENERIC_PSP_BASE_URL').replace(/\/+$/, '');
+  const apiKey = credentials.readRuntime('GENERIC_PSP_API_KEY');
+  const secret = credentials.readRuntime('GENERIC_PSP_SECRET');
   const label = process.env.GENERIC_PSP_LABEL || 'PSP';
   return { baseUrl, apiKey, secret, label, realReady: !!(baseUrl && apiKey && secret) };
 }

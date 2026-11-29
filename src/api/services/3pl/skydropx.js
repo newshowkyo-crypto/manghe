@@ -4,10 +4,11 @@
 // 流程：POST /v1/shipments 创建（含地址/包裹）→ 返回 tracking_number + label_url(PDF)；
 //       GET /v1/shipments/{id}/track 轨迹；报价 POST /v1/quotations（本层暂不用，运费按 config）
 const FLOW = ['queued', 'picked', 'in_transit', 'delivered'];
+const credentials = require('../../lib/credential-resolver');
 
 function ready() {
   // M07：OAuth 主凭证（CLIENT_ID/SECRET）或旧 API_KEY 任一即可——主链凭证路径统一后语义不变
-  return !!((process.env.SKYDROPX_CLIENT_ID && process.env.SKYDROPX_CLIENT_SECRET) || process.env.SKYDROPX_API_KEY);
+  return !!((credentials.readRuntime('SKYDROPX_CLIENT_ID') && credentials.readRuntime('SKYDROPX_CLIENT_SECRET')) || credentials.readRuntime('SKYDROPX_API_KEY'));
 }
 
 function baseUrl() {
@@ -113,8 +114,8 @@ function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scop
  *  仅 SKYDROPX_API_KEY → Bearer 直用（旧形态兼容）；两者全缺 → null（调用方 NOT_READY 阻断）。 */
 let _sharedOAuthClient = null; // 模块级共享（token 缓存跨请求复用）
 function oauthClient() {
-  const clientId = process.env.SKYDROPX_CLIENT_ID || '';
-  const clientSecret = process.env.SKYDROPX_CLIENT_SECRET || '';
+  const clientId = credentials.readRuntime('SKYDROPX_CLIENT_ID');
+  const clientSecret = credentials.readRuntime('SKYDROPX_CLIENT_SECRET');
   if (!clientId || !clientSecret) return null;
   if (!_sharedOAuthClient) _sharedOAuthClient = createOAuthClient({ clientId, clientSecret });
   return _sharedOAuthClient;
@@ -130,7 +131,7 @@ async function authedFetch(method, path, bodyObj, extraHeaders = {}) {
   const hasBody = method !== 'GET' && bodyObj !== undefined;
   const resp = await fetch(baseUrl() + path, {
     method,
-    headers: { ...extraHeaders, ...(hasBody ? { 'Content-Type': 'application/json' } : {}), Authorization: 'Bearer ' + (process.env.SKYDROPX_API_KEY || '') },
+    headers: { ...extraHeaders, ...(hasBody ? { 'Content-Type': 'application/json' } : {}), Authorization: 'Bearer ' + credentials.readRuntime('SKYDROPX_API_KEY') },
     ...(hasBody ? { body: JSON.stringify(bodyObj) } : {}),
     signal: AbortSignal.timeout(15000),
   }).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
@@ -150,7 +151,7 @@ async function createLabel(carrier, payload = {}) {
   const a = payload.address || {};
   const body = { // [SKYDROPX-NOT-VERIFIED] 字段名以沙箱实测为准
     carrier: carrier === 'dhl' ? 'DHL' : carrier === 'fedex' ? 'FEDEX' : 'ESTAFETA',
-    origin_address: { name: process.env.SHIP_FROM_NAME || 'Blindbox MX', phone: process.env.SHIP_FROM_PHONE || '', street: process.env.SHIP_FROM_STREET || '', city: process.env.SHIP_FROM_CITY || 'CDMX', state: process.env.SHIP_FROM_STATE || 'CDMX', postal_code: process.env.SHIP_FROM_ZIP || '01000', country: 'MX' },
+    origin_address: { name: credentials.readRuntime('SHIP_FROM_NAME', 'Blindbox MX'), phone: credentials.readRuntime('SHIP_FROM_PHONE'), street: credentials.readRuntime('SHIP_FROM_STREET'), city: credentials.readRuntime('SHIP_FROM_CITY', 'CDMX'), state: credentials.readRuntime('SHIP_FROM_STATE', 'CDMX'), postal_code: credentials.readRuntime('SHIP_FROM_ZIP', '01000'), country: 'MX' },
     destination_address: { name: a.name, phone: a.phone, street: a.street, city: a.city, state: a.state, postal_code: a.postcode, country: a.country || 'MX' },
     parcel: { weight: String(payload.parcel && payload.parcel.weight_kg || 1), height: String(payload.parcel && payload.parcel.height_cm || 10), width: String(payload.parcel && payload.parcel.width_cm || 10), length: String(payload.parcel && payload.parcel.length_cm || 10), content: (payload.parcel && payload.parcel.description) || 'premio' },
   };
