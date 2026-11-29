@@ -225,6 +225,7 @@ app.use('/admin', require('./routes/admin-agency'));  // MX 裂变后台（J29�
 app.use('/admin', require('./routes/admin-track'));  // MX track 后台（J30）
 app.use('/admin', require('./routes/admin-risk-mx'));  // MX 风控（K13）
 app.use('/admin', require('./routes/admin-creative'));  // 素材生成（K12/M20+M22）
+app.use('/admin', require('./routes/admin-config-center'));  // 配置中心（LOOP-P P03；先于 admin-crud）
 app.use('/admin', require('./routes/admin-crud'));
 app.use('/admin', require('./routes/admin-operations'));
 // 注意：upload.js 是 H5 端上传路由，后台上传功能在 admin-crud.js 中实现
