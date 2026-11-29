@@ -17,6 +17,8 @@
 'use strict';
 const express = require('express');
 const bcrypt = require('bcryptjs');
+const fs = require('fs');
+const path = require('path');
 const { getDB } = require('../lib/db');
 const { adminAuth, requirePermission, audit } = require('../middleware/admin-auth');
 const inventory = require('../lib/config-inventory');
@@ -362,8 +364,8 @@ router.get('/config/center/capi', adminAuth, (req, res, next) => {
   // G3 gate 状态（M35 三态口径，本地合成）：凭证齐+mock 关 = READY；否则 PENDING；授权永远来自手签文件（不在此判）
   const capiReady = !s.track_mock && metaHas && !!(s.meta.pixel_id);
   const gate = { G3: capiReady
-    ? { state: 'READY', reason: 'track_mock=false + meta token/pixel 配置齐', next: '待用户手签 gate-authorizations.json（G3 条目）' }
-    : { state: 'PENDING', reason: 'track_mock=true 或凭证缺失（meta token/pixel）', next: '在「CAPI 与追踪」配置 token/pixel 并关闭 track_mock' } };
+    ? { state: 'READY', reason: 'track_mock=false + token/pixel de meta configurados', next: 'pendiente la firma manual de gate-authorizations.json (entrada G3)' }
+    : { state: 'PENDING', reason: 'track_mock=true o faltan credenciales (token/pixel de meta)', next: 'configura token/pixel en CAPI y desactiva track_mock' } };
   return res.json({
     code: 200, msg: 'success',
     data: {
@@ -415,6 +417,129 @@ router.post('/config/center/capi', adminAuth, (req, res, next) => {
     details: { track_mock: next.track_mock, events_touched: events ? Object.keys(events) : [], outcome: 'success' },
   });
   return res.json({ code: 200, msg: 'success', data: { track_mock: next.track_mock } });
+});
+
+// ───────────────────────── 域名 / CORS / TLS 资料中心（P13） ─────────────────────────
+
+const URL_RE_DEPLOY = /^https?:\/\/[^\s]+$/i;
+const TLS_STATE_KEY = 'tls_material';
+
+// GET deployment：域名配置显示 + TLS 资料状态
+router.get('/config/center/deployment', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  let tls = { uploaded: false };
+  try {
+    const row = db.prepare('SELECT value FROM track_settings WHERE key = ?').get(TLS_STATE_KEY);
+    if (row) tls = { uploaded: true, ...JSON.parse(row.value) };
+  } catch { /* 缺省态 */ }
+  return res.json({
+    code: 200, msg: 'success',
+    data: {
+      public_base_url: { value: process.env.PUBLIC_BASE_URL || '', source: 'env', restart_required: true },
+      cors_origin: { value: process.env.CORS_ORIGIN || '', source: 'env', restart_required: true },
+      tls,
+    },
+  });
+});
+
+// POST deployment：校验（URL 形状 + 两域一致性）→ 生成 .env 安装包行（不写活进程 env）
+router.post('/config/center/deployment', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res) => {
+  const { public_base_url, cors_origin } = req.body || {};
+  const pUrl = public_base_url !== undefined ? String(public_base_url) : process.env.PUBLIC_BASE_URL || '';
+  const cUrl = cors_origin !== undefined ? String(cors_origin) : process.env.CORS_ORIGIN || '';
+  if (!URL_RE_DEPLOY.test(pUrl)) return res.json({ code: 422, msg: 'ERR_FORMAT: PUBLIC_BASE_URL debe ser una URL http(s) absoluta', data: null });
+  if (!URL_RE_DEPLOY.test(cUrl)) return res.json({ code: 422, msg: 'ERR_FORMAT: CORS_ORIGIN debe ser una URL http(s) absoluta', data: null });
+  const pH = new URL(pUrl).hostname;
+  const cH = new URL(cUrl).hostname;
+  if (pH !== cH) {
+    return res.json({ code: 422, msg: `ERR_ORIGIN_MISMATCH: CORS_ORIGIN (${cH}) debe ser el mismo host que PUBLIC_BASE_URL (${pH}) — misma fuente (G-78/G-92)`, data: null });
+  }
+  const db = getDB();
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'deployment_validate', resource: 'config_center', resourceId: pH,
+    details: { host: pH, outcome: 'success', note: 'validado; bundle generado, proceso vivo sin cambios' },
+  });
+  return res.json({
+    code: 200, msg: 'success',
+    data: {
+      valid: true,
+      host: pH,
+      env_bundle: { PUBLIC_BASE_URL: pUrl, CORS_ORIGIN: cUrl }, // 交部署层落 .env + 重启
+      note: 'El backend no cambia el proceso vivo; el paquete lo aplica la capa de despliegue (G-92)',
+    },
+  });
+});
+
+// POST deployment/cert：PEM 上传解析（X509Certificate：subject/SAN/有效期）→ 落私有目录 + 状态摘要入库
+router.post('/config/center/deployment/cert', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, requireReauth, (req, res) => {
+  const db = getDB();
+  const { cert_pem, key_pem } = req.body || {};
+  const cert = String(cert_pem || '');
+  if (!cert.includes('-----BEGIN CERTIFICATE-----')) {
+    return res.json({ code: 422, msg: 'ERR_CERT_PARSE: el PEM no contiene un certificado X.509 válido', data: null });
+  }
+  let parsed;
+  try {
+    const { X509Certificate } = require('node:crypto');
+    parsed = new X509Certificate(cert);
+  } catch (e) {
+    return res.json({ code: 422, msg: 'ERR_CERT_PARSE: certificado ilegible (' + e.message.slice(0, 80) + ')', data: null });
+  }
+  // SAN 提取
+  let san = [];
+  try {
+    const sanLine = (parsed.subjectAltLine || parsed.subjectAltName || '');
+    san = String(sanLine).split(',').map((s) => s.trim().replace(/^DNS:/i, '')).filter(Boolean);
+  } catch { /* 无 SAN */ }
+  const host = process.env.PUBLIC_BASE_URL ? (() => { try { return new URL(process.env.PUBLIC_BASE_URL).hostname; } catch { return null; } })() : null;
+  const match_domain = host ? (parsed.subject.includes(host) || san.includes(host)) : undefined;
+  // 落私有目录（不可公开访问；同 KYC 私有目录模式）
+  const dir = process.env.DEPLOY_PRIVATE_DIR || path.join(__dirname, '..', '..', 'private-deploy');
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  const certPath = path.join(dir, 'server-cert.pem');
+  fs.writeFileSync(certPath, cert, { mode: 0o600 });
+  if (key_pem && String(key_pem).includes('-----BEGIN')) {
+    fs.writeFileSync(path.join(dir, 'server-key.pem'), String(key_pem), { mode: 0o600 });
+  }
+  const validTo = String(parsed.validTo);
+  const daysLeft = Math.round((new Date(validTo) - Date.now()) / 86400000);
+  const summary = { uploaded_at: new Date().toISOString(), subject: String(parsed.subject), san, valid_to: validTo, days_left: daysLeft, match_domain, cert_path: certPath };
+  db.prepare(`INSERT INTO track_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))
+              ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`).run(TLS_STATE_KEY, JSON.stringify(summary));
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'tls_upload', resource: 'config_center', resourceId: host || 'cert',
+    details: { subject: summary.subject, days_left: summary.daysLeft || daysLeft, match_domain, outcome: 'success' },
+  });
+  return res.json({ code: 200, msg: 'success', data: summary });
+});
+
+// POST deployment/install-bundle：生成部署层待执行命令清单（不执行——Node 不改 nginx/DNS/证书安装）
+router.post('/config/center/deployment/install-bundle', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const host = process.env.PUBLIC_BASE_URL ? (() => { try { return new URL(process.env.PUBLIC_BASE_URL).hostname; } catch { return '<tu-dominio>'; } })() : '<tu-dominio>';
+  const steps = [
+    { n: 1, layer: 'DNS', cmd: `Registro A ${host} → IP del servidor (panel de tu registrador)`, done_by: 'usuario/operador' },
+    { n: 2, layer: 'TLS', cmd: `certbot --nginx -d ${host} (o copiar private-deploy/server-*.pem al nginx y reload)`, done_by: 'usuario/operador' },
+    { n: 3, layer: 'nginx', cmd: `server_name ${host}; proxy_pass http://127.0.0.1:<PORT>; static root dist/`, done_by: 'usuario/operador' },
+    { n: 4, layer: 'env', cmd: 'PUBLIC_BASE_URL/CORS_ORIGIN en .env del servidor → systemctl restart blindbox', done_by: 'usuario/operador' },
+  ];
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'install_bundle', resource: 'config_center', resourceId: host,
+    details: { steps: steps.length, executed: false, outcome: 'success' },
+  });
+  return res.json({ code: 200, msg: 'success', data: { host, steps, executed: false, note: 'El paquete es una lista de verificación; la ejecución pertenece a la capa de despliegue' } });
 });
 
 module.exports = router;
