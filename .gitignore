@@ -84,3 +84,4 @@ src/probe/out/
 tests/fixtures/*.db
 tests/fixtures/*.db-shm
 tests/fixtures/*.db-wal
+private-deploy/

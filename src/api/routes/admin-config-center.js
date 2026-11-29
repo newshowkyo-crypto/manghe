@@ -502,8 +502,8 @@ router.post('/config/center/deployment/cert', adminAuth, (req, res, next) => {
   } catch { /* 无 SAN */ }
   const host = process.env.PUBLIC_BASE_URL ? (() => { try { return new URL(process.env.PUBLIC_BASE_URL).hostname; } catch { return null; } })() : null;
   const match_domain = host ? (parsed.subject.includes(host) || san.includes(host)) : undefined;
-  // 落私有目录（不可公开访问；同 KYC 私有目录模式）
-  const dir = process.env.DEPLOY_PRIVATE_DIR || path.join(__dirname, '..', '..', 'private-deploy');
+  // 落私有目录（不可公开访问；同 KYC 私有目录模式——routes/ → api/src → base/private-deploy）
+  const dir = process.env.DEPLOY_PRIVATE_DIR || path.join(__dirname, '..', '..', '..', 'private-deploy');
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   const certPath = path.join(dir, 'server-cert.pem');
   fs.writeFileSync(certPath, cert, { mode: 0o600 });
