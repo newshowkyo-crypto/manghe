@@ -132,7 +132,7 @@ router.post('/attribution/process',(req,res)=>{
  const db=getDB();
  // M6: 内部密钥校验
  const internalKey = req.headers['x-internal-key'] || req.body?.internal_key;
- const expectedKey = process.env.INTERNAL_API_KEY;
+ const expectedKey = require('../lib/credential-resolver').readRuntime('INTERNAL_API_KEY') || '';
  if (!expectedKey || internalKey !== expectedKey) {
    return res.json({code:403,msg:'Se requiere la clave interna.',data:null});
  }
@@ -147,7 +147,7 @@ router.post('/notification/process',(req,res)=>{
  const db=getDB();
  // M6: 内部密钥校验
  const internalKey = req.headers['x-internal-key'] || req.body?.internal_key;
- const expectedKey = process.env.INTERNAL_API_KEY;
+ const expectedKey = require('../lib/credential-resolver').readRuntime('INTERNAL_API_KEY') || '';
  if (!expectedKey || internalKey !== expectedKey) {
    return res.json({code:403,msg:'Se requiere la clave interna.',data:null});
  }

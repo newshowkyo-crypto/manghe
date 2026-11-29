@@ -53,7 +53,26 @@ function getSecret() {
     e.businessCode = 500;
     throw e;
   }
-  return process.env.MX_PSP_SECRET || 'dev-mx-psp-secret'; // 联调期换真实密钥（.env 配置）
+  // Q05/Q11：vault-aware——vault 存在且已配置则优先（轮换即时生效）；否则 env；非生产兜底 dev 值（G-93 生产守卫在上）
+  try {
+    const resolver = require('../../lib/credential-resolver');
+    const { getDB } = require('../../lib/db');
+    const db = (process.env.MX_DB_PATH || process.env.DB_PATH) ? getDB() : null;
+    if (db) {
+      const hasVault = db.prepare("SELECT 1 AS p FROM sqlite_master WHERE type='table' AND name='config_vault'").get();
+      if (hasVault) {
+        const row = db.prepare('SELECT revoked FROM config_vault WHERE key = ?').get('MX_PSP_SECRET');
+        if (row) {
+          const v = resolver.resolveRuntime('MX_PSP_SECRET');
+          if (v && v.value) return v.value;
+        }
+      }
+    }
+  } catch (err) {
+    if (err.code === 'ERR_VAULT_DECRYPT' || err.code === 'ERR_VAULT_NO_MASTER_KEY' || err.code === 'ERR_VAULT_WEAK_MASTER_KEY') throw err;
+    // 表/行缺失等继续走 env
+  }
+  return process.env.MX_PSP_SECRET || 'dev-mx-psp-secret'; // env fallback（vault 未配置时）
 }
 
 module.exports = { createDeposit, checkLimit, CHANNELS, PROVIDERS, getSecret, crypto };
