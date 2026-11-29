@@ -61,7 +61,11 @@ test('M21 (c) 7/8 数字统一：GO-LIVE 文本、共享模块 gate 声明、ext
 });
 
 test('M21 (d) 系统级：dry-run 实跑 15 步全 OK（临时库形态；M36 后 9 gates）', () => {
-  const out = execFileSync('bash', [path.join(API, 'scripts', 'go-live-dry-run.sh')], { cwd: BASE, encoding: 'utf8' });
+  // O03：平台感知——bash 是 Linux 入口的运行时依赖，Windows 无 bash 时标 blocked-environment
+  // 跳过实跑分支（ps1 分支语义由 n07 (c) 与 o02 (b) 覆盖），不 ENOENT 挂掉也不伪造 PASS
+  const { requireBash } = require('./helpers/platform-shell');
+  if (!requireBash('M21(d) go-live-dry-run.sh 实跑')) return;
+  const out = execFileSync('bash', [path.join(API, 'scripts', 'go-live-dry-run.sh')], { cwd: BASE, encoding: 'utf8', timeout: 120000 });
   assert.match(out, /15 PASS \/ 0 FAIL/, '15 步全 OK：' + out.split('\n').filter((l) => l.includes('FAIL') && !l.includes('0 FAIL')).join(';'));
   // M36（G-143）：G9 出金独立闸门加入 → 8→9；与 (c) 三方一致断言联动
   assert.match(out, /9 external gates|8 external gates/, 'gate 声明数与 (c) 一致');

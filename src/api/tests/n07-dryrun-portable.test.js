@@ -60,6 +60,10 @@ test('N07 (c) Windows 真实运行：powershell 执行 ps1，15 PASS / 0 FAIL / 
 });
 
 test('N07 (d) Linux shell 语义不变：bash 运行 .sh 同样 15 PASS / 0 FAIL / 9 gates', () => {
+  // O03：平台感知——Windows 无 bash 时 Linux 分支标 blocked-environment 跳过（ps1 侧语义由 (c) 真实覆盖），
+  // 不 ENOENT 整文件挂、不伪造 PASS
+  const { requireBash } = require('./helpers/platform-shell');
+  if (!requireBash('N07(d) sh 入口实跑')) return;
   const sh = path.join(API, 'scripts', 'go-live-dry-run.sh');
   const out = execFileSync('bash', [sh], { cwd: BASE, encoding: 'utf8', timeout: 120000 });
   assert.match(out, /15 PASS \/ 0 FAIL \/ 9 external gates/, 'sh 结果行');
