@@ -337,4 +337,84 @@ router.post('/config/center/channels/save', adminAuth, (req, res, next) => {
   return res.json({ code: 200, msg: 'success', data: { channel, saved } });
 });
 
+// ───────────────────────── CAPI 与追踪（P11：聚合视图/保存/事件白名单/gate 状态） ─────────────────────────
+
+// CAPI 事件白名单（与 services/capi defaultSettings 的七事件对齐；FirstOpen 主转化恒 on）
+const CAPI_EVENTS = ['PageView', 'Register', 'FirstDeposit', 'FirstOpen', 'Purchase', 'Recycle', 'ROAS_UPDATE'];
+const CAPI_PRIMARY_EVENT = 'FirstOpen';
+
+// GET capi：track_settings.capi 聚合（token 掩码）+ readiness 判据 + G3 gate 状态
+router.get('/config/center/capi', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const capi = require('../services/capi');
+  const s = capi.getSettings(db);
+  const maskToken = (t) => (t && t.length > 4 ? '*'.repeat(String(t).length - 4) + String(t).slice(-4) : '');
+  const metaHas = !!(s.meta && s.meta.access_token);
+  const ttHas = !!(s.tiktok && s.tiktok.access_token);
+  const events = {};
+  for (const name of CAPI_EVENTS) {
+    const m = (s.events && s.events[name]) || {};
+    events[name] = { on: m.on !== false, meta: m.meta || name, tt: m.tt || name, primary: name === CAPI_PRIMARY_EVENT };
+  }
+  // G3 gate 状态（M35 三态口径，本地合成）：凭证齐+mock 关 = READY；否则 PENDING；授权永远来自手签文件（不在此判）
+  const capiReady = !s.track_mock && metaHas && !!(s.meta.pixel_id);
+  const gate = { G3: capiReady
+    ? { state: 'READY', reason: 'track_mock=false + meta token/pixel 配置齐', next: '待用户手签 gate-authorizations.json（G3 条目）' }
+    : { state: 'PENDING', reason: 'track_mock=true 或凭证缺失（meta token/pixel）', next: '在「CAPI 与追踪」配置 token/pixel 并关闭 track_mock' } };
+  return res.json({
+    code: 200, msg: 'success',
+    data: {
+      settings: {
+        track_mock: !!s.track_mock,
+        meta: { pixel_id: (s.meta && s.meta.pixel_id) || '', access_token_masked: maskToken(s.meta && s.meta.access_token), has_token: metaHas, test_event_code: (s.meta && s.meta.test_event_code) || '' },
+        tiktok: { pixel_id: (s.tiktok && s.tiktok.pixel_id) || '', access_token_masked: maskToken(s.tiktok && s.tiktok.access_token), has_token: ttHas, test_event: (s.tiktok && s.tiktok.test_event) || '' },
+        s2s_secret_masked: maskToken(s.s2s_secret),
+      },
+      events,
+      gate,
+    },
+  });
+});
+
+// POST capi：保存（track_mock/meta/tiktok/events 白名单；token 空值保旧；FirstOpen 恒 on）
+router.post('/config/center/capi', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}, (req, res) => {
+  const db = getDB();
+  const capi = require('../services/capi');
+  const { track_mock, meta, tiktok, events } = req.body || {};
+  // 事件白名单 + 主转化守卫
+  if (events !== undefined) {
+    if (!events || typeof events !== 'object') return res.json({ code: 422, msg: 'ERR_BAD_EVENTS: events debe ser un objeto', data: null });
+    for (const name of Object.keys(events)) {
+      if (!CAPI_EVENTS.includes(name)) {
+        return res.json({ code: 422, msg: 'ERR_EVENT_NOT_ALLOWED: evento fuera de lista blanca → ' + name, data: null });
+      }
+    }
+    if (events[CAPI_PRIMARY_EVENT] && events[CAPI_PRIMARY_EVENT].on === false) {
+      return res.json({ code: 422, msg: 'ERR_PRIMARY_EVENT: FirstOpen es la conversión principal y no puede desactivarse', data: null });
+    }
+  }
+  const s = capi.getSettings(db);
+  const patch = {};
+  if (track_mock !== undefined) patch.track_mock = !!track_mock;
+  if (meta) patch.meta = { ...s.meta, ...meta, access_token: (meta.access_token || '').trim() !== '' ? meta.access_token : s.meta.access_token };
+  if (tiktok) patch.tiktok = { ...s.tiktok, ...tiktok, access_token: (tiktok.access_token || '').trim() !== '' ? tiktok.access_token : s.tiktok.access_token };
+  if (events) {
+    const merged = { ...(s.events || {}) };
+    for (const name of Object.keys(events)) merged[name] = { ...(merged[name] || {}), ...events[name] };
+    patch.events = merged;
+  }
+  const next = capi.setSettings(db, patch);
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'capi_save', resource: 'config_center', resourceId: 'capi',
+    details: { track_mock: next.track_mock, events_touched: events ? Object.keys(events) : [], outcome: 'success' },
+  });
+  return res.json({ code: 200, msg: 'success', data: { track_mock: next.track_mock } });
+});
+
 module.exports = router;
