@@ -23,10 +23,12 @@ const ENV_ITEMS = [
   { key: 'SKYDROPX_CLIENT_ID', shape: (v) => v.length >= 8, hint: 'Skydropx client id' },
   { key: 'SKYDROPX_CLIENT_SECRET', shape: (v) => v.length >= 16, hint: 'Skydropx client secret' },
   // O14 四方对账补：G2 或组的另一分支 SKYDROPX_API_KEY（skydropx.js ready() 判据——一个 key 发全承运商）
-  // 与 ESTAFETA_KEY（estafeta.js ready() 判据）此前无形状校验器，shapeOk 退回「非空非占位」兜底——弱校验
-  { key: 'SKYDROPX_API_KEY', shape: (v) => v.length >= 16, hint: 'Skydropx API key（OAuth 或 API Key 二选一，多承运商推荐）' },
-  { key: 'ESTAFETA_KEY', shape: (v) => v.length >= 16, hint: 'Estafeta API key（TPL_MODE=estafeta 分支）' },
-  { key: 'TPL_MODE', shape: (v) => ['mock', 'skydropx', 'estafeta'].includes(v), hint: 'mock|skydropx|estafeta（G-35；生产禁 mock）' },
+  // 与 ESTAFETA_KEY（estafeta.js ready() 判据）此前无形状校验器，shapeOk 退回「非空非占位」兜底——弱校验。
+  // O28 补 when 条件：OAuth 二件已在位时 API_KEY 不必填（或组语义——ready() 任一即用）；
+  // ESTAFETA_KEY 只在 TPL_MODE=estafeta 分支必填；TPL_MODE 有值时校验枚举（缺省时运行时回落 mock，不强填）
+  { key: 'SKYDROPX_API_KEY', shape: (v) => v.length >= 16, hint: 'Skydropx API key（OAuth 或 API Key 二选一，多承运商推荐）', when: (kv) => !(kv.SKYDROPX_CLIENT_ID && kv.SKYDROPX_CLIENT_SECRET) },
+  { key: 'ESTAFETA_KEY', shape: (v) => v.length >= 16, hint: 'Estafeta API key（TPL_MODE=estafeta 分支）', when: (kv) => kv.TPL_MODE === 'estafeta' },
+  { key: 'TPL_MODE', shape: (v) => ['mock', 'skydropx', 'estafeta'].includes(v), hint: 'mock|skydropx|estafeta（G-35；生产禁 mock）', when: (kv) => kv.TPL_MODE !== undefined },
   { key: 'VAPID_PUBLIC_KEY', shape: (v) => v.length >= 40, hint: 'VAPID 公钥' },
   // M02：真实出金（generic 插槽，payout/real.js 事实源）——PAYOUT_MODE=real 时要求
   { key: 'PAYOUT_MODE', shape: (v) => ['real', 'mock'].includes(v), hint: 'real|mock' },
