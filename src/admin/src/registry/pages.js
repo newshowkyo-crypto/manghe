@@ -56,6 +56,8 @@ export const PAGES = [
   { path: '/mx/wallet_ledger', name: 'Movimientos', module: 'MX Management', type: 'custom', component: 'mx/MxWalletLedger' },
   // N47 系统参数：运费 / 出金参数 / 横幅比例 / 客服
   { path: '/mx/system_settings', name: 'Parámetros del sistema MX', module: 'MX Management', type: 'custom', component: 'mx/MxSystemSettings' },
+  // LOOP-P 配置中心：readiness 总览 + 配置盘点 + provider 分组状态
+  { path: '/mx/config_center', name: 'Centro de configuración', module: 'MX Management', type: 'custom', component: 'mx/MxConfigCenter' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Inicio', module: 'Inicio', type: 'dashboard', component: 'Dashboard' },
 

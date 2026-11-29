@@ -29,7 +29,15 @@ const router = express.Router();
 
 // P01 盘点 → 后台索引（一次构建；secret/sensitive/internal 的可见性在 visibilityFor）
 function centerIndex(db) {
-  const vault = vaultHandle(db);
+  let vault = null;
+  try {
+    vault = vaultHandle(db);
+    vault.status(db, '__probe__'); // 探测 vault 表可用性（缺表/缺 key → 降级为「不可用」而非 500）
+  } catch { vault = null; }
+  const vaultStatusSafe = (key) => {
+    if (!vault) return { configured: false, masked: null, version: 0, revoked: false, updated_at: null };
+    try { return vault.status(db, key); } catch { return { configured: false, masked: null, version: 0, revoked: false, updated_at: null }; }
+  };
   const rows = [];
   for (const item of inventory.CONFIG_INVENTORY) {
     const visibility = inventory.visibilityFor(item);
@@ -38,9 +46,8 @@ function centerIndex(db) {
       state = 'unconfigured'; // 服务器内部参数不进后台——恒不可见状态
     } else if (item.store === 'vault' || item.sensitivity === 'secret' || item.sensitivity === 'sensitive') {
       // secret/sensitive 面（vault 键或尚未迁移的 env secret）：以 vault 状态为准
-      const st = vault.status(db, item.key);
-      state = st.configured ? 'pending_verification' : (st.revoked ? 'revoked' : 'unconfigured');
-      if (st.revoked) state = 'revoked';
+      const st = vaultStatusSafe(item.key);
+      state = st.revoked ? 'revoked' : (st.configured ? 'pending_verification' : 'unconfigured');
     } else {
       state = stateOf(db, { key: item.key, store: item.store, sensitivity: item.sensitivity, validate: undefined });
     }
@@ -962,7 +969,7 @@ router.get('/config/center/readiness', adminAuth, (req, res, next) => {
 // real_* 恒 blocked——显示金额/目标/回滚/授权状态但不执行）
 router.post('/config/center/verify', adminAuth, (req, res, next) => {
   req.params.table = 'config_center';
-  return requirePermission('list')(req, res, next);
+  return requirePermission('update')(req, res, next);
 }, (req, res) => {
   const { runVerification } = require('../lib/verification-actions');
   const { action } = req.body || {};

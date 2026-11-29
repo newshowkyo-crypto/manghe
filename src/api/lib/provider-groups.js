@@ -103,8 +103,10 @@ function readValue(env, db, key) {
   try {
     return resolver.resolve(env, db, key);
   } catch (e) {
-    if (e.code === 'ERR_CRED_MISSING' || e.code === 'ERR_VAULT_REVOKED' || e.code === 'ERR_VAULT_MISSING') return null;
-    throw e; // decrypt/no-master-key 显式穿透
+    // vault 不可用（缺表/缺 master key）→ 按该来源无值处理（展示层如实 unconfigured）；
+    // 但真正的解密失败（错 master key）仍显式穿透——不能静默落 env。
+    if (['ERR_CRED_MISSING', 'ERR_VAULT_REVOKED', 'ERR_VAULT_MISSING', 'ERR_VAULT_NO_MASTER_KEY', 'ERR_VAULT_WEAK_MASTER_KEY'].includes(e.code)) return null;
+    throw e;
   }
 }
 

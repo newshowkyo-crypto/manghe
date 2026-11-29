@@ -71,7 +71,7 @@ function readValue(env, db, key) {
   try {
     return resolver.resolve(env, db, key);
   } catch (e) {
-    if (['ERR_CRED_MISSING', 'ERR_VAULT_REVOKED', 'ERR_VAULT_MISSING'].includes(e.code)) return null;
+    if (['ERR_CRED_MISSING', 'ERR_VAULT_REVOKED', 'ERR_VAULT_MISSING', 'ERR_VAULT_NO_MASTER_KEY', 'ERR_VAULT_WEAK_MASTER_KEY'].includes(e.code)) return null;
     throw e;
   }
 }
