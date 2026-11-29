@@ -32,8 +32,9 @@ async function main() {
   fs.mkdirSync(backupDir, { recursive: true });
   const env = (db) => ({ ...process.env, MX_DB_PATH: db, BACKUP_DIR: backupDir });
 
-  // (1) 临时库 + 夹具
-  execFileSync(process.execPath, ['-e', 'const db=require("better-sqlite3")(process.argv[1]);db.exec("CREATE TABLE drill(id INTEGER PRIMARY KEY, v TEXT)");db.prepare("INSERT INTO drill(v) VALUES (?)").run("row-1");db.close();', db1], { timeout: 30000 });
+  // (1) 临时库 + 夹具（O20：cwd 必须 API——-e 脚本 require better-sqlite3 从 src/api/node_modules 解析，
+  //     缺 cwd 时从调用方 cwd（base/）解析 → MODULE_NOT_FOUND；LOOP-N 期由 npm 脚本从 API 目录启动掩盖）
+  execFileSync(process.execPath, ['-e', 'const db=require("better-sqlite3")(process.argv[1]);db.exec("CREATE TABLE drill(id INTEGER PRIMARY KEY, v TEXT)");db.prepare("INSERT INTO drill(v) VALUES (?)").run("row-1");db.close();', db1], { cwd: API, timeout: 30000 });
   step('1 临时库+夹具', fs.existsSync(db1), db1);
 
   // (2) 备份 + .info checksum
@@ -45,7 +46,7 @@ async function main() {
   step('2b .info checksum 在位', /sha256|hash/i.test(infoTxt) && infoTxt.length > 10, infoTxt.slice(0, 120));
 
   // (3) 破坏临时库 1
-  execFileSync(process.execPath, ['-e', 'const db=require("better-sqlite3")(process.argv[1]);db.exec("DROP TABLE drill");db.exec("CREATE TABLE broken(x)");db.close();', db1], { timeout: 30000 });
+  execFileSync(process.execPath, ['-e', 'const db=require("better-sqlite3")(process.argv[1]);db.exec("DROP TABLE drill");db.exec("CREATE TABLE broken(x)");db.close();', db1], { cwd: API, timeout: 30000 });
   step('3 破坏临时库（DROP）', true, 'drill 表已删');
 
   // (4) restore 拒绝受保护库目录（守卫验证——NODE_ENV=staging + 目标在 base/database/ → 拒绝）
@@ -63,7 +64,7 @@ async function main() {
   const restoredSha = sha(db2);
   step('5 restore 恢复 + checksum 一致', backupSha === restoredSha, `backup=${backupSha.slice(0, 12)} restored=${restoredSha.slice(0, 12)}`);
   // 数据内容一致
-  const rows = execFileSync(process.execPath, ['-e', 'const db=require("better-sqlite3")(process.argv[1],{readonly:true});console.log(db.prepare("SELECT count(*) c FROM drill").get().c);db.close();', db2], { encoding: 'utf8', timeout: 30000 }).trim();
+  const rows = execFileSync(process.execPath, ['-e', 'const db=require("better-sqlite3")(process.argv[1],{readonly:true});console.log(db.prepare("SELECT count(*) c FROM drill").get().c);db.close();', db2], { cwd: API, encoding: 'utf8', timeout: 30000 }).trim();
   step('5b 恢复后夹具行在', rows === '1', 'rows=' + rows);
 
   // (6) WAL 清理：关闭连接后 -wal/-shm 不残留
@@ -74,7 +75,7 @@ async function main() {
   //     Windows 子进程 OS 信号派发不可靠（index.js L10 注释）——非生产 + V6_ISOLATED_TEST=1 走
   //     /__test/shutdown 探针触发同一 shutdown 函数；Linux/容器由 L76 矩阵走真实 SIGTERM。
   const db3 = path.join(tmp, 'drill-svc.db');
-  execFileSync(process.execPath, ['-e', 'const db=require("better-sqlite3")(process.argv[1]);db.close();', db3], { timeout: 30000 });
+  execFileSync(process.execPath, ['-e', 'const db=require("better-sqlite3")(process.argv[1]);db.close();', db3], { cwd: API, timeout: 30000 });
   const child = spawn(process.execPath, ['index.js'], { cwd: API, env: { ...process.env, MX_DB_PATH: db3, PORT: '3912', JWT_SECRET: 'n34-drill-secret-16+;', NODE_ENV: 'staging', V6_ISOLATED_TEST: '1' }, stdio: 'ignore' });
   let up = false;
   for (let i = 0; i < 25 && !up; i++) { await new Promise((r) => setTimeout(r, 400)); try { up = (await fetch('http://127.0.0.1:3912/health')).ok; } catch { /* down */ } }
