@@ -945,4 +945,15 @@ router.get('/config/center/materials', adminAuth, (req, res, next) => {
   return res.json({ code: 200, msg: 'success', data: { items: rows } });
 });
 
+// ───────────────────────── readiness/dashboard（P21：与 CLI 同一事实源） ─────────────────────────
+
+// GET readiness：七检查项 + G1–G9 gate 三态（无敏感值——只含状态与稳定 reason 码）
+router.get('/config/center/readiness', adminAuth, (req, res, next) => {
+  req.params.table = 'config_center';
+  return requirePermission('list')(req, res, next);
+}, (req, res) => {
+  const { dashboardSummary } = require('../lib/readiness-dashboard');
+  return res.json({ code: 200, msg: 'success', data: dashboardSummary(getDB(), process.env) });
+});
+
 module.exports = router;
