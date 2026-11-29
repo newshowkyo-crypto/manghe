@@ -43,6 +43,22 @@ async function waitForHealth(timeoutMs = 30000) {
 }
 
 async function main() {
+  // O07：seed 前置自备——MX_DB_PATH 指向的库必须先跑过 init-mx-db --dev-fixtures（12 盒在售+夹具），
+  // 否则服务起来后 fair/list 无在售盒子、track_settings 缺 region_policy 行，e2e 全链假失败。
+  // 幂等：库已 seed 过时 init-mx-db 台账跳过，重复执行无害。生产形态（无盒子在售）不算阻塞——
+  // dev-fixtures 在生产被 init-mx-db 自身拒绝，这里的 seed 只在测试库生效。
+  {
+    const { execFileSync } = require('child_process');
+    console.log('[e2e] 0. 前置 seed（init-mx-db --dev-fixtures 幂等）…');
+    try {
+      execFileSync(process.execPath, ['scripts/init-mx-db.js', '--dev-fixtures'], { cwd: path.dirname(__dirname), stdio: 'pipe', env: process.env, timeout: 180000 });
+    } catch (e) {
+      const tail = String(e.stderr || e.stdout || '').split('\n').filter(Boolean).slice(-3).join(' | ');
+      console.error('[e2e] FATAL: 前置 seed 失败（blocked）——init-mx-db --dev-fixtures 非零: ' + tail);
+      assert('seed 前置', false, 'init-mx-db --dev-fixtures 失败: ' + tail.slice(0, 120));
+      return finish();
+    }
+  }
   console.log('[e2e] 启动 API（MX 独立库）…');
   serverProc = spawn('node', ['index.js'], { cwd: path.dirname(__dirname), stdio: 'ignore', env: process.env });
   const up = await waitForHealth();
