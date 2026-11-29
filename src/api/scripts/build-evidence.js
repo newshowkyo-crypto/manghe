@@ -9,6 +9,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 
 const API = path.resolve(__dirname, '..');
@@ -66,18 +67,26 @@ function main() {
     console.log(`[build-evidence] ${name}: ${pass ? '0 errors' : 'FAIL'} ${r.builtIn || ''}`);
     if (!pass) ok = false;
   }
-  // 依赖指纹：两端 package.json 的 name/version（lock hash 由 release-snapshot 记录）
+  // 依赖指纹：两端 package.json 的 name/version + lockfile sha256（O09：lock hash 进证据，不只字节数）
   evidence.dependencies = {};
   for (const rel of ['src/api', 'src/h5', 'src/admin']) {
     try {
       const pkg = JSON.parse(fs.readFileSync(path.join(BASE, rel, 'package.json'), 'utf8'));
-      evidence.dependencies[pkg.name || rel] = { version: pkg.version, lockBytes: fs.statSync(path.join(BASE, rel, 'package-lock.json')).size };
+      const lockPath = path.join(BASE, rel, 'package-lock.json');
+      let lockSha256 = null;
+      try { lockSha256 = crypto.createHash('sha256').update(fs.readFileSync(lockPath)).digest('hex'); } catch { /* lock 缺失 */ }
+      evidence.dependencies[pkg.name || rel] = { version: pkg.version, lockBytes: fs.statSync(lockPath).size, lockSha256 };
     } catch { /* lock 缺失记录 null */ }
   }
-  const outDir = path.join(DOCS, 'reports', 'LOOP-N');
+  const outDirArg = argv.indexOf('--out') >= 0 ? argv[argv.indexOf('--out') + 1] : null;
+  let evidenceFileName = 'build-evidence.json';
+  // --out 接目录；若以 .json 结尾按「目录+文件名」拆（调用方两种习惯都收）
+  let outDir;
+  if (outDirArg && /\.json$/i.test(outDirArg)) { outDir = path.dirname(path.resolve(outDirArg)); evidenceFileName = path.basename(outDirArg); }
+  else { outDir = path.resolve(outDirArg || path.join(DOCS, 'reports', 'LOOP-N')); evidenceFileName = 'build-evidence.json'; }
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'build-evidence.json'), JSON.stringify(evidence, null, 2) + '\n');
-  console.log(`[build-evidence] 证据落 docs/reports/LOOP-N/build-evidence.json → ${ok ? 'OK' : 'FAIL'}`);
+  fs.writeFileSync(path.join(outDir, evidenceFileName), JSON.stringify(evidence, null, 2) + '\n');
+  console.log(`[build-evidence] 证据落 ${path.join(outDir, evidenceFileName)} → ${ok ? 'OK' : 'FAIL'}`);
   if (argv.includes('--json')) console.log(JSON.stringify({ ok, evidence }, null, 2));
   process.exit(ok ? 0 : 1);
 }
