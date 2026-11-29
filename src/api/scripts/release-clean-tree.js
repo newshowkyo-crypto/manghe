@@ -134,7 +134,7 @@ async function checkBothRepos({ baseDir, docsDir } = {}) {
   if (dOut !== null) {
     for (const p of classify(dOut)) {
       if (/^(node_modules|dist|dev-dist|coverage|tmp)(\/|$)/.test(p)) { docs.ignored.push(p); continue; }
-      if (/^reports\//.test(p) || /^reports$/.test(p)) { docs.pending.push(p); continue; }
+      if (/^reports\//.test(p) || /^reports$/.test(p) || /^external-gates\//.test(p)) { docs.pending.push(p); continue; } // O18：external-gates/ 也是 docs 证据目录（N29 事实源 provider-matrix 等）
       docs.anomaly.push(p);
     }
   }
