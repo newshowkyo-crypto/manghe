@@ -66,6 +66,6 @@ foreach ($g in $defs.GATES) {
   Write-Output "[gate  $($g.id)] EXTERNAL $($g.desc)"
 }
 
-Write-Output "=== GO-LIVE dry-run result: $pass PASS / $fail FAIL / $($defs.GATES.Count) external gates ==="
+Write-Output "=== GO-LIVE dry-run 结果: $pass PASS / $fail FAIL / $($defs.GATES.Count) external gates ==="
 if ($fail -gt 0) { exit 1 }
 exit 0
