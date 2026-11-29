@@ -141,12 +141,31 @@ test('O29 (f) 负向：blocked 卡缺环境证据 → BLOCK（⑩ 语义——bl
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-test('O29 (g) 现场模式：真仓（--protected-sha256 真实指纹 + 31 卡缺 O29–O31）→ BLOCK 且 ⑧ 指纹闸门真实生效', () => {
+test('O29 (g) 真仓形态：临时受保护库指纹一致时通过，缺 O29–O31 仍 BLOCK', () => {
+  const root = makeSandbox();
+  copyDocsInto(root);
+  seedGoodCards(root, { finalO8: true });
+
+  // 构造带 .git 的临时真仓形态，使用临时字节计算指纹。绝不读取或复制项目 protected DB。
+  fs.mkdirSync(path.join(root, 'base', '.git'), { recursive: true });
+  const protectedPath = path.join(root, 'base', 'database', 'blindbox-mx.db');
+  fs.writeFileSync(protectedPath, Buffer.from('o29-temporary-protected-fixture'));
+  const protectedSha = require('crypto').createHash('sha256').update(fs.readFileSync(protectedPath)).digest('hex').toUpperCase();
+  const manifestPath = path.join(root, 'docs', 'reports', 'LOOP-N', 'release-manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  manifest.protected_db = { ...(manifest.protected_db || {}), sha256: protectedSha };
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+
+  for (const card of ['O29', 'O30', 'O31']) fs.rmSync(path.join(root, 'docs', 'reports', 'LOOP-O', `${card}-result.json`));
   let code = 0, out = '';
-  try { out = execFileSync(process.execPath, [VALIDATOR, '--json'], { cwd: API, encoding: 'utf8', timeout: 60000, env: { ...process.env } }); } catch (e) { code = e.status; out = (e.stdout || '') + (e.stderr || ''); }
-  assert.strictEqual(code, 1, '现场（卡未齐）→ 非零');
-  assert.match(out, /缺卡: O(29|30|31)-result\.json/, '现场点名缺卡');
-  // protected DB 指纹闸门：真仓 manifest 有真实 sha——现场跑 ⑧ 通过（否则会多一条指纹 issue）
+  try {
+    out = execFileSync(process.execPath, [VALIDATOR, '--root', root, '--protected-sha256', protectedSha, '--json'], {
+      cwd: API, encoding: 'utf8', timeout: 60000, env: { ...process.env },
+    });
+  } catch (e) { code = e.status; out = (e.stdout || '') + (e.stderr || ''); }
+  assert.strictEqual(code, 1, '临时真仓缺卡 → 非零');
+  assert.match(out, /缺卡: O(29|30|31)-result\.json/, '临时真仓点名缺卡');
   const fingerprintIssues = out.split('\n').filter((l) => /protected DB/.test(l));
-  assert.deepStrictEqual(fingerprintIssues, [], '真仓指纹一致（无 ⑧ issue）: ' + fingerprintIssues.join(';'));
+  assert.deepStrictEqual(fingerprintIssues, [], '临时真仓指纹一致（无 ⑧ issue）: ' + fingerprintIssues.join(';'));
+  fs.rmSync(root, { recursive: true, force: true });
 });
