@@ -80,22 +80,34 @@ test('L06 (e) e2e/wiring 断言非恒真抽查：关键失败路径断言可变�
   assert.ok(/function check\(/.test(wireSrc) && /exitCode/.test(wireSrc), 'wiring check 计入 exitCode');
 });
 
+/** 端口 busy 探测：net socket 连接成功=busy。不用全局 fetch——undici keep-alive 池的
+ *  未决连接在 test promise resolve 后让 runner 误判「Promise resolution still pending」
+ *  （cancelledByParent，R03 分片全量实测）；socket 显式 destroy 不留句柄。 */
+function probeBusyPort(port, timeoutMs = 500) {
+  return new Promise((resolve) => {
+    const s = net.connect(port, '127.0.0.1');
+    const done = (v) => { s.destroy(); resolve(v); };
+    s.once('connect', () => done(true));
+    s.once('error', () => resolve(false));
+    const t = setTimeout(() => done(false), timeoutMs);
+    s.once('close', () => clearTimeout(t));
+  });
+}
+
 test('L06 (f) 临时端口绑定（行为）：3000 空闲时 e2e 可用；3000 被占 → regression-all blocked 判定条件成立', async () => {
   // R03（顺序串扰修复）：同批组合跑时 o07(b) 真跑 e2e 起服务/刚退出，3000 可能处于
   // 「别的进程监听中（e2e 服务还在清理）或 TIME_WAIT 未褪」——直接 listen(3000) 偶发
-  // EADDRINUSE uncaughtException 且把「环境脏」误判成断言失败。改分两步、各带错误处理：
-  //   ① 若 3000 已被监听（fetch 200/连通）→ 环境本就 busy，断言目标（busy=true）已成立，直接通过；
-  //   ② 空闲时才自绑 3000 验证「自绑后 health 探测失败」——listen 失败（EADDRINUSE 竞态回声）按环境 busy 处理。
-  let probeBusy = false;
-  try { await fetch('http://127.0.0.1:3000/health', { signal: AbortSignal.timeout(300) }); probeBusy = true; } catch { /* 连不通 → 空闲态 */ }
-  if (probeBusy) { assert.strictEqual(true, true, '3000 已有监听者——busy 判定成立（环境级验证）'); return; }
+  // EADDRINUSE uncaughtException 且把「环境脏」误判成断言失败。分步：
+  //   ① 探测 3000 已有监听者 → busy 判定成立，直接过；
+  //   ② 空闲才自绑 3000 验证「自绑后 busy 探测为真」——绑定遇竞态回声按 busy 处理。
+  if (await probeBusyPort(3000)) { assert.ok(true, '3000 已有监听者——busy 判定成立（环境级验证）'); return; }
   const srv = net.createServer(() => {});
   let bound = false;
   try { await new Promise((res, rej) => { srv.once('error', rej); srv.listen(3000, '127.0.0.1', res); }); bound = true; }
-  catch { /* EADDRINUSE 竞态回声（o07 e2e 收尾窗口）→ busy 判定同样成立 */ }
-  if (!bound) { srv.close(); assert.strictEqual(true, true, '自绑遇竞态占用——busy 判定成立'); return; }
-  let busy = false;
-  try { await fetch('http://127.0.0.1:3000/health', { signal: AbortSignal.timeout(300) }); } catch { busy = true; }
-  await new Promise((r) => srv.close(r));
-  assert.strictEqual(busy, true, '3000 被无关进程占用时 health 探测失败——preflight 判 blocked 的现实依据');
+  catch { srv.close(); /* EADDRINUSE 竞态回声（o07 e2e 收尾窗口）→ busy 判定同样成立 */ }
+  if (!bound) { assert.ok(true, '自绑遇竞态占用——busy 判定成立'); return; }
+  const busy = await probeBusyPort(3000);
+  await new Promise((r) => srv.close(() => r()));
+  srv.unref();
+  assert.ok(busy, '3000 被无关进程占用时探测失败——preflight 判 blocked 的现实依据');
 });
