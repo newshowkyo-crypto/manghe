@@ -32,15 +32,15 @@
           <el-input v-model="field.input" :type="isSecret(field) ? 'password' : 'text'" :show-password="isSecret(field)" :placeholder="field.present ? 'Escribe para reemplazar' : 'Pega el valor aquí'" />
           <el-button v-if="field.present" text type="danger" @click="revoke(field.key)">Retirar</el-button>
         </div>
-        <div class="card-actions"><el-button type="primary" :loading="group.saving" @click="saveGroup(group)">Guardar cambios</el-button><el-button :loading="group.checking" @click="dryRun(group)">Comprobar</el-button></div>
-        <el-alert v-if="group.message" :type="group.messageType" :closable="false" class="group-message" :title="group.message" />
+        <div class="card-actions"><el-button type="primary" :loading="groupMessage(group.name)?.saving" @click="saveGroup(group)">Guardar cambios</el-button><el-button :loading="groupMessage(group.name)?.checking" @click="dryRun(group)">Comprobar</el-button></div>
+        <el-alert v-if="groupMessage(group.name)?.message" :type="groupMessage(group.name)?.messageType" :closable="false" class="group-message" :title="groupMessage(group.name)?.message" />
       </el-card>
     </div>
   </section>
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import api from '../../utils/api'
 
@@ -48,6 +48,10 @@ const loading = ref(false)
 const confirmPassword = ref('')
 const providerData = ref({})
 const channelData = ref({})
+// 组级 UI 状态（saving/checking/message）按组名存响应式 record——computed 每次重算产生新对象，
+// 直接写在派生 group 上不持久（T05 实测：保存/Comprobar 的提示永不显示）。
+const groupUi = reactive({})
+function groupMessage(name) { return groupUi[name] || {} }
 
 const PROVIDER_META = {
   'psp.dlocal': ['Cobros con dLocal', 'Cuenta para recibir pagos de usuarios.'],
@@ -79,7 +83,11 @@ function isSecret(field) { return field.sensitivity === 'secret' || field.sensit
 function friendly(key, fallback) { const map = { DLOCAL_LOGIN: 'Identificador de cuenta', DLOCAL_TRANS_KEY: 'Clave de transacción', DLOCAL_SECRET: 'Secreto de firma', GENERIC_PSP_BASE_URL: 'Dirección del PSP', GENERIC_PSP_API_KEY: 'API key', GENERIC_PSP_SECRET: 'Secreto del PSP', GENERIC_PAYOUT_BASE_URL: 'Dirección de pagos', GENERIC_PAYOUT_API_KEY: 'API key de pagos', GENERIC_PAYOUT_SECRET: 'Secreto de pagos', SKYDROPX_CLIENT_ID: 'Client ID', SKYDROPX_CLIENT_SECRET: 'Client secret', SKYDROPX_API_KEY: 'API key', ESTAFETA_KEY: 'API key', SMS_TWILIO_ACCOUNT_SID: 'Account SID', SMS_TWILIO_AUTH_TOKEN: 'Auth token', SMS_TWILIO_FROM: 'Número de origen', SMS_ALIYUN_ACCESS_KEY_ID: 'Access Key ID', SMS_ALIYUN_ACCESS_KEY_SECRET: 'Access Key Secret', SMS_ALIYUN_SIGN_NAME: 'Nombre de firma', SMS_ALIYUN_TEMPLATE_CODE: 'Plantilla', VAPID_PUBLIC_KEY: 'Clave pública', VAPID_PRIVATE_KEY: 'Clave privada', VAPID_SUBJECT: 'Correo de contacto', FX_URL: 'Fuente de tipo de cambio' }; return map[key] || fallback || key }
 function groupType(state) { return state === 'ready' ? 'success' : 'warning' }
 function groupLabel(state) { return state === 'ready' ? 'Configurado' : 'Pendiente' }
-function message(group, text, type = 'success') { group.message = text; group.messageType = type }
+function groupUiOf(name) {
+  if (!groupUi[name]) groupUi[name] = { saving: false, checking: false, message: '', messageType: 'info' }
+  return groupUi[name]
+}
+function message(group, text, type = 'success') { const ui = groupUiOf(group.name); ui.message = text; ui.messageType = type }
 
 async function load() {
   loading.value = true
@@ -91,18 +99,18 @@ async function saveGroup(group) {
   if (!confirmPassword.value) { ElMessage.warning('Escribe tu contraseña de administrador antes de guardar'); return }
   const values = Object.fromEntries(group.fields.filter((f) => f.input.trim()).map((f) => [f.key, f.input]))
   if (!Object.keys(values).length) { ElMessage.info('No hay cambios para guardar'); return }
-  group.saving = true
+  groupUiOf(group.name).saving = true
   try {
     const url = group.channel ? '/config/center/channels/save' : '/config/center/providers/save'
     const body = group.channel ? { channel: group.name, values, confirm_password: confirmPassword.value } : { group: group.name, values, confirm_password: confirmPassword.value }
     await api.post(url, body); group.fields.forEach((f) => { f.input = '' }); message(group, 'Guardado de forma segura'); await load()
   } catch { message(group, 'No se pudo guardar. Revisa la contraseña y el formato.', 'error') }
-  group.saving = false
+  groupUiOf(group.name).saving = false
 }
 async function dryRun(group) {
-  group.checking = true
+  groupUiOf(group.name).checking = true
   try { const url = group.channel ? '/config/center/channels/dry-run' : '/config/center/providers/dry-run'; const body = group.channel ? { channel: group.name } : { group: group.name }; const r = await api.post(url, body); message(group, r.data?.ok ? 'Comprobación local correcta' : 'Faltan datos o hay un formato incorrecto', r.data?.ok ? 'success' : 'warning') } catch { message(group, 'No se pudo comprobar ahora', 'error') }
-  group.checking = false
+  groupUiOf(group.name).checking = false
 }
 async function revoke(key) {
   if (!confirmPassword.value) { ElMessage.warning('Escribe tu contraseña de administrador antes de retirar una credencial'); return }
