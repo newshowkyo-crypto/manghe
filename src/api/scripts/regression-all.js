@@ -34,8 +34,9 @@ function judge(no, code, out) {
   switch (no) {
     case 1: {
       // L80：兼容两种 reporter——TAP（# pass/# fail）与 spec（ℹ pass/ℹ fail，pipe 下 node --test 默认）
-      const p = s.match(/# pass (\d+)/) || s.match(/ℹ pass (\d+)/);
-      const f = s.match(/# fail (\d+)/) || s.match(/ℹ fail (\d+)/);
+      // R10：兼容分片 runner 的 [shards] JSON 汇总行（"totals":{"pass":N,"fail":M,...}）
+      const p = s.match(/# pass (\d+)/) || s.match(/ℹ pass (\d+)/) || s.match(/"totals":\{"pass":(\d+)/);
+      const f = s.match(/# fail (\d+)/) || s.match(/ℹ fail (\d+)/) || s.match(/"fail":(\d+)/);
       const passN = p ? Number(p[1]) : null;
       const failN = f ? Number(f[1]) : null;
       const ok = code === 0 && (failN === 0 || (failN === null && /# fail 0/.test(s)));
@@ -76,7 +77,10 @@ function summarize(items, { npmTestOut = '' } = {}) {
 }
 
 const ITEMS = [
-  { name: '全量测试', cmd: 'npm test', cwd: API },
+  // R08/R10 接线：全量项走分片 runner（每文件独立子进程·唯一 temp MX_DB_PATH·显式 timeout）——
+  // npm test 直跑形态 299 文件共享单一 MX_DB_PATH，写库测试顺序互踩必然不稳（FINAL 轮实测 85 fail vs 分片 0 fail）。
+  // 分片自带汇总与退出码语义（fail>0 → exit 1），judge(1) 对 TAP 的 pass/fail 解析兼容其 stdout 尾行。
+  { name: '全量测试', cmd: 'node scripts/run-tests-shards.cjs', cwd: API },
   { name: 'e2e', cmd: 'node scripts/e2e-smoke.js', cwd: API },
   { name: '接线检查', cmd: 'node scripts/wiring-check.js', cwd: API },
   { name: 'H5 构建', cmd: 'npm run build', cwd: path.join(REPO, 'base/src/h5') },
