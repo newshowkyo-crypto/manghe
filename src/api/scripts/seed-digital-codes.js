@@ -31,7 +31,14 @@ function main() {
       const have = cnt.get(r.id).c;
       const need = Math.max(0, PER_SKU - have); // 幂等：只补缺口
       for (let i = 0; i < need; i++) {
-        inserted += ins.run(r.id, codeStr()).changes;
+        // R08：随机码 UNIQE(code,vendor) 单轮 ~1.6 万行有 ~3-4% 概率内部碰撞（生日悖论），
+        // INSERT OR IGNORE 会静默吞掉 1 行 → total 差 1 → 底线判定误 FAIL（N54/N11 flake 实锤）。
+        // 碰撞时重生成再插（changes=0 视为碰撞），至多 5 次——幂等语义与码格式不变。
+        for (let attempt = 0; attempt < 5; attempt++) {
+          const changes = ins.run(r.id, codeStr()).changes;
+          if (changes > 0) { inserted += changes; break; }
+          if (attempt === 4) throw new Error(`[seed-digital-codes] 码连续 5 次碰撞（概率异常）goods_id=${r.id}`);
+        }
       }
     }
   });
