@@ -158,4 +158,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { judge, summarize, ITEMS, preflightE2eBlocked };
+module.exports = { judge, summarize, ITEMS, preflightE2eBlocked, runItem };
