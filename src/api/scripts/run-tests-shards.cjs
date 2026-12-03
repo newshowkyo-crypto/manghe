@@ -63,7 +63,9 @@ function runShard(file) {
   const runDir = fs.mkdtempSync(path.join(os.tmpdir(), 'r-shard-'));
   const dbPath = path.join(runDir, `shard-${crypto.randomBytes(4).toString('hex')}.db`);
   const env = { ...process.env, MX_DB_PATH: dbPath };
-  if (!env.JWT_SECRET) env.JWT_SECRET = 'r-shard-default-secret-16+;';
+  // R10：宿主 JWT_SECRET 短于 16 位（lib/secret 加载期 FATAL 线）时强制兜底覆盖——
+  // 发车 env 传短 secret 会让整批「require 链过 secret 校验」的文件整文件炸（85 fail 实测），不能沿用
+  if (!env.JWT_SECRET || String(env.JWT_SECRET).length < 16) env.JWT_SECRET = 'r-shard-default-secret-16+;';
   delete env.NODE_TEST_CONTEXT;
   delete env.NODE_TEST_WORKER_ID;
   return new Promise((resolve) => {
