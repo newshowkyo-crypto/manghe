@@ -57,6 +57,8 @@ async function withApi(fn) {
   try { await fn(dbFile); } finally {
     fetch(`http://127.0.0.1:${PORT}/__test/shutdown`).catch(() => {});
     await Promise.race([new Promise((r) => child.once('exit', r)), new Promise((r) => setTimeout(r, 15000))]);
+    // R08：SIGKILL 最终兜底（race 超时分支的孤儿防线，已退出时无害）
+    try { child.kill('SIGKILL'); } catch { /* 已退 */ }
     for (let i = 0; i < 5; i++) { await new Promise((r) => setTimeout(r, 400)); try { fs.rmSync(tmp, { recursive: true, force: true }); break; } catch { /* retry */ } }
   }
 }
