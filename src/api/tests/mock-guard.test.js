@@ -4,7 +4,11 @@ const { test, beforeEach, afterEach } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const Database = require('better-sqlite3');
+// R15（G-90 加载期陷阱）：第 11 行 require routes/callback-mx → lib/db 模块加载即解析
+// MX_DB_PATH——宿主无哑路径时 exit(90) 整文件红（裸 node --test 单文件复现）。加载前设哑路径兜底。
+process.env.MX_DB_PATH = process.env.MX_DB_PATH || path.join(os.tmpdir(), 'mockguard-dummy.db');
 const guard = require('../lib/mock-guard');
 const psp = require('../services/mx-psp');
 const sign = require('../services/mx-psp/sign');
