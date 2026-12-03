@@ -56,8 +56,9 @@ function judge(no, code, out) {
 function summarize(items, { npmTestOut = '' } = {}) {
   const failed = items.filter((i) => !i.pass).map((i) => i.name);
   const pass1 = items.find((i) => i.name === '全量测试');
-  const pm = String(npmTestOut).match(/# pass (\d+)/) || String(npmTestOut).match(/ℹ pass (\d+)/);
-  const sm = String(npmTestOut).match(/# skipped (\d+)/) || String(npmTestOut).match(/ℹ skipped (\d+)/);
+  // R10：数字提取兼容分片 runner 的 [shards] totals JSON（TAP/spec 形态保持）
+  const pm = String(npmTestOut).match(/# pass (\d+)/) || String(npmTestOut).match(/ℹ pass (\d+)/) || String(npmTestOut).match(/"totals":\{"pass":(\d+)/);
+  const sm = String(npmTestOut).match(/# skipped (\d+)/) || String(npmTestOut).match(/ℹ skipped (\d+)/) || String(npmTestOut).match(/"skipped":(\d+)/);
   const e2e = items.find((i) => i.name === 'e2e');
   const wiring = items.find((i) => i.name === '接线检查');
   const json = {
