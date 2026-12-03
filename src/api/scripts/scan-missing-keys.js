@@ -70,7 +70,8 @@ function main() {
   console.log(`[scan-keys] 代码引用 ${r.codeUsed} 个，误报过滤后缺 key: ${r.realCodeMissing.length}`);
   for (const k of r.codeMissing.slice(0, 20)) console.log('  缺: ' + k);
   const report = [`# missing-keys ${new Date().toISOString()}`, `# base es-MX keys: ${r.baseCount}`, ...r.issues.map((i) => '# ' + i), '', ...r.codeMissing.map((k) => 'MISSING ' + k)];
-  fs.writeFileSync(path.join(REPO, 'docs/reports/LOOP-C/missing-keys.txt'), report.join('\n'));
+  // R19：证据落点 SCAN_KEYS_OUT 可覆盖（默认 docs 契约不变）
+  fs.writeFileSync(process.env.SCAN_KEYS_OUT || path.join(REPO, 'docs/reports/LOOP-C/missing-keys.txt'), report.join('\n'));
   // N53：包间不一致（issues 非空）与代码引用缺键，任一存在即 FAIL + 退出码 1
   if (r.issues.length || r.realCodeMissing.length) {
     console.error('[scan-keys] FAIL: ' + (r.issues.length ? r.issues[0] : '存在缺 key'));

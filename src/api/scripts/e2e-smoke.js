@@ -282,7 +282,8 @@ function finish() {
   const pass = results.filter((r) => r.pass).length;
   console.log(`\n[e2e] 结果: ${pass}/${results.length} PASS`);
   const fs = require('fs');
-  fs.writeFileSync(path.join(__dirname, '../../../../docs/reports/e2e-smoke.txt'),
+  // R19：证据落点 E2E_OUT 可覆盖（默认 docs 契约不变）——测试运行可指 temp 避免污染 docs 工作区
+  fs.writeFileSync(process.env.E2E_OUT || path.join(__dirname, '../../../../docs/reports/e2e-smoke.txt'),
     `# e2e-smoke ${new Date().toISOString()}\n` + results.map((r) => (r.pass ? 'PASS' : 'FAIL') + ' ' + r.name + (r.detail ? ' — ' + r.detail : '')).join('\n'));
   if (serverProc) { try { serverProc.kill(); } catch { /* ignore */ } }
   cleanupOrphanListeners();

@@ -179,9 +179,11 @@ async function main() {
   }
   try { proc.kill(); } catch { /* ignore */ }
 
-  fs.writeFileSync(path.join(REPO, 'docs/reports/LOOP-B/wiring-check.txt'),
+  // R19：证据落点 WIRING_OUT 可覆盖（默认 docs 契约不变）
+  const wiringOut = process.env.WIRING_OUT || path.join(REPO, 'docs/reports/LOOP-B/wiring-check.txt');
+  fs.writeFileSync(wiringOut,
     `# wiring-check ${new Date().toISOString()}\n` + results.map((r) => (r.pass ? 'PASS' : 'FAIL') + ' ' + r.name + (r.detail ? ' — ' + r.detail : '')).join('\n'));
-  console.log(`\n[wiring] 结果: ${results.filter((r) => r.pass).length}/${results.length} PASS → docs/reports/LOOP-B/wiring-check.txt`);
+  console.log(`\n[wiring] 结果: ${results.filter((r) => r.pass).length}/${results.length} PASS → ${wiringOut}`);
   process.exit(exitCode);
 }
 
