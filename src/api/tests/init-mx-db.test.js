@@ -50,7 +50,8 @@ test('N54 非生产带 --dev-fixtures：盒子在售 + 18800009999 has_password=
   const db = tmpdb('dev.db');
   const r = spawnSync(NODE, [INIT, '--dev-fixtures'], { cwd: API, encoding: 'utf8', timeout: 240000,
     env: { ...process.env, MX_DB_PATH: db, NODE_ENV: 'development', PATH: process.env.PATH } });
-  assert.strictEqual(r.status, 0, String(r.stdout || '').slice(-400));
+  // R01：断言消息带 stdout+stderr+signal——子进程异常退出（flake）时不再只有 stdout 尾、stderr 不丢
+  assert.strictEqual(r.status, 0, `status=${r.status} signal=${r.signal}\n[stdout tail]\n${String(r.stdout || '').slice(-400)}\n[stderr tail]\n${String(r.stderr || '').slice(-400)}`);
   assert.strictEqual(count(db, 'SELECT count(*) c FROM blind_box WHERE id >= 8001 AND status = 1'), 12, '盒子全在售');
   const Database = require(path.join(API, 'node_modules', 'better-sqlite3'));
   const d = new Database(db, { readonly: true });
