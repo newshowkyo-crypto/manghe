@@ -31,6 +31,7 @@ const F = {
 export const PAGES = [
   // ==================== MX Management（J18） ====================
   { path: '/mx/launch_center', name: 'Inicio operativo', module: 'Operación diaria', type: 'custom', component: 'mx/MxLaunchCenter' },
+  { path: '/mx/credentials', name: 'Credenciales reales', module: 'Operación diaria', type: 'custom', component: 'mx/MxCredentialCenter' },
   { path: '/mx/uif_reports', name: 'Avisos UIF', module: 'MX Management', type: 'custom', component: 'mx/MxUifReports' },
   { path: '/mx/kyc_review', name: 'Verificación de identidad', module: 'MX Management', type: 'custom', component: 'mx/MxKycReview' },
   { path: '/mx/cashout_review', name: 'Revisión de retiros', module: 'MX Management', type: 'custom', component: 'mx/MxCashoutReview' },

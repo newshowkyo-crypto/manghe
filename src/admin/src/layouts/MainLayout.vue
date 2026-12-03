@@ -85,6 +85,7 @@ const modules = computed(() => {
   const m = {}
   const dailyPaths = new Set([
     '/mx/launch_center',
+    '/mx/credentials',
     '/mx/shipping_desk',
     '/mx/cashout_review',
     '/mx/kyc_review',

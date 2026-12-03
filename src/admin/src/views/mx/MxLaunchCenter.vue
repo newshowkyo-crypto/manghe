@@ -52,9 +52,9 @@ const dash = ref(null)
 const infra = ref({ kms: null, agent: null, backup: null })
 
 const tasks = computed(() => [
-  { id: 'payments', title: 'Cobrar', description: 'Configura el proveedor de pagos y comprueba que puede recibir una orden.', action: gateAction('G1'), button: 'Configurar pagos', path: '/mx/config_center', icon: CreditCard, state: gateState('G1') },
-  { id: 'shipping', title: 'Enviar premios', description: 'Conecta la paquetería y valida una guía de prueba.', action: gateAction('G2'), button: 'Configurar envíos', path: '/mx/config_center', icon: Van, state: gateState('G2') },
-  { id: 'messages', title: 'Mensajes y marketing', description: 'Activa SMS, notificaciones y eventos de marketing cuando tengas sus cuentas.', action: gateAction('G3', 'G4', 'G5'), button: 'Configurar canales', path: '/mx/config_center', icon: ChatDotRound, state: groupState(['G3', 'G4', 'G5']) },
+  { id: 'payments', title: 'Cobrar', description: 'Configura el proveedor de pagos y comprueba que puede recibir una orden.', action: gateAction('G1'), button: 'Abrir credenciales', path: '/mx/credentials', icon: CreditCard, state: gateState('G1') },
+  { id: 'shipping', title: 'Enviar premios', description: 'Conecta la paquetería y valida una guía de prueba.', action: gateAction('G2'), button: 'Abrir credenciales', path: '/mx/credentials', icon: Van, state: gateState('G2') },
+  { id: 'messages', title: 'Mensajes y marketing', description: 'Activa SMS, notificaciones y eventos de marketing cuando tengas sus cuentas.', action: gateAction('G3', 'G4', 'G5'), button: 'Abrir credenciales', path: '/mx/credentials', icon: ChatDotRound, state: groupState(['G3', 'G4', 'G5']) },
   { id: 'domain', title: 'Dominio y seguridad', description: 'Comprueba dominio, certificado, KMS y respaldo antes de publicar.', action: domainAction(), button: 'Revisar seguridad', path: '/mx/ops_center', icon: Lock, state: infraState.value },
   { id: 'compliance', title: 'Legal y retiros', description: 'Sube documentos, termina AML y prepara el proceso de retiro.', action: gateAction('G7', 'G9'), button: 'Revisar cumplimiento', path: '/mx/config_center', icon: DocumentChecked, state: groupState(['G7', 'G9']) },
   { id: 'publish', title: 'Publicar', description: 'Solo aparece listo cuando todas las comprobaciones y autorizaciones son válidas.', action: publishAction(), button: 'Ver comprobaciones', path: '/mx/config_center', icon: Promotion, state: publishState.value },
