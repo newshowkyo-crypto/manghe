@@ -186,11 +186,12 @@ function main() {
   for (const r of rows) console.log(`  ${r.state.padEnd(10)} ${r.id} ${r.name} | ${r.next}`);
   console.log(plan.join('\n'));
   const count = (s) => rows.filter((r) => r.state === s).length;
-  console.log(`[external-gate-report] ${rows.length} gates: AUTHORIZED=${count('AUTHORIZED')} READY=${count('READY')} PENDING=${count('PENDING')} → 证据归 docs/reports/LOOP-L/external-gates.txt`);
+  const evPath = process.env.EXTERNAL_GATE_OUT || path.resolve(__dirname, '..', '..', '..', '..', 'docs', 'reports', 'LOOP-L', 'external-gates.txt'); // 默认 docs 契约（L79(c) 断言）；R19：环境变量可指 temp 避免测试运行污染 docs 工作区
+  console.log(`[external-gate-report] ${rows.length} gates: AUTHORIZED=${count('AUTHORIZED')} READY=${count('READY')} PENDING=${count('PENDING')} → 证据归 ${evPath}`);
   console.log('[external-gate-report] 手签只在条件满足后生效：授权文件不能绕过缺前置（G-142）');
-  const dir = path.resolve(__dirname, '..', '..', '..', '..', 'docs', 'reports', 'LOOP-L'); // scripts→api→src→base→根/docs
+  const dir = path.dirname(evPath);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'external-gates.txt'),
+  fs.writeFileSync(evPath,
     `# external gates ${new Date().toISOString()}（--dry-run 报告；真实动作由用户触发）\n` +
     `# 解锁链强制化（M35/G-142）：手签只在条件满足后生效——授权文件不能绕过缺前置\n` +
     rows.map((r) => `${r.state} ${r.id} ${r.name} — requires: ${r.requires.join(', ')} — rollback: ${r.rollback}` +
