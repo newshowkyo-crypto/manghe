@@ -26,7 +26,19 @@ const CONCURRENCY = Math.max(1, Number(get('--concurrency', '1'))); // 默认串
 const TIMEOUT_MS = Math.max(30000, Number(get('--timeout', String(6 * 60 * 1000))));
 const OUT_DIR = get('--out', null);
 const asJson = argv.includes('--json');
-const positional = argv.filter((a, i) => !a.startsWith('--') && (i === 0 || !argv[i - 1].startsWith('--')));
+// 位置参数=测试文件：排除全部 --opt 及其「取值」位（--concurrency/--timeout/--out 三项带值）。
+// 不能只看前一个元素是否 -- 开头——--json 是无值 flag，其后的文件会被误判为它的取值（R02 实测）。
+const VALUE_OPTS = new Set(['--concurrency', '--timeout', '--out']);
+const positional = argv.filter((a, i) => {
+  if (a.startsWith('--')) return false;
+  let j = i - 1;
+  while (j >= 0 && argv[j].startsWith('--')) {
+    if (VALUE_OPTS.has(argv[j])) return false; // 紧跟取值型 flag → 是它的值
+    if (argv[j] === '--json') break; // 无值 flag 不吃后面的位置参数
+    j--;
+  }
+  return true;
+});
 
 // 1) 测试文件集：显式文件参数，或内部枚举展开 tests/**/*.test.js（零 shell glob 依赖）
 function listTestFiles() {
