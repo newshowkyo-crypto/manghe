@@ -8,6 +8,10 @@ const Database = require('better-sqlite3');
 const { spawnSync } = require('child_process');
 
 const API = path.resolve(__dirname, '..');
+// R03（G-90 加载期陷阱，LOOP-L 同族）：本文件第 11 行 require commercial-readiness → lib/db
+// 模块加载即解析 MX_DB_PATH——宿主进程无哑路径时 exit(90) 整文件红（单跑裸 node --test 无 runner
+// 哑路径即复现）。加载前设哑路径兜底（os.tmpdir 假文件，不打开任何真实库）。
+process.env.MX_DB_PATH = process.env.MX_DB_PATH || path.join(os.tmpdir(), 'golive-dummy.db');
 const { buildItems, subtotals } = require('../scripts/commercial-readiness');
 const { fixtureDbPath } = require('./helpers/repo-paths'); // L04
 

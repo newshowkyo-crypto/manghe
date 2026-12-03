@@ -24,7 +24,9 @@ const { execSync, spawn } = require('child_process');
 
 const REPO = path.resolve(__dirname, '../../../..');
 const API = path.join(REPO, 'base/src/api');
-const OUT_FILE = path.join(REPO, 'docs/reports/LOOP-K/regression-all.txt');
+// R04：证据落点默认系统 temp（测试运行不污染 docs 工作区——LOOP-R 收口时按需归档）；
+// 显式 REGRESSION_OUT 覆盖（FINAL 收口证据链仍可指到 docs 仓）。
+const OUT_FILE = process.env.REGRESSION_OUT || path.join(require('os').tmpdir(), `regression-all-${Date.now()}.txt`);
 
 /** 单项判定（可测）：由项号 + 退出码 + 输出判通过 */
 function judge(no, code, out) {
@@ -87,11 +89,15 @@ const ITEMS = [
 function runItem(item) {
   // 同步跑够用：每一项输出最后 40 行进缓冲供判定；完整输出由 npm test 等自身写文件，本脚本写汇总。
   // N09：shell 不写死 bash——命令都是 npm/node 形态，平台默认 shell 即可（Windows cmd.exe / POSIX sh）
+  // R04：每项显式 timeout——npm test 卡住（fixture 竞态/端口悬挂）时不再永久挂死整条链；
+  //      超时项判不过并注明 timeout（判 pass 的 judge 因 exit≠0 自然变红）。默认 40 分钟（全量 npm test 基线 ~25 分钟）。
+  const timeoutMs = Number(process.env.REGRESSION_ITEM_TIMEOUT_MS) || 40 * 60 * 1000;
   try {
-    const out = execSync(item.cmd, { cwd: item.cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: process.env });
+    const out = execSync(item.cmd, { cwd: item.cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: process.env, timeout: timeoutMs, killSignal: 'SIGKILL' });
     return { code: 0, out };
   } catch (e) {
-    return { code: e.status || 1, out: String(e.stdout || '') + String(e.stderr || '') };
+    const timedOut = e.signal === 'SIGKILL' && (e.status === null || e.status === undefined);
+    return { code: e.status || 1, out: String(e.stdout || '') + String(e.stderr || '') + (timedOut ? `\n[regression-all] 项超时（>${Math.round(timeoutMs / 60000)}min）被强制终止` : '') };
   }
 }
 
