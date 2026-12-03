@@ -49,6 +49,8 @@ async function withApi(fn) {
     server.close();
     fetch(`http://127.0.0.1:${PORT}/__test/shutdown`).catch(() => {});
     await Promise.race([new Promise((r) => child.once('exit', r)), new Promise((r) => setTimeout(r, 15000))]);
+    // R08：race 超时分支 SIGKILL 兜底（shutdown 探针失败时的孤儿防线，已退出时无害）
+    try { child.kill('SIGKILL'); } catch { /* 已退 */ }
     await new Promise((r) => setTimeout(r, 400));
     fs.rmSync(tmp, { recursive: true, force: true });
   }
