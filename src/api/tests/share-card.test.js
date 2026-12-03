@@ -17,7 +17,9 @@ process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret';
 // ───────── (a) 路由：一次性临时库 + 直调处理器 ─────────
 function setupDb(file) {
   process.env.MX_DB_PATH = path.join(__dirname, 'fixtures', file);
-  try { fs.unlinkSync(process.env.MX_DB_PATH); } catch { /* 首次 */ }
+  // R08：主库+wal/shm 一并清——进程被 SIGKILL 后残留的 -wal 在新库打开时回放旧 schema，
+  // 「table blind_box already exists」假红（分片4 实测）
+  for (const suffix of ['', '-wal', '-shm']) { try { fs.unlinkSync(process.env.MX_DB_PATH + suffix); } catch { /* 首次 */ } }
   const Database = require('better-sqlite3');
   const db = new Database(process.env.MX_DB_PATH);
   db.exec('CREATE TABLE blind_box (id INTEGER PRIMARY KEY, name TEXT, desc_text TEXT, status INTEGER DEFAULT 1)');

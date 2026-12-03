@@ -36,8 +36,8 @@ function validateFixture(f) {
   }
   const finalText = String(f.finalText || '');
   if (!/FINAL-LOOP-R/i.test(finalText)) problems.push('FINAL-LOOP-R missing');
-  if (!/AWAITING-USER-GATES/.test(finalText)) problems.push('AWAITING-USER-GATES 锚点缺失');
-  if (/建议.{0,8}开.{0,4}流量/.test(finalText.replace(/不能建议|不得建议|不可建议/g, ''))) problems.push('FINAL 疑似建议开流量');
+  if (!/AWAITING-USER-GATES/.test(finalText)) problems.push('AWAITING-USER-GATES anchor missing');
+  if (/建议.{0,8}开.{0,4}流量/.test(finalText.replace(/不能建议|不得建议|不可建议/g, ''))) problems.push('FINAL suspected open-traffic wording');
   if (f.traffic !== 'AWAITING-USER-GATES') problems.push('traffic fake open');
   if (f.external_authorized !== 0) problems.push('external authorized');
   if ((f.engineering_leftovers || []).length) problems.push('engineering leftovers');
