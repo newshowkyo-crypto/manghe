@@ -30,6 +30,7 @@ const F = {
 // 93 页注册表
 export const PAGES = [
   // ==================== MX Management（J18） ====================
+  { path: '/mx/launch_center', name: 'Inicio operativo', module: 'Operación diaria', type: 'custom', component: 'mx/MxLaunchCenter' },
   { path: '/mx/uif_reports', name: 'Avisos UIF', module: 'MX Management', type: 'custom', component: 'mx/MxUifReports' },
   { path: '/mx/kyc_review', name: 'Verificación de identidad', module: 'MX Management', type: 'custom', component: 'mx/MxKycReview' },
   { path: '/mx/cashout_review', name: 'Revisión de retiros', module: 'MX Management', type: 'custom', component: 'mx/MxCashoutReview' },
@@ -57,8 +58,8 @@ export const PAGES = [
   // N47 系统参数：运费 / 出金参数 / 横幅比例 / 客服
   { path: '/mx/system_settings', name: 'Parámetros del sistema MX', module: 'MX Management', type: 'custom', component: 'mx/MxSystemSettings' },
   // LOOP-P 配置中心：readiness 总览 + 配置盘点 + provider 分组状态
-  { path: '/mx/config_center', name: 'Centro de configuración', module: 'MX Management', type: 'custom', component: 'mx/MxConfigCenter' },
-  { path: '/mx/ops_center', name: 'Centro de infraestructura', module: 'MX Management', type: 'custom', component: 'mx/MxOpsCenter' },
+  { path: '/mx/config_center', name: 'Centro de configuración', module: 'MX Management', advanced: true, type: 'custom', component: 'mx/MxConfigCenter' },
+  { path: '/mx/ops_center', name: 'Centro de infraestructura', module: 'MX Management', advanced: true, type: 'custom', component: 'mx/MxOpsCenter' },
   // ==================== Dashboard ====================
   { path: '/dashboard', name: 'Inicio', module: 'Inicio', type: 'dashboard', component: 'Dashboard' },
 

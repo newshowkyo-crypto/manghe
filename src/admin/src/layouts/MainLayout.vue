@@ -82,10 +82,27 @@ const changePassword = async () => {
 }
 
 const modules = computed(() => {
-  // 排除Home
-  const m = { ...MODULES }
+  const m = {}
+  const dailyPaths = new Set([
+    '/mx/launch_center',
+    '/mx/shipping_desk',
+    '/mx/cashout_review',
+    '/mx/kyc_review',
+    '/mx/digital_codes',
+    '/mx/opens',
+    '/mx/payments',
+    '/mx/wallet_ledger',
+  ])
+  for (const p of PAGES) {
+    if (p.advanced || (!dailyPaths.has(p.path) && p.path !== '/dashboard')) continue
+    const module = p.path === '/mx/launch_center' ? 'Operación diaria' : 'Trabajo diario'
+    if (!m[module]) m[module] = []
+    m[module].push(p)
+  }
   delete m['Home']
   delete m['Inicio']
+  const advanced = PAGES.filter((p) => p.advanced || (!dailyPaths.has(p.path) && p.path !== '/dashboard'))
+  if (advanced.length) m['Configuración avanzada'] = advanced
   return m
 })
 

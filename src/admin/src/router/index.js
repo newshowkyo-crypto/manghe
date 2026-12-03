@@ -26,7 +26,7 @@ const routes = [
   {
     path: '/',
     component: () => import('../layouts/MainLayout.vue'),
-    children: [{path:'',redirect:'/dashboard'},...PAGES.map(p => ({
+    children: [{path:'',redirect:'/mx/launch_center'},...PAGES.map(p => ({
       path: p.path.replace(/^\//, ''),
       name: p.path.replace(/[^a-zA-Z0-9]/g, '_'),
       component: (p.type==='custom' || p.type==='dashboard') && p.component?customView(p):()=>import('../components/CrudEngine.vue'),
