@@ -49,7 +49,7 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { MODULES, PAGES } from '../registry/pages.js'
@@ -62,6 +62,7 @@ const route = useRoute()
 const pwdVisible = ref(false)
 const pwdSaving = ref(false)
 const pwdForm = ref({ old_password: '', new_password: '' })
+const permissionView = ref({ all: true, resources: {} })
 
 const changePassword = async () => {
   if (!pwdForm.value.old_password || pwdForm.value.new_password.length < 8) {
@@ -95,6 +96,7 @@ const modules = computed(() => {
     '/mx/wallet_ledger',
   ])
   for (const p of PAGES) {
+    if (!canSee(p)) continue
     if (p.advanced || (!dailyPaths.has(p.path) && p.path !== '/dashboard')) continue
     const module = p.path === '/mx/launch_center' ? 'Operación diaria' : 'Trabajo diario'
     if (!m[module]) m[module] = []
@@ -102,10 +104,25 @@ const modules = computed(() => {
   }
   delete m['Home']
   delete m['Inicio']
-  const advanced = PAGES.filter((p) => p.advanced || (!dailyPaths.has(p.path) && p.path !== '/dashboard'))
+  const advanced = PAGES.filter((p) => canSee(p) && (p.advanced || (!dailyPaths.has(p.path) && p.path !== '/dashboard')))
   if (advanced.length) m['Configuración avanzada'] = advanced
   return m
 })
+
+function permissionResource(page) {
+  if (page.path === '/mx/config_center' || page.path === '/mx/credentials') return 'config_center'
+  if (page.path === '/mx/ops_center') return 'config_center'
+  if (page.path === '/mx/launch_center') return 'dashboard'
+  return page.table || page.permissionResource || null
+}
+
+function canSee(page) {
+  if (permissionView.value.all || page.path === '/mx/launch_center' || page.path === '/mx/credentials') return true
+  const resource = permissionResource(page)
+  if (!resource) return true
+  const actions = permissionView.value.resources[resource] || []
+  return actions.includes('list') || actions.includes('detail') || actions.includes('*')
+}
 
 const currentPage = computed(() => {
   return PAGES.find(p => p.path === route.path) || {}
@@ -125,6 +142,13 @@ const handleLogout = () => {
   localStorage.removeItem('admin_user')
   router.push('/login')
 }
+
+onMounted(async () => {
+  try {
+    const r = await api.get('/me/permissions')
+    permissionView.value = r.data || permissionView.value
+  } catch { /* backend remains the authorization boundary */ }
+})
 </script>
 
 <style scoped>

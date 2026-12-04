@@ -126,6 +126,16 @@ router.post('/login', (req, res) => {
   res.json({ code: 200, msg: 'Inicio de sesión exitoso.', data: { token, admin: safeAdmin } });
 });
 
+// Lightweight permission view for the admin shell. It contains resource/action
+// names only, never configuration values or secrets. The backend remains the
+// final authorization boundary for every route.
+router.get('/me/permissions', adminAuth, (req, res) => {
+  const p = req.adminPermissions || {};
+  const resources = {};
+  for (const [resource, actions] of Object.entries(p.resources || {})) resources[resource] = [...actions];
+  return res.json({ code: 200, msg: 'success', data: { all: !!(p.allResources && p.allActions), resources } });
+});
+
 // 后台统计（需要管理员鉴权）
 // N50（G-08/G-77/G-80）：首页看板改为本站口径——当日按墨西哥城日界（UTC-6），金额从钱包流水按来源汇总（按会员币种分列，不相加）。
 function mxDayStartUtc() {
