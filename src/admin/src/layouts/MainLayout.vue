@@ -1,11 +1,11 @@
 <template>
   <el-container class="main-layout">
     <el-aside width="220px" class="sidebar">
-      <div class="logo">Caja MX Admin</div>
+      <div class="logo">盲盒运营后台</div>
       <el-menu :default-active="$route.path" router>
         <el-menu-item index="/">
           <el-icon><DataBoard /></el-icon>
-          <span>Inicio</span>
+          <span>首页</span>
         </el-menu-item>
         <el-sub-menu v-for="(pages, module) in modules" :key="module" :index="module">
           <template #title>
@@ -26,8 +26,8 @@
     <el-container>
       <el-header class="topbar">
         <span>{{ adminUser?.nickname || adminUser?.username || 'Admin' }}</span>
-        <el-button text @click="pwdVisible = true">Cambiar contraseña</el-button>
-        <el-button text @click="handleLogout">Cerrar sesión</el-button>
+        <el-button text @click="pwdVisible = true">修改密码</el-button>
+        <el-button text @click="handleLogout">退出登录</el-button>
       </el-header>
       <el-main>
         <CrudEngine v-if="isCrudPage" :key="$route.path" :page="currentPage" />
@@ -35,14 +35,14 @@
       </el-main>
     </el-container>
 
-    <el-dialog v-model="pwdVisible" title="Cambiar contraseña" width="420px" :close-on-click-modal="false">
+    <el-dialog v-model="pwdVisible" title="修改密码" width="420px" :close-on-click-modal="false">
       <el-form label-width="160px">
-        <el-form-item label="Contraseña actual"><el-input v-model="pwdForm.old_password" type="password" show-password /></el-form-item>
-        <el-form-item label="Nueva contraseña"><el-input v-model="pwdForm.new_password" type="password" show-password placeholder="Mín. 8 caracteres" /></el-form-item>
+        <el-form-item label="当前密码"><el-input v-model="pwdForm.old_password" type="password" show-password /></el-form-item>
+        <el-form-item label="新密码"><el-input v-model="pwdForm.new_password" type="password" show-password placeholder="至少 8 个字符" /></el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="pwdVisible = false">Cancelar</el-button>
-        <el-button type="primary" :loading="pwdSaving" @click="changePassword">Guardar</el-button>
+        <el-button @click="pwdVisible = false">取消</el-button>
+        <el-button type="primary" :loading="pwdSaving" @click="changePassword">保存</el-button>
       </template>
     </el-dialog>
   </el-container>
