@@ -13,14 +13,14 @@
 
     <!-- 右侧登录表单 -->
     <div class="login-form">
-      <h2 class="form-title">Bienvenido de nuevo</h2>
-      <p class="form-subtitle">Escribe tu usuario y contraseña para entrar</p>
+      <h2 class="form-title">欢迎回来</h2>
+      <p class="form-subtitle">请输入用户名和密码 para entrar</p>
 
       <el-form :model="form" class="login-form-body" @submit.prevent="handleLogin">
         <el-form-item>
           <el-input
             v-model="form.username"
-            placeholder="Usuario"
+            placeholder="用户名"
             size="large"
             :prefix-icon="User"
           />
@@ -29,14 +29,14 @@
           <el-input
             v-model="form.password"
             type="password"
-            placeholder="Contraseña"
+            placeholder="密码"
             size="large"
             show-password
             :prefix-icon="Lock"
           />
         </el-form-item>
         <el-form-item>
-          <el-checkbox v-model="form.remember">Mantener la sesión en este dispositivo</el-checkbox>
+          <el-checkbox v-model="form.remember">在此设备保持登录</el-checkbox>
         </el-form-item>
         <el-button
           type="primary"
@@ -71,7 +71,7 @@ const form = ref({
 
 const handleLogin = async () => {
   if (!form.value.username || !form.value.password) {
-    ElMessage.warning('Escribe tu usuario y contraseña')
+    ElMessage.warning('请输入用户名和密码')
     return
   }
 
@@ -87,7 +87,7 @@ const handleLogin = async () => {
       if (form.value.remember) {
         localStorage.setItem('admin_remember', '1')
       }
-      ElMessage.success('Sesión iniciada')
+      ElMessage.success('登录成功')
       router.push('/')
     } else {
       ElMessage.error(res.msg)

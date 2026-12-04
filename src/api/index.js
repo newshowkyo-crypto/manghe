@@ -80,7 +80,8 @@ const defaultOrigins = Array.from(new Set([
 // 环境配置名单过时（.env 固定 3000/5173/5174，而 PORT 换了）不能把同源请求拒成 500；
 // 其余 Origin 的准入边界仍以显式名单为准（本 union 只加 PORT 自身的 localhost/127.0.0.1）。
 const allowedOrigins = Array.from(new Set([
-  ...(process.env.CORS_ORIGIN || defaultOrigins).split(',').map((s) => s.trim()).filter(Boolean),
+  ...defaultOrigins.split(',').map((s) => s.trim()).filter(Boolean),
+  ...(process.env.CORS_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean),
   `http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`,
 ]));
 // 服务端到服务端端点（PSP 回调 / S2S postback）不受浏览器 CORS 约束：

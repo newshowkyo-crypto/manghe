@@ -2,15 +2,15 @@
   <section class="launch-page" v-loading="loading">
     <div class="hero">
       <div>
-        <p class="eyebrow">OPERACIÓN DIARIA</p>
-        <h1>Panel de lanzamiento</h1>
-        <p class="intro">Aquí ves qué falta para operar. Abre una tarea y sigue los pasos indicados. Las opciones técnicas están en Configuración avanzada.</p>
+        <p class="eyebrow">日常运营</p>
+        <h1>上线运营中心</h1>
+        <p class="intro">这里会告诉你还缺什么，以及下一步怎么做。复杂技术设置已放在高级设置中。</p>
       </div>
       <el-tag v-if="dash" :type="overallType" effect="dark" size="large">{{ overallLabel }}</el-tag>
     </div>
 
     <el-alert v-if="nextTask" class="next-alert" type="warning" :closable="false" show-icon>
-      <template #title>Siguiente paso</template>
+      <template #title>下一步</template>
       <span>{{ nextTask.title }} · {{ nextTask.action }}</span>
       <el-button link type="primary" @click="go(nextTask.path)">Abrir tarea</el-button>
     </el-alert>
@@ -29,12 +29,12 @@
     </div>
 
     <el-card class="summary-card">
-      <template #header><b>Resumen rápido</b></template>
+      <template #header><b>快速概览</b></template>
       <div class="summary-grid">
         <div><span>Comprobaciones listas</span><strong>{{ readyChecks }}/{{ totalChecks }}</strong></div>
         <div><span>Pasos externos pendientes</span><strong>{{ pendingGates }}</strong></div>
-        <div><span>Infraestructura</span><strong>{{ infraLabel }}</strong></div>
-        <div><span>Acción real</span><strong>Siempre requiere autorización</strong></div>
+        <div><span>基础设施</span><strong>{{ infraLabel }}</strong></div>
+        <div><span>真实操作</span><strong>始终需要授权</strong></div>
       </div>
     </el-card>
   </section>
@@ -52,12 +52,12 @@ const dash = ref(null)
 const infra = ref({ kms: null, agent: null, backup: null })
 
 const tasks = computed(() => [
-  { id: 'payments', title: 'Cobrar', description: 'Configura el proveedor de pagos y comprueba que puede recibir una orden.', action: gateAction('G1'), button: 'Abrir credenciales', path: '/mx/credentials', icon: CreditCard, state: gateState('G1') },
-  { id: 'shipping', title: 'Enviar premios', description: 'Conecta la paquetería y valida una guía de prueba.', action: gateAction('G2'), button: 'Abrir credenciales', path: '/mx/credentials', icon: Van, state: gateState('G2') },
-  { id: 'messages', title: 'Mensajes y marketing', description: 'Activa SMS, notificaciones y eventos de marketing cuando tengas sus cuentas.', action: gateAction('G3', 'G4', 'G5'), button: 'Abrir credenciales', path: '/mx/credentials', icon: ChatDotRound, state: groupState(['G3', 'G4', 'G5']) },
-  { id: 'domain', title: 'Dominio y seguridad', description: 'Comprueba dominio, certificado, KMS y respaldo antes de publicar.', action: domainAction(), button: 'Revisar seguridad', path: '/mx/ops_center', icon: Lock, state: infraState.value },
-  { id: 'compliance', title: 'Legal y retiros', description: 'Sube documentos, termina AML y prepara el proceso de retiro.', action: gateAction('G7', 'G9'), button: 'Revisar cumplimiento', path: '/mx/config_center', icon: DocumentChecked, state: groupState(['G7', 'G9']) },
-  { id: 'publish', title: 'Publicar', description: 'Solo aparece listo cuando todas las comprobaciones y autorizaciones son válidas.', action: publishAction(), button: 'Ver comprobaciones', path: '/mx/config_center', icon: Promotion, state: publishState.value },
+  { id: 'payments', title: '收款', description: '配置收款账户，并检查是否可以接收订单。', action: gateAction('G1'), button: '管理真实凭证', path: '/mx/credentials', icon: CreditCard, state: gateState('G1') },
+  { id: 'shipping', title: '发货', description: '连接物流账户，并检查测试面单流程。', action: gateAction('G2'), button: '管理真实凭证', path: '/mx/credentials', icon: Van, state: gateState('G2') },
+  { id: 'messages', title: '短信、推送和营销', description: '配置短信、浏览器通知和营销回传账户。', action: gateAction('G3', 'G4', 'G5'), button: '管理真实凭证', path: '/mx/credentials', icon: ChatDotRound, state: groupState(['G3', 'G4', 'G5']) },
+  { id: 'domain', title: '域名与安全', description: '检查域名、证书、密钥和备份。', action: domainAction(), button: 'Revisar seguridad', path: '/mx/ops_center', icon: Lock, state: infraState.value },
+  { id: 'compliance', title: '法务与出金', description: '上传法务资料，完成 AML 和出金准备。', action: gateAction('G7', 'G9'), button: 'Revisar cumplimiento', path: '/mx/config_center', icon: DocumentChecked, state: groupState(['G7', 'G9']) },
+  { id: 'publish', title: '发布上线', description: '所有检查和授权通过后，才可以申请开流量。', action: publishAction(), button: 'Ver comprobaciones', path: '/mx/config_center', icon: Promotion, state: publishState.value },
 ])
 
 const gateRows = computed(() => dash.value?.gates || [])
@@ -66,27 +66,27 @@ const totalChecks = computed(() => checks.value.length || 0)
 const readyChecks = computed(() => checks.value.filter((x) => x.status === 'ok').length)
 const pendingGates = computed(() => gateRows.value.filter((x) => x.state !== 'AUTHORIZED').length)
 const overallType = computed(() => dash.value?.summary === 'ok' ? 'success' : 'warning')
-const overallLabel = computed(() => dash.value?.summary === 'ok' ? 'Listo para revisar' : 'Faltan pasos')
+const overallLabel = computed(() => dash.value?.summary === 'ok' ? '可以检查' : '还有未完成步骤')
 const infraState = computed(() => {
   const kmsOk = infra.value.kms?.healthy === true
   const agentOk = infra.value.agent?.configured === true
   const backupOk = infra.value.backup?.enabled === true
   return kmsOk && agentOk && backupOk ? 'ready' : 'pending'
 })
-const infraLabel = computed(() => infraState.value === 'ready' ? 'Listo' : 'Pendiente')
+const infraLabel = computed(() => infraState.value === 'ready' ? '已完成' : '待处理')
 const publishState = computed(() => dash.value?.summary === 'ok' && pendingGates.value === 0 ? 'ready' : 'pending')
 const nextTask = computed(() => tasks.value.find((task) => task.state !== 'ready'))
 
 function gateState(id) { return gateRows.value.find((x) => x.id === id)?.state === 'AUTHORIZED' ? 'ready' : (gateRows.value.find((x) => x.id === id)?.state === 'READY' ? 'review' : 'pending') }
 function groupState(ids) { return ids.every((id) => gateState(id) === 'ready') ? 'ready' : (ids.some((id) => gateState(id) === 'review') ? 'review' : 'pending') }
-function taskLabel(task) { return task.state === 'ready' ? 'Listo' : (task.state === 'review' ? 'Revisar' : 'Pendiente') }
+function taskLabel(task) { return task.state === 'ready' ? 'Listo' : (task.state === 'review' ? '需要检查' : '待处理') }
 function taskType(task) { return task.state === 'ready' ? 'success' : (task.state === 'review' ? 'warning' : 'info') }
 function gateAction(...ids) {
   const pending = ids.filter((id) => gateState(id) !== 'ready')
-  return pending.length ? `Falta revisar ${pending.join(', ')}` : 'Comprobado'
+  return pending.length ? `还缺少 ${pending.join(', ')}` : '已检查'
 }
-function domainAction() { return infraState.value === 'ready' ? 'Comprobado' : 'Faltan dominio, KMS, agente o respaldo' }
-function publishAction() { return publishState.value === 'ready' ? 'Listo para aprobación' : 'No se puede publicar todavía' }
+function domainAction() { return infraState.value === 'ready' ? '已检查' : '还缺少域名、密钥、部署代理或备份' }
+function publishAction() { return publishState.value === 'ready' ? '可以申请审批' : '当前还不能发布' }
 function go(path) { router.push(path) }
 
 async function load() {
