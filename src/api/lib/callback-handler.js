@@ -257,7 +257,7 @@ async function processNotificationOutbox(db, limit = 50) {
 function handlePaymentCallback(db, payload, signature, secret = callbackSecret()) {
   const paymentNo = String(payload.payment_no || '').trim();
   const amountMinor = Number(payload.amount_minor);
-  const currency = String(payload.currency || 'CNY').trim().toUpperCase();
+  const currency = String(payload.currency || 'MXN').trim().toUpperCase(); // U25：白名单兜底
   const status = String(payload.status || '').trim();
   const eventId = String(payload.event_id || '').trim();
   
@@ -284,7 +284,7 @@ function handlePaymentCallback(db, payload, signature, secret = callbackSecret()
     }
     
     // M7: 币种校验——回调币种必须与支付单币种一致
-    const paymentCurrency = String(payment.currency || 'CNY').trim().toUpperCase();
+    const paymentCurrency = String(payment.currency || 'MXN').trim().toUpperCase(); // U25
     if (currency && currency !== paymentCurrency) {
       fail(400, `Moneda del callback no coincide: esperado ${paymentCurrency}, recibido ${currency}`);
     }

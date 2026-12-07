@@ -17,7 +17,7 @@ ensureIdemTable(getDB());
 function normalizeMemberCurrency(db, memberId) {
   const row = db.prepare('SELECT currency_code FROM member WHERE id = ?').get(memberId);
   const code = typeof row?.currency_code === 'string' ? row.currency_code.trim().toUpperCase() : '';
-  return /^[A-Z]{3}$/.test(code) ? code : 'CNY';
+  return /^[A-Z]{3}$/.test(code) ? code : 'MXN'; // U25：白名单外兜底 MX
 }
 
 // ==================== 地址管理 ====================

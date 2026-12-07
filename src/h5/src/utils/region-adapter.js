@@ -11,7 +11,7 @@ const REGION_CONFIG = {
     name: 'China Mainland', // M34：旧值「中国大陆」为中文技术文案——bundle 内不露中文
     nameEn: 'China Mainland',
     locales: ['zh-CN', 'zh-TW', 'en-US'],
-    currencies: ['CNY'],
+    currencies: ['USD'], // U25：出口结算白名单无 CNY
     paymentMethods: ['alipay', 'wechat'],
     withdrawMethods: ['bank', 'alipay'],
     authMethods: ['email', 'phone', 'wechat'],
@@ -44,7 +44,7 @@ const REGION_CONFIG = {
   BR: {
     name: 'Brasil',
     locales: ['pt-BR', 'en-US'],
-    currencies: ['BRL', 'USD'],
+    currencies: ['USD'], // U25：BRL 不在结算白名单（BR 硬隔离）
     paymentMethods: ['card', 'pix'],
     withdrawMethods: ['bank', 'pix'],
     authMethods: ['email', 'google'],
@@ -56,7 +56,7 @@ const REGION_CONFIG = {
     name: 'Japan', // M34：旧值「日本」为中文技术文案
     nameEn: 'Japan',
     locales: ['ja-JP', 'en-US'],
-    currencies: ['JPY', 'USD'],
+    currencies: ['USD'], // U25：JPY 不在结算白名单
     paymentMethods: ['card', 'konbini'],
     withdrawMethods: ['bank'],
     authMethods: ['email', 'google'],
@@ -67,7 +67,7 @@ const REGION_CONFIG = {
   KR: {
     name: '대한민국',
     locales: ['ko-KR', 'en-US'],
-    currencies: ['KRW', 'USD'],
+    currencies: ['USD'], // U25：KRW 不在结算白名单
     paymentMethods: ['card', 'kakaopay'],
     withdrawMethods: ['bank'],
     authMethods: ['email', 'google'],
@@ -78,7 +78,7 @@ const REGION_CONFIG = {
   AE: {
     name: 'الإمارات',
     locales: ['ar-AE', 'en-US'],
-    currencies: ['AED', 'USD'],
+    currencies: ['USD'], // U25：AED 不在结算白名单
     paymentMethods: ['card', 'applepay'],
     withdrawMethods: ['bank'],
     authMethods: ['email', 'google'],
@@ -89,7 +89,7 @@ const REGION_CONFIG = {
   EU: {
     name: 'Europe',
     locales: ['en-US', 'es-ES', 'pt-BR', 'de-DE', 'fr-FR', 'it-IT'],
-    currencies: ['EUR', 'GBP'],
+    currencies: ['USD'], // U25：EUR/GBP 不在结算白名单
     paymentMethods: ['card', 'paypal', 'sofort'],
     withdrawMethods: ['bank', 'paypal'],
     authMethods: ['email', 'google'],

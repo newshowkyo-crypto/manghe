@@ -25,7 +25,7 @@ router.post('/recharge', (req, res) => {
   // M2: 获取会员币种
   const member = db.prepare('SELECT currency_code FROM member WHERE id=?').get(memberId);
   if (!member) return res.json({ code: 404, msg: 'El usuario no existe.', data: null });
-  const currency = String(member.currency_code || 'CNY').trim().toUpperCase();
+  const currency = String(member.currency_code || 'MXN').trim().toUpperCase(); // U25：兜底 MX
   if (!/^[A-Z]{3}$/.test(currency)) return res.json({ code: 400, msg: 'Moneda del usuario no válida.', data: null });
   
   // M1: 严格金额校验（使用 money.js 按币种处理）

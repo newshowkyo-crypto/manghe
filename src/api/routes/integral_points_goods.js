@@ -16,7 +16,7 @@ const ACTION_EXCHANGE_GOODS = 'integral_goods_exchange';
 function normalizeMemberCurrency(db, memberId) {
   const row = db.prepare('SELECT currency_code FROM member WHERE id = ?').get(memberId);
   const code = typeof row?.currency_code === 'string' ? row.currency_code.trim().toUpperCase() : '';
-  return /^[A-Z]{3}$/.test(code) ? code : 'CNY';
+  return /^[A-Z]{3}$/.test(code) ? code : 'MXN'; // U25：白名单兜底
 }
 
 function fail(code, msg) { throw Object.assign(new Error(msg), { businessCode: code }); }

@@ -30,7 +30,7 @@ export const SITES = {
     domain: 'global.v6max.com',
     locales: ['en-US', 'es-ES', 'pt-BR', 'ko-KR', 'ja-JP', 'ar-AE'],
     defaultLocale: 'en-US',
-    currencies: ['USD', 'EUR', 'GBP', 'JPY'],
+    currencies: ['USD'], // U25：结算白名单出口（EUR/GBP/JPY 不支持）
     defaultCurrency: 'USD',
     timezone: 'UTC',
     features: {
@@ -49,7 +49,7 @@ export const SITES = {
     domain: 'latam.v6max.com',
     locales: ['es-419', 'pt-BR', 'en-US'],
     defaultLocale: 'es-419',
-    currencies: ['MXN', 'BRL', 'ARS', 'COP', 'CLP', 'USD'],
+    currencies: ['MXN', 'COP', 'CLP', 'USD'], // U25：白名单四币+USD；BRL/ARS 不在结算白名单（BR/AR 硬隔离）
     defaultCurrency: 'MXN',
     timezone: 'America/Mexico_City',
     features: {
@@ -123,7 +123,7 @@ export function getSiteDefaultLocale(siteId = null) {
 // 获取站点支持的币种
 export function getSiteCurrencies(siteId = null) {
   const site = siteId ? SITES[siteId] : getCurrentSite()
-  return site ? site.currencies : ['CNY']
+  return site ? site.currencies : ['MXN'] // U25：兜底 MX（原 CNY 不在白名单）
 }
 
 // 获取站点默认币种

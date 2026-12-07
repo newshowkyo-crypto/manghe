@@ -11,7 +11,8 @@ router.get('/balance', (req, res) => {
     FROM member WHERE id = ?
   `).get(req.user.id);
 
-  const data = user ? { ...user, currency: user.currency_code || 'CNY', amount_unit: 'minor' } : null;
+  // U28（LOOP-U）：currency 兜底 MX（本站结算主币；原 CNY 不在白名单）——amount_unit 恒 minor（分）
+  const data = user ? { ...user, currency: user.currency_code || 'MXN', amount_unit: 'minor' } : null;
   if (data) { data.balance = 0; data.freeze_balance = 0; data.integral = 0; data.commission_income = 0; }
   res.json({ code: 200, data });
 });

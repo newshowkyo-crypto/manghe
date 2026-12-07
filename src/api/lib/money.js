@@ -43,7 +43,7 @@ function unitFactor(currency) {
  * 将元单位金额转换为该币种最小单位的整数。
  * JPY/KRW 等 0 位币种会按整数舍入；CNY/USD 等保留分。
  */
-function toCents(amount, currency = 'CNY') {
+function toCents(amount, currency = 'MXN') { // U25：缺省币=MX（白名单主币）
   if (typeof amount !== 'number' || !isFinite(amount)) return 0;
   const factor = unitFactor(currency);
   const scaled = amount * factor;
@@ -55,7 +55,7 @@ function toCents(amount, currency = 'CNY') {
  * 将最小单位整数转换为元单位数字。
  * 0 位币种返回整数，2 位币种返回元值。
  */
-function fromCents(cents, currency = 'CNY') {
+function fromCents(cents, currency = 'MXN') { // U25
   if (typeof cents !== 'number' || !isFinite(cents)) return 0;
   const rounded = Math.round(cents);
   const factor = unitFactor(currency);
