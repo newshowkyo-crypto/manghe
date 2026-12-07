@@ -66,7 +66,7 @@ const permissionView = ref({ all: true, resources: {} })
 
 const changePassword = async () => {
   if (!pwdForm.value.old_password || pwdForm.value.new_password.length < 8) {
-    ElMessage.warning('La nueva contraseña debe tener al menos 8 caracteres')
+    ElMessage.warning('新密码至少需要 8 个字符')
     return
   }
   pwdSaving.value = true
@@ -76,7 +76,7 @@ const changePassword = async () => {
     localStorage.removeItem('admin_token')
     localStorage.removeItem('admin_user')
     pwdVisible.value = false
-    ElMessage.success('Contraseña actualizada. Inicia sesión de nuevo.')
+    ElMessage.success('密码已更新，请重新登录')
     router.push('/login')
   } catch (e) { /* interceptor */ }
   pwdSaving.value = false
@@ -98,14 +98,14 @@ const modules = computed(() => {
   for (const p of PAGES) {
     if (!canSee(p)) continue
     if (p.advanced || (!dailyPaths.has(p.path) && p.path !== '/dashboard')) continue
-    const module = p.path === '/mx/launch_center' ? 'Operación diaria' : 'Trabajo diario'
+    const module = p.path === '/mx/launch_center' ? '日常运营' : '日常工作'
     if (!m[module]) m[module] = []
     m[module].push(p)
   }
   delete m['Home']
   delete m['Inicio']
   const advanced = PAGES.filter((p) => canSee(p) && (p.advanced || (!dailyPaths.has(p.path) && p.path !== '/dashboard')))
-  if (advanced.length) m['Configuración avanzada'] = advanced
+  if (advanced.length) m['高级设置'] = advanced
   return m
 })
 

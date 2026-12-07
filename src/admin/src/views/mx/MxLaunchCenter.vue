@@ -12,7 +12,7 @@
     <el-alert v-if="nextTask" class="next-alert" type="warning" :closable="false" show-icon>
       <template #title>下一步</template>
       <span>{{ nextTask.title }} · {{ nextTask.action }}</span>
-      <el-button link type="primary" @click="go(nextTask.path)">Abrir tarea</el-button>
+      <el-button link type="primary" @click="go(nextTask.path)">打开任务</el-button>
     </el-alert>
 
     <div class="task-grid">
@@ -31,8 +31,8 @@
     <el-card class="summary-card">
       <template #header><b>快速概览</b></template>
       <div class="summary-grid">
-        <div><span>Comprobaciones listas</span><strong>{{ readyChecks }}/{{ totalChecks }}</strong></div>
-        <div><span>Pasos externos pendientes</span><strong>{{ pendingGates }}</strong></div>
+        <div><span>已完成检查</span><strong>{{ readyChecks }}/{{ totalChecks }}</strong></div>
+        <div><span>待完成外部步骤</span><strong>{{ pendingGates }}</strong></div>
         <div><span>基础设施</span><strong>{{ infraLabel }}</strong></div>
         <div><span>真实操作</span><strong>始终需要授权</strong></div>
       </div>
@@ -55,9 +55,9 @@ const tasks = computed(() => [
   { id: 'payments', title: '收款', description: '配置收款账户，并检查是否可以接收订单。', action: gateAction('G1'), button: '管理真实凭证', path: '/mx/credentials', icon: CreditCard, state: gateState('G1') },
   { id: 'shipping', title: '发货', description: '连接物流账户，并检查测试面单流程。', action: gateAction('G2'), button: '管理真实凭证', path: '/mx/credentials', icon: Van, state: gateState('G2') },
   { id: 'messages', title: '短信、推送和营销', description: '配置短信、浏览器通知和营销回传账户。', action: gateAction('G3', 'G4', 'G5'), button: '管理真实凭证', path: '/mx/credentials', icon: ChatDotRound, state: groupState(['G3', 'G4', 'G5']) },
-  { id: 'domain', title: '域名与安全', description: '检查域名、证书、密钥和备份。', action: domainAction(), button: 'Revisar seguridad', path: '/mx/ops_center', icon: Lock, state: infraState.value },
-  { id: 'compliance', title: '法务与出金', description: '上传法务资料，完成 AML 和出金准备。', action: gateAction('G7', 'G9'), button: 'Revisar cumplimiento', path: '/mx/config_center', icon: DocumentChecked, state: groupState(['G7', 'G9']) },
-  { id: 'publish', title: '发布上线', description: '所有检查和授权通过后，才可以申请开流量。', action: publishAction(), button: 'Ver comprobaciones', path: '/mx/config_center', icon: Promotion, state: publishState.value },
+  { id: 'domain', title: '域名与安全', description: '检查域名、证书、密钥和备份。', action: domainAction(), button: '检查安全设置', path: '/mx/ops_center', icon: Lock, state: infraState.value },
+  { id: 'compliance', title: '法务与出金', description: '上传法务资料，完成 AML 和出金准备。', action: gateAction('G7', 'G9'), button: '检查合规资料', path: '/mx/config_center', icon: DocumentChecked, state: groupState(['G7', 'G9']) },
+  { id: 'publish', title: '发布上线', description: '所有检查和授权通过后，才可以申请开流量。', action: publishAction(), button: '查看上线检查', path: '/mx/config_center', icon: Promotion, state: publishState.value },
 ])
 
 const gateRows = computed(() => dash.value?.gates || [])

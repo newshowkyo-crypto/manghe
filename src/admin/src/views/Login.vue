@@ -14,7 +14,7 @@
     <!-- 右侧登录表单 -->
     <div class="login-form">
       <h2 class="form-title">欢迎回来</h2>
-      <p class="form-subtitle">请输入用户名和密码 para entrar</p>
+      <p class="form-subtitle">请输入用户名和密码登录后台</p>
 
       <el-form :model="form" class="login-form-body" @submit.prevent="handleLogin">
         <el-form-item>
@@ -45,11 +45,11 @@
           style="width: 100%"
           @click="handleLogin"
         >
-          Entrar
+          登录
         </el-button>
       </el-form>
 
-      <p class="copyright">© 2026 Caja Misteriosa MX. Todos los derechos reservados.</p>
+      <p class="copyright">© 2026 Caja Misteriosa MX。版权所有。</p>
     </div>
   </div>
 </template>
