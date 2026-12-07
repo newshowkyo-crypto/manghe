@@ -1,0 +1,29 @@
+<template>
+  <van-cell :title="$t('setup.language')" is-link icon="exchange" :value="currentLabel" @click="show = true" />
+  <van-popup v-model:show="show" round position="bottom" :style="{ maxHeight: '70%' }">
+    <van-picker
+      :title="$t('locale.select_title')"
+      :columns="columns"
+      @confirm="onConfirm"
+      @cancel="show = false"
+    />
+  </van-popup>
+</template>
+
+<script setup>
+// U20（LOOP-U）：前台语言选择器——手动选择、刷新恢复（i18n STORAGE_KEY 契约）、RTL 同步。
+// 切换走 setLocale（i18n.js）：统一处理 Vant locale 同步与 <html dir>。
+import { ref, computed } from 'vue'
+import { setLocale, getLocale, LOCALES } from '../../utils/i18n'
+
+const show = ref(false)
+const visible = LOCALES.filter((l) => !l.hidden && !l.fallbackTo)
+const columns = visible.map((l) => ({ text: l.label, value: l.value }))
+const currentLabel = computed(() => (visible.find((l) => l.value === getLocale()) || {}).label || getLocale())
+
+async function onConfirm({ selectedValues }) {
+  const v = selectedValues && selectedValues[0]
+  show.value = false
+  if (v) setLocale(v)
+}
+</script>

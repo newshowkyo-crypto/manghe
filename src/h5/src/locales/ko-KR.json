@@ -36,7 +36,8 @@
     "unit_yi": "억",
     "feature_unavailable": "아직 사용할 수 없는 기능입니다",
     "operation_too_frequent": "작업이 너무 많습니다. 나중에 다시 시도하세요.",
-    "load_more": "더 보기"
+    "load_more": "더 보기",
+    "login_to_view": "Inicia sesión para ver esta sección"
   },
   "app": {
     "name": "V6max 전리품 상자",
@@ -237,7 +238,14 @@
     "tab_password": "비밀번호",
     "tab_wechat": "WeChat QR",
     "sms_code": "코드",
-    "adult_confirm": "18세 이상이며 약관에 동의합니다"
+    "adult_confirm": "18세 이상이며 약관에 동의합니다",
+    "legal_read": "Lee nuestros",
+    "code_wrong": "Código incorrecto. Revísalo e intenta de nuevo",
+    "code_expired": "El código expiró. Solicita uno nuevo",
+    "code_locked": "Demasiados intentos fallidos. Espera unos minutos e intenta de nuevo",
+    "not_registered": "Este teléfono aún no está registrado",
+    "sms_cooldown": "Espera 60 segundos antes de pedir otro código",
+    "sms_daily_limit": "Llegaste al límite de códigos de hoy. Intenta mañana"
   },
   "payment": {
     "modal_title": "결제 방법 선택",
@@ -489,7 +497,24 @@
     "type_other": "기타",
     "carousel": "캐러셀",
     "gameplay_entry": "게임플레이",
-    "winning_scroll": "승자"
+    "winning_scroll": "승자",
+    "mx_view_odds": "Ver probabilidades",
+    "mx_act_signin": "Check-in diario",
+    "mx_act_rain": "Lluvia de cajas",
+    "mx_act_rain_now": "¡Lluvia de cajas AHORA!",
+    "mx_act_recharge": "Recargar",
+    "mx_top_winners": "Top ganadores de hoy",
+    "df_freebox_title": "Caja gratis diaria",
+    "df_login_cta": "Inicia sesión para reclamar tu caja gratis diaria",
+    "df_freebox_done": "Ya reclamaste hoy — vuelve mañana",
+    "df_freebox_sub": "Reclama tu caja gratis (1 por día por dispositivo)",
+    "df_dwell": "Permanencia",
+    "df_claim": "Reclamar",
+    "df_daily_claim": "Caja 30s",
+    "df_already": "Ya reclamaste hoy",
+    "df_dwell_short": "Quédate 30s para reclamar",
+    "notice_top_win": "¡{who} acaba de ganar {prize}!",
+    "flash_bar": "⚡ Flash x2 — {time}"
   },
   "ranking": {
     "tab_daily": "일일",
@@ -1260,7 +1285,8 @@
     "invite_code": "초대 코드",
     "register_time": "가입일",
     "phone_invalid": "번호 무효",
-    "code_required": "코드 입력"
+    "code_required": "코드 입력",
+    "action_triggered": "Acción ejecutada: {value}"
   },
   "box_open": {
     "preparing_prize": "상품을 준비 중입니다~",
@@ -1559,7 +1585,22 @@
     "freeze_label": "동결",
     "integral_label": "포인트",
     "fund_record": "자금 기록",
-    "recharge": "충전"
+    "recharge": "충전",
+    "recent_title": "Movimientos recientes",
+    "ledger_empty": "Aún no hay movimientos",
+    "load_more": "Cargar más",
+    "source_deposit": "Depósito",
+    "source_fair_open": "Apertura de caja",
+    "source_recycle": "Recompra de premio",
+    "source_cashout": "Retiro SPEI",
+    "source_cashout_refund": "Devolución de retiro",
+    "source_shipping_fee": "Envío",
+    "source_shipping_refund": "Devolución de envío",
+    "source_admin_grant": "Apoyo de soporte",
+    "source_commission": "Comisión de invitación",
+    "source_campaign_grant": "Premio de campaña",
+    "source_br_pool": "Premio de Battle Royale",
+    "source_game_refund": "Reembolso de juego"
   },
   "couponPage": {
     "title": "쿠폰",
@@ -1608,7 +1649,11 @@
     "password_mismatch": "Passwords do not match",
     "password_too_short": "Password must be at least 6 characters",
     "password_changed": "Password changed successfully",
-    "password_change_fail": "Failed to change password"
+    "password_change_fail": "Failed to change password",
+    "set_password_title": "Establecer contraseña",
+    "password_rule": "Mínimo 6 caracteres",
+    "password_set_ok": "Contraseña establecida",
+    "password_changed_relogin": "Contraseña actualizada. Inicia sesión de nuevo"
   },
   "addressEdit": {
     "title_add": "주소 추가",
@@ -1631,7 +1676,20 @@
     "save_address": "주소 저장",
     "modify_success": "업데이트 성공",
     "add_success": "추가 성공",
-    "operation_failed": "작업 실패"
+    "operation_failed": "작업 실패",
+    "district_label": "Colonia",
+    "district_placeholder": "Ingresa la colonia",
+    "district_required": "Ingresa la colonia",
+    "postcode_label": "Código postal",
+    "postcode_placeholder": "Ingresa el código postal",
+    "postcode_required": "Ingresa el código postal",
+    "postcode_invalid": "El código postal debe tener 5 dígitos",
+    "city_label": "Ciudad o municipio",
+    "city_placeholder": "Ingresa ciudad o municipio",
+    "city_required": "Ingresa ciudad o municipio",
+    "province_label": "Estado",
+    "province_placeholder": "Selecciona el estado",
+    "province_required": "Selecciona el estado"
   },
   "addressIndex": {
     "title": "배송 주소",
@@ -1723,7 +1781,10 @@
     "faq_5_question": "교환은 얼마나 걸리나요?",
     "faq_5_answer": "교환 성공 후 48시간 이내에 상품이 발송됩니다. \"수령 세부사항\"에서 배송을 추적하세요.",
     "faq_6_question": "지원팀에 어떻게 연락하나요?",
-    "faq_6_answer": "온라인 채팅, 전화 또는 WeChat으로 문의하실 수 있습니다. 서비스 시간: 매일 9:00-22:00."
+    "faq_6_answer": "온라인 채팅, 전화 또는 WeChat으로 문의하실 수 있습니다. 서비스 시간: 매일 9:00-22:00.",
+    "whatsapp_service": "Soporte por WhatsApp",
+    "whatsapp_desc": "Escríbenos por WhatsApp",
+    "whatsapp_write_us": "Escríbenos por WhatsApp"
   },
   "realNameAuth": {
     "title": "신원 확인",
@@ -2220,7 +2281,14 @@
     "recharge": "충전",
     "lottery": "복권",
     "withdraw": "출금",
-    "other": "기타"
+    "other": "기타",
+    "cat_recharge": "Recargas",
+    "cat_open": "Aperturas y probabilidades",
+    "cat_recycle": "Reciclaje de premios",
+    "cat_cashout": "Retiros y verificación",
+    "cat_shipping": "Envíos y códigos de canje",
+    "cat_account": "Cuenta y autoexclusión",
+    "cat_support": "Atención al cliente"
   },
   "Feedback": {
     "title": "피드백",
@@ -2316,7 +2384,14 @@
     "copy": "복사",
     "copy_success": "복사됨",
     "withdraw": "출금",
-    "record": "초대 기록"
+    "record": "초대 기록",
+    "commission_note": "Tus comisiones entran al saldo de compra y no se pueden retirar.",
+    "commission_detail": "Detalle de comisiones",
+    "commission_empty": "Aún no tienes comisiones",
+    "commission_more": "Ver más",
+    "status_frozen": "En espera",
+    "status_settled": "Acreditada",
+    "status_cancelled": "Cancelada"
   },
   "Agreement": {
     "default_title": "계약 세부사항",
@@ -2443,7 +2518,8 @@
     "logout": "로그아웃",
     "click_to_login": "로그인하려면 클릭",
     "balance": "잔액",
-    "points": "포인트"
+    "points": "포인트",
+    "legal_docs": "Términos y políticas"
   },
   "MyOrders": {
     "title": "내 주문",
@@ -2683,7 +2759,15 @@
   "paymx": {
     "foreign_note": "현재 지역에서는 카드/USDT(USD 표시) 결제만 가능합니다",
     "pay_now": "지금 결제하기",
-    "reference": "참조번호"
+    "reference": "참조번호",
+    "title": "Recargar saldo",
+    "pick_channel": "Elige tu método de pago",
+    "amount": "Monto",
+    "usd_hint": "Referencia USD",
+    "continue": "Continuar",
+    "check_status": "Consultar estado del depósito",
+    "status": "Estado",
+    "card_pending": "Verificación de tarjeta en proceso (mock 3DS)"
   },
   "co": {
     "account_nequi": "Nequi 휴대폰 번호",
@@ -2691,18 +2775,193 @@
     "account_cci": "CCI 계좌",
     "account_hint_COP": "수취 계좌가 본인 명의인지 확인하세요",
     "account_hint_CLP": "수취 계좌가 본인 명의인지 확인하세요",
-    "account_hint_PEN": "수취 계좌가 본인 명의인지 확인하세요"
+    "account_hint_PEN": "수취 계좌가 본인 명의인지 확인하세요",
+    "legal_link": "Términos de compra, reciclaje y retiro",
+    "title": "Retirar vía SPEI",
+    "prize_cash": "Saldo retirable",
+    "fee": "Comisión",
+    "min": "Mínimo",
+    "amount": "Monto a retirar",
+    "clabe": "CLABE",
+    "name": "Titular",
+    "clabe_hint": "CLABE de 18 dígitos a tu nombre.",
+    "submit": "Solicitar retiro",
+    "view_log": "Historial de retiros",
+    "amount_hint": "Mínimo: {min} · Comisión: {fee}",
+    "err_invalid": "Monto inválido",
+    "err_min": "El monto mínimo es {min}",
+    "err_clabe": "CLABE inválida (18 dígitos + verificador)",
+    "err_name": "Ingresa el titular",
+    "success": "Solicitud enviada — revisión en 1-2h",
+    "kyc_required": "Requiere verificación de identidad"
   },
   "col": {
     "provider_spei": "SPEI 송금",
     "provider_nequi": "Nequi",
     "provider_transferencia": "은행 이체",
     "provider_yape": "Yape",
-    "provider_ref": "참조번호"
+    "provider_ref": "참조번호",
+    "title": "Historial de retiros",
+    "clabe_tail": "CLABE"
   },
   "error_403": "No tienes permiso para realizar esta acción",
   "error_410": "Esta función ya no está disponible",
   "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
   "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo"
+  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "legal": {
+    "terms": "Términos y condiciones",
+    "privacy": "Aviso de privacidad",
+    "adult_self_exclusion": "Mayoría de edad y autoexclusión",
+    "purchase_shipping": "Términos de compra y envío"
+  },
+  "selfExclusion": {
+    "title": "Exclusión voluntaria",
+    "30d": "30 días",
+    "90d": "90 días",
+    "permanent": "Permanente",
+    "consequence": "Durante la exclusión no podrás iniciar sesión, recargar, abrir cajas ni retirar. No se puede cancelar antes de que termine.",
+    "confirm_btn": "Confirmar exclusión voluntaria",
+    "confirm_title": "Confirmar exclusión voluntaria",
+    "confirm_yes": "Sí, excluirme",
+    "done": "Exclusión voluntaria activada"
+  },
+  "fair": {
+    "title": "Probabilidades transparentes",
+    "subtitle": "Premios reales · Verificable con provably fair",
+    "box_price": "Precio de la caja",
+    "ev": "Valor esperado (EV)",
+    "item_name": "Premio",
+    "msrp": "Valor de mercado",
+    "odds": "Probabilidad",
+    "seed_hash": "Compromiso del servidor (SHA-256)",
+    "seed_hash_note": "Este hash se publica ANTES de cualquier apertura. Tras la rotación del servidor seed podrás recalcular cada tirada en la página de verificación.",
+    "guarantee": "Garantía",
+    "guarantee_desc": "Si tu caja alcanza el máximo de tiradas sin premio alto, la siguiente otorga el premio de mayor valor",
+    "verify_title": "Verificación provably fair",
+    "verify_input": "ID de apertura (open_id)",
+    "verify_btn": "Verificar",
+    "server_seed": "Server seed (revelado)",
+    "seed_retired_active": "Seed aún activa: el texto se revela tras la rotación (24 h o 10,000 aperturas)",
+    "client_seed": "Client seed (tuyo)",
+    "nonce": "Nonce",
+    "ticket": "Ticket (1..100,000,000)",
+    "hit": "Premio calculado",
+    "match": "Resultado coincide con el registro",
+    "match_ok": "✔ Verificado: la tirada es reproducible",
+    "match_fail": "✖ No coincide: contacta soporte",
+    "open_box": "Abrir esta caja",
+    "error_not_found": "No encontrado",
+    "back_home": "Volver al inicio"
+  },
+  "mx_brand": {
+    "caja_misteriosa": "Caja misteriosa",
+    "premios_reales": "Premios reales",
+    "saldo_no_retirable": "Saldo no retirable",
+    "canjeable_por_saldo": "Canjeable por saldo",
+    "probabilidades_transparentes": "Probabilidades transparentes",
+    "abrir_caja": "Abrir caja",
+    "recargar": "Recargar",
+    "retirar_spei": "Retirar vía SPEI"
+  },
+  "fo": {
+    "title": "Resultado de apertura",
+    "spent": "Total pagado",
+    "verify": "Verificar",
+    "share": "Compartir",
+    "again": "Abrir otra vez",
+    "recharge": "Recargar saldo",
+    "mute": "Silenciar sonido",
+    "unmute": "Activar sonido"
+  },
+  "mx": {
+    "balance": "Saldo para abrir",
+    "view_odds": "Ver probabilidades",
+    "total": "Total",
+    "open_now": "ABRIR",
+    "go_recharge": "Ir a recargar",
+    "insufficient_title": "Saldo insuficiente",
+    "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
+  },
+  "wh": {
+    "legal_link": "Ver términos de envío",
+    "recycle_title": "Reciclar premio",
+    "item": "Premio",
+    "value_basis": "Valor obtenido",
+    "rate": "Tasa",
+    "cashout": "Recibes",
+    "recycle_confirm": "Confirmar reciclaje",
+    "recycle_btn": "Reciclar",
+    "redeem_title": "Código digital",
+    "redeem_note": "Genera tu código único (no se puede volver a emitir)",
+    "redeem_get": "Generar código",
+    "redeem_btn": "Ver código",
+    "vendor": "Proveedor",
+    "ship_title": "Envío a domicilio",
+    "address": "Dirección",
+    "freight": "Envío",
+    "ship_confirm": "Solicitar envío",
+    "ship_btn": "Enviar",
+    "label": "Guía",
+    "track": "Rastrear",
+    "no_address": "Agrega una dirección primero",
+    "ship_ok": "Envío solicitado (2-5 días)",
+    "run_left": "Quedan"
+  },
+  "kyc": {
+    "title": "Verificación de identidad",
+    "form": "Verifica tu identidad",
+    "doc": "Tipo de documento",
+    "name": "Nombre completo",
+    "image": "Imagen de identificación",
+    "submit": "Enviar verificación",
+    "pending": "Tu verificación está en revisión.",
+    "approved": "Identidad verificada.",
+    "rejected": "Verificación rechazada",
+    "retry": "Enviar de nuevo",
+    "reason": "Motivo"
+  },
+  "mxpool": {
+    "open_label": "Saldo para abrir cajas",
+    "not_retirable": "NO RETIRABLE",
+    "retirable_label": "Saldo retirable (reciclaje)",
+    "withdraw_spei": "Retirar vía SPEI",
+    "kyc_hint": "Los retiros que excedan el umbral requieren verificación de identidad",
+    "recharge": "Recargar",
+    "go_open": "Abrir cajas",
+    "cashout_log": "Historial de retiros"
+  },
+  "push": {
+    "title": "Notificaciones",
+    "note": "Activa las notificaciones para recibir alertas de lluvias de cajas y ventanas flash.",
+    "enable": "Activar notificaciones",
+    "later": "Ahora no",
+    "mock_note": "Notificaciones no configuradas en este entorno",
+    "denied": "Permiso denegado",
+    "ok": "Notificaciones activadas"
+  },
+  "br": {
+    "no_rooms": "Aún no hay salas abiertas. Crea la primera y espera a tus rivales."
+  },
+  "labels": {
+    "physical": "Físico",
+    "digital": "Digital",
+    "dropship": "Envío directo",
+    "cash": "Efectivo",
+    "waiting": "Esperando",
+    "running": "En curso",
+    "settled": "Finalizada"
+  },
+  "shopWindow": {
+    "ref_price": "Precio de referencia",
+    "in_boxes": "Aparece en estas cajas",
+    "open_box": "Abrir esta caja",
+    "odds_label": "Probabilidad",
+    "empty": "Este premio no está en ninguna caja en venta"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o cambió de dirección",
+    "go_home": "Ir al inicio"
+  }
 }

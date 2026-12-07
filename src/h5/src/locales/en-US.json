@@ -1295,7 +1295,19 @@
     "invite_code": "Invite code",
     "register_time": "Registered",
     "phone_invalid": "Invalid phone",
-    "code_required": "Enter the code"
+    "code_required": "Enter the code",
+    "userInfo": {
+      "not_set": "No configurado",
+      "uid": "UID",
+      "invite_code": "Código de Invitación",
+      "register_time": "Fecha de Registro",
+      "action_triggered": "Acción activada: {value}",
+      "save_success": "Guardado correctamente",
+      "phone_invalid": "Ingrese un número de teléfono válido",
+      "code_sent": "Código de verificación enviado",
+      "code_required": "Ingrese el código de verificación",
+      "bind_success": "Vinculado correctamente"
+    }
   },
   "box_open": {
     "preparing_prize": "Preparing your prize~",
@@ -2939,5 +2951,15 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved",
     "go_home": "Go home"
+  },
+  "mx_brand": {
+    "caja_misteriosa": "Caja misteriosa",
+    "premios_reales": "Premios reales",
+    "saldo_no_retirable": "Saldo no retirable",
+    "canjeable_por_saldo": "Canjeable por saldo",
+    "probabilidades_transparentes": "Probabilidades transparentes",
+    "abrir_caja": "Abrir caja",
+    "recargar": "Recargar",
+    "retirar_spei": "Retirar vía SPEI"
   }
 }

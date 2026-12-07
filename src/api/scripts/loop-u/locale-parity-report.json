@@ -1,0 +1,182 @@
+{
+  "packs": [
+    "ar-AE.json",
+    "en-US.json",
+    "es-419.json",
+    "es-CL.json",
+    "es-CO.json",
+    "es-ES.json",
+    "es-MX.json",
+    "es-PE.json",
+    "ja-JP.json",
+    "ko-KR.json",
+    "pt-BR.json",
+    "zh-CN.json",
+    "zh-TW.json"
+  ],
+  "base": "es-MX",
+  "per_pack": {
+    "ar-AE": {
+      "keys": 2673,
+      "missing": 0,
+      "extra": 12,
+      "missing_sample": [],
+      "extra_sample": [
+        "login.mode_wechat_oneclick",
+        "login.agreement_wechat_required",
+        "payment.method_wechat",
+        "payment.method_alipay",
+        "order.method_wechat",
+        "order.method_alipay",
+        "rechargeDetail.payment_wechat",
+        "rechargeDetail.payment_alipay"
+      ]
+    },
+    "en-US": {
+      "keys": 2661,
+      "missing": 0,
+      "extra": 0,
+      "missing_sample": [],
+      "extra_sample": []
+    },
+    "es-419": {
+      "keys": 2661,
+      "missing": 0,
+      "extra": 0,
+      "missing_sample": [],
+      "extra_sample": []
+    },
+    "es-CL": {
+      "keys": 2661,
+      "missing": 0,
+      "extra": 0,
+      "missing_sample": [],
+      "extra_sample": []
+    },
+    "es-CO": {
+      "keys": 2661,
+      "missing": 0,
+      "extra": 0,
+      "missing_sample": [],
+      "extra_sample": []
+    },
+    "es-ES": {
+      "keys": 2673,
+      "missing": 0,
+      "extra": 12,
+      "missing_sample": [],
+      "extra_sample": [
+        "login.mode_wechat_oneclick",
+        "login.agreement_wechat_required",
+        "payment.method_wechat",
+        "payment.method_alipay",
+        "order.method_wechat",
+        "order.method_alipay",
+        "rechargeDetail.payment_wechat",
+        "rechargeDetail.payment_alipay"
+      ]
+    },
+    "es-MX": {
+      "keys": 2661,
+      "missing": 0,
+      "extra": 0,
+      "missing_sample": [],
+      "extra_sample": []
+    },
+    "es-PE": {
+      "keys": 2661,
+      "missing": 0,
+      "extra": 0,
+      "missing_sample": [],
+      "extra_sample": []
+    },
+    "ja-JP": {
+      "keys": 2673,
+      "missing": 0,
+      "extra": 12,
+      "missing_sample": [],
+      "extra_sample": [
+        "login.mode_wechat_oneclick",
+        "login.agreement_wechat_required",
+        "payment.method_wechat",
+        "payment.method_alipay",
+        "order.method_wechat",
+        "order.method_alipay",
+        "rechargeDetail.payment_wechat",
+        "rechargeDetail.payment_alipay"
+      ]
+    },
+    "ko-KR": {
+      "keys": 2673,
+      "missing": 0,
+      "extra": 12,
+      "missing_sample": [],
+      "extra_sample": [
+        "login.mode_wechat_oneclick",
+        "login.agreement_wechat_required",
+        "payment.method_wechat",
+        "payment.method_alipay",
+        "order.method_wechat",
+        "order.method_alipay",
+        "rechargeDetail.payment_wechat",
+        "rechargeDetail.payment_alipay"
+      ]
+    },
+    "pt-BR": {
+      "keys": 2673,
+      "missing": 0,
+      "extra": 12,
+      "missing_sample": [],
+      "extra_sample": [
+        "login.mode_wechat_oneclick",
+        "login.agreement_wechat_required",
+        "payment.method_wechat",
+        "payment.method_alipay",
+        "order.method_wechat",
+        "order.method_alipay",
+        "rechargeDetail.payment_wechat",
+        "rechargeDetail.payment_alipay"
+      ]
+    },
+    "zh-CN": {
+      "keys": 2673,
+      "missing": 0,
+      "extra": 12,
+      "missing_sample": [],
+      "extra_sample": [
+        "login.mode_wechat_oneclick",
+        "login.agreement_wechat_required",
+        "payment.method_wechat",
+        "payment.method_alipay",
+        "order.method_wechat",
+        "order.method_alipay",
+        "rechargeDetail.payment_wechat",
+        "rechargeDetail.payment_alipay"
+      ]
+    },
+    "zh-TW": {
+      "keys": 2673,
+      "missing": 0,
+      "extra": 12,
+      "missing_sample": [],
+      "extra_sample": [
+        "login.mode_wechat_oneclick",
+        "login.agreement_wechat_required",
+        "payment.method_wechat",
+        "payment.method_alipay",
+        "order.method_wechat",
+        "order.method_alipay",
+        "rechargeDetail.payment_wechat",
+        "rechargeDetail.payment_alipay"
+      ]
+    }
+  },
+  "var_mismatches": [
+    {
+      "pack": "ja-JP",
+      "count": 1
+    }
+  ],
+  "html_risks": [],
+  "cjk_leaks": []
+}

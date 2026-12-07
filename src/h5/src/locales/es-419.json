@@ -1295,7 +1295,19 @@
     "invite_code": "Código de invitación",
     "register_time": "Fecha de registro",
     "phone_invalid": "Celular inválido",
-    "code_required": "Ingresa el código"
+    "code_required": "Ingresa el código",
+    "userInfo": {
+      "not_set": "No configurado",
+      "uid": "UID",
+      "invite_code": "Código de Invitación",
+      "register_time": "Fecha de Registro",
+      "action_triggered": "Acción activada: {value}",
+      "save_success": "Guardado correctamente",
+      "phone_invalid": "Ingrese un número de teléfono válido",
+      "code_sent": "Código de verificación enviado",
+      "code_required": "Ingrese el código de verificación",
+      "bind_success": "Vinculado correctamente"
+    }
   },
   "box_open": {
     "preparing_prize": "Preparando tu premio~",

@@ -242,7 +242,8 @@
     "sms_cooldown": "Espera 60 segundos antes de pedir otro código",
     "sms_daily_limit": "Llegaste al límite de códigos de hoy. Intenta mañana",
     "sms_code": "Código",
-    "adult_confirm": "Soy mayor de 18 años y acepto los términos"
+    "adult_confirm": "Soy mayor de 18 años y acepto los términos",
+    "legal_read": "Lee nuestros"
   },
   "payment": {
     "modal_title": "Elige método de pago",
@@ -506,7 +507,8 @@
     "df_already": "Ya reclamaste hoy",
     "df_dwell_short": "Quédate 30s",
     "notice_top_win": "¡{who} acaba de ganar {prize}!",
-    "flash_bar": "⚡ Flash x2 — {time}"
+    "flash_bar": "⚡ Flash x2 — {time}",
+    "mx_act_rain_now": "¡Lluvia de cajas AHORA!"
   },
   "ranking": {
     "tab_daily": "Diario",
@@ -1276,7 +1278,19 @@
     "invite_code": "Código de invitación",
     "register_time": "Fecha de registro",
     "phone_invalid": "Celular inválido",
-    "code_required": "Ingresa el código"
+    "code_required": "Ingresa el código",
+    "userInfo": {
+      "not_set": "No configurado",
+      "uid": "UID",
+      "invite_code": "Código de Invitación",
+      "register_time": "Fecha de Registro",
+      "action_triggered": "Acción activada: {value}",
+      "save_success": "Guardado correctamente",
+      "phone_invalid": "Ingrese un número de teléfono válido",
+      "code_sent": "Código de verificación enviado",
+      "code_required": "Ingrese el código de verificación",
+      "bind_success": "Vinculado correctamente"
+    }
   },
   "box_open": {
     "preparing_prize": "Preparando tu premio~",
@@ -1575,7 +1589,22 @@
     "freeze_label": "Congelado",
     "integral_label": "Puntos",
     "fund_record": "Historial de fondos",
-    "recharge": "Recargar"
+    "recharge": "Recargar",
+    "recent_title": "Movimientos recientes",
+    "ledger_empty": "Aún no hay movimientos",
+    "load_more": "Cargar más",
+    "source_deposit": "Depósito",
+    "source_fair_open": "Apertura de caja",
+    "source_recycle": "Recompra de premio",
+    "source_cashout": "Retiro SPEI",
+    "source_cashout_refund": "Devolución de retiro",
+    "source_shipping_fee": "Envío",
+    "source_shipping_refund": "Devolución de envío",
+    "source_admin_grant": "Apoyo de soporte",
+    "source_commission": "Comisión de invitación",
+    "source_campaign_grant": "Premio de campaña",
+    "source_br_pool": "Premio de Battle Royale",
+    "source_game_refund": "Reembolso de juego"
   },
   "couponPage": {
     "title": "Cupones",
@@ -1756,7 +1785,10 @@
     "faq_6_answer": "Puedes contactarnos por chat en línea, teléfono o WeChat. Horario de atención: diario 9:00-22:00.",
     "wechat_service": "Atención por chat",
     "wechat_service_desc": "Chatea con soporte",
-    "wechat_scan_tip": "Escanea para chatear"
+    "wechat_scan_tip": "Escanea para chatear",
+    "whatsapp_service": "Soporte por WhatsApp",
+    "whatsapp_desc": "Escríbenos por WhatsApp",
+    "whatsapp_write_us": "Escríbenos por WhatsApp"
   },
   "realNameAuth": {
     "title": "Verificación de identidad",
@@ -2247,7 +2279,14 @@
     "recharge": "Recargar",
     "lottery": "Sorteo",
     "withdraw": "Retirar",
-    "other": "Otro"
+    "other": "Otro",
+    "cat_recharge": "Recargas",
+    "cat_open": "Aperturas y probabilidades",
+    "cat_recycle": "Reciclaje de premios",
+    "cat_cashout": "Retiros y verificación",
+    "cat_shipping": "Envíos y códigos de canje",
+    "cat_account": "Cuenta y autoexclusión",
+    "cat_support": "Atención al cliente"
   },
   "Feedback": {
     "title": "Comentarios",
@@ -2477,7 +2516,8 @@
     "logout": "Cerrar Sesión",
     "click_to_login": "Clic para Iniciar Sesión",
     "balance": "Saldo",
-    "points": "Puntos"
+    "points": "Puntos",
+    "legal_docs": "Términos y políticas"
   },
   "MyOrders": {
     "title": "Mis Pedidos",
@@ -2754,7 +2794,9 @@
     "verify": "Verificar",
     "share": "Compartir",
     "again": "Abrir otra vez",
-    "recharge": "Recargar saldo"
+    "recharge": "Recargar saldo",
+    "mute": "Silenciar sonido",
+    "unmute": "Activar sonido"
   },
   "mx": {
     "balance": "Saldo para abrir",
@@ -2787,7 +2829,8 @@
     "track": "Rastrear",
     "no_address": "Agrega una dirección primero",
     "ship_ok": "Envío solicitado (2-5 días)",
-    "run_left": "Quedan"
+    "run_left": "Quedan",
+    "legal_link": "Ver términos de envío"
   },
   "co": {
     "title": "Retirar vía SPEI",
@@ -2812,7 +2855,8 @@
     "account_cci": "CCI",
     "account_hint_COP": "Verifica que la cuenta de destino sea tuya",
     "account_hint_CLP": "Verifica que la cuenta de destino sea tuya",
-    "account_hint_PEN": "Verifica que la cuenta de destino sea tuya"
+    "account_hint_PEN": "Verifica que la cuenta de destino sea tuya",
+    "legal_link": "Términos de compra, reciclaje y retiro"
   },
   "kyc": {
     "title": "Verificación de identidad",
@@ -2895,5 +2939,27 @@
   "error_410": "Esta función ya no está disponible",
   "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
   "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo"
+  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "legal": {
+    "terms": "Términos y condiciones",
+    "privacy": "Aviso de privacidad",
+    "adult_self_exclusion": "Mayoría de edad y autoexclusión",
+    "purchase_shipping": "Términos de compra y envío"
+  },
+  "selfExclusion": {
+    "title": "Exclusión voluntaria",
+    "30d": "30 días",
+    "90d": "90 días",
+    "permanent": "Permanente",
+    "consequence": "Durante la exclusión no podrás iniciar sesión, recargar, abrir cajas ni retirar. No se puede cancelar antes de que termine.",
+    "confirm_btn": "Confirmar exclusión voluntaria",
+    "confirm_title": "Confirmar exclusión voluntaria",
+    "confirm_yes": "Sí, excluirme",
+    "done": "Exclusión voluntaria activada"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o cambió de dirección",
+    "go_home": "Ir al inicio"
+  }
 }

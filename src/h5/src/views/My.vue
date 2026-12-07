@@ -25,6 +25,8 @@
       <van-cell :title="$t('My.invite_friends')" is-link to="/invite" icon="friends-o" />
       <van-cell :title="$t('accountSecurity.title')" is-link to="/features/accountSecurity" icon="setting-o" />
       <van-cell :title="$t('My.legal_docs')" is-link to="/info/protocols" icon="description-o" />
+      <!-- U20（LOOP-U）：前台语言选择（手动切换 + 刷新恢复 + RTL 同步） -->
+      <LanguagePicker />
     </van-cell-group>
 
     <van-cell-group inset style="margin-top: 15px" v-if="userStore.isLoggedIn">
@@ -37,6 +39,7 @@
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '../stores/user'
+import LanguagePicker from '../components/common/LanguagePicker.vue'
 
 const router = useRouter()
 const userStore = useUserStore()
