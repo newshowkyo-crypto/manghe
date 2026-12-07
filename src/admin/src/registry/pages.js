@@ -31,6 +31,8 @@ const F = {
 export const PAGES = [
   // ==================== MX Management（J18） ====================
   { path: '/mx/launch_center', name: '运营首页', module: '日常运营', type: 'custom', component: 'mx/MxLaunchCenter' },
+  { path: '/mx/publish_blockers', name: '上架检查台', module: '日常运营', type: 'custom', component: 'mx/PublishBlockers' },
+  { path: '/mx/asset_library', name: '素材库', module: '日常运营', type: 'custom', component: 'mx/AssetLibrary' },
   { path: '/mx/credentials', name: '真实凭证', module: '日常运营', type: 'custom', component: 'mx/MxCredentialCenter' },
   { path: '/mx/uif_reports', name: 'Avisos UIF', module: 'MX Management', type: 'custom', component: 'mx/MxUifReports' },
   { path: '/mx/kyc_review', name: '身份验证', module: 'MX Management', type: 'custom', component: 'mx/MxKycReview' },
@@ -202,20 +204,7 @@ export const PAGES = [
   // ==================== 商品 ====================
   // N47（红线 14/G-35）：估值 msrp_mx 与来源 msrp_source、重量尺寸（迁移 028 列）可编辑；来源守卫在 admin-mx（缺来源/形式不合法/尺寸非正 → 422）
   // 分类列表（/goods/menu）为上游遗留且无消费方，随 N46 的域内清理一并移除
-  { path: '/goods/index', name: 'Lista de productos', module: 'Premios', type: 'crud', table: 'goods', fields: [
-    { label:'Portada',prop:'cover',type:'image',column:true,form:true,search:false },
-    { label: 'Nombre', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Categoría', prop: 'category_id', type: 'number', column: true, form: true, search: true },
-    { label: 'Precio', prop: 'price', type: 'number', column: true, form: true, search: false },
-    { label: 'Stock', prop: 'stock', type: 'number', column: true, form: true, search: false },
-    { label: 'Valor de referencia (centavos)', prop: 'msrp_mx', type: 'number', column: true, form: true, search: false },
-    { label: 'Fuente del valor (http(s) o nominal)', prop: 'msrp_source', type: 'text', column: true, form: true, search: false },
-    { label: 'Peso (kg)', prop: 'weight_kg', type: 'number', column: true, form: true, search: false },
-    { label: 'Largo (cm)', prop: 'length_cm', type: 'number', column: true, form: true, search: false },
-    { label: 'Ancho (cm)', prop: 'width_cm', type: 'number', column: true, form: true, search: false },
-    { label: 'Alto (cm)', prop: 'height_cm', type: 'number', column: true, form: true, search: false },
-    F.status, F.sort,
-  ]},
+  { path: '/goods/index', name: '奖品库管理', module: 'Premios', type: 'custom', component: 'goods/GoodsEditor' },
 
   // ==================== 客户管理 ====================
   { path: '/member/index', name: 'Lista de clientes', module: 'Clientes', type: 'custom', component: 'member/MemberList' },

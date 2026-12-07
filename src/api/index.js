@@ -240,6 +240,8 @@ app.use('/admin', require('./routes/admin-risk-mx'));  // MX 风控（K13）
 app.use('/admin', require('./routes/admin-creative'));  // 素材生成（K12/M20+M22）
 app.use('/admin', require('./routes/admin-config-center'));  // 配置中心（LOOP-P P03；先于 admin-crud）
 app.use('/admin', require('./routes/admin-infra'));  // 基础设施运营中心（LOOP-Q Q13/Q18）
+app.use('/admin', require('./routes/admin-assets'));  // LOOP-U：素材库与上架阻断面板（U08/U12）
+app.use('/admin', require('./routes/goods-msrp'));  // LOOP-U：奖品估值/来源专用更新（U09，同事务同步槽位面值）
 app.use('/admin', require('./routes/admin-crud'));
 app.use('/admin', require('./routes/admin-operations'));
 // 注意：upload.js 是 H5 端上传路由，后台上传功能在 admin-crud.js 中实现

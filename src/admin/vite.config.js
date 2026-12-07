@@ -7,20 +7,39 @@ const ports = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../config/p
 const group = ports[process.env.V6_PROFILE || 'dev']
 if (!group) throw new Error('Unknown V6_PROFILE')
 // Keep /assets/*.js and *.css local to the built frontend.
-// U03（LOOP-U）：/assets/mx/**（程序生成的盒封面/商品图/横幅）单一事实源在 h5/public，admin dev 转发到
-// H5 dev server（V6_H5_ORIGIN，缺省同 profile 的 h5 端口）预览；生产同域由 h5-dist 直出，无需此代理。
-const h5Target = process.env.V6_H5_ORIGIN || `http://127.0.0.1:${group.h5}`
-const proxy = {
-  ...Object.fromEntries(['/api', '/admin', '/uploads', '^/assets/(?:admin|data|h5|images|placeholders|raw|runs|uploads)/'].map(prefix => [prefix, {
-    target: process.env.API_PROXY_TARGET || `http://127.0.0.1:${group.api}`,
-    changeOrigin: true,
-  }])),
-  '^/assets/(?:mx)/': { target: h5Target, changeOrigin: true },
-}
+// U03/U07（LOOP-U）：/assets/mx/**（程序生成的盒封面/商品图/横幅）单一事实源在 h5/public，
+// admin dev 用本地静态中间件直接服务该目录（不依赖 H5 dev server 是否在跑）；生产同域由 h5-dist 直出。
+const h5PublicDir = path.resolve(__dirname, '../h5/public')
+const proxy = Object.fromEntries(['/api', '/admin', '/uploads', '^/assets/(?:admin|data|h5|images|placeholders|raw|runs|uploads)/'].map(prefix => [prefix, {
+  target: process.env.API_PROXY_TARGET || `http://127.0.0.1:${group.api}`,
+  changeOrigin: true,
+}]))
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    {
+      name: 'serve-h5-public-mx-assets',
+      apply: 'serve',
+      configureServer(server) {
+        // /assets/mx/** → h5/public/assets/mx（U07：盒封面/商品图预览不依赖 H5 dev server）
+        server.middlewares.use('/assets/mx', (req, res, next) => {
+          const rel = decodeURIComponent(req.url.replace(/^\//, ''))
+          const abs = path.join(h5PublicDir, 'assets', 'mx', rel)
+          if (!abs.startsWith(path.join(h5PublicDir, 'assets', 'mx'))) { res.statusCode = 403; return res.end() }
+          fs.readFile(abs, (err, buf) => {
+            if (err) { res.statusCode = 404; return res.end('not found') }
+            const ext = path.extname(abs).toLowerCase()
+            const mimes = { '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json' }
+            res.setHeader('Content-Type', mimes[ext] || 'application/octet-stream')
+            res.setHeader('Cache-Control', 'public, max-age=604800')
+            res.end(buf)
+          })
+        })
+      },
+    },
+  ],
   server: {
     port: group.admin,
     strictPort: true,
