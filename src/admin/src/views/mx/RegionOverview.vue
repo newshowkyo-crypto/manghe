@@ -42,7 +42,7 @@
         </el-table-column>
       </el-table>
 
-      <el-button type="primary" :loading="saving" @click="save">Guardar configuración</el-button>
+      <el-button type="primary" :loading="saving" @click="save">保存配置</el-button>
     </el-card>
 
     <el-card style="margin-top: 12px">

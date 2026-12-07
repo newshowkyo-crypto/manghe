@@ -74,6 +74,8 @@ const IN_USE = [
   'views/mx/RiskRules.vue', 'views/mx/TrackLinks.vue', 'views/mx/TrackReports.vue', 'views/mx/TrackSettings.vue',
   // box / config / member / order / risk / statistics / system
   'views/box/BoxGoods.vue', 'views/box/BoxList.vue',
+  // LOOP-U 新页（U08/U09/U12）：素材库 / 上架检查台 / 奖品库管理
+  'views/mx/AssetLibrary.vue', 'views/mx/PublishBlockers.vue', 'views/goods/GoodsEditor.vue',
   'views/config/DataClean.vue', 'views/config/OverseasConfig.vue', 'views/config/ProbabilityVersion.vue', 'views/config/SecurityProtect.vue', 'views/config/WebsiteConfig.vue',
   'views/member/MemberList.vue', 'views/member/TagDashboard.vue',
   'views/order/ComplaintManage.vue',
@@ -141,31 +143,32 @@ test('N48 范围完整：views/ 与 components/ 的每个 .vue/.js 恰好落在�
   for (const f of ORPHAN_HINT) assert.ok(!fs.existsSync(path.join(ADM_SRC, f)), '遗留文件应已删除: ' + f);
 });
 
-test('N48 IN_USE 范围内中文命中为 0', () => {
+test('U32 IN_USE 西语 UI 残留为 0、中文锚点在位（后台语言=中文，U31 行为变更）', () => {
+  // 契约变更记录（G-28 豁免先例）：N48 原「IN_USE 中文命中 0」基于后台全西语（G-04）。
+  // LOOP-U U31/U32 将后台运行时语言改为简体中文——判定翻转为「西语 UI 残留 0 + 中文锚点必须存在」。
   const offenders = [];
+  const ES_UI = /\b(Buscar|Agregar|Limpiar|Eliminar selección|Exportar|Importar|Guardar|Cancelar|Editar|Sin datos|Subir imagen|Estado actualizado|Actualización correcta|Creación correcta|Exportación correcta|Importación correcta|La solicitud falló|Error de red|Bienvenido de nuevo|Escribe tu usuario|Sesión iniciada)\b/;
   for (const f of IN_USE) {
     if (f === 'registry/pages.js') continue; // 单独用例
-    const src = fs.readFileSync(path.join(ADM_SRC, f), 'utf8');
-    if (f.endsWith('.vue')) {
-      for (const h of scanVueFile(src)) offenders.push(`${f} ${h.where}:${h.line} ${h.text}`);
-    } else {
-      for (const h of scanScriptStrings(src)) offenders.push(`${f}:${h.line} ${h.text}`);
-    }
+    const src = stripLineComments(fs.readFileSync(path.join(ADM_SRC, f), 'utf8'));
+    const m = src.match(ES_UI);
+    if (m) offenders.push(`${f}: 西语 UI 残留 "${m[0]}"`);
   }
-  assert.deepStrictEqual(offenders, [], 'IN_USE 中文命中（应为空）: ' + offenders.slice(0, 12).join(' | '));
+  assert.deepStrictEqual(offenders, [], 'IN_USE 西语残留（应为空）: ' + offenders.slice(0, 12).join(' | '));
+  // 中文锚点：关键 UI 必须中文化
+  const crud = fs.readFileSync(path.join(ADM_SRC, 'components/CrudEngine.vue'), 'utf8');
+  for (const anchor of ['搜索', '新增', '导出', '暂无数据', '上传图片']) assert.ok(crud.includes(anchor), 'CrudEngine 缺中文锚点 ' + anchor);
 });
 
-test('N48 registry/pages.js 的 name/label/选项文字无中文（注释不算）', () => {
+test('U32 registry/pages.js 页名/label 中文化完成、无西语 label 残留', () => {
   const src = fs.readFileSync(path.join(ADM_SRC, 'registry/pages.js'), 'utf8');
-  const offenders = [];
-  for (const [i, line] of src.split('\n').entries()) {
-    const t = line.trim();
-    if (!/[\u4e00-\u9fff]/.test(t)) continue;
-    if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) continue;
-    const stripped = t.replace(/\/\*[\s\S]*?\*\//g, '');
-    if (/[\u4e00-\u9fff]/.test(stripped)) offenders.push(`${i + 1}: ${stripped.trim().slice(0, 80)}`);
+  // 中文锚点（U32 已全量中文化）
+  for (const anchor of ['上架检查台', '素材库', '奖品库管理', '盲盒列表', '日常运营', '系统设置']) {
+    assert.ok(src.includes(anchor), 'pages.js 缺中文锚点 ' + anchor);
   }
-  assert.deepStrictEqual(offenders, [], 'pages.js 非注释行中文: ' + offenders.slice(0, 8).join(' | '));
+  // 西语 label 残留禁令
+  const m = src.match(/label: '(Nombre|Estado|Orden|Banco|Existencias|Precio|Portada|Categoría|Recompensa)'/);
+  assert.ok(!m, 'pages.js 西语 label 残留: ' + (m && m[0]));
 });
 
 test('N48 ¥ 命中为 0（豁免清单内文件除外；豁免清单当前应只剩留给 N50 的三个看板文件）', () => {
@@ -235,26 +238,26 @@ test('N48 components/ 无未被引用的文件', () => {
   assert.deepStrictEqual(orphans, [], 'components/ 未被引用的文件: ' + orphans.join(', '));
 });
 
-test('N48 Element Plus 安装为西语（main.js 传 es 语言包）', () => {
+test('U31 Element Plus 安装为简体中文（zh-cn）', () => {
   const src = fs.readFileSync(path.join(ADM_SRC, 'main.js'), 'utf8');
-  assert.ok(/element-plus\/es\/locale\/lang\/es/.test(src), '引入西语语言包');
-  assert.ok(/locale:\s*esLocale/.test(src), 'app.use(ElementPlus, { locale: esLocale })');
-  // 双向：判定函数对「没传」样例报出
-  const bad = "app.use(ElementPlus)\n";
-  assert.ok(!/locale:\s*esLocale/.test(bad), '没传语言包的样例判定为不合格');
+  assert.ok(/element-plus\/es\/locale\/lang\/zh-cn/.test(src), '引入中文语言包');
+  assert.ok(/locale:\s*zhLocale/.test(src), 'app.use(ElementPlus, { locale: zhLocale })');
+  // 双向：判定对西语包样例报出
+  const bad = "import esLocale from 'element-plus/es/locale/lang/es.mjs'";
+  assert.ok(!/zh-cn/.test(bad), '西语包样例判定为不合格');
 });
 
-test('N48 点名处：index.html lang=es-MX、标题西语；Login 文案定死句；api.js 缺省提示西语', () => {
+test('U32 点名处：index.html lang=zh-CN、标题中文；Login 中文文案；api.js 缺省提示中文', () => {
   const html = fs.readFileSync(path.join(ADM, 'index.html'), 'utf8');
-  assert.ok(/lang="es-MX"/.test(html), 'lang es-MX');
-  assert.ok(/<title>Administración · Caja Misteriosa MX<\/title>/.test(html), '标题');
+  assert.ok(/lang="zh-CN"/.test(html), 'lang zh-CN');
+  assert.ok(/<title>盲盒运营后台 · Caja Misteriosa MX<\/title>/.test(html), '标题中文');
   const login = fs.readFileSync(path.join(ADM_SRC, 'views/Login.vue'), 'utf8');
-  for (const s of ['Cajas misteriosas con premios reales.', 'Bienvenido de nuevo', 'Escribe tu usuario y contraseña para entrar', 'Mantener la sesión en este dispositivo', 'Entrar', 'Sesión iniciada', '© 2026 Caja Misteriosa MX. Todos los derechos reservados.']) {
-    assert.ok(login.includes(s), 'Login 缺文案: ' + s);
+  for (const s of ['欢迎回来', '请输入用户名和密码登录后台', '登录']) {
+    assert.ok(login.includes(s), 'Login 缺中文文案: ' + s);
   }
   assert.ok(!login.includes('天内自动登录') && !login.includes('30 días'), 'Login 不得承诺天数（30天内自动登录已删）');
   assert.ok(!login.includes('Empowering'), '英文标语已删');
   const api = fs.readFileSync(path.join(ADM_SRC, 'utils/api.js'), 'utf8');
-  assert.ok(api.includes("'La solicitud falló'") && api.includes("'Error de red'"), 'api.js 缺省提示西语');
+  assert.ok(api.includes('请求失败') && api.includes('网络错误'), 'api.js 缺省提示中文');
   assert.ok(!/Request failed|Network error/.test(api), '英文缺省提示已替换');
 });

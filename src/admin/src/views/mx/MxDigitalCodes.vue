@@ -17,11 +17,11 @@
     </el-card>
 
     <el-card style="margin-top: 12px">
-      <template #header><b>Importar códigos (CSV)</b> — formato: goods_id,vendor,code (primera línea opcional; idempotente)</template>
+      <template #header><b>导入卡码 (CSV)</b> — formato: goods_id,vendor,code (primera línea opcional; idempotente)</template>
       <el-input v-model="csv" type="textarea" :rows="8" placeholder="501,steam,XXXX-YYYY&#10;501,steam,ZZZZ-WWWW" />
       <div style="margin-top: 10px; display: flex; gap: 8px; align-items: center">
         <el-button :loading="loading2" @click="run(true)">Probar (dry-run)</el-button>
-        <el-button type="primary" :loading="loading2" @click="run(false)">Importar</el-button>
+        <el-button type="primary" :loading="loading2" @click="run(false)">导入</el-button>
         <span v-if="result" class="result">{{ result }}</span>
       </div>
     </el-card>

@@ -283,7 +283,7 @@ test('N29 ⑧c My.vue：渲染指向 /info/protocols 的入口；游客挂载不
   const browser = installBrowser(tc, { token: null });
   let unauthorized = 0;
   const stubApi = { get: async (_u) => { const e = new Error('401'); e.response = { status: 401 }; unauthorized++; throw e; }, post: async () => ({ code: 200, data: null }) };
-  const loaded = loadComponent('views/My.vue', { vue, '../utils/api': { default: stubApi }, 'vue-router': { useRouter: () => ({ push() {} }), useRoute: () => ({ params: {}, query: {} }) }, '../stores/user': { useUserStore: () => ({ isLoggedIn: false, balance: 0, prize_cash: 0 }) }, vant: {} });
+  const loaded = loadComponent('views/My.vue', { vue, '../utils/api': { default: stubApi }, 'vue-router': { useRouter: () => ({ push() {} }), useRoute: () => ({ params: {}, query: {} }) }, '../stores/user': { useUserStore: () => ({ isLoggedIn: false, balance: 0, prize_cash: 0 }) }, vant: {}, '../components/common/LanguagePicker.vue': { default: { render: () => null } } });
   // 编译后的 render 引用 My.legal_docs（入口绑定），模板含 to="/info/protocols"
   const r = sfc.compileTemplate({ source: loaded.descriptor.template.content, filename: loaded.rel, id: 'qc', compilerOptions: loaded.bindings ? { bindingMetadata: loaded.bindings } : {} });
   assert.ok(r.code.includes('My.legal_docs'), 'render 引用 My.legal_docs');

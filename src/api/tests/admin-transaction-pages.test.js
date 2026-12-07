@@ -222,7 +222,7 @@ test('N46 只读性：五个接口调用前后业务表快照不变，审计各�
   assert.ok(auditAfter - auditBefore >= 5, '每个接口至少一行审计');
 });
 
-test('N46 utils/api.js：blob 直通、JSON 错误体拒绝提示、缺省文案西语', async () => {
+test('N46 utils/api.js：blob 直通、JSON 错误体拒绝提示、缺省文案中文（U32 行为变更）', async () => {
   const toasts = [];
   const hooks = {};
   const calls = [];
@@ -260,11 +260,11 @@ test('N46 utils/api.js：blob 直通、JSON 错误体拒绝提示、缺省文案
     try { await api.get('/x.csv', { responseType: 'blob' }); } catch (e) { rejected = true; assert.strictEqual(e.businessCode, 403); }
     assert.ok(rejected, 'JSON 错误体被拒');
     assert.ok(toasts.some(([, m]) => m === 'Sin permiso'), '错误体 msg 被提示');
-    // 3) 缺省文案西语
+    // 3) 缺省文案中文（U32）
     toasts.length = 0;
     responder = async () => ({ code: 500, msg: undefined });
     try { await api.get('/y'); } catch { /* 拒即对 */ }
-    assert.ok(toasts.some(([, m]) => m === 'La solicitud falló'), '缺省提示 La solicitud falló，实得 ' + JSON.stringify(toasts));
+    assert.ok(toasts.some(([, m]) => m === '请求失败'), '缺省提示 请求失败，实得 ' + JSON.stringify(toasts));
     // 4) downloadFile：Blob → createObjectURL + revoke + a.click；全程无 window.open
     const objUrls = [];
     const revoked = [];

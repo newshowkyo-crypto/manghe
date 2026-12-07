@@ -10,7 +10,7 @@
     <el-form-item label="Origen"><el-input v-model="f.source" placeholder="deposit / recycle / …" style="width:150px" /></el-form-item>
     <el-form-item label="Desde"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
     <el-form-item label="Hasta"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item><el-button type="primary" @click="load">Buscar</el-button></el-form-item>
+    <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
     <el-form-item><el-button :loading="reconciling" @click="reconcile">Conciliar</el-button></el-form-item>
   </el-form>
   <el-alert v-if="reconcileResult" :type="reconcileResult.mismatch_count === 0 ? 'success' : 'warning'" :closable="false" style="margin-bottom:12px">

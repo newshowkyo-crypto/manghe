@@ -1235,6 +1235,7 @@ test('LOOP-K N02｜My.vue：每日签到入口解析为 /campaign/signin；路�
     vue: vueWithMounted(mounted),
     'vue-router': { useRouter: () => ({ push() {} }) },
     '../stores/user': { useUserStore: () => store },
+    '../components/common/LanguagePicker.vue': { default: { render: () => null } }, // U20：语言选择器桩
   });
   const out = await renderHtml(loaded, { t: i18n.t, router: { push() {} } });
   // 模板里的入口是 to="/campaign/signin"（van-cell 桩会把它当属性渲染出来）

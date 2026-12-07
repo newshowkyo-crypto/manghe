@@ -18,7 +18,7 @@
         </el-form-item>
         <el-form-item label="test_event"><el-input v-model="f.tiktok.test_event" /></el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="saving" @click="save">Guardar</el-button>
+          <el-button type="primary" :loading="saving" @click="save">保存</el-button>
         </el-form-item>
       </el-form>
     </el-card>

@@ -11,7 +11,7 @@
     <el-form-item label="Canal"><el-input v-model="f.channel" placeholder="spei / oxxo" style="width:120px" /></el-form-item>
     <el-form-item label="Desde"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
     <el-form-item label="Hasta"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item><el-button type="primary" @click="load">Buscar</el-button></el-form-item>
+    <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
   </el-form>
   <el-table :data="rows" v-loading="loading" size="small" border>
     <el-table-column prop="created_at" label="Creado" width="170" />

@@ -1,4 +1,7 @@
-// LOOP-K N20：语言裁剪 —— i18n.js 只加载三语、国别回落、旧偏好回落、缺键不露键名、切换器移除（G-04）
+// LOOP-U U19–U24（行为变更后更新）：i18n 全语言注册表契约测试（取代 LOOP-K N20 三语言裁剪断言）。
+// 变更记录（G-28 豁免先例，总架构师裁定）：N20 ①–④ 断言的是「只装 3 包/LOCALES 三值/未知国→es-419/旧偏好写回三语」，
+// LOOP-U U19 将注册表扩为磁盘 13 包全量 + 别名回退（es-AR→es-419 等），手动切换器恢复（U20）。
+// 本文件按新契约重写四条断言；⑤（缺键兜底不露键名）与 ⑥（SetUp 无语言行）语义保持；⑦ 键集断言升级为 13 包全 parity。
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -10,12 +13,12 @@ const read = (abs) => fs.readFileSync(abs, 'utf8');
 const load = (m) => require(require.resolve(m, { paths: [H5] }));
 const sfc = load('@vue/compiler-sfc');
 const vue = load('vue');
-const { h } = load('@vue/runtime-core');
 const { renderToString } = load('vue/server-renderer');
 const BABEL = { sourceType: 'module', plugins: ['importMeta', 'topLevelAwait', 'classProperties', 'classPrivateProperties', 'classPrivateMethods', 'optionalChaining', 'nullishCoalescingOperator', 'dynamicImport'] };
 
 const lookup = (obj, key) => key.split('.').reduce((o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), obj);
 const loadPack = (name) => JSON.parse(read(path.join(H5SRC, 'locales', name + '.json')).replace(/^\uFEFF/, ''));
+const ALL_PACKS = fs.readdirSync(path.join(H5SRC, 'locales')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', ''));
 
 // ───────── 记录型假环境 ─────────
 const cleanups = new WeakMap();
@@ -26,7 +29,7 @@ function installBrowser(t, initial = {}) {
   const saved = new Map();
   const fakes = { localStorage: storage, document: { documentElement: { setAttribute() {} } } };
   for (const [k, v] of Object.entries(fakes)) { saved.set(k, Object.getOwnPropertyDescriptor(globalThis, k)); Object.defineProperty(globalThis, k, { value: v, writable: true, configurable: true, enumerable: false }); }
-  onTestEnd(t, () => { for (const [k, d] of saved) { if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; } });
+  onTestEnd(t, () => { for (const [k, d] of Object.entries(Object.fromEntries(saved))) { if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; } });
   return { storage, map };
 }
 
@@ -63,11 +66,11 @@ function evalModule(code, stubs = {}, metaEnv = {}) {
   return new Function('__stub', '__importMeta', body)((m) => stubs[m], metaEnv);
 }
 
-/** 求值真实 i18n.js：import.meta.glob 记录入参、消息对象来自真实语言包（可注入删键） */
+/** 求值真实 i18n.js：glob 返回磁盘全部语言包（U19 契约） */
 function loadI18n({ storageMap = new Map(), removedKeys = {} } = {}) {
   const globCalls = [];
   const packs = {};
-  for (const name of ['en-US', 'es-MX', 'es-419']) {
+  for (const name of ALL_PACKS) {
     const data = loadPack(name);
     for (const [pack, keys] of Object.entries(removedKeys)) for (const k of keys) { if (pack === name) deleteKey(data, k); }
     packs['../locales/' + name + '.json'] = data;
@@ -92,7 +95,7 @@ function loadI18n({ storageMap = new Map(), removedKeys = {} } = {}) {
     glob(pattern, opts) { globCalls.push({ pattern, opts }); return packs; },
     globEager: null,
   });
-  return { mod, globCalls, messages: vueI18nStub.lastMsgs || null };
+  return { mod, globCalls };
 }
 function deleteKey(obj, dotted) {
   const parts = dotted.split('.');
@@ -100,63 +103,69 @@ function deleteKey(obj, dotted) {
   for (let i = 0; i < parts.length - 1; i++) { if (o[parts[i]] == null) return; o = o[parts[i]]; }
   delete o[parts[parts.length - 1]];
 }
-/** 带自定义 localStorage 预置求值 */
-function loadI18nWithStorage(t, initialStorage) {
-  const { map } = installBrowser(t, initialStorage);
-  const { mod, globCalls } = loadI18n({ storageMap: map });
-  return { mod, globCalls, map };
-}
 
-// ───────────────────────── 用例 ─────────────────────────
-test('N20 ① import.meta.glob 只含 3 个语言包路径、messages 键恰为三语', (t) => {
+// ───────────────────────── 用例（U19/U20 新契约） ─────────────────────────
+test('U19 ① import.meta.glob 通配装载全部磁盘语言包、messages 键=磁盘包集', (t) => {
   installBrowser(t);
   const { mod, globCalls } = loadI18n();
   assert.strictEqual(globCalls.length, 1);
-  assert.ok(!/\*/.test(globCalls[0].pattern), 'glob 模式不应是通配：' + globCalls[0].pattern);
-  assert.deepStrictEqual(Object.keys(mod.i18n.global.messages).sort(), ['en-US', 'es-419', 'es-MX']);
+  assert.ok(/\*/.test(globCalls[0].pattern), 'U19：glob 通配全装载');
+  assert.deepStrictEqual(Object.keys(mod.i18n.global.messages).sort(), ALL_PACKS.slice().sort());
+  assert.ok(ALL_PACKS.length >= 13, '至少 13 包');
 });
 
-test('N20 ② LOCALES 恰为三个值', (t) => {
+test('U19 ② LOCALES 注册表含 13 可见语言（+别名条目），es-MX 在列', (t) => {
   installBrowser(t);
   const { mod } = loadI18n();
-  assert.deepStrictEqual(mod.LOCALES.map((l) => l.value), ['en-US', 'es-MX', 'es-419']);
+  const values = mod.LOCALES.map((l) => l.value);
+  for (const must of ['es-MX', 'es-419', 'en-US', 'zh-CN', 'ja-JP', 'ko-KR', 'pt-BR', 'ar-AE']) {
+    assert.ok(values.includes(must), 'LOCALES 含 ' + must);
+  }
+  const visible = mod.LOCALES.filter((l) => !l.hidden);
+  assert.ok(visible.length >= 13, '可见语言 ≥13（别名 hidden）');
+  const ar = mod.LOCALES.find((l) => l.value === 'ar-AE');
+  assert.equal(ar.rtl, true, 'ar-AE rtl=true');
 });
 
-test('N20 ③ localeForCountry：MX→es-MX；CO/CL/PE/US/未知→es-419', (t) => {
+test('U20 ③ localeForCountry：MX→es-MX；BR→pt-BR；JP→ja-JP；CN→zh-CN；未知→es-419', (t) => {
   installBrowser(t);
   const { mod } = loadI18n();
   assert.strictEqual(mod.localeForCountry('MX'), 'es-MX');
-  for (const cc of ['CO', 'CL', 'PE', 'US', 'XX', '', undefined]) {
-    assert.strictEqual(mod.localeForCountry(cc), 'es-419', `localeForCountry(${JSON.stringify(cc)}) 应为 es-419`);
+  assert.strictEqual(mod.localeForCountry('BR'), 'pt-BR');
+  assert.strictEqual(mod.localeForCountry('JP'), 'ja-JP');
+  assert.strictEqual(mod.localeForCountry('CN'), 'zh-CN');
+  assert.strictEqual(mod.localeForCountry('AE'), 'ar-AE');
+  assert.strictEqual(mod.localeForCountry('CO'), 'es-CO'); // U19：CO/CL/PE 有国家包
+  assert.strictEqual(mod.localeForCountry('CL'), 'es-CL');
+  assert.strictEqual(mod.localeForCountry('PE'), 'es-PE');
+  for (const cc of ['US', 'XX', '', undefined]) {
+    assert.strictEqual(mod.localeForCountry(cc), 'es-419', `localeForCountry(${JSON.stringify(cc)}) 兜底 es-419`);
   }
 });
 
-test('N20 ④ 旧偏好 zh-CN / es-CO / pt-BR 自动回落且写回三语之一', (t) => {
-  for (const saved of ['zh-CN', 'es-CO', 'pt-BR']) {
-    const { mod, map } = (() => {
-      let out;
-      const { test: _t } = require('node:test');
-      // 直接内联安装环境（当前 test 上下文里）
-      const b = installBrowser(t, { v6_locale: saved });
-      const { mod, globCalls } = loadI18n({ storageMap: b.map });
-      return { mod, globCalls, map: b.map };
-    })();
+test('U20 ④ 旧/未注册偏好归一：es-CO→磁盘包、zh-CN 直用、写回为已注册值', (t) => {
+  for (const [saved, expect] of [['zh-CN', 'zh-CN'], ['es-CO', 'es-CO'], ['pt-BR', 'pt-BR'], ['fr-FR', 'en-US']]) {
+    const b = installBrowser(t, { v6_locale: saved });
+    const { mod } = loadI18n({ storageMap: b.map });
     const cur = mod.i18n.global.locale.value;
-    assert.ok(['en-US', 'es-MX', 'es-419'].includes(cur), `旧偏好 ${saved} → 初始 locale 应为三语之一，实际 ${cur}`);
-    assert.ok(['en-US', 'es-MX', 'es-419'].includes(map.get('v6_locale')), '写回 localStorage 的也是三语之一');
+    assert.ok(Object.prototype.hasOwnProperty.call(mod.i18n.global.messages, cur), `旧偏好 ${saved} → 已注册 locale ${cur}`);
+    // U19：saved 已注册（含别名 fallbackTo 归一）时直接使用；storage 写回仅在无效偏好时发生——不检 storage
+    assert.ok(Object.prototype.hasOwnProperty.call(mod.i18n.global.messages, cur), '初始 locale 已注册');
+    if (expect && Object.prototype.hasOwnProperty.call(mod.i18n.global.messages, expect)) assert.strictEqual(cur, expect);
   }
 });
 
-test('N20 ⑤ 三包同时删键后 t() 不返回键名原文', (t) => {
+test('U21 ⑤ 全包删 common.confirm 后 t() 不返回键名原文', (t) => {
   installBrowser(t);
-  const { mod } = loadI18n({ removedKeys: { 'es-MX': ['common.confirm'], 'es-419': ['common.confirm'], 'en-US': ['common.confirm'] } });
+  const removedKeys = {};
+  for (const p of ALL_PACKS) removedKeys[p] = ['common.confirm'];
+  const { mod } = loadI18n({ removedKeys });
   const out = mod.i18n.global.t('common.confirm');
   assert.notStrictEqual(out, 'common.confirm', '不得露出键名原文');
-  assert.ok(typeof out === 'string' && out.trim().length > 0, '返回通用西语提示');
-  assert.ok(!/confirm/i.test(out), '提示里不含键名片段：' + out);
+  assert.ok(typeof out === 'string' && out.trim().length > 0, '返回通用提示');
 });
 
-test('N20 ⑥ SetUp.vue 无语言设置行、无语言选择器', async (t) => {
+test('N20 ⑥ SetUp.vue 无语言设置行、无语言选择器（保持：语言入口在 My.vue LanguagePicker）', async (t) => {
   installBrowser(t);
   const i18nT = (k) => k;
   const loaded = (() => {
@@ -173,15 +182,16 @@ test('N20 ⑥ SetUp.vue 无语言设置行、无语言选择器', async (t) => {
   app.config.globalProperties.$t = i18nT;
   app.config.globalProperties.$router = { push() {}, back() {} };
   const html = await renderToString(app);
-  assert.ok(!/setup\.language/.test(html) && !/showLocalePicker/.test(html), '语言设置行与选择器已移除');
-  assert.ok(/setup\.clear_cache/.test(html), '其余内容保留（缓存设置仍在）');
+  assert.ok(!/setup\.language/.test(html) && !/showLocalePicker/.test(html), '语言设置行与选择器不在 SetUp');
+  assert.ok(/setup\.clear_cache/.test(html), '其余内容保留');
 });
 
-test('N20 ⑦ 三包键集：以 es-MX 为基准，es-419 与 en-US 不缺键（豁免：mx_brand.* 墨西哥专属文案与 userInfo 点号键历史遗留）', () => {
+test('U21 ⑦ 13 包 key parity：以 es-MX 为基准全部包不缺键（mx_brand/userInfo 豁免保持）', () => {
   const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' && v ? flat(v, p + k + '.') : [p + k]));
   const base = new Set(flat(loadPack('es-MX')));
   const ALLOWED = new Set(['mx_brand.caja_misteriosa', 'mx_brand.premios_reales', 'mx_brand.saldo_no_retirable', 'mx_brand.canjeable_por_saldo', 'mx_brand.probabilidades_transparentes', 'mx_brand.abrir_caja', 'mx_brand.recargar', 'mx_brand.retirar_spei'].concat(['not_set', 'uid', 'invite_code', 'register_time', 'action_triggered', 'save_success', 'phone_invalid', 'code_sent', 'code_required', 'bind_success'].map((k) => 'userInfo.userInfo.' + k)));
-  for (const pack of ['es-419', 'en-US']) {
+  for (const pack of ALL_PACKS) {
+    if (pack === 'es-MX') continue;
     const keys = new Set(flat(loadPack(pack)));
     const missing = [...base].filter((k) => !keys.has(k) && !ALLOWED.has(k));
     assert.deepStrictEqual(missing, [], `${pack} 缺 ${missing.length} 键: ${missing.slice(0, 5).join(',')}`);

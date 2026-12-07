@@ -11,7 +11,7 @@
       <div class="permission-tree">
         <div class="tree-header">
           <h3>Permisos de {{ currentRole?.name || '—' }}</h3>
-          <el-button type="primary" @click="savePermissions" :disabled="!currentRole">Guardar</el-button>
+          <el-button type="primary" @click="savePermissions" :disabled="!currentRole">保存</el-button>
         </div>
         <el-tree
           ref="treeRef"

@@ -140,27 +140,27 @@ router.get('/catalog/blockers', adminAuth, as('boxmeta', 'list'), (req, res) => 
     const metas = active.map((s) => { try { return { id: s.id, goods_name: s.goods_name, goods_image: s.goods_image, mx: JSON.parse(s.mx_meta || 'null') }; } catch { return { id: s.id, goods_name: s.goods_name, goods_image: s.goods_image, mx: null }; } });
     const blockers = [];   // 阻断（守卫必拒）
     const pending = [];    // 待处理（建议补齐）
-    if (!box.cover_image) pending.push({ code: 'NO_COVER', msg: '盒子缺少封面图' });
-    if (active.length === 0) blockers.push({ code: 'NO_ACTIVE_SLOTS', msg: '没有在售槽位' });
+    if (!box.cover_image) pending.push({ code: 'NO_COVER', msg: 'Falta la portada de la caja' });
+    if (active.length === 0) blockers.push({ code: 'NO_ACTIVE_SLOTS', msg: 'Sin slots en venta' });
     const noImg = metas.filter((m) => !m.goods_image);
-    if (noImg.length) pending.push({ code: 'SLOTS_NO_IMAGE', msg: `${noImg.length} 个槽位缺奖品图`, ids: noImg.map((m) => m.id) });
+    if (noImg.length) pending.push({ code: 'SLOTS_NO_IMAGE', msg: `${noImg.length} slots sin imagen de premio`, ids: noImg.map((m) => m.id) });
     const badMeta = metas.filter((m) => !m.mx);
-    if (badMeta.length) blockers.push({ code: 'SLOTS_NO_META', msg: `${badMeta.length} 个槽位 mx_meta 缺失/损坏`, ids: badMeta.map((m) => m.id) });
+    if (badMeta.length) blockers.push({ code: 'SLOTS_NO_META', msg: `${badMeta.length} slots con mx_meta ausente/dañado`, ids: badMeta.map((m) => m.id) });
     const sum = metas.reduce((a, m) => a + (Number(m.mx?.odds_bps) || 0), 0);
-    if (metas.length && sum !== 10000) blockers.push({ code: 'ODDS_SUM', msg: `概率总和 ${sum} ≠ 10000` });
-    if (!price) blockers.push({ code: 'NO_PRICE', msg: '未配置盒价 mx.price_cents' });
+    if (metas.length && sum !== 10000) blockers.push({ code: 'ODDS_SUM', msg: `Suma de probabilidades ${sum} ≠ 10000` });
+    if (!price) blockers.push({ code: 'NO_PRICE', msg: 'mx.price_cents no configurado' });
     const evr = fair.validateBoxEV({ price, items: metas.map((m) => ({ odds_bps: m.mx?.odds_bps || 0, value: m.mx?.value_cents || 0 })) });
-    if (price && metas.length && !evr.ok) blockers.push({ code: 'EV_INVALID', msg: '期望价值校验未通过: ' + evr.reasons.join('; ') });
+    if (price && metas.length && !evr.ok) blockers.push({ code: 'EV_INVALID', msg: 'EV inválido:  ' + evr.reasons.join('; ') });
     const rcEvr = fair.validateRecycleEV({ price, items: metas.map((m) => ({ odds_bps: m.mx?.odds_bps || 0, value_cents: m.mx?.value_cents || 0, cashout_rate_bps: m.mx?.cashout_rate_bps || 8200 })) });
-    if (price && metas.length && !rcEvr.ok) blockers.push({ code: 'RECYCLE_EV', msg: '回购后期望超上限: ' + rcEvr.reasons.join('; ') });
+    if (price && metas.length && !rcEvr.ok) blockers.push({ code: 'RECYCLE_EV', msg: 'EV tras reciclaje sobre el tope:  ' + rcEvr.reasons.join('; ') });
     const goodsIds = metas.map((m) => Number(m.mx?.goods_id)).filter((x) => Number.isInteger(x));
     const srcMap = msrp.sourcesForGoods(db, goodsIds);
     const noSrc = metas.filter((m) => m.mx?.goods_id != null && (() => { const g = srcMap.get(Number(m.mx.goods_id)); return !g || !g.source; })());
-    if (noSrc.length) blockers.push({ code: 'NO_MSRP_SOURCE', msg: `${noSrc.length} 个奖品缺估值来源`, ids: noSrc.map((m) => m.mx.goods_id) });
+    if (noSrc.length) blockers.push({ code: 'NO_MSRP_SOURCE', msg: `${noSrc.length} premios sin fuente de valor`, ids: noSrc.map((m) => m.mx.goods_id) });
     const mism = metas.filter((m) => { const g = srcMap.get(Number(m.mx?.goods_id)); return g && g.source && Number(m.mx?.value_cents) !== Number(g.msrp_mx); });
-    if (mism.length) blockers.push({ code: 'VALUE_MISMATCH', msg: `${mism.length} 个槽位面值 ≠ 奖品估值`, ids: mism.map((m) => m.id) });
+    if (mism.length) blockers.push({ code: 'VALUE_MISMATCH', msg: `${mism.length} slots con valor ≠ msrp del premio`, ids: mism.map((m) => m.id) });
     const cpCount = db.prepare('SELECT COUNT(*) c FROM country_price WHERE box_id = ?').get(box.id).c;
-    if (cpCount === 0) pending.push({ code: 'NO_COUNTRY_PRICE', msg: '未配置 CO/CL/PE 国别价（MX 价照常）' });
+    if (cpCount === 0) pending.push({ code: 'NO_COUNTRY_PRICE', msg: 'Sin precios por país CO/CL/PE (MX normal)' });
     out.push({
       box_id: box.id, name: box.name, status: box.status,
       cover: box.cover_image || null, price_cents: price,

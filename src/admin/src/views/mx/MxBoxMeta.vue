@@ -39,7 +39,7 @@
           </el-table-column>
         </el-table>
 
-        <el-button type="primary" style="margin-top: 14px" :loading="saving" @click="save">Guardar (EV guard)</el-button>
+        <el-button type="primary" style="margin-top: 14px" :loading="saving" @click="save">保存（服务端 EV 守卫）</el-button>
         <p class="tip">Nota: el precio base MX no sincroniza country_price (CO/CL/PE) — tarea de operación aparte.</p>
       </template>
     </el-card>

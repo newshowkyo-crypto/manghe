@@ -37,7 +37,7 @@
           <span class="hint">pesos</span>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="savingLimits" @click="saveLimits">Guardar límites</el-button>
+          <el-button type="primary" :loading="savingLimits" @click="saveLimits">保存限额</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -48,7 +48,7 @@
         <el-form-item label="Miembro"><el-input v-model="filters.member_id" style="width: 120px" /></el-form-item>
         <el-form-item label="Operador"><el-input v-model="filters.admin_id" style="width: 120px" /></el-form-item>
         <el-form-item label="Fecha (CDMX)"><el-input v-model="filters.date" placeholder="2026-11-26" style="width: 140px" /></el-form-item>
-        <el-form-item><el-button @click="loadLogs">Buscar</el-button></el-form-item>
+        <el-form-item><el-button @click="loadLogs">搜索</el-button></el-form-item>
       </el-form>
       <div style="margin-bottom: 8px"><b>Suma filtrada:</b> {{ (sumCents / 100).toFixed(2) }} pesos · {{ total }} registros</div>
       <el-table :data="logs" size="small">

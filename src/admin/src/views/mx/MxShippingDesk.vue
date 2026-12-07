@@ -5,7 +5,7 @@
       <button v-for="tab in tabs" :key="tab.value" @click="load(tab.value)">{{ tab.label }}</button>
     </div>
     <table v-if="items.length"><thead><tr><th>Guía</th><th>Estado</th><th>Destinatario</th><th>Acciones</th></tr></thead><tbody>
-      <tr v-for="item in items" :key="item.shipping_id"><td>{{ item.label_no || item.shipping_id }}</td><td>{{ item.status }}</td><td>{{ item.recipient_name }}</td><td><button @click="mark(item)">Marcar incidencia</button><button v-if="!item.label_no" @click="cancel(item)">Cancelar envío</button></td></tr>
+      <tr v-for="item in items" :key="item.shipping_id"><td>{{ item.label_no || item.shipping_id }}</td><td>{{ item.status }}</td><td>{{ item.recipient_name }}</td><td><button @click="mark(item)">Marcar incidencia</button><button v-if="!item.label_no" @click="cancel(item)">取消发货</button></td></tr>
     </tbody></table>
     <p v-else>No hay envíos en esta cola.</p>
   </section>
@@ -23,7 +23,7 @@ const tabs = [
 ]
 async function load(status) { const r = await api.get('/shipping/queue', { params: { status } }); items.value = r.data?.items || [] }
 async function mark(item) { const note = window.prompt('Motivo de la incidencia'); if (note) { await api.post(`/shipping/${item.shipping_id}/incident`, { note }); await load('incident') } }
-async function cancel(item) { if (window.confirm('¿Cancelar este envío?')) { await api.post(`/shipping/${item.shipping_id}/cancel`); await load('creating') } }
+async function cancel(item) { if (window.confirm('确认取消此发货？')) { await api.post(`/shipping/${item.shipping_id}/cancel`); await load('creating') } }
 onMounted(() => load('creating'))
 </script>
 <style scoped>

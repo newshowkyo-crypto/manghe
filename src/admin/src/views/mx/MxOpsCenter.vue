@@ -19,7 +19,7 @@
       <el-form-item label="Directorio"><el-input v-model="bk.backup_path" style="width:280px" /></el-form-item>
       <el-form-item label="Intervalo (h)"><el-input-number v-model="bk.interval_hours" :min="1" :step="1" /></el-form-item>
       <el-form-item label="Retención (días)"><el-input-number v-model="bk.retention_days" :min="1" :step="1" /></el-form-item>
-      <el-form-item><el-button type="primary" :loading="savingBk" @click="saveBackup">Guardar</el-button></el-form-item>
+      <el-form-item><el-button type="primary" :loading="savingBk" @click="saveBackup">保存</el-button></el-form-item>
     </el-form>
   </el-card>
 

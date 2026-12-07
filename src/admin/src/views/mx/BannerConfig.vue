@@ -19,7 +19,7 @@
         </el-table-column>
       </el-table>
       <el-button style="margin-top: 10px" @click="add">+ Añadir banner</el-button>
-      <el-button type="primary" style="margin-top: 10px" :loading="saving" @click="save">Guardar</el-button>
+      <el-button type="primary" style="margin-top: 10px" :loading="saving" @click="save">保存</el-button>
     </el-card>
   </div>
 </template>

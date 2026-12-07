@@ -247,7 +247,7 @@ test('N19 ⑦⑧ 无「支付密码」入口；My.vue 渲染出指向 /features/
   assert.deepStrictEqual(missing, [], '新增键 6 包齐备');
   // My.vue 入口
   const myI18n = makeT('es-MX');
-  const myLoaded = loadComponent('views/My.vue', { vue, 'vue-router': { useRouter: () => ({ push() {} }) }, 'vue-i18n': { useI18n: () => ({ t: myI18n.t }) }, '../stores/user': { useUserStore: () => ({ userInfo: null, isLoggedIn: false }) } });
+  const myLoaded = loadComponent('views/My.vue', { vue, 'vue-router': { useRouter: () => ({ push() {} }) }, 'vue-i18n': { useI18n: () => ({ t: myI18n.t }) }, '../stores/user': { useUserStore: () => ({ userInfo: null, isLoggedIn: false }) }, '../components/common/LanguagePicker.vue': { default: { render: () => null } } });
   const myComp = { ...myLoaded.comp, render: compileRender(myLoaded) };
   const app = vue.createSSRApp(myComp);
   app.config.globalProperties.$t = (k) => k;

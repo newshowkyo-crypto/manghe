@@ -8,7 +8,7 @@
         <el-form-item label="Límite cuentas misma fuente"><el-input-number v-model="th.same_source_limit" :min="2" :max="20" /></el-form-item>
         <el-form-item label="Reciclajes en 24 h"><el-input-number v-model="th.recycle_count_24h" :min="3" :max="100" /></el-form-item>
         <el-form-item label="Ratio reciclaje/apertura"><el-input-number v-model="th.recycle_open_ratio" :step="0.05" :min="0.1" :max="1" /></el-form-item>
-        <el-form-item><el-button type="primary" @click="save">Guardar</el-button></el-form-item>
+        <el-form-item><el-button type="primary" @click="save">保存</el-button></el-form-item>
       </el-form>
     </el-card>
     <el-card style="margin-top: 14px">

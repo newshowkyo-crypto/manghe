@@ -3,7 +3,7 @@
     <el-card>
       <template #header>
         <b>Reportes de atribución</b>
-        <el-button size="small" style="float:right" @click="exportCsv">Exportar CSV</el-button>
+        <el-button size="small" style="float:right" @click="exportCsv">导出 CSV</el-button>
       </template>
       <el-form inline>
         <el-form-item label="Desde"><el-date-picker v-model="from" type="date" value-format="YYYY-MM-DD" /></el-form-item>

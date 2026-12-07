@@ -48,8 +48,11 @@ test('M34 (c) stores/user.js locale 默认不再 zh-CN（state 默认 es-MX）',
   assert.ok(!/localStorage\.getItem\('locale'\) \|\| 'zh-CN'/.test(src), '不再 zh-CN 兜底');
 });
 
-test('M34 (d) 首访扫描：h5 运行时文件用户可见中文文案清零（注释豁免）', () => {
+test('M34 (d) 首访扫描：h5 运行时文件用户可见中文文案清零（注释豁免；U20 豁免语言选择器 endonym）', () => {
   const roots = ['src/components', 'src/views', 'src/stores', 'src/utils', 'src/config'];
+  // U20（LOOP-U）：语言选择器 LOCALES 的 label 是 endonym（日本語/简体中文/العربية——本来就是该语言的文字），
+  // 不属于「用户可见中文文案」违规；命中行为 endonym label 时豁免。
+  const ENDONYM_OK = /label: '(日本語|한국어|简体中文|繁體中文|العربية)'/;
   const offenders = [];
   const walk = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -67,7 +70,7 @@ test('M34 (d) 首访扫描：h5 运行时文件用户可见中文文案清零（
           .replace(/^\s*<!--.*-->$/, '')
           .replace(/(\/\/|\/\*|<!--)[\s\S]*$/, '')
           .replace(/\/\*[\s\S]*?\*\//g, '');
-        if (/[一-鿿]/.test(code)) offenders.push(path.relative(H5, p).replace(/\\/g, '/') + ':' + (i + 1));
+        if (/[一-鿿]/.test(code) && !ENDONYM_OK.test(l)) offenders.push(path.relative(H5, p).replace(/\\/g, '/') + ':' + (i + 1));
       });
     }
   };

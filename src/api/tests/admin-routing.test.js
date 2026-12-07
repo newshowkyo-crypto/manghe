@@ -35,10 +35,10 @@ test('L49 (a) 注册表↔views 零漂移：每个 custom/dashboard 组件文件
   assert.deepStrictEqual(missing, [], '缺失组件：' + missing.join('; '));
 });
 
-test('L49 (b) router 缺页降级：无模块加载期 throw，缺页渲染西语占位', () => {
+test('L49 (b) router 缺页降级：无模块加载期 throw，缺页渲染中文占位（U32 行为变更：后台语言=中文）', () => {
   const src = fs.readFileSync(path.join(ADMIN_DIR, 'src/router/index.js'), 'utf8');
   assert.ok(!/throw new Error\(`Missing registered admin view/.test(src), '不得于加载期 throw Missing registered admin view');
-  assert.ok(src.includes('viewFallback') && src.includes('Vista no disponible'), '缺页走可读占位');
+  assert.ok(src.includes('viewFallback') && src.includes('页面不可用'), '缺页走可读占位（中文）');
   assert.ok(src.includes('catch'), '旧 chunk 加载失败（部署后哈希更替）走降级分支');
   // 占位含排查指引（registry/pages.js + rebuild）
   assert.ok(src.includes('registry/pages.js'), '占位文案指向注册表');

@@ -8,7 +8,7 @@
           <span class="hint">{{ (rates[key] / 100).toFixed(2) }}%</span>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="saving" @click="save">Guardar</el-button>
+          <el-button type="primary" :loading="saving" @click="save">保存</el-button>
           <el-button :loading="refreshing" @click="refresh">Sincronizar al catálogo</el-button>
         </el-form-item>
       </el-form>
