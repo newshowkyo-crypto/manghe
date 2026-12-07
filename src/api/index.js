@@ -139,11 +139,23 @@ welfareSettlementTimer.unref();
 
 // 本地素材（采集自目标站的图片，本地化存储）
 const ASSETS_DIR = path.join(__dirname, '../../assets');
+// U03（LOOP-U）：部分历史素材「内容真型 ≠ 扩展名」（.webp 扩名装 JPEG/PNG/SVG 字节）。express.static
+// 按扩展名发 Content-Type，浏览器按声明解码失败 → 破图。这里读文件头 12 字节 sniff 真型并覆盖
+// Content-Type（真型命中图片族才覆盖；判不出按扩展名原样）。幂等、零文件改名、零 DB 变更。
+const assetMimeFromMagic = require('./lib/asset-mime');
 app.use('/assets', express.static(ASSETS_DIR, {
   maxAge: '30d',
   immutable: true,
   setHeaders(res, filePath) {
     if (filePath.endsWith('.svg')) res.setHeader('Cache-Control', 'public, max-age=604800');
+    try {
+      const buf = Buffer.alloc(12);
+      const fd = require('fs').openSync(filePath, 'r');
+      require('fs').readSync(fd, buf, 0, 12, 0);
+      require('fs').closeSync(fd);
+      const real = assetMimeFromMagic(buf);
+      if (real) res.setHeader('Content-Type', real);
+    } catch { /* 读不了就按扩展名 */ }
   },
 }));
 

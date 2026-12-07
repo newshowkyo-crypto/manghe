@@ -1,0 +1,12 @@
+{
+  "dry_run": false,
+  "renamed": [],
+  "skipped_ok": 8237,
+  "nested_junk": {
+    "files": 458,
+    "trees": []
+  },
+  "image_map_updated": 0,
+  "mx_manifest_updated": 0,
+  "conflicts": []
+}
