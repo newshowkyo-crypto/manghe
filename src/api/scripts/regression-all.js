@@ -48,6 +48,10 @@ function judge(no, code, out) {
     case 6: { const lines = s.trim().split('\n'); return { pass: code === 0 && lines[lines.length - 1].startsWith('[scan-keys] OK'), passCount: code === 0 && lines[lines.length - 1].startsWith('[scan-keys] OK') ? 'OK' : String(lines[lines.length - 1] || '').slice(0, 80) }; }
     case 7: return { pass: code === 0 && s.includes('个 SFC 全部通过'), passCount: code === 0 ? 'OK' : String(s.split('\n').filter(Boolean).pop() || '').slice(0, 80) };
     case 8: return { pass: code === 0 && s.includes('0 可疑引用'), passCount: code === 0 ? 'OK' : String(s.split('\n').filter(Boolean).pop() || '').slice(0, 80) };
+    case 9: case 10: case 11: case 12: {
+      // U41 新增项：exit 0 即过（命令自含 OK 自检）
+      return { pass: code === 0, passCount: code === 0 ? 'OK' : String(s.trim().split('\n').filter(Boolean).pop() || '').slice(0, 60) };
+    }
     default: return { pass: false, passCount: '?' };
   }
 }
@@ -89,6 +93,11 @@ const ITEMS = [
   { name: '缺键扫描', cmd: 'node scripts/scan-missing-keys.js', cwd: API },
   { name: 'SFC 未定义引用', cmd: 'node scripts/h5-undef-check.js', cwd: API },
   { name: '引用检查', cmd: 'node scripts/h5-ref-check.js', cwd: API },
+  // LOOP-U U41：中文扫描/locale parity/素材 manifest/catalog readiness/currency matrix 纳入回归链
+  { name: '后台中文扫描', cmd: 'node --test tests/admin-zh-scan.test.js', cwd: API, u: true },
+  { name: 'locale parity', cmd: 'node scripts/loop-u/locale-parity.js', cwd: API, u: true },
+  { name: '素材 manifest', cmd: 'node scripts/loop-u/asset-manifest.js', cwd: API },
+  { name: 'currency 契约', cmd: 'node --test tests/region-currency.test.js', cwd: API, u: true },
 ];
 
 function runItem(item) {
