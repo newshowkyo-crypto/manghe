@@ -34,10 +34,10 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleSearch">
-            <el-icon><Search /></el-icon>Buscar
+            <el-icon><Search /></el-icon>搜索
           </el-button>
           <el-button @click="handleReset">
-            <el-icon><Refresh /></el-icon>Limpiar
+            <el-icon><Refresh /></el-icon>清空
           </el-button>
         </el-form-item>
       </el-form>
@@ -48,22 +48,22 @@
       <div class="toolbar">
         <div class="toolbar-left">
           <el-button v-if="canAdd" type="primary" @click="handleAdd">
-            <el-icon><Plus /></el-icon>Agregar
+            <el-icon><Plus /></el-icon>新增
           </el-button>
           <el-button v-if="canDelete" type="danger" :disabled="!selected.length" @click="handleBatchDelete">
-            <el-icon><Delete /></el-icon>Eliminar selección
+            <el-icon><Delete /></el-icon>删除所选
           </el-button>
-          <el-button v-if="canBatchStatus" :disabled="!selected.length" @click="handleBatchStatus(1)">Habilitar selección</el-button>
-          <el-button v-if="canBatchStatus" :disabled="!selected.length" @click="handleBatchStatus(0)">Deshabilitar selección</el-button>
+          <el-button v-if="canBatchStatus" :disabled="!selected.length" @click="handleBatchStatus(1)">批量启用</el-button>
+          <el-button v-if="canBatchStatus" :disabled="!selected.length" @click="handleBatchStatus(0)">批量停用</el-button>
           <el-button v-if="canImport" @click="handleImport">
-            <el-icon><Upload /></el-icon>Importar
+            <el-icon><Upload /></el-icon>导入
           </el-button>
           <el-button @click="handleExport">
-            <el-icon><Download /></el-icon>Exportar
+            <el-icon><Download /></el-icon>导出
           </el-button>
         </div>
         <div class="toolbar-right">
-          <span class="total">{{ total}} registros</span>
+          <span class="total">{{ total}} 条记录</span>
         </div>
       </div>
 
@@ -103,21 +103,21 @@
             {{ formatDateTime(row[f.prop]) }}
           </template>
         </el-table-column>
-        <el-table-column label="Acciones" width="180" fixed="right">
+        <el-table-column label="操作" width="180" fixed="right">
           <template #default="{ row }">
             <el-button v-if="canEdit" type="primary" link @click.stop="handleEdit(row)">
-              <el-icon><Edit /></el-icon>Editar
+              <el-icon><Edit /></el-icon>编辑
             </el-button>
             <el-button v-if="canDelete" type="danger" link @click.stop="handleDelete(row)">
-              <el-icon><Delete /></el-icon>Eliminar
+              <el-icon><Delete /></el-icon>删除
             </el-button>
           </template>
         </el-table-column>
       </el-table>
 
       <!-- Empty State -->
-      <el-empty v-if="!loading && list.length === 0" description="Sin datos" :image-size="100">
-        <el-button v-if="canAdd" type="primary" @click="handleAdd">Agregar</el-button>
+      <el-empty v-if="!loading && list.length === 0" description="暂无数据" :image-size="100">
+        <el-button v-if="canAdd" type="primary" @click="handleAdd">新增</el-button>
       </el-empty>
 
       <!-- Pagination -->
@@ -191,13 +191,13 @@
             :on-change="(file) => handleImageChange(file, f.prop)"
           >
             <el-image v-if="formData[f.prop]" :src="formData[f.prop]" style="width: 100px; height: 100px" fit="cover" />
-            <el-button v-else>Subir imagen</el-button>
+            <el-button v-else>上传图片</el-button>
           </el-upload>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">Cancelar</el-button>
-        <el-button type="primary" @click="handleSubmit" :loading="submitting">Guardar</el-button>
+        <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="handleSubmit" :loading="submitting">保存</el-button>
       </template>
     </el-dialog>
   </div>
@@ -255,7 +255,7 @@ const formRules = computed(() => {
   const rules = {}
   for (const f of formFields.value) {
     if (f.required) {
-      rules[f.prop] = [{ required: true, message: 'Introduce ' + f.label, trigger: 'blur' }]
+      rules[f.prop] = [{ required: true, message: '请输入' + f.label, trigger: 'blur' }]
     }
   }
   return rules
@@ -276,7 +276,7 @@ const formatDateTime = (val) => {
   if (!val) return ''
   const d = new Date(val)
   if (isNaN(d.getTime())) return val
-  return d.toLocaleString('es-MX', { hour12: false })
+  return d.toLocaleString('zh-CN', { hour12: false })
 }
 
 const getOptionLabel = (f, value) => {
@@ -360,56 +360,56 @@ const handleSelectionChange = (rows) => {
 }
 
 const handleRowClick = (row) => {
-  // 可选：双击Editar
+  // 可选：双击编辑
   // handleEdit(row)
 }
 
 // Add
 const handleAdd = () => {
   formData.value = {}
-  dialogTitle.value = 'Agregar'
+  dialogTitle.value = '新增'
   dialogVisible.value = true
 }
 
 // Edit
 const handleEdit = (row) => {
   formData.value = { ...row }
-  dialogTitle.value = 'Editar'
+  dialogTitle.value = '编辑'
   dialogVisible.value = true
 }
 
 // Delete
 const handleDelete = async (row) => {
   try {
-    await ElMessageBox.confirm('¿Eliminar este registro?', 'Confirmar', { type: 'warning' })
+    await ElMessageBox.confirm('¿删除 este registro?', '确认', { type: 'warning' })
     await api.post(apiPath('delete'), { id: row.id })
-    ElMessage.success('Eliminado')
+    ElMessage.success('已删除')
     loadList()
   } catch (e) {
-    if (e !== 'cancel') ElMessage.error('La eliminación falló')
+    if (e !== 'cancel') ElMessage.error('删除失败')
   }
 }
 
 const handleBatchDelete = async () => {
   try {
-    await ElMessageBox.confirm(`¿Eliminar ${selected.value.length} registros seleccionados?`, 'Confirmar', { type: 'warning' })
+    await ElMessageBox.confirm(`¿删除 ${selected.value.length} 条记录 seleccionados?`, '确认', { type: 'warning' })
     const ids = selected.value.map(r => r.id)
     await api.post(apiPath('batchDelete'), { ids })
-    ElMessage.success('Eliminado')
+    ElMessage.success('已删除')
     loadList()
   } catch (e) {
-    if (e !== 'cancel') ElMessage.error('La eliminación falló')
+    if (e !== 'cancel') ElMessage.error('删除失败')
   }
 }
 
 // Batch Status
 const handleBatchStatus = async (status) => {
   try {
-    await ElMessageBox.confirm(`¿${status ? 'Habilitar' : 'Deshabilitar'} ${selected.value.length} registros seleccionados?`, 'Confirmar', { type: 'warning' })
+    await ElMessageBox.confirm(`¿${status ? 'Habilitar' : 'Deshabilitar'} ${selected.value.length} 条记录 seleccionados?`, '确认', { type: 'warning' })
     await api.post(apiPath('batchStatus'), { ids: selected.value.map(r => r.id), status })
-    ElMessage.success('Estado actualizado')
+    ElMessage.success('状态已更新')
     loadList()
-  } catch (e) { if (e !== 'cancel') ElMessage.error('Operación falló') }
+  } catch (e) { if (e !== 'cancel') ElMessage.error('操作失败') }
 }
 
 // Import
@@ -423,7 +423,7 @@ const handleImport = () => {
     try {
       const text = await file.text()
       const lines = text.split('\n').filter(l => l.trim())
-      if (lines.length < 2) { ElMessage.warning('Sin datos para importar'); return }
+      if (lines.length < 2) { ElMessage.warning('暂无数据 para importar'); return }
       const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''))
       const rows = lines.slice(1).map(line => {
         const values = line.split(',').map(v => v.trim().replace(/"/g, ''))
@@ -432,10 +432,10 @@ const handleImport = () => {
         return row
       })
       const res = await api.post(apiPath('import'), { rows })
-      ElMessage.success(res.msg || 'Importación correcta')
+      ElMessage.success(res.msg || '导入成功')
       loadList()
     } catch (err) {
-      ElMessage.error('La importación falló: ' + err.message)
+      ElMessage.error('导入失败：' + err.message)
     }
   }
   input.click()
@@ -450,11 +450,11 @@ const handleSubmit = async () => {
     const isEdit = !!formData.value.id
     const url = isEdit ? apiPath('update') : apiPath('create')
     await api.post(url, formData.value)
-    ElMessage.success(isEdit ? 'Actualización correcta' : 'Creación correcta')
+    ElMessage.success(isEdit ? '更新成功' : '创建成功')
     dialogVisible.value = false
     loadList()
   } catch (e) {
-    if (e !== 'cancel') ElMessage.error('Operación falló')
+    if (e !== 'cancel') ElMessage.error('操作失败')
   } finally {
     submitting.value = false
   }
@@ -479,7 +479,7 @@ const handleExport = async () => {
       page++
     }
     if (!all.length) {
-      ElMessage.warning('Sin datos para exportar')
+      ElMessage.warning('暂无数据 para exportar')
       return
     }
     // 生成 CSV
@@ -492,9 +492,9 @@ const handleExport = async () => {
     a.download = `${table}_${Date.now()}.csv`
     a.click()
     URL.revokeObjectURL(url)
-    ElMessage.success('Exportación correcta')
+    ElMessage.success('导出成功')
   } catch (e) {
-    ElMessage.error('La exportación falló')
+    ElMessage.error('导出失败')
   }
 }
 
@@ -512,11 +512,11 @@ const handleImageChange = async (file, prop) => {
     } else {
       // 失败：保留原值（可能是空串或既有 /uploads/... 地址），绝不把本地 blob: 预览写进表单
       formData.value[prop] = previous
-      ElMessage.warning('La subida falló; no se cambió la imagen')
+      ElMessage.warning('上传失败，图片未更改')
     }
   } catch (e) {
     formData.value[prop] = previous
-    ElMessage.warning('La subida falló; no se cambió la imagen')
+    ElMessage.warning('上传失败，图片未更改')
   }
 }
 

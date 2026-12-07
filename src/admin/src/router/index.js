@@ -6,7 +6,7 @@ const registeredViews=import.meta.glob('../views/**/*.vue')
 // 一律渲染可读占位页（西语），绝不在模块加载期 throw「Missing registered admin view」（G-84：白屏即事故）。
 function viewFallback(view, stale){
   return { name:'view-fallback', render: () => h('div', { style: 'padding:24px' }, [
-    h('h2', {}, 'Vista no disponible'),
+    h('h2', {}, '页面不可用'),
     h('p', {}, stale
       ? `El recurso de «${view}» cambió en el servidor (chunk obsoleto tras una actualización). Recarga la página (F5) para cargar la versión nueva.`
       : `La vista registrada «${view}» no existe en el paquete del admin. Revisa registry/pages.js y reconstruye el proyecto.`),

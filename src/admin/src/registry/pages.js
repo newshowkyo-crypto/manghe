@@ -20,9 +20,9 @@
 // 通用字段
 const F = {
   id: { label: 'ID', prop: 'id', type: 'number', column: true, form: false, search: false },
-  name: { label: 'Nombre', prop: 'name', type: 'text', column: true, form: true, search: true },
-  status: { label: 'Estado', prop: 'status', type: 'switch', column: true, form: true, search: true, options: [{ label: 'Activo', value: 1 }, { label: 'Inactivo', value: 0 }] },
-  sort: { label: 'Orden', prop: 'sort', type: 'number', column: true, form: true, search: false },
+  name: { label: '名称', prop: 'name', type: 'text', column: true, form: true, search: true },
+  status: { label: '状态', prop: 'status', type: 'switch', column: true, form: true, search: true, options: [{ label: '启用', value: 1 }, { label: '停用', value: 0 }] },
+  sort: { label: '排序', prop: 'sort', type: 'number', column: true, form: true, search: false },
   created_at: { label: 'Fecha de creación', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   updated_at: { label: 'Fecha de actualización', prop: 'updated_at', type: 'datetime', column: true, form: false, search: false },
 }
@@ -34,403 +34,403 @@ export const PAGES = [
   { path: '/mx/publish_blockers', name: '上架检查台', module: '日常运营', type: 'custom', component: 'mx/PublishBlockers' },
   { path: '/mx/asset_library', name: '素材库', module: '日常运营', type: 'custom', component: 'mx/AssetLibrary' },
   { path: '/mx/credentials', name: '真实凭证', module: '日常运营', type: 'custom', component: 'mx/MxCredentialCenter' },
-  { path: '/mx/uif_reports', name: 'Avisos UIF', module: 'MX Management', type: 'custom', component: 'mx/MxUifReports' },
-  { path: '/mx/kyc_review', name: '身份验证', module: 'MX Management', type: 'custom', component: 'mx/MxKycReview' },
-  { path: '/mx/cashout_review', name: '出金审核', module: 'MX Management', type: 'custom', component: 'mx/MxCashoutReview' },
-  { path: '/mx/shipping_desk', name: '发货管理', module: 'MX Management', type: 'custom', component: 'mx/MxShippingDesk' },
-  { path: '/mx/recycle_rates', name: 'Tasas de reciclaje MX', module: 'MX Management', type: 'custom', component: 'mx/MxRecycleRates' },
-  { path: '/mx/self_exclusion', name: 'Exclusión voluntaria', module: 'MX Management', type: 'custom', component: 'mx/MxSelfExclusion' },
-  { path: '/mx/ev_audit', name: 'Auditoría EV MX', module: 'MX Management', type: 'custom', component: 'mx/MxEvAudit' },
-  { path: '/mx/campaign_admin', name: 'Campañas MX', module: 'MX Management', type: 'custom', component: 'mx/MxCampaignAdmin' },
-  { path: '/mx/agency_admin', name: 'Comisiones de agencia MX', module: 'MX Management', type: 'custom', component: 'mx/MxAgencyAdmin' },
-  { path: '/mx/track_settings', name: 'Configuración de tracking MX', module: 'MX Management', type: 'custom', component: 'mx/TrackSettings' },
-  { path: '/mx/track_links', name: 'Enlaces promocionales MX', module: 'MX Management', type: 'custom', component: 'mx/TrackLinks' },
-  { path: '/mx/creative', name: 'Generador de creativos MX', module: 'MX Management', type: 'custom', component: 'mx/CreativeStudio' },
-  { path: '/mx/region_overview', name: 'Regiones y Monedas', module: 'MX Management', type: 'custom', component: 'mx/RegionOverview' },
-  { path: '/mx/banner_config', name: 'Banners Home', module: 'MX Management', type: 'custom', component: 'mx/BannerConfig' },
-  { path: '/mx/box_meta', name: 'Meta de productos MX', module: 'MX Management', type: 'custom', component: 'mx/MxBoxMeta' },
-  { path: '/mx/digital_codes', name: '数字码库存', module: 'MX Management', type: 'custom', component: 'mx/MxDigitalCodes' },
-  { path: '/mx/risk_rules', name: 'Riesgo MX', module: 'MX Management', type: 'custom', component: 'mx/RiskRules' },
-  { path: '/mx/wallet_grant', name: 'Abono de saldo', module: 'MX Management', type: 'custom', component: 'mx/MxWalletGrant' },
-  { path: '/mx/track_reports', name: 'Reportes de atribución MX', module: 'MX Management', type: 'custom', component: 'mx/TrackReports' },
+  { path: '/mx/uif_reports', name: 'UIF 申报', module: 'MX 运营', type: 'custom', component: 'mx/MxUifReports' },
+  { path: '/mx/kyc_review', name: '身份验证', module: 'MX 运营', type: 'custom', component: 'mx/MxKycReview' },
+  { path: '/mx/cashout_review', name: '出金审核', module: 'MX 运营', type: 'custom', component: 'mx/MxCashoutReview' },
+  { path: '/mx/shipping_desk', name: '发货管理', module: 'MX 运营', type: 'custom', component: 'mx/MxShippingDesk' },
+  { path: '/mx/recycle_rates', name: 'MX 回收率', module: 'MX 运营', type: 'custom', component: 'mx/MxRecycleRates' },
+  { path: '/mx/self_exclusion', name: '自助排除', module: 'MX 运营', type: 'custom', component: 'mx/MxSelfExclusion' },
+  { path: '/mx/ev_audit', name: 'MX 期望价值审计', module: 'MX 运营', type: 'custom', component: 'mx/MxEvAudit' },
+  { path: '/mx/campaign_admin', name: 'MX 活动', module: 'MX 运营', type: 'custom', component: 'mx/MxCampaignAdmin' },
+  { path: '/mx/agency_admin', name: 'MX 代理佣金', module: 'MX 运营', type: 'custom', component: 'mx/MxAgencyAdmin' },
+  { path: '/mx/track_settings', name: 'MX 归因配置', module: 'MX 运营', type: 'custom', component: 'mx/TrackSettings' },
+  { path: '/mx/track_links', name: 'MX 推广链接', module: 'MX 运营', type: 'custom', component: 'mx/TrackLinks' },
+  { path: '/mx/creative', name: 'MX 素材生成器', module: 'MX 运营', type: 'custom', component: 'mx/CreativeStudio' },
+  { path: '/mx/region_overview', name: '地区与币种', module: 'MX 运营', type: 'custom', component: 'mx/RegionOverview' },
+  { path: '/mx/banner_config', name: '首页轮播', module: 'MX 运营', type: 'custom', component: 'mx/BannerConfig' },
+  { path: '/mx/box_meta', name: 'MX 盒子元数据', module: 'MX 运营', type: 'custom', component: 'mx/MxBoxMeta' },
+  { path: '/mx/digital_codes', name: '数字码库存', module: 'MX 运营', type: 'custom', component: 'mx/MxDigitalCodes' },
+  { path: '/mx/risk_rules', name: 'MX 风控', module: 'MX 运营', type: 'custom', component: 'mx/RiskRules' },
+  { path: '/mx/wallet_grant', name: '余额补发', module: 'MX 运营', type: 'custom', component: 'mx/MxWalletGrant' },
+  { path: '/mx/track_reports', name: 'MX 归因报表', module: 'MX 运营', type: 'custom', component: 'mx/TrackReports' },
   // N46 交易与履约域（只读）：开盒记录 / 回购记录 / 支付流水 / 钱包流水
-  { path: '/mx/opens', name: '开箱记录', module: 'MX Management', type: 'custom', component: 'mx/MxOpens' },
-  { path: '/mx/recycles', name: 'Reciclajes', module: 'MX Management', type: 'custom', component: 'mx/MxRecycles' },
-  { path: '/mx/payments', name: '支付记录', module: 'MX Management', type: 'custom', component: 'mx/MxPayments' },
-  { path: '/mx/wallet_ledger', name: '钱包流水', module: 'MX Management', type: 'custom', component: 'mx/MxWalletLedger' },
+  { path: '/mx/opens', name: '开箱记录', module: 'MX 运营', type: 'custom', component: 'mx/MxOpens' },
+  { path: '/mx/recycles', name: '回购记录', module: 'MX 运营', type: 'custom', component: 'mx/MxRecycles' },
+  { path: '/mx/payments', name: '支付记录', module: 'MX 运营', type: 'custom', component: 'mx/MxPayments' },
+  { path: '/mx/wallet_ledger', name: '钱包流水', module: 'MX 运营', type: 'custom', component: 'mx/MxWalletLedger' },
   // N47 系统参数：运费 / 出金参数 / 横幅比例 / 客服
-  { path: '/mx/system_settings', name: 'Parámetros del sistema MX', module: 'MX Management', type: 'custom', component: 'mx/MxSystemSettings' },
+  { path: '/mx/system_settings', name: 'MX 系统参数', module: 'MX 运营', type: 'custom', component: 'mx/MxSystemSettings' },
   // LOOP-P 配置中心：readiness 总览 + 配置盘点 + provider 分组状态
-  { path: '/mx/config_center', name: 'Centro de configuración', module: 'MX Management', advanced: true, type: 'custom', component: 'mx/MxConfigCenter' },
-  { path: '/mx/ops_center', name: 'Centro de infraestructura', module: 'MX Management', advanced: true, type: 'custom', component: 'mx/MxOpsCenter' },
+  { path: '/mx/config_center', name: '配置中心', module: 'MX 运营', advanced: true, type: 'custom', component: 'mx/MxConfigCenter' },
+  { path: '/mx/ops_center', name: '基础设施中心', module: 'MX 运营', advanced: true, type: 'custom', component: 'mx/MxOpsCenter' },
   // ==================== Dashboard ====================
-  { path: '/dashboard', name: 'Inicio', module: 'Inicio', type: 'dashboard', component: 'Dashboard' },
+  { path: '/dashboard', name: '首页', module: '首页', type: 'dashboard', component: 'Dashboard' },
 
   // ==================== Sistema ====================
-  { path: '/config/website', name: 'Configuración básica', module: 'System Settings', type: 'custom', component: 'config/WebsiteConfig' },
+  { path: '/config/website', name: '基础配置', module: '系统设置', type: 'custom', component: 'config/WebsiteConfig' },
   // N47（G-81）：/config/overseas_overview 移除——页面主体是写死的演示数据（多站点改版进度看板，本站只有 MX 一个站点，无对应事实）
-  { path: '/config/overseas', name: 'Configuración del sitio', module: 'System Settings', type: 'custom', component: 'config/OverseasConfig' },
-  { path: '/config/base', name: 'Parámetros del sistema', module: 'System Settings', type: 'config', table: 'config_base', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/overseas', name: '站点配置', module: '系统设置', type: 'custom', component: 'config/OverseasConfig' },
+  { path: '/config/base', name: '系统参数', module: '系统设置', type: 'config', table: 'config_base', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/canshu', name: 'Parámetros generales', module: 'System Settings', type: 'config', table: 'config_canshu', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/canshu', name: '通用参数', module: '系统设置', type: 'config', table: 'config_canshu', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/email', name: 'Correo saliente', module: 'System Settings', type: 'config', table: 'config_email', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/email', name: '外发邮件', module: '系统设置', type: 'config', table: 'config_email', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/freight', name: 'Tarifas de envío', module: 'System Settings', type: 'config', table: 'config_freight', fields: [
+  { path: '/config/freight', name: '运费', module: '系统设置', type: 'config', table: 'config_freight', fields: [
     { label: 'Region', prop: 'region', type: 'text', column: true, form: true, search: true },
-    { label: 'Quote', prop: 'price', type: 'number', column: true, form: true, search: false },
+    { label: '报价', prop: 'price', type: 'number', column: true, form: true, search: false },
   ]},
-  { path: '/config/upload', name: 'Almacenamiento de imágenes', module: 'System Settings', type: 'config', table: 'config_upload', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/upload', name: '图片存储', module: '系统设置', type: 'config', table: 'config_upload', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/maintenance', name: 'Mantenimiento de emergencia', module: 'System Settings', type: 'config', table: 'config_maintenance', fields: [
-    { label: 'Mantenimiento', prop: 'enabled', type: 'switch', column: true, form: true, search: false },
-    { label: 'Mensaje de mantenimiento', prop: 'message', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/maintenance', name: '紧急维护', module: '系统设置', type: 'config', table: 'config_maintenance', fields: [
+    { label: '启用维护', prop: 'enabled', type: 'switch', column: true, form: true, search: false },
+    { label: '维护公告', prop: 'message', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/recharge', name: 'Montos de recarga', module: 'System Settings', type: 'config', table: 'config_recharge', fields: [
-    { label: 'Nombre del nivel', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Amount', prop: 'amount', type: 'number', column: true, form: true, search: false },
-    { label: 'Bonificación', prop: 'bonus', type: 'number', column: true, form: true, search: false },
+  { path: '/config/recharge', name: '充值档位', module: '系统设置', type: 'config', table: 'config_recharge', fields: [
+    { label: '档位名称', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '金额', prop: 'amount', type: 'number', column: true, form: true, search: false },
+    { label: '赠送', prop: 'bonus', type: 'number', column: true, form: true, search: false },
   ]},
-  { path: '/config/transfer', name: 'Traspaso de premios', module: 'System Settings', type: 'config', table: 'config_transfer', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/transfer', name: '奖品划转', module: '系统设置', type: 'config', table: 'config_transfer', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/bank', name: 'Bancos del sistema', module: 'System Settings', type: 'crud', table: 'system_bank', fields: [
-    { label: 'Banco', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Código de banco', prop: 'code', type: 'text', column: true, form: true, search: true },
+  { path: '/config/bank', name: '系统银行', module: '系统设置', type: 'crud', table: 'system_bank', fields: [
+    { label: '银行', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '银行编码', prop: 'code', type: 'text', column: true, form: true, search: true },
     F.status,
   ]},
-  { path: '/config/qiandao', name: 'Recompensas de check-in', module: 'System Settings', type: 'config', table: 'config_qiandao', fields: [
-    { label: 'Días de check-in', prop: 'day', type: 'number', column: true, form: true, search: false },
-    { label: 'Recompensa', prop: 'reward', type: 'number', column: true, form: true, search: false },
+  { path: '/config/qiandao', name: '签到奖励', module: '系统设置', type: 'config', table: 'config_qiandao', fields: [
+    { label: '签到天数', prop: 'day', type: 'number', column: true, form: true, search: false },
+    { label: '奖励', prop: 'reward', type: 'number', column: true, form: true, search: false },
   ]},
-  { path: '/config/fenxiao', name: 'Parámetros de distribución', module: 'System Settings', type: 'config', table: 'config_fenxiao', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/fenxiao', name: '分销参数', module: '系统设置', type: 'config', table: 'config_fenxiao', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/short_link', name: 'Códigos vivos (config)', module: 'System Settings', type: 'config', table: 'config_short_link', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/short_link', name: '短链（配置）', module: '系统设置', type: 'config', table: 'config_short_link', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/admin_safe', name: 'Verificación de acciones', module: 'System Settings', type: 'config', table: 'config_admin_safe', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/config/admin_safe', name: '操作验证', module: '系统设置', type: 'config', table: 'config_admin_safe', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/config/sys_data_del', name: 'Limpieza de datos', module: 'System Settings', type: 'custom', component: 'config/DataClean' },
+  { path: '/config/sys_data_del', name: '数据清理', module: '系统设置', type: 'custom', component: 'config/DataClean' },
 
   // ==================== 合规 ====================
-  { path: '/compliance/region_policy', name: 'Políticas regionales', module: 'Cumplimiento', type: 'crud', table: 'compliance_region', fields: [
-    { label: 'Código de región', prop: 'region_code', type: 'text', column: true, form: true, search: true },
-    { label: 'Región', prop: 'region_name', type: 'text', column: true, form: true, search: true },
-    { label: 'Política', prop: 'policy', type: 'textarea', column: true, form: true, search: false },
+  { path: '/compliance/region_policy', name: '地区策略', module: '合规', type: 'crud', table: 'compliance_region', fields: [
+    { label: '地区代码', prop: 'region_code', type: 'text', column: true, form: true, search: true },
+    { label: '地区', prop: 'region_name', type: 'text', column: true, form: true, search: true },
+    { label: '策略', prop: 'policy', type: 'textarea', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/compliance/probability_version', name: 'Instantáneas de probabilidades', module: 'Cumplimiento', type: 'custom', component: 'config/ProbabilityVersion' },
-  { path: '/compliance/draw_audit', name: 'Auditoría de sorteos', module: 'Cumplimiento', type: 'crud', table: 'draw_audit', fields: [
-    { label: 'ID de caja', prop: 'box_id', type: 'number', column: true, form: false, search: true },
-    { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Premios', prop: 'prize_name', type: 'text', column: true, form: false, search: false },
-    { label: 'Probabilidad', prop: 'rate', type: 'number', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/compliance/probability_version', name: '概率快照', module: '合规', type: 'custom', component: 'config/ProbabilityVersion' },
+  { path: '/compliance/draw_audit', name: '开奖审计', module: '合规', type: 'crud', table: 'draw_audit', fields: [
+    { label: '盒子 ID', prop: 'box_id', type: 'number', column: true, form: false, search: true },
+    { label: '用户 ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
+    { label: '奖品', prop: 'prize_name', type: 'text', column: true, form: false, search: false },
+    { label: '概率', prop: 'rate', type: 'number', column: true, form: false, search: false },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
 
   // ==================== 币种 ====================
-  { path: '/currency_manage/currency', name: 'Monedas', module: 'Monedas', type: 'crud', table: 'currency', fields: [
-    { label: 'Código de moneda', prop: 'code', type: 'text', column: true, form: true, search: true },
-    { label: 'Moneda', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Símbolo', prop: 'symbol', type: 'text', column: true, form: true, search: false },
+  { path: '/currency_manage/currency', name: '币种', module: '币种', type: 'crud', table: 'currency', fields: [
+    { label: '币种代码', prop: 'code', type: 'text', column: true, form: true, search: true },
+    { label: '币种', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '符号', prop: 'symbol', type: 'text', column: true, form: true, search: false },
     F.status, F.sort,
   ]},
-  { path: '/currency_manage/country', name: 'Monedas por país', module: 'Monedas', type: 'crud', table: 'country_currency', fields: [
-    { label: 'Código de país', prop: 'country_code', type: 'text', column: true, form: true, search: true },
-    { label: 'País', prop: 'country_name', type: 'text', column: true, form: true, search: true },
-    { label: 'ID de moneda', prop: 'currency_id', type: 'number', column: true, form: true, search: true },
+  { path: '/currency_manage/country', name: '国家币种', module: '币种', type: 'crud', table: 'country_currency', fields: [
+    { label: '国家代码', prop: 'country_code', type: 'text', column: true, form: true, search: true },
+    { label: '国家', prop: 'country_name', type: 'text', column: true, form: true, search: true },
+    { label: '币种 ID', prop: 'currency_id', type: 'number', column: true, form: true, search: true },
     F.status,
   ]},
-  { path: '/currency_manage/rate', name: 'Tipos de cambio', module: 'Monedas', type: 'crud', table: 'exchange_rate', fields: [
-    { label: 'Moneda origen', prop: 'from_currency', type: 'text', column: true, form: true, search: true },
-    { label: 'Moneda destino', prop: 'to_currency', type: 'text', column: true, form: true, search: true },
-    { label: 'Tipo de cambio', prop: 'rate', type: 'number', column: true, form: true, search: false },
+  { path: '/currency_manage/rate', name: '汇率', module: '币种', type: 'crud', table: 'exchange_rate', fields: [
+    { label: '源币种', prop: 'from_currency', type: 'text', column: true, form: true, search: true },
+    { label: '目标币种', prop: 'to_currency', type: 'text', column: true, form: true, search: true },
+    { label: '汇率', prop: 'rate', type: 'number', column: true, form: true, search: false },
   ]},
 
   // ==================== Cajas misteriosas ====================
-  { path: '/box/list', name: 'Lista de cajas', module: 'Blind Box Management', type: 'custom', component: 'box/BoxList' },
-  { path: '/box/list_crud', name: 'Cajas misteriosas (CRUD)', module: 'Blind Box Management', type: 'crud', table: 'blind_box', fields: [
+  { path: '/box/list', name: '盲盒列表', module: '盲盒管理', type: 'custom', component: 'box/BoxList' },
+  { path: '/box/list_crud', name: '盲盒（通用维护）', module: '盲盒管理', type: 'crud', table: 'blind_box', fields: [
     { label: 'ID', prop: 'id', type: 'number', column: true, form: false },
-    { label: 'Nombre', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Portada', prop: 'cover_image', type: 'image', column: true, form: true },
-    { label: 'Precio', prop: 'price', type: 'number', column: true, form: true },
-    { label: 'Existencias', prop: 'stock', type: 'number', column: true, form: true },
-    { label: 'Estado', prop: 'status', type: 'switch', column: true, form: true },
-    { label: 'Orden', prop: 'sort', type: 'number', column: true, form: true },
+    { label: '名称', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '封面', prop: 'cover_image', type: 'image', column: true, form: true },
+    { label: '价格', prop: 'price', type: 'number', column: true, form: true },
+    { label: '库存', prop: 'stock', type: 'number', column: true, form: true },
+    { label: '状态', prop: 'status', type: 'switch', column: true, form: true },
+    { label: '排序', prop: 'sort', type: 'number', column: true, form: true },
     { label: 'extra_config (JSON MX)', prop: 'extra_config', type: 'textarea', form: true },
   ] },
-  { path: '/box/goods', name: 'Premios de cajas', module: 'Blind Box Management', type: 'custom', component: 'box/BoxGoods' },
-  { path: '/box/goods_crud', name: 'Premios de cajas (CRUD)', module: 'Blind Box Management', type: 'crud', table: 'blind_box_goods', fields: [
+  { path: '/box/goods', name: '盒内奖品', module: '盲盒管理', type: 'custom', component: 'box/BoxGoods' },
+  { path: '/box/goods_crud', name: '盒内奖品（通用维护）', module: '盲盒管理', type: 'crud', table: 'blind_box_goods', fields: [
     { label: 'ID', prop: 'id', type: 'number', column: true, form: false },
-    { label: 'ID de caja', prop: 'box_id', type: 'number', column: true, form: true, search: true },
+    { label: '盒子 ID', prop: 'box_id', type: 'number', column: true, form: true, search: true },
     { label: 'Premio', prop: 'goods_name', type: 'text', column: true, form: true, search: true },
     { label: 'Imagen', prop: 'goods_image', type: 'image', column: true, form: true },
-    { label: 'Nivel', prop: 'goods_level', type: 'text', column: true, form: true },
-    { label: 'Existencias', prop: 'stock', type: 'number', column: true, form: true },
+    { label: '等级', prop: 'goods_level', type: 'text', column: true, form: true },
+    { label: '库存', prop: 'stock', type: 'number', column: true, form: true },
     { label: 'Valor (centavos)', prop: 'prize_value', type: 'number', column: true, form: true },
     { label: 'mx_meta(JSON)', prop: 'mx_meta', type: 'textarea', form: true },
-    { label: 'Estado', prop: 'status', type: 'switch', column: true, form: true },
-    { label: 'Orden', prop: 'sort', type: 'number', column: true, form: true },
+    { label: '状态', prop: 'status', type: 'switch', column: true, form: true },
+    { label: '排序', prop: 'sort', type: 'number', column: true, form: true },
   ] },
   // N46（G-81）：对应已关停功能的本域条目已移除——/box/buy（上游购买方案，本站一次一只）、
   // /box/odds_group（上游概率分组，本站概率走 mx_meta.odds_bps）、/box/prize_give_log（转赠 N04）、
   // /box/order（旧开盒订单 N02）、/box/match_*（对碰 N23）、/box/lord_record（领主 N23）、
   // /general/tower_levels（爬塔 N23）、/goods/order（原商城订单 N04）、/recharge（上游充值 N04）、
   // /integral_points_goods*（积分商城 N22/N02）。新交易页见 MX Management 的 Aperturas/Reciclajes/Pagos/Movimientos。
-  { path: '/box/prize_record', name: 'Registro de premios', module: 'Blind Box Management', type: 'crud', table: 'prize_record', fields: [
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: 'ID de caja', prop: 'box_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Premios', prop: 'goods_name', type: 'text', column: true, form: false, search: false },
-    { label: 'Level', prop: 'goods_level', type: 'text', column: true, form: false, search: false },
-    { label: 'Estado del premio', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: 'En espera', value: 0 }, { label: 'Reciclado', value: 1 }, { label: 'En envío', value: 2 }, { label: 'Recibido', value: 3 }] },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/box/prize_record', name: '奖品记录', module: '盲盒管理', type: 'crud', table: 'prize_record', fields: [
+    { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
+    { label: '盒子 ID', prop: 'box_id', type: 'number', column: true, form: false, search: true },
+    { label: '奖品', prop: 'goods_name', type: 'text', column: true, form: false, search: false },
+    { label: '等级', prop: 'goods_level', type: 'text', column: true, form: false, search: false },
+    { label: '奖品状态', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: '待处理', value: 0 }, { label: '已回购', value: 1 }, { label: '发货中', value: 2 }, { label: '已收货', value: 3 }] },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/complaint', name: 'Quejas y posventa', module: 'Pedidos', type: 'custom', component: 'order/ComplaintManage' },
+  { path: '/complaint', name: '投诉与售后', module: '订单', type: 'custom', component: 'order/ComplaintManage' },
 
   // ==================== 商品 ====================
   // N47（红线 14/G-35）：估值 msrp_mx 与来源 msrp_source、重量尺寸（迁移 028 列）可编辑；来源守卫在 admin-mx（缺来源/形式不合法/尺寸非正 → 422）
   // 分类列表（/goods/menu）为上游遗留且无消费方，随 N46 的域内清理一并移除
-  { path: '/goods/index', name: '奖品库管理', module: 'Premios', type: 'custom', component: 'goods/GoodsEditor' },
+  { path: '/goods/index', name: '奖品库管理', module: '奖品', type: 'custom', component: 'goods/GoodsEditor' },
 
   // ==================== 客户管理 ====================
-  { path: '/member/index', name: 'Lista de clientes', module: 'Clientes', type: 'custom', component: 'member/MemberList' },
-  { path: '/member/qiandao_log', name: 'Registros de check-in', module: 'Clientes', type: 'crud', table: 'qiandao_log', fields: [
-    { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Días de check-in', prop: 'day', type: 'number', column: true, form: false, search: false },
-    { label: 'Recompensa', prop: 'reward', type: 'number', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/member/index', name: '客户列表', module: '客户', type: 'custom', component: 'member/MemberList' },
+  { path: '/member/qiandao_log', name: '签到记录', module: '客户', type: 'crud', table: 'qiandao_log', fields: [
+    { label: '用户 ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
+    { label: '签到天数', prop: 'day', type: 'number', column: true, form: false, search: false },
+    { label: '奖励', prop: 'reward', type: 'number', column: true, form: false, search: false },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/member/address', name: 'Direcciones de envío', module: 'Clientes', type: 'crud', table: 'member_address', fields: [
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Destinatario', prop: 'consignee', type: 'text', column: true, form: false, search: true },
-    { label: 'Teléfono', prop: 'mobile', type: 'text', column: true, form: false, search: false },
-    { label: 'Dirección', prop: 'detail', type: 'textarea', column: true, form: false, search: false },
+  { path: '/member/address', name: '收货地址', module: '客户', type: 'crud', table: 'member_address', fields: [
+    { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
+    { label: '收件人', prop: 'consignee', type: 'text', column: true, form: false, search: true },
+    { label: '手机号', prop: 'mobile', type: 'text', column: true, form: false, search: false },
+    { label: '地址', prop: 'detail', type: 'textarea', column: true, form: false, search: false },
   ]},
-  { path: '/member/bank', name: 'Cuentas de cobro de clientes', module: 'Clientes', type: 'crud', table: 'member_bank', fields: [
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Banco', prop: 'bank_name', type: 'text', column: true, form: false, search: false },
+  { path: '/member/bank', name: '客户收款账户', module: '客户', type: 'crud', table: 'member_bank', fields: [
+    { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
+    { label: '银行', prop: 'bank_name', type: 'text', column: true, form: false, search: false },
     { label: 'Cuenta', prop: 'account_no', type: 'text', column: true, form: false, search: false },
   ]},
-  { path: '/member/popularize_log', name: 'Rendimiento de equipo', module: 'Clientes', type: 'crud', table: 'popularize_log', fields: [
-    { label: 'ID de invitador', prop: 'inviter_id', type: 'number', column: true, form: false, search: true },
-    { label: 'ID de invitado', prop: 'invitee_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Ganancia', prop: 'earn_amount', type: 'number', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/member/popularize_log', name: '团队业绩', module: '客户', type: 'crud', table: 'popularize_log', fields: [
+    { label: '邀请人 ID', prop: 'inviter_id', type: 'number', column: true, form: false, search: true },
+    { label: '被邀人 ID', prop: 'invitee_id', type: 'number', column: true, form: false, search: true },
+    { label: '收益', prop: 'earn_amount', type: 'number', column: true, form: false, search: false },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/member/consumption_level', name: 'Niveles de consumo', module: 'Clientes', type: 'crud', table: 'consumption_level', fields: [
-    { label: 'Nivel', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Umbral de consumo', prop: 'threshold', type: 'number', column: true, form: true, search: false },
-    { label: 'Reembolso', prop: 'rebate', type: 'number', column: true, form: true, search: false },
+  { path: '/member/consumption_level', name: '消费等级', module: '客户', type: 'crud', table: 'consumption_level', fields: [
+    { label: '等级', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '消费门槛', prop: 'threshold', type: 'number', column: true, form: true, search: false },
+    { label: '返利', prop: 'rebate', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/member/tag', name: 'Etiquetas', module: 'Clientes', type: 'crud', table: 'member_tag', fields: [
-    { label: 'Tag Name', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Color', prop: 'color', type: 'text', column: true, form: true, search: false },
+  { path: '/member/tag', name: '标签', module: '客户', type: 'crud', table: 'member_tag', fields: [
+    { label: '标签名', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '颜色', prop: 'color', type: 'text', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/member/tag_dashboard', name: 'Panel de etiquetas', module: 'Clientes', type: 'dashboard', component: 'member/TagDashboard' },
+  { path: '/member/tag_dashboard', name: '标签看板', module: '客户', type: 'dashboard', component: 'member/TagDashboard' },
 
   // ==================== 统计 ====================
-  { path: '/statistics/overall', name: 'Estadísticas de la plataforma', module: 'Estadísticas', type: 'dashboard', component: 'statistics/OverallStatistics' },
-  { path: '/statistics/user_game_summary', name: 'Resumen de saldos', module: 'Estadísticas', type: 'dashboard', component: 'statistics/UserGameSummary' },
+  { path: '/statistics/overall', name: '平台统计', module: '统计', type: 'dashboard', component: 'statistics/OverallStatistics' },
+  { path: '/statistics/user_game_summary', name: '余额概览', module: '统计', type: 'dashboard', component: 'statistics/UserGameSummary' },
 
   // ==================== 消息与活动 ====================
-  { path: '/notice', name: 'Mensajes', module: 'Mensajes y campañas', type: 'crud', table: 'notice', fields: [
-    { label: 'Title', prop: 'title', type: 'text', column: true, form: true, search: true },
-    { label: 'Content', prop: 'content', type: 'textarea', column: true, form: true, search: false },
-    { label: 'Type', prop: 'type', type: 'text', column: true, form: true, search: true },
+  { path: '/notice', name: '消息', module: '消息与活动', type: 'crud', table: 'notice', fields: [
+    { label: '标题', prop: 'title', type: 'text', column: true, form: true, search: true },
+    { label: '内容', prop: 'content', type: 'textarea', column: true, form: true, search: false },
+    { label: '类型', prop: 'type', type: 'text', column: true, form: true, search: true },
     F.status,
   ]},
-  { path: '/sys_reward', name: 'Campañas', module: 'Mensajes y campañas', type: 'crud', table: 'sys_reward', fields: [
-    { label: 'Campaña', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Type', prop: 'type', type: 'text', column: true, form: true, search: true },
-    { label: 'Configuración', prop: 'config', type: 'textarea', column: true, form: true, search: false },
-    { label: 'Start Time', prop: 'start_at', type: 'datetime', column: true, form: true, search: false },
-    { label: 'End Time', prop: 'end_at', type: 'datetime', column: true, form: true, search: false },
+  { path: '/sys_reward', name: '活动', module: '消息与活动', type: 'crud', table: 'sys_reward', fields: [
+    { label: '活动', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '类型', prop: 'type', type: 'text', column: true, form: true, search: true },
+    { label: '配置', prop: 'config', type: 'textarea', column: true, form: true, search: false },
+    { label: '开始时间', prop: 'start_at', type: 'datetime', column: true, form: true, search: false },
+    { label: '结束时间', prop: 'end_at', type: 'datetime', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/newer/present', name: 'Semana de bienvenida', module: 'Mensajes y campañas', type: 'crud', table: 'newer_present', fields: [
+  { path: '/newer/present', name: '迎新周', module: '消息与活动', type: 'crud', table: 'newer_present', fields: [
     { label: 'Name', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Recompensa', prop: 'reward', type: 'number', column: true, form: true, search: false },
+    { label: '奖励', prop: 'reward', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/cdkey', name: 'Códigos de canje', module: 'Mensajes y campañas', type: 'crud', table: 'cdkey', fields: [
-    { label: 'Códigos de canje', prop: 'code', type: 'text', column: true, form: true, search: true },
-    { label: 'Valor de recompensa', prop: 'reward_val', type: 'number', column: true, form: true, search: false },
-    { label: 'Status', prop: 'used', type: 'switch', column: true, form: true, search: true },
+  { path: '/cdkey', name: '兑换码', module: '消息与活动', type: 'crud', table: 'cdkey', fields: [
+    { label: '兑换码', prop: 'code', type: 'text', column: true, form: true, search: true },
+    { label: '奖励价值', prop: 'reward_val', type: 'number', column: true, form: true, search: false },
+    { label: '状态', prop: 'used', type: 'switch', column: true, form: true, search: true },
   ]},
-  { path: '/card', name: 'Tarjetas de objeto', module: 'Mensajes y campañas', type: 'crud', table: 'card', fields: [
-    { label: 'Tarjeta', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Type', prop: 'type', type: 'text', column: true, form: true, search: true },
+  { path: '/card', name: '物品卡', module: '消息与活动', type: 'crud', table: 'card', fields: [
+    { label: '卡片', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '类型', prop: 'type', type: 'text', column: true, form: true, search: true },
     F.status,
   ]},
-  { path: '/member/card', name: 'Tarjetas de clientes', module: 'Mensajes y campañas', type: 'crud', table: 'member_card', fields: [
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
+  { path: '/member/card', name: '客户卡', module: '消息与活动', type: 'crud', table: 'member_card', fields: [
+    { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: 'ID de tarjeta', prop: 'card_id', type: 'number', column: true, form: false, search: false },
-    { label: 'Status', prop: 'status', type: 'switch', column: true, form: false, search: false },
+    { label: '状态', prop: 'status', type: 'switch', column: true, form: false, search: false },
   ]},
-  { path: '/red_packet', name: 'Sobres de palabra clave', module: 'Mensajes y campañas', type: 'crud', table: 'red_packet', fields: [
-    { label: 'Palabra clave', prop: 'code', type: 'text', column: true, form: true, search: true },
-    { label: 'Amount', prop: 'amount', type: 'number', column: true, form: true, search: false },
+  { path: '/red_packet', name: '关键词红包', module: '消息与活动', type: 'crud', table: 'red_packet', fields: [
+    { label: '关键词', prop: 'code', type: 'text', column: true, form: true, search: true },
+    { label: '金额', prop: 'amount', type: 'number', column: true, form: true, search: false },
     { label: 'Total', prop: 'total', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
 
   // ==================== 上传与广告 ====================
-  { path: '/upload_files', name: 'Archivos subidos', module: 'Contenidos y anuncios', type: 'crud', table: 'upload_files', fields: [
-    { label: 'Archivo', prop: 'name', type: 'text', column: true, form: false, search: true },
-    { label: 'Ruta', prop: 'path', type: 'text', column: true, form: false, search: false },
-    { label: 'Tamaño', prop: 'size', type: 'number', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/upload_files', name: '已上传文件', module: '内容与广告', type: 'crud', table: 'upload_files', fields: [
+    { label: '文件', prop: 'name', type: 'text', column: true, form: false, search: true },
+    { label: '路径', prop: 'path', type: 'text', column: true, form: false, search: false },
+    { label: '大小', prop: 'size', type: 'number', column: true, form: false, search: false },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/front_button', name: 'Botones del frontal', module: 'Contenidos y anuncios', type: 'crud', table: 'front_button', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
+  { path: '/front_button', name: '前台按钮', module: '内容与广告', type: 'crud', table: 'front_button', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
     { label: 'Tag', prop: 'label', type: 'text', column: true, form: true, search: true },
-    { label: 'Link', prop: 'link', type: 'text', column: true, form: true, search: false },
+    { label: '链接', prop: 'link', type: 'text', column: true, form: true, search: false },
     { label: 'Sort', prop: 'sort', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/news/category', name: 'Categorías de noticias', module: 'Contenidos y anuncios', type: 'crud', table: 'news_category', fields: [
-    { label: 'Categoría', prop: 'name', type: 'text', column: true, form: true, search: true },
+  { path: '/news/category', name: '新闻分类', module: '内容与广告', type: 'crud', table: 'news_category', fields: [
+    { label: '分类', prop: 'name', type: 'text', column: true, form: true, search: true },
     F.status, F.sort,
   ]},
-  { path: '/news', name: 'Noticias', module: 'Contenidos y anuncios', type: 'crud', table: 'news', fields: [
-    { label: 'Title', prop: 'title', type: 'text', column: true, form: true, search: true },
+  { path: '/news', name: '新闻', module: '内容与广告', type: 'crud', table: 'news', fields: [
+    { label: '标题', prop: 'title', type: 'text', column: true, form: true, search: true },
     { label: 'Category', prop: 'category_id', type: 'number', column: true, form: true, search: true },
-    { label: 'Content', prop: 'content', type: 'textarea', column: true, form: true, search: false },
+    { label: '内容', prop: 'content', type: 'textarea', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/advert', name: 'Anuncios', module: 'Contenidos y anuncios', type: 'crud', table: 'advert', fields: [
-    { label: 'Anuncio', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Image', prop: 'image', type: 'image', column: true, form: true, search: false },
-    { label: 'Link', prop: 'link', type: 'text', column: true, form: true, search: false },
+  { path: '/advert', name: '广告', module: '内容与广告', type: 'crud', table: 'advert', fields: [
+    { label: '广告', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '图片', prop: 'image', type: 'image', column: true, form: true, search: false },
+    { label: '链接', prop: 'link', type: 'text', column: true, form: true, search: false },
     F.status, F.sort,
   ]},
-  { path: '/general/short_link', name: 'Códigos vivos', module: 'Contenidos y anuncios', type: 'crud', table: 'short_link', fields: [
-    { label: 'Código', prop: 'code', type: 'text', column: true, form: true, search: true },
-    { label: 'URL destino', prop: 'target_url', type: 'text', column: true, form: true, search: true },
-    { label: 'Clics', prop: 'click_count', type: 'number', column: true, form: false, search: false },
+  { path: '/general/short_link', name: '短链', module: '内容与广告', type: 'crud', table: 'short_link', fields: [
+    { label: '代码', prop: 'code', type: 'text', column: true, form: true, search: true },
+    { label: '目标链接', prop: 'target_url', type: 'text', column: true, form: true, search: true },
+    { label: '点击数', prop: 'click_count', type: 'number', column: true, form: false, search: false },
     F.status,
   ]},
 
   // ==================== Cupones ====================
 
   // ==================== 排行 ====================
-  { path: '/rank/prize_log', name: 'Entregas de ranking', module: 'Rankings', type: 'crud', table: 'rank_prize_log', fields: [
-    { label: 'User ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Valor de recompensa', prop: 'prize_val', type: 'number', column: true, form: false, search: false },
+  { path: '/rank/prize_log', name: '排名发放', module: '排行', type: 'crud', table: 'rank_prize_log', fields: [
+    { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
+    { label: '奖励价值', prop: 'prize_val', type: 'number', column: true, form: false, search: false },
     { label: 'Fecha de ranking', prop: 'rank_date', type: 'datetime', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/rank/rank_info', name: 'Ranking diario', module: 'Rankings', type: 'crud', table: 'rank_info', fields: [
-    { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
+  { path: '/rank/rank_info', name: '每日排名', module: '排行', type: 'crud', table: 'rank_info', fields: [
+    { label: '用户 ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
     { label: 'Posición', prop: 'rank', type: 'number', column: true, form: false, search: false },
-    { label: 'Valor', prop: 'value', type: 'number', column: true, form: false, search: false },
+    { label: '价值', prop: 'value', type: 'number', column: true, form: false, search: false },
     { label: 'Date', prop: 'date', type: 'datetime', column: true, form: false, search: false },
   ]},
 
   // ==================== 福利 ====================
-  { path: '/welfare_room', name: 'Salas de beneficio', module: 'Beneficios', type: 'crud', table: 'welfare_room', fields: [
-    { label: 'Sala', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Creador', prop: 'created_by', type: 'number', column: true, form: false, search: true },
-    { label: 'Máx. personas', prop: 'max_members', type: 'number', column: true, form: false, search: false },
-    { label: 'Status', prop: 'status', type: 'select', column: true, form: true, search: true, options: [{ label: 'En curso', value: 1 }, { label: 'Finalizada', value: 2 }] },
+  { path: '/welfare_room', name: '福利房', module: '福利', type: 'crud', table: 'welfare_room', fields: [
+    { label: '房间', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '创建者', prop: 'created_by', type: 'number', column: true, form: false, search: true },
+    { label: '人数上限', prop: 'max_members', type: 'number', column: true, form: false, search: false },
+    { label: '状态', prop: 'status', type: 'select', column: true, form: true, search: true, options: [{ label: '进行中', value: 1 }, { label: '已结束', value: 2 }] },
   ]},
-  { path: '/welfare_room_goods', name: 'Objetos de salas', module: 'Beneficios', type: 'crud', table: 'welfare_room_goods', fields: [
+  { path: '/welfare_room_goods', name: '房内物品', module: '福利', type: 'crud', table: 'welfare_room_goods', fields: [
     { label: 'ID de sala', prop: 'room_id', type: 'number', column: true, form: false, search: true },
     { label: 'ID de premio', prop: 'goods_id', type: 'number', column: true, form: false, search: false },
     { label: 'Quantity', prop: 'qty', type: 'number', column: true, form: false, search: false },
   ]},
-  { path: '/welfare_pool', name: 'Pozas de beneficio', module: 'Beneficios', type: 'crud', table: 'welfare_pool', fields: [
-    { label: 'Poza', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Umbral', prop: 'threshold', type: 'number', column: true, form: true, search: false },
-    { label: 'Valor actual', prop: 'current_val', type: 'number', column: true, form: true, search: false },
-    { label: 'Status', prop: 'status', type: 'switch', column: true, form: true, search: true },
+  { path: '/welfare_pool', name: '福利池', module: '福利', type: 'crud', table: 'welfare_pool', fields: [
+    { label: '奖池', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '门槛', prop: 'threshold', type: 'number', column: true, form: true, search: false },
+    { label: '当前价值', prop: 'current_val', type: 'number', column: true, form: true, search: false },
+    { label: '状态', prop: 'status', type: 'switch', column: true, form: true, search: true },
   ]},
 
   // ==================== 风控 ====================
-  { path: '/risk/dashboard', name: 'Panel de riesgos', module: 'Riesgos', type: 'dashboard', component: 'risk/RiskDashboard' },
-  { path: '/risk/index', name: 'Alertas de riesgo', module: 'Riesgos', type: 'crud', table: 'risk_alert', fields: [
-    { label: 'Type', prop: 'type', type: 'text', column: true, form: true, search: true },
-    { label: 'Level', prop: 'level', type: 'select', column: true, form: true, search: true, options: [{ label: 'Low', value: 1 }, { label: 'Medium', value: 2 }, { label: 'High', value: 3 }] },
-    { label: 'Content', prop: 'content', type: 'textarea', column: true, form: true, search: false },
+  { path: '/risk/dashboard', name: '风险看板', module: '风控', type: 'dashboard', component: 'risk/RiskDashboard' },
+  { path: '/risk/index', name: '风险告警', module: '风控', type: 'crud', table: 'risk_alert', fields: [
+    { label: '类型', prop: 'type', type: 'text', column: true, form: true, search: true },
+    { label: '等级', prop: 'level', type: 'select', column: true, form: true, search: true, options: [{ label: '低', value: 1 }, { label: '中', value: 2 }, { label: '高', value: 3 }] },
+    { label: '内容', prop: 'content', type: 'textarea', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/risk/settings', name: 'Ajustes de alertas', module: 'Riesgos', type: 'config', table: 'risk_settings', fields: [
-    { label: 'Key', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Value', prop: 'value', type: 'textarea', column: true, form: true, search: false },
+  { path: '/risk/settings', name: '告警设置', module: '风控', type: 'config', table: 'risk_settings', fields: [
+    { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
+    { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
-  { path: '/security_protect/settings', name: 'Mecanismo de bloqueo', module: 'Riesgos', type: 'custom', component: 'config/SecurityProtect' },
-  { path: '/security_protect/logs', name: 'Bitácora de bloqueos', module: 'Riesgos', type: 'crud', table: 'security_protect_log', fields: [
-    { label: 'User ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Type', prop: 'type', type: 'text', column: true, form: false, search: true },
-    { label: 'Motivo', prop: 'reason', type: 'text', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/security_protect/settings', name: '锁定机制', module: '风控', type: 'custom', component: 'config/SecurityProtect' },
+  { path: '/security_protect/logs', name: '锁定日志', module: '风控', type: 'crud', table: 'security_protect_log', fields: [
+    { label: '用户 ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
+    { label: '类型', prop: 'type', type: 'text', column: true, form: false, search: true },
+    { label: '原因', prop: 'reason', type: 'text', column: true, form: false, search: false },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/security_protect/payment_risk_log', name: 'Bitácora de riesgo de pago', module: 'Riesgos', type: 'crud', table: 'payment_risk_log', fields: [
-    { label: 'Nº de pedido', prop: 'order_no', type: 'text', column: true, form: false, search: true },
-    { label: 'Tipo de riesgo', prop: 'risk_type', type: 'text', column: true, form: false, search: true },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/security_protect/payment_risk_log', name: '支付风险日志', module: '风控', type: 'crud', table: 'payment_risk_log', fields: [
+    { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
+    { label: '风险类型', prop: 'risk_type', type: 'text', column: true, form: false, search: true },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/security_protect/payment_chargeback_log', name: 'Disputas de pago', module: 'Riesgos', type: 'crud', table: 'payment_chargeback_log', fields: [
-    { label: 'Nº de pedido', prop: 'order_no', type: 'text', column: true, form: false, search: true },
-    { label: 'Motivo de disputa', prop: 'reason', type: 'text', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/security_protect/payment_chargeback_log', name: '支付争议', module: '风控', type: 'crud', table: 'payment_chargeback_log', fields: [
+    { label: '订单号', prop: 'order_no', type: 'text', column: true, form: false, search: true },
+    { label: '争议原因', prop: 'reason', type: 'text', column: true, form: false, search: false },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
 
   // ==================== 合作与协议 ====================
-  { path: '/cooperation', name: 'Solicitudes', module: 'Cooperación y documentos', type: 'crud', table: 'cooperation_apply', fields: [
-    { label: 'Solicitante', prop: 'applicant', type: 'text', column: true, form: false, search: true },
-    { label: 'Type', prop: 'type', type: 'text', column: true, form: false, search: true },
-    { label: 'Status', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: 'Pendiente', value: 0 }, { label: 'Aprobada', value: 1 }, { label: 'Rechazada', value: 2 }] },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/cooperation', name: '申请', module: '合作与文档', type: 'crud', table: 'cooperation_apply', fields: [
+    { label: '申请人', prop: 'applicant', type: 'text', column: true, form: false, search: true },
+    { label: '类型', prop: 'type', type: 'text', column: true, form: false, search: true },
+    { label: '状态', prop: 'status', type: 'select', column: true, form: false, search: true, options: [{ label: '待处理', value: 0 }, { label: '已通过', value: 1 }, { label: '已拒绝', value: 2 }] },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/agreement', name: 'Documentos legales', module: 'Cooperación y documentos', type: 'crud', table: 'agreement', fields: [
-    { label: 'Tipo', prop: 'type', type: 'text', column: true, form: true, search: true },
-    { label: 'Título', prop: 'title', type: 'text', column: true, form: true, search: true },
-    { label: 'Contenido', prop: 'content', type: 'textarea', column: true, form: true, search: false },
-    { label: 'Palabra clave', prop: 'keyword', type: 'text', column: false, form: true, search: false },
-    { label: 'Orden', prop: 'sort', type: 'number', column: true, form: true, search: false },
+  { path: '/agreement', name: '法务文档', module: '合作与文档', type: 'crud', table: 'agreement', fields: [
+    { label: '类型', prop: 'type', type: 'text', column: true, form: true, search: true },
+    { label: '标题', prop: 'title', type: 'text', column: true, form: true, search: true },
+    { label: '内容', prop: 'content', type: 'textarea', column: true, form: true, search: false },
+    { label: '关键词', prop: 'keyword', type: 'text', column: false, form: true, search: false },
+    { label: '排序', prop: 'sort', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
 
   // ==================== 系统 ====================
-  { path: '/auth_group', name: 'Grupos de permisos', module: 'Sistema', type: 'crud', table: 'auth_group', fields: [
-    { label: 'Grupo', prop: 'name', type: 'text', column: true, form: true, search: true },
-    { label: 'Permissions', prop: 'rules', type: 'textarea', column: true, form: true, search: false },
+  { path: '/auth_group', name: '权限组', module: '系统', type: 'crud', table: 'auth_group', fields: [
+    { label: '组', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '权限', prop: 'rules', type: 'textarea', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/admin', name: 'Administradores', module: 'Sistema', type: 'crud', table: 'admin', fields: [
-    { label: 'Usuario', prop: 'username', type: 'text', column: true, form: true, search: true },
-    { label: 'Nickname', prop: 'nickname', type: 'text', column: true, form: true, search: false },
-    { label: 'Grupo de permisos', prop: 'group_id', type: 'number', column: true, form: true, search: true },
+  { path: '/admin', name: '管理员', module: '系统', type: 'crud', table: 'admin', fields: [
+    { label: '用户名', prop: 'username', type: 'text', column: true, form: true, search: true },
+    { label: '昵称', prop: 'nickname', type: 'text', column: true, form: true, search: false },
+    { label: '权限组', prop: 'group_id', type: 'number', column: true, form: true, search: true },
     F.status,
   ]},
-  { path: '/admin_log', name: 'Bitácora de accesos', module: 'Sistema', type: 'crud', table: 'admin_log', fields: [
-    { label: 'ID de administrador', prop: 'admin_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Acción', prop: 'action', type: 'text', column: true, form: false, search: true },
-    { label: 'URL', prop: 'url', type: 'text', column: true, form: false, search: false },
-    { label: 'Time', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  { path: '/admin_log', name: '访问日志', module: '系统', type: 'crud', table: 'admin_log', fields: [
+    { label: '管理员 ID', prop: 'admin_id', type: 'number', column: true, form: false, search: true },
+    { label: '操作', prop: 'action', type: 'text', column: true, form: false, search: true },
+    { label: '链接', prop: 'url', type: 'text', column: true, form: false, search: false },
+    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
-  { path: '/auth', name: 'Gestión de permisos', module: 'Sistema', type: 'custom', component: 'system/AuthManage' },
-  { path: '/version_manager', name: 'Versiones', module: 'Sistema', type: 'crud', table: 'version_manager', fields: [
-    { label: 'Versión', prop: 'version', type: 'text', column: true, form: true, search: true },
-    { label: 'Notas de versión', prop: 'changelog', type: 'textarea', column: true, form: true, search: false },
-    { label: 'Actualización forzosa', prop: 'force', type: 'switch', column: true, form: true, search: false },
+  { path: '/auth', name: '权限管理', module: '系统', type: 'custom', component: 'system/AuthManage' },
+  { path: '/version_manager', name: '版本', module: '系统', type: 'crud', table: 'version_manager', fields: [
+    { label: '版本', prop: 'version', type: 'text', column: true, form: true, search: true },
+    { label: '更新说明', prop: 'changelog', type: 'textarea', column: true, form: true, search: false },
+    { label: '强制更新', prop: 'force', type: 'switch', column: true, form: true, search: false },
     F.status,
   ]},
 ]
