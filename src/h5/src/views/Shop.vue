@@ -51,8 +51,14 @@ watch(keyword, () => debouncedSearch())
 const loadGoods = async () => {
   loading.value = true
   try {
-    const res = await api.get('/goods/list', { params: { limit: 100 } })
-    const all = res.data?.list || []
+    // U13：后端单页上限 100——分页拉全量再按「出现在在售盒子」过滤（G-10 口径不变）
+    const all = []
+    for (let p = 1; p <= 10; p++) {
+      const res = await api.get('/goods/list', { params: { limit: 100, page: p } })
+      const rows = res.data?.list || []
+      all.push(...rows)
+      if (rows.length < 100) break
+    }
     // 并行反查「是否出现在至少一个在售盒子里」（G-10 口径：/api/goods/boxes/:id 已按在售盒过滤）
     const checks = await Promise.all(all.map((g) =>
       api.get(`/goods/boxes/${g.id}`).then((r) => (r.code === 200 ? g : null)).catch(() => null)

@@ -19,7 +19,7 @@ router.get('/list', (req, res) => {
   const offset = (page - 1) * limit;
   
   const db = getDB();
-  let sql = 'SELECT * FROM goods WHERE status = 1';
+  let sql = 'SELECT *, COALESCE(cover_image, cover) AS cover FROM goods WHERE status = 1';
   const params = [];
   
   if (category_id) {
@@ -60,7 +60,7 @@ router.get('/detail/:id', (req, res) => {
 router.get('/boxes/:id', (req, res) => {
   const db = getDB();
   const goodsId = Number(req.params.id);
-  const goods = db.prepare('SELECT id, name, cover, msrp_mx, fulfill_type FROM goods WHERE id = ?').get(goodsId);
+  const goods = db.prepare('SELECT id, name, cover, cover_image, msrp_mx, fulfill_type FROM goods WHERE id = ?').get(goodsId);
   if (!goods) return res.json({ code: 404, msg: 'Premio no encontrado', data: null });
   // 在售口径与 /api/fair/list 一致：槽位 status=1、盒子 id>=8001、status=1、带 extra_config.mx.price_cents
   const rows = db.prepare(`
@@ -78,7 +78,7 @@ router.get('/boxes/:id', (req, res) => {
     boxes.push({ box_id: row.box_id, box_name: row.box_name, odds_bps: Number(mx.odds_bps) || 0, value_cents: Number(mx.value_cents) || 0, goods_level: row.goods_level });
   }
   if (!boxes.length) return res.json({ code: 404, msg: 'Premio no encontrado', data: null });
-  return res.json({ code: 200, data: { goods: { id: goods.id, name: goods.name, cover: goods.cover, msrp_mx: require('../lib/msrp-source').publicMsrp(db, goodsId), fulfill_type: goods.fulfill_type ?? null }, boxes } });
+  return res.json({ code: 200, data: { goods: { id: goods.id, name: goods.name, cover: goods.cover_image || goods.cover, msrp_mx: require('../lib/msrp-source').publicMsrp(db, goodsId), fulfill_type: goods.fulfill_type ?? null }, boxes } });
 });
 
 module.exports = router;

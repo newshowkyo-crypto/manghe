@@ -130,7 +130,7 @@ function parseCatalog() {
   const goodsMap = new Map(); // source_goods_id → { nameEs, url(local or null), sourceUrl }
   for (const g of j.goods) {
     if (goodsMap.has(g.goods_id)) continue;
-    const url = imgMap[g.goods_image] ? '/' + imgMap[g.goods_image].replace(/^assets\//, '') : null;
+    const url = imgMap[g.goods_image] ? '/assets/' + imgMap[g.goods_image].replace(/^assets\//, '') : null;
     if (!url) errors.push({ row: { goods_id: g.goods_id }, error: '图片未映射（image_map 无此 URL）' });
     goodsMap.set(g.goods_id, { sourceId: g.goods_id, nameEs: goodsNameEs(g.goods_title_text, g.goods_id), nameZh: String(g.goods_title_text || '').trim(), url, sourceUrl: g.goods_image });
   }
@@ -206,7 +206,13 @@ function main() {
     const gMap = new Map(); // sourceId → db id
     for (const g of cat.goods) {
       const row = findGoodsByName.get(g.nameEs);
-      if (row) { gMap.set(g.sourceId, row.id); counters.goods_kept++; }
+      if (row) {
+        gMap.set(g.sourceId, row.id); counters.goods_kept++;
+        // 幂等回填：已存在但缺图/缺来源的补 NULL 字段（不覆盖已确认的运营字段）
+        if (g.url && !row.cover_image) { db.prepare('UPDATE goods SET cover_image=?, cover=? WHERE id=?').run(g.url, g.url, row.id); counters.goods_image_filled++; }
+        if (g.url) { db.prepare("UPDATE blind_box_goods SET goods_image=? WHERE (goods_image IS NULL OR goods_image LIKE '/images/%') AND CAST(json_extract(mx_meta,'$.goods_id') AS INTEGER)=?").run(g.url, row.id); }
+        if (msrpSource && !row.msrp_source) { db.prepare('UPDATE goods SET msrp_source=? WHERE id=?').run(msrpSource, row.id); counters.goods_source_filled++; }
+      }
       else {
         const catRow = db.prepare('SELECT id FROM goods_category WHERE id = 103').get() || db.prepare('SELECT id FROM goods_category LIMIT 1').get() || { id: 1 };
         db.prepare("INSERT INTO goods (id, name, category_id, price, original_price, stock, sales, status, sort, msrp_mx, msrp_source, stock_qty, weight_kg, length_cm, width_cm, height_cm, created_at) VALUES (?,?,?,?,?,?,?,1,1,?,?,1,1,10,10,10,datetime('now'))")
