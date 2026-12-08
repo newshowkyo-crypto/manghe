@@ -1,5 +1,9 @@
 <template>
-  <van-cell :title="$t('setup.language')" is-link icon="exchange" :value="currentLabel" @click="show = true" />
+  <van-cell v-if="!compact" :title="$t('setup.language')" is-link icon="exchange" :value="currentLabel" @click="show = true" />
+  <button v-else class="lang-compact-btn" type="button" @click="show = true">
+    <van-icon name="exchange" />
+    <span class="lang-compact-label">{{ currentLabel }}</span>
+  </button>
   <van-popup v-model:show="show" round position="bottom" :style="{ maxHeight: '70%' }">
     <van-picker
       :title="$t('locale.select_title')"
@@ -13,6 +17,8 @@
 <script setup>
 // U20（LOOP-U）：前台语言选择器——手动选择、刷新恢复（i18n STORAGE_KEY 契约）、RTL 同步。
 // 切换走 setLocale（i18n.js）：统一处理 Vant locale 同步与 <html dir>。
+// X09（LOOP-X）：compact 形态供首页悬浮入口（沿用同一 popup/picker，G-72 触达）。
+const props = defineProps({ compact: { type: Boolean, default: false } })
 import { ref, computed } from 'vue'
 import { setLocale, getLocale, LOCALES } from '../../utils/i18n'
 
@@ -27,3 +33,18 @@ async function onConfirm({ selectedValues }) {
   if (v) setLocale(v)
 }
 </script>
+
+<style scoped>
+.lang-compact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  min-height: 32px;
+}
+</style>

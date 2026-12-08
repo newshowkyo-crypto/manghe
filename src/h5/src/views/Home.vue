@@ -1,5 +1,9 @@
 <template>
   <div class="home safe-area-bottom">
+    <!-- X09（LOOP-X）：首页可发现的语言入口——首屏右上角悬浮圆钮，不遮挡 Banner 内容 -->
+    <div class="home-lang-entry">
+      <LanguagePicker compact />
+    </div>
     <!-- 下拉刷新 -->
     <van-pull-refresh v-model="refreshing" @refresh="onRefresh">
       <!-- 轮播 -->
@@ -56,6 +60,7 @@ import MxBoxCard from '../components/home/MxBoxCard.vue'
 import ActivityBanner from '../components/home/ActivityBanner.vue'
 import DailyFreeTimer from '../components/home/DailyFreeTimer.vue'
 import TopWinners from '../components/home/TopWinners.vue'
+import LanguagePicker from '../components/common/LanguagePicker.vue'
 
 const router = useRouter()
 const loading = ref(false)
@@ -142,7 +147,25 @@ onMounted(loadData)
   min-height: 100vh;
   background: var(--bg-page);
   padding-bottom: 20px;
+  position: relative;
 }
+
+/* X09：首页语言入口悬浮钮（右上角，避开 Banner 主体；44×44 触达目标，G-72） */
+.home-lang-entry {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 20;
+}
+.home-lang-entry :deep(.van-cell) {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  padding: 4px 10px;
+  min-height: 44px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  align-items: center;
+}
+.home-lang-entry :deep(.van-cell__title) { font-size: 12px; }
 
 .banner {
   /* N38：容器高度由 aspect-ratio 内联绑定（banner_ratio 配置，缺省 16 / 9），不写死高度 */
