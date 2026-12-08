@@ -849,7 +849,7 @@ router.post('/digital_codes/import', adminAuth, resourceAs('digital_code', 'upda
 router.get('/digital_codes/stock', adminAuth, resourceAs('digital_code', 'list'), (req, res) => {
   const db = getDB();
   const rows = db.prepare(`
-    SELECT g.id AS goods_id, g.name,
+    SELECT g.id AS goods_id, g.goods_name AS name,
       SUM(CASE WHEN c.vendor != 'seed_pool' AND c.status = 'available' THEN 1 ELSE 0 END) AS real_available,
       SUM(CASE WHEN c.vendor = 'seed_pool' AND c.status = 'available' THEN 1 ELSE 0 END) AS seed_available
     FROM blind_box_goods g LEFT JOIN digital_code c ON c.goods_id = g.id
