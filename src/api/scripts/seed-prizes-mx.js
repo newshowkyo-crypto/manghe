@@ -228,7 +228,10 @@ function solveOdds(items, price) {
   //（回购率上限 9200bps → recEV ≤ EV×0.92 ≤ 0.943P）；原 1.08 目标会突破回购上限
   const target = price * 1.025;
   const evAt = (k) => {
-    const w = items.map((it) => 1 / Math.pow(it.msrp, k));
+    // Scale by the box price before exponentiation. Using raw cent values
+    // underflows for the large k values needed by mixed low/high-value pools,
+    // collapsing all odds onto one item and making EV/recEV non-deterministic.
+    const w = items.map((it) => Math.exp(-k * Math.log(it.msrp / price)));
     const tot = w.reduce((a, b) => a + b, 0);
     return items.reduce((s, it, i) => s + (w[i] / tot) * it.msrp, 0);
   };
@@ -238,7 +241,7 @@ function solveOdds(items, price) {
     if (evAt(mid) > target) lo = mid; else hi = mid;
   }
   const k = (lo + hi) / 2;
-  const w = items.map((it) => 1 / Math.pow(it.msrp, k));
+  const w = items.map((it) => Math.exp(-k * Math.log(it.msrp / price)));
   const tot = w.reduce((a, b) => a + b, 0);
   const bps = items.map((it, i) => Math.max(1, Math.round((w[i] / tot) * 10000)));
   // 闭合 Σ=10000（差额归 bps 最大的物品）

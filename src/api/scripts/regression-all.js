@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // N53（执行书 §7）：一次跑完全部回归并输出各项数字与判定；基线唯一来源。
 // G-90：不带 MX_DB_PATH 即报错退出（它会启动连库的 e2e/接线/测试）；环境变量原样传给子命令。
-// 输出格式（写死）：
-//   [regression-all] i/8 <项名> $ <命令>
-//   [regression-all] ✔|✘ i/8 <项名> exit=<码> <通过数>
-//   [regression-all] 结果: 通过 K/8（不过的项名列在后面）
+// 输出格式：
+//   [regression-all] i/N <项名> $ <命令>
+//   [regression-all] ✔|✘ i/N <项名> exit=<码> <通过数>
+//   [regression-all] 结果: 通过 K/N（不过的项名列在后面）
 //   [regression-all] JSON {...}
-// 完整输出写入 docs/reports/LOOP-K/regression-all.txt。
+// 汇总默认写入系统临时目录，可用 REGRESSION_OUT 指定归档路径。
 
 const path = require('path');
 
@@ -20,7 +20,7 @@ function requireDbPath() {
 }
 
 const fs = require('fs');
-const { execSync, spawn } = require('child_process');
+const { execSync, execFileSync, spawn } = require('child_process');
 
 const REPO = path.resolve(__dirname, '../../../..');
 const API = path.join(REPO, 'base/src/api');
@@ -56,7 +56,7 @@ function judge(no, code, out) {
   }
 }
 
-/** 汇总（可测）：传入 8 项结果数组，返回退出码与 JSON 对象 */
+/** 汇总（可测）：传入各项结果，返回退出码与 JSON 对象 */
 function summarize(items, { npmTestOut = '' } = {}) {
   const failed = items.filter((i) => !i.pass).map((i) => i.name);
   const pass1 = items.find((i) => i.name === '全量测试');
@@ -100,19 +100,59 @@ const ITEMS = [
   { name: 'currency 契约', cmd: 'node --test tests/region-currency.test.js', cwd: API, u: true },
 ];
 
-function runItem(item) {
-  // 同步跑够用：每一项输出最后 40 行进缓冲供判定；完整输出由 npm test 等自身写文件，本脚本写汇总。
-  // N09：shell 不写死 bash——命令都是 npm/node 形态，平台默认 shell 即可（Windows cmd.exe / POSIX sh）
-  // R04：每项显式 timeout——npm test 卡住（fixture 竞态/端口悬挂）时不再永久挂死整条链；
-  //      超时项判不过并注明 timeout（判 pass 的 judge 因 exit≠0 自然变红）。默认 40 分钟（全量 npm test 基线 ~25 分钟）。
-  const timeoutMs = Number(process.env.REGRESSION_ITEM_TIMEOUT_MS) || 40 * 60 * 1000;
+function stopItem(child) {
+  if (!child.pid) return;
   try {
-    const out = execSync(item.cmd, { cwd: item.cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: process.env, timeout: timeoutMs, killSignal: 'SIGKILL' });
-    return { code: 0, out };
-  } catch (e) {
-    const timedOut = e.signal === 'SIGKILL' && (e.status === null || e.status === undefined);
-    return { code: e.status || 1, out: String(e.stdout || '') + String(e.stderr || '') + (timedOut ? `\n[regression-all] 项超时（>${Math.round(timeoutMs / 60000)}min）被强制终止` : '') };
+    if (process.platform === 'win32') {
+      // 必须在 shell 还活着时终止整棵树，Windows 无法从已退出的 PID 找回后代。
+      execFileSync('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore', timeout: 5000, windowsHide: true });
+    } else {
+      process.kill(-child.pid, 'SIGKILL');
+    }
+  } catch (error) {
+    child.kill('SIGKILL');
+    return error.message;
   }
+}
+
+function runItem(item, env = process.env) {
+  const timeoutMs = Number(process.env.REGRESSION_ITEM_TIMEOUT_MS) || 40 * 60 * 1000;
+  const maxBytes = 64 * 1024 * 1024;
+  return new Promise((resolve) => {
+    const child = spawn(item.cmd, {
+      cwd: item.cwd,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env,
+      shell: true,
+      detached: process.platform !== 'win32',
+      windowsHide: true,
+    });
+    const chunks = [];
+    let bytes = 0;
+    let failure = '';
+    function abort(reason) {
+      if (failure) return;
+      failure = reason;
+      const cleanupError = stopItem(child);
+      if (cleanupError) failure += `\n[regression-all] 进程树清理失败: ${cleanupError}`;
+      child.stdout.destroy();
+      child.stderr.destroy();
+    }
+    const timer = setTimeout(() => abort(`项超时（${timeoutMs}ms），已尝试强制终止进程树`), timeoutMs);
+    for (const stream of [child.stdout, child.stderr]) {
+      stream.on('data', (chunk) => {
+        bytes += chunk.length;
+        if (bytes > maxBytes) abort('输出超过 64 MiB，已尝试强制终止进程树');
+        else if (!failure) chunks.push(chunk);
+      });
+    }
+    child.once('error', (error) => { failure = error.message; });
+    child.once('close', (code) => {
+      clearTimeout(timer);
+      const out = Buffer.concat(chunks).toString('utf8');
+      resolve({ code: failure ? 1 : (code ?? 1), out: failure ? `${out}\n[regression-all] ${failure}` : out });
+    });
+  });
 }
 
 function preflightE2eBlocked() {
@@ -136,7 +176,7 @@ function preflightE2eBlocked() {
   return reasons;
 }
 
-function main() {
+async function main() {
   requireDbPath();
   const lines = [];
   const emit = (s) => { lines.push(s); console.log(s); };
@@ -148,22 +188,22 @@ function main() {
   let npmTestOut = '';
   for (let i = 0; i < ITEMS.length; i++) {
     const item = ITEMS[i];
-    emit(`[regression-all] ${i + 1}/8 ${item.name} $ ${item.cmd}`);
+    emit(`[regression-all] ${i + 1}/${ITEMS.length} ${item.name} $ ${item.cmd}`);
     if ((i === 1 || i === 2) && blocked.length) {
       // e2e 与接线：环境不干净判不过，不结束任何进程、不删任何目录（执行书 §8 第 5–7 条）
-      emit(`[regression-all] ✘ ${i + 1}/8 ${item.name} exit=blocked ${blocked.join('; ')}`);
+      emit(`[regression-all] ✘ ${i + 1}/${ITEMS.length} ${item.name} exit=blocked ${blocked.join('; ')}`);
       results.push({ name: item.name, pass: false, passCount: 'blocked: ' + blocked.join('; ') });
       continue;
     }
-    const { code, out } = runItem(item);
+    const { code, out } = await runItem(item);
     if (i === 0) npmTestOut = out;
     const j = judge(i + 1, code, out);
-    emit(`[regression-all] ${j.pass ? '✔' : '✘'} ${i + 1}/8 ${item.name} exit=${code} ${j.passCount}`);
+    emit(`[regression-all] ${j.pass ? '✔' : '✘'} ${i + 1}/${ITEMS.length} ${item.name} exit=${code} ${j.passCount}`);
     results.push({ name: item.name, pass: j.pass, passCount: j.passCount });
   }
   const sum = summarize(results, { npmTestOut });
   const failedNames = sum.json.new_failures;
-  emit(`[regression-all] 结果: 通过 ${results.filter((r) => r.pass).length}/8` + (failedNames.length ? `（不过: ${failedNames.join(', ')}）` : ''));
+  emit(`[regression-all] 结果: 通过 ${results.filter((r) => r.pass).length}/${ITEMS.length}` + (failedNames.length ? `（不过: ${failedNames.join(', ')}）` : ''));
   emit(`[regression-all] JSON ${JSON.stringify(sum.json)}`);
   emit(`[regression-all] 耗时 ${Math.round((Date.now() - t0) / 1000)}s`);
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
@@ -171,5 +211,8 @@ function main() {
   process.exit(sum.exitCode);
 }
 
-if (require.main === module) main();
+if (require.main === module) main().catch((error) => {
+  console.error(`[regression-all] ${error.message}`);
+  process.exitCode = 1;
+});
 module.exports = { judge, summarize, ITEMS, preflightE2eBlocked, runItem };

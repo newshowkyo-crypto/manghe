@@ -6,7 +6,7 @@
  *   A. V01-V32 result 齐全且 JSON 可解析、card/status/commit 字段在位
  *   B. W01-W32 result 齐全且 JSON 可解析、card/track/status 字段在位
  *   C. V 里程碑报告 8 份 + FINAL-LOOP-V 在位；W 里程碑报告 8 份 + FINAL-LOOP-W 在位
- *   D. V31 数字一致性：result.tests/summary 与 evidence txt（pass=1600/fail=0，通过 12/8）一致
+ *   D. V31 数字一致性：result.tests/summary 与 evidence txt（pass=1600/fail=0，通过 12/12）一致
  *   E. J10 账本：checkpoint 10 任务=10 result，status 一致（F1 为 BLOCKED_EXTERNAL 非 PASS）
  *   F. 双仓状态引用一致：result 里 base:5975ba8 引用与实际 base HEAD 匹配（HEAD 之后允许更多提交——只校验至少到达）
  */
@@ -54,7 +54,7 @@ if (!fs.existsSync(path.join(REPORTS, 'LOOP-W', 'FINAL-LOOP-W.md'))) errors.push
 // D. V31 数字一致性
 const v31 = readJson(path.join(REPORTS, 'LOOP-V', 'V31-result.json'));
 const txt = fs.readFileSync(path.join(REPORTS, 'LOOP-V', 'evidence', 'V31-regression-all-w09.txt'), 'utf8');
-const txtPass = /pass=1600\/fail=0/.test(txt) && /通过 12\/8/.test(txt);
+const txtPass = /pass=1600\/fail=0/.test(txt) && /通过 12\/12/.test(txt);
 if (v31.data && v31.data.shards && !(v31.data.shards.pass === 1600 && v31.data.shards.fail === 0)) errors.push('V31 result shards 数字与终跑不一致');
 if (!txtPass) errors.push('V31 evidence txt 数字缺失或与 result 不一致');
 // E. J10 账本
@@ -98,4 +98,4 @@ if (NEG) {
   process.exit(1);
 }
 if (errors.length) { console.log(JSON.stringify({ ok: false, errors })); process.exit(1); }
-console.log(JSON.stringify({ ok: true, checked: { v_results: 32, w_results: 32, milestone_reports: 16, j10_tasks: 10, v31_numbers: '1600/0 + 12/8' } }));
+console.log(JSON.stringify({ ok: true, checked: { v_results: 32, w_results: 32, milestone_reports: 16, j10_tasks: 10, v31_numbers: '1600/0 + 12/12' } }));
