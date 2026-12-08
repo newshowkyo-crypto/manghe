@@ -171,12 +171,7 @@
       ]
     }
   },
-  "var_mismatches": [
-    {
-      "pack": "ja-JP",
-      "count": 1
-    }
-  ],
+  "var_mismatches": [],
   "html_risks": [],
   "cjk_leaks": []
 }

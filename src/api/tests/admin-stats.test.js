@@ -180,7 +180,8 @@ test('N50 (d) Dashboard.vue 真实挂载：十个键渲染、Conciliación 五�
   assert.ok(!html.includes('¥'), '渲染无 ¥');
   
   assert.ok(html.length > 100, '有渲染输出');
-  assert.ok(/Aperturas de hoy/.test(raw) && /Retiros acumulados/.test(raw) && /Conciliación/.test(raw) && /Sin discrepancias/.test(raw), '源码含新标题与全 0 文案');
+  // W09（LOOP-W）：U31/V29 将后台语言翻转为中文——N50 时代的西语标题断言同步翻转为中文标题（契约变更记录，同 U32 判定翻转先例）
+  assert.ok(/今日开盒/.test(raw) && /累计提现/.test(raw) && /对账/.test(raw) && /无差异/.test(raw), '源码含新标题与全 0 文案（中文契约，U31 后）');
   assert.ok(/fmtByCurrency/.test(raw) && raw.includes('toLocaleString') && !raw.includes('¥'), '金额经币种格式化且无 ¥');
   assert.ok(/deposit_total_by_currency|cashout_total_by_currency/.test(raw), '分列绑定在场');
   

@@ -18,12 +18,14 @@ const H5 = path.resolve(__dirname, '..', '..', 'h5');
 process.env.JWT_SECRET = 'm34-site-locale-16chars-x;';
 process.env.MX_DB_PATH = process.env.MX_DB_PATH || path.join(os.tmpdir(), 'm34-dummy.db');
 
-const sitesSrc = fs.readFileSync(path.join(H5, 'src', 'config', 'sites.js'), 'utf8');
+// W09（LOOP-W）：V01（4fae19f）删除死文件 config/sites.js——多站点配置真身在 utils/sites.js（内容契约未变），测试读路径对齐
+const sitesSrc = fs.readFileSync(path.join(H5, 'src', 'utils', 'sites.js'), 'utf8');
 const i18nSrc = fs.readFileSync(path.join(H5, 'src', 'utils', 'i18n.js'), 'utf8');
 
 test('M34 (a) default 站旧默认修复：defaultLocale es-MX / defaultCurrency MXN / 时区墨西哥', () => {
   // 抠出 default 站配置块（第一个站点定义起至下一个站点定义止）
-  const m = sitesSrc.match(/default:\s*\{[\s\S]*?\n  \},/);
+  // W09（LOOP-W）：utils/sites.js 站点键为带引号形态 'default': { ——兼容两种键书写
+  const m = sitesSrc.match(/'?default'?:\s*\{[\s\S]*?\n  \},/);
   assert.ok(m, 'default 站配置块存在');
   const block = m[0];
   assert.match(block, /defaultLocale:\s*'es-MX'/, 'default 站 defaultLocale=es-MX');
@@ -49,7 +51,8 @@ test('M34 (c) stores/user.js locale 默认不再 zh-CN（state 默认 es-MX）',
 });
 
 test('M34 (d) 首访扫描：h5 运行时文件用户可见中文文案清零（注释豁免；U20 豁免语言选择器 endonym）', () => {
-  const roots = ['src/components', 'src/views', 'src/stores', 'src/utils', 'src/config'];
+  // W09（LOOP-W）：src/config 已随 V01 死文件清理移除——扫描根改为现存的运行时目录（含 router）
+  const roots = ['src/components', 'src/views', 'src/stores', 'src/utils', 'src/router'];
   // U20（LOOP-U）：语言选择器 LOCALES 的 label 是 endonym（日本語/简体中文/العربية——本来就是该语言的文字），
   // 不属于「用户可见中文文案」违规；命中行为 endonym label 时豁免。
   const ENDONYM_OK = /label: '(日本語|한국어|简体中文|繁體中文|العربية)'/;

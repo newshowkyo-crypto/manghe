@@ -244,7 +244,9 @@ test('N46 utils/api.js：blob 直通、JSON 错误体拒绝提示、缺省文案
   globalThis.window = { location: { href: 'http://x/' } };
   globalThis.location = { href: 'http://x/' };
   try {
-    const mod = evalModule(fs.readFileSync(path.join(ADM_SRC, 'utils/api.js'), 'utf8'), { axios: axiosStub, 'element-plus': { ElMessage: { error: (m) => toasts.push(['error', m]), warning: (m) => toasts.push(['warning', m]) } } }, { VITE_ADMIN_API_BASE_URL: '/admin' });
+    // W09（LOOP-W）：V07 起 api.js import './admin-msg-zh'（V03 后为唯一事实源 ESM）——测试桩补真实映射模块（读 ESM 源码走 evalModule，与其余消费方同源）
+    const adminMsgZhStub = evalModule(fs.readFileSync(path.join(ADM_SRC, 'utils/admin-msg-zh.js'), 'utf8'), {});
+    const mod = evalModule(fs.readFileSync(path.join(ADM_SRC, 'utils/api.js'), 'utf8'), { axios: axiosStub, 'element-plus': { ElMessage: { error: (m) => toasts.push(['error', m]), warning: (m) => toasts.push(['warning', m]) } }, './admin-msg-zh': adminMsgZhStub }, { VITE_ADMIN_API_BASE_URL: '/admin' });
     const api = mod.default;
     // 1) 二进制直通：responseType blob + application/zip → 原样返回 response
     responder = async (cfg) => (cfg && cfg.responseType === 'blob' ? new Blob([new Uint8Array([1, 2, 3])], { type: 'application/zip' }) : { code: 200, data: {} });
@@ -359,7 +361,8 @@ test('N46 MemberList.vue：两池余额主单位、无 ¥、无 balance/integral
   assert.ok(!/\bbalance</.test(html) && !html.includes('prop="balance"'), '无旧 balance 列');
   assert.ok(html.includes('1234.56') || html.includes('1,234.56'), '开盒余额主单位渲染，片段: ' + html.slice(0, 200));
   assert.ok(html.includes('67.89'), '可提现余额主单位渲染');
-  assert.ok(html.includes('Saldo de aperturas') && html.includes('Saldo retirable'), '两池列标题');
+  // W09（LOOP-W）：U31/V29 后台中文化契约翻转——N46 时代西语列标题断言同步翻转（'开盒余额'/'可提余额' 为 MemberList.vue 现行列头）
+  assert.ok(html.includes('开盒余额') && html.includes('可提余额'), '两池列标题（中文契约，U31 后）');
   // 点详情 → 请求带该行 member_id
   const detailHandler = (loaded.handlers || []).find((h) => h.event === 'onClick');
   void detailHandler;

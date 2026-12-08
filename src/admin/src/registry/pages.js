@@ -49,7 +49,7 @@ export const PAGES = [
   { path: '/mx/region_overview', name: '地区与币种', module: 'MX 运营', type: 'custom', component: 'mx/RegionOverview' },
   { path: '/mx/banner_config', name: '首页轮播', module: 'MX 运营', type: 'custom', component: 'mx/BannerConfig' },
   { path: '/mx/box_meta', name: 'MX 盒子元数据', module: 'MX 运营', type: 'custom', component: 'mx/MxBoxMeta' },
-  { path: '/mx/digital_codes', name: '数字码库存', module: 'MX 运营', type: 'custom', component: 'mx/Mx数字Codes' },
+  { path: '/mx/digital_codes', name: '数字码库存', module: 'MX 运营', type: 'custom', component: 'mx/MxDigitalCodes' },
   { path: '/mx/risk_rules', name: 'MX 风控', module: 'MX 运营', type: 'custom', component: 'mx/RiskRules' },
   { path: '/mx/wallet_grant', name: '余额补发', module: 'MX 运营', type: 'custom', component: 'mx/MxWalletGrant' },
   { path: '/mx/track_reports', name: 'MX 归因报表', module: 'MX 运营', type: 'custom', component: 'mx/TrackReports' },
