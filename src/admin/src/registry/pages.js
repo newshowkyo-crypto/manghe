@@ -414,18 +414,6 @@ export const PAGES = [
     { label: '权限', prop: 'rules', type: 'textarea', column: true, form: true, search: false },
     F.status,
   ]},
-  { path: '/admin', name: '管理员', module: '系统', type: 'crud', table: 'admin', fields: [
-    { label: '用户名', prop: 'username', type: 'text', column: true, form: true, search: true },
-    { label: '昵称', prop: 'nickname', type: 'text', column: true, form: true, search: false },
-    { label: '权限组', prop: 'group_id', type: 'number', column: true, form: true, search: true },
-    F.status,
-  ]},
-  { path: '/admin_log', name: '访问日志', module: '系统', type: 'crud', table: 'admin_log', fields: [
-    { label: '管理员 ID', prop: 'admin_id', type: 'number', column: true, form: false, search: true },
-    { label: '操作', prop: 'action', type: 'text', column: true, form: false, search: true },
-    { label: '链接', prop: 'url', type: 'text', column: true, form: false, search: false },
-    { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  ]},
   { path: '/auth', name: '权限管理', module: '系统', type: 'custom', component: 'system/AuthManage' },
   { path: '/version_manager', name: '版本', module: '系统', type: 'crud', table: 'version_manager', fields: [
     { label: '版本', prop: 'version', type: 'text', column: true, form: true, search: true },
