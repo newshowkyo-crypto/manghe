@@ -1,8 +1,8 @@
 <template>
   <div class="mx-digital-codes">
     <el-card>
-      <template #header><b>数字码——真实库存</b> （生产仅用供应商码；seed_pool 为 material de prueba)</template>
-      <div class="hint" style="margin-bottom:8px">CSV 的 goods_id es el id del slot (blind_box_goods.id), no el id del premio (goods).</div>
+      <template #header><b>数字码——真实库存</b> （生产仅用供应商码；seed_pool 为测试码池）</template>
+      <div class="hint" style="margin-bottom:8px">CSV 的 goods_id 是槽位 id（blind_box_goods.id），不是奖品 id（goods）。</div>
       <el-table :data="stock" v-loading="loading" size="small">
         <el-table-column prop="goods_id" label="SKU" width="80" />
         <el-table-column prop="name" label="奖品" min-width="160" />
@@ -11,13 +11,13 @@
             <span :style="{ color: row.real_available > 0 ? '#16a34a' : '#dc2626', fontWeight: 700 }">{{ row.real_available }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="seed_available" label="seed_pool (pruebas)" width="140" />
+        <el-table-column prop="seed_available" label="seed_pool（测试）" width="140" />
       </el-table>
-      <div class="hint">无真实码的 SKU 在生产兑换将被拒（码池为空， 503). Importa el CSV del proveedor antes del lanzamiento.</div>
+      <div class="hint">无真实码的 SKU 在生产兑换将被拒（码池为空，503）。上线前请先导入供应商 CSV。</div>
     </el-card>
 
     <el-card style="margin-top: 12px">
-      <template #header><b>导入卡码 (CSV)</b> — 格式：goods_id,vendor,code（首行可选; idempotente)</template>
+      <template #header><b>导入卡码 (CSV)</b> — 格式：goods_id,vendor,code（首行可选；幂等可重复导入）</template>
       <el-input v-model="csv" type="textarea" :rows="8" placeholder="501,steam,XXXX-YYYY&#10;501,steam,ZZZZ-WWWW" />
       <div style="margin-top: 10px; display: flex; gap: 8px; align-items: center">
         <el-button :loading="loading2" @click="run(true)">试跑（dry-run）</el-button>
