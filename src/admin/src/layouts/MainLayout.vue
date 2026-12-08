@@ -152,9 +152,13 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.main-layout { min-height: 100vh; }
-.sidebar { background: #304156; }
-.logo { height: 60px; line-height: 60px; text-align: center; color: #fff; font-size: 16px; font-weight: bold; }
-.sidebar :deep(.el-menu) { border: none; }
+.main-layout { height: 100vh; }
+/* X03（LOOP-X）：侧栏固定为视口高度，菜单独立滚动——修复 aside 被内容撑高（X02 实测 scrollHeight 1072 > 视口 587）
+   导致靠下菜单落在视口外、坐标点击不命中的缺陷 */
+.sidebar { background: #304156; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+.sidebar :deep(.el-menu) { border: none; overflow-y: auto; flex: 1; }
+.logo { height: 60px; line-height: 60px; text-align: center; color: #fff; font-size: 16px; font-weight: bold; flex-shrink: 0; }
 .topbar { background: #fff; display: flex; align-items: center; justify-content: flex-end; gap: 15px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+/* 主内容区独立滚动（侧栏固定后 el-main 需要自己的滚动容器） */
+.main-layout :deep(.el-main) { overflow-y: auto; }
 </style>
