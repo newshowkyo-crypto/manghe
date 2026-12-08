@@ -1,27 +1,27 @@
 <template><section class="mxpage">
-  <h2>Reciclajes</h2>
+  <h2>回购记录</h2>
   <el-form inline>
-    <el-form-item label="Miembro"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
-    <el-form-item label="Caja"><el-input v-model="f.box_id" placeholder="ID" style="width:110px" /></el-form-item>
-    <el-form-item label="Desde"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item label="Hasta"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="会员"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
+    <el-form-item label="盒子"><el-input v-model="f.box_id" placeholder="ID" style="width:110px" /></el-form-item>
+    <el-form-item label="开始"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="结束"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
     <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
   </el-form>
   <el-table :data="rows" v-loading="loading" size="small" border>
-    <el-table-column prop="recycled_at" label="Fecha de reciclaje" width="170" />
-    <el-table-column prop="member_id" label="Miembro" width="90" />
-    <el-table-column prop="goods_name" label="Premio" min-width="180" />
-    <el-table-column label="Valor base" width="120">
+    <el-table-column prop="recycled_at" label="回购时间" width="170" />
+    <el-table-column prop="member_id" label="会员" width="90" />
+    <el-table-column prop="goods_name" label="奖品" min-width="180" />
+    <el-table-column label="基础估值" width="120">
       <template #default="{ row }">{{ fmtMoney(row.value_basis, 'MXN') }}</template>
     </el-table-column>
-    <el-table-column prop="fulfill_type" label="Entrega" width="100" />
-    <el-table-column label="Tasa" width="90">
+    <el-table-column prop="fulfill_type" label="履约方式" width="100" />
+    <el-table-column label="回购率" width="90">
       <template #default="{ row }">{{ row.rate_bps != null ? (row.rate_bps / 100).toFixed(2) + '%' : '—' }}</template>
     </el-table-column>
-    <el-table-column label="Abono" width="130">
+    <el-table-column label="入账" width="130">
       <template #default="{ row }">{{ row.amount_cents != null ? fmtMoney(row.amount_cents, 'MXN') : '—' }}</template>
     </el-table-column>
-    <el-table-column prop="ledger_id" label="Folio de flujo" width="110" />
+    <el-table-column prop="ledger_id" label="流水 ID" width="110" />
   </el-table>
   <el-pagination v-if="total > 0" style="margin-top:12px;justify-content:flex-end" layout="total, prev, pager, next"
     :current-page="page" :page-size="limit" :total="total" @current-change="(p) => { page = p; load() }" />

@@ -23,8 +23,8 @@ const F = {
   name: { label: '名称', prop: 'name', type: 'text', column: true, form: true, search: true },
   status: { label: '状态', prop: 'status', type: 'switch', column: true, form: true, search: true, options: [{ label: '启用', value: 1 }, { label: '停用', value: 0 }] },
   sort: { label: '排序', prop: 'sort', type: 'number', column: true, form: true, search: false },
-  created_at: { label: 'Fecha de creación', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
-  updated_at: { label: 'Fecha de actualización', prop: 'updated_at', type: 'datetime', column: true, form: false, search: false },
+  created_at: { label: '创建时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
+  updated_at: { label: '更新时间', prop: 'updated_at', type: 'datetime', column: true, form: false, search: false },
 }
 
 // 93 页注册表
@@ -49,7 +49,7 @@ export const PAGES = [
   { path: '/mx/region_overview', name: '地区与币种', module: 'MX 运营', type: 'custom', component: 'mx/RegionOverview' },
   { path: '/mx/banner_config', name: '首页轮播', module: 'MX 运营', type: 'custom', component: 'mx/BannerConfig' },
   { path: '/mx/box_meta', name: 'MX 盒子元数据', module: 'MX 运营', type: 'custom', component: 'mx/MxBoxMeta' },
-  { path: '/mx/digital_codes', name: '数字码库存', module: 'MX 运营', type: 'custom', component: 'mx/MxDigitalCodes' },
+  { path: '/mx/digital_codes', name: '数字码库存', module: 'MX 运营', type: 'custom', component: 'mx/Mx数字Codes' },
   { path: '/mx/risk_rules', name: 'MX 风控', module: 'MX 运营', type: 'custom', component: 'mx/RiskRules' },
   { path: '/mx/wallet_grant', name: '余额补发', module: 'MX 运营', type: 'custom', component: 'mx/MxWalletGrant' },
   { path: '/mx/track_reports', name: 'MX 归因报表', module: 'MX 运营', type: 'custom', component: 'mx/TrackReports' },
@@ -83,7 +83,7 @@ export const PAGES = [
     { label: '值', prop: 'value', type: 'textarea', column: true, form: true, search: false },
   ]},
   { path: '/config/freight', name: '运费', module: '系统设置', type: 'config', table: 'config_freight', fields: [
-    { label: 'Region', prop: 'region', type: 'text', column: true, form: true, search: true },
+    { label: '地区', prop: 'region', type: 'text', column: true, form: true, search: true },
     { label: '报价', prop: 'price', type: 'number', column: true, form: true, search: false },
   ]},
   { path: '/config/upload', name: '图片存储', module: '系统设置', type: 'config', table: 'config_upload', fields: [
@@ -161,7 +161,7 @@ export const PAGES = [
     { label: '汇率', prop: 'rate', type: 'number', column: true, form: true, search: false },
   ]},
 
-  // ==================== Cajas misteriosas ====================
+  // ==================== 盒子s misteriosas ====================
   { path: '/box/list', name: '盲盒列表', module: '盲盒管理', type: 'custom', component: 'box/BoxList' },
   { path: '/box/list_crud', name: '盲盒（通用维护）', module: '盲盒管理', type: 'crud', table: 'blind_box', fields: [
     { label: 'ID', prop: 'id', type: 'number', column: true, form: false },
@@ -177,11 +177,11 @@ export const PAGES = [
   { path: '/box/goods_crud', name: '盒内奖品（通用维护）', module: '盲盒管理', type: 'crud', table: 'blind_box_goods', fields: [
     { label: 'ID', prop: 'id', type: 'number', column: true, form: false },
     { label: '盒子 ID', prop: 'box_id', type: 'number', column: true, form: true, search: true },
-    { label: 'Premio', prop: 'goods_name', type: 'text', column: true, form: true, search: true },
-    { label: 'Imagen', prop: 'goods_image', type: 'image', column: true, form: true },
+    { label: '奖品', prop: 'goods_name', type: 'text', column: true, form: true, search: true },
+    { label: '图片', prop: 'goods_image', type: 'image', column: true, form: true },
     { label: '等级', prop: 'goods_level', type: 'text', column: true, form: true },
     { label: '库存', prop: 'stock', type: 'number', column: true, form: true },
-    { label: 'Valor (centavos)', prop: 'prize_value', type: 'number', column: true, form: true },
+    { label: 'Valor (分)', prop: 'prize_value', type: 'number', column: true, form: true },
     { label: 'mx_meta(JSON)', prop: 'mx_meta', type: 'textarea', form: true },
     { label: '状态', prop: 'status', type: 'switch', column: true, form: true },
     { label: '排序', prop: 'sort', type: 'number', column: true, form: true },
@@ -190,7 +190,7 @@ export const PAGES = [
   // /box/odds_group（上游概率分组，本站概率走 mx_meta.odds_bps）、/box/prize_give_log（转赠 N04）、
   // /box/order（旧开盒订单 N02）、/box/match_*（对碰 N23）、/box/lord_record（领主 N23）、
   // /general/tower_levels（爬塔 N23）、/goods/order（原商城订单 N04）、/recharge（上游充值 N04）、
-  // /integral_points_goods*（积分商城 N22/N02）。新交易页见 MX Management 的 Aperturas/Reciclajes/Pagos/Movimientos。
+  // /integral_points_goods*（积分商城 N22/N02）。新交易页见 MX Management 的 开盒/回购记录/支付记录/Movimientos。
   { path: '/box/prize_record', name: '奖品记录', module: '盲盒管理', type: 'crud', table: 'prize_record', fields: [
     { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: '盒子 ID', prop: 'box_id', type: 'number', column: true, form: false, search: true },
@@ -223,7 +223,7 @@ export const PAGES = [
   { path: '/member/bank', name: '客户收款账户', module: '客户', type: 'crud', table: 'member_bank', fields: [
     { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: '银行', prop: 'bank_name', type: 'text', column: true, form: false, search: false },
-    { label: 'Cuenta', prop: 'account_no', type: 'text', column: true, form: false, search: false },
+    { label: '账号', prop: 'account_no', type: 'text', column: true, form: false, search: false },
   ]},
   { path: '/member/popularize_log', name: '团队业绩', module: '客户', type: 'crud', table: 'popularize_log', fields: [
     { label: '邀请人 ID', prop: 'inviter_id', type: 'number', column: true, form: false, search: true },
@@ -264,7 +264,7 @@ export const PAGES = [
     F.status,
   ]},
   { path: '/newer/present', name: '迎新周', module: '消息与活动', type: 'crud', table: 'newer_present', fields: [
-    { label: 'Name', prop: 'name', type: 'text', column: true, form: true, search: true },
+    { label: '名称', prop: 'name', type: 'text', column: true, form: true, search: true },
     { label: '奖励', prop: 'reward', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
@@ -280,13 +280,13 @@ export const PAGES = [
   ]},
   { path: '/member/card', name: '客户卡', module: '消息与活动', type: 'crud', table: 'member_card', fields: [
     { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
-    { label: 'ID de tarjeta', prop: 'card_id', type: 'number', column: true, form: false, search: false },
+    { label: '卡片 ID', prop: 'card_id', type: 'number', column: true, form: false, search: false },
     { label: '状态', prop: 'status', type: 'switch', column: true, form: false, search: false },
   ]},
   { path: '/red_packet', name: '关键词红包', module: '消息与活动', type: 'crud', table: 'red_packet', fields: [
     { label: '关键词', prop: 'code', type: 'text', column: true, form: true, search: true },
     { label: '金额', prop: 'amount', type: 'number', column: true, form: true, search: false },
-    { label: 'Total', prop: 'total', type: 'number', column: true, form: true, search: false },
+    { label: '总量', prop: 'total', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
 
@@ -299,9 +299,9 @@ export const PAGES = [
   ]},
   { path: '/front_button', name: '前台按钮', module: '内容与广告', type: 'crud', table: 'front_button', fields: [
     { label: '键', prop: 'key', type: 'text', column: true, form: true, search: true },
-    { label: 'Tag', prop: 'label', type: 'text', column: true, form: true, search: true },
+    { label: '标签', prop: 'label', type: 'text', column: true, form: true, search: true },
     { label: '链接', prop: 'link', type: 'text', column: true, form: true, search: false },
-    { label: 'Sort', prop: 'sort', type: 'number', column: true, form: true, search: false },
+    { label: '排序', prop: 'sort', type: 'number', column: true, form: true, search: false },
     F.status,
   ]},
   { path: '/news/category', name: '新闻分类', module: '内容与广告', type: 'crud', table: 'news_category', fields: [
@@ -310,7 +310,7 @@ export const PAGES = [
   ]},
   { path: '/news', name: '新闻', module: '内容与广告', type: 'crud', table: 'news', fields: [
     { label: '标题', prop: 'title', type: 'text', column: true, form: true, search: true },
-    { label: 'Category', prop: 'category_id', type: 'number', column: true, form: true, search: true },
+    { label: '分类', prop: 'category_id', type: 'number', column: true, form: true, search: true },
     { label: '内容', prop: 'content', type: 'textarea', column: true, form: true, search: false },
     F.status,
   ]},
@@ -333,14 +333,14 @@ export const PAGES = [
   { path: '/rank/prize_log', name: '排名发放', module: '排行', type: 'crud', table: 'rank_prize_log', fields: [
     { label: '用户 ID', prop: 'member_id', type: 'number', column: true, form: false, search: true },
     { label: '奖励价值', prop: 'prize_val', type: 'number', column: true, form: false, search: false },
-    { label: 'Fecha de ranking', prop: 'rank_date', type: 'datetime', column: true, form: false, search: false },
+    { label: '排名日期', prop: 'rank_date', type: 'datetime', column: true, form: false, search: false },
     { label: '时间', prop: 'created_at', type: 'datetime', column: true, form: false, search: false },
   ]},
   { path: '/rank/rank_info', name: '每日排名', module: '排行', type: 'crud', table: 'rank_info', fields: [
     { label: '用户 ID', prop: 'user_id', type: 'number', column: true, form: false, search: true },
-    { label: 'Posición', prop: 'rank', type: 'number', column: true, form: false, search: false },
+    { label: '名次', prop: 'rank', type: 'number', column: true, form: false, search: false },
     { label: '价值', prop: 'value', type: 'number', column: true, form: false, search: false },
-    { label: 'Date', prop: 'date', type: 'datetime', column: true, form: false, search: false },
+    { label: '日期', prop: 'date', type: 'datetime', column: true, form: false, search: false },
   ]},
 
   // ==================== 福利 ====================
@@ -351,9 +351,9 @@ export const PAGES = [
     { label: '状态', prop: 'status', type: 'select', column: true, form: true, search: true, options: [{ label: '进行中', value: 1 }, { label: '已结束', value: 2 }] },
   ]},
   { path: '/welfare_room_goods', name: '房内物品', module: '福利', type: 'crud', table: 'welfare_room_goods', fields: [
-    { label: 'ID de sala', prop: 'room_id', type: 'number', column: true, form: false, search: true },
-    { label: 'ID de premio', prop: 'goods_id', type: 'number', column: true, form: false, search: false },
-    { label: 'Quantity', prop: 'qty', type: 'number', column: true, form: false, search: false },
+    { label: '房间 ID', prop: 'room_id', type: 'number', column: true, form: false, search: true },
+    { label: '奖品 ID', prop: 'goods_id', type: 'number', column: true, form: false, search: false },
+    { label: '数量', prop: 'qty', type: 'number', column: true, form: false, search: false },
   ]},
   { path: '/welfare_pool', name: '福利池', module: '福利', type: 'crud', table: 'welfare_pool', fields: [
     { label: '奖池', prop: 'name', type: 'text', column: true, form: true, search: true },

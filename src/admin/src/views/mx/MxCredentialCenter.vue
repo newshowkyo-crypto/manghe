@@ -4,13 +4,13 @@
       <div>
         <p class="eyebrow">引导式配置</p>
         <h1>真实凭证中心</h1>
-        <p class="intro">Aquí se guardan las cuentas reales de cobros, envíos, SMS, notificaciones y tipo de cambio. Los secretos se cifran automáticamente. Esta pantalla nunca vuelve a mostrar un secreto guardado.</p>
+        <p class="intro">此处保存收款、发货、短信、通知的真实账户与汇率。密钥自动加密ente. Esta pantalla nunca vuelve a mostrar un secreto guardado.</p>
       </div>
       <el-tag type="warning" effect="dark" size="large">受保护操作</el-tag>
     </div>
 
     <el-alert class="notice" type="info" :closable="false" show-icon>
-      Para guardar o retirar una credencial necesitas volver a confirmar tu contraseña de administrador. Después de guardar, usa “检查格式” para revisar el formato. La comprobación no hace llamadas reales.
+      保存或撤销凭证需重新确认管理员密码。保存后可用「检查格式」复核。检查 no hace llamadas reales.
     </el-alert>
 
     <el-card class="auth-card">
@@ -28,7 +28,7 @@
           <div class="card-header"><div><b>{{ group.title }}</b><p>{{ group.help }}</p></div><el-tag :type="groupType(group.status)">{{ groupLabel(group.status) }}</el-tag></div>
         </template>
         <div v-for="field in group.fields" :key="field.key" class="field-row">
-          <div class="field-copy"><strong>{{ friendly(field.key, field.label) }}</strong><small>{{ field.present ? ('Guardado · ' + (field.masked || 'oculto')) : '尚未配置' }}</small></div>
+          <div class="field-copy"><strong>{{ friendly(field.key, field.label) }}</strong><small>{{ field.present ? ('已保存 · ' + (field.masked || 'oculto')) : '尚未配置' }}</small></div>
           <el-input v-model="field.input" :type="isSecret(field) ? 'password' : 'text'" :show-password="isSecret(field)" :placeholder="field.present ? '填写新值以替换' : '在这里粘贴'" />
           <el-button v-if="field.present" text type="danger" @click="revoke(field.key)">撤销</el-button>
         </div>
@@ -54,13 +54,13 @@ const groupUi = reactive({})
 function groupMessage(name) { return groupUi[name] || {} }
 
 const PROVIDER_META = {
-  'psp.dlocal': ['Cobros con dLocal', 'Cuenta para recibir pagos de usuarios.'],
-  'psp.generic': ['Cobros con tu PSP', 'Canal propio o proveedor D0.'],
-  'payout.generic': ['Pagos a usuarios', 'Cuenta para retiros SPEI.'],
-  'tpl.skydropx': ['Envíos con Skydropx', 'Guía y seguimiento de paquetes.'],
-  'tpl.estafeta': ['Envíos con Estafeta', 'Guía y seguimiento de paquetes.'],
+  'psp.dlocal': ['dLocal 收款', '接收用户付款的账户 de usuarios.'],
+  'psp.generic': ['你的 PSP 收款', '渠道 propio o proveedor D0.'],
+  'payout.generic': ['支付记录 a usuarios', 'SPEI 出金账户.'],
+  'tpl.skydropx': ['发货管理 con Skydropx', '运单号 y seguimiento de paquetes.'],
+  'tpl.estafeta': ['发货管理 con Estafeta', '运单号 y seguimiento de paquetes.'],
 }
-const CHANNEL_META = { sms: ['SMS', 'Código de acceso por teléfono.'], push: ['Notificaciones', 'Avisos del navegador.'], fx: ['Tipo de cambio', 'Fuente para reportes y conversiones.'] }
+const CHANNEL_META = { sms: ['SMS', '手机接入代码。'], push: ['Notificaciones', 'Avisos del navegador.'], fx: ['汇率', 'Fuente para reportes y conversiones.'] }
 
 const providerGroups = computed(() => {
   const groups = Object.entries(providerData.value).map(([name, data]) => makeGroup(name, data, PROVIDER_META[name]))
@@ -77,12 +77,12 @@ function makeGroup(name, data, meta, channel = false) {
   const keys = (data?.keys || []).filter((f) => !['PSP_MX', 'PSP_CO', 'PSP_CL', 'PSP_PE', '出金模式', '物流模式'].includes(f.key))
   const missing = data?.missing || []
   const fields = keys.map((f) => ({ ...f, input: '' }))
-  return { name, channel, title: meta?.[0] || data?.label || name, help: meta?.[1] || 'Configuración protegida.', fields, status: missing.length ? 'pending' : (data?.active === false ? 'pending' : 'ready'), saving: false, checking: false, message: '', messageType: 'info' }
+  return { name, channel, title: meta?.[0] || data?.label || name, help: meta?.[1] || '受保护配置。', fields, status: missing.length ? 'pending' : (data?.active === false ? 'pending' : 'ready'), saving: false, checking: false, message: '', messageType: 'info' }
 }
 function isSecret(field) { return field.sensitivity === 'secret' || field.sensitivity === 'internal' }
-function friendly(key, fallback) { const map = { DLOCAL_LOGIN: '账户标识', DLOCAL_TRANS_KEY: '交易密钥', DLOCAL_SECRET: '签名密钥', GENERIC_PSP_BASE_URL: 'PSP 地址', GENERIC_PSP_API_KEY: 'API key', GENERIC_PSP_SECRET: 'Secreto del PSP', GENERIC_PAYOUT_BASE_URL: '出金地址', GENERIC_PAYOUT_API_KEY: 'API key de pagos', GENERIC_PAYOUT_SECRET: 'Secreto de pagos', SKYDROPX_CLIENT_ID: 'Client ID', SKYDROPX_CLIENT_SECRET: 'Client secret', SKYDROPX_API_KEY: 'API key', ESTAFETA_KEY: 'API key', SMS_TWILIO_ACCOUNT_SID: 'Account SID', SMS_TWILIO_AUTH_TOKEN: 'Auth token', SMS_TWILIO_FROM: '发送号码', SMS_ALIYUN_ACCESS_KEY_ID: 'Access Key ID', SMS_ALIYUN_ACCESS_KEY_SECRET: 'Access Key Secret', SMS_ALIYUN_SIGN_NAME: 'Nombre de firma', SMS_ALIYUN_TEMPLATE_CODE: 'Plantilla', VAPID_PUBLIC_KEY: '公钥', VAPID_PRIVATE_KEY: '私钥', VAPID_SUBJECT: '联系邮箱', FX_URL: '汇率来源' }; return map[key] || fallback || key }
+function friendly(key, fallback) { const map = { DLOCAL_LOGIN: '账户标识', DLOCAL_TRANS_KEY: '交易密钥', DLOCAL_SECRET: '签名密钥', GENERIC_PSP_BASE_URL: 'PSP 地址', GENERIC_PSP_API_KEY: 'API key', GENERIC_PSP_SECRET: 'PSP 密钥', GENERIC_PAYOUT_BASE_URL: '出金地址', GENERIC_PAYOUT_API_KEY: '出金 API key', GENERIC_PAYOUT_SECRET: '出金密钥', SKYDROPX_CLIENT_ID: 'Client ID', SKYDROPX_CLIENT_SECRET: 'Client secret', SKYDROPX_API_KEY: 'API key', ESTAFETA_KEY: 'API key', SMS_TWILIO_ACCOUNT_SID: 'Account SID', SMS_TWILIO_AUTH_TOKEN: 'Auth token', SMS_TWILIO_FROM: '发送号码', SMS_ALIYUN_ACCESS_KEY_ID: 'Access Key ID', SMS_ALIYUN_ACCESS_KEY_SECRET: 'Access Key Secret', SMS_ALIYUN_SIGN_NAME: '短信签名', SMS_ALIYUN_TEMPLATE_CODE: '模板', VAPID_PUBLIC_KEY: '公钥', VAPID_PRIVATE_KEY: '私钥', VAPID_SUBJECT: '联系邮箱', FX_URL: '汇率来源' }; return map[key] || fallback || key }
 function groupType(state) { return state === 'ready' ? 'success' : 'warning' }
-function groupLabel(state) { return state === 'ready' ? 'Configurado' : 'Pendiente' }
+function groupLabel(state) { return state === 'ready' ? '已配置' : '待配置' }
 function groupUiOf(name) {
   if (!groupUi[name]) groupUi[name] = { saving: false, checking: false, message: '', messageType: 'info' }
   return groupUi[name]
@@ -109,12 +109,12 @@ async function saveGroup(group) {
 }
 async function dryRun(group) {
   groupUiOf(group.name).checking = true
-  try { const url = group.channel ? '/config/center/channels/dry-run' : '/config/center/providers/dry-run'; const body = group.channel ? { channel: group.name } : { group: group.name }; const r = await api.post(url, body); message(group, r.data?.ok ? 'Comprobación local correcta' : '数据缺失或格式不正确', r.data?.ok ? 'success' : 'warning') } catch { message(group, 'No se pudo comprobar ahora', 'error') }
+  try { const url = group.channel ? '/config/center/channels/dry-run' : '/config/center/providers/dry-run'; const body = group.channel ? { channel: group.name } : { group: group.name }; const r = await api.post(url, body); message(group, r.data?.ok ? '本地校验通过' : '数据缺失或格式不正确', r.data?.ok ? 'success' : 'warning') } catch { message(group, '暂无法校验', 'error') }
   groupUiOf(group.name).checking = false
 }
 async function revoke(key) {
   if (!confirmPassword.value) { ElMessage.warning('撤销前请输入管理员密码'); return }
-  await ElMessageBox.confirm('La credencial dejará de usarse inmediatamente. Podrás volver a guardarla después.', '撤销 credencial', { type: 'warning' })
+  await ElMessageBox.confirm('撤销后该凭证立即停用，之后可重新保存。', '撤销 凭证', { type: 'warning' })
   await api.post('/config/center/secret/revoke', { key, confirm_password: confirmPassword.value }); ElMessage.success('凭证已撤销'); await load()
 }
 onMounted(load)

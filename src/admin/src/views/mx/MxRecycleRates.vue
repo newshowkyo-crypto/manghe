@@ -1,7 +1,7 @@
 <template>
   <div class="mx-rates">
     <el-card>
-      <template #header><b>Tasas de reciclaje por categoría (bps)</b> (con historial; sincronizar aplica a todo el catálogo MX)</template>
+      <template #header><b>分品类回购率（bps）</b> （含历史；同步将应用于整个商品目录 MX)</template>
       <el-form label-width="180px" style="max-width: 520px">
         <el-form-item v-for="(label, key) in LABELS" :key="key" :label="label">
           <el-input-number v-model="rates[key]" :min="8000" :max="9200" :step="100" />
@@ -9,7 +9,7 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :loading="saving" @click="save">保存</el-button>
-          <el-button :loading="refreshing" @click="refresh">Sincronizar al catálogo</el-button>
+          <el-button :loading="refreshing" @click="refresh">同步到商品目录</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -19,7 +19,7 @@
 <script>
 import api from '../../utils/api'
 
-const LABELS = { digital: 'Digital', dropship: 'Envío por proveedor', stock: 'Almacén propio', cash_direct: 'Efectivo directo (9000)' }
+const LABELS = { digital: '数字', dropship: '供应商代发', stock: '自有库存', cash_direct: '直接现金 (9000)' }
 
 export default {
   name: 'MxRecycleRates',
@@ -30,12 +30,12 @@ export default {
   methods: {
     async save() {
       this.saving = true
-      try { await api.post('/recycle/rates/update', { rates: this.rates }); this.$message.success('Guardado (con historial)') } catch (e) { /* interceptor */ }
+      try { await api.post('/recycle/rates/update', { rates: this.rates }); this.$message.success('已保存 (con historial)') } catch (e) { /* interceptor */ }
       this.saving = false
     },
     async refresh() {
       this.refreshing = true
-      try { const r = await api.post('/recycle/rates/refresh', {}); this.$message.success(`Sincronizados: ${r.data.refreshed}`) } catch (e) { /* interceptor */ }
+      try { const r = await api.post('/recycle/rates/refresh', {}); this.$message.success(`已同步： ${r.data.refreshed}`) } catch (e) { /* interceptor */ }
       this.refreshing = false
     },
   },

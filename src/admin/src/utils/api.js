@@ -6,6 +6,9 @@ const api = axios.create({
   timeout: 15000
 })
 
+// V07（LOOP-V）：后台 API 消息中文化映射（西语/ERR_XXX → 中文；未命中原样透传）
+import { adminMsgZh } from './admin-msg-zh'
+
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('admin_token')
   if (token) {
@@ -27,7 +30,7 @@ api.interceptors.response.use(
         return Promise.resolve(response.data && response.data.text ? response.data.text() : Promise.resolve('')).then((text) => {
           let body = null
           try { body = JSON.parse(text) } catch { body = null }
-          const message = (body && body.msg) || '请求失败'
+          const message = adminMsgZh((body && body.msg) || '') || '请求失败'
           ElMessage.error(message)
           return Promise.reject(Object.assign(new Error(message), { businessCode: body && body.code }))
         })
@@ -36,13 +39,13 @@ api.interceptors.response.use(
     }
     const body=response.data
     if ([0,1,200].includes(body?.code)) return body
-    const message=body?.msg || '请求失败'
+    const message=adminMsgZh(body?.msg) || '请求失败'
     ElMessage.error(message)
     if(body?.code===401){localStorage.removeItem('admin_token');window.location.href='/login'}
     return Promise.reject(Object.assign(new Error(message),{businessCode:body?.code}))
   },
   error => {
-    const msg = error.response?.data?.msg || '网络错误'
+    const msg = adminMsgZh(error.response?.data?.msg) || '网络错误'
     ElMessage.error(msg)
     if (error.response?.status === 401) {
       localStorage.removeItem('admin_token')

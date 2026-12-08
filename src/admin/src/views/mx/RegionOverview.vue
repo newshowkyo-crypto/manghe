@@ -1,44 +1,44 @@
 <template>
   <div class="region-overview">
     <el-card>
-      <template #header><b>Regiones y monedas</b> (apertura / coberturas de retiro / canales)</template>
+      <template #header><b>地区与币种</b> (apertura / coberturas de retiro / canales)</template>
 
-      <h4>Países abiertos — BR/AR bloqueados por política</h4>
+      <h4>国家es abiertos — BR/AR 因政策封锁</h4>
       <el-checkbox-group v-model="openList">
         <el-checkbox v-for="c in selectableCountries" :key="c" :label="c" :disabled="hardBlocked.includes(c)">{{ c }}</el-checkbox>
       </el-checkbox-group>
       <div class="locked-row">
-        <el-tag v-for="c in hardBlocked" :key="c" type="danger" effect="dark" style="margin-right:8px">{{ c }} · Bloqueado (política)</el-tag>
+        <el-tag v-for="c in hardBlocked" :key="c" type="danger" effect="dark" style="margin-right:8px">{{ c }} · 已封锁（政策）</el-tag>
       </div>
 
-      <h4>Países en mantenimiento</h4>
+      <h4>国家es en mantenimiento</h4>
       <el-checkbox-group v-model="maintList">
         <el-checkbox v-for="c in selectableCountries" :key="c" :label="c">{{ c }}</el-checkbox>
       </el-checkbox-group>
 
-      <h4>Coberturas de retiro (unidad menor de la moneda)</h4>
+      <h4>出金覆盖（货币最小单位）</h4>
       <el-table :data="cashoutRows" size="small" style="margin-bottom: 16px">
-        <el-table-column prop="country" label="País" width="80" />
-        <el-table-column prop="currency" label="Moneda" width="90" />
-        <el-table-column label="Comisión (minor)" width="160">
+        <el-table-column prop="country" label="国家" width="80" />
+        <el-table-column prop="currency" label="币种" width="90" />
+        <el-table-column label="手续费（minor)" width="160">
           <template #default="{ row }"><el-input-number v-model="row.fee" :min="0" size="small" controls-position="right" @change="markEdited(row)" /></template>
         </el-table-column>
-        <el-table-column label="Mínimo (minor)" width="160">
+        <el-table-column label="最低（最小单位）" width="160">
           <template #default="{ row }"><el-input-number v-model="row.min" :min="0" size="small" controls-position="right" @change="markEdited(row)" /></template>
         </el-table-column>
-        <el-table-column label="Estado" width="110">
-          <template #default="{ row }"><el-tag v-if="row.overridden" size="small" type="warning">Editado</el-tag><el-tag v-else size="small" type="info">Base</el-tag></template>
+        <el-table-column label="状态" width="110">
+          <template #default="{ row }"><el-tag v-if="row.overridden" size="small" type="warning">已修改</el-tag><el-tag v-else size="small" type="info">默认</el-tag></template>
         </el-table-column>
       </el-table>
 
-      <h4>Canales por país (solo lectura)</h4>
+      <h4>分国别渠道（只读）</h4>
       <el-table :data="channelRows" size="small" style="margin-bottom: 16px">
-        <el-table-column prop="country" label="País" width="80" />
-        <el-table-column prop="channel" label="Canal" width="110" />
-        <el-table-column prop="min" label="Mínimo (minor)" width="140" />
-        <el-table-column prop="max" label="Máximo (minor)" width="140" />
-        <el-table-column label="Solo depósito" width="120">
-          <template #default="{ row }">{{ row.deposit_only ? 'Sí' : 'No' }}</template>
+        <el-table-column prop="country" label="国家" width="80" />
+        <el-table-column prop="channel" label="渠道" width="110" />
+        <el-table-column prop="min" label="最低（最小单位）" width="140" />
+        <el-table-column prop="max" label="最高（最小单位）" width="140" />
+        <el-table-column label="仅充值" width="120">
+          <template #default="{ row }">{{ row.deposit_only ? '是' : 'No' }}</template>
         </el-table-column>
       </el-table>
 
@@ -46,23 +46,23 @@
     </el-card>
 
     <el-card style="margin-top: 12px">
-      <template #header><b>Reporte por país</b> (clics / registros / recargas en USD)</template>
-      <h4>Atribución por país</h4>
+      <template #header><b>分国别报表</b> （点击 / 注册 / 充值 USD）</template>
+      <h4>分国别归因</h4>
       <el-table :data="reports.by_country || []" size="small" style="margin-bottom: 16px">
-        <el-table-column prop="country" label="País" width="90" />
-        <el-table-column prop="clicks" label="Clics" width="90" />
-        <el-table-column prop="registered" label="Registros" width="100" />
+        <el-table-column prop="country" label="国家" width="90" />
+        <el-table-column prop="clicks" label="点击" width="90" />
+        <el-table-column prop="registered" label="注册" width="100" />
       </el-table>
-      <h4>Recargas por país (convertidas a USD)</h4>
+      <h4>分国别充值（折算 USD）</h4>
       <el-table :data="reports.by_country_deposits || []" size="small">
-        <el-table-column prop="country" label="País" width="80" />
-        <el-table-column prop="currency" label="Moneda" width="90" />
-        <el-table-column prop="orders" label="Órdenes" width="100" />
+        <el-table-column prop="country" label="国家" width="80" />
+        <el-table-column prop="currency" label="币种" width="90" />
+        <el-table-column prop="orders" label="订单数" width="100" />
         <el-table-column prop="total_minor" label="Total (minor)" width="130" />
         <el-table-column label="USD" width="120">
           <template #default="{ row }">
             <span v-if="row.usd !== null && row.usd !== undefined">USD {{ row.usd }}</span>
-            <el-tag v-else type="warning" size="small">FX pendiente</el-tag>
+            <el-tag v-else type="warning" size="small">汇率待定</el-tag>
           </template>
         </el-table-column>
       </el-table>
@@ -115,7 +115,7 @@ export default {
     },
     async save() {
       if (this.openList.some((c) => this.hardBlocked.includes(c))) {
-        this.$message.error('BR/AR no pueden abrirse (política)')
+        this.$message.error('BR/AR 不可开放（政策）')
         return
       }
       this.saving = true
@@ -126,7 +126,7 @@ export default {
           if (this.editedCountries.includes(row.country)) cashout_country[row.country] = { fee: row.fee, min: row.min }
         }
         await api.post('/region/config', { region_policy: { maintenance: this.maintList, open: this.openList }, cashout_country })
-        this.$message.success('Configuración guardada')
+        this.$message.success('配置已保存')
       } catch (e) { /* interceptor */ }
       this.saving = false
     },

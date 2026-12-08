@@ -1,6 +1,6 @@
 <template>
   <div class="overall-stats">
-    <h2>Estadísticas de la plataforma</h2>
+    <h2>平台统计</h2>
     <div class="stats-grid">
       <div class="stat-card" v-for="s in stats" :key="s.label">
         <div class="stat-value">{{ s.value }}</div>
@@ -16,12 +16,12 @@ import api from '../../utils/api'
 
 // N50：本站口径（开盒/奖品计数 + 流水金额按来源；金额由后端按币种格式化，无 ¥）
 const stats = ref([
-  { label: 'Aperturas de hoy', value: 0 },
-  { label: 'Premios de hoy', value: 0 },
-  { label: 'Recargas de hoy', value: '—' },
-  { label: 'Aperturas totales', value: 0 },
-  { label: 'Premios totales', value: 0 },
-  { label: 'Reciclajes acumulados', value: '—' },
+  { label: '今日开盒', value: 0 },
+  { label: '奖品s de hoy', value: 0 },
+  { label: '今日充值', value: '—' },
+  { label: '累计开盒', value: 0 },
+  { label: '奖品s totales', value: 0 },
+  { label: '累计回购', value: '—' },
 ])
 
 const loadData = async () => {

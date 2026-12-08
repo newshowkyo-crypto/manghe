@@ -45,13 +45,13 @@
       <el-tab-pane label="PaymentSwitch" name="payment">
         <el-alert type="warning" :closable="false" style="margin-bottom: 16px">
           <template #title>
-            <strong>Aviso:</strong> los siguientes canales de pago <strong>no están implementados</strong>. El sistema solo usa los canales MX (SPEI/OXXO vía proveedor).
-            Stripe, PayPal y otros solo se guardan en la base de datos; el servidor no los lee ni los usa.
-            No registres credenciales de producción aquí.
+            <strong>注意：</strong>以下支付渠道<strong>未实现</strong>。系统仅使用 MX 渠道（SPEI/OXXO，经服务商）。
+            Stripe、PayPal 等仅存入数据库，服务端不读取、不使用。
+            不要在此录入生产凭证。
           </template>
         </el-alert>
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">Canales de pago (sin implementar)</el-divider>
+          <el-divider content-position="left">渠道es de pago (sin implementar)</el-divider>
           <el-form-item label="PaymentSwitch">
             <el-switch v-model="config.payment_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
@@ -128,7 +128,7 @@
           <el-form-item label="AppleLogin">
             <el-switch v-model="config.apple_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="PhoneLogin">
+          <el-form-item label="手机号Login">
             <el-switch v-model="config.phone_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="WeChat Login">
@@ -168,8 +168,8 @@
           <el-form-item label="Feature Switch">
             <el-switch v-model="config.feature_switch" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="DisabledCountry">
-            <el-input v-model="config.blocked_country_codes" placeholder="Disabled Country Codes（comma separated）" />
+          <el-form-item label="禁用Country">
+            <el-input v-model="config.blocked_country_codes" placeholder="禁用 Country Codes（comma separated）" />
           </el-form-item>
           <el-form-item label="View Only Country">
             <el-input v-model="config.view_only_country_codes" placeholder="View Only CountryCodes（comma separated）" />

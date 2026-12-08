@@ -79,7 +79,7 @@ const nextTask = computed(() => tasks.value.find((task) => task.state !== 'ready
 
 function gateState(id) { return gateRows.value.find((x) => x.id === id)?.state === 'AUTHORIZED' ? 'ready' : (gateRows.value.find((x) => x.id === id)?.state === 'READY' ? 'review' : 'pending') }
 function groupState(ids) { return ids.every((id) => gateState(id) === 'ready') ? 'ready' : (ids.some((id) => gateState(id) === 'review') ? 'review' : 'pending') }
-function taskLabel(task) { return task.state === 'ready' ? 'Listo' : (task.state === 'review' ? '需要检查' : '待处理') }
+function taskLabel(task) { return task.state === 'ready' ? '已就绪' : (task.state === 'review' ? '需要检查' : '待处理') }
 function taskType(task) { return task.state === 'ready' ? 'success' : (task.state === 'review' ? 'warning' : 'info') }
 function gateAction(...ids) {
   const pending = ids.filter((id) => gateState(id) !== 'ready')

@@ -1,53 +1,53 @@
 <template><section class="mxpage">
-  <h2>Centro de configuración de lanzamiento</h2>
+  <h2>上线配置中心</h2>
 
   <el-card class="block" v-loading="loading">
-    <template #header><b>Resumen de readiness</b> (misma fuente que CLI)</template>
+    <template #header><b>就绪度概览</b> (misma fuente que CLI)</template>
     <el-tag v-if="dash" :type="dash.summary === 'ok' ? 'success' : 'danger'">{{ dash.summary.toUpperCase() }}</el-tag>
     <el-table v-if="dash" :data="dash.checks" size="small" style="margin-top:12px">
-      <el-table-column prop="id" label="Chequeo" width="140" />
-      <el-table-column prop="status" label="Estado" width="110">
+      <el-table-column prop="id" label="检查项" width="140" />
+      <el-table-column prop="status" label="状态" width="110">
         <template #default="{ row }">
           <el-tag :type="row.status === 'ok' ? 'success' : (row.status === 'gate' ? 'warning' : 'danger')" size="small">{{ row.status }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="reason_count" label="Detalles" />
+      <el-table-column prop="reason_count" label="明细" />
     </el-table>
     <el-table v-if="dash" :data="dash.gates" size="small" style="margin-top:12px">
       <el-table-column prop="id" label="Gate" width="90" />
-      <el-table-column prop="state" label="Estado" width="140">
+      <el-table-column prop="state" label="状态" width="140">
         <template #default="{ row }">
           <el-tag :type="row.state === 'AUTHORIZED' ? 'success' : (row.state === 'READY' ? 'warning' : 'info')" size="small">{{ row.state }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="blocked" label="Bloqueos" width="110" />
+      <el-table-column prop="blocked" label="阻断数" width="110" />
     </el-table>
   </el-card>
 
   <el-card class="block">
-    <template #header><b>Inventario de configuración</b> (92 claves · estado y visibilidad)</template>
+    <template #header><b>配置盘点</b> (92 claves · estado y visibilidad)</template>
     <el-table :data="inventory" size="small" :default-sort="{ prop: 'domain' }">
-      <el-table-column prop="key" label="Clave" width="220" sortable />
-      <el-table-column prop="domain" label="Dominio" width="130" sortable />
-      <el-table-column prop="state" label="Estado" width="180">
+      <el-table-column prop="key" label="键" width="220" sortable />
+      <el-table-column prop="domain" label="域" width="130" sortable />
+      <el-table-column prop="state" label="状态" width="180">
         <template #default="{ row }">
           <el-tag :type="stateTag(row.state)" size="small">{{ row.state }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="visibility" label="Visibilidad" width="120" />
-      <el-table-column prop="restart_required" label="Requiere reinicio" width="150">
-        <template #default="{ row }">{{ row.restart_required ? 'Sí' : 'No' }}</template>
+      <el-table-column prop="visibility" label="可见性" width="120" />
+      <el-table-column prop="restart_required" label="需重启" width="150">
+        <template #default="{ row }">{{ row.restart_required ? '是' : 'No' }}</template>
       </el-table-column>
     </el-table>
   </el-card>
 
   <el-card class="block">
-    <template #header><b>Proveedores — estado por grupo</b></template>
+    <template #header><b>渠道方es — estado por grupo</b></template>
     <div v-for="(g, name) in providers" :key="name" style="margin-bottom:10px">
       <b>{{ name }}</b>
-      <el-tag :type="g.active ? 'success' : 'info'" size="small" style="margin:0 8px">{{ g.active ? 'activo' : 'inactivo' }}</el-tag>
+      <el-tag :type="g.active ? 'success' : 'info'" size="small" style="margin:0 8px">{{ g.active ? '已启用' : 'in已启用' }}</el-tag>
       <el-tag v-if="g.mock" type="warning" size="small">MOCK</el-tag>
-      <span v-if="g.missing && g.missing.length" class="hint">faltan: {{ g.missing.join(', ') }}</span>
+      <span v-if="g.missing && g.missing.length" class="hint">缺失： {{ g.missing.join(', ') }}</span>
     </div>
   </el-card>
 </section></template>

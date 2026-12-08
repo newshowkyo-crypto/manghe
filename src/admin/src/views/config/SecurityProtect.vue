@@ -91,8 +91,8 @@
           <el-form-item label="Chargeback Score">
             <el-input v-model="config.payment_risk_prior_chargeback_score" placeholder="Chargeback Score" />
           </el-form-item>
-          <el-form-item label="High Amount Threshold">
-            <el-input v-model="config.payment_risk_high_amount" placeholder="High Amount Threshold" />
+          <el-form-item label="大额阈值">
+            <el-input v-model="config.payment_risk_high_amount" placeholder="大额阈值" />
           </el-form-item>
           <el-form-item label="NewUserHours">
             <el-input v-model="config.payment_risk_new_user_hours" placeholder="NewUserHours（hours）" />

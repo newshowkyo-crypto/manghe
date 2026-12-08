@@ -1,33 +1,33 @@
 <template><section class="mxpage">
-  <h2>Pagos</h2>
+  <h2>支付记录</h2>
   <el-form inline>
-    <el-form-item label="Miembro"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
-    <el-form-item label="Estado">
+    <el-form-item label="会员"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
+    <el-form-item label="状态">
       <el-select v-model="f.status" clearable placeholder="Todos" style="width:140px">
         <el-option label="pending" value="pending" /><el-option label="paid" value="paid" />
         <el-option label="expired" value="expired" /><el-option label="failed" value="failed" />
       </el-select>
     </el-form-item>
-    <el-form-item label="Canal"><el-input v-model="f.channel" placeholder="spei / oxxo" style="width:120px" /></el-form-item>
-    <el-form-item label="Desde"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item label="Hasta"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="渠道"><el-input v-model="f.channel" placeholder="spei / oxxo" style="width:120px" /></el-form-item>
+    <el-form-item label="开始"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="结束"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
     <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
   </el-form>
   <el-table :data="rows" v-loading="loading" size="small" border>
-    <el-table-column prop="created_at" label="Creado" width="170" />
-    <el-table-column prop="paid_at" label="Pagado" width="170" />
-    <el-table-column prop="member_id" label="Miembro" width="90" />
-    <el-table-column prop="channel" label="Canal" width="90" />
-    <el-table-column label="Monto" width="130">
+    <el-table-column prop="created_at" label="已创建" width="170" />
+    <el-table-column prop="paid_at" label="支付时间" width="170" />
+    <el-table-column prop="member_id" label="会员" width="90" />
+    <el-table-column prop="channel" label="渠道" width="90" />
+    <el-table-column label="金额" width="130">
       <template #default="{ row }">{{ fmtMoney(row.amount, row.currency) }}</template>
     </el-table-column>
-    <el-table-column label="Bonificación" width="130">
+    <el-table-column label="赠送金额" width="130">
       <template #default="{ row }">{{ row.bonus ? fmtMoney(row.bonus, row.currency) : '—' }}</template>
     </el-table-column>
-    <el-table-column prop="currency" label="Moneda" width="80" />
-    <el-table-column prop="status" label="Estado" width="90" />
-    <el-table-column prop="provider_txn_id" label="TXN del proveedor" min-width="200" />
-    <el-table-column prop="country_code" label="País" width="70" />
+    <el-table-column prop="currency" label="币种" width="80" />
+    <el-table-column prop="status" label="状态" width="90" />
+    <el-table-column prop="provider_txn_id" label="渠道方流水号" min-width="200" />
+    <el-table-column prop="country_code" label="国家" width="70" />
   </el-table>
   <el-pagination v-if="total > 0" style="margin-top:12px;justify-content:flex-end" layout="total, prev, pager, next"
     :current-page="page" :page-size="limit" :total="total" @current-change="(p) => { page = p; load() }" />

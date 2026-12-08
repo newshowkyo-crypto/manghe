@@ -1,6 +1,6 @@
 <template>
   <div class="user-summary">
-    <h2>Resumen de saldos</h2>
+    <h2>余额概览</h2>
     <div class="stats-grid">
       <div class="stat-card" v-for="s in stats" :key="s.label">
         <div class="stat-value">{{ s.value }}</div>
@@ -8,17 +8,17 @@
       </div>
     </div>
     <el-table :data="tableData" border style="margin-top: 20px">
-      <el-table-column prop="user_id" label="ID de socio" width="100" />
-      <el-table-column prop="nickname" label="Alias" width="150" />
-      <el-table-column label="Saldo de aperturas" width="140">
+      <el-table-column prop="user_id" label="会员 ID" width="100" />
+      <el-table-column prop="nickname" label="别名" width="150" />
+      <el-table-column label="开盒余额" width="140">
         <template #default="{ row }">{{ fmtMoney(row.balance_mx, row.currency_code) }}</template>
       </el-table-column>
-      <el-table-column label="Saldo retirable" width="140">
+      <el-table-column label="可提余额" width="140">
         <template #default="{ row }">{{ fmtMoney(row.prize_cash, row.currency_code) }}</template>
       </el-table-column>
-      <el-table-column prop="total_recharge" label="Recargas acumuladas" width="140" />
-      <el-table-column prop="total_draw" label="Aperturas" width="90" />
-      <el-table-column prop="total_prize" label="Premios" width="90" />
+      <el-table-column prop="total_recharge" label="累计充值" width="140" />
+      <el-table-column prop="total_draw" label="开盒" width="90" />
+      <el-table-column prop="total_prize" label="奖品s" width="90" />
     </el-table>
   </div>
 </template>
@@ -29,10 +29,10 @@ import api from '../../utils/api'
 
 // N50：本站口径——两池余额（主单位）与流水汇总；不再读旧表、无 ¥
 const stats = ref([
-  { label: 'Total de socios', value: 0 },
-  { label: 'Recargas acumuladas', value: '—' },
-  { label: 'Aperturas acumuladas', value: 0 },
-  { label: 'Premios entregados', value: 0 },
+  { label: '会员总数', value: 0 },
+  { label: '累计充值', value: '—' },
+  { label: '开盒 acumuladas', value: 0 },
+  { label: '已发奖品', value: 0 },
 ])
 const tableData = ref([])
 

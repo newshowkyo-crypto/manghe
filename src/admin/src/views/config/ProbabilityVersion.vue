@@ -14,7 +14,7 @@
         <el-table-column prop="odds_group_id" label="ProbabilityGroupID" width="100" />
         <el-table-column prop="rate_sum" label="ProbabilityTotaland" width="100" />
         <el-table-column prop="snapshot_hash" label="Snapshot Hash" width="180" show-overflow-tooltip />
-        <el-table-column prop="is_active" label="Status" width="80">
+        <el-table-column prop="is_active" label="状态" width="80">
           <template #default="{ row }">
             <el-tag :type="row.is_active === 1 ? 'success' : 'info'">
               {{ row.is_active === 1 ? 'EffectiveMedium' : 'Inactive' }}

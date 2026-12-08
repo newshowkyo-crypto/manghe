@@ -1,26 +1,26 @@
 <template>
   <div class="box-meta">
     <el-card>
-      <template #header><b>Meta de productos MX</b> (precio/odds/valor/tasa; la validación EV la aplica el servidor)</template>
-      <el-select v-model="boxId" placeholder="Seleccionar caja" style="width: 260px" @change="load">
+      <template #header><b>MX 商品元数据</b> （价格/概率/面值/回购率；EV 校验由服务端执行）</template>
+      <el-select v-model="boxId" placeholder="请选择盒子" style="width: 260px" @change="load">
         <el-option v-for="b in boxes" :key="b.id" :label="`${b.id} · ${b.name}`" :value="b.id" />
       </el-select>
 
       <template v-if="loaded">
         <el-form inline style="margin-top: 14px">
-          <el-form-item label="Precio (minor)">
+          <el-form-item label="价格（分）">
             <el-input-number v-model="price" :min="1" controls-position="right" />
           </el-form-item>
           <el-form-item>
             <el-tag :type="previewEv.ok ? 'success' : 'danger'">
-              EV: {{ previewEv.ev }} · Σodds: {{ previewSum }}/10000 · {{ previewEv.ok ? 'VÁLIDO' : 'INVÁLIDO' }}
+              EV: {{ previewEv.ev }} · Σodds: {{ previewSum }}/10000 · {{ previewEv.ok ? '有效' : 'IN有效' }}
             </el-tag>
           </el-form-item>
         </el-form>
 
         <el-table :data="rows" size="small">
           <el-table-column prop="bg_id" label="ID" width="60" />
-          <el-table-column prop="goods_name" label="Producto" min-width="140" />
+          <el-table-column prop="goods_name" label="奖品" min-width="140" />
           <el-table-column label="odds_bps" width="150">
             <template #default="{ row }"><el-input-number v-model="row.odds_bps" :min="0" :max="10000" size="small" controls-position="right" /></template>
           </el-table-column>
@@ -40,7 +40,7 @@
         </el-table>
 
         <el-button type="primary" style="margin-top: 14px" :loading="saving" @click="save">保存（服务端 EV 守卫）</el-button>
-        <p class="tip">Nota: el precio base MX no sincroniza country_price (CO/CL/PE) — tarea de operación aparte.</p>
+        <p class="tip">注：MX 基础价不同步 country_price（CO/CL/PE）——另行安排运营任务。</p>
       </template>
     </el-card>
   </div>
@@ -81,7 +81,7 @@ async function save() {
   saving.value = true
   try {
     const r = await api.post(`/boxmeta/${boxId.value}`, { price_cents: price.value, items: rows.value.map((r) => ({ bg_id: r.bg_id, odds_bps: r.odds_bps, value_cents: r.value_cents, cashout_rate_bps: r.cashout_rate_bps, fulfill_type: r.fulfill_type })) })
-    if (r.code === 200) ElMessage.success('Guardado (EV válido)')
+    if (r.code === 200) ElMessage.success('已保存（EV 校验通过）')
     else ElMessage.error(r.msg)
   } catch (e) { /* interceptor（无权限/网络） */ }
   saving.value = false

@@ -3,31 +3,31 @@
     <el-card>
       <template #header>
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span>Customer List</span>
-          <el-input v-model="search" placeholder="SearchPhone" style="width:200px" @keyup.enter="handleSearch" />
+          <span>客户列表</span>
+          <el-input v-model="search" placeholder="搜索手机号" style="width:200px" @keyup.enter="handleSearch" />
         </div>
       </template>
       <el-table :data="list" border v-loading="loading">
         <el-table-column prop="id" label="ID" width="60" />
-        <el-table-column prop="mobile" label="Phone" width="130" />
-        <el-table-column prop="nickname" label="Nickname" />
-        <el-table-column label="Saldo de aperturas" width="140">
+        <el-table-column prop="mobile" label="手机号" width="130" />
+        <el-table-column prop="nickname" label="昵称" />
+        <el-table-column label="开盒余额" width="140">
           <template #default="{ row }">{{ fmtMoney(row.balance_mx, row.currency_code) }}</template>
         </el-table-column>
-        <el-table-column label="Saldo retirable" width="140">
+        <el-table-column label="可提余额" width="140">
           <template #default="{ row }">{{ fmtMoney(row.prize_cash, row.currency_code) }}</template>
         </el-table-column>
-        <el-table-column prop="status" label="Status" width="80">
+        <el-table-column prop="status" label="状态" width="80">
           <template #default="{ row }">
             <el-tag :type="row.status === 1 ? 'success' : 'danger'">
-              {{ row.status === 1 ? 'Normal' : 'Disabled' }}
+              {{ row.status === 1 ? '正常' : '禁用' }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="created_at" label="RegisterTime" width="160" />
-        <el-table-column label="Acciones" width="100" fixed="right">
+        <el-table-column prop="created_at" label="注册时间" width="160" />
+        <el-table-column label="操作" width="100" fixed="right">
           <template #default="{ row }">
-            <el-button type="primary" link @click="openDetail(row)">Detalle</el-button>
+            <el-button type="primary" link @click="openDetail(row)">详情</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -42,31 +42,31 @@
       />
     </el-card>
 
-    <el-dialog v-model="detailVisible" :title="'Miembro #' + (detail && detail.id)" width="720px">
+    <el-dialog v-model="detailVisible" :title="'会员 #' + (detail && detail.id)" width="720px">
       <template v-if="detail">
         <el-descriptions :column="3" border size="small">
-          <el-descriptions-item label="Saldo de aperturas">{{ fmtMoney(detail.balance_mx, detail.currency_code) }}</el-descriptions-item>
-          <el-descriptions-item label="Saldo retirable">{{ fmtMoney(detail.prize_cash, detail.currency_code) }}</el-descriptions-item>
-          <el-descriptions-item label="Moneda">{{ detail.currency_code || 'MXN' }}</el-descriptions-item>
+          <el-descriptions-item label="开盒余额">{{ fmtMoney(detail.balance_mx, detail.currency_code) }}</el-descriptions-item>
+          <el-descriptions-item label="可提余额">{{ fmtMoney(detail.prize_cash, detail.currency_code) }}</el-descriptions-item>
+          <el-descriptions-item label="币种">{{ detail.currency_code || 'MXN' }}</el-descriptions-item>
         </el-descriptions>
-        <h4>Movimientos de billetera</h4>
+        <h4>钱包流水</h4>
         <el-table :data="detailLedger" size="small" border v-loading="detailLoading" max-height="300">
-          <el-table-column prop="created_at" label="Fecha" width="160" />
-          <el-table-column prop="source" label="Origen" width="110" />
-          <el-table-column label="Dirección" width="90">
-            <template #default="{ row }">{{ row.direction === 'credit' ? 'Abono' : 'Cargo' }}</template>
+          <el-table-column prop="created_at" label="时间" width="160" />
+          <el-table-column prop="source" label="来源" width="110" />
+          <el-table-column label="方向" width="90">
+            <template #default="{ row }">{{ row.direction === 'credit' ? '入账' : '支出' }}</template>
           </el-table-column>
-          <el-table-column label="Monto" width="120">
+          <el-table-column label="金额" width="120">
             <template #default="{ row }">{{ (row.direction === 'credit' ? '+' : '−') + fmtMoney(row.amount_cents, detail.currency_code) }}</template>
           </el-table-column>
-          <el-table-column label="Saldo tras movimiento" width="160">
+          <el-table-column label="变动后余额" width="160">
             <template #default="{ row }">{{ fmtMoney(row.balance_after_cents, detail.currency_code) }}</template>
           </el-table-column>
         </el-table>
         <div style="margin-top:12px">
-          <el-button size="small" @click="goPage('/mx/opens', detail.id)">Aperturas</el-button>
-          <el-button size="small" @click="goPage('/mx/recycles', detail.id)">Reciclajes</el-button>
-          <el-button size="small" @click="goPage('/mx/payments', detail.id)">Pagos</el-button>
+          <el-button size="small" @click="goPage('/mx/opens', detail.id)">开盒</el-button>
+          <el-button size="small" @click="goPage('/mx/recycles', detail.id)">回购记录</el-button>
+          <el-button size="small" @click="goPage('/mx/payments', detail.id)">支付记录</el-button>
         </div>
       </template>
     </el-dialog>

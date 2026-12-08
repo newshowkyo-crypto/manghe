@@ -10,7 +10,7 @@
 
     <!-- Filter -->
     <div class="filter-bar">
-      <el-select v-model="filter.status" placeholder="Status" clearable style="width: 120px">
+      <el-select v-model="filter.status" placeholder="状态" clearable style="width: 120px">
         <el-option label="Pending" :value="0" />
         <el-option label="ProcessingMedium" :value="1" />
         <el-option label="Resolved" :value="2" />
@@ -38,7 +38,7 @@
         </template>
       </el-table-column>
       <el-table-column prop="reason" label="ComplaintReason" min-width="200" show-overflow-tooltip />
-      <el-table-column prop="status" label="Status" width="100">
+      <el-table-column prop="status" label="状态" width="100">
         <template #default="{ row }">
           <el-tag :type="statusType(row.status)" size="small">{{ statusLabel(row.status) }}</el-tag>
         </template>
@@ -72,7 +72,7 @@
         <div class="detail-row"><span class="label">Type:</span>{{ typeLabel(current.type) }}</div>
         <div class="detail-row"><span class="label">Reason:</span>{{ current.reason }}</div>
         <div class="detail-row"><span class="label">Description:</span>{{ current.description }}</div>
-        <div class="detail-row"><span class="label">Status:</span>{{ statusLabel(current.status) }}</div>
+        <div class="detail-row"><span class="label">状态：</span>{{ statusLabel(current.status) }}</div>
         <div class="detail-row"><span class="label">Time:</span>{{ current.created_at }}</div>
         <div class="detail-row" v-if="current.reply">
           <span class="label">Reply:</span>{{ current.reply }}
@@ -231,7 +231,7 @@ const handleReply = () => {
 
 const saveConfig = async () => {
   try {
-    // 加载投诉Motivo列表并Save
+    // 加载投诉请输入理由列表并Save
     const res = await api.get('/complaint/config')
     const reasons = res.data || []
     await api.post('/complaint/config', { reasons })

@@ -4,9 +4,9 @@
     <div class="login-cover">
       <div class="cover-content">
         <div class="cover-brand">
-          <h1>Caja Misteriosa MX</h1>
+          <h1>盒子 Misteriosa MX</h1>
         </div>
-        <p class="cover-slogan">Cajas misteriosas con premios reales.</p>
+        <p class="cover-slogan">真实奖品的神秘盒子。</p>
         
       </div>
     </div>
@@ -49,7 +49,7 @@
         </el-button>
       </el-form>
 
-      <p class="copyright">© 2026 Caja Misteriosa MX。版权所有。</p>
+      <p class="copyright">© 2026 盒子 Misteriosa MX。版权所有。</p>
     </div>
   </div>
 </template>

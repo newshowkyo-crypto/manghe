@@ -1,39 +1,39 @@
 <template><section class="mxpage">
-  <h2>Parámetros del sistema MX</h2>
+  <h2>MX 系统参数</h2>
 
   <el-card class="block">
-    <template #header><b>Envío</b>（umbrales y flete en centavos; entrega en días）</template>
+    <template #header><b>发货</b>（阈值与运费，单位分；时效按天）</template>
     <el-form inline label-width="180px">
-      <el-form-item label="Envío gratis desde (centavos)"><el-input-number v-model="shipping.free_threshold_cents" :min="0" :step="1000" /></el-form-item>
-      <el-form-item label="Flete (centavos)"><el-input-number v-model="shipping.freight_cents" :min="0" :step="1000" /></el-form-item>
-      <el-form-item label="Entrega mínima (días)"><el-input-number v-model="shipping.eta_days_min" :min="0" /></el-form-item>
-      <el-form-item label="Entrega máxima (días)"><el-input-number v-model="shipping.eta_days_max" :min="0" /></el-form-item>
+      <el-form-item label="免运费门槛（分)"><el-input-number v-model="shipping.free_threshold_cents" :min="0" :step="1000" /></el-form-item>
+      <el-form-item label="运费（分)"><el-input-number v-model="shipping.freight_cents" :min="0" :step="1000" /></el-form-item>
+      <el-form-item label="最短时效（天）"><el-input-number v-model="shipping.eta_days_min" :min="0" /></el-form-item>
+      <el-form-item label="最长时效（天）"><el-input-number v-model="shipping.eta_days_max" :min="0" /></el-form-item>
       <el-form-item><el-button type="primary" :loading="savingShipping" @click="saveShipping">保存发货</el-button></el-form-item>
     </el-form>
   </el-card>
 
   <el-card class="block">
-    <template #header><b>Retiros</b>（comisión, mínimo y umbral de verificación de identidad; centavos）</template>
+    <template #header><b>出金</b>（手续费、最低额与实名门槛；单位分）</template>
     <el-form inline label-width="220px">
-      <el-form-item label="Comisión (centavos)"><el-input-number v-model="cashout.fee_cents" :min="0" :step="100" /></el-form-item>
-      <el-form-item label="Retiro mínimo (centavos)"><el-input-number v-model="cashout.min_cents" :min="0" :step="1000" /></el-form-item>
-      <el-form-item label="Umbral de identidad (centavos, máx. 200000)"><el-input-number v-model="cashout.kyc_threshold_cents" :min="0" :max="200000" :step="10000" /></el-form-item>
-      <el-form-item label="Validar dígito verificador CLABE"><el-switch v-model="cashout.clabe_check_digit" :active-value="true" :inactive-value="false" /></el-form-item>
+      <el-form-item label="手续费（分)"><el-input-number v-model="cashout.fee_cents" :min="0" :step="100" /></el-form-item>
+      <el-form-item label="单笔最低出金（分)"><el-input-number v-model="cashout.min_cents" :min="0" :step="1000" /></el-form-item>
+      <el-form-item label="实名验证门槛（分，上限 200000）"><el-input-number v-model="cashout.kyc_threshold_cents" :min="0" :max="200000" :step="10000" /></el-form-item>
+      <el-form-item label="校验 CLABE 校验位"><el-switch v-model="cashout.clabe_check_digit" :active-value="true" :inactive-value="false" /></el-form-item>
       <el-form-item><el-button type="primary" :loading="savingCashout" @click="saveCashout">保存出金</el-button></el-form-item>
     </el-form>
   </el-card>
 
   <el-card class="block">
-    <template #header><b>Banners</b>（proporción del carrusel; p. ej. "16 / 9"）</template>
+    <template #header><b>轮播</b>（比例，如 "16 / 9"）</template>
     <el-form inline label-width="180px">
-      <el-form-item label="Proporción"><el-input v-model="ratio" placeholder="16 / 9" style="width:140px" /></el-form-item>
-      <el-form-item><el-button type="primary" :loading="savingRatio" @click="saveRatio">保存 proporción</el-button></el-form-item>
+      <el-form-item label="比例"><el-input v-model="ratio" placeholder="16 / 9" style="width:140px" /></el-form-item>
+      <el-form-item><el-button type="primary" :loading="savingRatio" @click="saveRatio">保存比例</el-button></el-form-item>
     </el-form>
-    <div class="hint">Los banners se editan en «Banners Home»; aquí solo la proporción del carrusel.</div>
+    <div class="hint">轮播图在「首页轮播」编辑；此处仅配置比例.</div>
   </el-card>
 
   <el-card class="block">
-    <template #header><b>Atención al cliente</b>（WhatsApp; vacío = sin entrada）</template>
+    <template #header><b>客服</b>（WhatsApp；留空不展示）</template>
     <el-form inline label-width="180px">
       <el-form-item label="WhatsApp"><el-input v-model="whatsapp" placeholder="55 1234 5678" style="width:200px" /></el-form-item>
       <el-form-item><el-button type="primary" :loading="savingService" @click="saveService">保存</el-button></el-form-item>

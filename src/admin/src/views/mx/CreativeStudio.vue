@@ -3,27 +3,27 @@
     <el-card>
       <template #header><b>Generador de creativos MX</b> (datos ofuscados; demo sin datos)</template>
       <el-form inline>
-        <el-form-item label="Campaña">
+        <el-form-item label="活动">
           <el-select v-model="campaign" style="width: 160px">
             <el-option label="General" value="general" />
-            <el-option label="Batalla Real" value="br" />
+            <el-option label="大乱斗" value="br" />
           </el-select>
         </el-form-item>
         <el-form-item label="Template">
           <el-select v-model="template" style="width: 200px">
-            <el-option label="T1 Estático SVG" value="t1" />
-            <el-option label="T2 Video storyboard" value="t2" />
-            <el-option label="T3 Carrusel" value="t3" />
+            <el-option label="T1 静态 SVG" value="t1" />
+            <el-option label="T2 视频分镜" value="t2" />
+            <el-option label="T3 轮播" value="t3" />
             <el-option label="BR Eliminado" value="br_eliminated" />
             <el-option label="BR Sobreviviente" value="br_survivor" />
             <el-option label="BR Pool" value="br_pot" />
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="loading" @click="generate">Generar y descargar ZIP</el-button>
+          <el-button type="primary" :loading="loading" @click="generate">生成并下载 ZIP</el-button>
         </el-form-item>
       </el-form>
-      <div class="sizes-line">Tamaños: 468x60 · 728x90 · 300x250 · 320x50 · 1080x1920</div>
+      <div class="sizes-line">尺寸： 468x60 · 728x90 · 300x250 · 320x50 · 1080x1920</div>
     </el-card>
   </div>
 </template>

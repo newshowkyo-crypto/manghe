@@ -1,19 +1,19 @@
 <template><section class="mxpage">
-  <h2>Aperturas</h2>
+  <h2>开盒</h2>
   <el-form inline>
-    <el-form-item label="Miembro"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
-    <el-form-item label="Caja"><el-input v-model="f.box_id" placeholder="ID" style="width:110px" /></el-form-item>
-    <el-form-item label="Desde"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item label="Hasta"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="会员"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
+    <el-form-item label="盒子"><el-input v-model="f.box_id" placeholder="ID" style="width:110px" /></el-form-item>
+    <el-form-item label="开始"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="结束"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
     <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
   </el-form>
   <el-table :data="rows" v-loading="loading" size="small" border>
-    <el-table-column prop="created_at" label="Fecha" width="170" />
-    <el-table-column prop="member_id" label="Miembro" width="90" />
-    <el-table-column prop="box_id" label="Caja" width="80" />
-    <el-table-column prop="box_name" label="Nombre de la caja" min-width="160" />
-    <el-table-column prop="goods_id" label="Premio (slot)" width="110" />
-    <el-table-column prop="goods_name" label="Premio" min-width="160" />
+    <el-table-column prop="created_at" label="时间" width="170" />
+    <el-table-column prop="member_id" label="会员" width="90" />
+    <el-table-column prop="box_id" label="盒子" width="80" />
+    <el-table-column prop="box_name" label="盒子名称" min-width="160" />
+    <el-table-column prop="goods_id" label="奖品 (slot)" width="110" />
+    <el-table-column prop="goods_name" label="奖品" min-width="160" />
     <el-table-column prop="open_id" label="open_id" min-width="220" />
   </el-table>
   <el-pagination v-if="total > 0" style="margin-top:12px;justify-content:flex-end" layout="total, prev, pager, next"

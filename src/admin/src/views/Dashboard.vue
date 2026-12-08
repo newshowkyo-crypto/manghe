@@ -4,13 +4,13 @@
     <el-row :gutter="20">
       <el-col :span="6">
         <el-card shadow="hover">
-          <template #header>Aperturas de hoy</template>
+          <template #header>今日开盒</template>
           <div class="stat-value">{{ stats.today_opens }}</div>
         </el-card>
       </el-col>
       <el-col :span="6">
         <el-card shadow="hover">
-          <template #header>Recargas de hoy</template>
+          <template #header>今日充值</template>
           <div class="stat-value">
             <div v-for="(v, cur) in stats.today_deposit_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
             <span v-if="!Object.keys(stats.today_deposit_by_currency || {}).length">—</span>
@@ -19,13 +19,13 @@
       </el-col>
       <el-col :span="6">
         <el-card shadow="hover">
-          <template #header>Usuarios registrados</template>
+          <template #header>注册用户</template>
           <div class="stat-value">{{ stats.member_count }}</div>
         </el-card>
       </el-col>
       <el-col :span="6">
         <el-card shadow="hover">
-          <template #header>Cajas en venta</template>
+          <template #header>在售盒子</template>
           <div class="stat-value">{{ stats.box_on_sale }}</div>
         </el-card>
       </el-col>
@@ -35,13 +35,13 @@
     <el-row :gutter="20" style="margin-top: 20px">
       <el-col :span="14">
         <el-card shadow="hover">
-          <template #header>Tendencia 7 días (Recarga MXN / Registros / Aperturas) — recarga solo incluye MXN</template>
+          <template #header>近 7 天趋势（充值 MXN / 注册 / 开盒）——充值仅含 MXN</template>
           <div ref="trendChart" style="height: 320px" />
         </el-card>
       </el-col>
       <el-col :span="10">
         <el-card shadow="hover">
-          <template #header>Recarga por país (USD)</template>
+          <template #header>各国充值（USD）</template>
           <div ref="countryChart" style="height: 320px" />
         </el-card>
       </el-col>
@@ -50,19 +50,19 @@
     <el-row :gutter="20" style="margin-top: 20px">
       <el-col :span="6">
         <el-card shadow="hover">
-          <template #header>Aperturas totales</template>
+          <template #header>累计开盒</template>
           <div class="stat-value">{{ stats.total_opens }}</div>
         </el-card>
       </el-col>
       <el-col :span="6">
         <el-card shadow="hover">
-          <template #header>Premios entregados</template>
+          <template #header>已发奖品</template>
           <div class="stat-value">{{ stats.total_prizes }}</div>
         </el-card>
       </el-col>
       <el-col :span="4">
         <el-card shadow="hover">
-          <template #header>Recargas acumuladas</template>
+          <template #header>累计充值</template>
           <div class="stat-value stat-small">
             <div v-for="(v, cur) in stats.deposit_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
             <span v-if="!Object.keys(stats.deposit_total_by_currency || {}).length">—</span>
@@ -71,7 +71,7 @@
       </el-col>
       <el-col :span="4">
         <el-card shadow="hover">
-          <template #header>Reciclajes acumulados</template>
+          <template #header>累计回购</template>
           <div class="stat-value stat-small">
             <div v-for="(v, cur) in stats.recycle_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
             <span v-if="!Object.keys(stats.recycle_total_by_currency || {}).length">—</span>
@@ -80,7 +80,7 @@
       </el-col>
       <el-col :span="4">
         <el-card shadow="hover">
-          <template #header>Retiros acumulados</template>
+          <template #header>累计提现</template>
           <div class="stat-value stat-small">
             <div v-for="(v, cur) in stats.cashout_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
             <span v-if="!Object.keys(stats.cashout_total_by_currency || {}).length">—</span>
@@ -92,17 +92,17 @@
     <el-row :gutter="20" style="margin-top: 20px">
       <el-col :span="12">
         <el-card shadow="hover">
-          <template #header>Conciliación</template>
+          <template #header>对账</template>
           <div v-if="recon">
             <el-tag :type="reconOk ? 'success' : 'warning'" style="margin-bottom: 8px">
-              {{ reconOk ? 'Sin discrepancias' : 'Con discrepancias' }}
+              {{ reconOk ? '无差异' : '有差异' }}
             </el-tag>
             <el-descriptions :column="2" border size="small">
-              <el-descriptions-item label="Socios sin cuadrar">{{ recon.identity ? recon.identity.mismatch_count : '—' }}</el-descriptions-item>
-              <el-descriptions-item label="Pagos pagados sin transacción">{{ checkCount('paid_order_missing_txn') }}</el-descriptions-item>
-              <el-descriptions-item label="Saldos negativos">{{ checkCount('negative_balance') }}</el-descriptions-item>
-              <el-descriptions-item label="Retiros pagados sin referencia SPEI">{{ checkCount('paid_cashout_missing_ref') }}</el-descriptions-item>
-              <el-descriptions-item label="Retiros atascados en aprobado (+24 h)">{{ checkCount('cashout_stuck_approved') }}</el-descriptions-item>
+              <el-descriptions-item label="未对平会员">{{ recon.identity ? recon.identity.mismatch_count : '—' }}</el-descriptions-item>
+              <el-descriptions-item label="已支付但无交易流水">{{ checkCount('paid_order_missing_txn') }}</el-descriptions-item>
+              <el-descriptions-item label="负余额">{{ checkCount('negative_balance') }}</el-descriptions-item>
+              <el-descriptions-item label="已付提现缺 SPEI 参考号">{{ checkCount('paid_cashout_missing_ref') }}</el-descriptions-item>
+              <el-descriptions-item label="卡在已批准超 24h 的提现">{{ checkCount('cashout_stuck_approved') }}</el-descriptions-item>
             </el-descriptions>
           </div>
           <span v-else>—</span>
@@ -110,7 +110,7 @@
       </el-col>
       <el-col :span="12">
         <el-card shadow="hover">
-          <template #header>Comisiones acumuladas (retiros pagados)</template>
+          <template #header>累计佣金（已付提现）</template>
           <div class="stat-value stat-small">
             <div v-for="(v, cur) in stats.fee_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
             <span v-if="!Object.keys(stats.fee_total_by_currency || {}).length">—</span>
@@ -120,12 +120,12 @@
     </el-row>
 
     <el-card style="margin-top: 20px">
-      <template #header>Información del sistema</template>
+      <template #header>系统信息</template>
       <el-descriptions :column="2" border>
-        <el-descriptions-item label="Versión del sistema">V1.0.0</el-descriptions-item>
-        <el-descriptions-item label="Base de datos">SQLite</el-descriptions-item>
-        <el-descriptions-item label="Framework del backend">Node.js + Express</el-descriptions-item>
-        <el-descriptions-item label="Framework del frontend">Vue 3 + Element Plus</el-descriptions-item>
+        <el-descriptions-item label="系统版本">V1.0.0</el-descriptions-item>
+        <el-descriptions-item label="数据库">SQLite</el-descriptions-item>
+        <el-descriptions-item label="后端框架">Node.js + Express</el-descriptions-item>
+        <el-descriptions-item label="前端框架">Vue 3 + Element Plus</el-descriptions-item>
       </el-descriptions>
     </el-card>
   </div>
@@ -195,14 +195,14 @@ async function renderCharts() {
       const tc = echarts.init(trendChart.value)
       tc.setOption({
         tooltip: { trigger: 'axis' },
-        legend: { data: ['Recarga (MXN)', 'Registros', 'Aperturas'] },
+        legend: { data: ['充值 (MXN)', '注册', '开盒'] },
         grid: { left: 60, right: 20, top: 40, bottom: 30 },
         xAxis: { type: 'category', data: d.days },
         yAxis: { type: 'value' },
         series: [
-          { name: 'Recarga (MXN)', type: 'line', smooth: true, data: d.days.map((k) => d.deposits[k] || 0) },
-          { name: 'Registros', type: 'line', smooth: true, data: d.days.map((k) => d.registers[k] || 0) },
-          { name: 'Aperturas', type: 'line', smooth: true, data: d.days.map((k) => d.opens[k] || 0) },
+          { name: '充值 (MXN)', type: 'line', smooth: true, data: d.days.map((k) => d.deposits[k] || 0) },
+          { name: '注册', type: 'line', smooth: true, data: d.days.map((k) => d.registers[k] || 0) },
+          { name: '开盒', type: 'line', smooth: true, data: d.days.map((k) => d.opens[k] || 0) },
         ],
       })
     }
