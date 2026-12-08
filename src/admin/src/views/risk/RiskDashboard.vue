@@ -1,6 +1,6 @@
 <template>
   <div class="risk-dashboard">
-    <h2>Risk Control Dashboard</h2>
+    <h2>风控看板</h2>
     <div class="stats-grid">
       <div class="stat-card danger" v-for="s in stats" :key="s.label">
         <div class="stat-value">{{ s.value }}</div>
@@ -8,19 +8,19 @@
       </div>
     </div>
     <div class="section">
-      <h3>Risk Alert</h3>
+      <h3>风险告警</h3>
       <el-table :data="alerts" border>
-        <el-table-column prop="level" label="Level" width="80">
+        <el-table-column prop="level" label="级别" width="80">
           <template #default="{ row }">
             <el-tag :type="row.level === 3 ? 'danger' : row.level === 2 ? 'warning' : 'info'">
-              {{ ['Low', 'Medium', 'High'][row.level - 1] }}
+              {{ ['低', '中', '高'][row.level - 1] }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="name" label="AlertName" width="200" />
-        <el-table-column prop="type" label="Type" width="120" />
-        <el-table-column prop="description" label="Description" />
-        <el-table-column prop="created_at" label="Time" width="160" />
+        <el-table-column prop="name" label="告警名称" width="200" />
+        <el-table-column prop="type" label="类型" width="120" />
+        <el-table-column prop="description" label="描述" />
+        <el-table-column prop="created_at" label="时间" width="160" />
       </el-table>
     </div>
   </div>
@@ -31,10 +31,10 @@ import { ref, onMounted } from 'vue'
 import api from '../../utils/api'
 
 const stats = ref([
-  { label: 'TodayIntercept', value: 0 },
-  { label: 'PendingAlert', value: 0 },
-  { label: 'HighRiskUser', value: 0 },
-  { label: 'PaymentRisk', value: 0 },
+  { label: '今日拦截', value: 0 },
+  { label: '待处理告警', value: 0 },
+  { label: '高风险用户', value: 0 },
+  { label: '支付风险', value: 0 },
 ])
 const alerts = ref([])
 
@@ -42,7 +42,10 @@ const loadData = async () => {
   try {
     const res = await api.get('/RiskAlert/dashboard')
     if (res.code === 0) {
-      stats.value = res.data?.stats || stats.value
+      // V29：API 返回西语 stat label → 中文映射（后台必须中文）
+      const LABEL_ZH = { TodayIntercept: '今日拦截', PendingAlert: '待处理告警', HighRiskUser: '高风险用户', PaymentRisk: '支付风险', 'Alertas pendientes': '待处理告警', 'Bloqueos de hoy': '今日拦截', 'Usuarios de alto riesgo': '高风险用户', 'Riesgo de pago': '支付风险' };
+      const incoming = res.data?.stats || [];
+      stats.value = incoming.map((s0) => ({ ...s0, label: LABEL_ZH[s0.label] || s0.label }));
       alerts.value = res.data?.list || []
     }
   } catch (e) {
