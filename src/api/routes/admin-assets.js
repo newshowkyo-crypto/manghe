@@ -70,7 +70,7 @@ const BUILTIN_ROOTS = [
 ];
 function scanBuiltin() {
   const out = [];
-  const SKIP_RE = /(^|\/)(uploads|images\/assets)\//; // uploads 与嵌套垃圾不进内置索引
+  const SKIP_RE = /(^|\/)(uploads|images\/assets)\//; // uploads 不进索引；images/assets 嵌套垃圾已删（V24），保留规则防回归
   const MIME_BY_EXT = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
   for (const { tree, root, urlBase } of BUILTIN_ROOTS) {
     const visit = (dir) => {
