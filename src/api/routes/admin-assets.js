@@ -28,6 +28,11 @@ const MIME_CLASS = {
 /** /uploads 目录文件（含 DB 未记录的孤儿文件） */
 function scanUploadsDir() {
   const dir = process.env.UPLOAD_DIR || path.join(__dirname, '../../../uploads');
+    // V21/V23（LOOP-V）：数据来源标识——导入目录是演示数据（catalogo-demo 占位来源），不得标成真实来源
+  const demoSourceCount = db.prepare("SELECT COUNT(*) c FROM goods WHERE msrp_source = 'https://catalogo-demo.mx.local/premios'").get().c;
+  const data_provenance = demoSourceCount > 0
+    ? { kind: 'demo', note: '目录含 ' + demoSourceCount + ' 个演示估值来源（占位 URL），生产前须替换为真实溯源 CSV（红线 14）' }
+    : { kind: 'production', note: '无演示来源标记' };
   const out = [];
   let entries;
   try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
@@ -69,6 +74,11 @@ const BUILTIN_ROOTS = [
   { tree: 'h5_public', root: path.join(__dirname, '../../h5/public/assets'), urlBase: '/assets' },
 ];
 function scanBuiltin() {
+    // V21/V23（LOOP-V）：数据来源标识——导入目录是演示数据（catalogo-demo 占位来源），不得标成真实来源
+  const demoSourceCount = db.prepare("SELECT COUNT(*) c FROM goods WHERE msrp_source = 'https://catalogo-demo.mx.local/premios'").get().c;
+  const data_provenance = demoSourceCount > 0
+    ? { kind: 'demo', note: '目录含 ' + demoSourceCount + ' 个演示估值来源（占位 URL），生产前须替换为真实溯源 CSV（红线 14）' }
+    : { kind: 'production', note: '无演示来源标记' };
   const out = [];
   const SKIP_RE = /(^|\/)(uploads|images\/assets)\//; // uploads 不进索引；images/assets 嵌套垃圾已删（V24），保留规则防回归
   const MIME_BY_EXT = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
@@ -170,6 +180,11 @@ router.get('/catalog/blockers', adminAuth, as('boxmeta', 'list'), (req, res) => 
   const fair = require('../services/fair');
   const msrp = require('../lib/msrp-source');
   const boxes = db.prepare('SELECT id, name, cover_image, status, extra_config FROM blind_box WHERE id >= 8001 ORDER BY id').all();
+    // V21/V23（LOOP-V）：数据来源标识——导入目录是演示数据（catalogo-demo 占位来源），不得标成真实来源
+  const demoSourceCount = db.prepare("SELECT COUNT(*) c FROM goods WHERE msrp_source = 'https://catalogo-demo.mx.local/premios'").get().c;
+  const data_provenance = demoSourceCount > 0
+    ? { kind: 'demo', note: '目录含 ' + demoSourceCount + ' 个演示估值来源（占位 URL），生产前须替换为真实溯源 CSV（红线 14）' }
+    : { kind: 'production', note: '无演示来源标记' };
   const out = [];
   for (const box of boxes) {
     let mx = {};
@@ -199,6 +214,8 @@ router.get('/catalog/blockers', adminAuth, as('boxmeta', 'list'), (req, res) => 
     if (noSrc.length) blockers.push({ code: 'NO_MSRP_SOURCE', msg: `${noSrc.length} premios sin fuente de valor`, ids: noSrc.map((m) => m.mx.goods_id) });
     const mism = metas.filter((m) => { const g = srcMap.get(Number(m.mx?.goods_id)); return g && g.source && Number(m.mx?.value_cents) !== Number(g.msrp_mx); });
     if (mism.length) blockers.push({ code: 'VALUE_MISMATCH', msg: `${mism.length} slots con valor ≠ msrp del premio`, ids: mism.map((m) => m.id) });
+    const demoSrc = db.prepare("SELECT COUNT(*) c FROM blind_box_goods bg JOIN goods g ON g.id = CAST(json_extract(bg.mx_meta,'\$.goods_id') AS INTEGER) WHERE bg.box_id = ? AND g.msrp_source = 'https://catalogo-demo.mx.local/premios'").get(box.id).c;
+    if (demoSrc > 0) pending.push({ code: 'DEMO_MSRP_SOURCE', msg: demoSrc + ' 个奖品使用演示估值来源（占位 URL）——生产前须替换真实溯源' });
     const cpCount = db.prepare('SELECT COUNT(*) c FROM country_price WHERE box_id = ?').get(box.id).c;
     if (cpCount === 0) pending.push({ code: 'NO_COUNTRY_PRICE', msg: 'Sin precios por país CO/CL/PE (MX normal)' });
     out.push({
@@ -217,7 +234,7 @@ router.get('/catalog/blockers', adminAuth, as('boxmeta', 'list'), (req, res) => 
     pending: out.filter((o) => o.state === 'pending').length,
     blocked: out.filter((o) => o.state === 'blocked').length,
   };
-  return res.json({ code: 200, msg: 'success', data: { summary, boxes: out } });
+  return res.json({ code: 200, msg: 'success', data: { summary, boxes: out, data_provenance } });
 });
 
 module.exports = router;
