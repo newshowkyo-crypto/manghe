@@ -194,7 +194,25 @@ function main() {
   manifest.summary = summary;
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, JSON.stringify(manifest, null, 2));
+  // The default manifest is a tracked release cache. A scan that finds the
+  // same assets must not dirty the release tree only because the clock moved.
+  // Preserve the previous timestamp when every other field is unchanged.
+  let manifestToWrite = manifest;
+  try {
+    const previous = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    const withoutTimestamp = (value) => {
+      if (!value || typeof value !== 'object') return value;
+      const clone = JSON.parse(JSON.stringify(value));
+      delete clone.generated_at;
+      return clone;
+    };
+    if (JSON.stringify(withoutTimestamp(previous)) === JSON.stringify(withoutTimestamp(manifest))) {
+      manifestToWrite = { ...manifest, generated_at: previous.generated_at };
+    }
+  } catch {
+    // Missing or invalid caches are regenerated with the current timestamp.
+  }
+  fs.writeFileSync(outPath, JSON.stringify(manifestToWrite, null, 2));
   console.log('[asset-manifest] files=', summary.total_files, 'classes=', JSON.stringify(summary.by_class));
   console.log('[asset-manifest] cross_check=', JSON.stringify({ ...manifest.cross_check, hash_mismatch: manifest.cross_check.hash_mismatch.length }));
   console.log('[asset-manifest] out=', outPath);
