@@ -118,7 +118,17 @@
     "pt_ranking": "排行榜",
     "news_content": "新聞頁",
     "pick_order": "提貨訂單",
-    "transfer_log": "轉贈紀錄"
+    "transfer_log": "轉贈紀錄",
+    "br_lobby": "Batalla Real",
+    "br_room": "Sala de Batalla Real",
+    "br_tournament": "Torneo de Supervivencia",
+    "box_rain": "Lluvia de cajas",
+    "leaderboard": "Top ganadores de hoy",
+    "signin_ladder": "Check-in de 7 días",
+    "battle_index": "Batalla de cajas",
+    "battle_room": "Sala de batalla",
+    "pvp_room": "PVP Sobre rojo",
+    "upgrade": "Mejorar premio"
   },
   "tabbar": {
     "home": "首頁",

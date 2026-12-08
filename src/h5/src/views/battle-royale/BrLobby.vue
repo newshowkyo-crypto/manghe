@@ -1,6 +1,6 @@
 <template>
   <div class="br-lobby">
-    <van-nav-bar title="Batalla Real" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.br_lobby')" left-arrow @click-left="$router.back()" />
     <div class="content">
       <div class="hero">
         <!-- 空态：没有房间时用 br.no_rooms 取代「QUEDAN / Premio actual」两行 -->

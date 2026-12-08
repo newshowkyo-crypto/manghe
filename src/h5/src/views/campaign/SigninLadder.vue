@@ -1,6 +1,6 @@
 <template>
   <div class="sg-page">
-    <van-nav-bar title="Check-in de 7 días" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.signin_ladder')" left-arrow @click-left="$router.back()" />
     <div class="sg-body">
       <div class="streak">Racha: <b>{{ streak }}</b> día(s)</div>
       <div class="steps">

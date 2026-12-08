@@ -1,6 +1,6 @@
 <template>
   <div class="up-index">
-    <van-nav-bar title="Mejorar premio" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.upgrade')" left-arrow @click-left="$router.back()" />
     <div class="content">
       <div class="card" v-if="prize">
         <h3>Stake</h3>

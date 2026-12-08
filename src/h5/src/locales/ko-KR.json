@@ -118,7 +118,17 @@
     "pt_ranking": "리더보드",
     "news_content": "뉴스",
     "pick_order": "픽업 주문",
-    "transfer_log": "이체 기록"
+    "transfer_log": "이체 기록",
+    "br_lobby": "Batalla Real",
+    "br_room": "Sala de Batalla Real",
+    "br_tournament": "Torneo de Supervivencia",
+    "box_rain": "Lluvia de cajas",
+    "leaderboard": "Top ganadores de hoy",
+    "signin_ladder": "Check-in de 7 días",
+    "battle_index": "Batalla de cajas",
+    "battle_room": "Sala de batalla",
+    "pvp_room": "PVP Sobre rojo",
+    "upgrade": "Mejorar premio"
   },
   "tabbar": {
     "home": "홈",

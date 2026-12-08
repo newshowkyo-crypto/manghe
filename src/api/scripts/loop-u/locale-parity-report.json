@@ -17,7 +17,7 @@
   "base": "es-MX",
   "per_pack": {
     "ar-AE": {
-      "keys": 2673,
+      "keys": 2683,
       "missing": 0,
       "extra": 12,
       "missing_sample": [],
@@ -33,35 +33,35 @@
       ]
     },
     "en-US": {
-      "keys": 2661,
+      "keys": 2671,
       "missing": 0,
       "extra": 0,
       "missing_sample": [],
       "extra_sample": []
     },
     "es-419": {
-      "keys": 2661,
+      "keys": 2671,
       "missing": 0,
       "extra": 0,
       "missing_sample": [],
       "extra_sample": []
     },
     "es-CL": {
-      "keys": 2661,
+      "keys": 2671,
       "missing": 0,
       "extra": 0,
       "missing_sample": [],
       "extra_sample": []
     },
     "es-CO": {
-      "keys": 2661,
+      "keys": 2671,
       "missing": 0,
       "extra": 0,
       "missing_sample": [],
       "extra_sample": []
     },
     "es-ES": {
-      "keys": 2673,
+      "keys": 2683,
       "missing": 0,
       "extra": 12,
       "missing_sample": [],
@@ -77,21 +77,21 @@
       ]
     },
     "es-MX": {
-      "keys": 2661,
+      "keys": 2671,
       "missing": 0,
       "extra": 0,
       "missing_sample": [],
       "extra_sample": []
     },
     "es-PE": {
-      "keys": 2661,
+      "keys": 2671,
       "missing": 0,
       "extra": 0,
       "missing_sample": [],
       "extra_sample": []
     },
     "ja-JP": {
-      "keys": 2673,
+      "keys": 2683,
       "missing": 0,
       "extra": 12,
       "missing_sample": [],
@@ -107,7 +107,7 @@
       ]
     },
     "ko-KR": {
-      "keys": 2673,
+      "keys": 2683,
       "missing": 0,
       "extra": 12,
       "missing_sample": [],
@@ -123,7 +123,7 @@
       ]
     },
     "pt-BR": {
-      "keys": 2673,
+      "keys": 2683,
       "missing": 0,
       "extra": 12,
       "missing_sample": [],
@@ -139,7 +139,7 @@
       ]
     },
     "zh-CN": {
-      "keys": 2673,
+      "keys": 2683,
       "missing": 0,
       "extra": 12,
       "missing_sample": [],
@@ -155,7 +155,7 @@
       ]
     },
     "zh-TW": {
-      "keys": 2673,
+      "keys": 2683,
       "missing": 0,
       "extra": 12,
       "missing_sample": [],

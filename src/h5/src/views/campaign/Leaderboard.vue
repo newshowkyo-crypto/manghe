@@ -1,6 +1,6 @@
 <template>
   <div class="lb-page">
-    <van-nav-bar title="Top ganadores de hoy" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.leaderboard')" left-arrow @click-left="$router.back()" />
     <div class="lb-body">
       <van-empty v-if="!loggedIn" :description="$t('common.login_to_view')"><van-button @click="$router.push('/login')">{{ $t('login.title') }}</van-button></van-empty>
       <van-empty v-else-if="!top.length" description="Aún no hay ganadores hoy" />

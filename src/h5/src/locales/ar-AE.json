@@ -118,7 +118,17 @@
     "pt_ranking": "لوحة المتصدرين",
     "news_content": "أخبار",
     "pick_order": "طلب الاستلام",
-    "transfer_log": "سجل التحويل"
+    "transfer_log": "سجل التحويل",
+    "br_lobby": "Batalla Real",
+    "br_room": "Sala de Batalla Real",
+    "br_tournament": "Torneo de Supervivencia",
+    "box_rain": "Lluvia de cajas",
+    "leaderboard": "Top ganadores de hoy",
+    "signin_ladder": "Check-in de 7 días",
+    "battle_index": "Batalla de cajas",
+    "battle_room": "Sala de batalla",
+    "pvp_room": "PVP Sobre rojo",
+    "upgrade": "Mejorar premio"
   },
   "tabbar": {
     "home": "الرئيسية",

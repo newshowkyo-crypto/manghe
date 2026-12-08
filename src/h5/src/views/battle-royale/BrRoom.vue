@@ -1,6 +1,6 @@
 <template>
   <div class="br-room">
-    <van-nav-bar title="Batalla Real" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.br_room')" left-arrow @click-left="$router.back()" />
     <div class="content" v-if="st">
       <div class="quedan">QUEDAN {{ aliveCount }}</div>
       <div class="pot">Premio: {{ mxMoney(st.pool_cents) }}</div>

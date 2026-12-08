@@ -1,6 +1,6 @@
 <template>
   <div class="bt-room">
-    <van-nav-bar title="Sala" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.battle_room')" left-arrow @click-left="$router.back()" />
     <div class="content" v-if="st">
       <div class="status">{{ roomStatusLabel(st.status) }} · Rondas: {{ st.rounds }}</div>
       <div class="entries">

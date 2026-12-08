@@ -1,6 +1,6 @@
 <template>
   <div class="bt-index">
-    <van-nav-bar title="Batalla de cajas" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.battle_index')" left-arrow @click-left="$router.back()" />
     <div class="content">
       <div class="card">
         <h3>⚔️ Crear batalla</h3>

@@ -1,6 +1,6 @@
 <template>
   <div class="pvp-room">
-    <van-nav-bar title="PVP Sobre rojo" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.pvp_room')" left-arrow @click-left="$router.back()" />
     <div class="content">
       <div class="pot">🧧 {{ fmt(2 * 10000) }} en juego</div>
       <div class="pvp-card" v-for="(p, i) in players" :key="i">

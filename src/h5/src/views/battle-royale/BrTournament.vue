@@ -1,6 +1,6 @@
 <template>
   <div class="trn-page">
-    <van-nav-bar title="Torneo de Supervivencia" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.br_tournament')" left-arrow @click-left="$router.back()" />
     <div class="content">
       <div class="hero">
         <div class="badge">🏆 CAMPEÓN DE LA SEMANA</div>

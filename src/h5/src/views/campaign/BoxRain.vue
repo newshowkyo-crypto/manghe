@@ -1,6 +1,6 @@
 <template>
   <div class="br-page">
-    <van-nav-bar title="Lluvia de cajas" left-arrow @click-left="$router.back()" />
+    <van-nav-bar :title="$t('nav.box_rain')" left-arrow @click-left="$router.back()" />
     <div class="br-body">
       <p>🏢 Cae una lluvia de cajas gratis en cada hora en punto. ¡20 disponibles por ronda, primero en llegar gana!</p>
       <van-button type="primary" block :loading="loading" @click="claim">Reclamar ahora</van-button>
