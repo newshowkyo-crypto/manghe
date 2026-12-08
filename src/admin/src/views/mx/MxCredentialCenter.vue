@@ -4,13 +4,13 @@
       <div>
         <p class="eyebrow">引导式配置</p>
         <h1>真实凭证中心</h1>
-        <p class="intro">此处保存收款、发货、短信、通知的真实账户与汇率。密钥自动加密ente. Esta pantalla nunca vuelve a mostrar un secreto guardado.</p>
+        <p class="intro">此处保存收款、发货、短信、通知的真实账户与汇率。密钥自动加密保存，本页面不会再次显示已保存的秘密。</p>
       </div>
       <el-tag type="warning" effect="dark" size="large">受保护操作</el-tag>
     </div>
 
     <el-alert class="notice" type="info" :closable="false" show-icon>
-      保存或撤销凭证需重新确认管理员密码。保存后可用「检查格式」复核。检查 no hace llamadas reales.
+      保存或撤销凭证需重新确认管理员密码。保存后可用「检查格式」复核，检查不会发起真实调用。
     </el-alert>
 
     <el-card class="auth-card">
@@ -55,7 +55,7 @@ function groupMessage(name) { return groupUi[name] || {} }
 
 const PROVIDER_META = {
   'psp.dlocal': ['dLocal 收款', '接收用户付款的账户 de usuarios.'],
-  'psp.generic': ['你的 PSP 收款', '渠道 propio o proveedor D0.'],
+  'psp.generic': ['你的 PSP 收款', '自建渠道或 D0 服务商。'],
   'payout.generic': ['支付记录 a usuarios', 'SPEI 出金账户.'],
   'tpl.skydropx': ['发货管理 con Skydropx', '运单号 y seguimiento de paquetes.'],
   'tpl.estafeta': ['发货管理 con Estafeta', '运单号 y seguimiento de paquetes.'],

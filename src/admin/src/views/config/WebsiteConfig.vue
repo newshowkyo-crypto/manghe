@@ -4,7 +4,7 @@
       <!-- Basic Info -->
       <el-tab-pane label="Basic Info" name="basic">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">APP Info</el-divider>
+          <el-divider content-position="left">APP 信息</el-divider>
           <el-form-item label="APPName">
             <el-input v-model="config.app_name" placeholder="APPName" />
           </el-form-item>
@@ -27,7 +27,7 @@
             <el-input v-model="config.kefu_image" placeholder="Customer ServiceQR Code URL" />
           </el-form-item>
 
-          <el-divider content-position="left">ShareConfiguration</el-divider>
+          <el-divider content-position="left">分享配置</el-divider>
           <el-form-item label="Scan CodeJoin GroupSwitch">
             <el-switch v-model="config.is_open_group_qrcode" :active-value="1" :inactive-value="0" />
           </el-form-item>
@@ -68,7 +68,7 @@
             <el-input v-model="config.matching_card_bg" placeholder="MatchCardBackground Icon URL" />
           </el-form-item>
 
-          <el-divider content-position="left">LinkConfiguration</el-divider>
+          <el-divider content-position="left">链接配置</el-divider>
           <el-form-item label="H5SacrificeLink">
             <el-input v-model="config.h5_url" placeholder="H5SacrificeLink" />
           </el-form-item>
@@ -85,7 +85,7 @@
             <el-input v-model="config.android_down_url" placeholder="Android Download URL" />
           </el-form-item>
 
-          <el-divider content-position="left">Icon Configuration</el-divider>
+          <el-divider content-position="left">图标配置</el-divider>
           <el-form-item label="CouponIcon">
             <el-input v-model="config.daily_coupon_icon" placeholder="CouponIcon URL" />
           </el-form-item>
@@ -96,7 +96,7 @@
             <el-input v-model="config.daily_balance_icon" placeholder="BalanceIcon URL" />
           </el-form-item>
 
-          <el-divider content-position="left">Mini ProgramConfiguration</el-divider>
+          <el-divider content-position="left">小程序配置</el-divider>
           <el-form-item label="Old Mini Program ID">
             <el-input v-model="config.old_wxamp_appid" placeholder="Old Mini Program ID" />
           </el-form-item>
@@ -118,17 +118,17 @@
       <!-- PaymentConfiguration -->
       <el-tab-pane label="PaymentConfiguration" name="payment">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">Alipay Configuration</el-divider>
+          <el-divider content-position="left">支付宝配置</el-divider>
           <el-form-item label="App Alipay">
             <el-radio-group v-model="config.app_alipay_status">
-              <el-radio :label="1">Enable</el-radio>
-              <el-radio :label="0">Close</el-radio>
+              <el-radio :label="1">启用</el-radio>
+              <el-radio :label="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="App Alipay 2">
             <el-radio-group v-model="config.app_alipay2_status">
-              <el-radio :label="1">Enable</el-radio>
-              <el-radio :label="0">Close</el-radio>
+              <el-radio :label="1">启用</el-radio>
+              <el-radio :label="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="Alipay App ID 1">
@@ -150,11 +150,11 @@
             <el-input v-model="config.app_alipay_rsaPublicKey2" type="textarea" placeholder="AlipayPublic Key 2" />
           </el-form-item>
 
-          <el-divider content-position="left">WeChatPaymentConfiguration</el-divider>
+          <el-divider content-position="left">微信支付配置</el-divider>
           <el-form-item label="AppWeChat">
             <el-radio-group v-model="config.app_wxpay_status">
-              <el-radio :label="1">Enable</el-radio>
-              <el-radio :label="0">Close</el-radio>
+              <el-radio :label="1">启用</el-radio>
+              <el-radio :label="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="WeChatMerchantID">
@@ -170,7 +170,7 @@
             <el-input v-model="config.app_wxpay_appkey" type="password" placeholder="WeChatAppKey" show-password />
           </el-form-item>
 
-          <el-divider content-position="left">WeChat OpenPlatform</el-divider>
+          <el-divider content-position="left">微信开放平台</el-divider>
           <el-form-item label="WeChat OpenPlatformID">
             <el-input v-model="config.app_wxopen_appid" placeholder="WeChat OpenPlatformID" />
           </el-form-item>
@@ -178,7 +178,7 @@
             <el-input v-model="config.app_wxopen_appkey" type="password" placeholder="WeChat OpenPlatformSecret Key" show-password />
           </el-form-item>
 
-          <el-divider content-position="left">Mobile Authentication</el-divider>
+          <el-divider content-position="left">实名认证</el-divider>
           <el-form-item label="appMobile AuthenticationAK">
             <el-input v-model="config.app_mobile_ak" placeholder="appMobile AuthenticationAK" />
           </el-form-item>
@@ -186,11 +186,11 @@
             <el-input v-model="config.app_mobile_sk" type="password" placeholder="appMobile AuthenticationSK" show-password />
           </el-form-item>
 
-          <el-divider content-position="left">Juhe Payment</el-divider>
+          <el-divider content-position="left">聚合支付</el-divider>
           <el-form-item label="AppJuhe Alipay">
             <el-radio-group v-model="config.app_juhepay_status">
-              <el-radio :label="1">Enable</el-radio>
-              <el-radio :label="0">Close</el-radio>
+              <el-radio :label="1">启用</el-radio>
+              <el-radio :label="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="Juhe Payment Merchant Number">
@@ -203,11 +203,11 @@
             <el-input v-model="config.juhepay_appkey" type="password" placeholder="Juhe Payment App Key" show-password />
           </el-form-item>
 
-          <el-divider content-position="left">Heepay Payment</el-divider>
+          <el-divider content-position="left">汇付支付</el-divider>
           <el-form-item label="App Heepay">
             <el-radio-group v-model="config.app_heepay_status">
-              <el-radio :label="1">Enable</el-radio>
-              <el-radio :label="0">Close</el-radio>
+              <el-radio :label="1">启用</el-radio>
+              <el-radio :label="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="Heepay Merchant Number">
@@ -222,7 +222,7 @@
       <!-- H5 PaymentConfiguration -->
       <el-tab-pane label="H5PaymentConfiguration" name="h5payment">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">H5 Alipay</el-divider>
+          <el-divider content-position="left">H5 支付宝</el-divider>
           <el-form-item label="H5AlipayMode">
             <el-radio-group v-model="config.h5_alipay_type">
               <el-radio :label="1">Alipay</el-radio>
@@ -239,7 +239,7 @@
             <el-input v-model="config.h5_alipay_rsaPublicKey" type="textarea" placeholder="H5AlipayPublic Key" />
           </el-form-item>
 
-          <el-divider content-position="left">H5 WeChatPayment</el-divider>
+          <el-divider content-position="left">H5 微信支付</el-divider>
           <el-form-item label="H5WeChatMode">
             <el-radio-group v-model="config.h5_wxpay_type">
               <el-radio :label="1">WeChat</el-radio>
@@ -259,7 +259,7 @@
             <el-input v-model="config.h5_wxpay_mchkey" type="password" placeholder="H5WeChatMerchantKEY" show-password />
           </el-form-item>
 
-          <el-divider content-position="left">FubeiPayment</el-divider>
+          <el-divider content-position="left">付贝支付</el-divider>
           <el-form-item label="Fubeiappid">
             <el-input v-model="config.fb_appid" placeholder="Fubeiappid" />
           </el-form-item>
@@ -273,8 +273,8 @@
           <el-divider content-position="left">Epay</el-divider>
           <el-form-item label="Epay Access Mode">
             <el-radio-group v-model="config.epay_alipay_status">
-              <el-radio :label="1">Enable</el-radio>
-              <el-radio :label="0">Close</el-radio>
+              <el-radio :label="1">启用</el-radio>
+              <el-radio :label="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="Epay API">
@@ -303,7 +303,7 @@
             <el-input v-model="config.express_delivery_customer" placeholder="Express100customer" />
           </el-form-item>
 
-          <el-divider content-position="left">SMSPay</el-divider>
+          <el-divider content-position="left">短信支付</el-divider>
           <el-form-item label="SMS Pay Account Number">
             <el-input v-model="config.sms_dxb_username" placeholder="SMS Pay Account Number" />
           </el-form-item>
@@ -319,11 +319,11 @@
       <!-- Home弹窗 -->
       <el-tab-pane label="HomeModal" name="popup">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">HomeModalConfiguration</el-divider>
+          <el-divider content-position="left">首页弹窗配置</el-divider>
           <el-form-item label="HomeModalSwitch">
             <el-radio-group v-model="config.is_open_index_pop">
-              <el-radio :label="1">Enable</el-radio>
-              <el-radio :label="0">Close</el-radio>
+              <el-radio :label="1">启用</el-radio>
+              <el-radio :label="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="HomeModalBackground Icon">
@@ -344,7 +344,7 @@
       <!-- SystemConfiguration -->
       <el-tab-pane label="SystemConfiguration" name="system">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">Prize and Full Reduction Configuration</el-divider>
+          <el-divider content-position="left">奖品与满减配置</el-divider>
           <el-form-item label="Prize Balance Ratio">
             <el-input v-model="config.pkinteger" placeholder="Prize Balance Ratio" />
           </el-form-item>
@@ -358,7 +358,7 @@
             <el-input v-model="config.ab_consumption_value" placeholder="B Interface Enable Items - Consumption Value" />
           </el-form-item>
 
-          <el-divider content-position="left">SystemAnnouncement</el-divider>
+          <el-divider content-position="left">系统公告</el-divider>
           <el-form-item label="SystemAnnouncement">
             <el-input v-model="config.system_notice" type="textarea" placeholder="SystemAnnouncement" />
           </el-form-item>
@@ -373,8 +373,8 @@
     </el-tabs>
 
     <div class="form-actions">
-      <el-button type="primary" @click="handleSave" :loading="saving">SaveConfiguration</el-button>
-      <el-button @click="handleReset">Reset</el-button>
+      <el-button type="primary" @click="handleSave" :loading="saving">保存配置</el-button>
+      <el-button @click="handleReset">重置</el-button>
     </div>
   </div>
 </template>

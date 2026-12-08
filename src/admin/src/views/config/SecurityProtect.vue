@@ -4,11 +4,11 @@
       <!-- 签名Configuration -->
       <el-tab-pane label="SignatureNameConfiguration" name="signature">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">OperationMode</el-divider>
+          <el-divider content-position="left">运营模式</el-divider>
           <el-form-item label="OperationMode">
             <el-radio-group v-model="config.observe_mode">
-              <el-radio :label="0">Close</el-radio>
-              <el-radio :label="1">Enable</el-radio>
+              <el-radio :label="0">关闭</el-radio>
+              <el-radio :label="1">启用</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="EnabledSignatureName">
@@ -29,7 +29,7 @@
       <!-- Rate限制 -->
       <el-tab-pane label="Rate Limiting" name="rate">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">Rate LimitingConfiguration</el-divider>
+          <el-divider content-position="left">限流配置</el-divider>
           <el-form-item label="EnabledRate Control">
             <el-switch v-model="config.rate_limit_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
@@ -72,14 +72,14 @@
       <!-- 风控Configuration -->
       <el-tab-pane label="Risk ControlConfiguration" name="risk">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">Risk ControlConfiguration</el-divider>
+          <el-divider content-position="left">风控配置</el-divider>
           <el-form-item label="EnabledRisk Control">
             <el-switch v-model="config.payment_risk_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="Risk ControlMode">
             <el-radio-group v-model="config.payment_risk_observe_mode">
-              <el-radio :label="0">Close</el-radio>
-              <el-radio :label="1">Enable</el-radio>
+              <el-radio :label="0">关闭</el-radio>
+              <el-radio :label="1">启用</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="Review Score">
@@ -138,8 +138,8 @@
     </el-tabs>
 
     <div class="form-actions">
-      <el-button type="primary" @click="handleSave" :loading="saving">SaveConfiguration</el-button>
-      <el-button @click="handleReset">Reset</el-button>
+      <el-button type="primary" @click="handleSave" :loading="saving">保存配置</el-button>
+      <el-button @click="handleReset">重置</el-button>
     </div>
   </div>
 </template>

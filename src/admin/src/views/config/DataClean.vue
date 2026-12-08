@@ -1,8 +1,8 @@
 <template>
   <div class="data-clean">
     <div class="page-header">
-      <h2>SystemData Cleanup</h2>
-      <p class="subtitle">CleanExpiredLog、CacheandTemporaryData</p>
+      <h2>数据清理</h2>
+      <p class="subtitle">清理过期日志、缓存与临时文件</p>
     </div>
 
     <div class="clean-grid">
@@ -10,20 +10,20 @@
         <div class="clean-info">
           <div class="clean-name">{{ item.name }}</div>
           <div class="clean-desc">{{ item.desc }}</div>
-          <div class="clean-count">Current Records: {{ item.count }} items</div>
+          <div class="clean-count">当前记录：{{ item.count }} 条</div>
         </div>
-        <el-button type="danger" @click="handleClean(item)">Clean</el-button>
+        <el-button type="danger" @click="handleClean(item)">清理</el-button>
       </div>
     </div>
 
     <div class="section">
-      <h3>CleanLog</h3>
+      <h3>清理日志</h3>
       <el-table :data="logs" border>
         <el-table-column prop="id" label="ID" width="60" />
-        <el-table-column prop="action" label="Actions" width="150" />
-        <el-table-column prop="target" label="Target" width="200" />
-        <el-table-column prop="count" label="CleanQuantity" width="100" />
-        <el-table-column prop="created_at" label="Time" width="160" />
+        <el-table-column prop="action" label="操作" width="150" />
+        <el-table-column prop="target" label="目标" width="200" />
+        <el-table-column prop="count" label="清理数量" width="100" />
+        <el-table-column prop="created_at" label="时间" width="160" />
       </el-table>
     </div>
   </div>
@@ -35,12 +35,12 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import api from '../../utils/api'
 
 const cleanItems = ref([
-  { key: 'login_log', name: 'LoginLog', desc: 'Clean30days agoLoginRecords', count: 0 },
-  { key: 'operation_log', name: 'ActionsLog', desc: 'Clean90days agoActionsRecords', count: 0 },
-  { key: 'draw_audit', name: 'DrawAudit', desc: 'Clean180days agoDrawRecords', count: 0 },
-  { key: 'money_log', name: 'FundsLog', desc: 'Clean365days agoFundsRecords', count: 0 },
-  { key: 'cache', name: 'SystemCache', desc: 'CleanAllHasCacheFiles', count: 0 },
-  { key: 'temp', name: 'Temporary Files', desc: 'CleanUploadTemporary Files', count: 0 },
+  { key: 'login_log', name: '登录日志', desc: '清理 30 天前的登录记录', count: 0 },
+  { key: 'operation_log', name: '操作日志', desc: '清理 90 天前的操作记录', count: 0 },
+  { key: 'draw_audit', name: '开奖审计', desc: '清理 180 天前的开奖记录', count: 0 },
+  { key: 'money_log', name: '资金日志', desc: '清理 365 天前的资金记录', count: 0 },
+  { key: 'cache', name: '系统缓存', desc: '清理全部缓存文件', count: 0 },
+  { key: 'temp', name: '临时文件', desc: '清理上传临时文件', count: 0 },
 ])
 
 const logs = ref([])
@@ -53,18 +53,18 @@ const loadData = async () => {
       logs.value = res.data.logs || []
     }
   } catch (e) {
-    ElMessage.error('LoadingFailed: ' + e.message)
+    ElMessage.error('加载失败：' + e.message)
   }
 }
 
 const handleClean = async (item) => {
   try {
-    await ElMessageBox.confirm(`ConfirmClean「${item.name}」？ThisActionsIrreversible`, 'Warning', { type: 'warning' })
+    await ElMessageBox.confirm(`确认清理「${item.name}」？此操作不可恢复`, '警告', { type: 'warning' })
     const res = await api.post('/data_clean/execute', { key: item.key })
-    ElMessage.success(res.msg || 'CleanComplete')
+    ElMessage.success(res.msg || '清理完成')
     loadData()
   } catch (e) {
-    if (e !== 'cancel') ElMessage.error('CleanFailed: ' + e.message)
+    if (e !== 'cancel') ElMessage.error('清理失败：' + e.message)
   }
 }
 

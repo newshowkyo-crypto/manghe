@@ -32,7 +32,7 @@
   </el-card>
 
   <el-card class="block">
-    <template #header><b>DNS / TLS</b> (sonda y plantilla — el cambio real pertenece al registrador/nginx)</template>
+    <template #header><b>DNS / TLS</b> （探测与模板 — 实际变更由注册商/nginx 执行）</template>
     <el-form inline label-width="130px">
       <el-form-item label="域"><el-input v-model="dnsHost" style="width:220px" /></el-form-item>
       <el-form-item><el-button :loading="probing" @click="probeDns">DNS 探测</el-button></el-form-item>

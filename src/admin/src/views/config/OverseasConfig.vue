@@ -4,7 +4,7 @@
       <!-- 站点Configuration -->
       <el-tab-pane label="SiteConfiguration" name="site">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">SiteMode</el-divider>
+          <el-divider content-position="left">站点模式</el-divider>
           <el-form-item label="SiteMode">
             <el-select v-model="config.site_mode" placeholder="Select SiteMode" style="width: 300px">
               <el-option label="MultiSite" value="multi" />
@@ -51,7 +51,7 @@
           </template>
         </el-alert>
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">渠道es de pago (sin implementar)</el-divider>
+          <el-divider content-position="left">支付渠道（未实现）</el-divider>
           <el-form-item label="PaymentSwitch">
             <el-switch v-model="config.payment_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
@@ -118,7 +118,7 @@
       <!-- Login方式 -->
       <el-tab-pane label="LoginMethod" name="login">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">LoginMethodConfiguration</el-divider>
+          <el-divider content-position="left">登录方式配置</el-divider>
           <el-form-item label="EmailLogin">
             <el-switch v-model="config.email_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
@@ -149,7 +149,7 @@
       <!-- 合规Configuration -->
       <el-tab-pane label="ComplianceConfiguration" name="compliance">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">ComplianceSwitch</el-divider>
+          <el-divider content-position="left">合规开关</el-divider>
           <el-form-item label="TotalSwitch">
             <el-switch v-model="config.compliance_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
@@ -273,7 +273,7 @@
       <!-- 跟踪Configuration -->
       <el-tab-pane label="TrackingConfiguration" name="tracking">
         <el-form :model="config" label-width="160px" class="config-form">
-          <el-divider content-position="left">TrackingandStatistics</el-divider>
+          <el-divider content-position="left">追踪与统计</el-divider>
           <el-form-item label="EnabledTracking">
             <el-switch v-model="config.tracking_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
@@ -291,8 +291,8 @@
     </el-tabs>
 
     <div class="form-actions">
-      <el-button type="primary" @click="handleSave" :loading="saving">SaveConfiguration</el-button>
-      <el-button @click="handleReset">Reset</el-button>
+      <el-button type="primary" @click="handleSave" :loading="saving">保存配置</el-button>
+      <el-button @click="handleReset">重置</el-button>
     </div>
   </div>
 </template>

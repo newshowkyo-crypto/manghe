@@ -3,8 +3,8 @@
     <el-card>
       <template #header>
         <div style="display:flex;justify-content:space-between;align-items:center">
-          <span>ProbabilityVersionSnapshot</span>
-          <el-button type="primary" @click="loadList">Refresh</el-button>
+          <span>概率版本快照</span>
+          <el-button type="primary" @click="loadList">刷新</el-button>
         </div>
       </template>
       <el-table :data="list" border v-loading="loading">

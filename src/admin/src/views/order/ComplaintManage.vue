@@ -1,10 +1,10 @@
 <template>
   <div class="complaint-manage">
     <div class="page-header">
-      <h2>Complaints & After-sales</h2>
+      <h2>投诉与售后</h2>
       <div class="header-actions">
-        <el-button type="primary" @click="showConfig = true">ComplaintConfiguration</el-button>
-        <el-button @click="loadData">Refresh</el-button>
+        <el-button type="primary" @click="showConfig = true">投诉配置</el-button>
+        <el-button @click="loadData">刷新</el-button>
       </div>
     </div>
 
@@ -24,7 +24,7 @@
         <el-option label="Other" value="other" />
       </el-select>
       <el-input v-model="filter.keyword" placeholder="OrderNumber/User ID" clearable style="width: 200px" />
-      <el-button type="primary" @click="loadData">Search</el-button>
+      <el-button type="primary" @click="loadData">搜索</el-button>
     </div>
 
     <!-- 列表 -->
@@ -46,9 +46,9 @@
       <el-table-column prop="created_at" label="Time" width="160" />
       <el-table-column label="Actions" width="180" fixed="right">
         <template #default="{ row }">
-          <el-button size="small" @click="handleView(row)">View</el-button>
-          <el-button size="small" type="primary" @click="handleProcess(row)" v-if="row.status === 0">Processing</el-button>
-          <el-button size="small" type="success" @click="handleResolve(row)" v-if="row.status === 1">Resolve</el-button>
+          <el-button size="small" @click="handleView(row)">查看</el-button>
+          <el-button size="small" type="primary" @click="handleProcess(row)" v-if="row.status === 0">处理中</el-button>
+          <el-button size="small" type="success" @click="handleResolve(row)" v-if="row.status === 1">解决</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -67,20 +67,20 @@
     <!-- Details弹窗 -->
     <el-dialog v-model="detailVisible" title="ComplaintDetails" width="600px">
       <div v-if="current" class="detail-body">
-        <div class="detail-row"><span class="label">OrderNumber:</span>{{ current.order_no }}</div>
-        <div class="detail-row"><span class="label">User ID:</span>{{ current.user_id }}</div>
-        <div class="detail-row"><span class="label">Type:</span>{{ typeLabel(current.type) }}</div>
-        <div class="detail-row"><span class="label">Reason:</span>{{ current.reason }}</div>
-        <div class="detail-row"><span class="label">Description:</span>{{ current.description }}</div>
+        <div class="detail-row"><span class="label">订单号：</span>{{ current.order_no }}</div>
+        <div class="detail-row"><span class="label">用户 ID：</span>{{ current.user_id }}</div>
+        <div class="detail-row"><span class="label">类型：</span>{{ typeLabel(current.type) }}</div>
+        <div class="detail-row"><span class="label">原因：</span>{{ current.reason }}</div>
+        <div class="detail-row"><span class="label">描述：</span>{{ current.description }}</div>
         <div class="detail-row"><span class="label">状态：</span>{{ statusLabel(current.status) }}</div>
-        <div class="detail-row"><span class="label">Time:</span>{{ current.created_at }}</div>
+        <div class="detail-row"><span class="label">时间：</span>{{ current.created_at }}</div>
         <div class="detail-row" v-if="current.reply">
-          <span class="label">Reply:</span>{{ current.reply }}
+          <span class="label">回复：</span>{{ current.reply }}
         </div>
       </div>
       <template #footer>
-        <el-button @click="detailVisible = false">Close</el-button>
-        <el-button type="primary" @click="handleReply">Reply</el-button>
+        <el-button @click="detailVisible = false">关闭</el-button>
+        <el-button type="primary" @click="handleReply">回复</el-button>
       </template>
     </el-dialog>
 
@@ -102,8 +102,8 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="processVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="submitProcess">Submit</el-button>
+        <el-button @click="processVisible = false">取消</el-button>
+        <el-button type="primary" @click="submitProcess">提交</el-button>
       </template>
     </el-dialog>
 
@@ -112,25 +112,25 @@
       <el-form label-width="120px">
         <el-form-item label="AutomaticRefundThreshold">
           <el-input-number v-model="config.autoRefundThreshold" :min="0" :precision="2" />
-          <span class="tip">Exceed this amount requires manual review</span>
+          <span class="tip">超过该金额需人工审核</span>
         </el-form-item>
         <el-form-item label="ResponseTime">
           <el-input-number v-model="config.responseHours" :min="1" />
-          <span class="tip">hours</span>
+          <span class="tip">小时</span>
         </el-form-item>
         <el-form-item label="AllowComplaintType">
           <el-checkbox-group v-model="config.allowedTypes">
-            <el-checkbox label="goods">ProductIssue</el-checkbox>
-            <el-checkbox label="logistics">LogisticsIssue</el-checkbox>
-            <el-checkbox label="payment">PaymentIssue</el-checkbox>
-            <el-checkbox label="service">ServiceIssue</el-checkbox>
-            <el-checkbox label="other">Other</el-checkbox>
+            <el-checkbox label="goods">商品问题</el-checkbox>
+            <el-checkbox label="logistics">物流问题</el-checkbox>
+            <el-checkbox label="payment">支付问题</el-checkbox>
+            <el-checkbox label="service">服务问题</el-checkbox>
+            <el-checkbox label="other">其他</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showConfig = false">Cancel</el-button>
-        <el-button type="primary" @click="saveConfig">Save</el-button>
+        <el-button @click="showConfig = false">取消</el-button>
+        <el-button type="primary" @click="saveConfig">保存</el-button>
       </template>
     </el-dialog>
   </div>

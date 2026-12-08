@@ -2,7 +2,7 @@
   <h2>上线配置中心</h2>
 
   <el-card class="block" v-loading="loading">
-    <template #header><b>就绪度概览</b> (misma fuente que CLI)</template>
+    <template #header><b>就绪度概览</b> （与 CLI 同一数据源）</template>
     <el-tag v-if="dash" :type="dash.summary === 'ok' ? 'success' : 'danger'">{{ dash.summary.toUpperCase() }}</el-tag>
     <el-table v-if="dash" :data="dash.checks" size="small" style="margin-top:12px">
       <el-table-column prop="id" label="检查项" width="140" />
@@ -42,7 +42,7 @@
   </el-card>
 
   <el-card class="block">
-    <template #header><b>渠道方es — estado por grupo</b></template>
+    <template #header><b>渠道分组 — 按组显示状态</b></template>
     <div v-for="(g, name) in providers" :key="name" style="margin-bottom:10px">
       <b>{{ name }}</b>
       <el-tag :type="g.active ? 'success' : 'info'" size="small" style="margin:0 8px">{{ g.active ? '已启用' : 'in已启用' }}</el-tag>

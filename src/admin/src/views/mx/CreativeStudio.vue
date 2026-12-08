@@ -1,7 +1,7 @@
 <template>
   <div class="creative-studio">
     <el-card>
-      <template #header><b>Generador de creativos MX</b> (datos ofuscados; demo sin datos)</template>
+      <template #header><b>Generador de creativos MX</b> （数据已脱敏；演示数据不落库）</template>
       <el-form inline>
         <el-form-item label="活动">
           <el-select v-model="campaign" style="width: 160px">
