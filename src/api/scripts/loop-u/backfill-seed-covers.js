@@ -34,7 +34,19 @@ const tx = db.transaction(() => {
     const r = updBox.run(url, Number(id));
     boxesFilled += r.changes;
   }
-  console.log('[backfill-seed-covers] goods filled=' + filled + ' kept=' + kept + ' boxes filled=' + boxesFilled);
+  // X15（LOOP-X）：盒内槽位图回填——blind_box_goods.goods_image 取槽位引用奖品（mx_meta.goods_id）的 manifest URL（幂等只填 NULL）
+  let slotsFilled = 0;
+  const slots = db.prepare("SELECT id, mx_meta FROM blind_box_goods WHERE mx_meta IS NOT NULL AND (goods_image IS NULL OR goods_image='')").all();
+  const updSlot = db.prepare('UPDATE blind_box_goods SET goods_image=? WHERE id=?');
+  for (const s of slots) {
+    try {
+      const gid = String(JSON.parse(s.mx_meta).goods_id || '');
+      const entry = manifest.goods[gid];
+      if (entry && entry.url) { updSlot.run(entry.url, s.id); slotsFilled++; }
+    } catch { /* mx_meta 解析失败跳过 */ }
+  }
+
+  console.log('[backfill-seed-covers] goods filled=' + filled + ' kept=' + kept + ' boxes filled=' + boxesFilled + ' slots filled=' + slotsFilled);
   try {
     db.prepare("INSERT INTO admin_log (admin_id, action, url, ip, created_at) VALUES (1, 'backfill-seed-covers', 'scripts/loop-u/backfill-seed-covers.js', 'loop-u', datetime('now'))").run();
   } catch { /* 审计列差异不阻塞 */ }
