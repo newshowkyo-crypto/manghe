@@ -1,13 +1,8 @@
 // currency.js — 多币种底座（LOOP-E04 / D-E1 冻结决策）
 // 全链金额=本币 minor unit 整数 BIGINT：MXN/PEN 2 位小数（×100），COP/CLP 0 位（整数元）
 // 商户利一律 Math.floor；格式化按国别（0 位币不带小数点）
-const CURRENCIES = {
-  MXN: { code: 'MXN', minor: 2, symbol: 'MX$' },
-  COP: { code: 'COP', minor: 0, symbol: 'COP$' },
-  CLP: { code: 'CLP', minor: 0, symbol: 'CLP$' },
-  PEN: { code: 'PEN', minor: 2, symbol: 'S/' },
-  USD: { code: 'USD', minor: 2, symbol: 'US$' },
-};
+// V13（LOOP-U→V）：由共享契约派生（lib/shared-currencies.js 单一事实源），本文件不再自持表
+const { CURRENCIES, COUNTRY_CURRENCY, LOCALE_DISPLAY_CURRENCY } = require('./shared-currencies');
 
 function isSupported(code) {
   return !!CURRENCIES[String(code || '').toUpperCase()];
@@ -48,8 +43,7 @@ function formatMinor(code, minor) {
   return `${d.symbol}${thouComma(major)}.${dec}`;
 }
 
-/** 国家 → 币种（D-E1 绑定表；开放白名单四国） */
-const COUNTRY_CURRENCY = { MX: 'MXN', CO: 'COP', CL: 'CLP', PE: 'PEN' };
+/** 国家 → 币种（shared-currencies 派生） */
 function currencyForCountry(cc) {
   return COUNTRY_CURRENCY[String(cc || '').toUpperCase()] || null;
 }

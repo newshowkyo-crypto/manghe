@@ -1,28 +1,23 @@
-// 通用货币格式化工具 - 根据 locale 动态显示货币符号
-// 支持十种语言的货币格式；MX 站默认 es-MX → MXN（J22）
+// 通用货币格式化工具 - V13（LOOP-V）：展示币由共享契约派生（src/api/lib/shared-currencies.js 单一事实源）。
+// 关键契约：界面语言可以任意（13 语言），但**展示币必须落在交易白名单内**（MXN/COP/CLP/PEN/USD）——
+// 不允许出现「界面显示 CNY/JPY 可支付而后端拒绝」的币种。非白名单 locale 一律回落本站主币 MXN。
+// 展示币 ≠ 结算币：结算币由会员 currency_code 注册时锁定（API lib/currency.applyMemberCurrency）。
 
-const LOCALE_CURRENCY_MAP = {
-  'es-MX': { currency: 'MXN', symbol: 'MX$', locale: 'es-MX' },
-  'es-419': { currency: 'MXN', symbol: 'MX$', locale: 'es-419' },
-  'zh-CN': { currency: 'CNY', symbol: '¥', locale: 'zh-CN' },
-  'zh-TW': { currency: 'TWD', symbol: 'NT$', locale: 'zh-TW' },
-  'en-US': { currency: 'USD', symbol: '$', locale: 'en-US' },
-  'ja-JP': { currency: 'JPY', symbol: '¥', locale: 'ja-JP' },
-  'es-ES': { currency: 'EUR', symbol: '€', locale: 'es-ES' },
-  'pt-BR': { currency: 'BRL', symbol: 'R$', locale: 'pt-BR' },
-  'ko-KR': { currency: 'KRW', symbol: '₩', locale: 'ko-KR' },
-  'ar-AE': { currency: 'AED', symbol: 'د.إ', locale: 'ar-AE' },
-}
+import { LOCALE_DISPLAY_CURRENCY, CURRENCIES } from './shared-currency-contract'
+
+const SYMBOLS = Object.fromEntries(Object.entries(CURRENCIES).map(([code, def]) => [code, def.symbol]))
+const LOCALES = Object.keys(LOCALE_DISPLAY_CURRENCY)
 
 const DEFAULT_LOCALE = 'es-MX' // MX 站主币 MXN（J22）
 
 /**
- * 获取当前 locale 的货币配置
+ * 获取当前 locale 的货币配置（展示币白名单内；未知回落 MXN）
  * @param {string} locale - 语言代码
  * @returns {object} 货币配置 { currency, symbol, locale }
  */
 export function getCurrencyConfig(locale) {
-  return LOCALE_CURRENCY_MAP[locale] || LOCALE_CURRENCY_MAP[DEFAULT_LOCALE]
+  const code = LOCALE_DISPLAY_CURRENCY[locale] || 'MXN'
+  return { currency: code, symbol: SYMBOLS[code], locale: locale || DEFAULT_LOCALE }
 }
 
 /**
@@ -91,10 +86,8 @@ export function formatDate(date, locale, options = {}) {
   const d = date instanceof Date ? date : new Date(date)
   if (isNaN(d.getTime())) return ''
 
-  const config = getCurrencyConfig(locale)
-
   try {
-    return new Intl.DateTimeFormat(config.locale, {
+    return new Intl.DateTimeFormat(locale || DEFAULT_LOCALE, {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
@@ -113,7 +106,7 @@ export function formatDate(date, locale, options = {}) {
  * 格式化日期时间
  * @param {Date|string|number} date - 日期
  * @param {string} locale - 语言代码
- * @returns {string} 格式化后的日期时间字符串
+ * @returns {string} 格式化后的日期字符串
  */
 export function formatDateTime(date, locale) {
   return formatDate(date, locale, {
@@ -137,10 +130,8 @@ export function formatNumber(value, locale, decimals = 2) {
   const numValue = Number(value)
   if (!Number.isFinite(numValue)) return '0'
 
-  const config = getCurrencyConfig(locale)
-
   try {
-    return new Intl.NumberFormat(config.locale, {
+    return new Intl.NumberFormat(locale || DEFAULT_LOCALE, {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
     }).format(numValue)

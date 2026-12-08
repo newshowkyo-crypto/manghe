@@ -129,7 +129,7 @@ export function getSiteCurrencies(siteId = null) {
 // 获取站点默认币种
 export function getSiteDefaultCurrency(siteId = null) {
   const site = siteId ? SITES[siteId] : getCurrentSite()
-  return site ? site.defaultCurrency : 'CNY'
+  return site ? site.defaultCurrency : 'MXN' // V13：白名单兜底（原 CNY 遗留）
 }
 
 // 获取站点时区
