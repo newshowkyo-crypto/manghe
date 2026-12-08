@@ -65,7 +65,8 @@ function hashFile(abs) {
 
 /** V17（LOOP-V）：内置素材索引——base/assets 与 h5/public/assets 两棵树（排除 uploads 与 images/assets 嵌套垃圾）。 */
 const BUILTIN_ROOTS = [
-  { tree: 'mx_generated', root: path.join(__dirname, '../../assets'), urlBase: '/assets' },
+  // W08（LOOP-W）：mx_generated 树 root 应为 base/assets（与 index.js ASSETS_DIR 同源）——原 '../../assets' 从 routes/ 解析成 base/src/assets（不存在），整树 0 条进索引
+  { tree: 'mx_generated', root: path.join(__dirname, '../../../assets'), urlBase: '/assets' },
   { tree: 'h5_public', root: path.join(__dirname, '../../h5/public/assets'), urlBase: '/assets' },
 ];
 function scanBuiltin() {
