@@ -10,6 +10,11 @@
             <el-option label="音频" value="audio" />
             <el-option label="孤儿素材（无引用）" value="orphan" />
           </el-select>
+          <el-select v-model="source" style="width: 150px" @change="load">
+            <el-option label="全部来源" value="" />
+            <el-option label="运营上传" value="upload" />
+            <el-option label="内置素材" value="builtin" />
+          </el-select>
           <el-button @click="load">刷新</el-button>
         </div>
         <div class="toolbar-right summary">
@@ -35,7 +40,7 @@
         </el-table-column>
         <el-table-column label="来源" width="110">
           <template #default="{ row }">
-            <el-tag size="small" :type="row.db_recorded ? 'success' : 'warning'">{{ row.db_recorded ? '上传记录' : '目录孤儿' }}</el-tag>
+            <el-tag size="small" :type="row.db_recorded ? 'success' : 'warning'">{{ row.builtin ? (row.builtin_tree === 'mx_generated' ? '内置·生成' : '内置·前台') : (row.db_recorded ? '上传记录' : '目录孤儿') }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="引用" width="150">
@@ -77,6 +82,7 @@ const page = ref(1)
 const pageSize = 20
 const search = ref('')
 const type = ref('all')
+const source = ref('')
 const summary = ref(null)
 
 const formatBytes = (b) => {
@@ -90,7 +96,7 @@ const formatDateTime = (v) => (v ? String(v).replace('T', ' ').slice(0, 19) : '�
 async function load() {
   loading.value = true
   try {
-    const res = await api.get('/assets/list', { params: { search: search.value, type: type.value, page: page.value, limit: pageSize } })
+    const res = await api.get('/assets/list', { params: { search: search.value, type: type.value, source: source.value, page: page.value, limit: pageSize } })
     list.value = res.data || []
     total.value = res.count || 0
   } catch { list.value = []; total.value = 0 }

@@ -63,10 +63,44 @@ function hashFile(abs) {
   } catch { return null; }
 }
 
+/** V17（LOOP-V）：内置素材索引——base/assets 与 h5/public/assets 两棵树（排除 uploads 与 images/assets 嵌套垃圾）。 */
+const BUILTIN_ROOTS = [
+  { tree: 'mx_generated', root: path.join(__dirname, '../../assets'), urlBase: '/assets' },
+  { tree: 'h5_public', root: path.join(__dirname, '../../h5/public/assets'), urlBase: '/assets' },
+];
+function scanBuiltin() {
+  const out = [];
+  const SKIP_RE = /(^|\/)(uploads|images\/assets)\//; // uploads 与嵌套垃圾不进内置索引
+  const MIME_BY_EXT = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+  for (const { tree, root, urlBase } of BUILTIN_ROOTS) {
+    const visit = (dir) => {
+      let entries;
+      try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+      for (const e of entries) {
+        const abs = path.join(dir, e.name);
+        if (e.isDirectory()) { visit(abs); continue; }
+        const rel = path.relative(root, abs).replace(/\\/g, '/');
+        const url = urlBase + '/' + rel;
+        if (SKIP_RE.test(url)) continue;
+        const ext = path.extname(e.name).toLowerCase();
+        const mime = MIME_BY_EXT[ext];
+        if (!mime) continue; // 只索引媒体文件
+        let st; try { st = fs.statSync(abs); } catch { continue; }
+        out.push({
+          filename: rel, url, bytes: st.size, mtime: st.mtimeMs, mime,
+          db_recorded: false, builtin: true, builtin_tree: tree,
+        });
+      }
+    };
+    visit(root);
+  }
+  return out;
+}
+
 router.get('/assets/list', adminAuth, as('upload_file', 'list'), (req, res) => {
   const db = getDB();
-  const { search = '', type = '', page = '1', limit = '20' } = req.query;
-  // 1) DB 记录
+  const { search = '', type = '', page = '1', limit = '20', source = '' } = req.query;
+  // 1) DB 记录（运营上传）
   const rows = db.prepare('SELECT id, filename, filepath, size, mime, upload_type, created_at FROM upload_file ORDER BY id DESC').all()
     .map((r) => ({
       id: r.id, filename: r.filename, url: '/uploads/' + r.filename, bytes: r.size, mime: r.mime,
@@ -78,7 +112,11 @@ router.get('/assets/list', adminAuth, as('upload_file', 'list'), (req, res) => {
   const recorded = new Set(rows.map((r) => r.filename));
   const orphans = scanUploadsDir().filter((f) => !recorded.has(f.filename))
     .map((f) => ({ ...f, id: null, upload_type: null, created_at: null, class: MIME_CLASS[f.mime] || 'other', hash: null, db_recorded: false }));
-  let all = [...rows, ...orphans];
+  // 3) V17：内置素材（mx_generated / h5_public 两棵树，可查询可预览）
+  const builtins = scanBuiltin().map((f) => ({
+    ...f, id: null, upload_type: null, created_at: null, class: MIME_CLASS[f.mime] || 'other', hash: hashFile(path.join(__dirname, '../../../', f.url.slice(1))),
+  }));
+  let all = [...rows, ...orphans, ...builtins];
   // 3) 引用数反查（URL 精确匹配四张内容表）
   const refStmt = {
     goods: db.prepare("SELECT COUNT(*) c FROM goods WHERE cover_image=? OR cover=?"),
@@ -100,6 +138,8 @@ router.get('/assets/list', adminAuth, as('upload_file', 'list'), (req, res) => {
   if (search) all = all.filter((f) => f.filename.toLowerCase().includes(String(search).toLowerCase()));
   if (type && type !== 'all') all = all.filter((f) => f.class === type);
   if (type === 'orphan') all = all.filter((f) => f.orphan);
+  if (source === 'builtin') all = all.filter((f) => f.builtin);
+  if (source === 'upload') all = all.filter((f) => !f.builtin);
   const p = Math.max(1, Number(page) || 1);
   const lim = Math.min(100, Math.max(1, Number(limit) || 20));
   const total = all.length;
