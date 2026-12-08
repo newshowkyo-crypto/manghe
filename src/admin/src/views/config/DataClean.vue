@@ -49,7 +49,12 @@ const loadData = async () => {
   try {
     const res = await api.get('/data_clean/list')
     if (res.code === 200 && res.data) {
-      cleanItems.value = res.data.items || []
+      // X07（LOOP-X）：本地中文表为显示事实源（G-61 后台 API 零中文 + U31 后台中文双契约）；API 仅回填 count
+      const apiItems = res.data.items || []
+      cleanItems.value = cleanItems.value.map((local) => {
+        const remote = apiItems.find((r) => r.key === local.key)
+        return remote ? { ...local, count: remote.count } : local
+      })
       logs.value = res.data.logs || []
     }
   } catch (e) {

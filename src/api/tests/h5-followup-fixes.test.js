@@ -442,7 +442,7 @@ test('追加修复 3｜Home.vue：游客不请求 /campaign/leaderboard（公告
     const TOP = [{ who: 'Ana', prize: 'iPhone' }];
     const api = fakeApi((m, url) => (url === '/campaign/leaderboard' ? { code: 200, data: { top: TOP } } : { code: 200, data: { banners: [] } }));
     const { comp } = loadComponent('views/Home.vue', {
-      vue: vueWithMounted(mounted), 'vue-router': { useRouter: () => ({ push() {} }) }, '../utils/api': { default: api },
+      vue: vueWithMounted(mounted), 'vue-router': { useRouter: () => ({ push() {} }) }, '../utils/api': { default: api }, '../components/common/LanguagePicker.vue': { default: { render: () => null } }, // X09：语言入口桩
       '../components/home/MxBoxCard.vue': { default: {} }, '../components/home/ActivityBanner.vue': { default: {} }, '../components/home/DailyFreeTimer.vue': { default: {} }, '../components/home/TopWinners.vue': { default: {} },
     });
     const state = loggedIn ? '登录后' : '游客';
@@ -1358,7 +1358,7 @@ test('LOOP-K N04｜MyOrders.vue：请求 /fair/opens 且不再请求旧商城订
 });
 
 test('LOOP-K N04｜Home.vue：全部按钮在页内展开（不再指向 /shop）；仍只有一个 onMounted', () => {
-  const loaded = loadComponent('views/Home.vue', { vue: vueWithMounted([]), 'vue-router': { useRouter: () => ({ push() {} }) }, 'vue-i18n': { useI18n: () => ({ t: (k) => k }) }, '../utils/api': { default: fakeApi() }, '../components/home/MxBoxCard.vue': { default: {} }, '../components/home/ActivityBanner.vue': { default: {} }, '../components/home/DailyFreeTimer.vue': { default: {} }, '../components/home/TopWinners.vue': { default: {} } });
+  const loaded = loadComponent('views/Home.vue', { vue: vueWithMounted([]), 'vue-router': { useRouter: () => ({ push() {} }) }, 'vue-i18n': { useI18n: () => ({ t: (k) => k }) }, '../utils/api': { default: fakeApi() }, '../components/home/MxBoxCard.vue': { default: {} }, '../components/home/ActivityBanner.vue': { default: {} }, '../components/home/DailyFreeTimer.vue': { default: {} }, '../components/home/TopWinners.vue': { default: {} }, '../components/common/LanguagePicker.vue': { default: {} } });
   assert.ok(!loaded.source.includes('to="/shop"'), '首页不再跳 /shop');
   assert.ok(loaded.source.includes('showAll'), '「全部」改为页内展开');
   const onMounteds = loaded.source.match(/onMounted\(/g) || [];

@@ -91,6 +91,7 @@ async function mountHome({ systemResponse, systemThrows = false, calls }) {
   Object.defineProperty(globalThis, 'localStorage', { value: storageFake({}), configurable: true });
   const comp = evalModule(compiled ? compiled.content : descriptor.script.content, {
     vue: { ref, computed: vue.computed, watch: vue.watch, onMounted: (fn) => mountedFns.push(fn), onUnmounted: () => {} },
+    '../components/common/LanguagePicker.vue': { default: { render: () => null } }, // X09：语言入口桩
     '../utils/api': {
       default: {
         get: async (url) => {
