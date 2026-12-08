@@ -10,7 +10,7 @@ const { getDB } = require('../lib/db');
 const core = require('./readiness-core');
 
 function main() {
-  require('./require-db-path')('MX_DB_PATH'); // G-90
+  require('./lib/require-db-path')('MX_DB_PATH'); // G-90（W18：原 './require-db-path' 是坏引用——模块在 scripts/lib/，脚本此前无法直接运行）
   if (String(process.env.NODE_ENV) !== 'production') {
     console.log('=== 非生产模式：未执行生产自检（模拟通道可用；生产环境必须 NODE_ENV=production 且检查全过） ===');
     return;
