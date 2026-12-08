@@ -2101,7 +2101,7 @@
     "lord": "チャンピオン",
     "waiting_challenge": "チャレンジャー待ち",
     "challenger": "チャレンジャー",
-    "battle_count": "このアリーナで{battle_count}回のバトル",
+    "battle_count": "このアリーナで{count}回のバトル",
     "load_failed": "読み込みに失敗しました",
     "reload": "再読み込み",
     "empty": "アリーナ報酬がありません",
