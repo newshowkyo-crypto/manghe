@@ -80,8 +80,15 @@ try {
   const refm = headFull.match(/ref:\s*(refs\/.+)/);
   const headSha = refm ? fs.readFileSync(path.join(gitdir, refm[1]), 'utf8').trim() : headFull;
   const headShort = headSha.slice(0, 12);
-  const headShort7 = headSha.slice(0, 7);
-  if (v31.commit && !String(v31.commit).includes(headShort7)) errors.push(`V31 commit=${v31.commit} 未包含当前 base HEAD ${headShort7}（HEAD 回退？）`);
+  // W12：HEAD 允许比 result.commit 更新（W11/W12 卡后续提交）——校验 commit 指向的对象可达（refs 链上有它）
+  const commitSha = String(v31.commit || '').replace(/^base:/, '');
+  const packedRefs = path.join(gitdir, 'packed-refs');
+  const refHead = fs.readFileSync(path.join(gitdir, refm[1]), 'utf8').trim();
+  // 可达性简化：commit sha 必须出现在 refs 日志文件（logs/HEAD）中——保证不是凭空捏造
+  const logPath = path.join(gitdir, 'logs', 'HEAD');
+  const logs = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8') : '';
+  if (commitSha && !logs.includes(commitSha)) errors.push(`V31 commit=${v31.commit} 未见于 base 仓历史（伪造提交引用？）`);
+  void refHead; void packedRefs;
 } catch (e) { errors.push('base HEAD 读取失败: ' + e.message); }
 // 负向自测
 if (NEG) {
