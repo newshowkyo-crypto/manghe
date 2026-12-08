@@ -4,12 +4,16 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 
-test('E16：money.js 常量表与 api currency.js 一致', () => {
+test('E16：money.js 常量表与 api currency.js 一致（V13：api 侧改由 shared-currencies 派生，镜像断言改对 shared 源 + 运行时重导出）', () => {
   const h5Src = fs.readFileSync(path.resolve(__dirname, '../../h5/src/utils/money.js'), 'utf-8');
-  const apiSrc = fs.readFileSync(path.resolve(__dirname, '../lib/currency.js'), 'utf-8');
+  const apiMod = require('../lib/currency');
+  const sharedSrc = fs.readFileSync(path.resolve(__dirname, '../lib/shared-currencies.js'), 'utf-8');
   for (const [code, minor, symbol] of [['MXN', 2, 'MX$'], ['COP', 0, 'COP$'], ['CLP', 0, 'CLP$'], ['PEN', 2, 'S/'], ['USD', 2, 'US$']]) {
     assert.ok(h5Src.includes(`${code}: { code: '${code}', minor: ${minor}, symbol: '${symbol}'`), `money.js ${code} 行一致`);
-    assert.ok(apiSrc.includes(`${code}: { code: '${code}', minor: ${minor}, symbol: '${symbol}'`), `currency.js ${code} 行一致`);
+    // V13：API lib/currency.js 不再自持表，改断言共享源文件 + 运行时重导出
+    assert.ok(sharedSrc.includes(`${code}: { code: '${code}', minor: ${minor}, symbol: '${symbol}'`), `shared-currencies ${code} 行一致`);
+    assert.strictEqual(apiMod.CURRENCIES[code].minor, minor, `运行时 ${code} minor 一致`);
+    assert.strictEqual(apiMod.CURRENCIES[code].symbol, symbol, `运行时 ${code} symbol 一致`);
   }
 });
 

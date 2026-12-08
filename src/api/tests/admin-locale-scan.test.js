@@ -83,7 +83,7 @@ const IN_USE = [
   'views/statistics/OverallStatistics.vue', 'views/statistics/UserGameSummary.vue',
   'views/system/AuthManage.vue',
   // utils（缺省提示文案在扫描范围）
-  'utils/api.js', 'main.js', 'router/index.js',
+  'utils/api.js', 'utils/admin-msg-zh.js', 'main.js', 'router/index.js',
   // registry（单独判定 name/label/选项）
   'registry/pages.js',
 ];
@@ -150,6 +150,7 @@ test('U32 IN_USE 西语 UI 残留为 0、中文锚点在位（后台语言=中�
   const ES_UI = /\b(Buscar|Agregar|Limpiar|Eliminar selección|Exportar|Importar|Guardar|Cancelar|Editar|Sin datos|Subir imagen|Estado actualizado|Actualización correcta|Creación correcta|Exportación correcta|Importación correcta|La solicitud falló|Error de red|Bienvenido de nuevo|Escribe tu usuario|Sesión iniciada)\b/;
   for (const f of IN_USE) {
     if (f === 'registry/pages.js') continue; // 单独用例
+    if (f === 'utils/admin-msg-zh.js') continue; // W03：消息映射表是西语→中文的映射源，西语键是数据不是 UI；其防线由 admin-msg-zh-parity.test.js 单独承担
     const src = stripLineComments(fs.readFileSync(path.join(ADM_SRC, f), 'utf8'));
     const m = src.match(ES_UI);
     if (m) offenders.push(`${f}: 西语 UI 残留 "${m[0]}"`);

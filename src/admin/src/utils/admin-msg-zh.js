@@ -37,7 +37,9 @@ const EXACT = {
   'Caja no encontrada o desactivada': '盒子不存在或未上架',
   'Producto no encontrado': '奖品不存在',
   'Sin permiso para config_center.update': '没有配置中心的更新权限',
-  // 上架守卫（admin-mx / goods-msrp / admin-assets）
+  // 上架阻断面板（admin-assets V21/V23：码位形态，文案由前端拼）
+  DEMO_MSRP_SOURCE: '存在使用演示估值来源的奖品（占位 URL）——生产前须替换真实溯源。',
+    // 上架守卫（admin-mx / goods-msrp / admin-assets）
   'Suma de probabilidades ≠ 10000': '概率总和 ≠ 10000',
   'Sin slots en venta': '没有在售槽位',
   'Falta la portada de la caja': '盒子缺少封面图',

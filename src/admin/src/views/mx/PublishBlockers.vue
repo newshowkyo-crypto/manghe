@@ -38,8 +38,8 @@
         </el-table-column>
         <el-table-column label="阻断原因（上架被拒绝）" min-width="240">
           <template #default="{ row }">
-            <div v-for="b in row.blockers" :key="b.code" class="blocker-line"><el-tag type="danger" size="small">{{ b.code }}</el-tag> {{ b.msg }}</div>
-            <div v-for="p in row.pending" :key="p.code" class="blocker-line pending"><el-tag type="warning" size="small">{{ p.code }}</el-tag> {{ p.msg }}（待处理）</div>
+            <div v-for="b in row.blockers" :key="b.code" class="blocker-line"><el-tag type="danger" size="small">{{ b.code }}</el-tag> {{ blockerText(b) }}</div>
+            <div v-for="p in row.pending" :key="p.code" class="blocker-line pending"><el-tag type="warning" size="small">{{ p.code }}</el-tag> {{ blockerText(p) }}（待处理）</div>
             <span v-if="!row.blockers.length && !row.pending.length" class="ok-line">✓ 条件齐备</span>
           </template>
         </el-table-column>
@@ -68,6 +68,18 @@ function stateLabel(s) {
 }
 function rowClass({ row }) {
   return row.state === 'blocked' ? 'row-blocked' : (row.state === 'pending' ? 'row-pending' : '')
+}
+
+// W03（LOOP-W）：V21/V23 起 API 只发 {code, count}（G-61 零中文——文案由前端拼），西语句仍走 adminMsgZh。
+// 优先级：页面按 code 拼装（带数字参数）> adminMsgZh 整句映射 > 原样展示。
+import { adminMsgZh } from '../../utils/admin-msg-zh'
+function blockerText(item) {
+  if (!item) return ''
+  if (item.code === 'DEMO_MSRP_SOURCE' && item.count != null) {
+    return `有 ${item.count} 个奖品使用演示估值来源（占位 URL）——生产前须替换真实溯源`
+  }
+  if (item.msg) return adminMsgZh(item.msg) || item.msg
+  return item.msg || ''
 }
 
 async function load() {
