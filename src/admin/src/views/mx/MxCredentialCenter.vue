@@ -54,13 +54,13 @@ const groupUi = reactive({})
 function groupMessage(name) { return groupUi[name] || {} }
 
 const PROVIDER_META = {
-  'psp.dlocal': ['dLocal 收款', '接收用户付款的账户 de usuarios.'],
+  'psp.dlocal': ['dLocal 收款', '接收用户付款的用户账户。'],
   'psp.generic': ['你的 PSP 收款', '自建渠道或 D0 服务商。'],
   'payout.generic': ['支付记录 a usuarios', 'SPEI 出金账户.'],
-  'tpl.skydropx': ['发货管理 con Skydropx', '运单号 y seguimiento de paquetes.'],
-  'tpl.estafeta': ['发货管理 con Estafeta', '运单号 y seguimiento de paquetes.'],
+  'tpl.skydropx': ['Skydropx 发货', '运单号与包裹跟踪。'],
+  'tpl.estafeta': ['Estafeta 发货', '运单号与包裹跟踪。'],
 }
-const CHANNEL_META = { sms: ['SMS', '手机接入代码。'], push: ['Notificaciones', 'Avisos del navegador.'], fx: ['汇率', 'Fuente para reportes y conversiones.'] }
+const CHANNEL_META = { sms: ['SMS', '手机接入代码。'], push: ['推送通知', '浏览器通知凭证。'], fx: ['汇率', '报表与换汇的数据源。'] }
 
 const providerGroups = computed(() => {
   const groups = Object.entries(providerData.value).map(([name, data]) => makeGroup(name, data, PROVIDER_META[name]))
