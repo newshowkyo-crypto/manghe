@@ -2,47 +2,47 @@
   <div class="overseas-config">
     <el-tabs v-model="activeTab" type="border-card">
       <!-- 站点Configuration -->
-      <el-tab-pane label="SiteConfiguration" name="site">
+      <el-tab-pane label="站点配置" name="site">
         <el-form :model="config" label-width="160px" class="config-form">
           <el-divider content-position="left">站点模式</el-divider>
-          <el-form-item label="SiteMode">
+          <el-form-item label="站点模式">
             <el-select v-model="config.site_mode" placeholder="Select SiteMode" style="width: 300px">
-              <el-option label="MultiSite" value="multi" />
-              <el-option label="SingleSite" value="single" />
+              <el-option label="多站点" value="multi" />
+              <el-option label="单站点" value="single" />
             </el-select>
           </el-form-item>
-          <el-form-item label="DefaultLanguage">
+          <el-form-item label="默认语言">
             <el-input v-model="config.default_locale" placeholder="DefaultLanguage" />
           </el-form-item>
-          <el-form-item label="SupportedLanguage">
+          <el-form-item label="支持的语言">
             <el-input v-model="config.supported_locales" placeholder="SupportedLanguage（comma separated）" />
           </el-form-item>
-          <el-form-item label="DefaultCurrency">
+          <el-form-item label="默认币种">
             <el-input v-model="config.default_currency" placeholder="DefaultCurrency" />
           </el-form-item>
-          <el-form-item label="SupportedCurrency">
+          <el-form-item label="支持的币种">
             <el-input v-model="config.supported_currencies" placeholder="SupportedCurrency（comma separated）" />
           </el-form-item>
-          <el-form-item label="CurrencySymbol">
+          <el-form-item label="币种符号">
             <el-input v-model="config.currency_symbol" placeholder="CurrencySymbol" />
           </el-form-item>
-          <el-form-item label="Country Code">
+          <el-form-item label="国家代码">
             <el-input v-model="config.country_code" placeholder="Country Code" />
           </el-form-item>
-          <el-form-item label="Country">
+          <el-form-item label="国家">
             <el-input v-model="config.country" placeholder="Country" />
           </el-form-item>
-          <el-form-item label="Timezone">
+          <el-form-item label="时区">
             <el-input v-model="config.timezone" placeholder="Timezone" />
           </el-form-item>
-          <el-form-item label="PaymentMethod">
+          <el-form-item label="支付方式">
             <el-input v-model="config.payment_methods" placeholder="PaymentMethod（comma separated）" />
           </el-form-item>
         </el-form>
       </el-tab-pane>
 
       <!-- Payment开关 -->
-      <el-tab-pane label="PaymentSwitch" name="payment">
+      <el-tab-pane label="支付开关" name="payment">
         <el-alert type="warning" :closable="false" style="margin-bottom: 16px">
           <template #title>
             <strong>注意：</strong>以下支付渠道<strong>未实现</strong>。系统仅使用 MX 渠道（SPEI/OXXO，经服务商）。
@@ -52,22 +52,22 @@
         </el-alert>
         <el-form :model="config" label-width="160px" class="config-form">
           <el-divider content-position="left">支付渠道（未实现）</el-divider>
-          <el-form-item label="PaymentSwitch">
+          <el-form-item label="支付开关">
             <el-switch v-model="config.payment_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="StripeSecret Key">
+          <el-form-item label="Stripe 密钥">
             <el-input v-model="config.stripe_secret_key" type="password" placeholder="StripeSecret Key" show-password />
           </el-form-item>
-          <el-form-item label="WebhookSecret Key">
+          <el-form-item label="Webhook 密钥">
             <el-input v-model="config.stripe_webhook_secret" type="password" placeholder="WebhookSecret Key" show-password />
           </el-form-item>
-          <el-form-item label="StripeCurrency">
+          <el-form-item label="Stripe 币种">
             <el-input v-model="config.stripe_currency" placeholder="StripeCurrency" />
           </el-form-item>
-          <el-form-item label="SuccessRedirect">
+          <el-form-item label="成功回跳">
             <el-input v-model="config.stripe_success_url" placeholder="SuccessRedirectURL" />
           </el-form-item>
-          <el-form-item label="CancelRedirect">
+          <el-form-item label="取消回跳">
             <el-input v-model="config.stripe_cancel_url" placeholder="CancelRedirectURL" />
           </el-form-item>
           <el-form-item label="PayPal Client ID">
@@ -76,28 +76,28 @@
           <el-form-item label="PayPal Secret">
             <el-input v-model="config.paypal_client_secret" type="password" placeholder="PayPal Secret" show-password />
           </el-form-item>
-          <el-form-item label="PayPalEnvironment">
+          <el-form-item label="PayPal 环境">
             <el-select v-model="config.paypal_env" placeholder="PayPalEnvironment" style="width: 300px">
-              <el-option label="Sandbox" value="sandbox" />
-              <el-option label="Production" value="live" />
+              <el-option label="沙箱" value="sandbox" />
+              <el-option label="生产" value="live" />
             </el-select>
           </el-form-item>
-          <el-form-item label="PayPalCurrency">
+          <el-form-item label="PayPal 币种">
             <el-input v-model="config.paypal_currency" placeholder="PayPalCurrency" />
           </el-form-item>
           <el-form-item label="PayPal H5DomainName">
             <el-input v-model="config.paypal_h5_url" placeholder="PayPal H5DomainName" />
           </el-form-item>
-          <el-form-item label="PayPalSuccessRedirect">
+          <el-form-item label="PayPal 成功回跳">
             <el-input v-model="config.paypal_success_url" placeholder="PayPalSuccessRedirect" />
           </el-form-item>
-          <el-form-item label="PayPalCancelRedirect">
+          <el-form-item label="PayPal 取消回跳">
             <el-input v-model="config.paypal_cancel_url" placeholder="PayPalCancelRedirect" />
           </el-form-item>
-          <el-form-item label="Mock Payment">
+          <el-form-item label="模拟支付">
             <el-switch v-model="config.payment_mock_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="Mock Secret">
+          <el-form-item label="模拟密钥">
             <el-input v-model="config.payment_mock_secret" type="password" placeholder="Mock Secret" show-password />
           </el-form-item>
           <el-form-item label="Google Client ID">
@@ -106,7 +106,7 @@
           <el-form-item label="Google Secret">
             <el-input v-model="config.google_client_secret" type="password" placeholder="Google Secret" show-password />
           </el-form-item>
-          <el-form-item label="Google Redirect URI">
+          <el-form-item label="Google 回跳 URI">
             <el-input v-model="config.google_redirect_uri" placeholder="Google Redirect URI" />
           </el-form-item>
           <el-form-item label="PayPal Webhook ID">
@@ -116,44 +116,44 @@
       </el-tab-pane>
 
       <!-- Login方式 -->
-      <el-tab-pane label="LoginMethod" name="login">
+      <el-tab-pane label="登录方式" name="login">
         <el-form :model="config" label-width="160px" class="config-form">
           <el-divider content-position="left">登录方式配置</el-divider>
-          <el-form-item label="EmailLogin">
+          <el-form-item label="邮箱登录">
             <el-switch v-model="config.email_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="GoogleLogin">
+          <el-form-item label="谷歌登录">
             <el-switch v-model="config.google_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="AppleLogin">
+          <el-form-item label="苹果登录">
             <el-switch v-model="config.apple_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="手机号Login">
             <el-switch v-model="config.phone_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="WeChat Login">
+          <el-form-item label="微信登录">
             <el-switch v-model="config.wechat_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="Address Mode">
+          <el-form-item label="地址模式">
             <el-select v-model="config.address_mode" placeholder="Address Mode" style="width: 300px">
-              <el-option label="Detailed Address" value="detail" />
-              <el-option label="Simplified" value="simple" />
+              <el-option label="详细地址" value="detail" />
+              <el-option label="简版" value="simple" />
             </el-select>
           </el-form-item>
-          <el-form-item label="DefaultCountry Code">
+          <el-form-item label="默认国家代码">
             <el-input v-model="config.address_default_country_code" placeholder="DefaultCountry Code" />
           </el-form-item>
         </el-form>
       </el-tab-pane>
 
       <!-- 合规Configuration -->
-      <el-tab-pane label="ComplianceConfiguration" name="compliance">
+      <el-tab-pane label="合规配置" name="compliance">
         <el-form :model="config" label-width="160px" class="config-form">
           <el-divider content-position="left">合规开关</el-divider>
-          <el-form-item label="TotalSwitch">
+          <el-form-item label="总开关">
             <el-switch v-model="config.compliance_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="GA Measurement ID">
+          <el-form-item label="GA 衡量 ID">
             <el-input v-model="config.google_analytics_id" placeholder="GA Measurement ID" />
           </el-form-item>
           <el-form-item label="Meta Pixel ID">
@@ -162,122 +162,122 @@
           <el-form-item label="TikTok Pixel ID">
             <el-input v-model="config.tiktok_pixel_id" placeholder="TikTok Pixel ID" />
           </el-form-item>
-          <el-form-item label="ComplianceSwitch">
+          <el-form-item label="合规开关">
             <el-switch v-model="config.compliance_switch" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="Feature Switch">
+          <el-form-item label="功能开关">
             <el-switch v-model="config.feature_switch" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="禁用Country">
             <el-input v-model="config.blocked_country_codes" placeholder="禁用 Country Codes（comma separated）" />
           </el-form-item>
-          <el-form-item label="View Only Country">
+          <el-form-item label="仅浏览国家">
             <el-input v-model="config.view_only_country_codes" placeholder="View Only CountryCodes（comma separated）" />
           </el-form-item>
-          <el-form-item label="Restricted Country">
+          <el-form-item label="受限国家">
             <el-input v-model="config.restricted_country_codes" placeholder="Restricted CountryCodes（comma separated）" />
           </el-form-item>
-          <el-form-item label="Minimum Age">
+          <el-form-item label="最低年龄">
             <el-input v-model="config.min_age" placeholder="Minimum Age" />
           </el-form-item>
-          <el-form-item label="AgeTip">
+          <el-form-item label="年龄提示">
             <el-input v-model="config.age_gate_notice_text" placeholder="AgeTip" />
           </el-form-item>
-          <el-form-item label="AgeTipEnglish">
+          <el-form-item label="年龄提示（英文）">
             <el-input v-model="config.age_gate_notice_text_en" placeholder="AgeTipEnglish" />
           </el-form-item>
-          <el-form-item label="AgeTipSpanish">
+          <el-form-item label="年龄提示（西语）">
             <el-input v-model="config.age_gate_notice_text_es" placeholder="AgeTipSpanish" />
           </el-form-item>
-          <el-form-item label="Age Modal">
+          <el-form-item label="年龄弹窗">
             <el-switch v-model="config.age_gate_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="Age Modal English">
+          <el-form-item label="年龄弹窗（英文）">
             <el-input v-model="config.age_gate_modal_text_en" type="textarea" placeholder="Age Modal English" />
           </el-form-item>
-          <el-form-item label="Age Modal Spanish">
+          <el-form-item label="年龄弹窗（西语）">
             <el-input v-model="config.age_gate_modal_text_es" type="textarea" placeholder="Age Modal Spanish" />
           </el-form-item>
-          <el-form-item label="RiskTip">
+          <el-form-item label="风险提示">
             <el-switch v-model="config.loot_box_notice_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="RiskTipEnglish">
+          <el-form-item label="风险提示（英文）">
             <el-input v-model="config.loot_box_notice_text_en" type="textarea" placeholder="RiskTipEnglish" />
           </el-form-item>
-          <el-form-item label="RiskTipSpanish">
+          <el-form-item label="风险提示（西语）">
             <el-input v-model="config.loot_box_notice_text_es" type="textarea" placeholder="RiskTipSpanish" />
           </el-form-item>
-          <el-form-item label="Probability Notice">
+          <el-form-item label="概率公示">
             <el-switch v-model="config.show_probability" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="Probability Notice English">
+          <el-form-item label="概率公示（英文）">
             <el-input v-model="config.probability_notice_text_en" type="textarea" placeholder="Probability Notice English" />
           </el-form-item>
-          <el-form-item label="Probability Notice Spanish">
+          <el-form-item label="概率公示（西语）">
             <el-input v-model="config.probability_notice_text_es" type="textarea" placeholder="Probability Notice Spanish" />
           </el-form-item>
           <el-form-item label="Pre-purchaseAgeConfirm">
             <el-switch v-model="config.require_age_confirm_before_purchase" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="PurchaseConfirm">
+          <el-form-item label="购买确认">
             <el-switch v-model="config.require_purchase_confirm" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="PaymentConfirmText">
+          <el-form-item label="支付确认文案">
             <el-input v-model="config.purchase_confirm_text" placeholder="PaymentConfirmText" />
           </el-form-item>
-          <el-form-item label="PaymentConfirmEnglish">
+          <el-form-item label="支付确认（英文）">
             <el-input v-model="config.purchase_confirm_text_en" placeholder="PaymentConfirmEnglish" />
           </el-form-item>
-          <el-form-item label="PaymentConfirmSpanish">
+          <el-form-item label="支付确认（西语）">
             <el-input v-model="config.purchase_confirm_text_es" placeholder="PaymentConfirmSpanish" />
           </el-form-item>
-          <el-form-item label="PaymentAgreementKey">
+          <el-form-item label="支付协议键">
             <el-input v-model="config.payment_agreement_keyword" placeholder="PaymentAgreementKey" />
           </el-form-item>
-          <el-form-item label="Gameplay AgreementKey">
+          <el-form-item label="玩法协议键">
             <el-input v-model="config.play_rule_keyword" placeholder="Gameplay AgreementKey" />
           </el-form-item>
-          <el-form-item label="RechargeAgreementKey">
+          <el-form-item label="充值协议键">
             <el-input v-model="config.recharge_agreement_keyword" placeholder="RechargeAgreementKey" />
           </el-form-item>
-          <el-form-item label="AllowBlind BoxPurchase">
+          <el-form-item label="允许盲盒购买">
             <el-switch v-model="config.allow_blind_box_purchase" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="AllowBalanceRecharge">
+          <el-form-item label="允许余额充值">
             <el-switch v-model="config.allow_balance_recharge" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="AllowCoupon">
+          <el-form-item label="允许优惠券">
             <el-switch v-model="config.allow_coupon" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="AllowPrizeRedeem">
+          <el-form-item label="允许奖品兑换">
             <el-switch v-model="config.allow_prize_exchange" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="AllowTransfer">
+          <el-form-item label="允许转账">
             <el-switch v-model="config.allow_gift_transfer" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="AllowInvitePleaseCommission">
+          <el-form-item label="允许邀请佣金">
             <el-switch v-model="config.allow_invite_commission" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="Age Modal">
+          <el-form-item label="年龄弹窗">
             <el-input v-model="config.age_gate_modal_text" type="textarea" placeholder="Age Modal" />
           </el-form-item>
-          <el-form-item label="RiskTip">
+          <el-form-item label="风险提示">
             <el-input v-model="config.loot_box_notice_text" type="textarea" placeholder="RiskTip" />
           </el-form-item>
-          <el-form-item label="Probability Notice">
+          <el-form-item label="概率公示">
             <el-input v-model="config.probability_notice_text" type="textarea" placeholder="Probability Notice" />
           </el-form-item>
         </el-form>
       </el-tab-pane>
 
       <!-- 跟踪Configuration -->
-      <el-tab-pane label="TrackingConfiguration" name="tracking">
+      <el-tab-pane label="追踪配置" name="tracking">
         <el-form :model="config" label-width="160px" class="config-form">
           <el-divider content-position="left">追踪与统计</el-divider>
-          <el-form-item label="EnabledTracking">
+          <el-form-item label="启用追踪">
             <el-switch v-model="config.tracking_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="Google Analytics">
+          <el-form-item label="Google 分析">
             <el-switch v-model="config.google_analytics_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="Meta Pixel">

@@ -482,7 +482,7 @@ router.get('/data_clean/list', adminAuth, resourcePermission('data_clean','list'
   const db = getDB();
   try {
     const items = [
-      { key: 'login_log', name: 'Bitácora de accesos', desc: 'Elimina accesos con más de 30 días', count: db.prepare('SELECT COUNT(*) c FROM admin_log WHERE created_at < datetime(\'now\', \'-30 days\')').get().c },
+      { key: 'login_log', name: '管理员登录日志', desc: '清理 30 天前的登录记录', count: db.prepare('SELECT COUNT(*) c FROM admin_log WHERE created_at < datetime(\'now\', \'-30 days\')').get().c },
       { key: 'operation_log', name: 'Bitácora de operaciones', desc: 'Elimina operaciones con más de 90 días', count: db.prepare('SELECT COUNT(*) c FROM admin_audit_log WHERE created_at < datetime(\'now\', \'-90 days\')').get().c },
       { key: 'draw_audit', name: 'Auditoría de tiradas', desc: 'Elimina tiradas con más de 180 días', count: db.prepare('SELECT COUNT(*) c FROM draw_audit WHERE created_at < datetime(\'now\', \'-180 days\')').get().c },
       { key: 'money_log', name: 'Bitácora de movimientos', desc: 'Elimina movimientos liquidados hace más de 1 año', count: db.prepare('SELECT COUNT(*) c FROM money_log WHERE created_at < datetime(\'now\', \'-1 year\')').get().c },
