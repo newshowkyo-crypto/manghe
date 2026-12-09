@@ -1,0 +1,27 @@
+[Unit]
+Description=Manghe API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=manghe
+Group=manghe
+WorkingDirectory=/opt/manghe/current
+EnvironmentFile=-/opt/manghe/shared/.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+Environment=MX_DB_PATH=/opt/manghe/data/blindbox-mx.db
+ExecStart=/usr/bin/node /opt/manghe/current/src/api/index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/manghe/data /opt/manghe/uploads /opt/manghe/logs
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
