@@ -4,7 +4,7 @@
  *   通道方文档核对后翻态——本地 fake 语义验证 ≠ 真实可用）：
  *   - 请求：POST {base}/payouts；Authorization: Bearer <key>；Idempotency-Key=cashout_id；
  *     body { payout_id, amount_minor, currency, clabe, payee_name, callback_url }
- *   - 回调字段固定：{ payout_id, txn_id, status(大写), amount_minor }——parseCallback 归一
+ *   - 回调字段：{ payout_id, txn_id, status(大写), amount_minor, currency }——parseCallback 归一
  *   - 六态编排：accepted→processing→paid / failed / retryable（429+timeout）/ 形状错 failed
  *   既有 payout-provider（4）/payout-failure-callback（4）/payout-state-machine/payout-retry-idempotency 用例不删。
  */
@@ -83,10 +83,10 @@ test('M14 (a) 请求字段固定：Bearer+Idempotency-Key+body 六字段逐项�
   });
 });
 
-test('M14 (b) 回调字段固定：parseCallback 归一（payout_id/txn_id/status 大写/amount_minor）+ 验签', () => {
-  const raw = JSON.stringify({ payout_id: 'CO-M14', txn_id: 'TXN-9', status: 'paid', amount_minor: 50000 });
+test('M14 (b) 回调金额与币种归一和验签', () => {
+  const raw = JSON.stringify({ payout_id: 'CO-M14', txn_id: 'TXN-9', status: 'paid', amount_minor: 50000, currency: 'mxn' });
   const parsed = real.parseCallback(raw);
-  assert.deepStrictEqual(parsed, { payout_id: 'CO-M14', txn_id: 'TXN-9', status: 'PAID', amount_minor: 50000 }, '归一四字段');
+  assert.deepStrictEqual(parsed, { payout_id: 'CO-M14', txn_id: 'TXN-9', status: 'PAID', amount_minor: 50000, currency: 'MXN' });
   // 验签：合法 HMAC 通过，错签/缺密钥拒绝
   return withEnv({ GENERIC_PAYOUT_SECRET: 'sig-secret-32-chars-x-x-x-x;' }, () => {
     const sig = crypto.createHmac('sha256', 'sig-secret-32-chars-x-x-x-x;').update(raw).digest('hex');

@@ -20,3 +20,21 @@
 7. 安装证书后把 Nginx 替换为域名 HTTPS 配置。
 
 服务没有真实凭证时必须保持停止。开发夹具和模拟通道不能用于公网运行。
+
+## 主机构建和预览
+
+在候选发布目录运行以下命令。后台页面位于 /admin/，后台接口由 Nginx 转发至 /api/admin/。
+
+```bash
+npm run ci:install
+npm run build:h5
+VITE_ADMIN_BASE=/admin/ VITE_ADMIN_API_BASE_URL=/api/admin npm run build:admin
+```
+
+部署时将两个 Nginx 片段放入 /etc/nginx/snippets/，并启用 manghe-http.conf。切换前执行 nginx -t。
+
+私有预览使用 manghe-preview.service。演示库和上传目录位于 /var/lib/manghe-preview，环境文件 /etc/manghe/preview.env 由 root 保管。预览 API 和 Nginx 仅监听服务器回环地址。使用 SSH 本地转发后，前台访问 http://127.0.0.1:18080/，后台访问 http://127.0.0.1:18080/admin/。
+
+```bash
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18080:127.0.0.1:18080 manghevps
+```

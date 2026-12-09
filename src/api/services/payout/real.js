@@ -6,7 +6,7 @@
 //         body { payout_id(=cashout_id), amount_minor, currency, clabe, payee_name, callback_url }
 //         响应 { payout_txn_id }（收不到 → ERR_PAYOUT_SHAPE，事务整体回滚不落 paid）
 //   回调：POST /api/callback/payout/generic  头 x-signature=HMAC-SHA256(secret, body)
-//         body { payout_id, txn_id, status: PAID|FAILED, amount_minor }
+//         body { payout_id, txn_id, status: PAID|FAILED, amount_minor, currency }
 //         → 回执落 cashout.response 审计（paid 已终态不反向迁移；FAILED 告警人工对账——
 //           自动退回涉及资金状态机反转，联调期先人工，避免错退）
 // D-J2 说明：transition('paid') 保持同步单事务（create 成功+回执号落库才 paid）；
@@ -113,11 +113,15 @@ function parseCallback(raw) {
   let j = null;
   try { j = JSON.parse(String(raw)); } catch { /* 非法体 */ }
   if (!j) return null;
+  const amount = j.amount_minor;
+  const minor = typeof amount === 'number' || (typeof amount === 'string' && /^\d+$/.test(amount))
+    ? Number(amount) : null;
   return {
     payout_id: j.payout_id || j.cashout_id || null,
     txn_id: j.txn_id != null ? String(j.txn_id) : null,
     status: String(j.status || '').toUpperCase(),
-    amount_minor: j.amount_minor != null ? Number(j.amount_minor) : null,
+    amount_minor: Number.isSafeInteger(minor) && minor > 0 ? minor : null,
+    currency: typeof j.currency === 'string' ? j.currency.toUpperCase() : null,
   };
 }
 

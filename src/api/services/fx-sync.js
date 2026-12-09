@@ -7,34 +7,57 @@ const MOCK_RATES = { MXN: 18.5, COP: 3950, CLP: 950, PEN: 3.75 }; // 本币→1 
 const fx = {
   MOCK_RATES,
   async sync(db) {
-    const url = credentials.readRuntime('FX_URL');
+    let url;
+    let revoked = false;
+    try {
+      url = credentials.resolve(process.env, db, 'FX_URL').value;
+    } catch (err) {
+      if (!['ERR_CRED_MISSING', 'ERR_VAULT_REVOKED'].includes(err.code)) throw err;
+      revoked = err.code === 'ERR_VAULT_REVOKED';
+    }
+    let payload;
+    let failure;
+    if (url) {
+      try {
+        const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
+        if (!resp.ok) throw new Error('FX_HTTP_ERROR');
+        payload = await resp.json();
+      } catch {
+        failure = 'failed_keep_old';
+      }
+    }
     const out = {};
-    for (const code of Object.keys(MOCK_RATES)) {
-      let rate = MOCK_RATES[code]; // MOCK 默认（1 USD = rate 本币）
-      let source = 'mock';
-      if (url) {
-        try {
-          const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
-          const j = await resp.json();
-          // 形状自适应（LOOP-I J3）：
-          //  A) base=本币（exchangerate.host）：j.rates.USD = 1 本币兑 USD → rate = 1/x
-          //  B) base=USD（open.er-api.com / keyless）：j.rates[CODE] = 1 USD 兑本币 → rate = x（推荐，一个 URL 刷四币）
-          if (j && j.rates && typeof j.rates[code] === 'number' && j.base_code === 'USD') {
-            rate = j.rates[code]; source = 'fx_api_usd_base';
-          } else if (j && j.rates && j.rates.USD) {
-            rate = 1 / j.rates.USD; source = 'fx_api';
-          } else {
-            source = 'fx_unknown_shape';
-          }
-        } catch (e) { source = 'failed_keep_old'; }
+    const demo = !url && !revoked && process.env.NODE_ENV !== 'production';
+    const base = payload?.success === false || payload?.result === 'error' ? null : payload?.base_code || payload?.base;
+    const select = db.prepare("SELECT rate FROM currency_rate WHERE from_code = ? AND to_code = 'USD' ORDER BY id DESC LIMIT 1");
+    const update = db.prepare("UPDATE currency_rate SET rate = ?, updated_at = datetime('now') WHERE from_code = ? AND to_code = 'USD'");
+    const insert = db.prepare("INSERT INTO currency_rate (from_code, to_code, rate, updated_at) VALUES (?, 'USD', ?, datetime('now'))");
+    db.transaction(() => {
+      for (const code of Object.keys(MOCK_RATES)) {
+        const existing = select.get(code);
+        let rate;
+        let source = failure || (url ? 'fx_unknown_shape' : 'unconfigured');
+        if (demo && !existing) {
+          rate = MOCK_RATES[code];
+          source = 'mock';
+        } else if (base === 'USD') {
+          rate = payload.rates?.[code];
+          if (Number.isFinite(rate) && rate > 0) source = 'fx_api_usd_base';
+        } else if (base === code && Number.isFinite(payload.rates?.USD) && payload.rates.USD > 0) {
+          rate = 1 / payload.rates.USD;
+          if (Number.isFinite(rate)) source = 'fx_api';
+        }
+        if (!Number.isFinite(rate) || rate <= 0) {
+          out[code] = { rate: existing?.rate ?? null, source };
+          continue;
+        }
+        if (existing) update.run(rate, code);
+        else insert.run(code, rate);
+        out[code] = { rate, source };
       }
-      const existing = db.prepare('SELECT rate FROM currency_rate WHERE from_code = ? AND to_code = ? ORDER BY id DESC LIMIT 1').get(code, 'USD');
-      if (existing) {
-        db.prepare("UPDATE currency_rate SET rate = ?, updated_at = datetime('now') WHERE from_code = ? AND to_code = 'USD'").run(rate, code);
-      } else {
-        db.prepare('INSERT INTO currency_rate (from_code, to_code, rate, updated_at) VALUES (?, ?, ?, datetime(\'now\'))').run(code, 'USD', rate);
-      }
-      out[code] = { rate, source };
+    })();
+    if (url && Object.values(out).some(({ source }) => !source.startsWith('fx_api'))) {
+      console.warn('[fx-sync] incomplete response; kept previous values for unavailable currencies');
     }
     return out;
   },

@@ -13,6 +13,7 @@ Environment=NODE_ENV=production
 Environment=PORT=3000
 Environment=HOST=127.0.0.1
 Environment=MX_DB_PATH=/opt/manghe/data/blindbox-mx.db
+Environment=UPLOAD_DIR=/opt/manghe/uploads
 ExecStart=/usr/bin/node /opt/manghe/current/src/api/index.js
 Restart=on-failure
 RestartSec=5

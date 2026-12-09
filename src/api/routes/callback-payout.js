@@ -34,13 +34,30 @@ async function handleCallback(db, req, res) {
   const row = db.prepare('SELECT * FROM cashout WHERE cashout_id = ?').get(p.payout_id);
   if (!row) return res.json({ code: 404, msg: 'cashout no encontrada', data: null });
 
+  const isFailure = FAILURE_STATUSES.has(p.status);
+  const isPaid = p.status === 'PAID';
+  if (isPaid || isFailure) {
+    const expectedTxn = row.provider_txn || row.spei_ref;
+    const mismatch = p.amount_minor !== row.amount ? 'amount'
+      : p.currency !== (row.currency || 'MXN') ? 'currency'
+      : (expectedTxn && p.txn_id !== expectedTxn) || (isPaid && !p.txn_id) ? 'transaction'
+      : null;
+    if (mismatch) {
+      console.warn('[callback/payout] receipt rejected: %s mismatch, cashout=%s', mismatch, row.id);
+      return res.status(422).json({ code: 422, msg: 'El comprobante no coincide con el retiro.', data: null });
+    }
+  }
+
+  const result = db.transaction(() => recordReceipt(db, row, p, { isFailure, isPaid }))();
+  return res.json({ code: 200, msg: 'success', data: result });
+}
+
+function recordReceipt(db, row, p, { isFailure, isPaid }) {
   const mark = p.status === 'PAID' ? 'payout_paid_ok' : `payout_${String(p.status).toLowerCase()}`;
   const reasonNote = `${mark}:txn=${p.txn_id || '?'}:amount=${p.amount_minor != null ? p.amount_minor : '?'}`;
 
   // ---- Provider 状态机推进（L26 recordProviderStatus；终态重复/乱序在此处理） ----
   let providerAction = 'intermediate-ignored';
-  const isFailure = FAILURE_STATUSES.has(String(p.status || '').toUpperCase());
-  const isPaid = String(p.status || '').toUpperCase() === 'PAID';
   if (row.provider_status === 'paid') {
     // provider 终态 paid：后续回执只落审计（重复 PAID 幂等；FAILED 属乱序——不覆盖）
     providerAction = isPaid ? 'duplicate-paid-ignored' : 'failed-after-paid-ignored';
@@ -92,7 +109,7 @@ async function handleCallback(db, req, res) {
   if (isFailure) {
     console.error(`[callback/payout] 代付失败回执：cashout=${p.payout_id} status=${p.status} txn=${p.txn_id} provider=${providerAction} reversal=${reversal}`);
   }
-  return res.json({ code: 200, msg: 'success', data: { recorded: mark, provider: providerAction, reversal } });
+  return { recorded: mark, provider: providerAction, reversal };
 }
 
 module.exports = router;

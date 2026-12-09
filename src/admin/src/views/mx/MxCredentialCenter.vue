@@ -28,9 +28,9 @@
           <div class="card-header"><div><b>{{ group.title }}</b><p>{{ group.help }}</p></div><el-tag :type="groupType(group.status)">{{ groupLabel(group.status) }}</el-tag></div>
         </template>
         <div v-for="field in group.fields" :key="field.key" class="field-row">
-          <div class="field-copy"><strong>{{ friendly(field.key, field.label) }}</strong><small>{{ field.present ? ('已保存 · ' + (field.masked || 'oculto')) : '尚未配置' }}</small></div>
+          <div class="field-copy"><strong>{{ friendly(field.key, field.label) }}</strong><small>{{ field.present ? ('已配置 · ' + (field.masked || '已隐藏')) : '尚未配置' }}</small></div>
           <el-input v-model="field.input" :type="isSecret(field) ? 'password' : 'text'" :show-password="isSecret(field)" :placeholder="field.present ? '填写新值以替换' : '在这里粘贴'" />
-          <el-button v-if="field.present" text type="danger" @click="revoke(field.key)">撤销</el-button>
+          <el-button v-if="field.source === 'vault'" text type="danger" @click="revoke(field.key)">撤销</el-button>
         </div>
         <div class="card-actions"><el-button type="primary" :loading="groupMessage(group.name)?.saving" @click="saveGroup(group)">保存修改</el-button><el-button :loading="groupMessage(group.name)?.checking" @click="dryRun(group)">检查格式</el-button></div>
         <el-alert v-if="groupMessage(group.name)?.message" :type="groupMessage(group.name)?.messageType" :closable="false" class="group-message" :title="groupMessage(group.name)?.message" />
@@ -56,7 +56,7 @@ function groupMessage(name) { return groupUi[name] || {} }
 const PROVIDER_META = {
   'psp.dlocal': ['dLocal 收款', '接收用户付款的用户账户。'],
   'psp.generic': ['你的 PSP 收款', '自建渠道或 D0 服务商。'],
-  'payout.generic': ['支付记录 a usuarios', 'SPEI 出金账户.'],
+  'payout.generic': ['出金服务', '通过 SPEI 向用户打款。'],
   'tpl.skydropx': ['Skydropx 发货', '运单号与包裹跟踪。'],
   'tpl.estafeta': ['Estafeta 发货', '运单号与包裹跟踪。'],
 }

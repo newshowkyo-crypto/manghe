@@ -81,7 +81,7 @@ const snapshot = (dbFile) => {
 
 test('L27 (a) 场景 A：processing → FAILED 回执 → provider failed + 失败原因保留；业务 approved 不反转（资金未标付）', async () => {
   await withApi(async (dbFile) => {
-    const r = await cb({ payout_id: 'L27-A', txn_id: 'TXN-A', status: 'FAILED', amount_minor: 20000 });
+    const r = await cb({ payout_id: 'L27-A', txn_id: 'TXN-A', status: 'FAILED', amount_minor: 20000, currency: 'MXN' });
     assert.strictEqual(r.status, 200);
     assert.strictEqual(r.body.data.provider, 'provider-failed');
     assert.strictEqual(r.body.data.reversal, 'not-needed');
@@ -96,7 +96,13 @@ test('L27 (a) 场景 A：processing → FAILED 回执 → provider failed + 失�
 
 test('L27 (b) 场景 B：业务 paid → FAILED 回执 → prize_cash 退回（恒等式）+ 业务状态 rejected + 失败原因保留', async () => {
   await withApi(async (dbFile) => {
-    const r = await cb({ payout_id: 'L27-B', txn_id: 'TXN-B', status: 'FAILED', amount_minor: 30000 });
+    const expected = { payout_id: 'L27-B', txn_id: 'TXN-B', status: 'FAILED', amount_minor: 30000, currency: 'MXN' };
+    const initial = snapshot(dbFile);
+    for (const difference of [{ amount_minor: 29999 }, { currency: 'USD' }, { currency: undefined }, { txn_id: 'TXN-A' }]) {
+      assert.strictEqual((await cb({ ...expected, ...difference })).status, 422);
+    }
+    assert.deepStrictEqual(snapshot(dbFile), initial, '不一致的回执不推进状态或退回资金');
+    const r = await cb({ payout_id: 'L27-B', txn_id: 'TXN-B', status: 'FAILED', amount_minor: 30000, currency: 'MXN' });
     assert.strictEqual(r.status, 200);
     assert.strictEqual(r.body.data.reversal, 'refunded', '反转发生');
     const s = snapshot(dbFile);
@@ -107,7 +113,7 @@ test('L27 (b) 场景 B：业务 paid → FAILED 回执 → prize_cash 退回（�
     assert.strictEqual(s.prize, 940000, `prize_cash 退回本金（基线 100 万 −三笔冻结 9 万 +反转 3 万；实际 ${s.prize}）`);
     assert.strictEqual(s.prize, s.ledgerSum, '恒等式：prize_cash = ledger 和');
     // 重复失败回执 → 幂等忽略，不二次退款
-    await cb({ payout_id: 'L27-B', txn_id: 'TXN-B', status: 'FAILED', amount_minor: 30000 });
+    await cb({ payout_id: 'L27-B', txn_id: 'TXN-B', status: 'FAILED', amount_minor: 30000, currency: 'MXN' });
     const s2 = snapshot(dbFile);
     assert.strictEqual(s2.prize, s.prize, '重复失败不二次退款');
   });
@@ -115,7 +121,7 @@ test('L27 (b) 场景 B：业务 paid → FAILED 回执 → prize_cash 退回（�
 
 test('L27 (c) 场景 C：provider paid 终态 → 伪造 FAILED 回执 → blocked（不反转、不改 provider 状态）', async () => {
   await withApi(async (dbFile) => {
-    const r = await cb({ payout_id: 'L27-C', txn_id: 'TXN-C', status: 'FAILED', amount_minor: 40000 });
+    const r = await cb({ payout_id: 'L27-C', txn_id: 'TXN-C', status: 'FAILED', amount_minor: 40000, currency: 'MXN' });
     assert.strictEqual(r.status, 200);
     assert.strictEqual(r.body.data.provider, 'failed-after-paid-ignored', '伪造失败被忽略');
     assert.strictEqual(r.body.data.reversal, 'blocked-provider-paid');
@@ -130,13 +136,13 @@ test('L27 (c) 场景 C：provider paid 终态 → 伪造 FAILED 回执 → block
 test('L27 (d) mock：PAID 回执 → provider paid（重复幂等）；乱序（PAID 后 FAILED）被忽略；缺 txn 的失败回执仍保留原因', async () => {
   await withApi(async (dbFile) => {
     // PAID 推进
-    let r = await cb({ payout_id: 'L27-A', txn_id: 'TXN-A', status: 'PAID', amount_minor: 20000 });
+    let r = await cb({ payout_id: 'L27-A', txn_id: 'TXN-A', status: 'PAID', amount_minor: 20000, currency: 'MXN' });
     assert.strictEqual(r.body.data.provider, 'provider-paid');
     // 重复 PAID → duplicate
-    r = await cb({ payout_id: 'L27-A', txn_id: 'TXN-A', status: 'PAID', amount_minor: 20000 });
+    r = await cb({ payout_id: 'L27-A', txn_id: 'TXN-A', status: 'PAID', amount_minor: 20000, currency: 'MXN' });
     assert.strictEqual(r.body.data.provider, 'duplicate-paid-ignored');
     // 乱序 FAILED（provider 已 paid）→ 忽略
-    r = await cb({ payout_id: 'L27-A', txn_id: 'TXN-A', status: 'FAILED', amount_minor: 20000 });
+    r = await cb({ payout_id: 'L27-A', txn_id: 'TXN-A', status: 'FAILED', amount_minor: 20000, currency: 'MXN' });
     assert.strictEqual(r.body.data.provider, 'failed-after-paid-ignored');
     // 缺 txn 的失败回执（独立行场景 A 未被 PAID 覆盖前已终结——用重复失败路径验证原因保留）
     const s = snapshot(dbFile);

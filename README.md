@@ -35,50 +35,40 @@ v6max 盲盒商城复刻是一个完整的全栈复刻项目，包含：
 
 ### 环境要求
 
-- Node.js 18+
-- npm 9+
+- Node.js 22–24，推荐使用 `.nvmrc` 指定的 Node.js 24
+- 使用所选 Node.js 版本附带的 npm
 
 ### 安装
 
 ```bash
-# 后端
-cd src/api && npm install
-
-# H5 前端
-cd src/h5 && npm install
-
-# Admin 后台
-cd src/admin && npm install
+npm run ci:install
 ```
 
 ### 配置
 
 ```bash
-# 后端环境变量
-cp src/api/.env.example src/api/.env
-# 编辑 src/api/.env
+export NODE_ENV=development HOST=127.0.0.1
+export MX_DB_PATH="$(mktemp -d)/demo.db"
+export JWT_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
+node src/api/scripts/init-mx-db.js --dev-fixtures
+node src/api/scripts/loop-u/backfill-seed-covers.js
 ```
 
 ### 启动
 
 ```bash
-# 后端（端口 3650）
-cd src/api
-DB_PATH=../../database/v6max.db PORT=3650 node index.js
-
-# H5 前端（端口 5723）
-cd src/h5
-VITE_API_BASE_URL=http://127.0.0.1:3650 npm run dev -- --port 5723
-
-# Admin 后台（端口 5724）
-cd src/admin
-VITE_API_BASE_URL=http://127.0.0.1:3650 npm run dev -- --port 5724
+# 从项目根目录运行 API（3000），继承上一步的环境变量
+npm run dev:api
+# 分别在另外两个终端的项目根目录运行 H5（5173）和后台（5174）
+npm run dev:h5
+npm run dev:admin
 ```
 
 ### 测试
 
 ```bash
-cd src/api && npm test
+cd src/api
+MX_DB_PATH="$(mktemp -d)/test.db" node scripts/run-tests-shards.cjs
 ```
 
 ## 功能特性

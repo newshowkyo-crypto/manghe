@@ -1,0 +1,36 @@
+[Unit]
+Description=Manghe private preview API
+After=network.target
+
+[Service]
+User=manghe-preview
+Group=manghe-preview
+WorkingDirectory=/opt/manghe/current/src/api
+EnvironmentFile=/etc/manghe/preview.env
+Environment=NODE_ENV=staging
+Environment=HOST=127.0.0.1
+Environment=PORT=13000
+Environment=TRUST_PROXY_HOPS=1
+Environment=MX_DB_PATH=/var/lib/manghe-preview/demo.db
+Environment=UPLOAD_DIR=/var/lib/manghe-preview/uploads
+Environment=KYC_PRIVATE_DIR=/var/lib/manghe-preview/private-kyc
+Environment=DEPLOY_PRIVATE_DIR=/var/lib/manghe-preview/private-deploy
+Environment=MATERIAL_PRIVATE_DIR=/var/lib/manghe-preview/private-material
+Environment=BACKUP_DIR=/var/lib/manghe-preview/backups
+Environment=MX_ROAS_HEARTBEAT=off
+Environment=MX_RECALL=off
+Environment=MX_FX_SYNC=off
+Environment=MX_FLASH_NOTIFY=off
+ExecStart=/usr/bin/node index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/manghe-preview
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

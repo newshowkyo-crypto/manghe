@@ -43,7 +43,7 @@ test('P06 (a) env 来源解析：值与 source=env；缺失抛 ERR_CRED_MISSING�
   }, '缺失必须带键名的 ERR_CRED_MISSING');
 });
 
-test('P06 (b) vault 优先于 env：vault 有值用 vault（source=vault）；vault 撤销 → env 兜底或显式缺失（绝不静默 mock）', () => {
+test('P06 (b) vault 优先，撤销覆盖旧环境值，重新保存后恢复', () => {
   const { db, cleanup } = makeDb();
   try {
     process.env.CONFIG_ENCRYPTION_KEY = CONFIG_ENCRYPTION_KEY;
@@ -58,14 +58,13 @@ test('P06 (b) vault 优先于 env：vault 有值用 vault（source=vault）；va
     out = r.resolve(process.env, db, 'DLOCAL_SECRET');
     assert.strictEqual(out.value, DLOCAL_SECRET);
     assert.strictEqual(out.source, 'vault');
-    // vault 撤销 → 回落 env（撤销不是配置；显式 env 仍有效）
     vault.revoke('DLOCAL_SECRET');
-    out = r.resolve(process.env, db, 'DLOCAL_SECRET');
-    assert.strictEqual(out.source, 'env', '撤销后回落 env');
-    assert.strictEqual(out.value, 'env-fallback-value');
-    // 撤销且无 env → ERR_CRED_MISSING（不静默）
-    delete process.env.DLOCAL_SECRET;
-    assert.throws(() => r.resolve(process.env, db, 'DLOCAL_SECRET'), (e) => e.code === 'ERR_CRED_MISSING');
+    assert.throws(() => r.resolve(process.env, db, 'DLOCAL_SECRET'), { code: 'ERR_VAULT_REVOKED' });
+    assert.deepStrictEqual(r.describe(process.env, db, 'DLOCAL_SECRET'), {
+      configured: false, masked: null, source: 'revoked',
+    });
+    vault.set('DLOCAL_SECRET', 'rotated-vault-value');
+    assert.strictEqual(r.resolve(process.env, db, 'DLOCAL_SECRET').value, 'rotated-vault-value');
   } finally { cleanup(); }
 });
 

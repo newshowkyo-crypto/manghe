@@ -9,6 +9,12 @@ const api = axios.create({
 // V07（LOOP-V）：后台 API 消息中文化映射（西语/ERR_XXX → 中文；未命中原样透传）
 import { adminMsgZh } from './admin-msg-zh'
 
+function redirectToLogin() {
+  localStorage.removeItem('admin_token')
+  const loginPath = (import.meta.env.BASE_URL || '/') + 'login'
+  if (window.location.pathname !== loginPath) window.location.assign(loginPath)
+}
+
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('admin_token')
   if (token) {
@@ -41,16 +47,13 @@ api.interceptors.response.use(
     if ([0,1,200].includes(body?.code)) return body
     const message=adminMsgZh(body?.msg) || '请求失败'
     ElMessage.error(message)
-    if(body?.code===401){localStorage.removeItem('admin_token');window.location.href='/login'}
+    if (body?.code === 401) redirectToLogin()
     return Promise.reject(Object.assign(new Error(message),{businessCode:body?.code}))
   },
   error => {
     const msg = adminMsgZh(error.response?.data?.msg) || '网络错误'
     ElMessage.error(msg)
-    if (error.response?.status === 401) {
-      localStorage.removeItem('admin_token')
-      window.location.href = '/login'
-    }
+    if (error.response?.status === 401) redirectToLogin()
     return Promise.reject(error)
   }
 )

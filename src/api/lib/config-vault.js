@@ -70,7 +70,6 @@ function maskOf(plaintext) {
  */
 function withDb(dbSource) {
   const get = (key) => {
-    const masterKey = assertMasterKey();
     const db = dbSource.getDB();
     const row = db.prepare('SELECT * FROM config_vault WHERE key = ?').get(key);
     if (!row || row.revoked) {
@@ -78,7 +77,7 @@ function withDb(dbSource) {
       e.code = row ? 'ERR_VAULT_REVOKED' : 'ERR_VAULT_MISSING';
       throw e;
     }
-    return decrypt(masterKey, row.ciphertext, row.nonce, row.tag);
+    return decrypt(assertMasterKey(), row.ciphertext, row.nonce, row.tag);
   };
 
   const set = (key, plaintext, { updatedBy = null } = {}) => {

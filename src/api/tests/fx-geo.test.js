@@ -20,6 +20,30 @@ test('fx MOCK：无 FX_URL 写静态 18.5（幂等 upsert）', async () => {
   assert.strictEqual(rows[0].rate, 18.5);
 });
 
+test('FX 只更新来源成功返回的币种，报错和缺失币种保留上次成功时间', async (t) => {
+  const db = memDb();
+  const originalUrl = process.env.FX_URL;
+  t.after(() => {
+    if (originalUrl === undefined) delete process.env.FX_URL;
+    else process.env.FX_URL = originalUrl;
+    db.close();
+  });
+  process.env.FX_URL = 'https://example.invalid/rates';
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response('unavailable', { status: 503 }));
+  db.exec("INSERT INTO currency_rate VALUES (1, 'MXN', 'USD', 20, '2026-01-01 00:00:00')");
+  const rows = () => db.prepare('SELECT * FROM currency_rate ORDER BY id').all();
+  const original = rows();
+  assert.strictEqual((await fx.sync(db)).MXN.source, 'failed_keep_old');
+  assert.deepStrictEqual(rows(), original);
+  fetchMock.mock.mockImplementation(async () => Response.json({ base_code: 'USD', rates: { COP: 3900, USD: 1 } }));
+  const result = await fx.sync(db);
+  assert.strictEqual(result.MXN.source, 'fx_unknown_shape');
+  assert.strictEqual(result.COP.rate, 3900);
+  assert.deepStrictEqual(rows()[0], original[0]);
+  assert.strictEqual(rows().length, 2);
+  assert.strictEqual(fetchMock.mock.callCount(), 2);
+});
+
 test('geoip：X-Geo-Country 头优先 → 默认 MX（L02：整 /8 前缀表已废弃，201.x 不再判 BR）', () => {
   const mkReq = (headers, ip) => ({ headers, ip });
   const res = {}; const next = () => { res.called = true; };

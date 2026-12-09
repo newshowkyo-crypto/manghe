@@ -52,7 +52,8 @@ test('Q12 business consumers read the current vault version after rotation', () 
     assert.strictEqual(genericPsp.config().secret, 'vault-secret-v2');
 
     vault.revoke('SMS_TWILIO_AUTH_TOKEN');
-    assert.strictEqual(sms.config().twilio.authToken, 'env-token');
+    assert.strictEqual(sms.config().twilio.authToken, '');
+    assert.strictEqual(sms.config().realReady, false);
   } finally {
     for (const [key, value] of Object.entries(old)) {
       if (value === undefined) delete process.env[key];

@@ -17,6 +17,7 @@ const proxy = Object.fromEntries(['/api', '/admin', '/uploads', '^/assets/(?:adm
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.VITE_ADMIN_BASE || '/',
   plugins: [
     vue(),
     {

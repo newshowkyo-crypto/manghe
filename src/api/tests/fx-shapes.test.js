@@ -7,7 +7,7 @@ const path = require('path');
 test('J3：双形状分支已落（fx_api_usd_base / fx_api / unknown）', () => {
   const s = fs.readFileSync(path.resolve(__dirname, '../services/fx-sync.js'), 'utf-8');
   assert.ok(/fx_api_usd_base/.test(s), 'USD-base 分支');
-  assert.ok(/base_code === 'USD'/.test(s), 'er-api 形状判定');
+  assert.ok(/payload\?\.base_code/.test(s) && /base === 'USD'/.test(s), 'er-api 形状判定');
   assert.ok(/fx_unknown_shape/.test(s), '未知形状不乱写');
 });
 

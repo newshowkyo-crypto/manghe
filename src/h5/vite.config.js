@@ -96,7 +96,7 @@ export default defineConfig({
         // R19-03: 导航 fallback 到 index.html（应用壳），而非 offline.html
         // 离线时由客户端路由处理，显示应用内离线提示
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/\/api\//, /\/uploads\//, /\/assets\//],
+        navigateFallbackDenylist: [/^\/admin(?:\/|$)/, /\/api\//, /\/uploads\//, /\/assets\//],
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,
