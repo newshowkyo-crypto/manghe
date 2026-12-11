@@ -6,7 +6,8 @@
       <van-image round width="60" height="60" :src="userStore.userInfo.avatar || defaultAvatar" alt="" />
       <div class="user-info">
         <div class="nickname">{{ userStore.userInfo.nickname || userStore.userInfo.mobile }}</div>
-        <div class="invite-code">{{ $t('My.invite_code_label') }} {{ userStore.userInfo.invite_code }}</div>
+        <!-- 没有邀请码的账号（早期数据）不显示空标签 -->
+        <div v-if="userStore.userInfo.invite_code" class="invite-code">{{ $t('My.invite_code_label') }} {{ userStore.userInfo.invite_code }}</div>
       </div>
     </div>
 
