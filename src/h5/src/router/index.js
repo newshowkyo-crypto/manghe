@@ -190,7 +190,8 @@ router.beforeEach((to, from, next) => {
 
   if (needAuth.includes(to.name) && !token) {
     window.dispatchEvent(new Event('mx:open-gate')) // 注册门（J25：未登录访问需登录动作）
-    next({ name: 'login' })
+    // 带上来时的地址，登录后回到这一页
+    next({ name: 'login', query: { redirect: to.fullPath } })
   } else {
     next()
   }

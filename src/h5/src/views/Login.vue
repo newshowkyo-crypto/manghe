@@ -94,6 +94,13 @@ const routeParam = (...names) => {
   return undefined
 }
 
+// 登录后回到来时的页面：游客在盒子详情点「开盒」或直达需登录的页面时，登录门会带上 redirect。
+// 只认站内路径（以单个 / 开头），其余一律回首页，防止被拿来跳外站
+const redirectAfterLogin = () => {
+  const r = route.query.redirect
+  return typeof r === 'string' && r.startsWith('/') && !r.startsWith('//') ? r : '/'
+}
+
 async function sendCode() {
   if (!smsMobile.value) return showToast(t('login.phone_password_required'))
   try {
@@ -123,7 +130,7 @@ async function handleSmsLogin() {
       localStorage.setItem('token', r.data.token)
       await refreshCurrency().catch(() => {})
       showToast(t('login.login_success'))
-      router.push('/')
+      router.push(redirectAfterLogin())
     } else {
       showToast(smsErrMsg(r.msg))
     }
@@ -139,7 +146,7 @@ const handleLogin = async () => {
     await userStore.login(mobile.value, password.value)
     refreshCurrency().catch(() => {})
     showToast(t('login.login_success'))
-    router.push('/')
+    router.push(redirectAfterLogin())
   } catch (e) {
     // HTTP 层错误拦截器已提示过；这里只处理 HTTP 200 + 业务码的失败（store 抛出的错误带数字业务码，文案可能是中文）
     if (typeof e.code === 'number') showToast(userFacingMsg(e.message, 'login.login_failed'))

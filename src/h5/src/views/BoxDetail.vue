@@ -145,7 +145,8 @@ const loadMx = async () => {
 const handleMxOpen = async () => {
   if (!userStore.isLoggedIn) {
     showToast(t('common.login_required'))
-    return router.push('/login')
+    // 带上当前盒子：登录 / 注册后回到这里继续购买
+    return router.push({ path: '/login', query: { redirect: route.fullPath } })
   }
   if (submitting.value) return
   submitting.value = true
@@ -156,7 +157,8 @@ const handleMxOpen = async () => {
       sessionStorage.setItem('mx_open_result', JSON.stringify({ ...r.data, box_name: box.value ? box.value.name : '', box_id: Number(route.params.id) }))
       router.push('/fair/open/' + route.params.id)
     } else if (r.code === 422 && /INSUFFICIENT|saldo/i.test(r.msg || '')) {
-      showDialog({ title: t('mx.insufficient_title'), message: t('mx.insufficient_msg') })
+      // 按钮写明动作（去充值），不用笼统的「确认」
+      showDialog({ title: t('mx.insufficient_title'), message: t('mx.insufficient_msg'), confirmButtonText: t('mx.go_recharge') })
         .then(() => router.push('/pay/mx')).catch(() => {})
     } else {
       showToast(userFacingMsg(r.msg, 'common.operation_fail'))
