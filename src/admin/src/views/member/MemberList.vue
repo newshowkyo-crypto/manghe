@@ -25,9 +25,10 @@
           </template>
         </el-table-column>
         <el-table-column prop="created_at" label="注册时间" width="160" />
-        <el-table-column label="操作" width="100" fixed="right">
+        <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
             <el-button type="primary" link @click="openDetail(row)">详情</el-button>
+            <el-button :type="row.status === 1 ? 'danger' : 'success'" link @click="toggleStatus(row)">{{ row.status === 1 ? '停用' : '启用' }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -75,6 +76,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import api from '../../utils/api'
 
 const router = useRouter()
@@ -112,6 +114,24 @@ const openDetail = async (row) => {
 const goPage = (path, memberId) => {
   detailVisible.value = false
   router.push({ path, query: { member_id: memberId } })
+}
+
+// 停用 / 启用只改状态列：停用后对方立即无法登录和下单（接口按状态拒绝）；资金列只能走专用接口，这里碰不到
+const toggleStatus = async (row) => {
+  const next = row.status === 1 ? 0 : 1
+  const who = `会员 #${row.id}（${row.nickname || row.mobile}）`
+  try {
+    await ElMessageBox.confirm(
+      next === 0 ? `确定停用${who}？停用后对方立即无法登录和下单。` : `确定恢复${who}的正常使用？`,
+      next === 0 ? '停用账号' : '启用账号',
+      { type: 'warning' }
+    )
+  } catch (e) { return }
+  try {
+    await api.post('/member/update', { id: row.id, status: next })
+    ElMessage.success(next === 0 ? '已停用' : '已启用')
+    await loadList()
+  } catch (e) { /* 原因由请求层提示 */ }
 }
 
 const loadList = async () => {

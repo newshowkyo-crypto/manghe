@@ -25,6 +25,8 @@ api.interceptors.request.use(config => {
 
 api.interceptors.response.use(
   response => {
+    // silent：调用方自己处理失败（例如把「照片不存在」显示在弹窗里），请求层不再弹提示
+    const silent = !!response.config?.silent
     if (response.config?.responseType === 'blob') {
       // N46：二进制响应原样放行（Blob 直接可用）；若服务端实际回了 JSON 错误体，拒绝并提示，不存成文件
       const headers = response.headers || {}
@@ -37,7 +39,7 @@ api.interceptors.response.use(
           let body = null
           try { body = JSON.parse(text) } catch { body = null }
           const message = adminMsgZh((body && body.msg) || '') || '请求失败'
-          ElMessage.error(message)
+          if (!silent) ElMessage.error(message)
           return Promise.reject(Object.assign(new Error(message), { businessCode: body && body.code }))
         })
       }
@@ -46,13 +48,26 @@ api.interceptors.response.use(
     const body=response.data
     if ([0,1,200].includes(body?.code)) return body
     const message=adminMsgZh(body?.msg) || '请求失败'
-    ElMessage.error(message)
+    if (!silent) ElMessage.error(message)
     if (body?.code === 401) redirectToLogin()
     return Promise.reject(Object.assign(new Error(message),{businessCode:body?.code}))
   },
   error => {
-    const msg = adminMsgZh(error.response?.data?.msg) || '网络错误'
-    ElMessage.error(msg)
+    const config = error.config || {}
+    const data = error.response?.data
+    // 二进制请求收到的错误体是 Blob（如 404「照片不存在」）：读出 JSON 按业务消息提示，不说成「网络错误」
+    if (data instanceof Blob && /json/i.test(data.type)) {
+      return data.text().then((text) => {
+        let body = null
+        try { body = JSON.parse(text) } catch { body = null }
+        const message = adminMsgZh(body?.msg) || '请求失败'
+        if (!config.silent) ElMessage.error(message)
+        if (error.response?.status === 401) redirectToLogin()
+        return Promise.reject(Object.assign(new Error(message), { businessCode: body?.code, status: error.response?.status }))
+      })
+    }
+    const msg = adminMsgZh(data?.msg) || '网络错误'
+    if (!config.silent) ElMessage.error(msg)
     if (error.response?.status === 401) redirectToLogin()
     return Promise.reject(error)
   }
