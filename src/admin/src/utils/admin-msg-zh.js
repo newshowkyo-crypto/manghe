@@ -37,6 +37,15 @@ const EXACT = {
   'Caja no encontrada o desactivada': '盒子不存在或未上架',
   'Producto no encontrado': '奖品不存在',
   'Sin permiso para config_center.update': '没有配置中心的更新权限',
+  // admin-crud 通用增删改的其余提示
+  'Datos vacíos o campo no permitido.': '没有可保存的字段，请检查表单内容。',
+  'Campo u orden de clasificación no válido.': '排序字段或方向无效。',
+  'Paginación no válida.': '页码或每页条数无效。',
+  'Creado correctamente.': '创建成功。',
+  'Eliminado correctamente.': '删除成功。',
+  'No hay campos para actualizar.': '没有可更新的字段。',
+  'Faltan los datos a actualizar.': '缺少要更新的数据。',
+  'Faltan los datos de importación.': '缺少要导入的数据。',
   // 各路由 catch 分支的统一兜底错误
   'Error interno del servidor': '服务器内部错误，请稍后重试',
   // 上架阻断面板（admin-assets V21/V23：码位形态，文案由前端拼）
@@ -76,11 +85,23 @@ const ERR_MAP = {
   ERR_NOT_MX_BOX: '该盒子没有 MX fair 参数',
   ERR_VAULT_DECRYPT: '密钥解密失败',
   ERR_RANGE_MISS: '开奖区间未命中（内部错误）',
+  ERR_ADMIN_BULK_FORBIDDEN: '管理员与权限组不支持批量操作或导入',
+  ERR_REQUIRED_FIELD: '缺少必填项',
+  ERR_INVALID_REFERENCE: '关联的对象不存在（请检查所填的编号或所属项）',
+  ERR_DUPLICATE_VALUE: '取值重复',
+  ERR_CONSTRAINT_NOTNULL: '缺少必填项',
+  ERR_CONSTRAINT_UNIQUE: '取值重复',
+  ERR_CONSTRAINT_PRIMARYKEY: '取值重复',
+  ERR_CONSTRAINT_CHECK: '取值不符合约束条件',
+  ERR_IN_USE: '存在关联数据，不能删除',
 };
 
 /** 常见句式兜底（正则 → 中文模板函数） */
 const PATTERNS = [
   [/^Estado actualizado: (\d+) registros$/, (m) => `已更新 ${m[1]} 条记录的状态`],
+  [/^Eliminado correctamente: (\d+) registros$/, (m) => `删除成功：${m[1]} 条记录`],
+  [/^Actualizado correctamente: (\d+) registros$/, (m) => `更新成功：${m[1]} 条记录`],
+  [/^Importación completa: (\d+) con éxito, (\d+) con error$/, (m) => `导入完成：${m[1]} 条成功，${m[2]} 条失败`],
   [/^¿Eliminar este registro\?$/, () => '确定删除这条记录？'],
   [/^Canal desconocido: (.+)$/, (m) => `未知渠道：${m[1]}`],
   [/^(\w+): el límite no puede quedar por debajo de la línea roja MX\$([\d.]+)/, (m) => `${m[1]}：限额不得低于红线 MX$${m[2]}`],

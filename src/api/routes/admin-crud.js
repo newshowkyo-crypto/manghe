@@ -89,7 +89,7 @@ const ALLOWED_FIELDS = {
   admin_log: ['admin_id', 'action', 'url', 'ip'],
   auth_group: ['name', 'rules', 'status'],
   front_button: ['key', 'label', 'icon', 'link', 'sort', 'status'],
-  advert: ['position', 'image', 'link', 'sort', 'status', 'start_at', 'end_at'],
+  advert: ['position', 'name', 'image', 'link', 'sort', 'status', 'start_at', 'end_at'],
   agreement: ['type', 'title', 'content', 'name', 'keyword', 'title_en', 'title_es', 'content_en', 'content_es', 'sort', 'status'],
   notice: ['title', 'content', 'type', 'member_id', 'is_read', 'status'],
   news: ['title', 'content', 'category_id', 'status'],
@@ -198,6 +198,26 @@ function buildWhere(query, columns) {
   return { where: where.length ? 'WHERE ' + where.join(' AND ') : '', params };
 }
 
+// 数据库约束失败 → 400 + ERR_ 业务码（后台消息映射按 ERR_ 前缀中文化）；非约束错误原样抛出走统一 500
+const constraintKind = (err) => { const m = String((err && err.code) || '').match(/^SQLITE_CONSTRAINT_([A-Z]+)$/); return m ? m[1] : null; };
+const columnOf = (msg) => { const m = String(msg || '').match(/constraint failed: (?:[\w"]+\.)?([\w"]+)/); return m ? m[1].replace(/"/g, '') : ''; };
+
+function writeError(err) {
+  const kind = constraintKind(err);
+  if (!kind) return null;
+  if (kind === 'NOTNULL') return 'ERR_REQUIRED_FIELD: ' + columnOf(err.message);
+  if (kind === 'FOREIGNKEY') return 'ERR_INVALID_REFERENCE';
+  if (kind === 'UNIQUE' || kind === 'PRIMARYKEY') return 'ERR_DUPLICATE_VALUE: ' + columnOf(err.message);
+  return 'ERR_CONSTRAINT_' + kind;
+}
+
+// 删除被其它表的记录引用时：400 + ERR_IN_USE（此前是未捕获的 500）
+function deleteError(err) {
+  const kind = constraintKind(err);
+  if (!kind) return null;
+  return kind === 'FOREIGNKEY' ? 'ERR_IN_USE' : 'ERR_CONSTRAINT_' + kind;
+}
+
 // === 路由定义（全部需要管理员鉴权） ===
 
 router.get('/:table/capabilities',adminAuth,requirePermission('list'),(req,res)=>{
@@ -210,7 +230,9 @@ router.get('/:table/capabilities',adminAuth,requirePermission('list'),(req,res)=
   const filtered=readonly
     ?operations.filter(x=>!['create','update','delete','batchDelete','batchUpdate','batchStatus','import'].includes(x))
     :protectedTable?operations.filter(x=>!['import','delete','batchDelete'].includes(x)):operations;
-  return res.json({code:200,data:{operations:filtered,readonly}});
+  // L48（G-83）：admin / auth_group 的批量与导入被 escalationGuard 一律拒绝——能力集不再宣告这几项，按钮随之不出现
+  const shown=(table==='admin'||table==='auth_group')?filtered.filter(x=>!['import','batchDelete','batchUpdate','batchStatus'].includes(x)):filtered;
+  return res.json({code:200,data:{operations:shown,readonly}});
 });
 
 function listRows(req,res){
@@ -464,6 +486,14 @@ router.post('/:table/import', adminAuth, requirePermission('create'), audit('imp
     }
   })();
   res.json({ code: 200, msg: `Importación completa: ${inserted} con éxito, ${failed} con error`, data: { inserted, failed, errors: errors.slice(0, 10) } });
+});
+
+// 统一写错误出口：本路由下写入语句抛出的 SQLITE_CONSTRAINT_* 转 400 + ERR_ 业务码（此前是未捕获的 500）；
+// 其它错误交给全局错误处理
+router.use((err, req, res, next) => {
+  const bad = /^\/[^/]+\/(?:batchDelete|delete)$/.test(req.path) ? deleteError(err) : writeError(err);
+  if (!bad) return next(err);
+  res.json({ code: 400, msg: bad, data: null });
 });
 
 module.exports = router;

@@ -53,7 +53,7 @@
           <el-button v-if="canAdd" type="primary" @click="handleAdd">
             <el-icon><Plus /></el-icon>新增
           </el-button>
-          <el-button v-if="canDelete" type="danger" :disabled="!selected.length" @click="handleBatchDelete">
+          <el-button v-if="canBatchDelete" type="danger" :disabled="!selected.length" @click="handleBatchDelete">
             <el-icon><Delete /></el-icon>删除所选
           </el-button>
           <el-button v-if="canBatchStatus" :disabled="!selected.length" @click="handleBatchStatus(1)">批量启用</el-button>
@@ -81,7 +81,7 @@
         @row-click="handleRowClick"
         max-height="600"
       >
-        <el-table-column v-if="canDelete" type="selection" width="50" />
+        <el-table-column v-if="canBatchDelete" type="selection" width="50" />
         <el-table-column
           v-for="f in columnFields"
           :key="f.prop"
@@ -107,7 +107,7 @@
             {{ formatDateTime(row[f.prop]) }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="180" fixed="right">
+        <el-table-column v-if="canEdit || canDelete" label="操作" width="180" fixed="right">
           <template #default="{ row }">
             <el-button v-if="canEdit" type="primary" link @click.stop="handleEdit(row)">
               <el-icon><Edit /></el-icon>编辑
@@ -128,7 +128,7 @@
       <el-pagination
         v-if="total > 0"
         class="pagination"
-        :current-page="page"
+        v-model:current-page="pageNum"
         :page-size="pageSize"
         :total="total"
         :page-sizes="[10, 20, 50, 100]"
@@ -235,11 +235,14 @@ const apiPath = (action) => `/${table}/${action}`
 // N46：按钮可用性按 GET /:table/capabilities 决定；取不到时一律不可用
 const caps = ref(null)
 const can = (op) => !!(caps.value && Array.isArray(caps.value.operations) && caps.value.operations.includes(op))
-const canAdd = computed(() => can('create'))
-const canEdit = computed(() => can('update'))
-const canDelete = computed(() => can('delete'))
-const canImport = computed(() => can('import'))
-const canBatchStatus = computed(() => can('batchStatus'))
+// 记录页（注册表 readonly）只看列表；新增 / 编辑 / 导入要有可填的字段，批量启停要求表里有 status 列——
+// 按钮只在对应操作真能完成时出现，避免点开空表单或必然报错
+const canAdd = computed(() => can('create') && !page.readonly && !page.noCreate && formFields.value.length > 0)
+const canEdit = computed(() => can('update') && !page.readonly && formFields.value.length > 0)
+const canDelete = computed(() => can('delete') && !page.readonly)
+const canBatchDelete = computed(() => can('batchDelete') && !page.readonly)
+const canImport = computed(() => can('import') && !page.readonly && !page.noCreate && formFields.value.length > 0)
+const canBatchStatus = computed(() => can('batchStatus') && !page.readonly && columnFields.value.some((f) => f.prop === 'status'))
 
 // 字段Group
 const searchFields = computed(() => fields.filter(f => f.search))
@@ -267,7 +270,9 @@ const formRules = computed(() => {
   const rules = {}
   for (const f of formFields.value) {
     if (f.required) {
-      rules[f.prop] = [{ required: true, message: '请输入' + f.label, trigger: 'blur' }]
+      // 下拉在改值时即校验；文案按控件区分「选择 / 输入」
+      const picker = f.type === 'select' || f.type === 'datetime'
+      rules[f.prop] = [{ required: true, message: (picker ? '请选择' : '请输入') + f.label, trigger: picker ? 'change' : 'blur' }]
     }
   }
   return rules
