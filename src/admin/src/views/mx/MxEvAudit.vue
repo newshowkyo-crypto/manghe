@@ -5,13 +5,13 @@
       <el-table :data="boxes" v-loading="loading" :row-class-name="rowClass">
         <el-table-column prop="box_id" label="盒子 ID" width="90" />
         <el-table-column prop="name" label="盒子" width="180" />
-        <el-table-column label="price" width="120">
+        <el-table-column label="售价" width="120">
           <template #default="{ row }">MX${{ (row.price_mx / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column label="EV" width="120">
+        <el-table-column label="期望价值" width="120">
           <template #default="{ row }">MX${{ (row.ev_mx / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column label="EV−price" width="120">
+        <el-table-column label="期望价值−售价" width="130">
           <template #default="{ row }">{{ row.delta === null ? '—' : 'MX$' + (row.delta / 100).toFixed(2) }}</template>
         </el-table-column>
         <el-table-column prop="sum_bps" label="Σbps" width="100" />

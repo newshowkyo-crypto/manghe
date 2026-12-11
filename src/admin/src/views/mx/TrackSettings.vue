@@ -1,19 +1,19 @@
 <template>
   <div class="track-settings">
     <el-card>
-      <template #header><b>Tracking y postback</b> (TRACK_MOCK 已启用 por defecto; se apaga al cargar 凭证es)</template>
+      <template #header><b>归因与回传</b>（未配置真实凭证时默认走模拟通道，只记日志、不发送）</template>
       <el-form label-width="200px" style="max-width: 760px">
         <el-form-item label="TRACK_MOCK（仅记日志，不发送）"><el-switch v-model="f.track_mock" /></el-form-item>
         <el-divider content-position="left">Meta CAPI</el-divider>
         <el-form-item label="Pixel ID"><el-input v-model="f.meta.pixel_id" /></el-form-item>
-        <el-form-item label="Access Token">
+        <el-form-item label="访问令牌">
           <el-input v-model="f.meta.access_token" :placeholder="f.meta.access_token_masked || '未配置'" show-password />
           <div class="hint" v-if="f.meta.has_token && !f.meta.access_token">已配置（末 4 位：{{ f.meta.access_token_masked }}）——留空保持不变</div>
         </el-form-item>
         <el-form-item label="test_event_code"><el-input v-model="f.meta.test_event_code" /></el-form-item>
         <el-divider content-position="left">TikTok Events API 2.0</el-divider>
         <el-form-item label="Pixel ID"><el-input v-model="f.tiktok.pixel_id" /></el-form-item>
-        <el-form-item label="Access Token">
+        <el-form-item label="访问令牌">
           <el-input v-model="f.tiktok.access_token" :placeholder="f.tiktok.access_token_masked || '未配置'" show-password />
         </el-form-item>
         <el-form-item label="test_event"><el-input v-model="f.tiktok.test_event" /></el-form-item>

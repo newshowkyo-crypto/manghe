@@ -2,19 +2,19 @@
   <h2>基础设施运维中心</h2>
 
   <el-card class="block" v-loading="loading">
-    <template #header><b>KMS / master key</b> (estado y huella — la clave nunca se muestra)</template>
+    <template #header><b>KMS / 主密钥</b>（只显示状态与指纹，密钥本身不会显示）</template>
     <el-descriptions v-if="kms" :column="2" border size="small">
       <el-descriptions-item label="状态">
         <el-tag :type="kms.healthy ? 'success' : 'danger'" size="small">{{ kms.healthy ? '正常' : (kms.code || 'error') }}</el-tag>
       </el-descriptions-item>
-      <el-descriptions-item label="Key ID">{{ kms.key_id || '—' }}</el-descriptions-item>
-      <el-descriptions-item label="建议轮换">{{ kms.rotation_due === null ? '—' : (kms.rotation_due ? '是' : 'No') }}</el-descriptions-item>
+      <el-descriptions-item label="密钥 ID">{{ kms.key_id || '—' }}</el-descriptions-item>
+      <el-descriptions-item label="建议轮换">{{ kms.rotation_due === null ? '—' : (kms.rotation_due ? '是' : '否') }}</el-descriptions-item>
       <el-descriptions-item label="Vault 探针">{{ kms.vault_probe || '—' }}</el-descriptions-item>
     </el-descriptions>
   </el-card>
 
   <el-card class="block">
-    <template #header><b>备份——配置与恢复</b> (显式 MX_DB_PATH 路径; DB protegido rechazado)</template>
+    <template #header><b>备份：配置与恢复</b>（须显式指定数据库路径；受保护的库会被拒绝）</template>
     <el-form inline label-width="150px">
       <el-form-item label="目录"><el-input v-model="bk.backup_path" style="width:280px" /></el-form-item>
       <el-form-item label="间隔（小时）"><el-input-number v-model="bk.interval_hours" :min="1" :step="1" /></el-form-item>
@@ -24,11 +24,11 @@
   </el-card>
 
   <el-card class="block">
-    <template #header><b>部署 — planes y paquetes</b> (sin agente = pendiente, nunca «ejecutado»)</template>
+    <template #header><b>部署：计划与部署包</b>（没有部署代理时只停在「待执行」，不会显示成「已执行」）</template>
     <el-alert v-if="!deployAgentConfigured" type="warning" :closable="false" show-icon
-      title="未配置部署代理 — solo se generan paquetes manuales sin ejecutar" />
-    <el-alert v-else type="success" :closable="false" show-icon title="部署代理 configurado (server-only)" />
-    <div class="hint">计划需 HMAC 审批签名；执行与回滚遵循协议colo q-deploy-agent.</div>
+      title="未配置部署代理：只生成部署包，不会自动执行" />
+    <el-alert v-else type="success" :closable="false" show-icon title="部署代理已配置（仅服务端可见）" />
+    <div class="hint">执行计划需要 HMAC 审批签名；执行与回滚遵循 q-deploy-agent 协议。</div>
   </el-card>
 
   <el-card class="block">
