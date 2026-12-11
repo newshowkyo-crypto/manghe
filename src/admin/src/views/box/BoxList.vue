@@ -13,7 +13,7 @@
         <el-table-column prop="id" label="ID" width="70" />
         <el-table-column label="封面" width="90">
           <template #default="{ row }">
-            <el-image v-if="row.cover_image" :src="row.cover_image" style="width: 56px; height: 56px" fit="cover" :preview-src-list="[row.cover_image]" preview-teleported />
+            <el-image v-if="row.cover_image" :src="row.cover_image" alt="" style="width: 56px; height: 56px" fit="cover" :preview-src-list="[row.cover_image]" preview-teleported />
             <el-tag v-else type="warning" size="small">缺封面</el-tag>
           </template>
         </el-table-column>
@@ -21,8 +21,8 @@
         <el-table-column label="价格" width="110">
           <template #default="{ row }">MX$ {{ ((row.extra_config ? mxPrice(row) : 0) / 100).toFixed(2) }}</template>
         </el-table-column>
-        <el-table-column label="槽位" width="90">
-          <template #default="{ row }">{{ row.slot_count }} ({{ row.active_count }} 在售)</template>
+        <el-table-column label="槽位" width="128">
+          <template #default="{ row }"><span class="nowrap">{{ row.slot_count }} ({{ row.active_count }} 在售)</span></template>
         </el-table-column>
         <el-table-column label="状态" width="110">
           <template #default="{ row }">
@@ -76,7 +76,7 @@
         <el-table-column prop="bg_id" label="ID" width="60" />
         <el-table-column label="图" width="70">
           <template #default="{ row }">
-            <el-image v-if="row.goods_image" :src="row.goods_image" style="width: 44px; height: 44px" fit="cover" :preview-src-list="[row.goods_image]" preview-teleported />
+            <el-image v-if="row.goods_image" :src="row.goods_image" alt="" style="width: 44px; height: 44px" fit="cover" :preview-src-list="[row.goods_image]" preview-teleported />
             <el-tag v-else type="warning" size="small">缺图</el-tag>
           </template>
         </el-table-column>
@@ -247,8 +247,9 @@ onMounted(load)
 <style scoped>
 .box-admin { padding: 4px; }
 .header-row { display: flex; align-items: center; gap: 10px; }
-.sub { color: #909399; font-size: 12px; font-weight: normal; }
+.sub { color: var(--el-text-color-secondary); font-size: 12px; font-weight: normal; }
 .pagination { margin-top: 12px; display: flex; justify-content: flex-end; }
 .slots-meta { margin-bottom: 10px; }
-.form-hint { font-size: 12px; color: #909399; margin-left: 8px; }
+.form-hint { font-size: 12px; color: var(--el-text-color-secondary); margin-left: 8px; }
+.nowrap { white-space: nowrap; }
 </style>

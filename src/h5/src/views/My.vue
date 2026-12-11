@@ -3,15 +3,15 @@
     <van-nav-bar :title="$t('nav.my')" />
 
     <div class="user-card" v-if="userStore.userInfo">
-      <van-image round width="60" height="60" :src="userStore.userInfo.avatar || defaultAvatar" />
+      <van-image round width="60" height="60" :src="userStore.userInfo.avatar || defaultAvatar" alt="" />
       <div class="user-info">
         <div class="nickname">{{ userStore.userInfo.nickname || userStore.userInfo.mobile }}</div>
         <div class="invite-code">{{ $t('My.invite_code_label') }} {{ userStore.userInfo.invite_code }}</div>
       </div>
     </div>
 
-    <div class="user-card" v-else @click="$router.push('/login')">
-      <van-image round width="60" height="60" :src="defaultAvatar" />
+    <div class="user-card pressable is-guest" v-else @click="$router.push('/login')">
+      <van-image round width="60" height="60" :src="defaultAvatar" alt="" />
       <div class="user-info">
         <div class="nickname">{{ $t('My.click_to_login') }}</div>
       </div>
@@ -43,7 +43,7 @@ import LanguagePicker from '../components/common/LanguagePicker.vue'
 
 const router = useRouter()
 const userStore = useUserStore()
-const defaultAvatar = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="60" height="60"%3E%3Crect fill="%23eee" width="60" height="60"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="10" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EU%3C/text%3E%3C/svg%3E'
+const defaultAvatar = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="60" height="60"%3E%3Ccircle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.92)"/%3E%3Ctext x="30" y="36" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="%23B45309"%3EU%3C/text%3E%3C/svg%3E'
 
 const handleLogout = () => {
   userStore.logout()
@@ -58,7 +58,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.my-page { min-height: 100vh; padding-bottom: 50px; background: var(--bg-page); }
+.my-page { min-height: 100vh; padding-bottom: calc(50px + env(safe-area-inset-bottom)); background: var(--bg-page); }
 .user-card {
   display: flex;
   align-items: center;
@@ -66,7 +66,12 @@ onMounted(async () => {
   background: var(--brand-primary);
   color: var(--c-on-light);
 }
-.user-info { margin-left: 15px; }
-.nickname { font-size: 18px; font-weight: bold; }
+/* 游客态整块可点跳登录 */
+.user-card.is-guest { cursor: pointer; }
+.user-info { margin-left: 15px; min-width: 0; }
+.nickname { font-size: 18px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .invite-code { font-size: 12px; margin-top: 4px; }
+
+/* 列表行高 48（触达面积）；行内容与路由不变 */
+.my-page :deep(.van-cell) { min-height: 48px; }
 </style>

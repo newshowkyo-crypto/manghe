@@ -1,0 +1,351 @@
+{
+  "label": "a2",
+  "generated_at": "2026-12-11T08:04:44.639Z",
+  "base": "http://127.0.0.1:5282",
+  "profile": "mobile",
+  "conditions": {
+    "viewport": "390x844@3x",
+    "cpu_throttle": "4x",
+    "rtt_ms": 150,
+    "down_bps": 209715.2,
+    "up_bps": 96000,
+    "http_cache": "disabled",
+    "service_worker": "unregistered + caches cleared after every run",
+    "gzip": "level 1 for css/js/json/svg (mirrors deploy/nginx-mx.conf)"
+  },
+  "browser": "Edg/153.0.4234.32",
+  "median_of": 3,
+  "summary": [
+    {
+      "page": "/#/shop",
+      "runs_ok": 3,
+      "lcp_ms": 4136,
+      "lcp_element": "IMG.goods-img.is-thumb",
+      "fcp_ms": 2696,
+      "cls": 0,
+      "tbt_ms": 194,
+      "inp_ms": null,
+      "ttfb_ms": 203,
+      "dcl_ms": 1819,
+      "load_ms": 1821,
+      "last_resource_end_ms": 5255,
+      "js_kb": 220,
+      "js_transfer_kb": 224,
+      "css_kb": 72,
+      "css_transfer_kb": 73,
+      "total_kb": 623,
+      "total_transfer_kb": 637,
+      "requests": 48,
+      "script_duration_ms": 71,
+      "task_duration_ms": 645,
+      "js_heap_used_mb": 5,
+      "dom_nodes": 260,
+      "overflow_x": false
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "page": "/#/shop",
+      "url": "http://127.0.0.1:9435/#/shop",
+      "title": "Tienda · Caja Misteriosa MX",
+      "fcp_ms": 2696,
+      "lcp_ms": 4164,
+      "lcp_element": "IMG.goods-img.is-thumb",
+      "lcp_size_px": 26865,
+      "cls": 0,
+      "tbt_ms": 194,
+      "longtasks": 2,
+      "longest_task_ms": 218,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 215,
+      "dcl_ms": 1828,
+      "load_ms": 1830,
+      "last_resource_end_ms": 5272,
+      "requests": 49,
+      "total": {
+        "requests": 49,
+        "encoded_kb": 623,
+        "transfer_kb": 637
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 19,
+        "encoded_kb": 272,
+        "transfer_kb": 277
+      },
+      "api": {
+        "requests": 9,
+        "encoded_kb": 12,
+        "transfer_kb": 15,
+        "durations_ms": [
+          201,
+          257,
+          248,
+          356,
+          215,
+          339,
+          448,
+          448,
+          199
+        ]
+      },
+      "dom_nodes": 260,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/shop",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 227,
+          "end": 1736
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 225,
+          "end": 1435
+        },
+        {
+          "name": "/assets/mx/goods-thumb/10486.webp",
+          "kb": 38,
+          "start": 3399,
+          "end": 4780
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1813,
+          "end": 2442
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1814,
+          "end": 2442
+        }
+      ],
+      "script_duration_ms": 71,
+      "layout_duration_ms": 161,
+      "task_duration_ms": 630,
+      "js_heap_used_mb": 5,
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 2,
+      "page": "/#/shop",
+      "url": "http://127.0.0.1:9435/#/shop",
+      "title": "Tienda · Caja Misteriosa MX",
+      "fcp_ms": 2680,
+      "lcp_ms": 4012,
+      "lcp_element": "IMG.goods-img.is-thumb",
+      "lcp_size_px": 26865,
+      "cls": 0,
+      "tbt_ms": 192,
+      "longtasks": 2,
+      "longest_task_ms": 219,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 201,
+      "dcl_ms": 1812,
+      "load_ms": 1814,
+      "last_resource_end_ms": 5232,
+      "requests": 48,
+      "total": {
+        "requests": 48,
+        "encoded_kb": 623,
+        "transfer_kb": 637
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 18,
+        "encoded_kb": 271,
+        "transfer_kb": 277
+      },
+      "api": {
+        "requests": 9,
+        "encoded_kb": 12,
+        "transfer_kb": 15,
+        "durations_ms": [
+          199,
+          396,
+          247,
+          247,
+          370,
+          448,
+          448,
+          544,
+          198
+        ]
+      },
+      "dom_nodes": 260,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/shop",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 214,
+          "end": 1721
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 213,
+          "end": 1515
+        },
+        {
+          "name": "/assets/mx/goods-thumb/10486.webp",
+          "kb": 38,
+          "start": 3380,
+          "end": 4962
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1797,
+          "end": 2338
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1798,
+          "end": 2385
+        }
+      ],
+      "script_duration_ms": 68,
+      "layout_duration_ms": 162,
+      "task_duration_ms": 649,
+      "js_heap_used_mb": 5,
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 3,
+      "page": "/#/shop",
+      "url": "http://127.0.0.1:9435/#/shop",
+      "title": "Tienda · Caja Misteriosa MX",
+      "fcp_ms": 2704,
+      "lcp_ms": 4136,
+      "lcp_element": "IMG.goods-img.is-thumb",
+      "lcp_size_px": 26865,
+      "cls": 0,
+      "tbt_ms": 200,
+      "longtasks": 2,
+      "longest_task_ms": 225,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 203,
+      "dcl_ms": 1819,
+      "load_ms": 1821,
+      "last_resource_end_ms": 5255,
+      "requests": 48,
+      "total": {
+        "requests": 48,
+        "encoded_kb": 623,
+        "transfer_kb": 637
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 18,
+        "encoded_kb": 271,
+        "transfer_kb": 277
+      },
+      "api": {
+        "requests": 9,
+        "encoded_kb": 12,
+        "transfer_kb": 15,
+        "durations_ms": [
+          198,
+          347,
+          244,
+          244,
+          370,
+          449,
+          449,
+          527,
+          212
+        ]
+      },
+      "dom_nodes": 260,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/shop",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 215,
+          "end": 1726
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 213,
+          "end": 1519
+        },
+        {
+          "name": "/assets/mx/goods-thumb/10486.webp",
+          "kb": 38,
+          "start": 3423,
+          "end": 4892
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1805,
+          "end": 2346
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1806,
+          "end": 2394
+        }
+      ],
+      "script_duration_ms": 71,
+      "layout_duration_ms": 164,
+      "task_duration_ms": 645,
+      "js_heap_used_mb": 5,
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 <template>
   <div class="act-banner" v-if="visible">
     <div class="paid-line" v-if="paidToday > 0">
-      💸 {{ mxMoney(paidToday) }} pagados hoy
+      <van-icon name="gold-coin-o" /> {{ mxMoney(paidToday) }} pagados hoy
     </div>
     <div class="entries">
       <div class="entry" @click="go('/campaign/signin')"><van-icon name="calendar-o" /> {{ $t('home.mx_act_signin') }}</div>
@@ -46,9 +46,12 @@ export default {
 
 <style scoped>
 .act-banner { background: var(--bg-card-solid); border-radius: 12px; margin: 0 12px 12px; padding: 12px 14px; }
-.paid-line { color: var(--success); font-weight: 800; font-size: 14px; margin-bottom: 8px; }
+.paid-line { display: flex; align-items: center; gap: 4px; color: var(--success); font-weight: 800; font-size: 14px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
 .entries { display: flex; gap: 8px; }
-.entry { flex: 1; text-align: center; background: var(--bg-subtle); border-radius: 8px; padding: 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+/* 入口卡（设计稿 P1）：软底 + 图标在上、文案在下；三入口路由与图标名不变 */
+.entry { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; text-align: center; background: var(--bg-subtle); border-radius: 12px; padding: 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.entry .van-icon { font-size: 18px; color: var(--brand-primary-text); }
+.entry.hot .van-icon { color: inherit; }
 .entry.hot { background: var(--danger-light); color: var(--danger); animation: pulse 1.2s infinite; }
 @keyframes pulse { 50% { opacity: .6; } }
 </style>

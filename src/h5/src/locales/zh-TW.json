@@ -37,7 +37,7 @@
     "feature_unavailable": "暫未開放功能",
     "operation_too_frequent": "操作太頻繁，請稍後再試",
     "load_more": "載入更多",
-    "login_to_view": "Inicia sesión para ver esta sección"
+    "login_to_view": "請登入後查看該內容"
   },
   "app": {
     "name": "V6max 盲盒",
@@ -119,16 +119,16 @@
     "news_content": "新聞頁",
     "pick_order": "提貨訂單",
     "transfer_log": "轉贈紀錄",
-    "br_lobby": "Batalla Real",
-    "br_room": "Sala de Batalla Real",
-    "br_tournament": "Torneo de Supervivencia",
-    "box_rain": "Lluvia de cajas",
-    "leaderboard": "Top ganadores de hoy",
-    "signin_ladder": "Check-in de 7 días",
-    "battle_index": "Batalla de cajas",
-    "battle_room": "Sala de batalla",
-    "pvp_room": "PVP Sobre rojo",
-    "upgrade": "Mejorar premio"
+    "br_lobby": "大逃殺",
+    "br_room": "大逃殺房間",
+    "br_tournament": "生存賽",
+    "box_rain": "盲盒雨",
+    "leaderboard": "今日中獎榜",
+    "signin_ladder": "7 天簽到",
+    "battle_index": "盲盒對戰",
+    "battle_room": "對戰房間",
+    "pvp_room": "紅包對戰",
+    "upgrade": "獎品升級"
   },
   "tabbar": {
     "home": "首頁",
@@ -1659,17 +1659,17 @@
     "change_password_developing": "修改密碼功能開發中",
     "set_pay_password_developing": "設定支付密碼功能開發中",
     "change_password_title": "Change Password",
-    "old_password": "Old Password",
-    "old_password_placeholder": "Enter old password",
-    "new_password": "New Password",
-    "new_password_placeholder": "Enter new password",
-    "confirm_password": "Confirm Password",
-    "confirm_password_placeholder": "Re-enter new password",
-    "password_required": "Please fill in all password fields",
-    "password_mismatch": "Passwords do not match",
-    "password_too_short": "Password must be at least 6 characters",
-    "password_changed": "Password changed successfully",
-    "password_change_fail": "Failed to change password",
+    "old_password": "目前的密碼",
+    "old_password_placeholder": "請輸入目前的密碼",
+    "new_password": "新密碼",
+    "new_password_placeholder": "請輸入新密碼",
+    "confirm_password": "確認新密碼",
+    "confirm_password_placeholder": "請再次輸入新密碼",
+    "password_required": "請輸入完整的密碼資訊",
+    "password_mismatch": "兩次輸入的密碼不一致",
+    "password_too_short": "密碼長度至少 6 位",
+    "password_changed": "密碼修改成功",
+    "password_change_fail": "密碼修改失敗",
     "set_password_title": "Establecer contraseña",
     "password_rule": "Mínimo 6 caracteres",
     "password_set_ok": "Contraseña establecida",
@@ -1802,9 +1802,9 @@
     "faq_5_answer": "兌換成功後，將在48小時內安排發貨，發貨後可在「收貨明細」查看物流資訊。",
     "faq_6_question": "如何聯絡客服？",
     "faq_6_answer": "您可以透過線上客服、電話客服或微信客服三種方式聯絡我們，服務時間為每日9:00-22:00。",
-    "whatsapp_service": "Soporte por WhatsApp",
-    "whatsapp_desc": "Escríbenos por WhatsApp",
-    "whatsapp_write_us": "Escríbenos por WhatsApp"
+    "whatsapp_service": "WhatsApp 客服",
+    "whatsapp_desc": "透過 WhatsApp 與我們對話",
+    "whatsapp_write_us": "透過 WhatsApp 聯絡我們"
   },
   "realNameAuth": {
     "title": "實名認證",
@@ -2539,7 +2539,7 @@
     "click_to_login": "點擊登錄",
     "balance": "餘額",
     "points": "積分",
-    "legal_docs": "Términos y políticas"
+    "legal_docs": "條款與政策"
   },
   "MyOrders": {
     "title": "我的訂單",
@@ -2824,11 +2824,11 @@
     "title": "Historial de retiros",
     "clabe_tail": "CLABE"
   },
-  "error_403": "No tienes permiso para realizar esta acción",
-  "error_410": "Esta función ya no está disponible",
-  "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
-  "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "error_403": "你沒有權限執行此操作",
+  "error_410": "該功能已下線",
+  "error_422": "請檢查填寫的資料後重試",
+  "error_500": "伺服器錯誤，請稍後再試",
+  "error_offline": "網路未連線，請檢查網路後再試",
   "legal": {
     "terms": "Términos y condiciones",
     "privacy": "Aviso de privacidad",
@@ -2895,13 +2895,13 @@
     "unmute": "Activar sonido"
   },
   "mx": {
-    "balance": "Saldo para abrir",
-    "view_odds": "Ver probabilidades",
+    "balance": "可開盒餘額",
+    "view_odds": "查看機率",
     "total": "Total",
-    "open_now": "ABRIR",
-    "go_recharge": "Ir a recargar",
-    "insufficient_title": "Saldo insuficiente",
-    "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
+    "open_now": "立即開盒",
+    "go_recharge": "去儲值",
+    "insufficient_title": "餘額不足",
+    "insufficient_msg": "餘額不足，請儲值後再開這個盒子。"
   },
   "wh": {
     "legal_link": "Ver términos de envío",
@@ -2980,8 +2980,8 @@
     "empty": "Este premio no está en ninguna caja en venta"
   },
   "notFound": {
-    "title": "Página no encontrada",
-    "description": "La página que buscas no existe o cambió de dirección",
-    "go_home": "Ir al inicio"
+    "title": "頁面不存在",
+    "description": "你造訪的頁面不存在或已變更網址",
+    "go_home": "返回首頁"
   }
 }

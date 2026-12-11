@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后台设计稿板：改动前 / 改动后</title>
+<style>
+  body { margin: 0; padding: 24px; font: 15px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #303133; background: #fff; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  h2 { font-size: 17px; margin: 32px 0 12px; }
+  p.intro { margin: 0 0 8px; max-width: 1100px; color: #606266; }
+  p.note { margin: 0; color: #909399; font-size: 13px; }
+  .pair { display: flex; gap: 24px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #ebeef5; }
+  .col { flex: none; }
+  .col.wide { flex: 1; min-width: 260px; }
+  .col .cap { font-weight: 600; margin-bottom: 8px; }
+  img { display: block; border: 1px solid #dcdfe6; }
+  .mobile img { width: 390px; height: 844px; object-fit: top; object-fit: cover; }
+  .full img { width: 390px; }
+  .desktop img { width: 720px; }
+  ul { margin: 0; padding-left: 18px; color: #606266; }
+</style>
+</head>
+<body>
+<h1>后台设计稿板：改动前 / 改动后</h1>
+<p class="intro">左侧是改动前的真实截图（基线提交 957ec4a），右侧是最终实现的真实截图（1440×900，按 50% 显示）。最终方向：后台保持 Element 默认蓝，不换品牌色、不加装饰。曾按紫色方案做过一版，被用户否决（「移除紫色系列，去除 AI 味」），已全部撤回。</p>
+<p class="note">截图由无头浏览器自动拍摄；每张图下方写明这一屏改了什么、为什么。</p>
+<h2>改动前 / 改动后</h2>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">登录页 · 改动前</div><img src="../before/admin-login.png" alt="登录页 改动前"></div>
+    <div class="col desktop"><div class="cap">登录页 · 改动后</div><img src="../after/admin-01-login.png" alt="登录页 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>左侧封面由紫蓝渐变改为与侧栏同色的纯色底（按「移除紫色系列」处理）。表单没有变化。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">首页仪表盘 · 改动前</div><img src="../before/admin-dashboard.png" alt="首页仪表盘 改动前"></div>
+    <div class="col desktop"><div class="cap">首页仪表盘 · 改动后</div><img src="../after/admin-02-dashboard.png" alt="首页仪表盘 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>标题「Inicio」改为「首页」；图表用 Element 默认配色；echarts 改为按需引入，仪表盘分包 1031 → 503 kB。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">运营中心 · 改动前</div><img src="../before/admin-launch-center.png" alt="运营中心 改动前"></div>
+    <div class="col desktop"><div class="cap">运营中心 · 改动后</div><img src="../after/admin-03-launch-center.png" alt="运营中心 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>快速概览的说明文字颜色加深（#7b8493 → #606266），小字号下看得清。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">盲盒列表（通用列表页，90 多页共用） · 改动前</div><img src="../before/admin-box-list-crud.png" alt="盲盒列表（通用列表页，90 多页共用） 改动前"></div>
+    <div class="col desktop"><div class="cap">盲盒列表（通用列表页，90 多页共用） · 改动后</div><img src="../after/admin-04-crud-box-list.png" alt="盲盒列表（通用列表页，90 多页共用） 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>确认删除、启用 / 停用、导入导出的提示文案由中西混排改为纯中文。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">会员列表 · 改动前</div><img src="../before/admin-member-index.png" alt="会员列表 改动前"></div>
+    <div class="col desktop"><div class="cap">会员列表 · 改动后</div><img src="../after/admin-06-member-list.png" alt="会员列表 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>样式没有变化。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">网站配置 · 改动前</div><img src="../before/admin-config-website.png" alt="网站配置 改动前"></div>
+    <div class="col desktop"><div class="cap">网站配置 · 改动后</div><img src="../after/admin-07-config-website.png" alt="网站配置 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>样式没有变化。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">平台统计 · 改动前</div><img src="../before/admin-statistics-overall.png" alt="平台统计 改动前"></div>
+    <div class="col desktop"><div class="cap">平台统计 · 改动后</div><img src="../after/admin-08-statistics.png" alt="平台统计 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>样式没有变化。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">素材库 · 改动前</div><img src="../before/admin-mx-asset-library.png" alt="素材库 改动前"></div>
+    <div class="col desktop"><div class="cap">素材库 · 改动后</div><img src="../after/admin-09-asset-library.png" alt="素材库 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>样式没有变化。</p></div>
+  </div>
+<h2>只有改动后有的状态（基线没有对应截图）</h2>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">「新增」弹窗</div><img src="../after/admin-05-crud-dialog.png" alt="「新增」弹窗"></div>
+    <div class="col wide"><div class="cap">说明</div><p>表单弹窗保持原样。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">会员标签列表</div><img src="../after/admin-10-crud-member-tag.png" alt="会员标签列表"></div>
+    <div class="col wide"><div class="cap">说明</div><p>通用列表页的另一处实例。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col desktop"><div class="cap">空列表页</div><img src="../after/admin-11-crud-empty.png" alt="空列表页"></div>
+    <div class="col wide"><div class="cap">说明</div><p>空态使用 Element 默认样式。</p></div>
+  </div>
+</body>
+</html>

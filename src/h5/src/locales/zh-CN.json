@@ -37,7 +37,7 @@
     "feature_unavailable": "暂未开放功能",
     "operation_too_frequent": "操作太频繁，请稍后再试",
     "load_more": "加载更多",
-    "login_to_view": "Inicia sesión para ver esta sección"
+    "login_to_view": "请登录后查看该内容"
   },
   "app": {
     "name": "V6max 盲盒",
@@ -119,16 +119,16 @@
     "news_content": "新闻页",
     "pick_order": "提货订单",
     "transfer_log": "转赠记录",
-    "br_lobby": "Batalla Real",
-    "br_room": "Sala de Batalla Real",
-    "br_tournament": "Torneo de Supervivencia",
-    "box_rain": "Lluvia de cajas",
-    "leaderboard": "Top ganadores de hoy",
-    "signin_ladder": "Check-in de 7 días",
-    "battle_index": "Batalla de cajas",
-    "battle_room": "Sala de batalla",
-    "pvp_room": "PVP Sobre rojo",
-    "upgrade": "Mejorar premio"
+    "br_lobby": "大逃杀",
+    "br_room": "大逃杀房间",
+    "br_tournament": "生存赛",
+    "box_rain": "盲盒雨",
+    "leaderboard": "今日中奖榜",
+    "signin_ladder": "7 天签到",
+    "battle_index": "盲盒对战",
+    "battle_room": "对战房间",
+    "pvp_room": "红包对战",
+    "upgrade": "奖品升级"
   },
   "tabbar": {
     "home": "主页",
@@ -1802,9 +1802,9 @@
     "faq_5_answer": "兑换成功后，将在48小时内安排发货，发货后可在「收货明细」查看物流信息。",
     "faq_6_question": "如何联系客服？",
     "faq_6_answer": "您可以通过在线客服、电话客服或微信客服三种方式联系我们，服务时间为每日9:00-22:00。",
-    "whatsapp_service": "Soporte por WhatsApp",
-    "whatsapp_desc": "Escríbenos por WhatsApp",
-    "whatsapp_write_us": "Escríbenos por WhatsApp"
+    "whatsapp_service": "WhatsApp 客服",
+    "whatsapp_desc": "通过 WhatsApp 与我们对话",
+    "whatsapp_write_us": "通过 WhatsApp 联系我们"
   },
   "realNameAuth": {
     "title": "实名认证",
@@ -2539,7 +2539,7 @@
     "click_to_login": "点击登录",
     "balance": "余额",
     "points": "积分",
-    "legal_docs": "Términos y políticas"
+    "legal_docs": "条款与政策"
   },
   "MyOrders": {
     "title": "我的订单",
@@ -2824,11 +2824,11 @@
     "title": "Historial de retiros",
     "clabe_tail": "CLABE"
   },
-  "error_403": "No tienes permiso para realizar esta acción",
-  "error_410": "Esta función ya no está disponible",
-  "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
-  "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "error_403": "你没有权限执行此操作",
+  "error_410": "该功能已下线",
+  "error_422": "请检查填写的信息后重试",
+  "error_500": "服务器错误，请稍后重试",
+  "error_offline": "网络未连接，请检查网络后重试",
   "legal": {
     "terms": "Términos y condiciones",
     "privacy": "Aviso de privacidad",
@@ -2895,13 +2895,13 @@
     "unmute": "Activar sonido"
   },
   "mx": {
-    "balance": "Saldo para abrir",
-    "view_odds": "Ver probabilidades",
+    "balance": "可开盒余额",
+    "view_odds": "查看概率",
     "total": "Total",
-    "open_now": "ABRIR",
-    "go_recharge": "Ir a recargar",
-    "insufficient_title": "Saldo insuficiente",
-    "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
+    "open_now": "立即开盒",
+    "go_recharge": "去充值",
+    "insufficient_title": "余额不足",
+    "insufficient_msg": "余额不足，请充值后再开这个盒子。"
   },
   "wh": {
     "legal_link": "Ver términos de envío",
@@ -2980,8 +2980,8 @@
     "empty": "Este premio no está en ninguna caja en venta"
   },
   "notFound": {
-    "title": "Página no encontrada",
-    "description": "La página que buscas no existe o cambió de dirección",
-    "go_home": "Ir al inicio"
+    "title": "页面不存在",
+    "description": "你访问的页面不存在或已更改地址",
+    "go_home": "返回首页"
   }
 }

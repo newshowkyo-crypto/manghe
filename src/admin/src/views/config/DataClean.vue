@@ -80,11 +80,11 @@ onMounted(loadData)
 .data-clean { padding: 20px; }
 .page-header { margin-bottom: 20px; }
 .page-header h2 { margin: 0 0 4px; font-size: 20px; }
-.subtitle { color: #909399; font-size: 14px; margin: 0; }
+.subtitle { color: var(--el-text-color-secondary); font-size: 14px; margin: 0; }
 .clean-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .clean-card { display: flex; justify-content: space-between; align-items: center; padding: 16px; border: 1px solid #ebeef5; border-radius: 8px; }
 .clean-name { font-weight: 600; margin-bottom: 4px; }
-.clean-desc { font-size: 12px; color: #909399; margin-bottom: 8px; }
+.clean-desc { font-size: 12px; color: var(--el-text-color-secondary); margin-bottom: 8px; }
 .clean-count { font-size: 12px; color: #606266; }
 .section { margin-top: 24px; }
 .section h3 { margin: 0 0 12px; font-size: 16px; }

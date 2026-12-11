@@ -27,5 +27,8 @@ async function load(reset=true){if(!loggedIn.value)return;if(loading.value)retur
 onMounted(()=>load(true))
 </script>
 <style scoped>
-.welfare{min-height:100vh;padding-bottom:80px;background:var(--bg-page)}.room-controls{display:flex;gap:12px;padding:16px}.room-card{display:flex;flex-direction:column;gap:8px;text-align:start;width:calc(100% - 32px);margin:0 16px 12px;padding:16px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-card-solid);color:var(--text-primary);font:inherit}.room-card:focus-visible{outline:2px solid var(--brand-primary)}
+.welfare { min-height: 100vh; padding-bottom: calc(80px + env(safe-area-inset-bottom)); background: var(--bg-page); }
+.room-controls { display: flex; gap: 12px; padding: 16px; }
+.room-card { display: flex; flex-direction: column; gap: 8px; text-align: start; width: calc(100% - 32px); margin: 0 16px 12px; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card-solid); color: var(--text-primary); font: inherit; cursor: pointer; }
+.room-card:focus-visible { outline: 2px solid var(--focus-ring); }
 </style>

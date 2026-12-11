@@ -9,7 +9,8 @@
       <!-- 轮播 -->
       <van-swipe class="banner" :style="{ aspectRatio: bannerRatio }" :autoplay="3000" indicator-color="#ee0a24">
         <van-swipe-item v-for="img in banners" :key="img.id" @click="img.link ? goBanner(img.link) : null" :style="img.link ? 'cursor:pointer' : ''">
-          <img :src="img.url" class="banner-img" loading="lazy" />
+          <!-- 首屏主图（LCP 候选）：立即加载并高优先级，不用懒加载；轮播图是装饰性图片，不给读屏播报 -->
+          <img :src="img.url" class="banner-img" alt="" loading="eager" fetchpriority="high" decoding="async" />
         </van-swipe-item>
       </van-swipe>
 
@@ -24,17 +25,21 @@
       <!-- 热门盲盒（MX 主区：K01 改造——fair/list + MxBoxCard） -->
       <div class="section-title">
         <span>{{ $t('home.hot') }}</span>
-        <van-button size="small" plain hairline @click="showAll = !showAll">{{ $t('common.all') }}</van-button>
+        <van-button class="all-btn" size="small" plain hairline @click="showAll = !showAll">{{ $t('common.all') }}</van-button>
       </div>
 
-      <!-- 骨架屏 -->
-      <div v-if="loading" class="skeleton-page">
-        <div class="skeleton-card skeleton" v-for="i in 4" :key="i" />
+      <!-- 骨架屏：贴合盒卡布局（1:1 封面 + 名称行 + 价格行），沿用 .skeleton 的 shimmer -->
+      <div v-if="loading" class="box-grid sk-grid">
+        <div class="sk-card" v-for="i in 4" :key="i">
+          <div class="sk-cover skeleton"></div>
+          <div class="sk-line skeleton" style="width: 62%"></div>
+          <div class="sk-line skeleton" style="width: 40%"></div>
+        </div>
       </div>
 
-      <!-- MX 盲盒列表（fair 内核盒） -->
+      <!-- MX 盲盒列表（fair 内核盒）；首屏内的前 4 张卡封面不等懒加载 -->
       <div v-else class="box-grid">
-        <MxBoxCard v-for="box in visibleBoxes" :key="box.id" :box="box" :currency="box.currency"
+        <MxBoxCard v-for="(box, i) in visibleBoxes" :key="box.id" :box="box" :currency="box.currency" :eager="i < 4"
           @open="goBoxDetail" @odds="(id) => router.push('/fair/box/' + id)" />
       </div>
 
@@ -150,22 +155,14 @@ onMounted(loadData)
   position: relative;
 }
 
-/* X09：首页语言入口悬浮钮（右上角，避开 Banner 主体；44×44 触达目标，G-72） */
+/* X09：首页语言入口悬浮在轮播右上角（留出顶部安全区，不贴边） */
+/* 按钮本体 44px 触达，样式见 LanguagePicker 的 compact 分支 */
 .home-lang-entry {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: calc(env(safe-area-inset-top) + 8px);
+  inset-inline-end: 12px;
   z-index: 20;
 }
-.home-lang-entry :deep(.van-cell) {
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 999px;
-  padding: 4px 10px;
-  min-height: 44px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  align-items: center;
-}
-.home-lang-entry :deep(.van-cell__title) { font-size: 12px; }
 
 .banner {
   /* N38：容器高度由 aspect-ratio 内联绑定（banner_ratio 配置，缺省 16 / 9），不写死高度 */
@@ -177,7 +174,6 @@ onMounted(loadData)
   height: 100%;
   object-fit: cover;
 }
-
 
 .scroll-news {
   display: flex;
@@ -198,6 +194,8 @@ onMounted(loadData)
   font-weight: var(--fw-bold);
   color: var(--text-primary);
 }
+/* 「全部」按钮：短文案（Todo / 全部）下宽度只有 31px，补足 44px 的触控宽度 */
+.section-title .all-btn { min-width: 44px; }
 
 .box-grid {
   display: grid;
@@ -205,6 +203,17 @@ onMounted(loadData)
   gap: 12px;
   padding: 0 16px;
 }
+
+/* 加载骨架：与真实盒卡同网格同圆角，封面 1:1 + 两行文字，加载完成切换时不跳版 */
+.sk-grid { padding-top: 16px; }
+.sk-card {
+  background: var(--bg-card-solid);
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+.sk-cover { aspect-ratio: 1; border-radius: 0; }
+.sk-line { height: 12px; margin: 10px 12px 0; }
 
 .box-card {
   background: var(--bg-card-solid);

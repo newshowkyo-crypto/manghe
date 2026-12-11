@@ -19,6 +19,7 @@ const active = ref(0)
 <style scoped>
 .tabbar-layout {
   min-height: 100vh;
-  padding-bottom: 50px;
+  /* 标签栏高度 + 底部安全区（Vant 标签栏在全面屏上自己会垫出 safe-area，页面内容跟着让位） */
+  padding-bottom: calc(50px + env(safe-area-inset-bottom));
 }
 </style>

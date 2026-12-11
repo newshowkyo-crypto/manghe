@@ -1,24 +1,37 @@
-<template><section class="mxpage">
-  <h2>开盒</h2>
-  <el-form inline>
-    <el-form-item label="会员"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
-    <el-form-item label="盒子"><el-input v-model="f.box_id" placeholder="ID" style="width:110px" /></el-form-item>
-    <el-form-item label="开始"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item label="结束"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
-  </el-form>
-  <el-table :data="rows" v-loading="loading" size="small" border>
-    <el-table-column prop="created_at" label="时间" width="170" />
-    <el-table-column prop="member_id" label="会员" width="90" />
-    <el-table-column prop="box_id" label="盒子" width="80" />
-    <el-table-column prop="box_name" label="盒子名称" min-width="160" />
-    <el-table-column prop="goods_id" label="奖品 (slot)" width="110" />
-    <el-table-column prop="goods_name" label="奖品" min-width="160" />
-    <el-table-column prop="open_id" label="open_id" min-width="220" />
-  </el-table>
-  <el-pagination v-if="total > 0" style="margin-top:12px;justify-content:flex-end" layout="total, prev, pager, next"
-    :current-page="page" :page-size="limit" :total="total" @current-change="(p) => { page = p; load() }" />
-</section></template>
+<template>
+  <div class="opens-page">
+    <el-card class="table-card">
+      <template #header>
+        <div class="header-row">
+          <b>开箱记录</b>
+          <span class="sub">按会员、盒子或日期范围查询开箱流水</span>
+        </div>
+      </template>
+
+      <el-form inline class="filters" @submit.prevent>
+        <el-form-item label="会员"><el-input v-model="f.member_id" placeholder="会员 ID" clearable style="width:130px" /></el-form-item>
+        <el-form-item label="盒子"><el-input v-model="f.box_id" placeholder="盒子 ID" clearable style="width:130px" /></el-form-item>
+        <el-form-item label="开始"><el-date-picker v-model="f.from" type="date" value-format="YYYY-MM-DD" placeholder="开始日期" style="width:150px" /></el-form-item>
+        <el-form-item label="结束"><el-date-picker v-model="f.to" type="date" value-format="YYYY-MM-DD" placeholder="结束日期" style="width:150px" /></el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="search">搜索</el-button>
+        </el-form-item>
+      </el-form>
+
+      <el-table :data="rows" v-loading="loading" border stripe max-height="600">
+        <el-table-column prop="created_at" label="时间" width="170" />
+        <el-table-column prop="member_id" label="会员" width="90" />
+        <el-table-column prop="box_id" label="盒子" width="80" />
+        <el-table-column prop="box_name" label="盒子名称" min-width="160" show-overflow-tooltip />
+        <el-table-column prop="goods_id" label="奖品 ID" width="100" />
+        <el-table-column prop="goods_name" label="奖品" min-width="160" show-overflow-tooltip />
+        <el-table-column prop="open_id" label="流水号" min-width="200" show-overflow-tooltip />
+      </el-table>
+      <el-pagination v-if="total > 0" class="pagination" layout="total, prev, pager, next"
+        :current-page="page" :page-size="limit" :total="total" @current-change="(p) => { page = p; load() }" />
+    </el-card>
+  </div>
+</template>
 <script setup>
 import { ref, onMounted } from 'vue'
 import api from '../../utils/api'
@@ -34,6 +47,15 @@ async function load() {
   } catch (e) { /* interceptor */ }
   loading.value = false
 }
+function search() {
+  page.value = 1
+  load()
+}
 onMounted(load)
 </script>
-<style scoped>.mxpage{padding:16px}</style>
+<style scoped>
+.opens-page { padding: 4px; }
+.header-row { display: flex; align-items: center; gap: 10px; }
+.sub { color: var(--el-text-color-secondary); font-size: 12px; font-weight: normal; }
+.pagination { margin-top: 12px; display: flex; justify-content: flex-end; }
+</style>

@@ -7,9 +7,9 @@
         <van-tab :title="$t('login.tab_sms')">
           <van-cell-group inset style="margin-top: 12px">
             <van-field v-model="smsMobile" :label="$t('login.phone')" :placeholder="$t('login.phone_placeholder')" />
-            <van-field v-model="smsCode" center clearable :label="$t('login.sms_code')" placeholder="123456">
+            <van-field v-model="smsCode" center clearable class="code-field" :label="$t('login.sms_code')" placeholder="123456">
               <template #button>
-                <van-button size="small" type="primary" :disabled="cooldown > 0" @click="sendCode">
+                <van-button class="code-btn" size="small" type="primary" :disabled="cooldown > 0" @click="sendCode">
                   {{ cooldown > 0 ? cooldown + 's' : $t('login.send_code') }}
                 </van-button>
               </template>
@@ -17,11 +17,11 @@
             <van-checkbox v-model="smsAdult" shape="square" style="min-height: 44px; display: flex; align-items: center; padding: 8px 16px">
               <span style="font-size: 12px">{{ $t('login.adult_confirm') }}</span>
             </van-checkbox>
-            <div style="padding: 0 16px 4px; font-size: 12px; line-height: 1.8; color: var(--text-secondary)">
-              <span>{{ $t('login.legal_read') }} </span>
-              <router-link style="color: var(--info); margin-right: 6px" to="/info/protocol/terms">{{ $t('legal.terms') }}</router-link>
-              <router-link style="color: var(--info); margin-right: 6px" to="/info/protocol/privacy">{{ $t('legal.privacy') }}</router-link>
-              <router-link style="color: var(--info)" to="/info/protocol/adult_self_exclusion">{{ $t('legal.adult_self_exclusion') }}</router-link>
+            <div class="legal-links">
+              <span class="legal-read">{{ $t('login.legal_read') }}</span>
+              <router-link class="legal-link" to="/info/protocol/terms">{{ $t('legal.terms') }}</router-link>
+              <span class="legal-item"><span class="legal-sep" aria-hidden="true">·</span><router-link class="legal-link" to="/info/protocol/privacy">{{ $t('legal.privacy') }}</router-link></span>
+              <span class="legal-item"><span class="legal-sep" aria-hidden="true">·</span><router-link class="legal-link" to="/info/protocol/adult_self_exclusion">{{ $t('legal.adult_self_exclusion') }}</router-link></span>
             </div>
           </van-cell-group>
           <div class="btn-group">
@@ -151,4 +151,17 @@ const handleLogin = async () => {
 .login { min-height: 100vh; background: var(--bg-subtle); }
 .login-form { padding: 20px; }
 .btn-group { margin-top: 20px; }
+/* 法律链接：此前三个链接首尾相接连成一串、没有分隔，触控高度只有 37px。链接之间加分隔符，每条链接的触控高度 ≥44px；
+ * 分隔符与后面的链接绑成一组，换行时分隔符跟着链接走，不会孤零零留在行尾 */
+.legal-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; padding: 0 16px 4px; font-size: 12px; line-height: 1.8; color: var(--text-secondary); }
+.legal-read { margin-right: 4px; }
+.legal-item { display: inline-flex; align-items: center; column-gap: 4px; }
+.legal-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--info); }
+.legal-sep { color: var(--text-secondary); }
+/* 窄屏（≤360px）：「发送验证码」按钮挤占输入框，320 宽时输入框只剩 14px——按钮换到输入框下方整行 */
+@media (max-width: 360px) {
+  .code-field :deep(.van-field__body) { flex-wrap: wrap; }
+  .code-field :deep(.van-field__control) { flex: 1 1 calc(100% - 28px); }
+  .code-field :deep(.van-field__button) { flex: 1 0 100%; padding-left: 0; margin-top: 8px; }
+}
 </style>

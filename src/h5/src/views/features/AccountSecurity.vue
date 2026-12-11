@@ -33,9 +33,6 @@
       />
     </van-cell-group>
 
-    <!-- 密码规则提示 -->
-    <div class="password-hint">{{ t('accountSecurity.password_rule') }}</div>
-
     <!-- 设置/修改密码弹窗 -->
     <van-popup v-model:show="showPasswordDialog" round position="bottom" :style="{ padding: '20px' }">
       <div class="password-dialog">
@@ -56,6 +53,8 @@
             :placeholder="t('accountSecurity.new_password_placeholder')"
             required
           />
+          <!-- 密码规则提示：跟在「新密码」输入框后面（此前挂在列表下方，看不出说的是哪一项） -->
+          <div class="password-hint">{{ t('accountSecurity.password_rule') }}</div>
           <van-field
             v-model="passwordForm.confirm_password"
             type="password"
@@ -211,7 +210,7 @@ onMounted(() => {
 }
 
 .password-hint {
-  margin: 8px 32px 0;
+  margin: -4px 16px 12px;
   font-size: var(--fs-sm);
   color: var(--text-secondary);
 }

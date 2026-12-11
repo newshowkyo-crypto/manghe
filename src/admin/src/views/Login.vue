@@ -4,7 +4,7 @@
     <div class="login-cover">
       <div class="cover-content">
         <div class="cover-brand">
-          <h1>盒子 Misteriosa MX</h1>
+          <h1>Caja Misteriosa MX</h1>
         </div>
         <p class="cover-slogan">真实奖品的神秘盒子。</p>
         
@@ -21,6 +21,7 @@
           <el-input
             v-model="form.username"
             placeholder="用户名"
+            aria-label="用户名"
             size="large"
             :prefix-icon="User"
           />
@@ -30,6 +31,7 @@
             v-model="form.password"
             type="password"
             placeholder="密码"
+            aria-label="密码"
             size="large"
             show-password
             :prefix-icon="Lock"
@@ -49,7 +51,7 @@
         </el-button>
       </el-form>
 
-      <p class="copyright">© 2026 盒子 Misteriosa MX。版权所有。</p>
+      <p class="copyright">© 2026 Caja Misteriosa MX。版权所有。</p>
     </div>
   </div>
 </template>
@@ -107,11 +109,11 @@ const handleLogin = async () => {
   background: #f5f7fa;
 }
 
-/* 左侧封面 */
+/* 左侧封面：与侧栏同色的纯色底 */
 .login-cover {
   width: 953px;
   height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #304156;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -162,7 +164,7 @@ const handleLogin = async () => {
 
 .form-subtitle {
   font-size: 14px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
   margin: 0 0 32px 0;
 }
 
@@ -184,7 +186,7 @@ const handleLogin = async () => {
   position: absolute;
   bottom: 20px;
   font-size: 12px;
-  color: #c0c4cc;
+  color: #606266; /* 12px 小字需 4.5:1：原 #c0c4cc 在 #f5f7fa 上只有 1.63 */
 }
 
 /* 响应式 */

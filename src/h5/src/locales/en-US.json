@@ -136,16 +136,16 @@
     "news_content": "News",
     "pick_order": "Pickup order",
     "transfer_log": "Transfer log",
-    "br_lobby": "Batalla Real",
-    "br_room": "Sala de Batalla Real",
-    "br_tournament": "Torneo de Supervivencia",
-    "box_rain": "Lluvia de cajas",
-    "leaderboard": "Top ganadores de hoy",
-    "signin_ladder": "Check-in de 7 días",
-    "battle_index": "Batalla de cajas",
-    "battle_room": "Sala de batalla",
-    "pvp_room": "PVP Sobre rojo",
-    "upgrade": "Mejorar premio"
+    "br_lobby": "Battle Royale",
+    "br_room": "Battle Royale Room",
+    "br_tournament": "Survival Tournament",
+    "box_rain": "Box Rain",
+    "leaderboard": "Today's Top Winners",
+    "signin_ladder": "7-Day Check-in",
+    "battle_index": "Box Battle",
+    "battle_room": "Battle Room",
+    "pvp_room": "Red Envelope PVP",
+    "upgrade": "Prize Upgrade"
   },
   "tabbar": {
     "home": "Home",
@@ -1794,7 +1794,7 @@
     "faq_title": "FAQ",
     "whatsapp_service": "WhatsApp support",
     "whatsapp_desc": "Chat with us",
-    "whatsapp_write_us": "Escríbenos por WhatsApp",
+    "whatsapp_write_us": "Message us on WhatsApp",
     "contact_online_service": "Contact online support",
     "online_service": "Online support",
     "online_service_desc": "Instant online chat",
@@ -2826,13 +2826,13 @@
     "unmute": "Enable sound"
   },
   "mx": {
-    "balance": "Saldo para abrir",
-    "view_odds": "Ver probabilidades",
+    "balance": "Box-opening balance",
+    "view_odds": "View odds",
     "total": "Total",
-    "open_now": "ABRIR",
-    "go_recharge": "Ir a recargar",
-    "insufficient_title": "Saldo insuficiente",
-    "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
+    "open_now": "OPEN",
+    "go_recharge": "Go to recharge",
+    "insufficient_title": "Insufficient balance",
+    "insufficient_msg": "You don't have enough balance. Recharge to open this box."
   },
   "wh": {
     "legal_link": "View shipping terms",
@@ -2952,11 +2952,11 @@
     "odds_label": "Odds",
     "empty": "This prize is not in any box on sale"
   },
-  "error_403": "No tienes permiso para realizar esta acción",
-  "error_410": "Esta función ya no está disponible",
-  "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
-  "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "error_403": "You don't have permission to perform this action",
+  "error_410": "This feature is no longer available",
+  "error_422": "Check the information you entered and try again",
+  "error_500": "Server error. Please try again in a moment",
+  "error_offline": "No connection. Check your network and try again",
   "notFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved",

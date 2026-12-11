@@ -2,7 +2,7 @@
   <div class="address-edit">
     <van-nav-bar :title="isEdit ? t('addressEdit.title_edit') : t('addressEdit.title_add')" left-arrow @click-left="$router.back()" />
     <van-form ref="formRef" @submit="handleSubmit">
-      <van-cell-group inset style="margin-top: 12px">
+      <van-cell-group inset class="stacked" style="margin-top: 12px">
         <van-field v-model="form.name" name="name" :label="t('addressEdit.receiver_label')" :placeholder="t('addressEdit.receiver_placeholder')" :rules="[{ required: true, message: t('addressEdit.receiver_required') }]" />
         <van-field v-model="form.phone" name="phone" type="tel" :label="t('addressEdit.mobile_label')" :placeholder="t('addressEdit.mobile_placeholder')" :rules="phoneRules" />
         <van-field v-model="form.detail" name="detail" :label="t('addressEdit.detail_label')" :placeholder="t('addressEdit.detail_placeholder')" :rules="[{ required: true, message: t('addressEdit.detail_required') }]" />
@@ -13,8 +13,8 @@
         <van-popup v-model:show="showState" position="bottom" round>
           <van-picker :columns="states" @confirm="onStateConfirm" @cancel="showState = false" />
         </van-popup>
-        <van-field name="is_default" :label="t('addressEdit.set_default')">
-          <template #input><van-switch v-model="form.is_default" size="20" /></template>
+        <van-field name="is_default" class="switch-row" :label="t('addressEdit.set_default')">
+          <template #input><van-switch v-model="form.is_default" size="20" :aria-label="t('addressEdit.set_default')" /></template>
         </van-field>
       </van-cell-group>
       <div class="submit-bar"><van-button type="primary" block round native-type="submit" :loading="submitting">{{ isEdit ? t('addressEdit.save_changes') : t('addressEdit.save_address') }}</van-button></div>
@@ -77,4 +77,16 @@ onMounted(loadDetail)
 <style scoped>
 .address-edit { min-height: 100vh; background: var(--bg-page); padding-bottom: 80px; }
 .submit-bar { padding: 20px 15px; }
+/* 标签放在输入框上方：西语标签较长（Ciudad o municipio / Establecer como predeterminada），左侧标签列只有 6.2em，
+ * 会被拆成 2–4 行、甚至在单词中间断行（predetermin / ada）；标签上移后输入框也拿到整行宽度 */
+.stacked :deep(.van-cell) { flex-wrap: wrap; }
+.stacked :deep(.van-field__label),
+.stacked :deep(.van-cell__title) { flex: 1 0 100%; width: auto; max-width: none; margin-bottom: 2px; }
+.stacked :deep(.van-cell__value) { flex: 1 0 100%; }
+/* 右侧箭头（「Estado」选择行）不跟着换行：固定在该行输入框的右端 */
+.stacked :deep(.van-cell__right-icon) { position: absolute; right: 16px; bottom: 15px; margin: 0; }
+/* 「设为默认地址」是开关行：标签占满剩余宽度、开关靠右，不随上面几行上移 */
+.stacked :deep(.van-cell.switch-row) { flex-wrap: nowrap; }
+.stacked :deep(.switch-row .van-field__label) { flex: 1; width: auto; max-width: none; margin-bottom: 0; word-break: normal; }
+.stacked :deep(.switch-row .van-cell__value) { flex: 0 0 auto; }
 </style>

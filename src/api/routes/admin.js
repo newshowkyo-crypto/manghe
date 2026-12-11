@@ -205,7 +205,7 @@ router.get('/statistics/overall', adminAuth, resourcePermission('statistics_over
           SUM(CASE WHEN l.direction = 'credit' THEN l.amount_cents ELSE -l.amount_cents END) AS total
         FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id
         WHERE l.source = ? ${sinceSql}
-        GROUP BY m.currency_code`).all(source, ...(since ? [dayStart] : []));
+        GROUP BY m.currency_code`).all(source, ...(todayOnly ? [dayStart] : []));
       const m = {};
       for (const r of rows) m[r.currency] = r.total || 0;
       return m;

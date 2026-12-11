@@ -85,3 +85,6 @@ tests/fixtures/*.db
 tests/fixtures/*.db-shm
 tests/fixtures/*.db-wal
 private-deploy/
+
+# ===== 本机安全扫描插件（Mimosa）的基线快照，不进仓库 =====
+.mimosa/

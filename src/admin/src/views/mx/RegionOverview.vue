@@ -1,26 +1,26 @@
 <template>
   <div class="region-overview">
     <el-card>
-      <template #header><b>地区与币种</b> (apertura / coberturas de retiro / canales)</template>
+      <template #header><b>地区与币种</b>（开放状态 / 提现覆盖 / 支付渠道）</template>
 
-      <h4>国家es abiertos — BR/AR 因政策封锁</h4>
+      <h4>已开放国家 — BR/AR 因政策封锁</h4>
       <el-checkbox-group v-model="openList">
-        <el-checkbox v-for="c in selectableCountries" :key="c" :label="c" :disabled="hardBlocked.includes(c)">{{ c }}</el-checkbox>
+        <el-checkbox v-for="c in selectableCountries" :key="c" :value="c" :disabled="hardBlocked.includes(c)">{{ c }}</el-checkbox>
       </el-checkbox-group>
       <div class="locked-row">
         <el-tag v-for="c in hardBlocked" :key="c" type="danger" effect="dark" style="margin-right:8px">{{ c }} · 已封锁（政策）</el-tag>
       </div>
 
-      <h4>国家es en mantenimiento</h4>
+      <h4>维护中国家</h4>
       <el-checkbox-group v-model="maintList">
-        <el-checkbox v-for="c in selectableCountries" :key="c" :label="c">{{ c }}</el-checkbox>
+        <el-checkbox v-for="c in selectableCountries" :key="c" :value="c">{{ c }}</el-checkbox>
       </el-checkbox-group>
 
-      <h4>出金覆盖（货币最小单位）</h4>
+      <h4>提现覆盖（按币种最小单位）</h4>
       <el-table :data="cashoutRows" size="small" style="margin-bottom: 16px">
         <el-table-column prop="country" label="国家" width="80" />
         <el-table-column prop="currency" label="币种" width="90" />
-        <el-table-column label="手续费（minor)" width="160">
+        <el-table-column label="手续费（最小单位）" width="160">
           <template #default="{ row }"><el-input-number v-model="row.fee" :min="0" size="small" controls-position="right" @change="markEdited(row)" /></template>
         </el-table-column>
         <el-table-column label="最低（最小单位）" width="160">
@@ -38,7 +38,7 @@
         <el-table-column prop="min" label="最低（最小单位）" width="140" />
         <el-table-column prop="max" label="最高（最小单位）" width="140" />
         <el-table-column label="仅充值" width="120">
-          <template #default="{ row }">{{ row.deposit_only ? '是' : 'No' }}</template>
+          <template #default="{ row }">{{ row.deposit_only ? '是' : '否' }}</template>
         </el-table-column>
       </el-table>
 
@@ -58,7 +58,7 @@
         <el-table-column prop="country" label="国家" width="80" />
         <el-table-column prop="currency" label="币种" width="90" />
         <el-table-column prop="orders" label="订单数" width="100" />
-        <el-table-column prop="total_minor" label="Total (minor)" width="130" />
+        <el-table-column prop="total_minor" label="合计（最小单位）" width="130" />
         <el-table-column label="USD" width="120">
           <template #default="{ row }">
             <span v-if="row.usd !== null && row.usd !== undefined">USD {{ row.usd }}</span>

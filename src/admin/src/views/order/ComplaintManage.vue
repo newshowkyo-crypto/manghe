@@ -280,12 +280,12 @@ onMounted(loadData)
 .detail-row .label {
   display: inline-block;
   width: 80px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
   font-weight: 600;
 }
 .tip {
   margin-left: 8px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
   font-size: 12px;
 }
 </style>

@@ -1,0 +1,1416 @@
+{
+  "label": "h5-r2-final",
+  "generated_at": "2026-12-11T08:14:53.601Z",
+  "base": "http://127.0.0.1:5282",
+  "profile": "mobile",
+  "conditions": {
+    "viewport": "390x844@3x",
+    "cpu_throttle": "4x",
+    "rtt_ms": 150,
+    "down_bps": 209715.2,
+    "up_bps": 96000,
+    "http_cache": "disabled",
+    "service_worker": "unregistered + caches cleared after every run",
+    "gzip": "level 1 for css/js/json/svg (mirrors deploy/nginx-mx.conf)"
+  },
+  "browser": "Edg/153.0.4234.32",
+  "median_of": 3,
+  "summary": [
+    {
+      "page": "/#/",
+      "runs_ok": 3,
+      "lcp_ms": 3444,
+      "lcp_element": "IMG.cover",
+      "fcp_ms": 2812,
+      "cls": 0.0067,
+      "tbt_ms": 305,
+      "inp_ms": 24,
+      "ttfb_ms": 201,
+      "dcl_ms": 1815,
+      "load_ms": 1816,
+      "last_resource_end_ms": 3559,
+      "js_kb": 223,
+      "js_transfer_kb": 227,
+      "css_kb": 73,
+      "css_transfer_kb": 75,
+      "total_kb": 372,
+      "total_transfer_kb": 382,
+      "requests": 35,
+      "script_duration_ms": 69,
+      "task_duration_ms": 755,
+      "js_heap_used_mb": 5,
+      "dom_nodes": 140,
+      "overflow_x": false
+    },
+    {
+      "page": "/#/shop",
+      "runs_ok": 3,
+      "lcp_ms": 4136,
+      "lcp_element": "IMG.goods-img.is-thumb",
+      "fcp_ms": 2700,
+      "cls": 0,
+      "tbt_ms": 209,
+      "inp_ms": null,
+      "ttfb_ms": 203,
+      "dcl_ms": 1810,
+      "load_ms": 1811,
+      "last_resource_end_ms": 5281,
+      "js_kb": 220,
+      "js_transfer_kb": 224,
+      "css_kb": 72,
+      "css_transfer_kb": 73,
+      "total_kb": 623,
+      "total_transfer_kb": 637,
+      "requests": 48,
+      "script_duration_ms": 69,
+      "task_duration_ms": 650,
+      "js_heap_used_mb": 5,
+      "dom_nodes": 260,
+      "overflow_x": false
+    },
+    {
+      "page": "/#/box/8001",
+      "runs_ok": 3,
+      "lcp_ms": 3316,
+      "lcp_element": "IMG.cover",
+      "fcp_ms": 2596,
+      "cls": 0,
+      "tbt_ms": 176,
+      "inp_ms": 24,
+      "ttfb_ms": 203,
+      "dcl_ms": 1818,
+      "load_ms": 1819,
+      "last_resource_end_ms": 3686,
+      "js_kb": 221,
+      "js_transfer_kb": 225,
+      "css_kb": 72,
+      "css_transfer_kb": 73,
+      "total_kb": 371,
+      "total_transfer_kb": 382,
+      "requests": 37,
+      "script_duration_ms": 73,
+      "task_duration_ms": 628,
+      "js_heap_used_mb": 4,
+      "dom_nodes": 137,
+      "overflow_x": false
+    },
+    {
+      "page": "/#/login",
+      "runs_ok": 3,
+      "lcp_ms": 2676,
+      "lcp_element": "SPAN.van-checkbox__label",
+      "fcp_ms": 2676,
+      "cls": 0,
+      "tbt_ms": 240,
+      "inp_ms": null,
+      "ttfb_ms": 203,
+      "dcl_ms": 1820,
+      "load_ms": 1821,
+      "last_resource_end_ms": 2896,
+      "js_kb": 220,
+      "js_transfer_kb": 224,
+      "css_kb": 72,
+      "css_transfer_kb": 73,
+      "total_kb": 339,
+      "total_transfer_kb": 345,
+      "requests": 21,
+      "script_duration_ms": 68,
+      "task_duration_ms": 518,
+      "js_heap_used_mb": 4,
+      "dom_nodes": 92,
+      "overflow_x": false
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "page": "/#/",
+      "url": "http://127.0.0.1:9541/#/",
+      "title": "Inicio · Caja Misteriosa MX",
+      "fcp_ms": 2888,
+      "lcp_ms": 3504,
+      "lcp_element": "IMG.cover",
+      "lcp_size_px": 29864,
+      "cls": 0.0067,
+      "tbt_ms": 305,
+      "longtasks": 2,
+      "longest_task_ms": 333,
+      "inp_ms": 48,
+      "interactions": [
+        {
+          "name": "pointerdown",
+          "duration": 48,
+          "inputDelay": 1,
+          "processing": 0
+        },
+        {
+          "name": "pointerup",
+          "duration": 48,
+          "inputDelay": 0,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "duration": 48,
+          "inputDelay": 0,
+          "processing": 0
+        }
+      ],
+      "ttfb_ms": 217,
+      "dcl_ms": 1817,
+      "load_ms": 1818,
+      "last_resource_end_ms": 3586,
+      "requests": 36,
+      "total": {
+        "requests": 36,
+        "encoded_kb": 372,
+        "transfer_kb": 382
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 223,
+        "transfer_kb": 227
+      },
+      "css": {
+        "requests": 5,
+        "encoded_kb": 73,
+        "transfer_kb": 75
+      },
+      "images": {
+        "requests": 8,
+        "encoded_kb": 4,
+        "transfer_kb": 6
+      },
+      "api": {
+        "requests": 5,
+        "encoded_kb": 1,
+        "transfer_kb": 2,
+        "durations_ms": [
+          206,
+          194,
+          372,
+          371,
+          371
+        ]
+      },
+      "dom_nodes": 140,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 229,
+          "end": 1727
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 227,
+          "end": 1425
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1803,
+          "end": 2487
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1804,
+          "end": 2487
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 227,
+          "end": 1379
+        }
+      ],
+      "script_duration_ms": 68,
+      "layout_duration_ms": 248,
+      "task_duration_ms": 755,
+      "js_heap_used_mb": 5,
+      "click_target": ".mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 1,
+      "page": "/#/shop",
+      "url": "http://127.0.0.1:9541/#/shop",
+      "title": "Tienda · Caja Misteriosa MX",
+      "fcp_ms": 2688,
+      "lcp_ms": 4136,
+      "lcp_element": "IMG.goods-img.is-thumb",
+      "lcp_size_px": 26865,
+      "cls": 0,
+      "tbt_ms": 205,
+      "longtasks": 2,
+      "longest_task_ms": 223,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 204,
+      "dcl_ms": 1812,
+      "load_ms": 1814,
+      "last_resource_end_ms": 5263,
+      "requests": 48,
+      "total": {
+        "requests": 48,
+        "encoded_kb": 623,
+        "transfer_kb": 637
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 18,
+        "encoded_kb": 271,
+        "transfer_kb": 277
+      },
+      "api": {
+        "requests": 9,
+        "encoded_kb": 12,
+        "transfer_kb": 15,
+        "durations_ms": [
+          202,
+          345,
+          257,
+          256,
+          365,
+          460,
+          460,
+          523,
+          212
+        ]
+      },
+      "dom_nodes": 260,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/shop",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 216,
+          "end": 1723
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 215,
+          "end": 1516
+        },
+        {
+          "name": "/assets/mx/goods-thumb/10486.webp",
+          "kb": 38,
+          "start": 3428,
+          "end": 4898
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1798,
+          "end": 2339
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1798,
+          "end": 2387
+        }
+      ],
+      "script_duration_ms": 68,
+      "layout_duration_ms": 164,
+      "task_duration_ms": 650,
+      "js_heap_used_mb": 5,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 1,
+      "page": "/#/box/8001",
+      "url": "http://127.0.0.1:9541/#/box/8001",
+      "title": "Detalles de Caja · Caja Misteriosa MX",
+      "fcp_ms": 2600,
+      "lcp_ms": 3316,
+      "lcp_element": "IMG.cover",
+      "lcp_size_px": 97200,
+      "cls": 0,
+      "tbt_ms": 176,
+      "longtasks": 2,
+      "longest_task_ms": 190,
+      "inp_ms": 24,
+      "interactions": [
+        {
+          "name": "pointerdown",
+          "duration": 24,
+          "inputDelay": 1,
+          "processing": 0
+        },
+        {
+          "name": "pointerup",
+          "duration": 16,
+          "inputDelay": 0,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "duration": 16,
+          "inputDelay": 0,
+          "processing": 2
+        }
+      ],
+      "ttfb_ms": 202,
+      "dcl_ms": 1818,
+      "load_ms": 1819,
+      "last_resource_end_ms": 3675,
+      "requests": 37,
+      "total": {
+        "requests": 37,
+        "encoded_kb": 371,
+        "transfer_kb": 382
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 221,
+        "transfer_kb": 225
+      },
+      "css": {
+        "requests": 3,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 13,
+        "encoded_kb": 28,
+        "transfer_kb": 32
+      },
+      "api": {
+        "requests": 4,
+        "encoded_kb": 2,
+        "transfer_kb": 3,
+        "durations_ms": [
+          209,
+          208,
+          203,
+          211
+        ]
+      },
+      "dom_nodes": 137,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/box/8001",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 216,
+          "end": 1724
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 213,
+          "end": 1518
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1804,
+          "end": 2323
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1804,
+          "end": 2371
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 214,
+          "end": 1281
+        }
+      ],
+      "script_duration_ms": 73,
+      "layout_duration_ms": 160,
+      "task_duration_ms": 628,
+      "js_heap_used_mb": 4,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 1,
+      "page": "/#/login",
+      "url": "http://127.0.0.1:9541/#/login",
+      "title": "Iniciar sesión · Caja Misteriosa MX",
+      "fcp_ms": 2676,
+      "lcp_ms": 2676,
+      "lcp_element": "SPAN.van-checkbox__label",
+      "lcp_size_px": 4080,
+      "cls": 0,
+      "tbt_ms": 246,
+      "longtasks": 2,
+      "longest_task_ms": 261,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 204,
+      "dcl_ms": 1822,
+      "load_ms": 1823,
+      "last_resource_end_ms": 2899,
+      "requests": 21,
+      "total": {
+        "requests": 21,
+        "encoded_kb": 339,
+        "transfer_kb": 345
+      },
+      "js": {
+        "requests": 13,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 3,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 2,
+        "encoded_kb": 0,
+        "transfer_kb": 1,
+        "durations_ms": [
+          207,
+          201
+        ]
+      },
+      "dom_nodes": 92,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/login",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 219,
+          "end": 1728
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 217,
+          "end": 1521
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1806,
+          "end": 2343
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1807,
+          "end": 2390
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 217,
+          "end": 1282
+        }
+      ],
+      "script_duration_ms": 68,
+      "layout_duration_ms": 163,
+      "task_duration_ms": 518,
+      "js_heap_used_mb": 4,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 2,
+      "page": "/#/",
+      "url": "http://127.0.0.1:9541/#/",
+      "title": "Inicio · Caja Misteriosa MX",
+      "fcp_ms": 2812,
+      "lcp_ms": 3444,
+      "lcp_element": "IMG.cover",
+      "lcp_size_px": 29864,
+      "cls": 0.0067,
+      "tbt_ms": 312,
+      "longtasks": 2,
+      "longest_task_ms": 325,
+      "inp_ms": 16,
+      "interactions": [
+        {
+          "name": "pointerdown",
+          "duration": 16,
+          "inputDelay": 1,
+          "processing": 0
+        },
+        {
+          "name": "pointerup",
+          "duration": 16,
+          "inputDelay": 1,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "duration": 16,
+          "inputDelay": 1,
+          "processing": 0
+        }
+      ],
+      "ttfb_ms": 201,
+      "dcl_ms": 1815,
+      "load_ms": 1816,
+      "last_resource_end_ms": 3559,
+      "requests": 35,
+      "total": {
+        "requests": 35,
+        "encoded_kb": 372,
+        "transfer_kb": 382
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 223,
+        "transfer_kb": 227
+      },
+      "css": {
+        "requests": 5,
+        "encoded_kb": 73,
+        "transfer_kb": 75
+      },
+      "images": {
+        "requests": 7,
+        "encoded_kb": 3,
+        "transfer_kb": 5
+      },
+      "api": {
+        "requests": 5,
+        "encoded_kb": 1,
+        "transfer_kb": 2,
+        "durations_ms": [
+          210,
+          374,
+          378,
+          377,
+          377
+        ]
+      },
+      "dom_nodes": 140,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 214,
+          "end": 1721
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 212,
+          "end": 1515
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1801,
+          "end": 2336
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1801,
+          "end": 2384
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 213,
+          "end": 1277
+        }
+      ],
+      "script_duration_ms": 72,
+      "layout_duration_ms": 252,
+      "task_duration_ms": 761,
+      "js_heap_used_mb": 5,
+      "click_target": ".mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 2,
+      "page": "/#/shop",
+      "url": "http://127.0.0.1:9541/#/shop",
+      "title": "Tienda · Caja Misteriosa MX",
+      "fcp_ms": 2704,
+      "lcp_ms": 4088,
+      "lcp_element": "IMG.goods-img.is-thumb",
+      "lcp_size_px": 26865,
+      "cls": 0,
+      "tbt_ms": 209,
+      "longtasks": 2,
+      "longest_task_ms": 225,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 203,
+      "dcl_ms": 1810,
+      "load_ms": 1811,
+      "last_resource_end_ms": 5290,
+      "requests": 48,
+      "total": {
+        "requests": 48,
+        "encoded_kb": 623,
+        "transfer_kb": 637
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 18,
+        "encoded_kb": 271,
+        "transfer_kb": 277
+      },
+      "api": {
+        "requests": 9,
+        "encoded_kb": 12,
+        "transfer_kb": 15,
+        "durations_ms": [
+          211,
+          345,
+          243,
+          259,
+          368,
+          446,
+          461,
+          523,
+          201
+        ]
+      },
+      "dom_nodes": 260,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/shop",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 216,
+          "end": 1717
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 214,
+          "end": 1513
+        },
+        {
+          "name": "/assets/mx/goods-thumb/10486.webp",
+          "kb": 38,
+          "start": 3421,
+          "end": 4896
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1794,
+          "end": 2331
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1795,
+          "end": 2379
+        }
+      ],
+      "script_duration_ms": 69,
+      "layout_duration_ms": 165,
+      "task_duration_ms": 668,
+      "js_heap_used_mb": 5,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 2,
+      "page": "/#/box/8001",
+      "url": "http://127.0.0.1:9541/#/box/8001",
+      "title": "Detalles de Caja · Caja Misteriosa MX",
+      "fcp_ms": 2596,
+      "lcp_ms": 3316,
+      "lcp_element": "IMG.cover",
+      "lcp_size_px": 97200,
+      "cls": 0,
+      "tbt_ms": 160,
+      "longtasks": 2,
+      "longest_task_ms": 187,
+      "inp_ms": 24,
+      "interactions": [
+        {
+          "name": "pointerdown",
+          "duration": 24,
+          "inputDelay": 1,
+          "processing": 0
+        },
+        {
+          "name": "pointerup",
+          "duration": 24,
+          "inputDelay": 0,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "duration": 24,
+          "inputDelay": 0,
+          "processing": 2
+        }
+      ],
+      "ttfb_ms": 203,
+      "dcl_ms": 1818,
+      "load_ms": 1819,
+      "last_resource_end_ms": 3712,
+      "requests": 37,
+      "total": {
+        "requests": 37,
+        "encoded_kb": 371,
+        "transfer_kb": 382
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 221,
+        "transfer_kb": 225
+      },
+      "css": {
+        "requests": 3,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 13,
+        "encoded_kb": 28,
+        "transfer_kb": 32
+      },
+      "api": {
+        "requests": 4,
+        "encoded_kb": 2,
+        "transfer_kb": 3,
+        "durations_ms": [
+          199,
+          213,
+          209,
+          211
+        ]
+      },
+      "dom_nodes": 137,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/box/8001",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 216,
+          "end": 1727
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 214,
+          "end": 1520
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1803,
+          "end": 2344
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1803,
+          "end": 2392
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 214,
+          "end": 1282
+        }
+      ],
+      "script_duration_ms": 69,
+      "layout_duration_ms": 159,
+      "task_duration_ms": 626,
+      "js_heap_used_mb": 4,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 2,
+      "page": "/#/login",
+      "url": "http://127.0.0.1:9541/#/login",
+      "title": "Iniciar sesión · Caja Misteriosa MX",
+      "fcp_ms": 2684,
+      "lcp_ms": 2684,
+      "lcp_element": "SPAN.van-checkbox__label",
+      "lcp_size_px": 4080,
+      "cls": 0,
+      "tbt_ms": 240,
+      "longtasks": 2,
+      "longest_task_ms": 264,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 203,
+      "dcl_ms": 1820,
+      "load_ms": 1821,
+      "last_resource_end_ms": 2896,
+      "requests": 21,
+      "total": {
+        "requests": 21,
+        "encoded_kb": 339,
+        "transfer_kb": 345
+      },
+      "js": {
+        "requests": 13,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 3,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 2,
+        "encoded_kb": 0,
+        "transfer_kb": 1,
+        "durations_ms": [
+          212,
+          210
+        ]
+      },
+      "dom_nodes": 92,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/login",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 216,
+          "end": 1726
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 214,
+          "end": 1519
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1805,
+          "end": 2344
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1806,
+          "end": 2392
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 214,
+          "end": 1281
+        }
+      ],
+      "script_duration_ms": 68,
+      "layout_duration_ms": 162,
+      "task_duration_ms": 519,
+      "js_heap_used_mb": 4,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 3,
+      "page": "/#/",
+      "url": "http://127.0.0.1:9541/#/",
+      "title": "Inicio · Caja Misteriosa MX",
+      "fcp_ms": 2780,
+      "lcp_ms": 3432,
+      "lcp_element": "IMG.cover",
+      "lcp_size_px": 29864,
+      "cls": 0.0067,
+      "tbt_ms": 292,
+      "longtasks": 2,
+      "longest_task_ms": 320,
+      "inp_ms": 24,
+      "interactions": [
+        {
+          "name": "pointerdown",
+          "duration": 24,
+          "inputDelay": 1,
+          "processing": 0
+        },
+        {
+          "name": "pointerup",
+          "duration": 24,
+          "inputDelay": 0,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "duration": 24,
+          "inputDelay": 0,
+          "processing": 0
+        }
+      ],
+      "ttfb_ms": 201,
+      "dcl_ms": 1804,
+      "load_ms": 1805,
+      "last_resource_end_ms": 3529,
+      "requests": 35,
+      "total": {
+        "requests": 35,
+        "encoded_kb": 372,
+        "transfer_kb": 382
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 223,
+        "transfer_kb": 227
+      },
+      "css": {
+        "requests": 5,
+        "encoded_kb": 73,
+        "transfer_kb": 75
+      },
+      "images": {
+        "requests": 7,
+        "encoded_kb": 3,
+        "transfer_kb": 5
+      },
+      "api": {
+        "requests": 5,
+        "encoded_kb": 1,
+        "transfer_kb": 2,
+        "durations_ms": [
+          203,
+          373,
+          364,
+          378,
+          377
+        ]
+      },
+      "dom_nodes": 140,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 216,
+          "end": 1715
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 213,
+          "end": 1509
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1790,
+          "end": 2331
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1791,
+          "end": 2379
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 214,
+          "end": 990
+        }
+      ],
+      "script_duration_ms": 69,
+      "layout_duration_ms": 249,
+      "task_duration_ms": 753,
+      "js_heap_used_mb": 4,
+      "click_target": ".mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 3,
+      "page": "/#/shop",
+      "url": "http://127.0.0.1:9541/#/shop",
+      "title": "Tienda · Caja Misteriosa MX",
+      "fcp_ms": 2700,
+      "lcp_ms": 4152,
+      "lcp_element": "IMG.goods-img.is-thumb",
+      "lcp_size_px": 26865,
+      "cls": 0,
+      "tbt_ms": 210,
+      "longtasks": 2,
+      "longest_task_ms": 223,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 202,
+      "dcl_ms": 1809,
+      "load_ms": 1811,
+      "last_resource_end_ms": 5281,
+      "requests": 48,
+      "total": {
+        "requests": 48,
+        "encoded_kb": 623,
+        "transfer_kb": 637
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 18,
+        "encoded_kb": 271,
+        "transfer_kb": 277
+      },
+      "api": {
+        "requests": 9,
+        "encoded_kb": 12,
+        "transfer_kb": 15,
+        "durations_ms": [
+          210,
+          353,
+          248,
+          248,
+          374,
+          454,
+          454,
+          532,
+          214
+        ]
+      },
+      "dom_nodes": 260,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/shop",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 215,
+          "end": 1716
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 213,
+          "end": 1510
+        },
+        {
+          "name": "/assets/mx/goods-thumb/10486.webp",
+          "kb": 38,
+          "start": 3430,
+          "end": 4915
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1793,
+          "end": 2330
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1794,
+          "end": 2378
+        }
+      ],
+      "script_duration_ms": 71,
+      "layout_duration_ms": 163,
+      "task_duration_ms": 644,
+      "js_heap_used_mb": 5,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 3,
+      "page": "/#/box/8001",
+      "url": "http://127.0.0.1:9541/#/box/8001",
+      "title": "Detalles de Caja · Caja Misteriosa MX",
+      "fcp_ms": 2596,
+      "lcp_ms": 3312,
+      "lcp_element": "IMG.cover",
+      "lcp_size_px": 97200,
+      "cls": 0,
+      "tbt_ms": 176,
+      "longtasks": 2,
+      "longest_task_ms": 191,
+      "inp_ms": 24,
+      "interactions": [
+        {
+          "name": "pointerdown",
+          "duration": 24,
+          "inputDelay": 1,
+          "processing": 0
+        },
+        {
+          "name": "pointerup",
+          "duration": 24,
+          "inputDelay": 0,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "duration": 24,
+          "inputDelay": 0,
+          "processing": 3
+        }
+      ],
+      "ttfb_ms": 204,
+      "dcl_ms": 1817,
+      "load_ms": 1818,
+      "last_resource_end_ms": 3686,
+      "requests": 37,
+      "total": {
+        "requests": 37,
+        "encoded_kb": 371,
+        "transfer_kb": 382
+      },
+      "js": {
+        "requests": 14,
+        "encoded_kb": 221,
+        "transfer_kb": 225
+      },
+      "css": {
+        "requests": 3,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 13,
+        "encoded_kb": 28,
+        "transfer_kb": 32
+      },
+      "api": {
+        "requests": 4,
+        "encoded_kb": 2,
+        "transfer_kb": 3,
+        "durations_ms": [
+          213,
+          208,
+          203,
+          212
+        ]
+      },
+      "dom_nodes": 137,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/box/8001",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 226,
+          "end": 1724
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 224,
+          "end": 1518
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1803,
+          "end": 2342
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1803,
+          "end": 2389
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 224,
+          "end": 1283
+        }
+      ],
+      "script_duration_ms": 73,
+      "layout_duration_ms": 162,
+      "task_duration_ms": 634,
+      "js_heap_used_mb": 4,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    },
+    {
+      "run": 3,
+      "page": "/#/login",
+      "url": "http://127.0.0.1:9541/#/login",
+      "title": "Iniciar sesión · Caja Misteriosa MX",
+      "fcp_ms": 2672,
+      "lcp_ms": 2672,
+      "lcp_element": "SPAN.van-checkbox__label",
+      "lcp_size_px": 4080,
+      "cls": 0,
+      "tbt_ms": 238,
+      "longtasks": 2,
+      "longest_task_ms": 264,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 203,
+      "dcl_ms": 1810,
+      "load_ms": 1811,
+      "last_resource_end_ms": 2887,
+      "requests": 21,
+      "total": {
+        "requests": 21,
+        "encoded_kb": 339,
+        "transfer_kb": 345
+      },
+      "js": {
+        "requests": 13,
+        "encoded_kb": 220,
+        "transfer_kb": 224
+      },
+      "css": {
+        "requests": 3,
+        "encoded_kb": 72,
+        "transfer_kb": 73
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 2,
+        "encoded_kb": 0,
+        "transfer_kb": 1,
+        "durations_ms": [
+          212,
+          198
+        ]
+      },
+      "dom_nodes": 92,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/#/login",
+      "top_resources": [
+        {
+          "name": "/assets/vendor-vant-rRMOlien.css",
+          "kb": 60,
+          "start": 218,
+          "end": 1717
+        },
+        {
+          "name": "/assets/vendor-vant-DGxjalZ6.js",
+          "kb": 47,
+          "start": 216,
+          "end": 1513
+        },
+        {
+          "name": "/assets/es-MX-B99pE5u1.js",
+          "kb": 34,
+          "start": 1795,
+          "end": 2331
+        },
+        {
+          "name": "/assets/en-US-Bl6JLg2C.js",
+          "kb": 32,
+          "start": 1795,
+          "end": 2378
+        },
+        {
+          "name": "/assets/vendor-vue-Ck4u2P5C.js",
+          "kb": 31,
+          "start": 216,
+          "end": 1278
+        }
+      ],
+      "script_duration_ms": 67,
+      "layout_duration_ms": 160,
+      "task_duration_ms": 515,
+      "js_heap_used_mb": 4,
+      "click_target": "not-found:.mx-box-card",
+      "cleanup": {
+        "sw": 1,
+        "caches": 1
+      }
+    }
+  ]
+}

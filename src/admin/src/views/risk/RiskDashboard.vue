@@ -62,8 +62,8 @@ onMounted(loadData)
 .stat-card { padding: 20px; background: #f5f7fa; border-radius: 8px; text-align: center; }
 .stat-card.danger { background: #fef0f0; }
 .stat-value { font-size: 28px; font-weight: 700; color: #303133; }
-.stat-card.danger .stat-value { color: #f56c6c; }
-.stat-label { font-size: 14px; color: #909399; margin-top: 4px; }
+.stat-card.danger .stat-value { color: var(--el-color-danger); }
+.stat-label { font-size: 14px; color: var(--el-text-color-secondary); margin-top: 4px; }
 .section { margin-top: 24px; }
 .section h3 { margin: 0 0 12px; font-size: 16px; }
 </style>

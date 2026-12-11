@@ -6,25 +6,25 @@
         <el-form :model="config" label-width="160px" class="config-form">
           <el-divider content-position="left">APP 信息</el-divider>
           <el-form-item label="APP 名称">
-            <el-input v-model="config.app_name" placeholder="APPName" />
+            <el-input v-model="config.app_name" placeholder="请输入 APP 名称" />
           </el-form-item>
           <el-form-item label="APP 英文名">
-            <el-input v-model="config.app_name_en" placeholder="APPEnglishName" />
+            <el-input v-model="config.app_name_en" placeholder="请输入英文名称" />
           </el-form-item>
           <el-form-item label="APP 西语名">
-            <el-input v-model="config.app_name_es" placeholder="APP SpanishName" />
+            <el-input v-model="config.app_name_es" placeholder="请输入西语名称" />
           </el-form-item>
           <el-form-item label="站点 Logo">
-            <el-input v-model="config.logo" placeholder="SiteLogo URL" />
+            <el-input v-model="config.logo" placeholder="请输入 Logo 图片地址" />
           </el-form-item>
           <el-form-item label="用户默认头像">
-            <el-input v-model="config.user_img" placeholder="UserDefaultAvatar URL" />
+            <el-input v-model="config.user_img" placeholder="请输入默认头像图片地址" />
           </el-form-item>
           <el-form-item label="背景音乐外链">
-            <el-input v-model="config.bg_music_url" placeholder="Background MusicExternal Link" />
+            <el-input v-model="config.bg_music_url" placeholder="请输入背景音乐外链地址" />
           </el-form-item>
           <el-form-item label="客服二维码">
-            <el-input v-model="config.kefu_image" placeholder="Customer ServiceQR Code URL" />
+            <el-input v-model="config.kefu_image" placeholder="请输入客服二维码图片地址" />
           </el-form-item>
 
           <el-divider content-position="left">分享配置</el-divider>
@@ -32,68 +32,68 @@
             <el-switch v-model="config.is_open_group_qrcode" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="进群二维码">
-            <el-input v-model="config.group_qrcode" placeholder="Join GroupQR Code URL" />
+            <el-input v-model="config.group_qrcode" placeholder="请输入进群二维码图片地址" />
           </el-form-item>
           <el-form-item label="分享标题">
-            <el-input v-model="config.wx_share_title" placeholder="ShareTitle" />
+            <el-input v-model="config.wx_share_title" placeholder="请输入分享标题" />
           </el-form-item>
           <el-form-item label="分享英文标题">
-            <el-input v-model="config.wx_share_title_en" placeholder="ShareEnglishTitle" />
+            <el-input v-model="config.wx_share_title_en" placeholder="请输入英文分享标题" />
           </el-form-item>
           <el-form-item label="分享西语标题">
-            <el-input v-model="config.wx_share_title_es" placeholder="ShareSpanishTitle" />
+            <el-input v-model="config.wx_share_title_es" placeholder="请输入西语分享标题" />
           </el-form-item>
           <el-form-item label="分享描述">
-            <el-input v-model="config.wx_share_desc" placeholder="ShareDescription" />
+            <el-input v-model="config.wx_share_desc" placeholder="请输入分享描述" />
           </el-form-item>
           <el-form-item label="分享英文描述">
-            <el-input v-model="config.wx_share_desc_en" placeholder="ShareEnglishDescription" />
+            <el-input v-model="config.wx_share_desc_en" placeholder="请输入英文分享描述" />
           </el-form-item>
           <el-form-item label="分享西语描述">
-            <el-input v-model="config.wx_share_desc_es" placeholder="ShareSpanishDescription" />
+            <el-input v-model="config.wx_share_desc_es" placeholder="请输入西语分享描述" />
           </el-form-item>
           <el-form-item label="分享缩略图">
-            <el-input v-model="config.wx_share_image" placeholder="ShareThumbnail URL" />
+            <el-input v-model="config.wx_share_image" placeholder="请输入分享缩略图地址" />
           </el-form-item>
           <el-form-item label="邀请背景图">
-            <el-input v-model="config.share_bg" placeholder="InvitePleaseBackground Icon URL" />
+            <el-input v-model="config.share_bg" placeholder="请输入邀请背景图地址" />
           </el-form-item>
-          <el-form-item label="APP/Mini ProgramPromotionQR CodeBackground Icon">
-            <el-input v-model="config.share_ewm_bg" placeholder="APP/Mini ProgramPromotionQR CodeBackground Icon URL" />
+          <el-form-item label="APP 推广二维码背景图">
+            <el-input v-model="config.share_ewm_bg" placeholder="请输入背景图地址" />
           </el-form-item>
-          <el-form-item label="H5PromotionQR CodeBackground Icon">
-            <el-input v-model="config.h5_share_ewm_bg" placeholder="H5PromotionQR CodeBackground Icon URL" />
+          <el-form-item label="H5 推广二维码背景图">
+            <el-input v-model="config.h5_share_ewm_bg" placeholder="请输入背景图地址" />
           </el-form-item>
           <el-form-item label="对战卡片背景图">
-            <el-input v-model="config.matching_card_bg" placeholder="MatchCardBackground Icon URL" />
+            <el-input v-model="config.matching_card_bg" placeholder="请输入背景图地址" />
           </el-form-item>
 
           <el-divider content-position="left">链接配置</el-divider>
-          <el-form-item label="H5SacrificeLink">
-            <el-input v-model="config.h5_url" placeholder="H5SacrificeLink" />
+          <el-form-item label="H5 站点链接">
+            <el-input v-model="config.h5_url" placeholder="请输入 H5 站点链接" />
           </el-form-item>
-          <el-form-item label="H5PromotionLink">
-            <el-input v-model="config.tg_h5_url" placeholder="H5PromotionLink" />
+          <el-form-item label="H5 推广链接">
+            <el-input v-model="config.tg_h5_url" placeholder="请输入 H5 推广链接" />
           </el-form-item>
           <el-form-item label="ICP 备案号">
-            <el-input v-model="config.icp_record" placeholder="ICP Record Number" />
+            <el-input v-model="config.icp_record" placeholder="请输入备案号" />
           </el-form-item>
           <el-form-item label="iOS 下载地址">
-            <el-input v-model="config.ios_down_url" placeholder="iOS Download URL" />
+            <el-input v-model="config.ios_down_url" placeholder="请输入 iOS 下载地址" />
           </el-form-item>
           <el-form-item label="Android 下载地址">
-            <el-input v-model="config.android_down_url" placeholder="Android Download URL" />
+            <el-input v-model="config.android_down_url" placeholder="请输入 Android 下载地址" />
           </el-form-item>
 
           <el-divider content-position="left">图标配置</el-divider>
           <el-form-item label="优惠券图标">
-            <el-input v-model="config.daily_coupon_icon" placeholder="CouponIcon URL" />
+            <el-input v-model="config.daily_coupon_icon" placeholder="请输入图片地址" />
           </el-form-item>
           <el-form-item label="盲盒图标">
-            <el-input v-model="config.daily_box_icon" placeholder="Blind BoxIcon URL" />
+            <el-input v-model="config.daily_box_icon" placeholder="请输入图片地址" />
           </el-form-item>
           <el-form-item label="余额图标">
-            <el-input v-model="config.daily_balance_icon" placeholder="BalanceIcon URL" />
+            <el-input v-model="config.daily_balance_icon" placeholder="请输入图片地址" />
           </el-form-item>
 
           <el-divider content-position="left">小程序配置</el-divider>
@@ -121,14 +121,14 @@
           <el-divider content-position="left">支付宝配置</el-divider>
           <el-form-item label="APP 支付宝">
             <el-radio-group v-model="config.app_alipay_status">
-              <el-radio :label="1">启用</el-radio>
-              <el-radio :label="0">关闭</el-radio>
+              <el-radio :value="1">启用</el-radio>
+              <el-radio :value="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="App Alipay 2">
             <el-radio-group v-model="config.app_alipay2_status">
-              <el-radio :label="1">启用</el-radio>
-              <el-radio :label="0">关闭</el-radio>
+              <el-radio :value="1">启用</el-radio>
+              <el-radio :value="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="Alipay App ID 1">
@@ -153,8 +153,8 @@
           <el-divider content-position="left">微信支付配置</el-divider>
           <el-form-item label="APP 微信">
             <el-radio-group v-model="config.app_wxpay_status">
-              <el-radio :label="1">启用</el-radio>
-              <el-radio :label="0">关闭</el-radio>
+              <el-radio :value="1">启用</el-radio>
+              <el-radio :value="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="微信商户 ID">
@@ -189,8 +189,8 @@
           <el-divider content-position="left">聚合支付</el-divider>
           <el-form-item label="APP 聚合支付宝">
             <el-radio-group v-model="config.app_juhepay_status">
-              <el-radio :label="1">启用</el-radio>
-              <el-radio :label="0">关闭</el-radio>
+              <el-radio :value="1">启用</el-radio>
+              <el-radio :value="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="聚合支付商户号">
@@ -206,8 +206,8 @@
           <el-divider content-position="left">汇付支付</el-divider>
           <el-form-item label="APP 汇付">
             <el-radio-group v-model="config.app_heepay_status">
-              <el-radio :label="1">启用</el-radio>
-              <el-radio :label="0">关闭</el-radio>
+              <el-radio :value="1">启用</el-radio>
+              <el-radio :value="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="汇付商户号">
@@ -225,8 +225,8 @@
           <el-divider content-position="left">H5 支付宝</el-divider>
           <el-form-item label="H5AlipayMode">
             <el-radio-group v-model="config.h5_alipay_type">
-              <el-radio :label="1">Alipay</el-radio>
-              <el-radio :label="2">WeChat</el-radio>
+              <el-radio :value="1">Alipay</el-radio>
+              <el-radio :value="2">WeChat</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="H5Alipay App ID">
@@ -242,8 +242,8 @@
           <el-divider content-position="left">H5 微信支付</el-divider>
           <el-form-item label="H5WeChatMode">
             <el-radio-group v-model="config.h5_wxpay_type">
-              <el-radio :label="1">WeChat</el-radio>
-              <el-radio :label="2">Fubei</el-radio>
+              <el-radio :value="1">WeChat</el-radio>
+              <el-radio :value="2">Fubei</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="H5WeChatAppID">
@@ -273,8 +273,8 @@
           <el-divider content-position="left">Epay</el-divider>
           <el-form-item label="Epay 接入方式">
             <el-radio-group v-model="config.epay_alipay_status">
-              <el-radio :label="1">启用</el-radio>
-              <el-radio :label="0">关闭</el-radio>
+              <el-radio :value="1">启用</el-radio>
+              <el-radio :value="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="Epay 接口地址">
@@ -322,8 +322,8 @@
           <el-divider content-position="left">首页弹窗配置</el-divider>
           <el-form-item label="首页弹窗开关">
             <el-radio-group v-model="config.is_open_index_pop">
-              <el-radio :label="1">启用</el-radio>
-              <el-radio :label="0">关闭</el-radio>
+              <el-radio :value="1">启用</el-radio>
+              <el-radio :value="0">关闭</el-radio>
             </el-radio-group>
           </el-form-item>
           <el-form-item label="首页弹窗背景图">
@@ -555,6 +555,6 @@ const handleReset = () => {
 :deep(.el-divider__text) {
   font-size: 14px;
   font-weight: 600;
-  color: #409eff;
+  color: var(--el-text-link);
 }
 </style>

@@ -19,7 +19,7 @@
 
     <div v-else class="goods-detail">
       <div class="goods-image-wrap">
-        <img :src="goodsInfo.cover || goodsInfo.image || placeholder" class="goods-image" />
+        <img :src="heroSrc" class="goods-image" :class="{ 'is-thumb': heroStep === 0 && !(goodsInfo.cover || goodsInfo.image) }" fetchpriority="high" decoding="async" :alt="goodsInfo.name" @error="onHeroError" />
       </div>
 
       <div class="goods-info-card">
@@ -52,7 +52,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import api from '../../utils/api'
@@ -64,7 +64,19 @@ const loading = ref(true)
 const error = ref(false)
 const goodsInfo = ref(null)
 const boxes = ref([])
-const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400"%3E%3Crect fill="%23eee" width="400" height="400"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="18" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EImage%3C/text%3E%3C/svg%3E'
+// 头图：接口图 → 本地商品缩略图（/assets/mx/goods-thumb/<id>.webp，按奖品 id 静态映射）→ 占位图。
+// 此前接口没有封面时显示的是内联的灰色占位块（带英文「Image」字样）
+const placeholder = '/assets/mx/placeholder.svg'
+const heroStep = ref(0)
+const heroSrc = computed(() => {
+  const g = goodsInfo.value
+  if (!g) return placeholder
+  const remote = g.cover || g.image
+  if (heroStep.value === 0 && remote) return remote
+  if (heroStep.value <= (remote ? 1 : 0)) return `/assets/mx/goods-thumb/${g.id}.webp`
+  return placeholder
+})
+const onHeroError = () => { heroStep.value += 1 }
 
 // 概率 bps → 百分比（G-10：告诉用户该奖品出现在哪些盒子、概率各是多少）
 const oddsPercent = (bps) => `${(Number(bps || 0) / 100).toFixed(2)}%`
@@ -127,6 +139,8 @@ onMounted(loadData)
   aspect-ratio: 1;
   object-fit: cover;
 }
+/* 本地商品缩略图保持原始比例完整显示（不裁切商品） */
+.goods-image.is-thumb { object-fit: contain; }
 
 .goods-info-card {
   padding: 16px;

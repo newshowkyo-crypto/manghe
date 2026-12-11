@@ -37,7 +37,7 @@
     "feature_unavailable": "الميزة غير متوفرة بعد",
     "operation_too_frequent": "عمليات كثيرة جدًا. يرجى المحاولة مرة أخرى لاحقًا.",
     "load_more": "تحميل المزيد",
-    "login_to_view": "Inicia sesión para ver esta sección"
+    "login_to_view": "سجّل الدخول لعرض هذا القسم"
   },
   "app": {
     "name": "صندوق غنائم V6max",
@@ -119,16 +119,16 @@
     "news_content": "أخبار",
     "pick_order": "طلب الاستلام",
     "transfer_log": "سجل التحويل",
-    "br_lobby": "Batalla Real",
-    "br_room": "Sala de Batalla Real",
-    "br_tournament": "Torneo de Supervivencia",
-    "box_rain": "Lluvia de cajas",
-    "leaderboard": "Top ganadores de hoy",
-    "signin_ladder": "Check-in de 7 días",
-    "battle_index": "Batalla de cajas",
-    "battle_room": "Sala de batalla",
-    "pvp_room": "PVP Sobre rojo",
-    "upgrade": "Mejorar premio"
+    "br_lobby": "باتل رويال",
+    "br_room": "غرفة باتل رويال",
+    "br_tournament": "بطولة البقاء",
+    "box_rain": "مطر الصناديق",
+    "leaderboard": "أفضل الفائزين اليوم",
+    "signin_ladder": "تسجيل حضور 7 أيام",
+    "battle_index": "معركة الصناديق",
+    "battle_room": "غرفة المعركة",
+    "pvp_room": "PVP الظرف الأحمر",
+    "upgrade": "ترقية الجائزة"
   },
   "tabbar": {
     "home": "الرئيسية",
@@ -508,23 +508,23 @@
     "carousel": "شريط متحرك",
     "gameplay_entry": "أسلوب اللعب",
     "winning_scroll": "الفائزون",
-    "mx_view_odds": "Ver probabilidades",
-    "mx_act_signin": "Check-in diario",
-    "mx_act_rain": "Lluvia de cajas",
-    "mx_act_rain_now": "¡Lluvia de cajas AHORA!",
-    "mx_act_recharge": "Recargar",
-    "mx_top_winners": "Top ganadores de hoy",
-    "df_freebox_title": "Caja gratis diaria",
-    "df_login_cta": "Inicia sesión para reclamar tu caja gratis diaria",
-    "df_freebox_done": "Ya reclamaste hoy — vuelve mañana",
-    "df_freebox_sub": "Reclama tu caja gratis (1 por día por dispositivo)",
-    "df_dwell": "Permanencia",
-    "df_claim": "Reclamar",
-    "df_daily_claim": "Caja 30s",
-    "df_already": "Ya reclamaste hoy",
-    "df_dwell_short": "Quédate 30s para reclamar",
-    "notice_top_win": "¡{who} acaba de ganar {prize}!",
-    "flash_bar": "⚡ Flash x2 — {time}"
+    "mx_view_odds": "عرض الاحتمالات",
+    "mx_act_signin": "تسجيل الحضور اليومي",
+    "mx_act_rain": "مطر الصناديق",
+    "mx_act_rain_now": "مطر الصناديق الآن!",
+    "mx_act_recharge": "شحن الرصيد",
+    "mx_top_winners": "أفضل الفائزين اليوم",
+    "df_freebox_title": "صندوق مجاني يوميًا",
+    "df_login_cta": "سجّل الدخول للحصول على صندوقك المجاني اليومي",
+    "df_freebox_done": "حصلت على صندوقك اليوم — عد غدًا",
+    "df_freebox_sub": "احصل على صندوقك المجاني (1 يوميًا لكل جهاز)",
+    "df_dwell": "مدة البقاء",
+    "df_claim": "استلام",
+    "df_daily_claim": "صندوق 30 ثانية",
+    "df_already": "حصلت عليها اليوم",
+    "df_dwell_short": "ابقَ 30 ثانية للاستلام",
+    "notice_top_win": "{who} فاز للتو بـ {prize}!",
+    "flash_bar": "⚡ فلاش ×2 — {time}"
   },
   "ranking": {
     "tab_daily": "يومي",
@@ -1649,17 +1649,17 @@
     "change_password_developing": "ميزة تغيير كلمة المرور قيد التطوير",
     "set_pay_password_developing": "إعداد كلمة مرور الدفع قيد التطوير",
     "change_password_title": "Change Password",
-    "old_password": "Old Password",
-    "old_password_placeholder": "Enter old password",
-    "new_password": "New Password",
-    "new_password_placeholder": "Enter new password",
-    "confirm_password": "Confirm Password",
-    "confirm_password_placeholder": "Re-enter new password",
-    "password_required": "Please fill in all password fields",
-    "password_mismatch": "Passwords do not match",
-    "password_too_short": "Password must be at least 6 characters",
-    "password_changed": "Password changed successfully",
-    "password_change_fail": "Failed to change password",
+    "old_password": "كلمة المرور الحالية",
+    "old_password_placeholder": "أدخل كلمة المرور الحالية",
+    "new_password": "كلمة المرور الجديدة",
+    "new_password_placeholder": "أدخل كلمة المرور الجديدة",
+    "confirm_password": "تأكيد كلمة المرور",
+    "confirm_password_placeholder": "أعد إدخال كلمة المرور الجديدة",
+    "password_required": "يرجى إدخال جميع حقول كلمة المرور",
+    "password_mismatch": "كلمتا المرور غير متطابقتين",
+    "password_too_short": "يجب ألا تقل كلمة المرور عن 6 أحرف",
+    "password_changed": "تم تغيير كلمة المرور",
+    "password_change_fail": "تعذّر تغيير كلمة المرور",
     "set_password_title": "Establecer contraseña",
     "password_rule": "Mínimo 6 caracteres",
     "password_set_ok": "Contraseña establecida",
@@ -1792,9 +1792,9 @@
     "faq_5_answer": "بعد التبادل الناجح، يتم شحن العناصر خلال 48 ساعة. تتبع شحنتك ضمن \"تفاصيل الإيصال\".",
     "faq_6_question": "كيف أتصل بالدعم؟",
     "faq_6_answer": "يمكنك الوصول إلينا عبر الدردشة عبر الإنترنت أو الهاتف أو WeChat. ساعات الخدمة: يوميًا من 9:00 إلى 22:00.",
-    "whatsapp_service": "Soporte por WhatsApp",
-    "whatsapp_desc": "Escríbenos por WhatsApp",
-    "whatsapp_write_us": "Escríbenos por WhatsApp"
+    "whatsapp_service": "دعم واتساب",
+    "whatsapp_desc": "تواصل معنا عبر واتساب",
+    "whatsapp_write_us": "راسلنا عبر واتساب"
   },
   "realNameAuth": {
     "title": "التحقق من الهوية",
@@ -2529,7 +2529,7 @@
     "click_to_login": "انقر لتسجيل الدخول",
     "balance": "الرصيد",
     "points": "النقاط",
-    "legal_docs": "Términos y políticas"
+    "legal_docs": "الشروط والسياسات"
   },
   "MyOrders": {
     "title": "طلباتي",
@@ -2814,11 +2814,11 @@
     "title": "Historial de retiros",
     "clabe_tail": "CLABE"
   },
-  "error_403": "No tienes permiso para realizar esta acción",
-  "error_410": "Esta función ya no está disponible",
-  "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
-  "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "error_403": "ليست لديك صلاحية لتنفيذ هذا الإجراء",
+  "error_410": "هذه الميزة لم تعد متاحة",
+  "error_422": "تحقق من البيانات المدخلة وحاول مرة أخرى",
+  "error_500": "خطأ في الخادم. حاول مرة أخرى بعد قليل",
+  "error_offline": "لا يوجد اتصال. تحقق من شبكتك وحاول مرة أخرى",
   "legal": {
     "terms": "Términos y condiciones",
     "privacy": "Aviso de privacidad",
@@ -2885,13 +2885,13 @@
     "unmute": "Activar sonido"
   },
   "mx": {
-    "balance": "Saldo para abrir",
-    "view_odds": "Ver probabilidades",
+    "balance": "الرصيد المتاح للفتح",
+    "view_odds": "عرض الاحتمالات",
     "total": "Total",
-    "open_now": "ABRIR",
-    "go_recharge": "Ir a recargar",
-    "insufficient_title": "Saldo insuficiente",
-    "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
+    "open_now": "افتح",
+    "go_recharge": "الذهاب إلى الشحن",
+    "insufficient_title": "الرصيد غير كافٍ",
+    "insufficient_msg": "رصيدك غير كافٍ. اشحن رصيدك لفتح هذا الصندوق."
   },
   "wh": {
     "legal_link": "Ver términos de envío",
@@ -2970,8 +2970,8 @@
     "empty": "Este premio no está en ninguna caja en venta"
   },
   "notFound": {
-    "title": "Página no encontrada",
-    "description": "La página que buscas no existe o cambió de dirección",
-    "go_home": "Ir al inicio"
+    "title": "الصفحة غير موجودة",
+    "description": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها",
+    "go_home": "الذهاب إلى الرئيسية"
   }
 }

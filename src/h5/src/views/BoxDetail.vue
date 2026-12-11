@@ -10,10 +10,10 @@
     </van-nav-bar>
     
     <div v-if="box" class="detail-content">
-      <img :src="box.cover_image || localPlaceholder" class="cover" loading="lazy" />
+      <img :src="coverSrc" class="cover" alt="" loading="eager" fetchpriority="high" decoding="async" @error="coverStep++" />
       <h2>{{ box.name }}</h2>
-      <!-- blind_box.price 以「比索」存储（与全站其余 43 处一致须 divideBy100:false；默认除以 100 会把 299 比索显示成 2.99） -->
-      <div class="price">{{ $formatCurrency(box.price, { divideBy100: false }) }}</div>
+      <!-- 盲盒价格以比索（主单位）存储，这里换算成分走站点币种格式化：与下方购买栏同一种写法（此前头部按界面语言取货币符号，英文界面显示的是美元符号，购买栏显示的是比索符号） -->
+      <div class="price">{{ fmtMx(Math.round(Number(box.price || 0) * 100)) }}</div>
       <p class="desc">{{ box.desc_text || $t('boxDetails.no_desc') }}</p>
       
       <!-- {{ $t('boxDetails.stock_status') }} -->
@@ -31,7 +31,7 @@
         <h3>{{ $t('boxDetails.prize_pool') }}</h3>
         <div class="goods-list">
           <div class="goods-item" v-for="g in box.goods" :key="g.id">
-            <img :src="g.goods_image || localPlaceholder" class="goods-img" loading="lazy" />
+            <img :src="goodsImg(g)" class="goods-img" :class="{ 'is-thumb': !g.goods_image && goodsImgStep(g) === 0 }" loading="lazy" decoding="async" :alt="g.goods_name" @error="onGoodsImgError(g)" />
             <div class="goods-info">
               <div class="goods-name">{{ g.goods_name }}</div>
               <van-tag :type="levelColor(g.goods_level)">{{ levelLabel(g.goods_level) || 'N' }}</van-tag>
@@ -43,7 +43,7 @@
       
       <!-- {{ $t('boxDetails.probability_snapshot') }} -->
       <div class="snapshot-section">
-        <van-button size="small" plain @click="viewSnapshot">{{ $t('boxDetails.view_snapshot') }}</van-button>
+        <van-button plain class="snapshot-btn" @click="viewSnapshot">{{ $t('boxDetails.view_snapshot') }}</van-button>
       </div>
       
       <!-- {{ $t('common.buy') }} -->
@@ -59,7 +59,7 @@
           </div>
         </div>
         <div class="mx-total">{{ $t('mx.total') }}: <b>{{ fmtMx((mxCfg ? mxCfg.price_cents : 0) * mxCount) }}</b></div>
-        <van-button type="primary" round block :disabled="!canBuy" :loading="submitting" @click="handleMxOpen">
+        <van-button type="primary" round block class="mx-open-btn" :disabled="!canBuy" :loading="submitting" @click="handleMxOpen">
           {{ $t('mx.open_now') }}
         </van-button>
         <van-button v-if="wallet && wallet.balance < (mxCfg ? mxCfg.price_cents : 0) * mxCount" plain block class="mx-recharge" to="/pay/mx">
@@ -168,8 +168,32 @@ const handleMxOpen = async () => {
   }
 }
 
-// 本地占位图（避免外部服务依赖）
-const localPlaceholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="200"%3E%3Crect fill="%23eee" width="200" height="200"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="14" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EGoods%3C/text%3E%3C/svg%3E'
+// 占位图与头图兜底都用本地素材，不依赖外部服务
+const localPlaceholder = '/assets/mx/placeholder.svg'
+// 奖品行取图（/box/detail 的 goods[].id 就是奖品 id）：接口图 → 本地商品缩略图 → 余额类奖品用现金品类图 → 占位图。
+// 缩略图加载失败（该奖品不在本地素材清单里）时逐级回退，记下每一行退到第几步
+const goodsImgFallback = ref(new Map())
+const goodsImgStep = (g) => goodsImgFallback.value.get(g.id) || 0
+const goodsImg = (g) => {
+  if (g.goods_image) return g.goods_image
+  const step = goodsImgStep(g)
+  if (step === 0) return `/assets/mx/goods-thumb/${g.id}.webp`
+  if (step === 1 && g.goods_level === 'CASH') return '/assets/mx/cat/cash.svg'
+  return localPlaceholder
+}
+const onGoodsImgError = (g) => {
+  const next = new Map(goodsImgFallback.value)
+  next.set(g.id, goodsImgStep(g) + 1)
+  goodsImgFallback.value = next
+}
+// 头图兜底链（纯前端静态映射，不改接口）。本组件不新增 import：既有闸门测试按固定依赖表装载本文件。
+// 接口 cover_image → /assets/mx/box/{id}.svg（8001–8012 有专属封面）→ 品类图 → 占位图
+const coverStep = ref(0)
+const coverSrc = computed(() => {
+  if (coverStep.value >= 2) return localPlaceholder
+  if (coverStep.value === 1) return '/assets/mx/cat/box.svg'
+  return (box.value && box.value.cover_image) || `/assets/mx/box/${route.params.id}.svg`
+})
 
 // 购买资格检查（LOOP-K N02：旧轨已删，只剩 MX 开盒按钮）
 const canBuy = computed(() => isMx.value)
@@ -217,13 +241,16 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.box-detail { min-height: 100vh; background: var(--bg-subtle); padding-bottom: 60px; }
+/* 底部固定购买栏约 180px 高：留出等量的底部内边距，避免最后一段内容被购买栏盖住 */
+.box-detail { min-height: 100vh; background: var(--bg-subtle); padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
 /* N39：分享按钮可点元素本体 ≥44x44（G-72），图标颜色跟随导航栏文字 */
 .share-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: none; padding: 0; color: inherit; cursor: pointer; font-size: 18px; }
 .detail-content { padding: 15px; }
-.cover { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
-h2 { margin: 10px 0 5px; color: var(--text-primary); }
-.price { color: var(--danger); font-size: 20px; font-weight: bold; }
+/* 头图 4:3：盒子封面是 800×800 的方形插画（主体占 18%–84% 高度），此前 16:10 会把顶部的图标裁掉 */
+.cover { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--bg-muted); }
+h2 { margin: 12px 0 5px; color: var(--text-primary); font-size: 20px; font-weight: 700; }
+/* 价格用品牌强调色（与首页 / 商店一致）；--danger 留给错误与下架语义 */
+.price { color: var(--brand-primary-text); font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .desc { color: var(--text-secondary); font-size: 14px; margin: 5px 0 15px; }
 
 .goods-section { margin-top: 20px; }
@@ -236,10 +263,12 @@ h2 { margin: 10px 0 5px; color: var(--text-primary); }
   padding: 8px;
   align-items: center;
 }
-.goods-img { width: 60px; height: 60px; border-radius: 6px; margin-right: 10px; }
+.goods-img { flex: none; width: 64px; height: 64px; border-radius: 8px; margin-right: 10px; object-fit: cover; background: var(--bg-muted); }
+/* 本地商品缩略图保持原始比例完整显示（不裁切商品），底色与行卡片一致 */
+.goods-img.is-thumb { object-fit: contain; background: var(--bg-page); }
 .goods-info { flex: 1; }
 .goods-name { font-size: 14px; margin-bottom: 4px; color: var(--text-primary); }
-.goods-rate { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.goods-rate { font-size: 12px; color: var(--text-secondary); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
 .stock-info {
   display: flex;
@@ -259,6 +288,7 @@ h2 { margin: 10px 0 5px; color: var(--text-primary); }
 }
 
 .snapshot-section { margin: 15px 0; text-align: center; }
+.snapshot-btn { height: 44px; border-radius: 12px; }
 
 .mx-open-bar {
   position: fixed;
@@ -270,8 +300,10 @@ h2 { margin: 10px 0 5px; color: var(--text-primary); }
 .mx-wallet { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: var(--text-primary); }
 .mx-odds-link { color: var(--info); cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
 .mx-counts { display: flex; gap: 8px; margin-bottom: 8px; }
-.mx-count { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 8px 0; font-weight: 700; color: var(--text-primary); cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.mx-count { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 10px; padding: 8px 0; font-weight: 700; color: var(--text-primary); cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; }
 .mx-count.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); color: var(--brand-primary-text); }
-.mx-total { font-size: 14px; margin-bottom: 8px; color: var(--text-primary); }
+.mx-total { font-size: 14px; margin-bottom: 8px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.mx-total b { font-size: 16px; font-weight: 800; }
+.mx-open-btn { height: 48px; font-size: 16px; font-weight: 800; }
 .mx-recharge { margin-top: 8px; }
 </style>

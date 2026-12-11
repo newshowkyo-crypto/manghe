@@ -63,6 +63,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2,ttf,eot}'],
         globIgnores: [
           '**/assets/images/**',
+          // 奖品原图不进首访预缓存：46 张 PNG 约 6.4MB，占预缓存七成，而首页 / 商店并不展示它们；
+          // 访问时走下方 runtimeCaching 的 images 缓存（CacheFirst）
+          '**/assets/mx/goods/**',
           // 不缓存私人页面
           '**/My.vue',
           '**/Balance.vue',

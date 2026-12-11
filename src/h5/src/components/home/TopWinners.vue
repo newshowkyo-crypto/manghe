@@ -1,6 +1,6 @@
 <template>
   <div class="top-winners" v-if="top.length">
-    <div class="tw-title" @click="$router.push('/campaign/leaderboard')">🏆 {{ $t('home.mx_top_winners') }} ›</div>
+    <div class="tw-title" @click="$router.push('/campaign/leaderboard')"><van-icon name="award-o" /> {{ $t('home.mx_top_winners') }} ›</div>
     <div v-for="(w, i) in top" :key="i" class="tw-row">
       <span class="rank">#{{ i + 1 }}</span>
       <span class="who">{{ w.who }}</span>
@@ -30,7 +30,8 @@ export default {
 
 <style scoped>
 .top-winners { background: var(--bg-card-solid); border-radius: 12px; margin: 0 12px 12px; padding: 12px 14px; }
-.tw-title { font-weight: 800; font-size: 14px; color: var(--brand-primary-text); cursor: pointer; margin-bottom: 8px; min-height: 44px; display: flex; align-items: center; }
+.tw-title { gap: 4px; font-weight: 800; font-size: 14px; color: var(--brand-primary-text); cursor: pointer; margin-bottom: 8px; min-height: 44px; display: flex; align-items: center; }
+.tw-title .van-icon { font-size: 16px; }
 .tw-row { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--divider); }
 .tw-row:last-child { border-bottom: none; }
 .rank { color: var(--brand-primary-text); font-weight: 800; width: 26px; }

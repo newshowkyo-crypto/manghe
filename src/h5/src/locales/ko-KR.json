@@ -37,7 +37,7 @@
     "feature_unavailable": "아직 사용할 수 없는 기능입니다",
     "operation_too_frequent": "작업이 너무 많습니다. 나중에 다시 시도하세요.",
     "load_more": "더 보기",
-    "login_to_view": "Inicia sesión para ver esta sección"
+    "login_to_view": "이 섹션을 보려면 로그인하세요"
   },
   "app": {
     "name": "V6max 전리품 상자",
@@ -119,16 +119,16 @@
     "news_content": "뉴스",
     "pick_order": "픽업 주문",
     "transfer_log": "이체 기록",
-    "br_lobby": "Batalla Real",
-    "br_room": "Sala de Batalla Real",
-    "br_tournament": "Torneo de Supervivencia",
-    "box_rain": "Lluvia de cajas",
-    "leaderboard": "Top ganadores de hoy",
-    "signin_ladder": "Check-in de 7 días",
-    "battle_index": "Batalla de cajas",
-    "battle_room": "Sala de batalla",
-    "pvp_room": "PVP Sobre rojo",
-    "upgrade": "Mejorar premio"
+    "br_lobby": "배틀로얄",
+    "br_room": "배틀로얄 룸",
+    "br_tournament": "서바이벌 토너먼트",
+    "box_rain": "박스 레인",
+    "leaderboard": "오늘의 상위 당첨자",
+    "signin_ladder": "7일 출석 체크",
+    "battle_index": "박스 배틀",
+    "battle_room": "배틀 룸",
+    "pvp_room": "레드 봉투 PVP",
+    "upgrade": "경품 업그레이드"
   },
   "tabbar": {
     "home": "홈",
@@ -508,23 +508,23 @@
     "carousel": "캐러셀",
     "gameplay_entry": "게임플레이",
     "winning_scroll": "승자",
-    "mx_view_odds": "Ver probabilidades",
-    "mx_act_signin": "Check-in diario",
-    "mx_act_rain": "Lluvia de cajas",
-    "mx_act_rain_now": "¡Lluvia de cajas AHORA!",
-    "mx_act_recharge": "Recargar",
-    "mx_top_winners": "Top ganadores de hoy",
-    "df_freebox_title": "Caja gratis diaria",
-    "df_login_cta": "Inicia sesión para reclamar tu caja gratis diaria",
-    "df_freebox_done": "Ya reclamaste hoy — vuelve mañana",
-    "df_freebox_sub": "Reclama tu caja gratis (1 por día por dispositivo)",
-    "df_dwell": "Permanencia",
-    "df_claim": "Reclamar",
-    "df_daily_claim": "Caja 30s",
-    "df_already": "Ya reclamaste hoy",
-    "df_dwell_short": "Quédate 30s para reclamar",
-    "notice_top_win": "¡{who} acaba de ganar {prize}!",
-    "flash_bar": "⚡ Flash x2 — {time}"
+    "mx_view_odds": "확률 보기",
+    "mx_act_signin": "매일 출석 체크",
+    "mx_act_rain": "박스 레인",
+    "mx_act_rain_now": "지금 박스 레인!",
+    "mx_act_recharge": "충전",
+    "mx_top_winners": "오늘의 상위 당첨자",
+    "df_freebox_title": "매일 무료 박스",
+    "df_login_cta": "로그인하고 매일 무료 박스 받기",
+    "df_freebox_done": "오늘 이미 받았어요 — 내일 다시 오세요",
+    "df_freebox_sub": "무료 박스 받기 (기기당 하루 1회)",
+    "df_dwell": "체류 시간",
+    "df_claim": "받기",
+    "df_daily_claim": "30초 박스",
+    "df_already": "오늘 이미 받았어요",
+    "df_dwell_short": "받으려면 30초 머물기",
+    "notice_top_win": "{who}님이 {prize}를(을) 받았어요!",
+    "flash_bar": "⚡ 플래시 ×2 — {time}"
   },
   "ranking": {
     "tab_daily": "일일",
@@ -1649,17 +1649,17 @@
     "change_password_developing": "비밀번호 변경 기능 개발 중",
     "set_pay_password_developing": "결제 비밀번호 설정 개발 중",
     "change_password_title": "Change Password",
-    "old_password": "Old Password",
-    "old_password_placeholder": "Enter old password",
-    "new_password": "New Password",
-    "new_password_placeholder": "Enter new password",
-    "confirm_password": "Confirm Password",
-    "confirm_password_placeholder": "Re-enter new password",
-    "password_required": "Please fill in all password fields",
-    "password_mismatch": "Passwords do not match",
-    "password_too_short": "Password must be at least 6 characters",
-    "password_changed": "Password changed successfully",
-    "password_change_fail": "Failed to change password",
+    "old_password": "현재 비밀번호",
+    "old_password_placeholder": "현재 비밀번호를 입력하세요",
+    "new_password": "새 비밀번호",
+    "new_password_placeholder": "새 비밀번호를 입력하세요",
+    "confirm_password": "새 비밀번호 확인",
+    "confirm_password_placeholder": "새 비밀번호를 다시 입력하세요",
+    "password_required": "비밀번호 항목을 모두 입력하세요",
+    "password_mismatch": "비밀번호가 일치하지 않습니다",
+    "password_too_short": "비밀번호는 6자 이상이어야 합니다",
+    "password_changed": "비밀번호가 변경되었습니다",
+    "password_change_fail": "비밀번호를 변경하지 못했습니다",
     "set_password_title": "Establecer contraseña",
     "password_rule": "Mínimo 6 caracteres",
     "password_set_ok": "Contraseña establecida",
@@ -1792,9 +1792,9 @@
     "faq_5_answer": "교환 성공 후 48시간 이내에 상품이 발송됩니다. \"수령 세부사항\"에서 배송을 추적하세요.",
     "faq_6_question": "지원팀에 어떻게 연락하나요?",
     "faq_6_answer": "온라인 채팅, 전화 또는 WeChat으로 문의하실 수 있습니다. 서비스 시간: 매일 9:00-22:00.",
-    "whatsapp_service": "Soporte por WhatsApp",
-    "whatsapp_desc": "Escríbenos por WhatsApp",
-    "whatsapp_write_us": "Escríbenos por WhatsApp"
+    "whatsapp_service": "WhatsApp 지원",
+    "whatsapp_desc": "WhatsApp으로 문의하세요",
+    "whatsapp_write_us": "WhatsApp으로 메시지 보내기"
   },
   "realNameAuth": {
     "title": "신원 확인",
@@ -2529,7 +2529,7 @@
     "click_to_login": "로그인하려면 클릭",
     "balance": "잔액",
     "points": "포인트",
-    "legal_docs": "Términos y políticas"
+    "legal_docs": "이용약관 및 정책"
   },
   "MyOrders": {
     "title": "내 주문",
@@ -2814,11 +2814,11 @@
     "title": "Historial de retiros",
     "clabe_tail": "CLABE"
   },
-  "error_403": "No tienes permiso para realizar esta acción",
-  "error_410": "Esta función ya no está disponible",
-  "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
-  "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "error_403": "이 작업을 수행할 권한이 없습니다",
+  "error_410": "이 기능은 더 이상 제공되지 않습니다",
+  "error_422": "입력한 정보를 확인한 후 다시 시도하세요",
+  "error_500": "서버 오류가 발생했습니다. 잠시 후 다시 시도하세요",
+  "error_offline": "연결되지 않았습니다. 네트워크를 확인한 후 다시 시도하세요",
   "legal": {
     "terms": "Términos y condiciones",
     "privacy": "Aviso de privacidad",
@@ -2885,13 +2885,13 @@
     "unmute": "Activar sonido"
   },
   "mx": {
-    "balance": "Saldo para abrir",
-    "view_odds": "Ver probabilidades",
+    "balance": "오픈 가능 잔액",
+    "view_odds": "확률 보기",
     "total": "Total",
-    "open_now": "ABRIR",
-    "go_recharge": "Ir a recargar",
-    "insufficient_title": "Saldo insuficiente",
-    "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
+    "open_now": "열기",
+    "go_recharge": "충전하러 가기",
+    "insufficient_title": "잔액 부족",
+    "insufficient_msg": "잔액이 부족합니다. 충전 후 이 박스를 열어주세요."
   },
   "wh": {
     "legal_link": "Ver términos de envío",
@@ -2970,8 +2970,8 @@
     "empty": "Este premio no está en ninguna caja en venta"
   },
   "notFound": {
-    "title": "Página no encontrada",
-    "description": "La página que buscas no existe o cambió de dirección",
-    "go_home": "Ir al inicio"
+    "title": "페이지를 찾을 수 없습니다",
+    "description": "찾으시는 페이지가 없거나 이동했습니다",
+    "go_home": "홈으로 가기"
   }
 }

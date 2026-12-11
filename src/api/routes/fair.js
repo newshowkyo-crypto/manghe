@@ -68,6 +68,8 @@ router.get('/box/:id', (req, res) => {
       return res.json({ code: 422, msg: 'ERR_NOT_MX_BOX: Caja sin parámetros MX fair', data: null });
     }
     const items = openService.loadMxItems(db, box.id);
+    // N47（红线 14/G-14）：一批奖品各自有没有合法估值来源，一次批量查询（此前在 items.map 里逐个奖品查询）
+    const msrpSources = require('../lib/msrp-source').sourcesForGoods(db, items.map((i) => i.goods_id).filter((x) => x != null));
     const evr = fair.validateBoxEV({
       price: mx.price_cents,
       items: items.map((i) => ({ odds_bps: i.odds_bps, value: i.value_cents })),
@@ -87,7 +89,8 @@ router.get('/box/:id', (req, res) => {
           // N47（红线 14/G-14）：槽位对应的奖品没有合法估值来源时，对外不给估值（msrp_mx: null）；
           // 打款基数（槽位面值 value_basis，开盒时快照进 prize_record）不受影响。列不存在/行不存在按无来源处理。
           const goodsId = i.goods_id != null ? Number(i.goods_id) : null;
-          const shown = goodsId != null ? require('../lib/msrp-source').publicMsrp(db, goodsId) : null;
+          const src = goodsId != null ? msrpSources.get(goodsId) : null;
+          const shown = src && src.source && Number(src.msrp_mx) > 0 ? src.msrp_mx : null;
           return {
             goods_id: i.bg_id, goods_name: i.goods_name, goods_image: i.goods_image,
             odds_bps: i.odds_bps, msrp_mx: shown, fulfill_type: i.fulfill_type,

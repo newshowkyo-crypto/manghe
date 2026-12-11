@@ -1,0 +1,694 @@
+{
+ "flushed_at": "2026-12-10T16:24:03.396Z",
+ "pid": 16392,
+ "statements": [
+  {
+   "sql": "SELECT *, COALESCE(cover_image, cover) AS cover FROM goods WHERE status = 1 ORDER BY sort DESC, id DESC LIMIT ? OFFSET ?",
+   "count": 10729,
+   "total_ms": 10180.643,
+   "avg_ms": 0.9489,
+   "max_ms": 5.486,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, goods_name, goods_image, goods_level, mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1 AND mx_meta IS NOT NULL",
+   "count": 205062,
+   "total_ms": 4273.077,
+   "avg_ms": 0.0208,
+   "max_ms": 4.472,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM blind_box WHERE id = ? AND status = 1",
+   "count": 27402,
+   "total_ms": 1040.179,
+   "avg_ms": 0.038,
+   "max_ms": 5.081,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT bg.box_id, b.name AS box_name, bg.mx_meta, bg.goods_level FROM blind_box_goods bg JOIN blind_box b ON b.id = bg.box_id WHERE bg.status = 1 AND bg.box_id >= 8001 AND b.status = 1 ORDER BY bg.box_id ASC",
+   "count": 10870,
+   "total_ms": 875.535,
+   "avg_ms": 0.0805,
+   "max_ms": 4.365,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(goods)",
+   "count": 21571,
+   "total_ms": 862,
+   "avg_ms": 0.04,
+   "max_ms": 0.16,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, msrp_mx, msrp_source FROM goods WHERE id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,",
+   "count": 10729,
+   "total_ms": 580.794,
+   "avg_ms": 0.0541,
+   "max_ms": 0.313,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, goods_name, goods_image, goods_level, prize_value, stock, rate, odds_id FROM blind_box_goods WHERE box_id = ? AND status = 1 ORDER BY goods_level ASC, id ASC",
+   "count": 16560,
+   "total_ms": 491.02,
+   "avg_ms": 0.0297,
+   "max_ms": 0.144,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, name, cover_image, price, extra_config FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id",
+   "count": 16185,
+   "total_ms": 394.563,
+   "avg_ms": 0.0244,
+   "max_ms": 0.127,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, status, password, self_excluded_at, self_excluded_until FROM member WHERE id = ?",
+   "count": 18466,
+   "total_ms": 353.274,
+   "avg_ms": 0.0191,
+   "max_ms": 1.428,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, msrp_mx, msrp_source FROM goods WHERE id IN (?,?,?,?,?,?,?,?,?,?,?,?)",
+   "count": 10842,
+   "total_ms": 264.509,
+   "avg_ms": 0.0244,
+   "max_ms": 0.101,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT count(*) c FROM member WHERE created_at >= ? AND created_at < ?",
+   "count": 4564,
+   "total_ms": 242.566,
+   "avg_ms": 0.0531,
+   "max_ms": 0.161,
+   "errors": 0
+  },
+  {
+   "sql": "INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+   "count": 5604,
+   "total_ms": 238.881,
+   "avg_ms": 0.0426,
+   "max_ms": 3.153,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, name, cover, cover_image, msrp_mx, fulfill_type FROM goods WHERE id = ?",
+   "count": 10870,
+   "total_ms": 217.213,
+   "avg_ms": 0.02,
+   "max_ms": 5.735,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, odds_group_id FROM blind_box WHERE id = ?",
+   "count": 16560,
+   "total_ms": 201.298,
+   "avg_ms": 0.0122,
+   "max_ms": 0.078,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM fair_seed WHERE status = 'active' ORDER BY id DESC LIMIT 1",
+   "count": 10842,
+   "total_ms": 170.228,
+   "avg_ms": 0.0157,
+   "max_ms": 0.089,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT f.id, f.open_id, f.box_id, b.name AS box_name, f.created_at, f.goods_id, p.goods_name, p.goods_image, p.goods_level, p.value_basis, p.id AS prize_id, p.status AS prize_status, f.nonce, f.ticket, fs.seed_hash FROM fair_open_record f L",
+   "count": 3084,
+   "total_ms": 169.09,
+   "avg_ms": 0.0548,
+   "max_ms": 0.153,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM campaign_config WHERE key = ?",
+   "count": 5461,
+   "total_ms": 131.072,
+   "avg_ms": 0.024,
+   "max_ms": 0.134,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT count(*) c FROM fair_open_record WHERE server_seed_id = ?",
+   "count": 10842,
+   "total_ms": 127.633,
+   "avg_ms": 0.0118,
+   "max_ms": 0.083,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM track_settings WHERE key = 'region_policy'",
+   "count": 12668,
+   "total_ms": 91.067,
+   "avg_ms": 0.0072,
+   "max_ms": 0.038,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT f.goods_id, pr.goods_name, pr.value_basis FROM fair_open_record f JOIN prize_record pr ON pr.goods_id = f.goods_id AND pr.member_id = f.member_id WHERE f.created_at >= datetime('now', '-24 hours') ORDER BY pr.value_basis DESC LIMIT 8",
+   "count": 5461,
+   "total_ms": 85.935,
+   "avg_ms": 0.0157,
+   "max_ms": 0.073,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM track_settings WHERE key = 'banner_config'",
+   "count": 10869,
+   "total_ms": 77.801,
+   "avg_ms": 0.0072,
+   "max_ms": 0.038,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, username, nickname, group_id, status, password, session_version FROM admin WHERE id = ?",
+   "count": 2802,
+   "total_ms": 57.207,
+   "avg_ms": 0.0204,
+   "max_ms": 0.123,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS admin_audit_log ( id INTEGER PRIMARY KEY AUTOINCREMENT, admin_id INTEGER, admin_username TEXT, action TEXT NOT NULL, resource TEXT, resource_id TEXT, details TEXT, ip TEXT, user_agent TEXT, created_at TEXT DE",
+   "count": 2802,
+   "total_ms": 56.871,
+   "avg_ms": 0.0203,
+   "max_ms": 0.06,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT balance, freeze_balance, integral, commission_income, currency_code FROM member WHERE id = ?",
+   "count": 2964,
+   "total_ms": 50.762,
+   "avg_ms": 0.0171,
+   "max_ms": 0.181,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT count(*) c FROM fair_open_record WHERE created_at >= ? AND created_at < ?",
+   "count": 4564,
+   "total_ms": 48.069,
+   "avg_ms": 0.0105,
+   "max_ms": 0.059,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM sys_config WHERE key = 'banner_ratio'",
+   "count": 10869,
+   "total_ms": 47.092,
+   "avg_ms": 0.0043,
+   "max_ms": 0.039,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM auth_group WHERE id = ?",
+   "count": 2802,
+   "total_ms": 44.309,
+   "avg_ms": 0.0158,
+   "max_ms": 0.076,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT COUNT(*) c FROM fair_open_record WHERE member_id = ?",
+   "count": 3084,
+   "total_ms": 43.202,
+   "avg_ms": 0.014,
+   "max_ms": 0.071,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT key, value FROM sys_config",
+   "count": 5389,
+   "total_ms": 42.12,
+   "avg_ms": 0.0078,
+   "max_ms": 0.042,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM complaint WHERE member_id = ? ORDER BY id DESC LIMIT ? OFFSET ?",
+   "count": 1585,
+   "total_ms": 40.879,
+   "avg_ms": 0.0258,
+   "max_ms": 0.088,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT COALESCE(m.currency_code, 'MXN') AS currency, SUM(CASE WHEN l.direction = 'credit' THEN l.amount_cents ELSE 0 END) AS total FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id WHERE l.source = 'deposit' AND l.created_at ",
+   "count": 4564,
+   "total_ms": 39.988,
+   "avg_ms": 0.0088,
+   "max_ms": 0.055,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT p.goods_name, p.value_basis, m.mobile FROM prize_record p JOIN member m ON m.id = p.member_id WHERE p.value_basis > 0 AND p.created_at >= datetime('now', '-24 hours') ORDER BY p.value_basis DESC, p.id DESC LIMIT 10",
+   "count": 1555,
+   "total_ms": 29.653,
+   "avg_ms": 0.0191,
+   "max_ms": 0.054,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, mobile, email, username, nickname, avatar, gender, has_password FROM member WHERE id = ?",
+   "count": 1534,
+   "total_ms": 29.074,
+   "avg_ms": 0.019,
+   "max_ms": 1.007,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM member_address WHERE member_id = ? ORDER BY is_default DESC, id DESC",
+   "count": 3105,
+   "total_ms": 25.819,
+   "avg_ms": 0.0083,
+   "max_ms": 0.038,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT f.id, f.created_at, f.member_id, f.box_id, b.name AS box_name, f.goods_id, g.goods_name AS goods_name, f.open_id FROM fair_open_record f LEFT JOIN blind_box b ON b.id = f.box_id LEFT JOIN blind_box_goods g ON g.id = f.goods_id ORDER ",
+   "count": 598,
+   "total_ms": 18.334,
+   "avg_ms": 0.0307,
+   "max_ms": 0.092,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, name FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id",
+   "count": 612,
+   "total_ms": 11.722,
+   "avg_ms": 0.0192,
+   "max_ms": 0.136,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT COUNT(*) c FROM fair_open_record f",
+   "count": 598,
+   "total_ms": 7.06,
+   "avg_ms": 0.0118,
+   "max_ms": 0.08,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM track_settings WHERE key = 'cashout_country'",
+   "count": 1555,
+   "total_ms": 6.102,
+   "avg_ms": 0.0039,
+   "max_ms": 0.023,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT member_id, status, doc_type, full_name, reject_reason, reviewed_by, reviewed_at, created_at, updated_at FROM mx_kyc WHERE status = ? ORDER BY updated_at DESC",
+   "count": 346,
+   "total_ms": 2.828,
+   "avg_ms": 0.0082,
+   "max_ms": 0.03,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM sys_config WHERE key = ?",
+   "count": 283,
+   "total_ms": 1.668,
+   "avg_ms": 0.0059,
+   "max_ms": 0.023,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS idempotency_log ( id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER NOT NULL, action TEXT NOT NULL, request_id TEXT NOT NULL, body_hash TEXT NOT NULL, result_json TEXT, created_at TEXT DEFAULT (datetime",
+   "count": 13,
+   "total_ms": 0.479,
+   "avg_ms": 0.0369,
+   "max_ms": 0.086,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(welfare_room)",
+   "count": 2,
+   "total_ms": 0.127,
+   "avg_ms": 0.0636,
+   "max_ms": 0.097,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT 1 AS present FROM sqlite_master WHERE type='table' AND name='config_vault'",
+   "count": 1,
+   "total_ms": 0.113,
+   "avg_ms": 0.1125,
+   "max_ms": 0.113,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS welfare_room_gift( room_id INTEGER NOT NULL REFERENCES welfare_room(id),prize_id INTEGER NOT NULL REFERENCES prize_record(id), owner_id INTEGER NOT NULL REFERENCES member(id),winner_id INTEGER REFERENCES memb",
+   "count": 2,
+   "total_ms": 0.089,
+   "avg_ms": 0.0447,
+   "max_ms": 0.048,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(admin)",
+   "count": 1,
+   "total_ms": 0.084,
+   "avg_ms": 0.0838,
+   "max_ms": 0.084,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT name FROM sqlite_master WHERE type='table' AND name='member'",
+   "count": 1,
+   "total_ms": 0.079,
+   "avg_ms": 0.0793,
+   "max_ms": 0.079,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT rate FROM currency_rate WHERE from_code = ? AND to_code = 'USD' ORDER BY id DESC LIMIT 1",
+   "count": 4,
+   "total_ms": 0.078,
+   "avg_ms": 0.0195,
+   "max_ms": 0.066,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS notification_outbox ( id INTEGER PRIMARY KEY AUTOINCREMENT, event_key TEXT NOT NULL UNIQUE, event_type TEXT NOT NULL, member_id INTEGER NOT NULL, channel TEXT NOT NULL DEFAULT 'inapp', payload TEXT NOT NULL, ",
+   "count": 7,
+   "total_ms": 0.075,
+   "avg_ms": 0.0107,
+   "max_ms": 0.012,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS attribution_outbox ( id INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT NOT NULL UNIQUE, order_id INTEGER, order_no TEXT, member_id INTEGER NOT NULL, event_type TEXT NOT NULL, payload TEXT NOT NULL, status T",
+   "count": 5,
+   "total_ms": 0.068,
+   "avg_ms": 0.0136,
+   "max_ms": 0.016,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(tower_member_progress)",
+   "count": 2,
+   "total_ms": 0.067,
+   "avg_ms": 0.0335,
+   "max_ms": 0.039,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(blind_box)",
+   "count": 1,
+   "total_ms": 0.059,
+   "avg_ms": 0.0591,
+   "max_ms": 0.059,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS tower_member_progress ( member_id INTEGER NOT NULL, box_id INTEGER NOT NULL, current_level INTEGER NOT NULL DEFAULT 1, best_level INTEGER NOT NULL DEFAULT 1, challenge_count INTEGER NOT NULL DEFAULT 0, consec",
+   "count": 1,
+   "total_ms": 0.057,
+   "avg_ms": 0.0565,
+   "max_ms": 0.057,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS welfare_pool_participant ( id INTEGER PRIMARY KEY AUTOINCREMENT, pool_id INTEGER NOT NULL, member_id INTEGER NOT NULL, num INTEGER NOT NULL DEFAULT 1, status INTEGER NOT NULL DEFAULT 0, prize_id INTEGER, crea",
+   "count": 1,
+   "total_ms": 0.051,
+   "avg_ms": 0.0511,
+   "max_ms": 0.051,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_attr_outbox_order ON attribution_outbox(order_id)",
+   "count": 5,
+   "total_ms": 0.05,
+   "avg_ms": 0.01,
+   "max_ms": 0.022,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_attr_outbox_status ON attribution_outbox(status, next_retry_at)",
+   "count": 5,
+   "total_ms": 0.049,
+   "avg_ms": 0.0097,
+   "max_ms": 0.012,
+   "errors": 0
+  },
+  {
+   "sql": "UPDATE mxpay_order SET status = 'expired' WHERE status = 'pending' AND expires_at IS NOT NULL AND expires_at < datetime('now')",
+   "count": 2,
+   "total_ms": 0.047,
+   "avg_ms": 0.0233,
+   "max_ms": 0.037,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_notif_outbox_status ON notification_outbox(status, next_retry_at)",
+   "count": 5,
+   "total_ms": 0.046,
+   "avg_ms": 0.0092,
+   "max_ms": 0.014,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS lord_box_status ( box_id INTEGER PRIMARY KEY, total_count INTEGER NOT NULL DEFAULT 0, held_count INTEGER NOT NULL DEFAULT 0, current_lord_member_id INTEGER, current_lord_prize_id INTEGER, pool_value REAL NOT ",
+   "count": 1,
+   "total_ms": 0.043,
+   "avg_ms": 0.0432,
+   "max_ms": 0.043,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS blind_box_xiang( id INTEGER PRIMARY KEY AUTOINCREMENT, blind_box_id INTEGER NOT NULL, xiang_number INTEGER NOT NULL, status INTEGER NOT NULL DEFAULT 0, locked_by INTEGER, locked_at TEXT, queue_member_id INTEG",
+   "count": 1,
+   "total_ms": 0.038,
+   "avg_ms": 0.0382,
+   "max_ms": 0.038,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE UNIQUE INDEX IF NOT EXISTS idx_attr_outbox_event ON attribution_outbox(event_id)",
+   "count": 5,
+   "total_ms": 0.038,
+   "avg_ms": 0.0075,
+   "max_ms": 0.011,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id FROM welfare_room WHERE status=1 AND draw_at IS NOT NULL AND draw_at<=? LIMIT 100",
+   "count": 2,
+   "total_ms": 0.037,
+   "avg_ms": 0.0185,
+   "max_ms": 0.028,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(draw_audit)",
+   "count": 1,
+   "total_ms": 0.036,
+   "avg_ms": 0.036,
+   "max_ms": 0.036,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS ring_battle ( box_id INTEGER PRIMARY KEY, current_lord_member_id INTEGER, current_lord_pk INTEGER NOT NULL DEFAULT 0, current_lord_nickname TEXT, total_challenges INTEGER NOT NULL DEFAULT 0, total_wins INTEGE",
+   "count": 1,
+   "total_ms": 0.034,
+   "avg_ms": 0.0341,
+   "max_ms": 0.034,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(prize_record)",
+   "count": 1,
+   "total_ms": 0.034,
+   "avg_ms": 0.034,
+   "max_ms": 0.034,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS ddp_member_state( member_id INTEGER NOT NULL, box_id INTEGER NOT NULL, wish_goods_id INTEGER, accumulate_count INTEGER NOT NULL DEFAULT 0, guarantee_threshold INTEGER NOT NULL DEFAULT 10, updated_at TEXT NOT ",
+   "count": 1,
+   "total_ms": 0.031,
+   "avg_ms": 0.0313,
+   "max_ms": 0.031,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS notification_preference ( id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER NOT NULL, event_type TEXT NOT NULL, channel TEXT NOT NULL DEFAULT 'inapp', enabled INTEGER NOT NULL DEFAULT 1, created_at TEXT",
+   "count": 2,
+   "total_ms": 0.025,
+   "avg_ms": 0.0127,
+   "max_ms": 0.013,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS blind_box_order_contract( order_no TEXT PRIMARY KEY REFERENCES blind_box_order(order_no),member_id INTEGER NOT NULL, currency TEXT NOT NULL,unit_price_minor INTEGER NOT NULL,total_minor INTEGER NOT NULL, sour",
+   "count": 1,
+   "total_ms": 0.024,
+   "avg_ms": 0.024,
+   "max_ms": 0.024,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS goods_order_payment ( order_id INTEGER PRIMARY KEY REFERENCES goods_order(id), amount_version INTEGER NOT NULL DEFAULT 2, source_currency TEXT NOT NULL, source_unit_minor INTEGER NOT NULL, settlement_currency",
+   "count": 2,
+   "total_ms": 0.023,
+   "avg_ms": 0.0117,
+   "max_ms": 0.014,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT revoked FROM config_vault WHERE key = ?",
+   "count": 1,
+   "total_ms": 0.021,
+   "avg_ms": 0.0207,
+   "max_ms": 0.021,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS cdkey_redeem_log ( id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER NOT NULL, cdkey_id INTEGER NOT NULL, code TEXT NOT NULL, reward_type TEXT NOT NULL, reward_val REAL NOT NULL, created_at TEXT NOT NUL",
+   "count": 2,
+   "total_ms": 0.019,
+   "avg_ms": 0.0096,
+   "max_ms": 0.01,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS goods_order_coupon ( order_id INTEGER PRIMARY KEY REFERENCES goods_order(id), member_coupon_id INTEGER NOT NULL, template_id INTEGER NOT NULL, coupon_currency TEXT NOT NULL, discount_minor INTEGER NOT NULL, c",
+   "count": 2,
+   "total_ms": 0.018,
+   "avg_ms": 0.0091,
+   "max_ms": 0.009,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_member_level_sort ON member_level(sort)",
+   "count": 2,
+   "total_ms": 0.018,
+   "avg_ms": 0.0091,
+   "max_ms": 0.009,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS red_packet_claim_log ( id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER NOT NULL, packet_id INTEGER NOT NULL, code TEXT NOT NULL, amount REAL NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')",
+   "count": 2,
+   "total_ms": 0.017,
+   "avg_ms": 0.0086,
+   "max_ms": 0.009,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS integral_order ( id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER NOT NULL, goods_id INTEGER NOT NULL, address_id INTEGER, integral INTEGER NOT NULL, status INTEGER NOT NULL DEFAULT 0, created_at TEXT ",
+   "count": 2,
+   "total_ms": 0.017,
+   "avg_ms": 0.0083,
+   "max_ms": 0.008,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM track_settings WHERE key = 'mxpay'",
+   "count": 1,
+   "total_ms": 0.017,
+   "avg_ms": 0.0171,
+   "max_ms": 0.017,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS goods_order_freight ( order_id INTEGER PRIMARY KEY REFERENCES goods_order(id), region TEXT NOT NULL, freight_currency TEXT NOT NULL, freight_minor INTEGER NOT NULL, contract_version INTEGER NOT NULL DEFAULT 2",
+   "count": 2,
+   "total_ms": 0.016,
+   "avg_ms": 0.008,
+   "max_ms": 0.008,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_member_inviter ON member(inviter_id)",
+   "count": 2,
+   "total_ms": 0.016,
+   "avg_ms": 0.0081,
+   "max_ms": 0.009,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_outbox_status ON notification_outbox(status, next_retry_at)",
+   "count": 2,
+   "total_ms": 0.016,
+   "avg_ms": 0.0078,
+   "max_ms": 0.008,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT pay_id, member_id, expires_at, CAST((julianday(expires_at) - julianday('now')) * 1440 AS INTEGER) AS mins_left FROM mxpay_order WHERE channel = 'oxxo' AND status = 'pending' AND reminded_at IS NULL AND expires_at IS NOT NULL AND expi",
+   "count": 1,
+   "total_ms": 0.016,
+   "avg_ms": 0.0164,
+   "max_ms": 0.016,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS draw_audit(id INTEGER PRIMARY KEY AUTOINCREMENT, box_id INTEGER,user_id INTEGER,prize_name TEXT,rate REAL DEFAULT 0,created_at TEXT DEFAULT (datetime('now')))",
+   "count": 1,
+   "total_ms": 0.015,
+   "avg_ms": 0.0153,
+   "max_ms": 0.015,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS goods_order_aftersale ( id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL REFERENCES goods_order(id), order_no TEXT NOT NULL, member_id INTEGER NOT NULL, type TEXT NOT NULL, reason TEXT NOT NULL",
+   "count": 1,
+   "total_ms": 0.012,
+   "avg_ms": 0.0116,
+   "max_ms": 0.012,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS goods_order_refund ( refund_no TEXT PRIMARY KEY, order_id INTEGER REFERENCES goods_order(id), order_no TEXT NOT NULL, member_id INTEGER NOT NULL, aftersale_id INTEGER REFERENCES goods_order_aftersale(id), ref",
+   "count": 1,
+   "total_ms": 0.011,
+   "avg_ms": 0.0111,
+   "max_ms": 0.011,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS goods_order_event ( id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL REFERENCES goods_order(id), order_no TEXT NOT NULL, member_id INTEGER NOT NULL, event_type TEXT NOT NULL, from_status INTEGE",
+   "count": 1,
+   "total_ms": 0.011,
+   "avg_ms": 0.0106,
+   "max_ms": 0.011,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_goods_aftersale_order ON goods_order_aftersale(order_id)",
+   "count": 1,
+   "total_ms": 0.008,
+   "avg_ms": 0.0083,
+   "max_ms": 0.008,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_goods_refund_order ON goods_order_refund(order_id)",
+   "count": 1,
+   "total_ms": 0.008,
+   "avg_ms": 0.0077,
+   "max_ms": 0.008,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE INDEX IF NOT EXISTS idx_goods_event_order ON goods_order_event(order_id)",
+   "count": 1,
+   "total_ms": 0.008,
+   "avg_ms": 0.0081,
+   "max_ms": 0.008,
+   "errors": 0
+  }
+ ]
+}

@@ -1,10 +1,10 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import Vant from 'vant'
+import { installVant } from './vant-components' // 组件库按需注册（只注册用到的组件；样式仍走下面的全量引入）
 import 'vant/lib/index.css'
 import App from './App.vue'
 import router from './router'
-import { i18n, setLocale } from './utils/i18n'
+import { i18n, setLocale, ensureBootLocales } from './utils/i18n'
 import { initTheme } from './utils/theme'
 import { initAnimations } from './utils/animations'
 import { initSite } from './utils/sites'
@@ -22,7 +22,7 @@ import './styles/animations.css'
 
 const app = createApp(App)
 app.use(createPinia())
-app.use(Vant)
+installVant(app)
 app.use(i18n)
 app.use(router)
 app.use(currencyPlugin)
@@ -68,4 +68,11 @@ if ('serviceWorker' in navigator) {
   })
 }
 
-app.mount('#app')
+// 语言包按需加载：首屏需要的语言包（当前语言 + 回退语言 en-US）就绪后再挂载。
+// 首次导航的区域策略守卫可能按国别改写语言，所以等它完成后再做一次就绪检查，
+// 保证挂载时对应语言包已加载（不出现英文/兜底文案闪动）。任何一步失败都照常挂载，不阻断页面。
+ensureBootLocales()
+  .then(() => router.isReady())
+  .then(() => ensureBootLocales())
+  .catch(() => {})
+  .then(() => { app.mount('#app') })

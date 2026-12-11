@@ -28,7 +28,7 @@
       <el-table :data="list" v-loading="loading" border stripe max-height="620">
         <el-table-column label="缩略图" width="90">
           <template #default="{ row }">
-            <el-image v-if="row.class === 'image'" :src="row.url" style="width: 60px; height: 60px" fit="cover" :preview-src-list="[row.url]" preview-teleported />
+            <el-image v-if="row.class === 'image'" :src="row.url" alt="" style="width: 60px; height: 60px" fit="cover" :preview-src-list="[row.url]" preview-teleported />
             <el-icon v-else size="28"><Document /></el-icon>
           </template>
         </el-table-column>
@@ -116,6 +116,6 @@ onMounted(load)
 .asset-library { padding: 4px; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .toolbar-left { display: flex; gap: 8px; }
-.summary { color: #909399; font-size: 13px; }
+.summary { color: var(--el-text-color-secondary); font-size: 13px; }
 .ref-detail { font-size: 12px; color: #606266; }
 </style>

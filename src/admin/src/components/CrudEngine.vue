@@ -10,12 +10,14 @@
             :placeholder="f.label"
             clearable
             style="width: 200px"
+            :aria-label="f.label"
           />
           <el-input-number
             v-else-if="f.type === 'number'"
             v-model="filters[f.prop]"
             :placeholder="f.label"
             style="width: 150px"
+            :aria-label="f.label"
           />
           <el-select
             v-else-if="f.type === 'select' || f.type === 'switch'"
@@ -23,6 +25,7 @@
             :placeholder="f.label"
             clearable
             style="width: 150px"
+            :aria-label="f.label"
           >
             <el-option
               v-for="opt in f.options || []"
@@ -87,11 +90,12 @@
           :width="f.width || 'auto'"
         >
           <template v-if="f.type === 'image'" #default="{ row }">
-            <el-image :src="row[f.prop]" style="width: 60px; height: 60px" fit="cover" :preview-src-list="[row[f.prop]]" preview-teleported />
+            <el-image v-if="row[f.prop]" :src="row[f.prop]" alt="" style="width: 60px; height: 60px" fit="cover" :preview-src-list="[row[f.prop]]" preview-teleported />
+            <span v-else class="cell-empty">—</span>
           </template>
           <template v-else-if="f.type === 'switch'" #default="{ row }">
             <el-tag :type="row[f.prop] ? 'success' : 'info'">
-              {{ row[f.prop] ? 'Activo' : 'Inactivo' }}
+              {{ row[f.prop] ? '启用' : '停用' }}
             </el-tag>
           </template>
           <template v-else-if="f.type === 'select'" #default="{ row }">
@@ -147,11 +151,13 @@
             v-if="f.type === 'text'"
             v-model="formData[f.prop]"
             :placeholder="f.label"
+            :aria-label="f.label"
           />
           <el-input-number
             v-else-if="f.type === 'number'"
             v-model="formData[f.prop]"
             style="width: 100%"
+            :aria-label="f.label"
           />
           <el-input
             v-else-if="f.type === 'textarea'"
@@ -159,11 +165,13 @@
             type="textarea"
             :rows="4"
             :placeholder="f.label"
+            :aria-label="f.label"
           />
           <el-select
             v-else-if="f.type === 'select'"
             v-model="formData[f.prop]"
             style="width: 100%"
+            :aria-label="f.label"
           >
             <el-option
               v-for="opt in f.options || []"
@@ -172,17 +180,21 @@
               :value="opt.value"
             />
           </el-select>
+          <!-- 新增时该字段还没有值：直接绑 undefined 会让 ElSwitch 在控制台报「model-value 必须是 active-value 或 inactive-value」。
+               显示时按「停用」兜底，未改动则提交数据里仍不带该字段（与此前一致） -->
           <el-switch
             v-else-if="f.type === 'switch'"
-            v-model="formData[f.prop]"
+            :model-value="formData[f.prop] ?? 0"
             :active-value="1"
             :inactive-value="0"
+            @update:model-value="(v) => { formData[f.prop] = v }"
           />
           <el-date-picker
             v-else-if="f.type === 'datetime'"
             v-model="formData[f.prop]"
             type="datetime"
             style="width: 100%"
+            :aria-label="f.label"
           />
           <el-upload
             v-else-if="f.type === 'image'"
@@ -190,7 +202,7 @@
             :show-file-list="false"
             :on-change="(file) => handleImageChange(file, f.prop)"
           >
-            <el-image v-if="formData[f.prop]" :src="formData[f.prop]" style="width: 100px; height: 100px" fit="cover" />
+            <el-image v-if="formData[f.prop]" :src="formData[f.prop]" :alt="f.label" style="width: 100px; height: 100px" fit="cover" />
             <el-button v-else>上传图片</el-button>
           </el-upload>
         </el-form-item>
@@ -293,7 +305,7 @@ const formatCell = (value, field) => {
   if (value === null || value === undefined) return ''
   if (field?.type === 'datetime') return formatDateTime(value)
   if (field?.type === 'select') return getOptionLabel(field, value)
-  if (field?.type === 'switch') return value ? 'Activo' : 'Inactivo'
+  if (field?.type === 'switch') return value ? '启用' : '停用'
   if (typeof value === 'object') return JSON.stringify(value)
   return String(value)
 }
@@ -381,7 +393,7 @@ const handleEdit = (row) => {
 // Delete
 const handleDelete = async (row) => {
   try {
-    await ElMessageBox.confirm('¿删除 este registro?', '确认', { type: 'warning' })
+    await ElMessageBox.confirm('确定删除这条记录吗？', '确认', { type: 'warning' })
     await api.post(apiPath('delete'), { id: row.id })
     ElMessage.success('已删除')
     loadList()
@@ -392,7 +404,7 @@ const handleDelete = async (row) => {
 
 const handleBatchDelete = async () => {
   try {
-    await ElMessageBox.confirm(`¿删除 ${selected.value.length} 条记录 seleccionados?`, '确认', { type: 'warning' })
+    await ElMessageBox.confirm(`确定删除所选的 ${selected.value.length} 条记录吗？`, '确认', { type: 'warning' })
     const ids = selected.value.map(r => r.id)
     await api.post(apiPath('batchDelete'), { ids })
     ElMessage.success('已删除')
@@ -405,7 +417,7 @@ const handleBatchDelete = async () => {
 // Batch Status
 const handleBatchStatus = async (status) => {
   try {
-    await ElMessageBox.confirm(`¿${status ? 'Habilitar' : 'Deshabilitar'} ${selected.value.length} 条记录 seleccionados?`, '确认', { type: 'warning' })
+    await ElMessageBox.confirm(`确定${status ? '启用' : '停用'}所选的 ${selected.value.length} 条记录吗？`, '确认', { type: 'warning' })
     await api.post(apiPath('batchStatus'), { ids: selected.value.map(r => r.id), status })
     ElMessage.success('状态已更新')
     loadList()
@@ -423,7 +435,7 @@ const handleImport = () => {
     try {
       const text = await file.text()
       const lines = text.split('\n').filter(l => l.trim())
-      if (lines.length < 2) { ElMessage.warning('暂无数据 para importar'); return }
+      if (lines.length < 2) { ElMessage.warning('没有可导入的数据'); return }
       const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''))
       const rows = lines.slice(1).map(line => {
         const values = line.split(',').map(v => v.trim().replace(/"/g, ''))
@@ -479,7 +491,7 @@ const handleExport = async () => {
       page++
     }
     if (!all.length) {
-      ElMessage.warning('暂无数据 para exportar')
+      ElMessage.warning('没有可导出的数据')
       return
     }
     // 生成 CSV
@@ -538,6 +550,8 @@ onMounted(() => {
 .table-card { margin-bottom: 16px; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .toolbar-left { display: flex; gap: 8px; }
-.toolbar-right { color: #909399; }
+.toolbar-right { color: var(--el-text-color-secondary); }
 .pagination { margin-top: 16px; display: flex; justify-content: flex-end; }
+/* 封面为空：显示占位符而不是组件默认的灰色加载块 */
+.cell-empty { color: var(--el-text-color-placeholder); }
 </style>

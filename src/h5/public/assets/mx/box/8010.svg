@@ -1,7 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
-  <rect width="800" height="800" fill="url(#g)"/>
-  <text x="400" y="330" text-anchor="middle" font-size="140">💰</text>
-  <text x="400" y="450" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="900" font-size="52">Caja Cash Premium</text>
-  <text x="400" y="510" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-weight="700" font-size="28">Premios reales · SPEI 24/7</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#78350F"/></linearGradient>
+    <radialGradient id="gl" cx="0.3" cy="0.2" r="0.85"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.26"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/><rect width="800" height="800" fill="url(#gl)"/>
+  <!-- glyph: diamond -->
+  <g transform="translate(400 176)" opacity="0.95">
+    <path d="M-118 -30 L-64 -74 L64 -74 L118 -30 L0 84 Z" fill="#FFFFFF" opacity="0.94"/>
+    <path d="M-118 -30 L118 -30" stroke="#F59E0B" stroke-width="8"/>
+    <path d="M-64 -74 L-40 -30 L0 84 M64 -74 L40 -30 L0 84" stroke="#F59E0B" stroke-width="6" fill="none" opacity="0.7"/>
+  </g>
+  <ellipse cx="400" cy="672" rx="250" ry="30" fill="#000" opacity="0.18"/>
+  <rect x="252" y="332" width="296" height="296" rx="28" fill="#FFFFFF" opacity="0.16"/>
+  <rect x="252" y="332" width="296" height="296" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="6"/>
+  <rect x="228" y="272" width="344" height="92" rx="24" fill="#FFFFFF" opacity="0.26"/>
+  <rect x="228" y="272" width="344" height="92" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="6"/>
+  <rect x="372" y="272" width="56" height="356" rx="12" fill="#FFFFFF"/>
+  <circle cx="352" cy="254" r="34" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+  <circle cx="448" cy="254" r="34" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+  <circle cx="400" cy="264" r="12" fill="#FFFFFF"/>
 </svg>

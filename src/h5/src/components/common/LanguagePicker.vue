@@ -1,6 +1,6 @@
 <template>
   <van-cell v-if="!compact" :title="$t('setup.language')" is-link icon="exchange" :value="currentLabel" @click="show = true" />
-  <button v-else class="lang-compact-btn" type="button" @click="show = true">
+  <button v-else class="lang-compact-btn pressable" type="button" @click="show = true">
     <van-icon name="exchange" />
     <span class="lang-compact-label">{{ currentLabel }}</span>
   </button>
@@ -35,16 +35,20 @@ async function onConfirm({ selectedValues }) {
 </script>
 
 <style scoped>
+/* compact 形态 = 首页右上角悬浮的语言入口：可点区域 44px 高（G-72），图标 + 文字 12px */
+/* 透明底，不遮挡 Banner；文字用横幅同款的深棕色（--c-on-light） */
+/* 原来写 color: inherit，暗色主题下继承到浅色文字，压在橙色横幅上看不清 */
 .lang-compact-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-height: 44px;
+  padding: 0 8px;
   border: none;
   background: transparent;
   font-size: 12px;
-  color: inherit;
-  padding: 0;
+  color: var(--c-on-light);
+  white-space: nowrap;
   cursor: pointer;
-  min-height: 32px;
 }
 </style>

@@ -42,11 +42,16 @@ function onBack() {
   box-sizing: content-box;
   z-index: var(--z-nav);
 }
-.app-navbar.is-fixed { position: sticky; top: 0; }
+.app-navbar.is-fixed { position: sticky; top: 0; box-shadow: 0 1px 0 var(--divider); }
 .app-navbar__left {
-  width: 80rpx;
+  /* 返回键命中区 44×44（负外边距抵消，标题仍居中） */
+  width: 44px;
+  min-height: 44px;
+  margin-left: -10px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 .app-navbar__back {
   font-size: 52rpx;
@@ -61,7 +66,7 @@ function onBack() {
   margin: 0;
 }
 .app-navbar__right {
-  width: 80rpx;
+  width: 44px;
   display: flex;
   justify-content: flex-end;
 }

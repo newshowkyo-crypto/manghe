@@ -83,10 +83,15 @@ const statusLabel = (status) => {
 }
 const shortDate = (s) => String(s || '').slice(0, 10)
 
-onMounted(() => {
+onMounted(async () => {
   loadSummary()
   loadCommissions()
   pollTimer = setInterval(loadSummary, 30000)
+  // 邀请码取自内存里的会员资料，而资料此前只在「我的」页拉取：登录后直接打开 /invite（刷新、深链）时
+  // 资料还是空的，页面会把「请先登录」当成邀请码显示出来。进入页面时补拉一次
+  if (userStore.token && !userStore.userInfo?.invite_code) {
+    try { await userStore.fetchProfile() } catch (e) { /* 拉取失败：保持原样，由接口拦截器提示 */ }
+  }
 })
 onBeforeUnmount(() => clearInterval(pollTimer))
 

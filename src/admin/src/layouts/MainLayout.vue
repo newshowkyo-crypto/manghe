@@ -52,6 +52,7 @@
 import { computed, ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { DataBoard, Folder } from '@element-plus/icons-vue'
 import { MODULES, PAGES } from '../registry/pages.js'
 import CrudEngine from '../components/CrudEngine.vue'
 import api from '../utils/api'

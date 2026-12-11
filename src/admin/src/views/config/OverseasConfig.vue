@@ -446,6 +446,6 @@ const handleReset = () => {
 :deep(.el-divider__text) {
   font-size: 14px;
   font-weight: 600;
-  color: #409eff;
+  color: var(--el-text-link);
 }
 </style>

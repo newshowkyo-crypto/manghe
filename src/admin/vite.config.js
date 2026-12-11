@@ -21,6 +21,16 @@ export default defineConfig({
   plugins: [
     vue(),
     {
+      // echarts 按需注册（上线前性能优化）：把包名 'echarts' 精确指到 build/echarts-entry.js，只打包仪表盘用到的图表与组件。
+      // 页面源码里的 `import * as echarts from 'echarts'` 保持原样（admin-stats 测试按固定的依赖桩装载 Dashboard.vue）。
+      // 用精确匹配的 resolveId 钩子而不是 alias：alias 按前缀匹配，会把入口文件内部的 'echarts/core' 等子路径也改写掉。
+      name: 'admin-echarts-on-demand',
+      enforce: 'pre',
+      resolveId(source) {
+        if (source === 'echarts') return path.resolve(__dirname, 'build/echarts-entry.js')
+      },
+    },
+    {
       name: 'serve-h5-public-mx-assets',
       apply: 'serve',
       configureServer(server) {

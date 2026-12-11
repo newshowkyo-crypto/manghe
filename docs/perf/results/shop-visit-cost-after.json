@@ -1,0 +1,28 @@
+{
+ "generated_at": "2026-12-10T15:56:27.518Z",
+ "target": "http://127.0.0.1:3999",
+ "concurrency": 6,
+ "visits": 10,
+ "before": {
+  "label": "before",
+  "visits": 10,
+  "goods_total": 500,
+  "goods_shown": 110,
+  "ms_median": 179,
+  "ms_min": 174,
+  "ms_max": 184,
+  "requests_per_visit": 506,
+  "bytes_per_visit_median": 337844
+ },
+ "after": {
+  "label": "after",
+  "visits": 10,
+  "goods_total": 500,
+  "goods_shown": 110,
+  "ms_median": 11,
+  "ms_min": 11,
+  "ms_max": 11,
+  "requests_per_visit": 7,
+  "bytes_per_visit_median": 290384
+ }
+}

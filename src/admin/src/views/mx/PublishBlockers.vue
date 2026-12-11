@@ -21,7 +21,7 @@
         <el-table-column prop="name" label="盒子" min-width="160" show-overflow-tooltip />
         <el-table-column label="封面" width="80">
           <template #default="{ row }">
-            <el-image v-if="row.cover" :src="row.cover" style="width: 48px; height: 48px" fit="cover" :preview-src-list="[row.cover]" preview-teleported />
+            <el-image v-if="row.cover" :src="row.cover" alt="" style="width: 48px; height: 48px" fit="cover" :preview-src-list="[row.cover]" preview-teleported />
             <el-tag v-else type="warning" size="small">缺封面</el-tag>
           </template>
         </el-table-column>
@@ -97,11 +97,11 @@ onMounted(load)
 <style scoped>
 .publish-blockers { padding: 4px; }
 .header-row { display: flex; align-items: center; gap: 10px; }
-.sub { color: #909399; font-size: 12px; font-weight: normal; }
+.sub { color: var(--el-text-color-secondary); font-size: 12px; font-weight: normal; }
 .summary-row { display: flex; gap: 8px; margin-bottom: 12px; }
 .blocker-line { font-size: 12px; margin: 2px 0; color: #606266; }
-.blocker-line.pending { color: #b8860b; }
-.ok-line { color: #67c23a; font-size: 12px; }
+.blocker-line.pending { color: #8a5a19; }
+.ok-line { color: var(--el-color-success); font-size: 12px; }
 :deep(.row-blocked) { background: #fef0f0; }
 :deep(.row-pending) { background: #fdf6ec; }
 </style>

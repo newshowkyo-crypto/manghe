@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H5 设计稿板：改动前 / 改动后</title>
+<style>
+  body { margin: 0; padding: 24px; font: 15px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #303133; background: #fff; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  h2 { font-size: 17px; margin: 32px 0 12px; }
+  p.intro { margin: 0 0 8px; max-width: 1100px; color: #606266; }
+  p.note { margin: 0; color: #909399; font-size: 13px; }
+  .pair { display: flex; gap: 24px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #ebeef5; }
+  .col { flex: none; }
+  .col.wide { flex: 1; min-width: 260px; }
+  .col .cap { font-weight: 600; margin-bottom: 8px; }
+  img { display: block; border: 1px solid #dcdfe6; }
+  .mobile img { width: 390px; height: 844px; object-fit: top; object-fit: cover; }
+  .full img { width: 390px; }
+  .desktop img { width: 720px; }
+  ul { margin: 0; padding-left: 18px; color: #606266; }
+</style>
+</head>
+<body>
+<h1>H5 设计稿板：改动前 / 改动后</h1>
+<p class="intro">左侧是改动前的真实截图（基线提交 957ec4a），右侧是最终实现的真实截图（390×844）。最终方向：不换品牌色、不加装饰，只解决具体问题。页面里产品原有的样式保持不变；本次曾加过的紫色封面、插画、毛玻璃、渐变头都已撤回。</p>
+<p class="note">截图由无头浏览器自动拍摄；每张图下方写明这一屏改了什么、为什么。</p>
+<h2>改动前 / 改动后</h2>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">首页 · 首屏 · 改动前</div><img src="../before/h5-home-top.png" alt="首页 · 首屏 改动前"></div>
+    <div class="col mobile"><div class="cap">首页 · 首屏 · 改动后</div><img src="../after/h5-02-home-light.png" alt="首页 · 首屏 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>轮播恢复为原有三张横幅；语言入口改成透明文字按钮（可点区域 44px，暗色主题下也看得清）；盒封面换成不含 emoji、不含文字的矢量图，名称只在卡片信息区出现一次；底部标签栏保持默认样式。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">首页 · 游客弹窗 · 改动前</div><img src="../before/h5-home-popup-top.png" alt="首页 · 游客弹窗 改动前"></div>
+    <div class="col mobile"><div class="cap">首页 · 游客弹窗 · 改动后</div><img src="../after/h5-01-home-light-popup.png" alt="首页 · 游客弹窗 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>弹窗保持产品原有样式和图标，只把主按钮、关闭钮的可点区域加大到 48 / 44px。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">首页 · 英文 · 改动前</div><img src="../before/h5-home-en.png" alt="首页 · 英文 改动前"></div>
+    <div class="col mobile"><div class="cap">首页 · 英文 · 改动后</div><img src="../after/h5-05-home-en.png" alt="首页 · 英文 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>活动入口、每日免费、榜单的图标由 emoji 换成线性图标，各平台显示一致；文案与路由不变。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">首页 · 阿拉伯语（RTL） · 改动前</div><img src="../before/h5-home-rtl-ar.png" alt="首页 · 阿拉伯语（RTL） 改动前"></div>
+    <div class="col mobile"><div class="cap">首页 · 阿拉伯语（RTL） · 改动后</div><img src="../after/h5-06-home-ar-rtl.png" alt="首页 · 阿拉伯语（RTL） 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>布局镜像不变；封面贴纸位置改用逻辑属性，RTL 下跟着翻转。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">盒详情 8001 · 改动前</div><img src="../before/h5-boxdetail-8001-top.png" alt="盒详情 8001 改动前"></div>
+    <div class="col mobile"><div class="cap">盒详情 8001 · 改动后</div><img src="../after/h5-11-box-8001.png" alt="盒详情 8001 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>头图按盒 id 取本地封面并立即加载；价格用品牌强调色（原来用表示错误的红色）；底部购买栏不再遮挡最后一段内容。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">商店 · 改动前</div><img src="../before/h5-shop-top.png" alt="商店 改动前"></div>
+    <div class="col mobile"><div class="cap">商店 · 改动后</div><img src="../after/h5-07-shop.png" alt="商店 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>卡片图由统一占位图改为分类矢量图；「是否在售」改为批量查询，接口请求 80 → 32 次。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">我的 · 游客态 · 改动前</div><img src="../before/h5-my-guest.png" alt="我的 · 游客态 改动前"></div>
+    <div class="col mobile"><div class="cap">我的 · 游客态 · 改动后</div><img src="../after/h5-08-my-guest.png" alt="我的 · 游客态 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>头部保持纯色品牌橙；列表行高 48px；游客态整块可点进入登录。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">登录 · 改动前</div><img src="../before/h5-login.png" alt="登录 改动前"></div>
+    <div class="col mobile"><div class="cap">登录 · 改动后</div><img src="../after/h5-10-login.png" alt="登录 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>页面样式没有变化。性能上首访不再被 Service Worker 强制刷新，接口请求减半。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">福利 · 游客态 · 改动前</div><img src="../before/h5-welfare.png" alt="福利 · 游客态 改动前"></div>
+    <div class="col mobile"><div class="cap">福利 · 游客态 · 改动后</div><img src="../after/h5-09-welfare-guest.png" alt="福利 · 游客态 改动后"></div>
+    <div class="col wide"><div class="cap">这一屏的变化</div><p>空态保持默认样式；房间卡片补上键盘焦点环。</p></div>
+  </div>
+<h2>只有改动后有的状态（基线没有对应截图）</h2>
+  <div class="pair">
+    <div class="col full"><div class="cap">首页 · 整页（明）</div><img src="../after/h5-03-home-light-full.png" alt="首页 · 整页（明）"></div>
+    <div class="col wide"><div class="cap">说明</div><p>加载骨架改成与卡片同布局（封面 + 两行），加载完成时不跳版。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col full"><div class="cap">首页 · 整页（暗色主题）</div><img src="../after/h5-04-home-dark-full.png" alt="首页 · 整页（暗色主题）"></div>
+    <div class="col wide"><div class="cap">说明</div><p>暗色主题下语义色与次要文字的对比度保持 AA。</p></div>
+  </div>
+  <div class="pair">
+    <div class="col mobile"><div class="cap">首页 · 桌面 1440</div><img src="../after/h5-12-home-desktop-1440.png" alt="首页 · 桌面 1440"></div>
+    <div class="col wide"><div class="cap">说明</div><p>桌面端不再外露滚动条；卡片有按压反馈。</p></div>
+  </div>
+</body>
+</html>

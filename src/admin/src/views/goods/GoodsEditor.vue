@@ -20,7 +20,7 @@
         <el-table-column prop="id" label="ID" width="80" />
         <el-table-column label="封面" width="90">
           <template #default="{ row }">
-            <el-image v-if="row.cover_image || row.cover" :src="row.cover_image || row.cover" style="width: 52px; height: 52px" fit="cover" :preview-src-list="[row.cover_image || row.cover]" preview-teleported />
+            <el-image v-if="row.cover_image || row.cover" :src="row.cover_image || row.cover" alt="" style="width: 52px; height: 52px" fit="cover" :preview-src-list="[row.cover_image || row.cover]" preview-teleported />
             <el-tag v-else type="warning" size="small">缺封面</el-tag>
           </template>
         </el-table-column>
@@ -162,8 +162,8 @@ onMounted(load)
 <style scoped>
 .goods-editor { padding: 4px; }
 .header-row { display: flex; align-items: center; gap: 10px; }
-.sub { color: #909399; font-size: 12px; font-weight: normal; }
+.sub { color: var(--el-text-color-secondary); font-size: 12px; font-weight: normal; }
 .pagination { margin-top: 12px; display: flex; justify-content: flex-end; }
-.form-hint { font-size: 12px; color: #909399; margin-left: 8px; }
+.form-hint { font-size: 12px; color: var(--el-text-color-secondary); margin-left: 8px; }
 .dim-row { display: flex; align-items: center; gap: 4px; }
 </style>

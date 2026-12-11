@@ -1,0 +1,324 @@
+{
+ "file": "D:/Temp/Administrator/manghe-ops-20261210/perf/work/cpuprof/perf-cpu-mixed.cpuprofile",
+ "total_self_ms": 74028,
+ "samples": 38674,
+ "top_functions": [
+  {
+   "fn": "(idle)",
+   "url": "",
+   "line": 0,
+   "self_us": 14972343,
+   "category": "node:internal/v8",
+   "self_ms": 14972.3,
+   "pct": 20.23
+  },
+  {
+   "fn": "prepare",
+   "url": "D:/project/manghe/src/api/node_modules/better-sqlite3/lib/methods/wrappers.js",
+   "line": 4,
+   "self_us": 14396214,
+   "category": "node_modules/better-sqlite3",
+   "self_ms": 14396.2,
+   "pct": 19.45
+  },
+  {
+   "fn": "(anonymous)",
+   "url": "D:/project/manghe/src/api/routes/goods.js",
+   "line": 17,
+   "self_us": 8251235,
+   "category": "api/routes",
+   "self_ms": 8251.2,
+   "pct": 11.15
+  },
+  {
+   "fn": "loadMxItems",
+   "url": "D:/project/manghe/src/api/services/fair/open-service.js",
+   "line": 18,
+   "self_us": 4127724,
+   "category": "api/services",
+   "self_ms": 4127.7,
+   "pct": 5.58
+  },
+  {
+   "fn": "sourcesForGoods",
+   "url": "D:/project/manghe/src/api/lib/msrp-source.js",
+   "line": 30,
+   "self_us": 3754016,
+   "category": "api/lib",
+   "self_ms": 3754,
+   "pct": 5.07
+  },
+  {
+   "fn": "writev",
+   "url": "",
+   "line": 0,
+   "self_us": 2928695,
+   "category": "node:internal/v8",
+   "self_ms": 2928.7,
+   "pct": 3.96
+  },
+  {
+   "fn": "(program)",
+   "url": "",
+   "line": 0,
+   "self_us": 2378595,
+   "category": "node:internal/v8",
+   "self_ms": 2378.6,
+   "pct": 3.21
+  },
+  {
+   "fn": "rowFactory",
+   "url": "D:/project/manghe/src/api/node_modules/better-sqlite3/lib/database.js",
+   "line": 94,
+   "self_us": 2029944,
+   "category": "node_modules/better-sqlite3",
+   "self_ms": 2029.9,
+   "pct": 2.74
+  },
+  {
+   "fn": "(anonymous)",
+   "url": "D:/project/manghe/src/api/routes/goods.js",
+   "line": 60,
+   "self_us": 1678900,
+   "category": "api/routes",
+   "self_ms": 1678.9,
+   "pct": 2.27
+  },
+  {
+   "fn": "stringify",
+   "url": "D:/project/manghe/src/api/node_modules/express/lib/response.js",
+   "line": 1026,
+   "self_us": 1345630,
+   "category": "node_modules/express",
+   "self_ms": 1345.6,
+   "pct": 1.82
+  },
+  {
+   "fn": "createPublicKey",
+   "url": "node:internal/crypto/keys",
+   "line": 810,
+   "self_us": 973254,
+   "category": "node:internal/v8",
+   "self_ms": 973.3,
+   "pct": 1.31
+  },
+  {
+   "fn": "(garbage collector)",
+   "url": "",
+   "line": 0,
+   "self_us": 789466,
+   "category": "node:internal/v8",
+   "self_ms": 789.5,
+   "pct": 1.07
+  },
+  {
+   "fn": "next",
+   "url": "D:/project/manghe/src/api/node_modules/router/index.js",
+   "line": 188,
+   "self_us": 768022,
+   "category": "node_modules/router",
+   "self_ms": 768,
+   "pct": 1.04
+  },
+  {
+   "fn": "(anonymous)",
+   "url": "D:/project/manghe/src/api/routes/box.js",
+   "line": 57,
+   "self_us": 607919,
+   "category": "api/routes",
+   "self_ms": 607.9,
+   "pct": 0.82
+  },
+  {
+   "fn": "loadCidrTable",
+   "url": "D:/project/manghe/src/api/services/fx-sync.js",
+   "line": 96,
+   "self_us": 602732,
+   "category": "api/services",
+   "self_ms": 602.7,
+   "pct": 0.81
+  },
+  {
+   "fn": "(anonymous)",
+   "url": "D:/project/manghe/src/api/routes/fair.js",
+   "line": 201,
+   "self_us": 582641,
+   "category": "api/routes",
+   "self_ms": 582.6,
+   "pct": 0.79
+  },
+  {
+   "fn": "update",
+   "url": "node:internal/crypto/hash",
+   "line": 186,
+   "self_us": 532725,
+   "category": "node:internal/v8",
+   "self_ms": 532.7,
+   "pct": 0.72
+  },
+  {
+   "fn": "(anonymous)",
+   "url": "D:/project/manghe/src/api/node_modules/better-sqlite3/lib/database.js",
+   "line": 97,
+   "self_us": 513355,
+   "category": "node_modules/better-sqlite3",
+   "self_ms": 513.4,
+   "pct": 0.69
+  },
+  {
+   "fn": "handle",
+   "url": "D:/project/manghe/src/api/node_modules/express/lib/application.js",
+   "line": 152,
+   "self_us": 474981,
+   "category": "node_modules/express",
+   "self_ms": 475,
+   "pct": 0.64
+  },
+  {
+   "fn": "(anonymous)",
+   "url": "",
+   "line": 0,
+   "self_us": 406812,
+   "category": "node:internal/v8",
+   "self_ms": 406.8,
+   "pct": 0.55
+  }
+ ],
+ "by_category": [
+  {
+   "category": "node:internal/v8",
+   "self_ms": 29073.5,
+   "pct": 39.27
+  },
+  {
+   "category": "node_modules/better-sqlite3",
+   "self_ms": 17012.3,
+   "pct": 22.98
+  },
+  {
+   "category": "api/routes",
+   "self_ms": 12372.1,
+   "pct": 16.71
+  },
+  {
+   "category": "api/services",
+   "self_ms": 5067.5,
+   "pct": 6.85
+  },
+  {
+   "category": "api/lib",
+   "self_ms": 4469,
+   "pct": 6.04
+  },
+  {
+   "category": "node_modules/express",
+   "self_ms": 2221.2,
+   "pct": 3
+  },
+  {
+   "category": "node_modules/router",
+   "self_ms": 1857.3,
+   "pct": 2.51
+  },
+  {
+   "category": "api/middleware",
+   "self_ms": 322.6,
+   "pct": 0.44
+  },
+  {
+   "category": "node_modules/path-to-regexp",
+   "self_ms": 284.2,
+   "pct": 0.38
+  },
+  {
+   "category": "node_modules/jws",
+   "self_ms": 205.2,
+   "pct": 0.28
+  },
+  {
+   "category": "node_modules/jsonwebtoken",
+   "self_ms": 160.9,
+   "pct": 0.22
+  },
+  {
+   "category": "node_modules/content-type",
+   "self_ms": 153.3,
+   "pct": 0.21
+  },
+  {
+   "category": "node_modules/forwarded",
+   "self_ms": 130.7,
+   "pct": 0.18
+  },
+  {
+   "category": "node_modules/debug",
+   "self_ms": 120.2,
+   "pct": 0.16
+  },
+  {
+   "category": "node_modules/parseurl",
+   "self_ms": 110.7,
+   "pct": 0.15
+  },
+  {
+   "category": "node_modules/mime-types",
+   "self_ms": 97.5,
+   "pct": 0.13
+  },
+  {
+   "category": "node_modules/cors",
+   "self_ms": 85.5,
+   "pct": 0.12
+  },
+  {
+   "category": "node_modules/etag",
+   "self_ms": 77.6,
+   "pct": 0.1
+  },
+  {
+   "category": "node_modules/jwa",
+   "self_ms": 74.2,
+   "pct": 0.1
+  },
+  {
+   "category": "node_modules/body-parser",
+   "self_ms": 69.3,
+   "pct": 0.09
+  },
+  {
+   "category": "api/other",
+   "self_ms": 29.9,
+   "pct": 0.04
+  },
+  {
+   "category": "node_modules/type-is",
+   "self_ms": 8.1,
+   "pct": 0.01
+  },
+  {
+   "category": "node_modules/proxy-addr",
+   "self_ms": 7.9,
+   "pct": 0.01
+  },
+  {
+   "category": "node_modules/semver",
+   "self_ms": 7.5,
+   "pct": 0.01
+  },
+  {
+   "category": "node_modules/fresh",
+   "self_ms": 4,
+   "pct": 0.01
+  },
+  {
+   "category": "node_modules/on-finished",
+   "self_ms": 3.9,
+   "pct": 0.01
+  },
+  {
+   "category": "node_modules/multer",
+   "self_ms": 2,
+   "pct": 0
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+/* ==========================================================================
+   后台主题（可读性优化）
+   只做一件事：把「白字压实底」和「次要文字压白底」的对比度提到 WCAG AA（4.5:1）。
+   主色保持 Element Plus 默认值，不换品牌色；这里不放任何装饰性样式。
+   加载顺序：element-plus/dist/index.css → styles/ux-optimizations.css → 本文件。
+   同优先级的规则靠加载顺序取胜，所以本文件必须排在最后（见 main.js）。
+   ========================================================================== */
+:root {
+  /* 语义色：底色各取深一档，白字压实底全部 ≥ 4.5:1（Element Plus 默认值白字压上去均低于 3.2:1）。
+     派生色按 Element Plus 官方算法：light-N = 与白色按 N/10 混合，dark-2 = 与黑色按 0.2 混合。 */
+  --el-color-success: #0f7a33;
+  --el-color-success-light-3: #57A270;
+  --el-color-success-light-5: #87BD99;
+  --el-color-success-light-7: #B7D7C2;
+  --el-color-success-light-8: #CFE4D6;
+  --el-color-success-light-9: #E7F2EB;
+  --el-color-success-dark-2: #0C6229;
+
+  --el-color-warning: #b23b0a;
+  --el-color-warning-light-3: #C97654;
+  --el-color-warning-light-5: #D99D85;
+  --el-color-warning-light-7: #E8C4B6;
+  --el-color-warning-light-8: #F0D8CE;
+  --el-color-warning-light-9: #F7EBE7;
+  --el-color-warning-dark-2: #8E2F08;
+
+  --el-color-danger: #c81e1e;
+  --el-color-danger-light-3: #D96262;
+  --el-color-danger-light-5: #E48F8F;
+  --el-color-danger-light-7: #EFBCBC;
+  --el-color-danger-light-8: #F4D2D2;
+  --el-color-danger-light-9: #FAE9E9;
+  --el-color-danger-dark-2: #A01818;
+
+  --el-color-error: #c81e1e;
+  --el-color-error-light-3: #D96262;
+  --el-color-error-light-5: #E48F8F;
+  --el-color-error-light-7: #EFBCBC;
+  --el-color-error-light-8: #F4D2D2;
+  --el-color-error-light-9: #FAE9E9;
+  --el-color-error-dark-2: #A01818;
+
+  /* info 仍是中性灰，只是比默认值深 */
+  --el-color-info: #606266;
+  --el-color-info-light-3: #909194;
+  --el-color-info-light-5: #B0B1B3;
+  --el-color-info-light-7: #CFD0D1;
+  --el-color-info-light-8: #DFE0E0;
+  --el-color-info-light-9: #EFEFF0;
+  --el-color-info-dark-2: #4D4E52;
+
+  /* 中性色：次要文字与占位符提到可读的深度（默认的 #909399 在白底上只有 3.1:1） */
+  --el-text-color-secondary: #606266;
+  --el-text-color-placeholder: #646566;
+
+  /* 仅文字用途的主色：菜单激活项、文字按钮、指标数字、分组标题。白底 5.0:1、页面底色 4.7:1
+     （主色 #409eff 作文字用只有 2.8:1）。实底主按钮不取这两个值，品牌主色不变 */
+  --el-text-link: #2468bd;
+  --el-text-link-hover: #1f62b5;
+  --el-menu-active-color: var(--el-text-link);
+}
+
+/* 朴素主色按钮：静止时是「主色字压浅蓝底」（2.5:1），字色取文字用主色；悬停/按下仍是白字压实底 */
+.el-button--primary.is-plain {
+  --el-button-text-color: var(--el-text-link);
+}
+
+/* 以主色作文字的组件状态：激活页签、勾选/选中的选项文字、下拉菜单的悬停项 */
+.el-tabs__item.is-active,
+.el-tabs__item:hover,
+.el-checkbox__input.is-checked + .el-checkbox__label,
+.el-checkbox__input.is-indeterminate + .el-checkbox__label,
+.el-radio__input.is-checked + .el-radio__label,
+.el-select-dropdown__item.is-selected,
+.el-dropdown-menu__item:not(.is-disabled):hover,
+.el-dropdown-menu__item:not(.is-disabled):focus {
+  color: var(--el-text-link);
+}
+
+/* 边框卡片型页签（站点配置等）：组件库对它写了更高优先级的主色，上面一条压不住，单独覆盖 */
+.el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active,
+.el-tabs--border-card > .el-tabs__header .el-tabs__item:not(.is-disabled):hover {
+  color: var(--el-text-link);
+}
+
+/* 文字按钮（主色/默认类型）：字色取文字用主色；悬停与按下再深一档。
+   成功/警告/危险/信息类型的文字按钮不在此列，保留各自的语义色 */
+.el-button.is-link:not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info) {
+  color: var(--el-text-link);
+  --el-button-hover-link-text-color: var(--el-text-link-hover);
+  --el-button-hover-text-color: var(--el-text-link-hover);
+  --el-button-active-text-color: var(--el-text-link-hover);
+}
+
+/* 表格里的文字按钮：可见样式不变，点击区域高度从 18–20px 提到 24px（相邻行之间更容易点准） */
+.el-table .el-button.is-link {
+  min-height: 24px;
+}
+
+/* 实底主按钮：悬停底色走 dark-2（Element Plus 默认用 light-3，上面的白字只有约 2:1） */
+.el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
+  --el-button-hover-bg-color: var(--el-color-primary-dark-2);
+  --el-button-hover-border-color: var(--el-color-primary-dark-2);
+}
+
+/* 主色文字 / 链接按钮：悬停与聚焦时字色走 dark-2（默认是 light-5，白底上只有约 1.6:1） */
+.el-button--primary.is-link:hover,
+.el-button--primary.is-link:focus,
+.el-button--primary.is-text:hover,
+.el-button--primary.is-text:focus {
+  color: var(--el-text-link-hover);
+}

@@ -15,14 +15,14 @@
         <el-table-column prop="box_id" label="盒 ID" width="80" />
         <el-table-column label="奖品图" width="90">
           <template #default="{ row }">
-            <el-image v-if="row.goods_image" :src="row.goods_image" style="width: 52px; height: 52px" fit="cover" :preview-src-list="[row.goods_image]" preview-teleported />
+            <el-image v-if="row.goods_image" :src="row.goods_image" alt="" style="width: 52px; height: 52px" fit="cover" :preview-src-list="[row.goods_image]" preview-teleported />
             <el-tag v-else type="warning" size="small">缺图</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="goods_name" label="奖品名" min-width="170" show-overflow-tooltip />
         <el-table-column prop="goods_level" label="等级" width="80" />
-        <el-table-column label="面值" width="100">
-          <template #default="{ row }">MX$ {{ (slotValue(row) / 100).toFixed(2) }}</template>
+        <el-table-column label="面值" width="130">
+          <template #default="{ row }"><span class="nowrap">MX$ {{ (slotValue(row) / 100).toFixed(2) }}</span></template>
         </el-table-column>
         <el-table-column label="概率" width="90">
           <template #default="{ row }">{{ slotOdds(row) }} bps</template>
@@ -146,7 +146,8 @@ onMounted(load)
 <style scoped>
 .slot-admin { padding: 4px; }
 .header-row { display: flex; align-items: center; gap: 10px; }
-.sub { color: #909399; font-size: 12px; font-weight: normal; }
+.sub { color: var(--el-text-color-secondary); font-size: 12px; font-weight: normal; }
 .pagination { margin-top: 12px; display: flex; justify-content: flex-end; }
-.form-hint { font-size: 12px; color: #909399; margin-left: 8px; }
+.form-hint { font-size: 12px; color: var(--el-text-color-secondary); margin-left: 8px; }
+.nowrap { white-space: nowrap; }
 </style>

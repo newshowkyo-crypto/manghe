@@ -1,0 +1,450 @@
+{
+ "meta": {
+  "tool": "scripts/perf/load-test.mjs",
+  "started_at": "2026-12-10T06:27:58.049Z",
+  "target": "http://127.0.0.1:3999",
+  "scenario": "mixed",
+  "stages": "100:60",
+  "workers": 6,
+  "timeout_ms": 15000,
+  "rate_limit_max": null,
+  "rate_limit_window_ms": null,
+  "server_pid": null,
+  "member_token_count": 100,
+  "admin_token_used": true,
+  "resolved_ids": {
+   "box_id": 8007,
+   "goods_id": 10499
+  },
+  "same_host_loadgen_and_server": true,
+  "node_version": "v24.22.3",
+  "sampler": {
+   "enabled": false,
+   "db_path": null,
+   "interval_ms": 2000,
+   "samples": 0
+  },
+  "wall_seconds": 60.2,
+  "notes": {
+   "keep_alive": "undici global fetch, 连接池 keep-alive 默认开启",
+   "exclusion": "支付/资金接口零覆盖（见报告附录）"
+  }
+ },
+ "warmup": null,
+ "stages": [
+  {
+   "index": 1,
+   "concurrency": 100,
+   "duration_s": 60,
+   "requests": 88098,
+   "rps": 1467.8,
+   "latency_ms": {
+    "n": 88098,
+    "mean": 68.106,
+    "min": 21.315,
+    "p50": 66.799,
+    "p90": 79.829,
+    "p95": 84.316,
+    "p99": 92.389,
+    "max": 156.335
+   },
+   "errors": {},
+   "status_counts": {
+    "200": 88098
+   },
+   "per_endpoint": [
+    {
+     "name": "GET /api/fair/list",
+     "requests": 12415,
+     "rps": 206.9,
+     "latency_ms": {
+      "n": 12415,
+      "mean": 68.417,
+      "min": 24.906,
+      "p50": 67.154,
+      "p90": 80.138,
+      "p95": 84.608,
+      "p99": 92.657,
+      "max": 126.038
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/box/detail/:id",
+     "requests": 12404,
+     "rps": 206.7,
+     "latency_ms": {
+      "n": 12404,
+      "mean": 67.708,
+      "min": 26.045,
+      "p50": 66.316,
+      "p90": 79.39,
+      "p95": 84.051,
+      "p99": 91.972,
+      "max": 135.172
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/config/banners",
+     "requests": 8356,
+     "rps": 139.2,
+     "latency_ms": {
+      "n": 8356,
+      "mean": 67.823,
+      "min": 21.315,
+      "p50": 66.525,
+      "p90": 79.86,
+      "p95": 84.254,
+      "p99": 92.772,
+      "max": 124.746
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/goods/list",
+     "requests": 8236,
+     "rps": 137.2,
+     "latency_ms": {
+      "n": 8236,
+      "mean": 69.219,
+      "min": 29.195,
+      "p50": 67.883,
+      "p90": 80.922,
+      "p95": 85.299,
+      "p99": 93.974,
+      "max": 131.672
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/fair/box/:id",
+     "requests": 8222,
+     "rps": 137,
+     "latency_ms": {
+      "n": 8222,
+      "mean": 68.796,
+      "min": 33.657,
+      "p50": 67.484,
+      "p90": 80.266,
+      "p95": 84.59,
+      "p99": 92.357,
+      "max": 123.879
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/goods/boxes/:id",
+     "requests": 8150,
+     "rps": 135.8,
+     "latency_ms": {
+      "n": 8150,
+      "mean": 67.864,
+      "min": 28.617,
+      "p50": 66.613,
+      "p90": 79.711,
+      "p95": 84.477,
+      "p99": 91.482,
+      "max": 122.456
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/track/region-policy",
+     "requests": 8145,
+     "rps": 135.7,
+     "latency_ms": {
+      "n": 8145,
+      "mean": 67.81,
+      "min": 47.962,
+      "p50": 66.444,
+      "p90": 79.732,
+      "p95": 84.326,
+      "p99": 91.874,
+      "max": 126.267
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/popup/config",
+     "requests": 4165,
+     "rps": 69.4,
+     "latency_ms": {
+      "n": 4165,
+      "mean": 67.471,
+      "min": 44.679,
+      "p50": 66.07,
+      "p90": 79.338,
+      "p95": 83.608,
+      "p99": 91.491,
+      "max": 123.676
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/config/system",
+     "requests": 4163,
+     "rps": 69.4,
+     "latency_ms": {
+      "n": 4163,
+      "mean": 67.434,
+      "min": 27.279,
+      "p50": 66.14,
+      "p90": 79.007,
+      "p95": 83.336,
+      "p99": 91.735,
+      "max": 156.335
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/fair/opens",
+     "requests": 2327,
+     "rps": 38.8,
+     "latency_ms": {
+      "n": 2327,
+      "mean": 68.086,
+      "min": 47.908,
+      "p50": 66.847,
+      "p90": 80.041,
+      "p95": 84.436,
+      "p99": 90.977,
+      "max": 102.673
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/member/address/list",
+     "requests": 2315,
+     "rps": 38.6,
+     "latency_ms": {
+      "n": 2315,
+      "mean": 67.728,
+      "min": 38.777,
+      "p50": 66.317,
+      "p90": 79.101,
+      "p95": 83.833,
+      "p99": 92.116,
+      "max": 107.452
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/member/balance",
+     "requests": 2297,
+     "rps": 38.3,
+     "latency_ms": {
+      "n": 2297,
+      "mean": 68.004,
+      "min": 50.434,
+      "p50": 66.663,
+      "p90": 79.961,
+      "p95": 84.306,
+      "p99": 92.95,
+      "max": 125.111
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/campaign/leaderboard",
+     "requests": 1222,
+     "rps": 20.4,
+     "latency_ms": {
+      "n": 1222,
+      "mean": 67.745,
+      "min": 48.288,
+      "p50": 66.478,
+      "p90": 78.427,
+      "p95": 84.396,
+      "p99": 93.283,
+      "max": 132.716
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/track/region-policy(auth)",
+     "requests": 1217,
+     "rps": 20.3,
+     "latency_ms": {
+      "n": 1217,
+      "mean": 68.104,
+      "min": 50.781,
+      "p50": 66.672,
+      "p90": 79.836,
+      "p95": 84.163,
+      "p99": 92.37,
+      "max": 141.289
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/complaint_api/my_list",
+     "requests": 1216,
+     "rps": 20.3,
+     "latency_ms": {
+      "n": 1216,
+      "mean": 67.854,
+      "min": 29.573,
+      "p50": 66.957,
+      "p90": 78.826,
+      "p95": 83.428,
+      "p99": 90.969,
+      "max": 106.659
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /api/member/security",
+     "requests": 1155,
+     "rps": 19.2,
+     "latency_ms": {
+      "n": 1155,
+      "mean": 68.021,
+      "min": 51.882,
+      "p50": 66.76,
+      "p90": 79.34,
+      "p95": 83.864,
+      "p99": 91.926,
+      "max": 101.336
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /admin/stats/daily",
+     "requests": 472,
+     "rps": 7.9,
+     "latency_ms": {
+      "n": 472,
+      "mean": 69.309,
+      "min": 49.957,
+      "p50": 68.325,
+      "p90": 81.034,
+      "p95": 85.657,
+      "p99": 95.104,
+      "max": 111.679
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /admin/boxes_lite",
+     "requests": 471,
+     "rps": 7.8,
+     "latency_ms": {
+      "n": 471,
+      "mean": 68.065,
+      "min": 52.043,
+      "p50": 67.26,
+      "p90": 78.182,
+      "p95": 82.395,
+      "p99": 94.667,
+      "max": 102.158
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /admin/opens/list",
+     "requests": 447,
+     "rps": 7.4,
+     "latency_ms": {
+      "n": 447,
+      "mean": 68.036,
+      "min": 53.152,
+      "p50": 66.691,
+      "p90": 78.796,
+      "p95": 83.145,
+      "p99": 92.749,
+      "max": 107.772
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /admin/mx/service_config",
+     "requests": 266,
+     "rps": 4.4,
+     "latency_ms": {
+      "n": 266,
+      "mean": 67.196,
+      "min": 51.692,
+      "p50": 66.977,
+      "p90": 77.817,
+      "p95": 80.526,
+      "p99": 89.097,
+      "max": 93.84
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /admin/region/config",
+     "requests": 219,
+     "rps": 3.6,
+     "latency_ms": {
+      "n": 219,
+      "mean": 68.062,
+      "min": 55.767,
+      "p50": 66.619,
+      "p90": 79.485,
+      "p95": 84.404,
+      "p99": 88.493,
+      "max": 94.465
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    },
+    {
+     "name": "GET /admin/kyc/queue",
+     "requests": 218,
+     "rps": 3.6,
+     "latency_ms": {
+      "n": 218,
+      "mean": 68.707,
+      "min": 53.647,
+      "p50": 67.882,
+      "p90": 79.854,
+      "p95": 84.478,
+      "p99": 91.714,
+      "max": 99.328
+     },
+     "errors": {},
+     "avg_bytes": 6358
+    }
+   ],
+   "server": null
+  }
+ ],
+ "recovery": null,
+ "timeline": [],
+ "resource_timeline": [],
+ "address_cleanup": {
+  "removed": 0
+ },
+ "verdict": {
+  "throughput_saturation": null,
+  "p99_knee": null,
+  "peak_rps_stage": {
+   "concurrency": 100,
+   "rps": 1467.8,
+   "p95_ms": 84.316,
+   "p99_ms": 92.389
+  }
+ }
+}

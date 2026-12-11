@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#064E3B"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 186)">
+    <rect x="-116" y="-56" width="232" height="112" rx="16" fill="#FFFFFF" opacity="0.94"/>
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#10B981" stroke-width="9"/>
+    <circle cx="0" cy="0" r="12" fill="#10B981"/>
+    <circle cx="-86" cy="0" r="8" fill="#10B981"/><circle cx="86" cy="0" r="8" fill="#10B981"/>
+  </g>
+  <ellipse cx="256" cy="356" rx="150" ry="16" fill="#000" opacity="0.18"/>
+  <text x="50%" y="440" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="34" text-anchor="middle">Efectivo SPEI</text>
+</svg>

@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#16a34a"/>
-  <rect x="96" y="150" width="320" height="240" rx="18" fill="rgba(255,255,255,0.18)"/>
-  <rect x="96" y="150" width="320" height="52" rx="14" fill="rgba(255,255,255,0.3)"/>
-  <rect x="236" y="120" width="40" height="200" rx="10" fill="rgba(255,255,255,0.55)" transform="rotate(8 256 240)"/>
-  <circle cx="256" cy="392" r="22" fill="rgba(255,255,255,0.7)"/>
-  <text x="50%" y="480" fill="#fff" font-family="sans-serif" font-weight="800" font-size="34" text-anchor="middle">Efectivo SPEI</text>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#064E3B"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 186)">
+    <rect x="-116" y="-56" width="232" height="112" rx="16" fill="#FFFFFF" opacity="0.94"/>
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#10B981" stroke-width="9"/>
+    <circle cx="0" cy="0" r="12" fill="#10B981"/>
+    <circle cx="-86" cy="0" r="8" fill="#10B981"/><circle cx="86" cy="0" r="8" fill="#10B981"/>
+  </g>
+  <ellipse cx="256" cy="356" rx="150" ry="16" fill="#000" opacity="0.18"/>
+  <text x="50%" y="440" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="34" text-anchor="middle">Efectivo SPEI</text>
 </svg>

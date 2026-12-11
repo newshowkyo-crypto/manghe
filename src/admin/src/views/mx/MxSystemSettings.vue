@@ -78,4 +78,4 @@ const saveService = async () => {
 }
 onMounted(load)
 </script>
-<style scoped>.mxpage{padding:16px}.block{margin-bottom:16px}.hint{color:#909399;font-size:12px}</style>
+<style scoped>.mxpage{padding:16px}.block{margin-bottom:16px}.hint{color:var(--el-text-color-secondary);font-size:12px}</style>

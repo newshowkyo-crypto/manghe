@@ -1,6 +1,6 @@
 <template>
   <div class="dashboard">
-    <h2>Inicio</h2>
+    <h2>首页</h2>
     <el-row :gutter="20">
       <el-col :span="6">
         <el-card shadow="hover">
@@ -36,58 +36,51 @@
       <el-col :span="14">
         <el-card shadow="hover">
           <template #header>近 7 天趋势（充值 MXN / 注册 / 开盒）——充值仅含 MXN</template>
-          <div ref="trendChart" style="height: 320px" />
+          <div v-if="hasTrendData" ref="trendChart" style="height: 320px" />
+          <el-empty v-else description="暂无趋势数据" :image-size="80" />
         </el-card>
       </el-col>
       <el-col :span="10">
         <el-card shadow="hover">
           <template #header>各国充值（USD）</template>
-          <div ref="countryChart" style="height: 320px" />
+          <div v-if="hasCountryData" ref="countryChart" style="height: 320px" />
+          <el-empty v-else description="暂无充值数据" :image-size="80" />
         </el-card>
       </el-col>
     </el-row>
 
-    <el-row :gutter="20" style="margin-top: 20px">
-      <el-col :span="6">
-        <el-card shadow="hover">
-          <template #header>累计开盒</template>
-          <div class="stat-value">{{ stats.total_opens }}</div>
-        </el-card>
-      </el-col>
-      <el-col :span="6">
-        <el-card shadow="hover">
-          <template #header>已发奖品</template>
-          <div class="stat-value">{{ stats.total_prizes }}</div>
-        </el-card>
-      </el-col>
-      <el-col :span="4">
-        <el-card shadow="hover">
-          <template #header>累计充值</template>
-          <div class="stat-value stat-small">
-            <div v-for="(v, cur) in stats.deposit_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
-            <span v-if="!Object.keys(stats.deposit_total_by_currency || {}).length">—</span>
-          </div>
-        </el-card>
-      </el-col>
-      <el-col :span="4">
-        <el-card shadow="hover">
-          <template #header>累计回购</template>
-          <div class="stat-value stat-small">
-            <div v-for="(v, cur) in stats.recycle_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
-            <span v-if="!Object.keys(stats.recycle_total_by_currency || {}).length">—</span>
-          </div>
-        </el-card>
-      </el-col>
-      <el-col :span="4">
-        <el-card shadow="hover">
-          <template #header>累计提现</template>
-          <div class="stat-value stat-small">
-            <div v-for="(v, cur) in stats.cashout_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
-            <span v-if="!Object.keys(stats.cashout_total_by_currency || {}).length">—</span>
-          </div>
-        </el-card>
-      </el-col>
-    </el-row>
+    <!-- 累计指标：五张等宽卡（原栅格 6/6/4/4/4，同一行宽度不一致）；窄屏自动换成三列 -->
+    <div class="kpi-row">
+      <el-card shadow="hover" class="kpi-card">
+        <template #header>累计开盒</template>
+        <div class="stat-value">{{ stats.total_opens }}</div>
+      </el-card>
+      <el-card shadow="hover" class="kpi-card">
+        <template #header>已发奖品</template>
+        <div class="stat-value">{{ stats.total_prizes }}</div>
+      </el-card>
+      <el-card shadow="hover" class="kpi-card">
+        <template #header>累计充值</template>
+        <div class="stat-value stat-small">
+          <div v-for="(v, cur) in stats.deposit_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
+          <span v-if="!Object.keys(stats.deposit_total_by_currency || {}).length">—</span>
+        </div>
+      </el-card>
+      <el-card shadow="hover" class="kpi-card">
+        <template #header>累计回购</template>
+        <div class="stat-value stat-small">
+          <div v-for="(v, cur) in stats.recycle_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
+          <span v-if="!Object.keys(stats.recycle_total_by_currency || {}).length">—</span>
+        </div>
+      </el-card>
+      <el-card shadow="hover" class="kpi-card">
+        <template #header>累计提现</template>
+        <div class="stat-value stat-small">
+          <div v-for="(v, cur) in stats.cashout_total_by_currency" :key="cur">{{ fmtByCurrency(v, cur) }}</div>
+          <span v-if="!Object.keys(stats.cashout_total_by_currency || {}).length">—</span>
+        </div>
+      </el-card>
+    </div>
 
     <el-row :gutter="20" style="margin-top: 20px">
       <el-col :span="12">
@@ -132,7 +125,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import api from '../utils/api'
 
@@ -186,37 +179,48 @@ onMounted(async () => {
 // H04：趋势线 + 国别饼图（echarts；数据源 /admin/stats/daily 与 /admin/track/reports）
 const trendChart = ref(null)
 const countryChart = ref(null)
+// 没有数据时不画图（空饼图是一个没有含义的灰色圆环），改显示空状态
+const hasTrendData = ref(false)
+const hasCountryData = ref(false)
 
 async function renderCharts() {
   try {
     const daily = await api.get('/stats/daily', { params: { days: 7 } })
     if (daily.code === 200) {
       const d = daily.data
-      const tc = echarts.init(trendChart.value)
-      tc.setOption({
-        tooltip: { trigger: 'axis' },
-        legend: { data: ['充值 (MXN)', '注册', '开盒'] },
-        grid: { left: 60, right: 20, top: 40, bottom: 30 },
-        xAxis: { type: 'category', data: d.days },
-        yAxis: { type: 'value' },
-        series: [
-          { name: '充值 (MXN)', type: 'line', smooth: true, data: d.days.map((k) => d.deposits[k] || 0) },
-          { name: '注册', type: 'line', smooth: true, data: d.days.map((k) => d.registers[k] || 0) },
-          { name: '开盒', type: 'line', smooth: true, data: d.days.map((k) => d.opens[k] || 0) },
-        ],
-      })
+      hasTrendData.value = Array.isArray(d.days) && d.days.length > 0
+      await nextTick() // 图表容器随 v-if 才渲染出来，init 前要等一拍
+      if (hasTrendData.value) {
+        const tc = echarts.init(trendChart.value)
+        tc.setOption({
+          tooltip: { trigger: 'axis' },
+          legend: { data: ['充值 (MXN)', '注册', '开盒'] },
+          grid: { left: 60, right: 20, top: 40, bottom: 30 },
+          xAxis: { type: 'category', data: d.days },
+          yAxis: { type: 'value' },
+          series: [
+            { name: '充值 (MXN)', type: 'line', smooth: true, data: d.days.map((k) => d.deposits[k] || 0) },
+            { name: '注册', type: 'line', smooth: true, data: d.days.map((k) => d.registers[k] || 0) },
+            { name: '开盒', type: 'line', smooth: true, data: d.days.map((k) => d.opens[k] || 0) },
+          ],
+        })
+      }
     }
   } catch (e) { /* 图表数据失败不阻断面板（403 静默） */ }
   try {
     const rep = await api.get('/track/reports')
     if (rep.code === 200) {
       const rows = (rep.data.by_country_deposits || []).filter((r) => r.usd !== null && r.usd !== undefined)
-      const cc = echarts.init(countryChart.value)
-      cc.setOption({
-        tooltip: { trigger: 'item', formatter: '{b}: USD {c} ({d}%)' },
-        legend: { bottom: 0 },
-        series: [{ type: 'pie', radius: ['40%', '65%'], data: rows.map((r) => ({ name: r.country, value: r.usd })) }],
-      })
+      hasCountryData.value = rows.length > 0
+      await nextTick()
+      if (hasCountryData.value) {
+        const cc = echarts.init(countryChart.value)
+        cc.setOption({
+          tooltip: { trigger: 'item', formatter: '{b}: USD {c} ({d}%)' },
+          legend: { bottom: 0 },
+          series: [{ type: 'pie', radius: ['40%', '65%'], data: rows.map((r) => ({ name: r.country, value: r.usd })) }],
+        })
+      }
     }
   } catch (e) { /* 静默 */ }
 }
@@ -224,6 +228,11 @@ async function renderCharts() {
 
 <style scoped>
 .dashboard h2 { margin-bottom: 20px; }
-.stat-value { font-size: 24px; font-weight: bold; color: #409eff; }
+.stat-value { font-size: 24px; font-weight: bold; color: var(--el-text-link); }
 .stat-small { font-size: 16px; }
+.kpi-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.kpi-card { min-width: 0; }
+@media (max-width: 1200px) {
+  .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style>

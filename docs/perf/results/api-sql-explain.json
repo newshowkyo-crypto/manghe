@@ -1,0 +1,152 @@
+{
+ "explain": [
+  {
+   "sql": "SELECT *, COALESCE(cover_image, cover) AS cover FROM goods WHERE status = 1 ORDER BY sort DESC, id DESC LIMIT ? OFFSET ?",
+   "count": 8237,
+   "total_ms": 7978.607,
+   "avg_ms": 0.9686,
+   "plan": [
+    {
+     "id": 9,
+     "parent": 0,
+     "notused": 216,
+     "detail": "SCAN goods"
+    },
+    {
+     "id": 62,
+     "parent": 0,
+     "notused": 0,
+     "detail": "USE TEMP B-TREE FOR ORDER BY"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT id, goods_name, goods_image, goods_level, mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1 AND mx_meta IS NOT NULL",
+   "count": 157214,
+   "total_ms": 3406.786,
+   "avg_ms": 0.0217,
+   "plan": [
+    {
+     "id": 3,
+     "parent": 0,
+     "notused": 60,
+     "detail": "SEARCH blind_box_goods USING INDEX idx_bbg_boxid (box_id=?)"
+    }
+   ]
+  },
+  {
+   "sql": "PRAGMA table_info(goods)",
+   "count": 106901,
+   "total_ms": 2479.182,
+   "avg_ms": 0.0232,
+   "plan": []
+  },
+  {
+   "sql": "SELECT id, msrp_mx, msrp_source FROM goods WHERE id IN (?)",
+   "count": 98664,
+   "total_ms": 1175.125,
+   "avg_ms": 0.0119,
+   "plan": [
+    {
+     "id": 2,
+     "parent": 0,
+     "notused": 33,
+     "detail": "SEARCH goods USING INTEGER PRIMARY KEY (rowid=?)"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT * FROM blind_box WHERE id = ? AND status = 1",
+   "count": 20626,
+   "total_ms": 806.811,
+   "avg_ms": 0.0391,
+   "plan": [
+    {
+     "id": 2,
+     "parent": 0,
+     "notused": 33,
+     "detail": "SEARCH blind_box USING INTEGER PRIMARY KEY (rowid=?)"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT bg.box_id, b.name AS box_name, bg.mx_meta, bg.goods_level FROM blind_box_goods bg JOIN blind_box b ON b.id = bg.box_id WHERE bg.status = 1 AND bg.box_id >= 8001 AND b.status = 1 ORDER BY bg.box_id ASC",
+   "count": 8150,
+   "total_ms": 782.672,
+   "avg_ms": 0.096,
+   "plan": [
+    {
+     "id": 5,
+     "parent": 0,
+     "notused": 202,
+     "detail": "SEARCH bg USING INDEX idx_bbg_boxid (box_id>?)"
+    },
+    {
+     "id": 11,
+     "parent": 0,
+     "notused": 45,
+     "detail": "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT id, msrp_mx, msrp_source FROM goods WHERE id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,",
+   "count": 8237,
+   "total_ms": 543.506,
+   "avg_ms": 0.066,
+   "plan": [
+    {
+     "error": "incomplete input"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT id, goods_name, goods_image, goods_level, prize_value, stock, rate, odds_id FROM blind_box_goods WHERE box_id = ? AND status = 1 ORDER BY goods_level ASC, id ASC",
+   "count": 12404,
+   "total_ms": 391.273,
+   "avg_ms": 0.0315,
+   "plan": [
+    {
+     "id": 4,
+     "parent": 0,
+     "notused": 60,
+     "detail": "SEARCH blind_box_goods USING INDEX idx_bbg_boxid (box_id=?)"
+    },
+    {
+     "id": 26,
+     "parent": 0,
+     "notused": 0,
+     "detail": "USE TEMP B-TREE FOR ORDER BY"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT id, name, cover_image, price, extra_config FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id",
+   "count": 12416,
+   "total_ms": 322.411,
+   "avg_ms": 0.026,
+   "plan": [
+    {
+     "id": 3,
+     "parent": 0,
+     "notused": 196,
+     "detail": "SEARCH blind_box USING INTEGER PRIMARY KEY (rowid>?)"
+    }
+   ]
+  },
+  {
+   "sql": "SELECT id, status, password, self_excluded_at, self_excluded_until FROM member WHERE id = ?",
+   "count": 14102,
+   "total_ms": 289.402,
+   "avg_ms": 0.0205,
+   "plan": [
+    {
+     "id": 2,
+     "parent": 0,
+     "notused": 33,
+     "detail": "SEARCH member USING INTEGER PRIMARY KEY (rowid=?)"
+    }
+   ]
+  }
+ ]
+}

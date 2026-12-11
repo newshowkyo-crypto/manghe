@@ -17,8 +17,8 @@
         <template #default="{ row }">{{ fmtMoney(row.prize_cash, row.currency_code) }}</template>
       </el-table-column>
       <el-table-column prop="total_recharge" label="累计充值" width="140" />
-      <el-table-column prop="total_draw" label="开盒" width="90" />
-      <el-table-column prop="total_prize" label="奖品s" width="90" />
+      <el-table-column prop="total_draw" label="开盒次数" width="100" />
+      <el-table-column prop="total_prize" label="奖品数" width="100" />
     </el-table>
   </div>
 </template>
@@ -28,10 +28,11 @@ import { ref, onMounted } from 'vue'
 import api from '../../utils/api'
 
 // N50：本站口径——两池余额（主单位）与流水汇总；不再读旧表、无 ¥
+// 指标名固定用本页的中文：接口返回的是西语标签，后台是中文操作界面——只按顺序取数值
 const stats = ref([
   { label: '会员总数', value: 0 },
   { label: '累计充值', value: '—' },
-  { label: '开盒 acumuladas', value: 0 },
+  { label: '累计开盒', value: 0 },
   { label: '已发奖品', value: 0 },
 ])
 const tableData = ref([])
@@ -45,7 +46,8 @@ const loadData = async () => {
   try {
     const res = await api.get('/statistics/user_game_summary')
     if (res.code === 0) {
-      stats.value = res.data?.stats || stats.value
+      const list = res.data?.stats || []
+      stats.value = stats.value.map((s, i) => ({ ...s, value: list[i]?.value ?? s.value }))
       tableData.value = res.data?.list || []
     }
   } catch (e) {
@@ -61,5 +63,5 @@ onMounted(loadData)
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
 .stat-card { padding: 20px; background: #f5f7fa; border-radius: 8px; text-align: center; }
 .stat-value { font-size: 24px; font-weight: 700; color: #303133; }
-.stat-label { font-size: 14px; color: #909399; margin-top: 4px; }
+.stat-label { font-size: 14px; color: var(--el-text-color-secondary); margin-top: 4px; }
 </style>

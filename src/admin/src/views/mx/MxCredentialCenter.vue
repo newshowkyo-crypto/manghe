@@ -124,10 +124,10 @@ onMounted(load)
 .credential-page { padding: 24px; max-width: 1400px; margin: 0 auto; }
 .hero { display:flex; justify-content:space-between; gap:24px; margin-bottom:18px; }
 .eyebrow { color:#8a5a19; font-size:12px; font-weight:700; letter-spacing:.12em; margin:0 0 8px; }
-h1 { margin:0; color:#243042; font-size:30px; }.intro { max-width:780px; color:#687386; line-height:1.6; }
+h1 { margin:0; color:#243042; font-size:30px; }.intro { max-width:780px; color:#5d6879; line-height:1.6; }
 .notice { margin-bottom:16px; }.auth-card { margin-bottom:16px; }.group-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-.card-header { display:flex; justify-content:space-between; gap:12px; }.card-header p { margin:5px 0 0; color:#7b8493; font-size:12px; }
-.field-row { display:grid; grid-template-columns:180px minmax(0,1fr) auto; gap:8px; align-items:center; margin:12px 0; }.field-copy strong,.field-copy small { display:block; }.field-copy small { margin-top:3px; color:#8a94a3; font-size:11px; }
+.card-header { display:flex; justify-content:space-between; gap:12px; }.card-header p { margin:5px 0 0; color:#5f6877; font-size:12px; }
+.field-row { display:grid; grid-template-columns:180px minmax(0,1fr) auto; gap:8px; align-items:center; margin:12px 0; }.field-copy strong,.field-copy small { display:block; }.field-copy small { margin-top:3px; color:#5f6877; font-size:12px; }
 .card-actions { display:flex; gap:8px; margin-top:16px; }.group-message { margin-top:12px; }
 @media(max-width:1000px){.group-grid{grid-template-columns:1fr}.field-row{grid-template-columns:150px minmax(0,1fr) auto}}@media(max-width:640px){.credential-page{padding:16px}.hero{display:block}.field-row{grid-template-columns:1fr}.field-row .el-button{justify-self:start}}
 </style>

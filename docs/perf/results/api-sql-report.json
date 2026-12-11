@@ -1,0 +1,409 @@
+{
+ "flushed_at": "2026-12-10T06:28:00.039Z",
+ "total_sql_ms": 20065.2,
+ "distinct_statements": 86,
+ "top_by_total_ms": [
+  {
+   "sql": "SELECT *, COALESCE(cover_image, cover) AS cover FROM goods WHERE status = 1 ORDER BY sort DESC, id DESC LIMIT ? OFFSET ?",
+   "count": 8237,
+   "total_ms": 7978.607,
+   "avg_ms": 0.9686,
+   "max_ms": 6.912,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, goods_name, goods_image, goods_level, mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1 AND mx_meta IS NOT NULL",
+   "count": 157214,
+   "total_ms": 3406.786,
+   "avg_ms": 0.0217,
+   "max_ms": 6.168,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(goods)",
+   "count": 106901,
+   "total_ms": 2479.182,
+   "avg_ms": 0.0232,
+   "max_ms": 5.985,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, msrp_mx, msrp_source FROM goods WHERE id IN (?)",
+   "count": 98664,
+   "total_ms": 1175.125,
+   "avg_ms": 0.0119,
+   "max_ms": 8.277,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM blind_box WHERE id = ? AND status = 1",
+   "count": 20626,
+   "total_ms": 806.811,
+   "avg_ms": 0.0391,
+   "max_ms": 4.736,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT bg.box_id, b.name AS box_name, bg.mx_meta, bg.goods_level FROM blind_box_goods bg JOIN blind_box b ON b.id = bg.box_id WHERE bg.status = 1 AND bg.box_id >= 8001 AND b.status = 1 ORDER BY bg.box_id ASC",
+   "count": 8150,
+   "total_ms": 782.672,
+   "avg_ms": 0.096,
+   "max_ms": 10.956,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, msrp_mx, msrp_source FROM goods WHERE id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,",
+   "count": 8237,
+   "total_ms": 543.506,
+   "avg_ms": 0.066,
+   "max_ms": 0.171,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, goods_name, goods_image, goods_level, prize_value, stock, rate, odds_id FROM blind_box_goods WHERE box_id = ? AND status = 1 ORDER BY goods_level ASC, id ASC",
+   "count": 12404,
+   "total_ms": 391.273,
+   "avg_ms": 0.0315,
+   "max_ms": 1.398,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, name, cover_image, price, extra_config FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id",
+   "count": 12416,
+   "total_ms": 322.411,
+   "avg_ms": 0.026,
+   "max_ms": 1.74,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, status, password, self_excluded_at, self_excluded_until FROM member WHERE id = ?",
+   "count": 14102,
+   "total_ms": 289.402,
+   "avg_ms": 0.0205,
+   "max_ms": 0.583,
+   "errors": 0
+  },
+  {
+   "sql": "INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+   "count": 4186,
+   "total_ms": 188.743,
+   "avg_ms": 0.0451,
+   "max_ms": 3.11,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT count(*) c FROM member WHERE created_at >= ? AND created_at < ?",
+   "count": 3304,
+   "total_ms": 182.939,
+   "avg_ms": 0.0554,
+   "max_ms": 1.648,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, name, cover, cover_image, msrp_mx, fulfill_type FROM goods WHERE id = ?",
+   "count": 8150,
+   "total_ms": 169.767,
+   "avg_ms": 0.0208,
+   "max_ms": 0.109,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, odds_group_id FROM blind_box WHERE id = ?",
+   "count": 12404,
+   "total_ms": 162.843,
+   "avg_ms": 0.0131,
+   "max_ms": 0.143,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT f.id, f.open_id, f.box_id, b.name AS box_name, f.created_at, f.goods_id, p.goods_name, p.goods_image, p.goods_level, p.value_basis, p.id AS prize_id, p.status AS prize_status, f.nonce, f.ticket, fs.seed_hash FROM fair_open_record f L",
+   "count": 2327,
+   "total_ms": 138.508,
+   "avg_ms": 0.0595,
+   "max_ms": 0.146,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM fair_seed WHERE status = 'active' ORDER BY id DESC LIMIT 1",
+   "count": 8222,
+   "total_ms": 133.656,
+   "avg_ms": 0.0163,
+   "max_ms": 0.345,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM campaign_config WHERE key = ?",
+   "count": 4165,
+   "total_ms": 111.341,
+   "avg_ms": 0.0267,
+   "max_ms": 4.934,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT count(*) c FROM fair_open_record WHERE server_seed_id = ?",
+   "count": 8222,
+   "total_ms": 102.209,
+   "avg_ms": 0.0124,
+   "max_ms": 0.088,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT f.goods_id, pr.goods_name, pr.value_basis FROM fair_open_record f JOIN prize_record pr ON pr.goods_id = f.goods_id AND pr.member_id = f.member_id WHERE f.created_at >= datetime('now', '-24 hours') ORDER BY pr.value_basis DESC LIMIT 8",
+   "count": 4165,
+   "total_ms": 81.505,
+   "avg_ms": 0.0196,
+   "max_ms": 0.09,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM track_settings WHERE key = 'region_policy'",
+   "count": 9581,
+   "total_ms": 73.402,
+   "avg_ms": 0.0077,
+   "max_ms": 0.04,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM track_settings WHERE key = 'banner_config'",
+   "count": 8356,
+   "total_ms": 63.038,
+   "avg_ms": 0.0075,
+   "max_ms": 0.04,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, username, nickname, group_id, status, password, session_version FROM admin WHERE id = ?",
+   "count": 2093,
+   "total_ms": 44.606,
+   "avg_ms": 0.0213,
+   "max_ms": 0.098,
+   "errors": 0
+  },
+  {
+   "sql": "EXEC CREATE TABLE IF NOT EXISTS admin_audit_log ( id INTEGER PRIMARY KEY AUTOINCREMENT, admin_id INTEGER, admin_username TEXT, action TEXT NOT NULL, resource TEXT, resource_id TEXT, details TEXT, ip TEXT, user_agent TEXT, created_at TEXT DE",
+   "count": 2093,
+   "total_ms": 43.023,
+   "avg_ms": 0.0206,
+   "max_ms": 0.102,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT balance, freeze_balance, integral, commission_income, currency_code FROM member WHERE id = ?",
+   "count": 2297,
+   "total_ms": 40.601,
+   "avg_ms": 0.0177,
+   "max_ms": 0.088,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM sys_config WHERE key = 'banner_ratio'",
+   "count": 8356,
+   "total_ms": 38.285,
+   "avg_ms": 0.0046,
+   "max_ms": 0.03,
+   "errors": 0
+  }
+ ],
+ "top_by_count": [
+  {
+   "sql": "SELECT id, goods_name, goods_image, goods_level, mx_meta FROM blind_box_goods WHERE box_id = ? AND status = 1 AND mx_meta IS NOT NULL",
+   "count": 157214,
+   "total_ms": 3406.786,
+   "avg_ms": 0.0217,
+   "max_ms": 6.168,
+   "errors": 0
+  },
+  {
+   "sql": "PRAGMA table_info(goods)",
+   "count": 106901,
+   "total_ms": 2479.182,
+   "avg_ms": 0.0232,
+   "max_ms": 5.985,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, msrp_mx, msrp_source FROM goods WHERE id IN (?)",
+   "count": 98664,
+   "total_ms": 1175.125,
+   "avg_ms": 0.0119,
+   "max_ms": 8.277,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM blind_box WHERE id = ? AND status = 1",
+   "count": 20626,
+   "total_ms": 806.811,
+   "avg_ms": 0.0391,
+   "max_ms": 4.736,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, status, password, self_excluded_at, self_excluded_until FROM member WHERE id = ?",
+   "count": 14102,
+   "total_ms": 289.402,
+   "avg_ms": 0.0205,
+   "max_ms": 0.583,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, name, cover_image, price, extra_config FROM blind_box WHERE id >= 8001 AND status = 1 ORDER BY id",
+   "count": 12416,
+   "total_ms": 322.411,
+   "avg_ms": 0.026,
+   "max_ms": 1.74,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, goods_name, goods_image, goods_level, prize_value, stock, rate, odds_id FROM blind_box_goods WHERE box_id = ? AND status = 1 ORDER BY goods_level ASC, id ASC",
+   "count": 12404,
+   "total_ms": 391.273,
+   "avg_ms": 0.0315,
+   "max_ms": 1.398,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, odds_group_id FROM blind_box WHERE id = ?",
+   "count": 12404,
+   "total_ms": 162.843,
+   "avg_ms": 0.0131,
+   "max_ms": 0.143,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM track_settings WHERE key = 'region_policy'",
+   "count": 9581,
+   "total_ms": 73.402,
+   "avg_ms": 0.0077,
+   "max_ms": 0.04,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM track_settings WHERE key = 'banner_config'",
+   "count": 8356,
+   "total_ms": 63.038,
+   "avg_ms": 0.0075,
+   "max_ms": 0.04,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT value FROM sys_config WHERE key = 'banner_ratio'",
+   "count": 8356,
+   "total_ms": 38.285,
+   "avg_ms": 0.0046,
+   "max_ms": 0.03,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT *, COALESCE(cover_image, cover) AS cover FROM goods WHERE status = 1 ORDER BY sort DESC, id DESC LIMIT ? OFFSET ?",
+   "count": 8237,
+   "total_ms": 7978.607,
+   "avg_ms": 0.9686,
+   "max_ms": 6.912,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, msrp_mx, msrp_source FROM goods WHERE id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,",
+   "count": 8237,
+   "total_ms": 543.506,
+   "avg_ms": 0.066,
+   "max_ms": 0.171,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM fair_seed WHERE status = 'active' ORDER BY id DESC LIMIT 1",
+   "count": 8222,
+   "total_ms": 133.656,
+   "avg_ms": 0.0163,
+   "max_ms": 0.345,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT count(*) c FROM fair_open_record WHERE server_seed_id = ?",
+   "count": 8222,
+   "total_ms": 102.209,
+   "avg_ms": 0.0124,
+   "max_ms": 0.088,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT bg.box_id, b.name AS box_name, bg.mx_meta, bg.goods_level FROM blind_box_goods bg JOIN blind_box b ON b.id = bg.box_id WHERE bg.status = 1 AND bg.box_id >= 8001 AND b.status = 1 ORDER BY bg.box_id ASC",
+   "count": 8150,
+   "total_ms": 782.672,
+   "avg_ms": 0.096,
+   "max_ms": 10.956,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT id, name, cover, cover_image, msrp_mx, fulfill_type FROM goods WHERE id = ?",
+   "count": 8150,
+   "total_ms": 169.767,
+   "avg_ms": 0.0208,
+   "max_ms": 0.109,
+   "errors": 0
+  },
+  {
+   "sql": "INSERT INTO admin_audit_log (admin_id, admin_username, action, resource, resource_id, details, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+   "count": 4186,
+   "total_ms": 188.743,
+   "avg_ms": 0.0451,
+   "max_ms": 3.11,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM campaign_config WHERE key = ?",
+   "count": 4165,
+   "total_ms": 111.341,
+   "avg_ms": 0.0267,
+   "max_ms": 4.934,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT f.goods_id, pr.goods_name, pr.value_basis FROM fair_open_record f JOIN prize_record pr ON pr.goods_id = f.goods_id AND pr.member_id = f.member_id WHERE f.created_at >= datetime('now', '-24 hours') ORDER BY pr.value_basis DESC LIMIT 8",
+   "count": 4165,
+   "total_ms": 81.505,
+   "avg_ms": 0.0196,
+   "max_ms": 0.09,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT key, value FROM sys_config",
+   "count": 4163,
+   "total_ms": 34.882,
+   "avg_ms": 0.0084,
+   "max_ms": 0.077,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT count(*) c FROM member WHERE created_at >= ? AND created_at < ?",
+   "count": 3304,
+   "total_ms": 182.939,
+   "avg_ms": 0.0554,
+   "max_ms": 1.648,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT count(*) c FROM fair_open_record WHERE created_at >= ? AND created_at < ?",
+   "count": 3304,
+   "total_ms": 35.417,
+   "avg_ms": 0.0107,
+   "max_ms": 0.059,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT COALESCE(m.currency_code, 'MXN') AS currency, SUM(CASE WHEN l.direction = 'credit' THEN l.amount_cents ELSE 0 END) AS total FROM mx_wallet_ledger l LEFT JOIN member m ON m.id = l.member_id WHERE l.source = 'deposit' AND l.created_at ",
+   "count": 3304,
+   "total_ms": 30.072,
+   "avg_ms": 0.0091,
+   "max_ms": 0.037,
+   "errors": 0
+  },
+  {
+   "sql": "SELECT * FROM member_address WHERE member_id = ? ORDER BY is_default DESC, id DESC",
+   "count": 2415,
+   "total_ms": 21.59,
+   "avg_ms": 0.0089,
+   "max_ms": 0.049,
+   "errors": 0
+  }
+ ]
+}

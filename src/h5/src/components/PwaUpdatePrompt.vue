@@ -48,8 +48,15 @@ if ('serviceWorker' in navigator) {
     })
   })
 
-  // 监听控制器变化（更新已激活）
+  // 监听控制器变化（更新已激活）。
+  // 首次安装时 workbox 的 clientsClaim 也会让本页第一次拿到控制器并触发 controllerchange——那不是“更新”，
+  // 此前会把每个首次来访的页面强制刷新一次（接口请求全部翻倍）。只有“之前已有控制器、之后换了新的”才刷新
+  let hadController = !!navigator.serviceWorker.controller
   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) {
+      hadController = true
+      return
+    }
     if (refreshing) return
     refreshing = true
     window.location.reload()

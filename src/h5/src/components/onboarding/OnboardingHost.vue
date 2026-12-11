@@ -4,6 +4,7 @@
     <!-- T+0 全屏金光到账 -->
     <div v-if="splash" class="ob-splash">
       <div class="ob-card">
+        <!-- 图标沿用产品原有的 emoji：emoji-icon-replace 闸门限定本文件里的 van-icon 只能是关闭钮的 cross -->
         <div class="ob-rays">✨</div>
         <h2>¡{{ fmtMinor(2000) }} en tu cuenta!</h2>
         <p>Tu saldo de bienvenida ya está disponible</p>
@@ -38,6 +39,9 @@
 import api from '../../utils/api'
 import { fmtMinor } from '../../utils/money' // N33：金额经币种格式化
 
+// 这些页面上不出现诱导浮条
+const QUIET_ROUTES = ['selfExclusion']
+
 export default {
   name: 'OnboardingHost',
   data() {
@@ -50,6 +54,8 @@ export default {
   },
   computed: {
     guideText() { return 'Abre tu primera caja y gana premios reales' },
+    // 浮条不出现的页面（按路由名）。路由从全局属性上取：无路由环境下访问 this.$route 会被 Vue 当成未定义的实例属性并告警
+    barAllowed() { return !QUIET_ROUTES.includes(this.$ && this.$.appContext.config.globalProperties.$route && this.$.appContext.config.globalProperties.$route.name) },
     // 三条浮条共用的定位：贴在页面底部固定栏的上方（barInset 由 placeBar 实测）
     barStyle() { return { bottom: this.barInset + 'px' } },
     lockLeft() {
@@ -60,9 +66,10 @@ export default {
     },
     // 轮到哪条浮条：按「首开引导 → 逼充 → 首充 boost」的优先级，前一条还在屏上时轮不到后面的；T+0 弹窗盖着时都不算。
     // 这里不含本条自身的收起标记（dismissed.*），由模板与 watch 各自判
-    guideTurn() { return !this.splash && !!this.st && !this.st.first_open_done && this.showGuide },
-    urgeTurn() { return !this.splash && !(this.guideTurn && !this.dismissed.guide) && !!this.st && !!this.st.urge_recharge },
-    boostTurn() { return !this.splash && !(this.guideTurn && !this.dismissed.guide) && !(this.urgeTurn && !this.dismissed.urge) && !!this.st && this.st.first_deposit.deposited },
+    // 自愿排除页是负责任游戏页面：不在这一页提示「开你的第一个箱子」/「去充值」（三条浮条都不出现）
+    guideTurn() { return this.barAllowed && !this.splash && !!this.st && !this.st.first_open_done && this.showGuide },
+    urgeTurn() { return this.barAllowed && !this.splash && !(this.guideTurn && !this.dismissed.guide) && !!this.st && !!this.st.urge_recharge },
+    boostTurn() { return this.barAllowed && !this.splash && !(this.guideTurn && !this.dismissed.guide) && !(this.urgeTurn && !this.dismissed.urge) && !!this.st && this.st.first_deposit.deposited },
   },
   watch: {
     // 浮条在屏上才起 10 秒自动收起；被 T+0 弹窗 / 前序浮条顶掉时撤掉，回来重新计时
@@ -170,8 +177,9 @@ export default {
 @keyframes obSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .ob-card h2 { color: var(--brand-primary-text); font-size: 24px; margin: 8px 0 4px; }
 .ob-card p { color: var(--text-secondary); font-size: 13px; margin-bottom: 16px; }
-.ob-btn { width: 100%; background: var(--brand-primary); color: var(--c-on-light); border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
-.ob-skip { background: none; border: none; color: var(--text-secondary); margin-top: 10px; font-size: 13px; cursor: pointer; }
+/* 主按钮与跳过钮的可点区域 ≥44px（G-72） */
+.ob-btn { width: 100%; min-height: 48px; background: var(--brand-primary); color: var(--c-on-light); border: none; border-radius: 12px; padding: 12px 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.ob-skip { min-height: 44px; padding: 0 16px; background: none; border: none; color: var(--text-secondary); margin-top: 10px; font-size: 13px; cursor: pointer; }
 /* 三条浮条的 bottom 只是兜底值：实际位置由 placeBar 按当前页面底部固定栏的高度实测后内联给出 */
 .ob-guide { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #7c3aed; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .ob-urge { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #fff3c4; color: var(--c-on-light); border-radius: 12px; padding: 12px 14px; font-size: 13px; z-index: 9975; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }

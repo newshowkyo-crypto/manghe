@@ -1,0 +1,919 @@
+{
+  "label": "admin-before",
+  "generated_at": "2026-12-10T10:15:23.054Z",
+  "base": "http://127.0.0.1:5295",
+  "profile": "desktop",
+  "conditions": {
+    "viewport": "1350x940@1x",
+    "cpu_throttle": "1x",
+    "rtt_ms": 40,
+    "down_bps": 1310720,
+    "up_bps": 393216,
+    "http_cache": "disabled",
+    "service_worker": "unregistered + caches cleared after every run",
+    "gzip": "level 1 for css/js/json/svg (mirrors deploy/nginx-mx.conf)"
+  },
+  "browser": "Edg/153.0.4234.32",
+  "median_of": 3,
+  "summary": [
+    {
+      "page": "/login",
+      "runs_ok": 3,
+      "lcp_ms": 876,
+      "lcp_element": "H1",
+      "fcp_ms": 876,
+      "cls": 0,
+      "tbt_ms": 0,
+      "inp_ms": null,
+      "ttfb_ms": 102,
+      "dcl_ms": 671,
+      "load_ms": 775,
+      "last_resource_end_ms": 772,
+      "js_kb": 445,
+      "js_transfer_kb": 446,
+      "css_kb": 66,
+      "css_transfer_kb": 66,
+      "total_kb": 511,
+      "total_transfer_kb": 513,
+      "requests": 7,
+      "script_duration_ms": 30,
+      "task_duration_ms": 141,
+      "js_heap_used_mb": 4,
+      "dom_nodes": 58,
+      "overflow_x": false
+    },
+    {
+      "page": "/dashboard",
+      "runs_ok": 3,
+      "lcp_ms": 1424,
+      "lcp_element": "DIV.el-card__header",
+      "fcp_ms": 1424,
+      "cls": 0.0059,
+      "tbt_ms": 62,
+      "inp_ms": null,
+      "ttfb_ms": 101,
+      "dcl_ms": 680,
+      "load_ms": 782,
+      "last_resource_end_ms": 1816,
+      "js_kb": 824,
+      "js_transfer_kb": 826,
+      "css_kb": 66,
+      "css_transfer_kb": 67,
+      "total_kb": 890,
+      "total_transfer_kb": 895,
+      "requests": 16,
+      "script_duration_ms": 164,
+      "task_duration_ms": 447,
+      "js_heap_used_mb": 11,
+      "dom_nodes": 288,
+      "overflow_x": false
+    },
+    {
+      "page": "/mx/launch_center",
+      "runs_ok": 3,
+      "lcp_ms": 1056,
+      "lcp_element": "P",
+      "fcp_ms": 1056,
+      "cls": 0.0006,
+      "tbt_ms": 54,
+      "inp_ms": null,
+      "ttfb_ms": 99,
+      "dcl_ms": 682,
+      "load_ms": 783,
+      "last_resource_end_ms": 1233,
+      "js_kb": 453,
+      "js_transfer_kb": 455,
+      "css_kb": 66,
+      "css_transfer_kb": 68,
+      "total_kb": 520,
+      "total_transfer_kb": 525,
+      "requests": 16,
+      "script_duration_ms": 36,
+      "task_duration_ms": 290,
+      "js_heap_used_mb": 6,
+      "dom_nodes": 293,
+      "overflow_x": false
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "page": "/login",
+      "url": "http://127.0.0.1:9393/login",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 928,
+      "lcp_ms": 928,
+      "lcp_element": "H1",
+      "lcp_size_px": 27904,
+      "cls": 0,
+      "tbt_ms": 0,
+      "longtasks": 0,
+      "longest_task_ms": 0,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 119,
+      "dcl_ms": 701,
+      "load_ms": 793,
+      "last_resource_end_ms": 982,
+      "requests": 8,
+      "total": {
+        "requests": 8,
+        "encoded_kb": 511,
+        "transfer_kb": 513
+      },
+      "js": {
+        "requests": 5,
+        "encoded_kb": 445,
+        "transfer_kb": 446
+      },
+      "css": {
+        "requests": 2,
+        "encoded_kb": 66,
+        "transfer_kb": 66
+      },
+      "images": {
+        "requests": 1,
+        "encoded_kb": 0,
+        "transfer_kb": 1
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 58,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/login",
+      "top_resources": [
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 123,
+          "end": 663
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 123,
+          "end": 414
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 123,
+          "end": 600
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 701,
+          "end": 791
+        },
+        {
+          "name": "/assets/Login-COwh9l0A.js",
+          "kb": 1,
+          "start": 700,
+          "end": 791
+        }
+      ],
+      "script_duration_ms": 30,
+      "layout_duration_ms": 63,
+      "task_duration_ms": 141,
+      "js_heap_used_mb": 4,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    },
+    {
+      "run": 1,
+      "page": "/dashboard",
+      "url": "http://127.0.0.1:9393/dashboard",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 1432,
+      "lcp_ms": 1432,
+      "lcp_element": "DIV.el-card__header",
+      "lcp_size_px": 8736,
+      "cls": 0.0063,
+      "tbt_ms": 62,
+      "longtasks": 2,
+      "longest_task_ms": 93,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 101,
+      "dcl_ms": 692,
+      "load_ms": 886,
+      "last_resource_end_ms": 1762,
+      "requests": 16,
+      "total": {
+        "requests": 16,
+        "encoded_kb": 890,
+        "transfer_kb": 895
+      },
+      "js": {
+        "requests": 7,
+        "encoded_kb": 824,
+        "transfer_kb": 826
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 66,
+        "transfer_kb": 67
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 288,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/dashboard",
+      "top_resources": [
+        {
+          "name": "/assets/Dashboard-Ch1Z5R0-.js",
+          "kb": 374,
+          "start": 692,
+          "end": 1137
+        },
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 106,
+          "end": 650
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 107,
+          "end": 539
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 107,
+          "end": 304
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 691,
+          "end": 836
+        }
+      ],
+      "script_duration_ms": 159,
+      "layout_duration_ms": 104,
+      "task_duration_ms": 428,
+      "js_heap_used_mb": 11,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    },
+    {
+      "run": 1,
+      "page": "/mx/launch_center",
+      "url": "http://127.0.0.1:9393/mx/launch_center",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 1056,
+      "lcp_ms": 1056,
+      "lcp_element": "P",
+      "lcp_size_px": 13005,
+      "cls": 0.0006,
+      "tbt_ms": 51,
+      "longtasks": 1,
+      "longest_task_ms": 101,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 99,
+      "dcl_ms": 670,
+      "load_ms": 763,
+      "last_resource_end_ms": 1214,
+      "requests": 16,
+      "total": {
+        "requests": 16,
+        "encoded_kb": 520,
+        "transfer_kb": 525
+      },
+      "js": {
+        "requests": 7,
+        "encoded_kb": 453,
+        "transfer_kb": 455
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 66,
+        "transfer_kb": 68
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 293,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/mx/launch_center",
+      "top_resources": [
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 103,
+          "end": 633
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 104,
+          "end": 617
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 104,
+          "end": 287
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 669,
+          "end": 761
+        },
+        {
+          "name": "/assets/CrudEngine-C555-t7P.js",
+          "kb": 4,
+          "start": 669,
+          "end": 761
+        }
+      ],
+      "script_duration_ms": 32,
+      "layout_duration_ms": 106,
+      "task_duration_ms": 266,
+      "js_heap_used_mb": 6,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    },
+    {
+      "run": 2,
+      "page": "/login",
+      "url": "http://127.0.0.1:9393/login",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 876,
+      "lcp_ms": 876,
+      "lcp_element": "H1",
+      "lcp_size_px": 27904,
+      "cls": 0,
+      "tbt_ms": 0,
+      "longtasks": 0,
+      "longest_task_ms": 0,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 100,
+      "dcl_ms": 671,
+      "load_ms": 775,
+      "last_resource_end_ms": 772,
+      "requests": 7,
+      "total": {
+        "requests": 7,
+        "encoded_kb": 511,
+        "transfer_kb": 513
+      },
+      "js": {
+        "requests": 5,
+        "encoded_kb": 445,
+        "transfer_kb": 446
+      },
+      "css": {
+        "requests": 2,
+        "encoded_kb": 66,
+        "transfer_kb": 66
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 58,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/login",
+      "top_resources": [
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 104,
+          "end": 631
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 104,
+          "end": 538
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 104,
+          "end": 302
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 670,
+          "end": 772
+        },
+        {
+          "name": "/assets/Login-COwh9l0A.js",
+          "kb": 1,
+          "start": 670,
+          "end": 772
+        }
+      ],
+      "script_duration_ms": 30,
+      "layout_duration_ms": 63,
+      "task_duration_ms": 139,
+      "js_heap_used_mb": 4,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    },
+    {
+      "run": 2,
+      "page": "/dashboard",
+      "url": "http://127.0.0.1:9393/dashboard",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 1424,
+      "lcp_ms": 1424,
+      "lcp_element": "DIV.el-card__header",
+      "lcp_size_px": 8736,
+      "cls": 0.0059,
+      "tbt_ms": 73,
+      "longtasks": 2,
+      "longest_task_ms": 101,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 100,
+      "dcl_ms": 680,
+      "load_ms": 782,
+      "last_resource_end_ms": 1845,
+      "requests": 16,
+      "total": {
+        "requests": 16,
+        "encoded_kb": 890,
+        "transfer_kb": 895
+      },
+      "js": {
+        "requests": 7,
+        "encoded_kb": 824,
+        "transfer_kb": 826
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 66,
+        "transfer_kb": 67
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 288,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/dashboard",
+      "top_resources": [
+        {
+          "name": "/assets/Dashboard-Ch1Z5R0-.js",
+          "kb": 374,
+          "start": 680,
+          "end": 1216
+        },
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 104,
+          "end": 636
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 104,
+          "end": 527
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 104,
+          "end": 287
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 679,
+          "end": 780
+        }
+      ],
+      "script_duration_ms": 167,
+      "layout_duration_ms": 110,
+      "task_duration_ms": 447,
+      "js_heap_used_mb": 11,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    },
+    {
+      "run": 2,
+      "page": "/mx/launch_center",
+      "url": "http://127.0.0.1:9393/mx/launch_center",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 1072,
+      "lcp_ms": 1072,
+      "lcp_element": "P",
+      "lcp_size_px": 13005,
+      "cls": 0.0006,
+      "tbt_ms": 61,
+      "longtasks": 1,
+      "longest_task_ms": 111,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 103,
+      "dcl_ms": 698,
+      "load_ms": 798,
+      "last_resource_end_ms": 1248,
+      "requests": 16,
+      "total": {
+        "requests": 16,
+        "encoded_kb": 520,
+        "transfer_kb": 525
+      },
+      "js": {
+        "requests": 7,
+        "encoded_kb": 453,
+        "transfer_kb": 455
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 66,
+        "transfer_kb": 68
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 293,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/mx/launch_center",
+      "top_resources": [
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 108,
+          "end": 653
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 108,
+          "end": 544
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 108,
+          "end": 307
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 697,
+          "end": 796
+        },
+        {
+          "name": "/assets/CrudEngine-C555-t7P.js",
+          "kb": 4,
+          "start": 697,
+          "end": 796
+        }
+      ],
+      "script_duration_ms": 39,
+      "layout_duration_ms": 114,
+      "task_duration_ms": 304,
+      "js_heap_used_mb": 6,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    },
+    {
+      "run": 3,
+      "page": "/login",
+      "url": "http://127.0.0.1:9393/login",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 864,
+      "lcp_ms": 864,
+      "lcp_element": "H1",
+      "lcp_size_px": 27904,
+      "cls": 0,
+      "tbt_ms": 0,
+      "longtasks": 0,
+      "longest_task_ms": 0,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 102,
+      "dcl_ms": 653,
+      "load_ms": 756,
+      "last_resource_end_ms": 756,
+      "requests": 7,
+      "total": {
+        "requests": 7,
+        "encoded_kb": 511,
+        "transfer_kb": 513
+      },
+      "js": {
+        "requests": 5,
+        "encoded_kb": 445,
+        "transfer_kb": 446
+      },
+      "css": {
+        "requests": 2,
+        "encoded_kb": 66,
+        "transfer_kb": 66
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 58,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/login",
+      "top_resources": [
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 105,
+          "end": 615
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 106,
+          "end": 523
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 106,
+          "end": 288
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 653,
+          "end": 756
+        },
+        {
+          "name": "/assets/Login-COwh9l0A.js",
+          "kb": 1,
+          "start": 653,
+          "end": 755
+        }
+      ],
+      "script_duration_ms": 30,
+      "layout_duration_ms": 61,
+      "task_duration_ms": 144,
+      "js_heap_used_mb": 4,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    },
+    {
+      "run": 3,
+      "page": "/dashboard",
+      "url": "http://127.0.0.1:9393/dashboard",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 1384,
+      "lcp_ms": 1384,
+      "lcp_element": "DIV.el-card__header",
+      "lcp_size_px": 8736,
+      "cls": 0.0058,
+      "tbt_ms": 62,
+      "longtasks": 2,
+      "longest_task_ms": 92,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 101,
+      "dcl_ms": 662,
+      "load_ms": 754,
+      "last_resource_end_ms": 1816,
+      "requests": 16,
+      "total": {
+        "requests": 16,
+        "encoded_kb": 890,
+        "transfer_kb": 895
+      },
+      "js": {
+        "requests": 7,
+        "encoded_kb": 824,
+        "transfer_kb": 826
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 66,
+        "transfer_kb": 67
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 288,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/dashboard",
+      "top_resources": [
+        {
+          "name": "/assets/Dashboard-Ch1Z5R0-.js",
+          "kb": 374,
+          "start": 662,
+          "end": 1186
+        },
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 105,
+          "end": 625
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 105,
+          "end": 381
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 105,
+          "end": 611
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 661,
+          "end": 752
+        }
+      ],
+      "script_duration_ms": 164,
+      "layout_duration_ms": 104,
+      "task_duration_ms": 466,
+      "js_heap_used_mb": 11,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    },
+    {
+      "run": 3,
+      "page": "/mx/launch_center",
+      "url": "http://127.0.0.1:9393/mx/launch_center",
+      "title": "盲盒运营后台 · Caja Misteriosa MX",
+      "fcp_ms": 1040,
+      "lcp_ms": 1040,
+      "lcp_element": "P",
+      "lcp_size_px": 13005,
+      "cls": 0.0006,
+      "tbt_ms": 54,
+      "longtasks": 1,
+      "longest_task_ms": 104,
+      "inp_ms": null,
+      "interactions": [],
+      "ttfb_ms": 96,
+      "dcl_ms": 682,
+      "load_ms": 783,
+      "last_resource_end_ms": 1233,
+      "requests": 16,
+      "total": {
+        "requests": 16,
+        "encoded_kb": 520,
+        "transfer_kb": 525
+      },
+      "js": {
+        "requests": 7,
+        "encoded_kb": 453,
+        "transfer_kb": 455
+      },
+      "css": {
+        "requests": 4,
+        "encoded_kb": 66,
+        "transfer_kb": 68
+      },
+      "images": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0
+      },
+      "api": {
+        "requests": 0,
+        "encoded_kb": 0,
+        "transfer_kb": 0,
+        "durations_ms": []
+      },
+      "dom_nodes": 293,
+      "overflow_x": false,
+      "sw_controller": false,
+      "final_url": "/mx/launch_center",
+      "top_resources": [
+        {
+          "name": "/assets/index-DBqp-fIe.js",
+          "kb": 316,
+          "start": 102,
+          "end": 643
+        },
+        {
+          "name": "/assets/message-IjQjTJ9f.js",
+          "kb": 102,
+          "start": 102,
+          "end": 392
+        },
+        {
+          "name": "/assets/index-Bx6yT2d1.css",
+          "kb": 65,
+          "start": 102,
+          "end": 628
+        },
+        {
+          "name": "/assets/api-BkWFFy34.js",
+          "kb": 26,
+          "start": 681,
+          "end": 781
+        },
+        {
+          "name": "/assets/CrudEngine-C555-t7P.js",
+          "kb": 4,
+          "start": 681,
+          "end": 781
+        }
+      ],
+      "script_duration_ms": 36,
+      "layout_duration_ms": 110,
+      "task_duration_ms": 290,
+      "js_heap_used_mb": 6,
+      "cleanup": {
+        "sw": 0,
+        "caches": 0
+      }
+    }
+  ]
+}

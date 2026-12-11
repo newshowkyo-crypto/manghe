@@ -2,16 +2,16 @@
   <div class="df-card" v-if="!loggedIn">
     <div class="df-left">
       <!-- 游客态三处此前缺失 $t（模板里只剩裸键名字符串，首页直接显示 home.df_freebox_title 等内部键名） -->
-      <div class="df-title">🎁 {{ $t('home.df_freebox_title') }}</div>
+      <div class="df-title"><van-icon name="gift-o" /> {{ $t('home.df_freebox_title') }}</div>
       <div class="df-sub">{{ $t('home.df_login_cta') }}</div>
     </div>
     <van-button size="small" type="primary" round @click="$router.push('/login')">{{ $t('common.login_required') }}</van-button>
   </div>
   <div class="df-card" v-else-if="loggedIn">
     <div class="df-left">
-      <div class="df-title">🎁 {{ $t('home.df_freebox_title') }}</div>
+      <div class="df-title"><van-icon name="gift-o" /> {{ $t('home.df_freebox_title') }}</div>
       <div class="df-sub">{{ freeboxDone ? $t('home.df_freebox_done') : $t('home.df_freebox_sub') }}</div>
-      <div class="df-sub small">⏱ {{ $t('home.df_dwell') }}: {{ dwell }}s / 30s</div>
+      <div class="df-sub small"><van-icon name="clock-o" /> {{ $t('home.df_dwell') }}: {{ dwell }}s / 30s</div>
     </div>
     <div class="df-right">
       <van-button size="small" type="primary" round :disabled="freeboxDone" :loading="loadingFb" @click="claimFreebox">
@@ -90,8 +90,13 @@ export default {
 
 <style scoped>
 .df-card { background: var(--bg-card-solid); border-radius: 12px; margin: 0 12px 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.df-title { font-weight: 800; font-size: 14px; color: var(--text-primary); }
+/* 左侧文案可换行收窄，按钮不参与收缩、文字不折行（此前窄屏下「Inicia sesión」被折成两行） */
+.df-left { flex: 1 1 auto; min-width: 0; }
+.df-card .van-button { flex: none; white-space: nowrap; }
+.df-right { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.df-title { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 14px; color: var(--text-primary); }
+.df-title .van-icon { flex: none; font-size: 16px; color: var(--brand-primary-text); }
 .df-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-.df-sub.small { color: var(--text-secondary); }
-.df-right { display: flex; flex-direction: column; gap: 6px; }
+.df-sub.small { display: flex; align-items: center; gap: 4px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.df-sub.small .van-icon { flex: none; font-size: 14px; }
 </style>

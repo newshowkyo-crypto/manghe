@@ -37,7 +37,7 @@
     "feature_unavailable": "この機能はまだ利用できません",
     "operation_too_frequent": "操作が多すぎます。しばらくしてから再試行してください",
     "load_more": "もっと読み込む",
-    "login_to_view": "Inicia sesión para ver esta sección"
+    "login_to_view": "このセクションを表示するにはログインしてください"
   },
   "app": {
     "name": "V6max ガチャ",
@@ -119,16 +119,16 @@
     "news_content": "ニュース",
     "pick_order": "受け取り注文",
     "transfer_log": "譲渡履歴",
-    "br_lobby": "Batalla Real",
-    "br_room": "Sala de Batalla Real",
-    "br_tournament": "Torneo de Supervivencia",
-    "box_rain": "Lluvia de cajas",
-    "leaderboard": "Top ganadores de hoy",
-    "signin_ladder": "Check-in de 7 días",
-    "battle_index": "Batalla de cajas",
-    "battle_room": "Sala de batalla",
-    "pvp_room": "PVP Sobre rojo",
-    "upgrade": "Mejorar premio"
+    "br_lobby": "バトルロイヤル",
+    "br_room": "バトルロイヤルルーム",
+    "br_tournament": "サバイバルトーナメント",
+    "box_rain": "ボックスレイン",
+    "leaderboard": "本日のトップ勝者",
+    "signin_ladder": "7日間チェックイン",
+    "battle_index": "ボックスバトル",
+    "battle_room": "バトルルーム",
+    "pvp_room": "赤封筒PVP",
+    "upgrade": "賞品アップグレード"
   },
   "tabbar": {
     "home": "ホーム",
@@ -428,23 +428,23 @@
     "carousel": "カルーセル",
     "gameplay_entry": "ゲームプレイ",
     "winning_scroll": "当選者",
-    "mx_view_odds": "Ver probabilidades",
-    "mx_act_signin": "Check-in diario",
-    "mx_act_rain": "Lluvia de cajas",
-    "mx_act_rain_now": "¡Lluvia de cajas AHORA!",
-    "mx_act_recharge": "Recargar",
-    "mx_top_winners": "Top ganadores de hoy",
-    "df_freebox_title": "Caja gratis diaria",
-    "df_login_cta": "Inicia sesión para reclamar tu caja gratis diaria",
-    "df_freebox_done": "Ya reclamaste hoy — vuelve mañana",
-    "df_freebox_sub": "Reclama tu caja gratis (1 por día por dispositivo)",
-    "df_dwell": "Permanencia",
-    "df_claim": "Reclamar",
-    "df_daily_claim": "Caja 30s",
-    "df_already": "Ya reclamaste hoy",
-    "df_dwell_short": "Quédate 30s para reclamar",
-    "notice_top_win": "¡{who} acaba de ganar {prize}!",
-    "flash_bar": "⚡ Flash x2 — {time}"
+    "mx_view_odds": "確率を見る",
+    "mx_act_signin": "毎日チェックイン",
+    "mx_act_rain": "ボックスレイン",
+    "mx_act_rain_now": "ボックスレイン開催中！",
+    "mx_act_recharge": "チャージ",
+    "mx_top_winners": "本日のトップ勝者",
+    "df_freebox_title": "毎日無料ボックス",
+    "df_login_cta": "ログインして毎日無料ボックスを受け取りましょう",
+    "df_freebox_done": "本日は受け取り済み — また明日",
+    "df_freebox_sub": "無料ボックスを受け取ろう（1日1回・端末ごと）",
+    "df_dwell": "滞在時間",
+    "df_claim": "受け取る",
+    "df_daily_claim": "30秒ボックス",
+    "df_already": "本日は既に受け取りました",
+    "df_dwell_short": "受け取るには30秒滞在",
+    "notice_top_win": "{who} さんが {prize} を獲得！",
+    "flash_bar": "⚡ フラッシュ ×2 — {time}"
   },
   "ranking": {
     "tab_daily": "デイリー",
@@ -1659,17 +1659,17 @@
     "change_password_developing": "パスワード変更機能は開発中です",
     "set_pay_password_developing": "支払いパスワード設定は開発中です",
     "change_password_title": "Change Password",
-    "old_password": "Old Password",
-    "old_password_placeholder": "Enter old password",
-    "new_password": "New Password",
-    "new_password_placeholder": "Enter new password",
-    "confirm_password": "Confirm Password",
-    "confirm_password_placeholder": "Re-enter new password",
-    "password_required": "Please fill in all password fields",
-    "password_mismatch": "Passwords do not match",
-    "password_too_short": "Password must be at least 6 characters",
-    "password_changed": "Password changed successfully",
-    "password_change_fail": "Failed to change password",
+    "old_password": "現在のパスワード",
+    "old_password_placeholder": "現在のパスワードを入力",
+    "new_password": "新しいパスワード",
+    "new_password_placeholder": "新しいパスワードを入力",
+    "confirm_password": "新しいパスワード（確認）",
+    "confirm_password_placeholder": "新しいパスワードをもう一度入力",
+    "password_required": "パスワード項目をすべて入力してください",
+    "password_mismatch": "パスワードが一致しません",
+    "password_too_short": "パスワードは6文字以上で入力してください",
+    "password_changed": "パスワードを変更しました",
+    "password_change_fail": "パスワードを変更できませんでした",
     "set_password_title": "Establecer contraseña",
     "password_rule": "Mínimo 6 caracteres",
     "password_set_ok": "Contraseña establecida",
@@ -1802,9 +1802,9 @@
     "faq_5_answer": "交換成功後、48時間以内に発送手配を行います。発送後は「受取明細」で物流情報を確認できます。",
     "faq_6_question": "サポートに連絡するには？",
     "faq_6_answer": "オンラインチャット、電話、WeChatの3つの方法でご連絡いただけます。対応時間は毎日9:00〜22:00です。",
-    "whatsapp_service": "Soporte por WhatsApp",
-    "whatsapp_desc": "Escríbenos por WhatsApp",
-    "whatsapp_write_us": "Escríbenos por WhatsApp"
+    "whatsapp_service": "WhatsAppサポート",
+    "whatsapp_desc": "WhatsAppでご連絡ください",
+    "whatsapp_write_us": "WhatsAppでメッセージを送る"
   },
   "realNameAuth": {
     "title": "本人確認",
@@ -2539,7 +2539,7 @@
     "click_to_login": "ログイン",
     "balance": "残高",
     "points": "ポイント",
-    "legal_docs": "Términos y políticas"
+    "legal_docs": "利用規約とポリシー"
   },
   "MyOrders": {
     "title": "注文履歴",
@@ -2824,11 +2824,11 @@
     "title": "Historial de retiros",
     "clabe_tail": "CLABE"
   },
-  "error_403": "No tienes permiso para realizar esta acción",
-  "error_410": "Esta función ya no está disponible",
-  "error_422": "Revisa los datos ingresados e inténtalo de nuevo",
-  "error_500": "Error del servidor. Intenta de nuevo en unos momentos",
-  "error_offline": "Sin conexión. Verifica tu red e inténtalo de nuevo",
+  "error_403": "この操作を行う権限がありません",
+  "error_410": "この機能は終了しました",
+  "error_422": "入力内容をご確認のうえ、もう一度お試しください",
+  "error_500": "サーバーエラーです。しばらくしてからもう一度お試しください",
+  "error_offline": "接続がありません。ネットワークをご確認のうえ、もう一度お試しください",
   "legal": {
     "terms": "Términos y condiciones",
     "privacy": "Aviso de privacidad",
@@ -2895,13 +2895,13 @@
     "unmute": "Activar sonido"
   },
   "mx": {
-    "balance": "Saldo para abrir",
-    "view_odds": "Ver probabilidades",
+    "balance": "開封用残高",
+    "view_odds": "確率を見る",
     "total": "Total",
-    "open_now": "ABRIR",
-    "go_recharge": "Ir a recargar",
-    "insufficient_title": "Saldo insuficiente",
-    "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
+    "open_now": "開ける",
+    "go_recharge": "チャージへ進む",
+    "insufficient_title": "残高不足",
+    "insufficient_msg": "残高が不足しています。チャージしてこのボックスを開けてください。"
   },
   "wh": {
     "legal_link": "Ver términos de envío",
@@ -2980,8 +2980,8 @@
     "empty": "Este premio no está en ninguna caja en venta"
   },
   "notFound": {
-    "title": "Página no encontrada",
-    "description": "La página que buscas no existe o cambió de dirección",
-    "go_home": "Ir al inicio"
+    "title": "ページが見つかりません",
+    "description": "お探しのページは存在しないか、移動しました",
+    "go_home": "ホームへ戻る"
   }
 }

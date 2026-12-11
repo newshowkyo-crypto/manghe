@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "tool": "manual experiments via scripts/perf tools + node -e probes",
+    "date": "2026-12-10",
+    "target": "http://127.0.0.1:3999 (isolated instance, NODE_ENV=test, MX_DB_PATH=work copy of perf.db)",
+    "rate_limit_override": "RATE_LIMIT_MAX=10000000 RATE_LIMIT_WINDOW_MS=60000 except the rate-limit experiment instance",
+    "same_host": true,
+    "notes": "支付/资金接口零覆盖；本文件不含任何口令/令牌"
+  },
+  "rate_limit_default_100per_min_per_ip": {
+    "instance": "perfRL :3996, RATE_LIMIT_MAX=100, RATE_LIMIT_WINDOW_MS=60000 (生产缺省口径，未改代码)",
+    "burst": { "total_requests": 130, "status_counts": { "200": 99, "429": 31 }, "first_429_at_request_index": 99, "wall_ms": 109 },
+    "comment": "连发 130 个请求仅 109ms——单个 IP 一次突发即打满 100 次/分；窗口内其余请求全部 429（含 /health 计数：启动探针占用过配额，故 99 个 200）",
+    "body": { "code": 429, "msg": "Demasiadas solicitudes. Espera un momento e intenta de nuevo." },
+    "recovery": "窗口从首请求起 60s；窗口重置后 5/5 请求恢复 200",
+    "implication": "限流键=req.ip；TRUST_PROXY_HOPS=0（缺省）时 nginx 反代后所有用户共享出口 IP → 全站共享 100 次/分配额，正常用户会被陌生人挤爆。生产部署必须 TRUST_PROXY_HOPS=1（deploy 配置归 T0 裁定）",
+    "scope_note": "限流器挂在所有路由之前（src/api/index.js:105），/health 也计入配额"
+  },
+  "static_assets_sniff": {
+    "url": "/assets/images/00/18d0f…8657.svg",
+    "requests": 200,
+    "p50_ms": 0.727, "p95_ms": 1.543, "avg_bytes": 525,
+    "contrast_small_json_p50_ms": 0.394,
+    "evidence": "src/api/index.js:146-160 每个静态文件请求同步 openSync/readSync(12B)/closeSync sniff 真实 MIME",
+    "impact": "本地单请求 +0.33ms 且是事件循环上的同步 fs 调用；并发下多请求串行化（测得影响小，但属可移除的同步点）。生产 nginx 直接服务 /assets 的一部分（nginx-mx.conf location ~* ^/assets/.*\\.(js|css|woff2?|png|svg)$），仅媒体子目录回源 Node"
+  },
+  "no_gzip_at_api": {
+    "url": "/api/goods/list?limit=100&page=1",
+    "body_bytes": 58562,
+    "gzip_level6_bytes": 2787,
+    "ratio": "4.8%",
+    "content_encoding": null,
+    "evidence": "src/api/index.js 无压缩中间件；生产依赖 nginx gzip（deploy/nginx-mx.conf:39-40 gzip_types 含 application/json）",
+    "impact": "API 直连场景（无 nginx）时每页商店 58KB×页+每奖品反查；走 nginx 时已压缩，风险限于绕过 nginx 的直连部署"
+  },
+  "shop_n_plus_1_measured": {
+    "goods_total": 500,
+    "calls": "500 × GET /api/goods/boxes/:id（Shop.vue 分页拉全部奖品后逐个反查在售盒子）",
+    "sequential": { "wall_ms": 380, "per_req_ms": 0.761 },
+    "parallel_25": { "wall_ms": 251 },
+    "in_sale": 110, "not_on_sale": 390,
+    "server_cost_each": "每次调用全表扫在售槽位（EXPLAIN: SEARCH bg USING INDEX idx_bbg_boxid (box_id>?)）+ JS 逐行 JSON.parse(mx_meta) + 1 次 PRAGMA table_info(goods) + 1 次 IN(?) 查询",
+    "stage_b_batch_prototype": {
+      "sql": "SELECT json_extract(bg.mx_meta,'$.goods_id') AS goods_id, bg.box_id, … FROM blind_box_goods bg JOIN blind_box b ON b.id=bg.box_id WHERE bg.status=1 AND bg.box_id>=8001 AND b.status=1 [AND json_extract(bg.mx_meta,'$.goods_id') IN (…)]",
+      "full_map_avg_ms_20runs": 0.283,
+      "in_100_avg_ms_20runs": 0.220,
+      "rows_full": 126,
+      "note": "一次查询替代 500 次端点调用；blind_box_goods 无 goods_id 列（链接在 mx_meta JSON 内），故需 json_extract（或后续生成列+索引，属 schema 变更，需 T0 裁定）"
+    }
+  },
+  "resources": {
+    "wal": "各轮压测期间 perf.db-wal 稳定在 ~3.94-4.05MB（checkpoint 正常），未观察到无界增长",
+    "rss": "soak 300s：331→355.5MB 区间稳定（首尾 365.6→369.6MB，5 分钟漂移 +4MB），无泄漏迹象（5 分钟口径）",
+    "cpu": "饱和段被测实例 CPU 稳定 ≈100-104%（单核口径，机器 16 逻辑核）→ 单核即吞吐上限"
+  }
+}

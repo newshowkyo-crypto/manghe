@@ -1,7 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
-  <rect width="800" height="800" fill="url(#g)"/>
-  <text x="400" y="330" text-anchor="middle" font-size="140">✈️</text>
-  <text x="400" y="450" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="900" font-size="52">Caja Viaje</text>
-  <text x="400" y="510" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-weight="700" font-size="28">Premios reales · SPEI 24/7</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0C4A6E"/></linearGradient>
+    <radialGradient id="gl" cx="0.3" cy="0.2" r="0.85"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.26"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/><rect width="800" height="800" fill="url(#gl)"/>
+  <!-- glyph: paper plane -->
+  <g transform="translate(400 170) rotate(-8)" opacity="0.95">
+    <path d="M-120 -50 L120 -86 L10 26 L-8 74 L-34 30 Z" fill="#FFFFFF" opacity="0.94"/>
+    <path d="M-34 30 L-8 74 L18 22 Z" fill="#FFFFFF" opacity="0.7"/>
+    <path d="M-96 -46 L60 -70" stroke="#0C4A6E" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+  </g>
+  <ellipse cx="400" cy="672" rx="250" ry="30" fill="#000" opacity="0.18"/>
+  <rect x="252" y="332" width="296" height="296" rx="28" fill="#FFFFFF" opacity="0.16"/>
+  <rect x="252" y="332" width="296" height="296" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="6"/>
+  <rect x="228" y="272" width="344" height="92" rx="24" fill="#FFFFFF" opacity="0.26"/>
+  <rect x="228" y="272" width="344" height="92" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="6"/>
+  <rect x="372" y="272" width="56" height="356" rx="12" fill="#FFA933"/>
+  <circle cx="352" cy="254" r="34" fill="none" stroke="#FFA933" stroke-width="14"/>
+  <circle cx="448" cy="254" r="34" fill="none" stroke="#FFA933" stroke-width="14"/>
+  <circle cx="400" cy="264" r="12" fill="#FFA933"/>
 </svg>

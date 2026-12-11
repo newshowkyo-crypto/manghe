@@ -5,17 +5,19 @@
     :alt="alt || ''"
     :class="$attrs.class"
     :style="$attrs.style"
-    loading="lazy"
+    :loading="eager ? 'eager' : 'lazy'"
+    :fetchpriority="eager ? 'high' : undefined"
+    decoding="async"
     @error="onError"
   />
   <div v-else class="img-fallback" :style="fallbackStyle">
-    <span class="ifb-icon">🎁</span>
+    <van-icon name="gift-o" class="ifb-icon" />
     <span v-if="label" class="ifb-label">{{ label }}</span>
   </div>
 </template>
 
 <script>
-// 破图兜底（任务卡 C03）：src → 品类 SVG → 品牌色块+品名，两级降级，全站零破图
+// 破图兜底（任务卡 C03）：src → 品类 SVG → 品牌色块（+品名），两级降级，全站零破图
 export default {
   name: 'ImgFallback',
   inheritAttrs: false,
@@ -24,10 +26,14 @@ export default {
     alt: { type: String, default: '' },
     label: { type: String, default: '' },
     fallbackKind: { type: String, default: 'box' }, // box|digital|tech|big|cultural|cash
+    // 首屏可见的主图用 eager：不等浏览器的懒加载（否则 LCP 候选被推迟）
+    eager: { type: Boolean, default: false },
   },
-  data() { return { failed: false, triedCat: false } },
+  // catSrc：第一级降级（品类图）的地址。此前是直接给只读 computed currentSrc 赋值，
+  // Vue 只告警不生效 → 破图后品类图从未显示过；改存 data 才能真正换图
+  data() { return { failed: false, triedCat: false, catSrc: '' } },
   computed: {
-    currentSrc() { return this.src || '' },
+    currentSrc() { return this.catSrc || this.src || '' },
     fallbackStyle() {
       const colors = { box: '#7c3aed', digital: '#0ea5e9', tech: '#7c3aed', big: '#f59e0b', cultural: '#16a34a', cash: '#16a34a' }
       return {
@@ -43,13 +49,14 @@ export default {
     },
   },
   watch: {
-    src() { this.failed = false; this.triedCat = false },
+    src() { this.failed = false; this.triedCat = false; this.catSrc = '' },
   },
   methods: {
     onError() {
-      if (!this.triedCat) {
+      const cat = `/assets/mx/cat/${this.fallbackKind}.svg`
+      if (!this.triedCat && cat !== this.currentSrc) {
         this.triedCat = true
-        this.currentSrc = `/assets/mx/cat/${this.fallbackKind}.svg`
+        this.catSrc = cat
       } else {
         this.failed = true
       }
