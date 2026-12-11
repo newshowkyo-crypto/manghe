@@ -33,18 +33,7 @@
               { min: 5, message: $t('Feedback.content_min_length') }
             ]"
           />
-          <!-- 联系方式 -->
-          <van-field
-            v-model="form.contact"
-            name="contact"
-            :label="$t('Feedback.contact_label')"
-            type="tel"
-            :placeholder="$t('Feedback.contact_placeholder')"
-            :rules="[
-              { validator: contactValidator, message: $t('Feedback.contact_invalid') }
-            ]"
-          />
-          <!-- 图片上传 -->
+          <!-- 截图：选图后立即上传，提交时只带上传成功的地址 -->
           <van-field :label="$t('Feedback.upload_images')">
             <template #input>
               <van-uploader
@@ -52,6 +41,7 @@
                 :max-count="3"
                 :max-size="5 * 1024 * 1024"
                 :upload-text="$t('Feedback.upload_text')"
+                :after-read="afterRead"
                 @oversize="onOversize"
               />
             </template>
@@ -109,7 +99,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { showToast, showLoadingToast, closeToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import api, { userFacingMsg } from '../../utils/api'
@@ -119,23 +109,26 @@ const formRef = ref(null)
 const submitting = ref(false)
 const showTypePicker = ref(false)
 const typeText = ref('')
-const typeList = ref([])
 const historyLoading = ref(false)
 const historyList = ref([])
 
+// 联系方式不再采集：提交接口不保存它，采集了也到不了运营手里
 const form = ref({
   type: '',
   content: '',
-  contact: '',
   images: []
 })
 
-const typeColumns = ref([])
+// 反馈类型是固定的四类，文字走语言包（接口的类型表没有维护入口，一直是空的，不能依赖它）
+const typeList = computed(() => [
+  { value: 'bug', text: t('Feedback.type_bug') },
+  { value: 'feature', text: t('Feedback.type_feature') },
+  { value: 'experience', text: t('Feedback.type_experience') },
+  { value: 'other', text: t('Feedback.type_other') }
+])
+const typeColumns = computed(() => typeList.value.map(({ value, text }) => ({ value, text })))
 
-const typeLabel = (type) => {
-  const item = typeList.value.find(t => t.value === type || t.key === type)
-  return item?.label || item?.name || type || t('Feedback.type_other')
-}
+const typeLabel = (type) => typeList.value.find((item) => item.value === type)?.text || type || t('Feedback.type_other')
 
 const statusType = (status) => {
   const map = { 0: 'default', 1: 'warning', 2: 'success', 3: 'danger' }
@@ -155,22 +148,41 @@ const formatTime = (ts) => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
 
-const contactValidator = (val) => {
-  if (!val) return true
-  const phoneRe = /^1[3-9]\d{9}$/
-  const emailRe = /^[\w.+-]+@[\w-]+\.[\w.]+$/
-  return phoneRe.test(val) || emailRe.test(val)
-}
-
 const onOversize = () => {
   showToast(t('Feedback.image_size_limit'))
 }
 
-const onTypeConfirm = ({ selectedValues, selectedOptions }) => {
-  const opt = selectedOptions?.[selectedOptions.length - 1] || selectedOptions?.[0]
+// 选图后立即上传到 /upload/image（类型与大小校验由接口负责）；失败的图提交时自动跳过
+const afterRead = async (item) => {
+  const files = Array.isArray(item) ? item : [item]
+  for (const file of files) {
+    file.status = 'uploading'
+    file.message = t('Feedback.submitting')
+    try {
+      const body = new FormData()
+      body.append('file', file.file)
+      const res = await api.post('/upload/image', body, { timeout: 30000 })
+      if (res?.code === 200 && res.data?.url) {
+        file.url = res.data.url
+        file.status = 'done'
+        file.message = ''
+      } else {
+        file.status = 'failed'
+        file.message = t('common.network_error')
+      }
+    } catch (e) {
+      // 失败提示由请求层给出
+      file.status = 'failed'
+      file.message = t('common.network_error')
+    }
+  }
+}
+
+const onTypeConfirm = ({ selectedOptions }) => {
+  const opt = selectedOptions?.[0]
   if (opt) {
-    form.value.type = opt.value || opt.key || opt.name
-    typeText.value = opt.text || opt.label || opt.name
+    form.value.type = opt.value
+    typeText.value = opt.text
   }
   showTypePicker.value = false
 }
@@ -181,61 +193,34 @@ const handleSubmit = async () => {
   } catch {
     return
   }
+  if (form.value.images.some((img) => img.status === 'uploading')) {
+    showToast(t('Feedback.submitting'))
+    return
+  }
 
   showLoadingToast({ message: t('Feedback.submitting'), forbidClick: true, duration: 0 })
   submitting.value = true
   try {
+    // 原版契约：/api/complaint_api/submit 提交反馈（订单号可选，意见反馈不要求关联订单）
     const payload = {
       type: form.value.type,
       content: form.value.content,
-      contact: form.value.contact,
-      images: form.value.images?.map(img => img.url || img).filter(Boolean) || []
+      images: form.value.images.filter((img) => img.url).map((img) => img.url)
     }
-    // 原版契约：/api/complaint_api/submit 提交反馈
     const res = await api.post('/complaint_api/submit', payload)
     if (res.code === 200 || res.code === 1) {
       showToast(t('Feedback.submit_success'))
-      form.value = { type: '', content: '', contact: '', images: [] }
+      form.value = { type: '', content: '', images: [] }
       typeText.value = ''
       loadHistory()
     } else {
       showToast(userFacingMsg(res.msg, 'Feedback.submit_fail'))
     }
   } catch (e) {
-    // handled by interceptor
+    // 失败提示由请求层给出
   } finally {
     submitting.value = false
     closeToast()
-  }
-}
-
-const loadTypes = async () => {
-  try {
-    // 原版契约：/api/complaint_api/get_complaint_config 返回反馈类型
-    const res = await api.get('/complaint_api/get_complaint_config')
-    const data = res.data || {}
-    typeList.value = data.list || data.types || data.reasons || data || []
-    if (!Array.isArray(typeList.value)) {
-      typeList.value = []
-    }
-    // 转换为 picker 列格式
-    typeColumns.value = typeList.value.map(item => ({
-      text: item.label || item.name || item.title,
-      value: item.value || item.key || item.id,
-      ...item
-    }))
-  } catch (e) {
-    // 使用默认类型
-    typeList.value = [
-      { value: 'bug', label: t('Feedback.type_bug') },
-      { value: 'feature', label: t('Feedback.type_feature') },
-      { value: 'experience', label: t('Feedback.type_experience') },
-      { value: 'other', label: t('Feedback.type_other') }
-    ]
-    typeColumns.value = typeList.value.map(item => ({
-      text: item.label,
-      value: item.value
-    }))
   }
 }
 
@@ -250,14 +235,14 @@ const loadHistory = async () => {
       historyList.value = []
     }
   } catch (e) {
-    // 静默处理历史记录加载失败
+    // 历史记录加载失败时不打断提交
+    historyList.value = []
   } finally {
     historyLoading.value = false
   }
 }
 
 onMounted(() => {
-  loadTypes()
   loadHistory()
 })
 </script>

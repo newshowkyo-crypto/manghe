@@ -1,136 +1,107 @@
 <template>
   <div class="complaint-manage">
-    <div class="page-header">
-      <h2>投诉与售后</h2>
-      <div class="header-actions">
-        <el-button type="primary" @click="showConfig = true">投诉配置</el-button>
-        <el-button @click="loadData">刷新</el-button>
-      </div>
-    </div>
-
-    <!-- Filter -->
-    <div class="filter-bar">
-      <el-select v-model="filter.status" placeholder="状态" clearable style="width: 120px">
-        <el-option label="Pending" :value="0" />
-        <el-option label="ProcessingMedium" :value="1" />
-        <el-option label="Resolved" :value="2" />
-        <el-option label="Rejected" :value="3" />
-      </el-select>
-      <el-select v-model="filter.type" placeholder="Type" clearable style="width: 140px">
-        <el-option label="ProductIssue" value="goods" />
-        <el-option label="LogisticsIssue" value="logistics" />
-        <el-option label="PaymentIssue" value="payment" />
-        <el-option label="ServiceIssue" value="service" />
-        <el-option label="Other" value="other" />
-      </el-select>
-      <el-input v-model="filter.keyword" placeholder="OrderNumber/User ID" clearable style="width: 200px" />
-      <el-button type="primary" @click="loadData">搜索</el-button>
-    </div>
-
-    <!-- 列表 -->
-    <el-table :data="list" v-loading="loading" border>
-      <el-table-column prop="id" label="ID" width="60" />
-      <el-table-column prop="order_no" label="OrderNumber" width="180" />
-      <el-table-column prop="user_id" label="User ID" width="100" />
-      <el-table-column prop="type" label="Type" width="100">
-        <template #default="{ row }">
-          <el-tag size="small">{{ typeLabel(row.type) }}</el-tag>
-        </template>
-      </el-table-column>
-      <el-table-column prop="reason" label="ComplaintReason" min-width="200" show-overflow-tooltip />
-      <el-table-column prop="status" label="状态" width="100">
-        <template #default="{ row }">
-          <el-tag :type="statusType(row.status)" size="small">{{ statusLabel(row.status) }}</el-tag>
-        </template>
-      </el-table-column>
-      <el-table-column prop="created_at" label="Time" width="160" />
-      <el-table-column label="Actions" width="180" fixed="right">
-        <template #default="{ row }">
-          <el-button size="small" @click="handleView(row)">查看</el-button>
-          <el-button size="small" type="primary" @click="handleProcess(row)" v-if="row.status === 0">处理中</el-button>
-          <el-button size="small" type="success" @click="handleResolve(row)" v-if="row.status === 1">解决</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-
-    <!-- 分 -->
-    <el-pagination
-      v-model:current-page="page"
-      v-model:page-size="limit"
-      :total="total"
-      :page-sizes="[20, 50, 100]"
-      layout="total, sizes, prev, pager, next"
-      @change="loadData"
-      style="margin-top: 16px"
-    />
-
-    <!-- Details弹窗 -->
-    <el-dialog v-model="detailVisible" title="ComplaintDetails" width="600px">
-      <div v-if="current" class="detail-body">
-        <div class="detail-row"><span class="label">订单号：</span>{{ current.order_no }}</div>
-        <div class="detail-row"><span class="label">用户 ID：</span>{{ current.user_id }}</div>
-        <div class="detail-row"><span class="label">类型：</span>{{ typeLabel(current.type) }}</div>
-        <div class="detail-row"><span class="label">原因：</span>{{ current.reason }}</div>
-        <div class="detail-row"><span class="label">描述：</span>{{ current.description }}</div>
-        <div class="detail-row"><span class="label">状态：</span>{{ statusLabel(current.status) }}</div>
-        <div class="detail-row"><span class="label">时间：</span>{{ current.created_at }}</div>
-        <div class="detail-row" v-if="current.reply">
-          <span class="label">回复：</span>{{ current.reply }}
+    <el-card class="table-card">
+      <template #header>
+        <div class="header-row">
+          <b>意见反馈与投诉</b>
+          <span class="sub">顾客在「意见反馈」里提交的内容；回复后顾客可在自己的反馈记录里看到</span>
+          <el-button size="small" class="refresh" @click="loadData">刷新</el-button>
         </div>
+      </template>
+
+      <div class="filter-bar">
+        <el-select v-model="filter.status" placeholder="状态" clearable style="width: 130px">
+          <el-option v-for="(label, value) in STATUS_LABEL" :key="value" :label="label" :value="Number(value)" />
+        </el-select>
+        <el-select v-model="filter.type" placeholder="类型" clearable style="width: 140px">
+          <el-option v-for="(label, value) in TYPE_LABEL" :key="value" :label="label" :value="value" />
+        </el-select>
+        <el-input v-model="filter.keyword" placeholder="订单号 / 会员 ID" clearable style="width: 200px" @keyup.enter="handleSearch" />
+        <el-button type="primary" @click="handleSearch">搜索</el-button>
       </div>
+
+      <el-table v-if="loading || list.length" :data="list" v-loading="loading" border stripe>
+        <el-table-column prop="id" label="ID" width="64" />
+        <el-table-column label="会员" min-width="130" show-overflow-tooltip>
+          <template #default="{ row }">
+            {{ row.member_nickname || '—' }}<span class="muted"> #{{ row.member_id }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="类型" width="96">
+          <template #default="{ row }">{{ typeLabel(row.type) }}</template>
+        </el-table-column>
+        <el-table-column prop="content" label="内容" min-width="220" show-overflow-tooltip />
+        <el-table-column label="截图" width="56">
+          <template #default="{ row }">{{ imagesOf(row).length || '—' }}</template>
+        </el-table-column>
+        <el-table-column label="订单号" width="150" show-overflow-tooltip>
+          <template #default="{ row }">{{ row.order_no || '—' }}</template>
+        </el-table-column>
+        <el-table-column label="状态" width="88">
+          <template #default="{ row }">
+            <el-tag :type="STATUS_TYPE[row.status] || 'info'" size="small">{{ STATUS_LABEL[row.status] || row.status }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="created_at" label="提交时间" width="150" />
+        <el-table-column label="操作" width="120" fixed="right">
+          <template #default="{ row }">
+            <el-button link size="small" @click="openDetail(row)">查看</el-button>
+            <el-button v-if="row.status === 0 || row.status === 1" type="primary" link size="small" @click="openProcess(row)">处理</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div v-else-if="loadError" class="load-error">
+        <span>反馈列表加载失败</span>
+        <el-button size="small" @click="loadData">重新加载</el-button>
+      </div>
+      <el-empty v-else description="没有符合条件的反馈" />
+      <el-pagination v-if="total > limit" class="pagination" layout="total, prev, pager, next"
+        :current-page="page" :page-size="limit" :total="total" @current-change="loadData" />
+    </el-card>
+
+    <el-dialog v-model="detailVisible" :title="'反馈 #' + (current?.id || '')" width="640px">
+      <el-descriptions v-if="current" :column="2" border size="small">
+        <el-descriptions-item label="状态">
+          <el-tag :type="STATUS_TYPE[current.status] || 'info'" size="small">{{ STATUS_LABEL[current.status] || current.status }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="类型">{{ typeLabel(current.type) }}</el-descriptions-item>
+        <el-descriptions-item label="会员">{{ current.member_nickname || '—' }}（#{{ current.member_id }}）</el-descriptions-item>
+        <el-descriptions-item label="手机号">{{ current.member_mobile || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="订单号">{{ current.order_no || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="提交时间">{{ current.created_at || '—' }}</el-descriptions-item>
+        <el-descriptions-item label="内容" :span="2"><div class="pre-wrap">{{ current.content }}</div></el-descriptions-item>
+        <el-descriptions-item label="截图" :span="2">
+          <div v-if="imagesOf(current).length" class="shots">
+            <el-image v-for="(src, i) in imagesOf(current)" :key="i" :src="src" :preview-src-list="imagesOf(current)"
+              fit="cover" class="shot" preview-teleported />
+          </div>
+          <template v-else>—</template>
+        </el-descriptions-item>
+        <el-descriptions-item label="回复" :span="2"><div class="pre-wrap">{{ current.reply || '—' }}</div></el-descriptions-item>
+      </el-descriptions>
       <template #footer>
         <el-button @click="detailVisible = false">关闭</el-button>
-        <el-button type="primary" @click="handleReply">回复</el-button>
+        <el-button v-if="current && (current.status === 0 || current.status === 1)" type="primary" @click="openProcess(current)">处理</el-button>
       </template>
     </el-dialog>
 
-    <!-- 处理弹窗 -->
-    <el-dialog v-model="processVisible" title="ProcessingComplaint" width="500px">
-      <el-form :model="processForm" label-width="80px">
-        <el-form-item label="ProcessingResult">
-          <el-select v-model="processForm.status" style="width: 100%">
-            <el-option label="ProcessingMedium" :value="1" />
-            <el-option label="Resolved" :value="2" />
-            <el-option label="Rejected" :value="3" />
-          </el-select>
+    <el-dialog v-model="processVisible" :title="'处理反馈 #' + (current?.id || '')" width="520px" :close-on-click-modal="false">
+      <el-form label-width="90px">
+        <el-form-item label="处理结果">
+          <el-radio-group v-model="form.status">
+            <el-radio-button :value="1">处理中</el-radio-button>
+            <el-radio-button :value="2">已解决</el-radio-button>
+            <el-radio-button :value="3">已关闭</el-radio-button>
+          </el-radio-group>
         </el-form-item>
-        <el-form-item label="ReplyContent">
-          <el-input v-model="processForm.reply" type="textarea" :rows="4" placeholder="Enter ReplyContent" />
-        </el-form-item>
-        <el-form-item label="CompensationAmount" v-if="processForm.status === 2">
-          <el-input-number v-model="processForm.compensation" :min="0" :precision="2" />
+        <el-form-item label="回复内容">
+          <el-input v-model="form.reply" type="textarea" :rows="4" maxlength="500" show-word-limit
+            placeholder="顾客会在自己的反馈记录里看到这段回复" />
         </el-form-item>
       </el-form>
       <template #footer>
         <el-button @click="processVisible = false">取消</el-button>
-        <el-button type="primary" @click="submitProcess">提交</el-button>
-      </template>
-    </el-dialog>
-
-    <!-- Configuration弹窗 -->
-    <el-dialog v-model="showConfig" title="ComplaintConfiguration" width="500px">
-      <el-form label-width="120px">
-        <el-form-item label="AutomaticRefundThreshold">
-          <el-input-number v-model="config.autoRefundThreshold" :min="0" :precision="2" />
-          <span class="tip">超过该金额需人工审核</span>
-        </el-form-item>
-        <el-form-item label="ResponseTime">
-          <el-input-number v-model="config.responseHours" :min="1" />
-          <span class="tip">小时</span>
-        </el-form-item>
-        <el-form-item label="AllowComplaintType">
-          <el-checkbox-group v-model="config.allowedTypes">
-            <el-checkbox label="goods">商品问题</el-checkbox>
-            <el-checkbox label="logistics">物流问题</el-checkbox>
-            <el-checkbox label="payment">支付问题</el-checkbox>
-            <el-checkbox label="service">服务问题</el-checkbox>
-            <el-checkbox label="other">其他</el-checkbox>
-          </el-checkbox-group>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <el-button @click="showConfig = false">取消</el-button>
-        <el-button type="primary" @click="saveConfig">保存</el-button>
+        <el-button type="primary" :loading="saving" @click="submitProcess">提交</el-button>
       </template>
     </el-dialog>
   </div>
@@ -141,8 +112,18 @@ import { ref, reactive, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import api from '../../utils/api'
 
+const STATUS_LABEL = { 0: '待处理', 1: '处理中', 2: '已解决', 3: '已关闭' }
+const STATUS_TYPE = { 0: 'danger', 1: 'warning', 2: 'success', 3: 'info' }
+// 前台「意见反馈」的内置类型；不在表里的键（早期数据）原样显示
+const TYPE_LABEL = {
+  bug: '问题反馈', feature: '功能建议', experience: '体验改进', other: '其他',
+  goods: '商品问题', logistics: '物流问题', payment: '支付问题', service: '服务问题',
+  quality: '质量问题', refund: '退款问题',
+}
+
 const list = ref([])
 const loading = ref(false)
+const loadError = ref(false)
 const page = ref(1)
 const limit = ref(20)
 const total = ref(0)
@@ -150,142 +131,84 @@ const filter = reactive({ status: null, type: null, keyword: '' })
 
 const detailVisible = ref(false)
 const processVisible = ref(false)
-const showConfig = ref(false)
 const current = ref(null)
-const processForm = reactive({ status: 1, reply: '', compensation: 0 })
-const config = reactive({
-  autoRefundThreshold: 100,
-  responseHours: 24,
-  allowedTypes: ['goods', 'logistics', 'payment', 'service', 'other'],
-})
+const form = reactive({ status: 1, reply: '' })
+const saving = ref(false)
 
-const typeLabel = (t) => {
-  const map = { goods: 'ProductIssue', logistics: 'LogisticsIssue', payment: 'PaymentIssue', service: 'ServiceIssue', other: 'Other' }
-  return map[t] || t
-}
-const statusLabel = (s) => {
-  const map = { 0: 'Pending', 1: 'ProcessingMedium', 2: 'Resolved', 3: 'Rejected' }
-  return map[s] || 'Unknown'
-}
-const statusType = (s) => {
-  const map = { 0: 'danger', 1: 'warning', 2: 'success', 3: 'info' }
-  return map[s] || 'info'
+const typeLabel = (t) => TYPE_LABEL[t] || t || '—'
+// images 列是 JSON 字符串数组（本站上传地址）；解析不了就当没有截图
+const imagesOf = (row) => {
+  try {
+    const v = JSON.parse(row?.images || '[]')
+    return Array.isArray(v) ? v.filter((s) => typeof s === 'string' && s) : []
+  } catch (e) { return [] }
 }
 
 const loadData = async () => {
   loading.value = true
+  loadError.value = false
   try {
-    const res = await api.get('/complaint/list', {
-      params: { page: page.value, limit: limit.value, ...filter }
-    })
-    if (res.code === 0) {
-      list.value = res.data || []
-      total.value = res.count || 0
-    }
+    const res = await api.get('/complaint/list', { params: { page: page.value, limit: limit.value, ...filter } })
+    list.value = res.data || []
+    total.value = res.count || 0
   } catch (e) {
-    ElMessage.error('LoadingFailed: ' + e.message)
-  } finally {
-    loading.value = false
+    // 原因由请求层提示；这里只把「没有数据」和「没加载出来」分开
+    list.value = []
+    total.value = 0
+    loadError.value = true
   }
+  loading.value = false
 }
 
-const handleView = (row) => {
+const handleSearch = () => {
+  page.value = 1
+  loadData()
+}
+
+const openDetail = (row) => {
   current.value = row
   detailVisible.value = true
 }
 
-const handleProcess = (row) => {
+const openProcess = (row) => {
   current.value = row
-  processForm.status = 1
-  processForm.reply = ''
-  processForm.compensation = 0
+  form.status = row.status === 0 ? 1 : 2
+  form.reply = row.reply || ''
   processVisible.value = true
 }
 
-const handleResolve = (row) => {
-  current.value = row
-  processForm.status = 2
-  processForm.reply = ''
-  processForm.compensation = 0
-  processVisible.value = true
-}
-
+// 补偿金额不在这里给：带补偿的请求接口整单拒绝，运营补发的唯一入口是钱包发放页
 const submitProcess = async () => {
-  try {
-    await api.post('/complaint/process', {
-      id: current.value.id,
-      ...processForm
-    })
-    ElMessage.success('ProcessingSuccess')
-    processVisible.value = false
-    loadData()
-  } catch (e) {
-    ElMessage.error('ProcessingFailed: ' + e.message)
-    processVisible.value = false
+  if (!current.value) return
+  if (form.status === 2 && !form.reply.trim()) {
+    ElMessage.warning('请填写回复内容，顾客会在反馈记录里看到')
+    return
   }
-}
-
-const handleReply = () => {
-  ElMessage.info('ReplyDevelopmentMedium')
-}
-
-const saveConfig = async () => {
+  saving.value = true
   try {
-    // 加载投诉请输入理由列表并Save
-    const res = await api.get('/complaint/config')
-    const reasons = res.data || []
-    await api.post('/complaint/config', { reasons })
-    ElMessage.success('ConfigurationSaveSuccess')
-    showConfig.value = false
-  } catch (e) {
-    ElMessage.error('SaveFailed: ' + e.message)
-    showConfig.value = false
-  }
+    await api.post('/complaint/process', { id: current.value.id, status: form.status, reply: form.reply.trim() })
+    processVisible.value = false
+    detailVisible.value = false
+    ElMessage.success('已处理')
+    await loadData()
+  } catch (e) { /* 原因由请求层提示 */ }
+  saving.value = false
 }
 
 onMounted(loadData)
 </script>
 
 <style scoped>
-.complaint-manage {
-  padding: 20px;
-}
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-.page-header h2 {
-  margin: 0;
-  font-size: 20px;
-}
-.header-actions {
-  display: flex;
-  gap: 8px;
-}
-.filter-bar {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-.detail-body {
-  padding: 0 20px;
-}
-.detail-row {
-  margin-bottom: 12px;
-  line-height: 1.6;
-}
-.detail-row .label {
-  display: inline-block;
-  width: 80px;
-  color: var(--el-text-color-secondary);
-  font-weight: 600;
-}
-.tip {
-  margin-left: 8px;
-  color: var(--el-text-color-secondary);
-  font-size: 12px;
-}
+.complaint-manage { padding: 4px; }
+.header-row { display: flex; align-items: center; gap: 10px; }
+.header-row b { white-space: nowrap; }
+.sub { color: var(--el-text-color-secondary); font-size: 12px; font-weight: normal; }
+.refresh { margin-left: auto; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.muted { color: var(--el-text-color-secondary); font-size: 12px; }
+.pre-wrap { white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+.shots { display: flex; flex-wrap: wrap; gap: 8px; }
+.shot { width: 96px; height: 96px; border-radius: 6px; cursor: zoom-in; }
+.load-error { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 40px 0; color: var(--el-text-color-secondary); }
+.pagination { margin-top: 12px; display: flex; justify-content: flex-end; }
 </style>

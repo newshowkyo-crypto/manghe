@@ -89,25 +89,28 @@ router.post('/send_message', (req, res) => {
 });
 
 // R4-P1-06: complaint 表使用 order_no, type，不是 order_id, reason_id
+// order_no 可选：意见反馈不一定针对某个订单（前台表单本来就不带订单号，此前必然 400）；带了就照旧校验归属。
+// images 只收本站上传接口返回的地址（/uploads/…），最多 3 张，存 JSON 数组。
 router.post('/submit', (req, res) => {
   const memberId = req.user.id;
   const { order_no, type, content, images } = req.body;
   const db = getDB();
   
-  if (!order_no || !type || !content) {
+  if (!type || !content) {
     return res.json({ code: 400, msg: 'Completa todos los datos.', data: null });
   }
   
   // 验证订单归属
   const order = db.prepare('SELECT id FROM blind_box_order WHERE order_no = ? AND member_id = ?').get(order_no, memberId);
-  if (!order) {
+  if (order_no && !order) {
     return res.json({ code: 404, msg: 'El pedido no existe.', data: null });
   }
   
+  const urls = (Array.isArray(images) ? images : []).filter((u) => typeof u === 'string' && /^\/uploads\/[\w.-]+$/.test(u)).slice(0, 3);
   const result = db.prepare(`
     INSERT INTO complaint (member_id, order_no, type, content, images, status, created_at)
     VALUES (?, ?, ?, ?, ?, 0, datetime(\'now\'))
-  `).run(memberId, order_no, type, content, images || '');
+  `).run(memberId, order_no || null, String(type).slice(0, 50), String(content).slice(0, 500), urls.length ? JSON.stringify(urls) : '');
   
   res.json({ code: 200, msg: 'Enviado correctamente.', data: { id: result.lastInsertRowid } });
 });
