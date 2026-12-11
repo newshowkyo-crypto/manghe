@@ -7,10 +7,11 @@
           <el-input
             v-if="f.type === 'text'"
             v-model="filters[f.prop]"
-            :placeholder="f.label"
+            :placeholder="'输入' + f.label + '关键字'"
             clearable
             style="width: 200px"
             :aria-label="f.label"
+            @keyup.enter="handleSearch"
           />
           <el-input-number
             v-else-if="f.type === 'number'"
@@ -87,8 +88,12 @@
           :key="f.prop"
           :prop="f.prop"
           :label="f.label"
-          :width="f.width || 'auto'"
+          :width="f.width"
+          :min-width="f.width ? undefined : (f.type === 'datetime' ? 160 : 110)"
+          :show-overflow-tooltip="f.type !== 'image'"
         >
+          <!-- 文字列统一走显示文本（去标签、去浮点误差），悬停看全文 -->
+          <template v-if="PLAIN_TYPES.includes(f.type)" #default="{ row }">{{ displayText(row[f.prop], f) }}</template>
           <template v-if="f.type === 'image'" #default="{ row }">
             <el-image v-if="row[f.prop]" :src="row[f.prop]" alt="" style="width: 60px; height: 60px" fit="cover" :preview-src-list="[row[f.prop]]" preview-teleported />
             <span v-else class="cell-empty">—</span>
@@ -120,8 +125,14 @@
       </el-table>
 
       <!-- Empty State -->
-      <el-empty v-if="!loading && list.length === 0" description="暂无数据" :image-size="100">
-        <el-button v-if="canAdd" type="primary" @click="handleAdd">新增</el-button>
+      <el-empty
+        v-if="!loading && list.length === 0"
+        :description="loadError ? '加载失败' : hasFilters ? '没有符合条件的记录' : '暂无数据'"
+        :image-size="100"
+      >
+        <el-button v-if="loadError" @click="loadList">重新加载</el-button>
+        <el-button v-else-if="hasFilters" @click="handleReset">清空筛选</el-button>
+        <el-button v-else-if="canAdd" type="primary" @click="handleAdd">新增</el-button>
       </el-empty>
 
       <!-- Pagination -->
@@ -257,6 +268,9 @@ const pageNum = ref(1)
 const pageSize = ref(20)
 const filters = ref({})
 const selected = ref([])
+// 加载失败与「没有数据」是两回事：失败时留出错态，运营能重试
+const loadError = ref(false)
+const hasFilters = computed(() => Object.values(filters.value).some((v) => v !== '' && v !== undefined && v !== null))
 
 // 弹窗Status
 const dialogVisible = ref(false)
@@ -315,6 +329,30 @@ const formatCell = (value, field) => {
   return String(value)
 }
 
+// 列表里显示用的文本：带标签的内容（协议正文等）去掉标签只留文字；数字去掉浮点误差（0.12000000000000001 → 0.12）
+const PLAIN_TYPES = ['text', 'textarea', 'number']
+const HTML_LIKE = /<[a-z][\s\S]*>/i
+const NAMED = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", hellip: '…', mdash: '—', ndash: '–' }
+// 去标签只靠字符串替换，不经过 innerHTML：列表里的内容不会被当成页面结构解析
+const plainText = (s) => s
+  .replace(/<[^>]*>/g, ' ')
+  .replace(/&#(x[0-9a-f]+|\d+);/gi, (m, n) => { const code = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : parseInt(n, 10); return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : m })
+  .replace(/&([a-z]+);/gi, (m, k) => NAMED[k.toLowerCase()] ?? m)
+  .replace(/\s+/g, ' ')
+  .trim()
+const displayText = (value, field) => {
+  if (value === null || value === undefined) return ''
+  if (typeof value === 'number') return Number.isInteger(value) ? String(value) : String(Number(value.toPrecision(12)))
+  const s = String(value)
+  return HTML_LIKE.test(s) ? plainText(s) : s
+}
+// 删除确认里点名的记录：第一个有值的文字列
+const recordLabel = (row) => {
+  const f = columnFields.value.find((x) => PLAIN_TYPES.includes(x.type) && x.prop !== 'id' && row[x.prop] !== null && row[x.prop] !== undefined && row[x.prop] !== '')
+  const text = f ? displayText(row[f.prop], f) : ''
+  return text ? `「${text}」` : `#${row.id}`
+}
+
 const getTagType = (value) => {
   const map = { 0: 'danger', 1: 'success', 2: 'warning', 3: 'info' }
   return map[value] || 'info'
@@ -338,10 +376,12 @@ const loadList = async () => {
     const res = await api.get(apiPath('list'), { params })
     list.value = res.data?.list || res.data || []
     total.value = res.count || res.data?.total || list.value.length
+    loadError.value = false
   } catch (e) {
-    // 接口不存在时显示空列表
+    // 具体原因由请求层提示；这里只把状态记成「加载失败」，不显示成「暂无数据」
     list.value = []
     total.value = 0
+    loadError.value = true
   } finally {
     loading.value = false
   }
@@ -395,28 +435,24 @@ const handleEdit = (row) => {
   dialogVisible.value = true
 }
 
-// Delete
+// Delete（确认框点名记录；请求失败的具体原因由请求层提示，这里不再叠加一句笼统提示）
 const handleDelete = async (row) => {
   try {
-    await ElMessageBox.confirm('确定删除这条记录吗？', '确认', { type: 'warning' })
+    await ElMessageBox.confirm(`确定删除 ${recordLabel(row)} 吗？删除后无法恢复。`, '删除确认', { type: 'warning', confirmButtonText: '删除' })
     await api.post(apiPath('delete'), { id: row.id })
     ElMessage.success('已删除')
     loadList()
-  } catch (e) {
-    if (e !== 'cancel') ElMessage.error('删除失败')
-  }
+  } catch (e) { /* 取消，或已由请求层提示 */ }
 }
 
 const handleBatchDelete = async () => {
   try {
-    await ElMessageBox.confirm(`确定删除所选的 ${selected.value.length} 条记录吗？`, '确认', { type: 'warning' })
+    await ElMessageBox.confirm(`确定删除所选的 ${selected.value.length} 条记录吗？删除后无法恢复。`, '删除确认', { type: 'warning', confirmButtonText: '删除' })
     const ids = selected.value.map(r => r.id)
     await api.post(apiPath('batchDelete'), { ids })
     ElMessage.success('已删除')
     loadList()
-  } catch (e) {
-    if (e !== 'cancel') ElMessage.error('删除失败')
-  }
+  } catch (e) { /* 取消，或已由请求层提示 */ }
 }
 
 // Batch Status
@@ -426,7 +462,7 @@ const handleBatchStatus = async (status) => {
     await api.post(apiPath('batchStatus'), { ids: selected.value.map(r => r.id), status })
     ElMessage.success('状态已更新')
     loadList()
-  } catch (e) { if (e !== 'cancel') ElMessage.error('操作失败') }
+  } catch (e) { /* 取消，或已由请求层提示 */ }
 }
 
 // Import
@@ -471,7 +507,7 @@ const handleSubmit = async () => {
     dialogVisible.value = false
     loadList()
   } catch (e) {
-    if (e !== 'cancel') ElMessage.error('操作失败')
+    // 校验不过时表单里已有红字提示，请求失败的原因由请求层提示——不再叠加一句笼统的「操作失败」
   } finally {
     submitting.value = false
   }
@@ -511,7 +547,8 @@ const handleExport = async () => {
     URL.revokeObjectURL(url)
     ElMessage.success('导出成功')
   } catch (e) {
-    ElMessage.error('导出失败')
+    // 请求失败的原因由请求层提示；只有生成本地文件时的错误才在这里提示
+    if (!e?.businessCode && !e?.response) ElMessage.error('导出失败')
   }
 }
 

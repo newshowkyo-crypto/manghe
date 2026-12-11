@@ -191,8 +191,14 @@ function buildWhere(query, columns) {
   const params = [];
   for (const col of columns) {
     if (query[col.name] !== undefined && query[col.name] !== '') {
-      where.push(`${col.name} = ?`);
-      params.push(query[col.name]);
+      // 文本列按「包含」匹配（手机号片段、名称关键字），% 与 _ 按字面处理；其它类型保持精确相等
+      if (/\b(TEXT|CHAR|CLOB)\b/i.test(col.type || '')) {
+        where.push(`${col.name} LIKE ? ESCAPE '\\'`);
+        params.push('%' + String(query[col.name]).replace(/[\\%_]/g, (c) => '\\' + c) + '%');
+      } else {
+        where.push(`${col.name} = ?`);
+        params.push(query[col.name]);
+      }
     }
   }
   return { where: where.length ? 'WHERE ' + where.join(' AND ') : '', params };
