@@ -1,5 +1,8 @@
 <template>
   <div class="security-protect-config">
+    <el-alert class="not-wired" type="warning" show-icon :closable="false"
+      title="这一页的设置目前只会保存，不会生效"
+      description="接口不读取这里的阈值；风控相关的设置请在「MX 风控」与「配置中心」里维护。" />
     <el-tabs v-model="activeTab" type="border-card">
       <!-- 签名Configuration -->
       <el-tab-pane label="签名配置" name="signature">
@@ -212,14 +215,10 @@ onMounted(async () => {
 const handleSave = async () => {
   saving.value = true
   try {
-    const res = await api.post('/config/security_protect', config.value)
-    if (res.code === 200) {
-      ElMessage.success('ConfigurationSaveSuccess')
-    } else {
-      ElMessage.error(res.msg || 'SaveFailed')
-    }
+    await api.post('/config/security_protect', config.value)
+    ElMessage.success('已保存')
   } catch (e) {
-    ElMessage.error('SaveFailed: ' + e.message)
+    // 原因由请求层提示
   } finally {
     saving.value = false
   }
@@ -234,6 +233,7 @@ const handleReset = () => {
 .security-protect-config {
   padding: 20px;
 }
+.not-wired { margin-bottom: 16px; }
 
 .config-form {
   max-width: 800px;

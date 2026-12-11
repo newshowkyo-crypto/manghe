@@ -9,21 +9,21 @@
       </template>
       <el-table :data="list" border v-loading="loading">
         <el-table-column prop="id" label="ID" width="60" />
-        <el-table-column prop="version_code" label="Version" width="140" />
-        <el-table-column prop="name" label="Name" width="140" />
-        <el-table-column prop="odds_group_id" label="ProbabilityGroupID" width="100" />
-        <el-table-column prop="rate_sum" label="ProbabilityTotaland" width="100" />
-        <el-table-column prop="snapshot_hash" label="Snapshot Hash" width="180" show-overflow-tooltip />
-        <el-table-column prop="is_active" label="状态" width="80">
+        <el-table-column prop="version_code" label="版本号" width="140" />
+        <el-table-column prop="name" label="名称" min-width="140" show-overflow-tooltip />
+        <el-table-column prop="odds_group_id" label="概率组 ID" width="100" />
+        <el-table-column prop="rate_sum" label="概率总和" width="100" />
+        <el-table-column prop="snapshot_hash" label="快照哈希" min-width="180" show-overflow-tooltip />
+        <el-table-column prop="is_active" label="状态" width="90">
           <template #default="{ row }">
             <el-tag :type="row.is_active === 1 ? 'success' : 'info'">
-              {{ row.is_active === 1 ? 'EffectiveMedium' : 'Inactive' }}
+              {{ row.is_active === 1 ? '生效中' : '未生效' }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="operator" label="ActionsUser" width="100" />
-        <el-table-column prop="effective_time" label="EffectiveTime" width="160" />
-        <el-table-column prop="created_at" label="Created At" width="160" />
+        <el-table-column prop="operator" label="操作人" width="100" show-overflow-tooltip />
+        <el-table-column prop="effective_time" label="生效时间" width="160" />
+        <el-table-column prop="created_at" label="创建时间" width="160" />
       </el-table>
       <el-pagination
         v-if="total > 0"

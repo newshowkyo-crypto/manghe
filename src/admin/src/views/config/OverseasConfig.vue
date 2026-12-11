@@ -1,5 +1,8 @@
 <template>
   <div class="overseas-config">
+    <el-alert class="not-wired" type="warning" show-icon :closable="false"
+      title="这一页的设置目前只会保存，不会生效"
+      description="前台与接口都不读取这里的值；生效中的配置以「配置中心」「基础设施中心」「真实凭证」为准。" />
     <el-tabs v-model="activeTab" type="border-card">
       <!-- 站点Configuration -->
       <el-tab-pane label="站点配置" name="site">
@@ -410,14 +413,10 @@ onMounted(async () => {
 const handleSave = async () => {
   saving.value = true
   try {
-    const res = await api.post('/config/overseas', config.value)
-    if (res.code === 200) {
-      ElMessage.success('ConfigurationSaveSuccess')
-    } else {
-      ElMessage.error(res.msg || 'SaveFailed')
-    }
+    await api.post('/config/overseas', config.value)
+    ElMessage.success('已保存')
   } catch (e) {
-    ElMessage.error('SaveFailed: ' + e.message)
+    // 原因由请求层提示
   } finally {
     saving.value = false
   }
@@ -432,6 +431,7 @@ const handleReset = () => {
 .overseas-config {
   padding: 20px;
 }
+.not-wired { margin-bottom: 16px; }
 
 .config-form {
   max-width: 800px;
