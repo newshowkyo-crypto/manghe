@@ -94,7 +94,8 @@ const savePermissions = async () => {
     })
     ElMessage.success('权限已保存')
   } catch (e) {
-    ElMessage.error('权限保存失败')
+    // 接口拒绝的原因拦截器已提示，这里只兜非接口错误
+    if (!e?.businessCode && !e?.response) ElMessage.error('权限保存失败')
   }
 }
 

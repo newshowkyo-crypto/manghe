@@ -71,12 +71,25 @@
         </div>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="statusVisible" :title="statusTarget && statusTarget.status === 1 ? '停用账号' : '启用账号'" width="420px">
+      <p v-if="statusTarget" style="line-height: 1.7">
+        {{ statusTarget.status === 1
+          ? `确定停用会员 #${statusTarget.id}（${statusTarget.nickname || statusTarget.mobile}）？停用后对方立即无法登录和下单。`
+          : `确定恢复会员 #${statusTarget.id}（${statusTarget.nickname || statusTarget.mobile}）的正常使用？` }}
+      </p>
+      <template #footer>
+        <el-button @click="statusVisible = false">取消</el-button>
+        <el-button :type="statusTarget && statusTarget.status === 1 ? 'danger' : 'primary'" :loading="statusSaving" @click="confirmStatus">
+          {{ statusTarget && statusTarget.status === 1 ? '停用' : '启用' }}
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage, ElMessageBox } from 'element-plus'
 import api from '../../utils/api'
 
 const router = useRouter()
@@ -117,21 +130,25 @@ const goPage = (path, memberId) => {
 }
 
 // 停用 / 启用只改状态列：停用后对方立即无法登录和下单（接口按状态拒绝）；资金列只能走专用接口，这里碰不到
-const toggleStatus = async (row) => {
-  const next = row.status === 1 ? 0 : 1
-  const who = `会员 #${row.id}（${row.nickname || row.mobile}）`
+const statusVisible = ref(false)
+const statusTarget = ref(null)
+const statusSaving = ref(false)
+
+const toggleStatus = (row) => {
+  statusTarget.value = row
+  statusVisible.value = true
+}
+
+const confirmStatus = async () => {
+  const row = statusTarget.value
+  if (!row) return
+  statusSaving.value = true
   try {
-    await ElMessageBox.confirm(
-      next === 0 ? `确定停用${who}？停用后对方立即无法登录和下单。` : `确定恢复${who}的正常使用？`,
-      next === 0 ? '停用账号' : '启用账号',
-      { type: 'warning' }
-    )
-  } catch (e) { return }
-  try {
-    await api.post('/member/update', { id: row.id, status: next })
-    ElMessage.success(next === 0 ? '已停用' : '已启用')
+    await api.post('/member/update', { id: row.id, status: row.status === 1 ? 0 : 1 })
+    statusVisible.value = false
     await loadList()
   } catch (e) { /* 原因由请求层提示 */ }
+  statusSaving.value = false
 }
 
 const loadList = async () => {

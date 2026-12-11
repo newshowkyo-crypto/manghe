@@ -186,7 +186,7 @@ async function publish(row) {
     if (res.code === 200) ElMessage.success('已上架（守卫通过）')
     else ElMessage.error(res.msg || '上架被守卫拒绝')
     load()
-  } catch (e) { if (e !== 'cancel') ElMessage.error('操作失败') }
+  } catch { /* 守卫拒绝的原因由拦截器提示；取消不提示 */ }
 }
 async function unpublish(row) {
   try {
@@ -194,7 +194,7 @@ async function unpublish(row) {
     await api.post('/blind_box/batchStatus', { ids: [row.id], status: 0 })
     ElMessage.success('已下架')
     load()
-  } catch (e) { if (e !== 'cancel') ElMessage.error('操作失败') }
+  } catch { /* 失败由拦截器提示；取消不提示 */ }
 }
 
 // ---- 概率槽位 ----
@@ -224,7 +224,7 @@ async function openSlots(row) {
       for (const r2 of slotRows.value) r2.goods_image = imgMap[r2.bg_id] || null
     } catch { /* 图缺失不阻塞编辑 */ }
     slotsVisible.value = true
-  } catch { ElMessage.error('槽位加载失败') }
+  } catch { /* 失败原因由拦截器提示 */ }
 }
 async function saveSlots() {
   savingSlots.value = true

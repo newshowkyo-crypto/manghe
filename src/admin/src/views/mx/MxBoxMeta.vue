@@ -82,7 +82,6 @@ async function save() {
   try {
     const r = await api.post(`/boxmeta/${boxId.value}`, { price_cents: price.value, items: rows.value.map((r) => ({ bg_id: r.bg_id, odds_bps: r.odds_bps, value_cents: r.value_cents, cashout_rate_bps: r.cashout_rate_bps, fulfill_type: r.fulfill_type })) })
     if (r.code === 200) ElMessage.success('已保存（EV 校验通过）')
-    else ElMessage.error(r.msg)
   } catch (e) { /* interceptor（无权限/网络） */ }
   saving.value = false
 }

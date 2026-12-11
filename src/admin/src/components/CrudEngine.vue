@@ -485,10 +485,13 @@ const handleImport = () => {
         return row
       })
       const res = await api.post(apiPath('import'), { rows })
-      ElMessage.success(res.msg || '导入成功')
+      const { inserted = 0, failed = 0 } = res.data || {}
+      if (failed) ElMessage.warning(`导入完成：${inserted} 条成功，${failed} 条失败，请核对后重新导入失败的行`)
+      else ElMessage.success(`导入完成：${inserted} 条成功`)
       loadList()
     } catch (err) {
-      ElMessage.error('导入失败：' + err.message)
+      // 接口拒绝的原因拦截器已提示，这里只兜非接口错误
+      if (!err?.businessCode && !err?.response) ElMessage.error('导入失败：' + err.message)
     }
   }
   input.click()
