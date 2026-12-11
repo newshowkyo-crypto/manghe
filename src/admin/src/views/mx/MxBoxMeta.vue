@@ -13,7 +13,7 @@
           </el-form-item>
           <el-form-item>
             <el-tag :type="previewEv.ok ? 'success' : 'danger'">
-              EV: {{ previewEv.ev }} · Σodds: {{ previewSum }}/10000 · {{ previewEv.ok ? '有效' : 'IN有效' }}
+              EV: {{ previewEv.ev }} · Σodds: {{ previewSum }}/10000 · {{ previewEv.ok ? '有效' : '无效' }}
             </el-tag>
           </el-form-item>
         </el-form>
@@ -33,7 +33,7 @@
           <el-table-column label="fulfill_type" width="150">
             <template #default="{ row }">
               <el-select v-model="row.fulfill_type" size="small">
-                <el-option label="digital" value="digital" /><el-option label="stock" value="stock" /><el-option label="dropship" value="dropship" />
+                <el-option label="digital 数字发货" value="digital" /><el-option label="stock 囤货" value="stock" /><el-option label="dropship 代发" value="dropship" />
               </el-select>
             </template>
           </el-table-column>

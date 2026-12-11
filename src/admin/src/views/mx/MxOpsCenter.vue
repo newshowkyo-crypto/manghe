@@ -70,7 +70,7 @@ const probeDns = async () => {
   try {
     const r = await api.post('/infra/dns-probe', { host: dnsHost.value })
     const d = r.data
-    dnsResult.value = d.resolved ? ('已解析： ' + JSON.stringify(d.records)) : ('未解析 (' + (d.code || '?') + ') — sonda informativa, el cambio real es del registrador')
+    dnsResult.value = d.resolved ? ('已解析： ' + JSON.stringify(d.records)) : ('未解析（' + (d.code || '?') + '）：探测结果仅供参考，实际变更需在注册商处完成')
   } catch (e) { /* interceptor */ }
   probing.value = false
 }

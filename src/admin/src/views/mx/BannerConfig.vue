@@ -39,12 +39,12 @@ onMounted(async () => {
   try {
     const r = await api.get('/banners')
     rows.value = (r.data && r.data.banners) || []
-    // N38：比例与建议尺寸说明（西语）
+    // N38：比例与建议尺寸说明
     const ratio = (r.data && r.data.ratio) || '16 / 9'
     const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(ratio))
     const w = 1280
     const h = m ? Math.round(w * Number(m[2]) / Number(m[1])) : 720
-    比例.value = `比例: ${ratio} · 建议尺寸： ${w} × ${h} px · 图片居中裁剪, no se estira.`
+    比例.value = `比例: ${ratio} · 建议尺寸： ${w} × ${h} px · 图片居中裁剪，不会拉伸。`
   } catch (e) { /* interceptor */ }
 })
 

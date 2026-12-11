@@ -6,7 +6,7 @@
         <el-button size="small" style="float:right" @click="exportCsv">导出 CSV</el-button>
       </template>
       <el-table :data="list" v-loading="loading" size="small">
-        <el-table-column prop="key" label="Key" width="180" />
+        <el-table-column prop="key" label="标识" width="180" />
         <el-table-column prop="name" label="名称" width="200" />
         <el-table-column prop="category" label="分类" width="100" />
         <el-table-column label="启用" width="80">

@@ -5,12 +5,12 @@
       <div class="role-list">
         <div class="role-item" v-for="role in roles" :key="role.id" :class="{ active: currentRole?.id === role.id }" @click="selectRole(role)">
           <span class="role-name">{{ role.name }}</span>
-          <el-tag size="small" :type="role.status === 1 ? 'success' : 'danger'">{{ role.status === 1 ? 'Activo' : 'In已启用' }}</el-tag>
+          <el-tag size="small" :type="role.status === 1 ? 'success' : 'danger'">{{ role.status === 1 ? '启用' : '已停用' }}</el-tag>
         </div>
       </div>
       <div class="permission-tree">
         <div class="tree-header">
-          <h3>的权限 {{ currentRole?.name || '—' }}</h3>
+          <h3>{{ currentRole?.name || '—' }} 的权限</h3>
           <el-button type="primary" @click="savePermissions" :disabled="!currentRole">保存</el-button>
         </div>
         <el-tree
