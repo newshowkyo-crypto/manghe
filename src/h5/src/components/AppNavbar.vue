@@ -23,9 +23,9 @@ function onBack() {
     :class="{ 'is-fixed': fixed }"
     :style="{ background: bgColor, color: textColor }"
   >
-    <div class="app-navbar__left" @tap="onBack">
+    <button type="button" :disabled="!back" class="app-navbar__left" :aria-label="$t('common.back')" @click="onBack">
       <span v-if="back" class="app-navbar__back">‹</span>
-    </div>
+    </button>
     <h1 class="app-navbar__title ellipsis">{{ title }}</h1>
     <div class="app-navbar__right"><slot name="right" /></div>
   </header>
@@ -44,6 +44,9 @@ function onBack() {
 }
 .app-navbar.is-fixed { position: sticky; top: 0; box-shadow: 0 1px 0 var(--divider); }
 .app-navbar__left {
+  background: transparent;
+  border: 0;
+  color: inherit;
   /* 返回键命中区 44×44（负外边距抵消，标题仍居中） */
   width: 44px;
   min-height: 44px;

@@ -27,6 +27,6 @@ export default {
 </script>
 
 <style scoped>
-.countdown { font-weight: 700; color: var(--danger); margin: 10px 0; font-size: 16px; }
+.countdown { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--danger); margin: 10px 0; font-size: 16px; }
 .countdown.expired { color: var(--text-secondary); font-weight: 400; }
 </style>

@@ -44,9 +44,10 @@ export default {
   position: sticky;
   top: 0;
   z-index: 9995;
-  /* 渐变亮端用深紫：黄色倒计时压 #7c3aed 只有 4.32:1，压 #5b21b6 为 6.81:1 */
   background: linear-gradient(90deg, #5b21b6, #4c1d95);
   color: #fde047;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
   font-weight: 900;
   font-size: 16px;
   text-align: center;

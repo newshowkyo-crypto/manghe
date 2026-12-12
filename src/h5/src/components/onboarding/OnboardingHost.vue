@@ -21,7 +21,7 @@
 
     <!-- T+5min 未充逼充横幅（券锁定中）：点条身或「Recargar」去充值并立即收起；不点则 10 秒自动收起 -->
     <div v-else-if="urgeTurn && !dismissed.urge" class="ob-urge" :style="barStyle" @click="dismiss('urge'); $router.push('/pay/mx')">
-      Tus {{ fmtMinor(2000) }} expiran en <b>{{ lockLeft }}</b> — recarga para abrir la caja Premium
+      <span>Tus {{ fmtMinor(2000) }} expiran en <b>{{ lockLeft }}</b> — recarga para abrir la caja Premium</span>
       <button class="ob-mini" :aria-label="$t('common.close')" @click.stop="dismiss('urge')"><van-icon name="cross" /></button>
       <button class="ob-charge" @click.stop="dismiss('urge'); $router.push('/pay/mx')">Recargar</button>
     </div>
@@ -169,10 +169,9 @@ export default {
 </script>
 
 <style scoped>
-.ob-splash { position: fixed; inset: 0; background: radial-gradient(circle at 50% 40%, rgba(253,224,71,.25), rgba(0,0,0,.75)); display: flex; align-items: center; justify-content: center; z-index: 9994; }
-.ob-card { background: linear-gradient(160deg,#fff8dc,#fff); border-radius: 18px; padding: 30px 26px; max-width: 340px; width: 88%; text-align: center; box-shadow: 0 20px 60px rgba(253,224,71,.35); }
+.ob-splash { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 9994; }
+.ob-card { background: var(--bg-card-solid); max-height: 90dvh; overflow: auto; border-radius: 18px; padding: 30px 26px; max-width: 340px; width: 88%; text-align: center; box-shadow: var(--shadow-float); }
 /* 暗色主题卡片随主题变深，卡内随主题取值的文字令牌才压得住 */
-[data-theme='dark'] .ob-card { background: var(--bg-card-solid); }
 .ob-rays { font-size: 52px; animation: obSpin 2.4s linear infinite; }
 @keyframes obSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .ob-card h2 { color: var(--brand-primary-text); font-size: 24px; margin: 8px 0 4px; }
@@ -181,9 +180,12 @@ export default {
 .ob-btn { width: 100%; min-height: 48px; background: var(--brand-primary); color: var(--c-on-light); border: none; border-radius: 12px; padding: 12px 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
 .ob-skip { min-height: 44px; padding: 0 16px; background: none; border: none; color: var(--text-secondary); margin-top: 10px; font-size: 13px; cursor: pointer; }
 /* 三条浮条的 bottom 只是兜底值：实际位置由 placeBar 按当前页面底部固定栏的高度实测后内联给出 */
-.ob-guide { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #7c3aed; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.ob-guide, .ob-urge, .ob-boost { max-width: 476px; margin-inline: auto; line-height: 1.45; overflow-wrap: anywhere; }
+.ob-guide { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #292532; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .ob-urge { position: fixed; left: 12px; right: 12px; bottom: 12px; background: #fff3c4; color: var(--c-on-light); border-radius: 12px; padding: 12px 14px; font-size: 13px; z-index: 9975; display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
-.ob-charge { margin-left: auto; background: var(--brand-primary); color: var(--c-on-light); border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+.ob-urge { flex-wrap: wrap; }
+.ob-urge span { flex: 1 1 168px; }
+.ob-charge { min-height: 44px; margin-left: auto; background: var(--brand-primary); color: var(--c-on-light); border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
 .ob-boost { position: fixed; left: 12px; right: 12px; bottom: 12px; background: var(--c-solid-success); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; z-index: 9975; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 /* 关闭按钮：padding 把触控区撑到 ≥32×32，负 margin 抵消，不撑高浮条 */
 .ob-mini { margin: -8px 0 -8px auto; padding: 8px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; background: none; border: none; color: inherit; cursor: pointer; }

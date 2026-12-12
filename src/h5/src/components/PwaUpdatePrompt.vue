@@ -1,25 +1,26 @@
 <template>
-  <div v-if="showPrompt" class="pwa-update-mask">
-    <div class="pwa-update-dialog">
-      <div class="pwa-update-icon">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 12a9 9 0 1 1-9-9" />
-          <path d="M21 3v6h-6" />
-          <path d="M12 8v4l3 3" />
-        </svg>
-      </div>
-      <h3 class="pwa-update-title">{{ $t('pwa.update_title') }}</h3>
-      <p class="pwa-update-message">{{ $t('pwa.update_message') }}</p>
-      <div class="pwa-update-actions">
-        <button class="pwa-update-btn-primary" @click="handleUpdate">
-          {{ $t('pwa.update_now') }}
-        </button>
-        <button class="pwa-update-btn-secondary" @click="handleLater">
-          {{ $t('pwa.update_later') }}
-        </button>
-      </div>
+  <dialog v-if="showPrompt" class="pwa-update-dialog"
+    aria-labelledby="pwa-update-title"
+    @vue:mounted="({ el }) => el.showModal()"
+    @cancel.prevent="handleLater">
+    <div class="pwa-update-icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12a9 9 0 1 1-9-9" />
+        <path d="M21 3v6h-6" />
+        <path d="M12 8v4l3 3" />
+      </svg>
     </div>
-  </div>
+    <h3 id="pwa-update-title" class="pwa-update-title">{{ $t('pwa.update_title') }}</h3>
+    <p class="pwa-update-message">{{ $t('pwa.update_message') }}</p>
+    <div class="pwa-update-actions">
+      <button class="pwa-update-btn-primary" @click="handleUpdate">
+        {{ $t('pwa.update_now') }}
+      </button>
+      <button class="pwa-update-btn-secondary" @click="handleLater">
+        {{ $t('pwa.update_later') }}
+      </button>
+    </div>
+  </dialog>
 </template>
 
 <script setup>
@@ -90,21 +91,14 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.pwa-update-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  animation: fadeIn 0.3s ease;
-}
-
+.pwa-update-dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .pwa-update-dialog {
+  margin: auto;
+  border: none;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
   background: #fff;
   border-radius: 16px;
   padding: 32px 24px;
@@ -152,7 +146,7 @@ onUnmounted(() => {
   padding: 12px 24px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(135deg, #FFA933 0%, #FF7A45 100%);
+  background: var(--brand-primary);
   color: var(--c-on-light);
   font-size: 16px;
   font-weight: 500;
@@ -179,11 +173,6 @@ onUnmounted(() => {
 
 .pwa-update-btn-secondary:active {
   background: #f5f5f5;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 @keyframes popIn {

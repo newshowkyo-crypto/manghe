@@ -10,7 +10,7 @@
     decoding="async"
     @error="onError"
   />
-  <div v-else class="img-fallback" :style="fallbackStyle">
+  <div v-else class="img-fallback" :class="$attrs.class" :style="[fallbackStyle, $attrs.style]" :role="alt ? 'img' : undefined" :aria-label="alt || undefined">
     <van-icon name="gift-o" class="ifb-icon" />
     <span v-if="label" class="ifb-label">{{ label }}</span>
   </div>
@@ -68,5 +68,5 @@ export default {
 <style scoped>
 .img-fallback { color: #fff; overflow: hidden; }
 .ifb-icon { font-size: 28px; }
-.ifb-label { font-size: 11px; font-weight: 700; text-align: center; padding: 0 6px; }
+.ifb-label { font-size: 13px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; text-align: center; padding: 0 6px; }
 </style>

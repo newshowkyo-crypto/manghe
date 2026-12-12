@@ -1,35 +1,36 @@
 <template>
-  <div v-if="showInstallPrompt" class="pwa-install-mask">
-    <div class="pwa-install-dialog">
-      <div class="pwa-install-icon">
-        <img src="/icons/icon-192x192.png" alt="Caja Misteriosa MX" width="72" height="72" />
+  <dialog v-if="showInstallPrompt" class="pwa-install-dialog"
+    aria-labelledby="pwa-install-title"
+    @vue:mounted="({ el }) => el.showModal()"
+    @cancel.prevent="handleDismiss">
+    <div class="pwa-install-icon">
+      <img src="/icons/icon-192x192.png" alt="Caja Misteriosa MX" width="72" height="72" />
+    </div>
+    <h3 id="pwa-install-title" class="pwa-install-title">{{ $t('pwa.install_title') }}</h3>
+    <p class="pwa-install-message">{{ $t('pwa.install_message') }}</p>
+    <div class="pwa-install-steps">
+      <div class="pwa-install-step">
+        <span class="step-number">1</span>
+        <span class="step-text">{{ $t('pwa.install_step1') }}</span>
       </div>
-      <h3 class="pwa-install-title">{{ $t('pwa.install_title') }}</h3>
-      <p class="pwa-install-message">{{ $t('pwa.install_message') }}</p>
-      <div class="pwa-install-steps">
-        <div class="pwa-install-step">
-          <span class="step-number">1</span>
-          <span class="step-text">{{ $t('pwa.install_step1') }}</span>
-        </div>
-        <div class="pwa-install-step">
-          <span class="step-number">2</span>
-          <span class="step-text">{{ $t('pwa.install_step2') }}</span>
-        </div>
-        <div class="pwa-install-step">
-          <span class="step-number">3</span>
-          <span class="step-text">{{ $t('pwa.install_step3') }}</span>
-        </div>
+      <div class="pwa-install-step">
+        <span class="step-number">2</span>
+        <span class="step-text">{{ $t('pwa.install_step2') }}</span>
       </div>
-      <div class="pwa-install-actions">
-        <button class="pwa-install-btn-primary" @click="handleInstall">
-          {{ $t('pwa.install_now') }}
-        </button>
-        <button class="pwa-install-btn-secondary" @click="handleDismiss">
-          {{ $t('pwa.install_later') }}
-        </button>
+      <div class="pwa-install-step">
+        <span class="step-number">3</span>
+        <span class="step-text">{{ $t('pwa.install_step3') }}</span>
       </div>
     </div>
-  </div>
+    <div class="pwa-install-actions">
+      <button class="pwa-install-btn-primary" @click="handleInstall">
+        {{ $t('pwa.install_now') }}
+      </button>
+      <button class="pwa-install-btn-secondary" @click="handleDismiss">
+        {{ $t('pwa.install_later') }}
+      </button>
+    </div>
+  </dialog>
 </template>
 
 <script setup>
@@ -93,21 +94,14 @@ function handleDismiss() {
 </script>
 
 <style scoped>
-.pwa-install-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  animation: fadeIn 0.3s ease;
-}
-
+.pwa-install-dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .pwa-install-dialog {
+  margin: auto;
+  border: none;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
   background: #fff;
   border-radius: 16px;
   padding: 32px 24px;
@@ -169,7 +163,7 @@ function handleDismiss() {
 .step-number {
   width: 24px;
   height: 24px;
-  background: linear-gradient(135deg, #FFA933 0%, #FF7A45 100%);
+  background: var(--brand-primary);
   color: var(--c-on-light);
   border-radius: 50%;
   display: flex;
@@ -191,7 +185,7 @@ function handleDismiss() {
   padding: 12px 24px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(135deg, #FFA933 0%, #FF7A45 100%);
+  background: var(--brand-primary);
   color: var(--c-on-light);
   font-size: 16px;
   font-weight: 500;
@@ -218,11 +212,6 @@ function handleDismiss() {
 
 .pwa-install-btn-secondary:active {
   background: #f5f5f5;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 @keyframes popIn {
