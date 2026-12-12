@@ -14,11 +14,11 @@
       <van-button type="primary" block :loading="loading" @click="create">Crear sala (8 jugadores)</van-button>
       <div class="rooms">
         <h4>Salas abiertas</h4>
-        <div v-for="r in rooms" :key="r.room_id" class="room-row" @click="$router.push('/br/' + r.room_id)">
+        <button type="button" v-for="r in rooms" :key="r.room_id" class="room-row" @click="$router.push('/br/' + r.room_id)">
           <span>{{ r.room_id.slice(0, 10) }}…</span>
           <span>{{ r.joined }}/{{ r.n_players }}</span>
           <b>{{ fmt(r.entry_fee_cents) }}</b>
-        </div>
+        </button>
       </div>
     </div>
   </div>
@@ -65,13 +65,12 @@ export default {
 
 <style scoped>
 .content { padding: 14px; }
-/* 渐变亮端用深紫：黄字 .pot 压 #7c3aed 只有 4.32:1、75% 不透明度的 .comm 只有 3.88:1，压 #5b21b6 分别为 6.81 / 5.69 */
-.hero { background: linear-gradient(160deg, #5b21b6, #312e81); color: #fff; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 14px; }
+.hero { background: linear-gradient(160deg, #5b21b6, #312e81); color: #fff; border-radius: 16px; padding: 22px; text-align: center; margin-bottom: 16px; }
 .quedan { font-size: 30px; font-weight: 900; }
 .pot { font-size: 16px; margin: 8px 0 4px; color: #fde047; font-weight: 800; }
-.comm { font-size: 11px; opacity: .75; }
+.comm { font-size: 13px; line-height: 1.5; }
 .rooms { margin-top: 14px; }
 /* 标题与房间行里的文字原先靠继承 body 的文字色：显式写成令牌，暗色主题下不依赖继承 */
 .rooms h4 { margin: 0 0 8px; color: var(--text-primary); }
-.room-row { display: flex; justify-content: space-between; background: var(--bg-card-solid); border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; cursor: pointer; font-size: 13px; color: var(--text-primary); }
+.room-row { font: inherit; background: var(--bg-card-solid); color: var(--text-primary); border: none; width: 100%; gap: 8px; text-align: start; overflow-wrap: anywhere; display: flex; align-items: center; flex-wrap: wrap; min-height: 48px; justify-content: space-between; border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; cursor: pointer; font-size: 14px; }
 </style>

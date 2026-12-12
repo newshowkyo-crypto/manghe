@@ -45,7 +45,7 @@
     <!-- 箱号列表 -->
     <div v-else class="xiang-list">
       <div
-        class="xiang-item"
+        class="xiang-item" role="button" tabindex="0" @keydown.enter.self.prevent="$event.currentTarget.click()" @keydown.space.self.prevent="$event.currentTarget.click()" :aria-pressed="selectedXiang === x"
         :class="{ active: selectedXiang === x }"
         v-for="x in xiangList"
         :key="x"

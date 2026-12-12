@@ -9,10 +9,10 @@
       </div>
       <div class="card">
         <h3>Objetivo</h3>
-        <div v-for="t in targets" :key="t.bg_id" class="target" :class="{ active: targetBgId === t.bg_id }" @click="targetBgId = t.bg_id">
+        <button type="button" :aria-pressed="targetBgId === t.bg_id" v-for="t in targets" :key="t.bg_id" class="target" :class="{ active: targetBgId === t.bg_id }" @click="targetBgId = t.bg_id">
           <span>{{ t.name }}</span>
           <b>{{ mxMoney(t.mx.value_cents) }}</b>
-        </div>
+        </button>
       </div>
       <div class="chance" v-if="q">Probabilidad: <b>{{ (q.chance_bps / 100).toFixed(2) }}%</b></div>
       <van-button type="primary" block :disabled="!q" :loading="loading" @click="doRoll">MEJORAR</van-button>
@@ -67,7 +67,7 @@ export default {
 .card h3 { margin: 0 0 8px; font-size: 14px; }
 .pk { font-weight: 700; }
 .pv { color: var(--success); font-weight: 700; }
-.target { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid var(--border-color-strong); border-radius: 8px; margin-bottom: 6px; cursor: pointer; min-height: 44px; }
+.target { font: inherit; background: var(--bg-card-solid); color: var(--text-primary); width: 100%; gap: 8px; text-align: start; overflow-wrap: anywhere; display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1px solid var(--border-color-strong); border-radius: 8px; margin-bottom: 6px; cursor: pointer; min-height: 44px; }
 .target.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); }
 .chance { text-align: center; font-size: 15px; font-weight: 700; color: var(--brand-primary-text); }
 .res { text-align: center; font-weight: 800; font-size: 16px; }

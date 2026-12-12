@@ -34,13 +34,13 @@
     <!-- 礼物选择网格 -->
     <div v-else class="gift-grid">
       <div
-        class="gift-item"
+        class="gift-item" role="button" tabindex="0" @keydown.enter.self.prevent="$event.currentTarget.click()" @keydown.space.self.prevent="$event.currentTarget.click()" :aria-pressed="isSelected(g)"
         :class="{ active: isSelected(g) }"
         v-for="g in giftList"
         :key="g.id"
         @click="toggleSelect(g)"
       >
-        <img :src="g.goods_image || placeholder" class="gift-img" />
+        <img :src="g.goods_image || placeholder" class="gift-img" alt="" />
         <div class="gift-info">
           <div class="gift-name ellipsis">{{ g.goods_name }}</div>
           <div class="gift-meta">

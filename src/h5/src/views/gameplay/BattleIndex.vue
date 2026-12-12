@@ -5,7 +5,7 @@
       <div class="card">
         <h3>⚔️ Crear batalla</h3>
         <div class="counts">
-          <div v-for="n in [1, 3, 4]" :key="n" class="cnt" :class="{ active: rounds === n }" @click="rounds = n">×{{ n }}</div>
+          <button type="button" :aria-pressed="rounds === n" v-for="n in [1, 3, 4]" :key="n" class="cnt" :class="{ active: rounds === n }" @click="rounds = n">×{{ n }}</button>
         </div>
         <van-button type="primary" block :loading="loading" @click="create">Crear sala</van-button>
       </div>
@@ -56,7 +56,7 @@ export default {
 .card { background: var(--bg-card-solid); border-radius: 12px; padding: 14px; }
 .card h3 { margin: 0 0 10px; }
 .counts { display: flex; gap: 8px; margin-bottom: 10px; }
-.cnt { flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 10px 0; font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.cnt { font: inherit; background: var(--bg-card-solid); color: var(--text-primary); flex: 1; text-align: center; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 10px 0; font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; }
 .cnt.active { border-color: var(--brand-primary-text); color: var(--brand-primary-text); background: var(--brand-primary-light); }
 .mt { margin-top: 10px; }
 </style>

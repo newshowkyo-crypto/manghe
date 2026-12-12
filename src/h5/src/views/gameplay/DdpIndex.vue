@@ -48,7 +48,7 @@
 
     <!-- 卡片列表 -->
     <div v-else class="box-list">
-      <div class="ddp-card" v-for="box in boxList" :key="box.id" @click="goDetail(box.id)">
+      <div class="ddp-card" role="button" tabindex="0" @keydown.enter.self.prevent="$event.currentTarget.click()" @keydown.space.self.prevent="$event.currentTarget.click()" v-for="box in boxList" :key="box.id" @click="goDetail(box.id)">
         <div class="card-left">
           <img :src="box.cover_image || placeholder" class="box-cover" />
         </div>

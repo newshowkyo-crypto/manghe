@@ -53,8 +53,8 @@ export default {
 .sg-page { min-height: 100vh; background: var(--bg-page); }
 .sg-body { padding: 16px; }
 .streak { font-size: 15px; margin-bottom: 12px; }
-.steps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.step { border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 10px 12px; font-size: 13px; min-width: 64px; text-align: center; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.step { background: var(--bg-card-solid); overflow-wrap: anywhere; line-height: 1.5; border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 10px 12px; font-size: 13px; min-width: 64px; text-align: center; }
 .step.done { background: var(--c-solid-success); color: #fff; border-color: var(--c-solid-success); }
 .step.reward { border-color: var(--brand-primary-text); color: var(--brand-primary-text); font-weight: 800; }
 .step.done.reward { color: #fff; }

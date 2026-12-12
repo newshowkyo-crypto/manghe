@@ -6,7 +6,7 @@
       <div class="pot">Premio: {{ mxMoney(st.pool_cents) }}</div>
       <div class="round">Ronda {{ st.round }}</div>
       <div class="elim-log">
-        <div v-for="(e, i) in st.eliminated_log" :key="i" class="elim-row" v-for-fix>
+        <div v-for="(e, i) in st.eliminated_log" :key="i" class="elim-row">
           <span v-for="m in e.eliminated" :key="m">@user{{ m }} eliminado (Ronda {{ e.round }})</span>
         </div>
       </div>
@@ -62,8 +62,8 @@ export default {
 .quedan { text-align: center; font-size: 34px; font-weight: 900; color: var(--danger); }
 .pot, .round { text-align: center; font-weight: 700; color: var(--text-primary); margin: 4px 0; }
 .elim-log { background: #1a1a2e; color: #ff6b6b; border-radius: 10px; padding: 10px; font-size: 12px; margin: 12px 0; max-height: 100px; overflow-y: auto; }
-.players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
-.pl { background: var(--bg-card-solid); border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; gap: 6px; align-items: center; }
-.pl.dead { opacity: .5; text-decoration: line-through; }
+.players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+.pl { overflow-wrap: anywhere; background: var(--bg-card-solid); border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; gap: 6px; align-items: center; }
+.pl.dead { color: var(--text-secondary); text-decoration: line-through; }
 .winner { background: #fff7e6; color: #b45309; border-radius: 10px; padding: 14px; text-align: center; font-weight: 800; }
 </style>

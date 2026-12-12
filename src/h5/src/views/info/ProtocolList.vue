@@ -23,7 +23,7 @@
     <!-- 协议列表 -->
     <div v-else class="list-wrap">
       <div
-        class="protocol-card"
+        class="protocol-card" role="button" tabindex="0" @keydown.enter.self.prevent="$event.currentTarget.click()" @keydown.space.self.prevent="$event.currentTarget.click()"
         v-for="item in list"
         :key="item.type"
         @click="goDetail(item)"

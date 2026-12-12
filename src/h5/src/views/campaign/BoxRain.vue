@@ -4,7 +4,7 @@
     <div class="br-body">
       <p>🏢 Cae una lluvia de cajas gratis en cada hora en punto. ¡20 disponibles por ronda, primero en llegar gana!</p>
       <van-button type="primary" block :loading="loading" @click="claim">Reclamar ahora</van-button>
-      <p class="res" v-if="msg">{{ msg }}</p>
+      <p class="res" role="status" v-if="msg">{{ msg }}</p>
     </div>
   </div>
 </template>
@@ -34,6 +34,7 @@ export default {
 
 <style scoped>
 .br-page { min-height: 100vh; background: var(--bg-page); }
-.br-body { padding: 16px; font-size: 14px; color: var(--text-primary); }
+.br-body { padding: 18px; margin: 12px; border-radius: 16px; background: var(--bg-card-solid); line-height: 1.6; font-size: 15px; color: var(--text-primary); }
+.br-body .van-button { margin-top: 16px; }
 .res { margin-top: 12px; font-weight: 700; color: var(--success); }
 </style>

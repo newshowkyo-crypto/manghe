@@ -30,8 +30,8 @@
             <b class="r-val">{{ fmt(r.value_cents) }}</b>
           </div>
           <div class="r-links">
-            <span class="link" @click="$router.push('/fair/verify?open_id=' + r.open_id)">{{ $t('fo.verify') }}</span>
-            <span class="link" @click="share(r)"> {{ $t('fo.share') }}</span>
+            <button type="button" class="link" @click="$router.push('/fair/verify?open_id=' + r.open_id)">{{ $t('fo.verify') }}</button>
+            <button type="button" class="link" @click="share(r)"> {{ $t('fo.share') }}</button>
           </div>
         </div>
       </div>
@@ -143,10 +143,10 @@ export default {
 .result-card { background: var(--bg-card-solid); border-radius: 12px; padding: 14px; box-shadow: var(--shadow-card); }
 .result-card.top { border: 1px solid #f59e0b; }
 .r-head { display: flex; align-items: center; gap: 8px; }
-.r-name { flex: 1; font-weight: 700; color: var(--text-primary); }
+.r-name { min-width: 0; overflow-wrap: anywhere; flex: 1; font-weight: 700; color: var(--text-primary); }
 .r-val { color: var(--success); }
-.r-links { margin-top: 8px; font-size: 12px; display: flex; gap: 14px; }
-.link { color: var(--info); cursor: pointer; }
+.r-links { margin-top: 8px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.link { font: inherit; background: none; border: none; min-height: 44px; color: var(--info); cursor: pointer; }
 .actions { margin-top: 16px; padding-bottom: 24px; }
 .mt { margin-top: 10px; }
 /* N37 静音开关：可点元素本体 ≥44x44（G-72），图标视觉大小不变，颜色跟随导航栏文字（G-73 两主题达标） */

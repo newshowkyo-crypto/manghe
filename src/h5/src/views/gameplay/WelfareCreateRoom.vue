@@ -39,4 +39,4 @@ async function submit(){if(submitting.value)return;submitting.value=true
   sessionStorage.removeItem(intentKey);sessionStorage.removeItem(selectionKey);showToast(t('welfare.create_success'));router.replace({name:'welfareDetails',params:{id:result.data.id}})
  }catch{showToast(t('common.network_error'))}finally{submitting.value=false}}
 </script>
-<style scoped>.welfare-create{min-height:100vh;background:var(--bg-page);padding-bottom:100px}.gift-section{padding:16px}.selected-gift{display:flex;gap:12px;align-items:center;margin:12px 0}.submit-bar{position:fixed;bottom:0;inset-inline:0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));background:var(--bg-card-solid)}</style>
+<style scoped>.welfare-create{min-height:100vh;background:var(--bg-page);padding-bottom:100px}.gift-section{padding:16px}.selected-gift{display:flex;gap:12px;align-items:center;margin:12px 0}.submit-bar{max-width:500px;margin:auto;position:fixed;bottom:0;inset-inline:0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));background:var(--bg-card-solid)}</style>

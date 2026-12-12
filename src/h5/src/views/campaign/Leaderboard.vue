@@ -34,10 +34,10 @@ export default {
 
 <style scoped>
 .lb-page { min-height: 100vh; background: var(--bg-page); }
-.lb-body { padding: 12px; }
+.lb-body { padding: 6px; margin: 12px; background: var(--bg-card-solid); border-radius: 14px; }
 .row { display: flex; align-items: center; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--divider); font-size: 14px; }
 .rank { width: 32px; font-weight: 800; color: var(--brand-primary-text); }
-.who { width: 80px; }
-.prize { flex: 1; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.amt { color: var(--success); }
+.who { flex: 1; overflow-wrap: anywhere; }
+.prize { flex: 1; color: var(--text-secondary); overflow-wrap: anywhere; }
+.amt { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--success); }
 </style>

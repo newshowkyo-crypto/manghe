@@ -50,7 +50,7 @@
           </div>
         </div>
         <div class="box-info">
-          <div class="box-name ellipsis">{{ box.name }}</div>
+          <button type="button" class="box-name ellipsis" @click.stop="goDetail(box.id)">{{ box.name }}</button>
           <div class="value-range">
             <span class="range-label">{{ $t('lordIndex.pool_value') }}</span>
             <span class="range-value">{{ box.value_range || '¥0 ~ ¥0' }}</span>
@@ -250,6 +250,13 @@ onMounted(loadData)
 }
 .box-info { padding: 8px 10px 10px; }
 .box-name {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  border: none;
+  background: none;
+  text-align: start;
+  cursor: pointer;
   font-size: var(--fs-md);
   font-weight: var(--fw-medium);
   color: var(--text-primary);

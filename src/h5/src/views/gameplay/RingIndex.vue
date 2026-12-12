@@ -68,7 +68,7 @@
           <img :src="box.cover_image || placeholder" class="box-cover" />
         </div>
         <div class="ring-right">
-          <div class="box-name ellipsis">{{ box.name }}</div>
+          <button type="button" class="box-name ellipsis" @click.stop="goDetail(box.id)">{{ box.name }}</button>
           <div class="pk-badge" v-if="box.pk_integer">
             <span class="pk-label">PK</span>
             <span class="pk-value">{{ box.pk_integer }}</span>
@@ -300,6 +300,13 @@ onMounted(loadData)
 }
 .ring-right { flex: 1; min-width: 0; }
 .box-name {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  border: none;
+  background: none;
+  text-align: start;
+  cursor: pointer;
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);
   color: var(--text-primary);
