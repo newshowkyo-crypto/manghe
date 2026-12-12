@@ -1,8 +1,12 @@
 <template>
-  <el-container class="main-layout">
-    <el-aside width="220px" class="sidebar">
-      <div class="logo">盲盒运营后台</div>
-      <el-menu :default-active="$route.path" router>
+  <el-container class="main-layout" @keydown.esc="closeMenu">
+    <div v-if="menuOpen" class="backdrop" @click="closeMenu" />
+    <el-aside width="232px" class="sidebar" id="navigation" :class="{ open: menuOpen }">
+      <div class="logo">
+        盲盒运营后台
+        <button ref="closeButton" class="menu-toggle" aria-label="关闭导航" @click="closeMenu"><el-icon><Close /></el-icon></button>
+      </div>
+      <el-menu :default-active="$route.path" router @select="closeMenu">
         <el-menu-item index="/">
           <el-icon><DataBoard /></el-icon>
           <span>首页</span>
@@ -12,20 +16,25 @@
             <el-icon><Folder /></el-icon>
             <span>{{ module }}</span>
           </template>
-          <el-menu-item
-            v-for="p in pages"
-            :key="p.path"
-            :index="p.path"
-          >
-            {{ p.name }}
-          </el-menu-item>
+          <template v-if="module === '高级设置'">
+            <el-menu-item-group v-for="(items, group) in advancedGroups" :key="group" :title="group">
+              <el-menu-item v-for="p in items" :key="p.path" :index="p.path">{{ p.name }}</el-menu-item>
+            </el-menu-item-group>
+          </template>
+          <template v-else>
+            <el-menu-item v-for="p in pages" :key="p.path" :index="p.path">{{ p.name }}</el-menu-item>
+          </template>
         </el-sub-menu>
       </el-menu>
     </el-aside>
     
-    <el-container>
+    <el-container class="workspace" :inert="menuOpen">
       <el-header class="topbar">
-        <span>{{ adminUser?.nickname || adminUser?.username || 'Admin' }}</span>
+        <button ref="openButton" class="menu-toggle" aria-label="打开导航" aria-controls="navigation" :aria-expanded="menuOpen" @click="openMenu">
+          <el-icon><Menu /></el-icon>
+        </button>
+        <strong class="location">{{ currentPage.name || '页面不存在' }}</strong>
+        <span class="user">{{ adminUser?.nickname || adminUser?.username || 'Admin' }}</span>
         <el-button text @click="pwdVisible = true">修改密码</el-button>
         <el-button text @click="handleLogout">退出登录</el-button>
       </el-header>
@@ -49,16 +58,36 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted } from 'vue'
+import { computed, ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { DataBoard, Folder } from '@element-plus/icons-vue'
+import { DataBoard, Folder, Menu, Close } from '@element-plus/icons-vue'
 import { MODULES, PAGES } from '../registry/pages.js'
 import CrudEngine from '../components/CrudEngine.vue'
 import api from '../utils/api'
 
 const router = useRouter()
 const route = useRoute()
+
+const menuOpen = ref(false)
+const openButton = ref(null)
+const closeButton = ref(null)
+const narrow = window.matchMedia('(max-width: 900px)')
+
+function openMenu() {
+  menuOpen.value = true
+  nextTick(() => closeButton.value?.focus())
+}
+
+function closeMenu() {
+  if (!menuOpen.value) return
+  menuOpen.value = false
+  nextTick(() => openButton.value?.focus())
+}
+
+watch(() => route.path, closeMenu)
+onMounted(() => narrow.addEventListener('change', closeMenu))
+onUnmounted(() => narrow.removeEventListener('change', closeMenu))
 
 const pwdVisible = ref(false)
 const pwdSaving = ref(false)
@@ -110,6 +139,17 @@ const modules = computed(() => {
   return m
 })
 
+// 仅对已通过菜单权限筛选的页面做视觉分组。
+const advancedGroups = computed(() => {
+  const groups = {}
+  for (const page of modules.value['高级设置'] || []) {
+    const name = page.module || '其他'
+    if (!groups[name]) groups[name] = []
+    groups[name].push(page)
+  }
+  return groups
+})
+
 function permissionResource(page) {
   if (page.path === '/mx/config_center' || page.path === '/mx/credentials') return 'config_center'
   if (page.path === '/mx/ops_center') return 'config_center'
@@ -153,13 +193,39 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.main-layout { height: 100vh; }
-/* X03（LOOP-X）：侧栏固定为视口高度，菜单独立滚动——修复 aside 被内容撑高（X02 实测 scrollHeight 1072 > 视口 587）
-   导致靠下菜单落在视口外、坐标点击不命中的缺陷 */
-.sidebar { background: #304156; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
-.sidebar :deep(.el-menu) { border: none; overflow-y: auto; flex: 1; }
-.logo { height: 60px; line-height: 60px; text-align: center; color: #fff; font-size: 16px; font-weight: bold; flex-shrink: 0; }
-.topbar { background: #fff; display: flex; align-items: center; justify-content: flex-end; gap: 15px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-/* 主内容区独立滚动（侧栏固定后 el-main 需要自己的滚动容器） */
-.main-layout :deep(.el-main) { overflow-y: auto; }
+.main-layout { height: 100vh; height: 100dvh; }
+.sidebar { background: #fff; border-right: 1px solid var(--el-border-color-lighter); display: flex; flex-direction: column; }
+.sidebar > :deep(.el-menu) {
+  --el-menu-item-height: 46px;
+  --el-menu-sub-item-height: 40px;
+  --el-menu-level-padding: 12px;
+  --el-menu-base-level-padding: 14px;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 8px 24px;
+}
+.sidebar :deep(.el-menu-item-group__title) { color: var(--el-text-color-secondary); font-size: 12px; padding-block: 18px 4px; }
+.sidebar :deep(.el-menu-item.is-active) { box-shadow: inset 3px 0 var(--el-text-link); }
+.logo, .topbar { display: flex; align-items: center; height: 56px; flex-shrink: 0; }
+.logo { background: #304156; color: white; font-size: 17px; font-weight: 600; justify-content: space-between; padding-inline: 22px 10px; }
+.workspace { flex-direction: column; min-width: 0; }
+.topbar { gap: 12px; background: white; border-bottom: 1px solid var(--el-border-color-lighter); }
+.location { margin-right: auto; font-size: 17px; }
+.location, .user { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.user { font-size: 14px; color: var(--el-text-color-regular); max-width: 30%; }
+.topbar .el-button { margin: 0; padding: 8px; }
+.menu-toggle { display: none; }
+@media (max-width: 900px) {
+  .menu-toggle { display: grid; place-items: center; color: inherit; background: none; border: none; width: 44px; height: 44px; font-size: 19px; flex: none; cursor: pointer; }
+  .sidebar { display: none; }
+  .sidebar.open { display: flex; position: fixed; inset: 0 auto 0 0; z-index: 2001; }
+  .backdrop { position: fixed; inset: 0; z-index: 2000; background: rgb(22 33 48 / .45); }
+  .topbar { padding-inline: 4px 8px; gap: 2px; }
+  .location { font-size: 15px; }
+  .topbar .el-button { height: 44px; padding-inline: 6px; }
+}
+@media (max-width: 560px) {
+  .user { display: none; }
+}
 </style>

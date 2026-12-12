@@ -6,7 +6,7 @@
         <div class="cover-brand">
           <h1>Caja Misteriosa MX</h1>
         </div>
-        <p class="cover-slogan">真实奖品的神秘盒子。</p>
+        <p class="cover-slogan">盲盒运营后台</p>
         
       </div>
     </div>
@@ -16,21 +16,23 @@
       <h2 class="form-title">欢迎回来</h2>
       <p class="form-subtitle">请输入用户名和密码登录后台</p>
 
-      <el-form :model="form" class="login-form-body" @submit.prevent="handleLogin">
-        <el-form-item>
+      <el-form label-position="top" :model="form" class="login-form-body" @submit.prevent="handleLogin">
+        <el-form-item label="用户名">
           <el-input
+            autocomplete="username"
             v-model="form.username"
-            placeholder="用户名"
+            placeholder="请输入用户名"
             aria-label="用户名"
             size="large"
             :prefix-icon="User"
           />
         </el-form-item>
-        <el-form-item>
+        <el-form-item label="密码">
           <el-input
+            autocomplete="current-password"
             v-model="form.password"
             type="password"
-            placeholder="密码"
+            placeholder="请输入密码"
             aria-label="密码"
             size="large"
             show-password
@@ -111,8 +113,7 @@ const handleLogin = async () => {
 
 /* 左侧封面：与侧栏同色的纯色底 */
 .login-cover {
-  width: 953px;
-  height: 100vh;
+  width: 48%;
   background: #304156;
   display: flex;
   align-items: center;
@@ -121,12 +122,12 @@ const handleLogin = async () => {
 }
 
 .cover-content {
-  padding: 80px;
+  padding: 36px;
   color: #fff;
 }
 
 .cover-brand h1 {
-  font-size: 48px;
+  font-size: clamp(26px, 3.7vw, 52px);
   font-weight: 700;
   margin: 0 0 20px 0;
 }
@@ -138,13 +139,6 @@ const handleLogin = async () => {
   opacity: 0.95;
 }
 
-.cover-slogan-en {
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0;
-  opacity: 0.8;
-}
-
 /* 右侧表单 */
 .login-form {
   flex: 1;
@@ -152,7 +146,8 @@ const handleLogin = async () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: clamp(24px, 5vw, 72px);
+  background: #fff;
 }
 
 .form-title {
@@ -183,22 +178,19 @@ const handleLogin = async () => {
 }
 
 .copyright {
-  position: absolute;
-  bottom: 20px;
+  margin-top: 36px;
+  text-align: center;
   font-size: 12px;
   color: #606266; /* 12px 小字需 4.5:1：原 #c0c4cc 在 #f5f7fa 上只有 1.63 */
 }
 
-/* 响应式 */
-@media (max-width: 1200px) {
-  .login-cover {
-    width: 50%;
-  }
-}
-
 @media (max-width: 768px) {
-  .login-cover {
-    display: none;
-  }
+  .admin-login { flex-direction: column; min-height: 100dvh; }
+  .login-cover { width: 100%; }
+  .cover-content { padding: 22px; text-align: center; }
+  .cover-brand h1 { font-size: 22px; margin-bottom: 6px; }
+  .cover-slogan { font-size: 14px; margin: 0; }
+  .form-title { font-size: 26px; }
+  .login-form-body :deep(.el-input__inner) { font-size: 16px; }
 }
 </style>
