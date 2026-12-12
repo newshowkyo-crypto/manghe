@@ -1,8 +1,10 @@
 <template>
  <div class="welfare">
   <van-nav-bar :title="$t('Welfare.title')" />
-  <div class="room-controls"><van-button type="primary" @click="$router.push({name:'welfareCreateRoom'})">{{ $t('welfare.create_room') }}</van-button></div>
-  <van-empty v-if="!loggedIn" :description="$t('common.login_to_view')"><van-button @click="$router.push('/login')">{{ $t('login.title') }}</van-button></van-empty>
+  <div class="room-controls"><van-button plain block type="primary" @click="$router.push({name:'welfareCreateRoom'})">{{ $t('welfare.create_room') }}</van-button></div>
+  <van-empty v-if="!loggedIn" :description="$t('common.login_to_view')">
+    <template #image><van-icon name="gift-o" class="guest-symbol" aria-hidden="true" /></template>
+    <van-button type="primary" round @click="$router.push('/login')">{{ $t('login.title') }}</van-button></van-empty>
   <van-loading v-else-if="loading" />
   <van-empty v-else-if="error" :description="$t('common.network_error')"><van-button @click="load(true)">{{ $t('common.retry') }}</van-button></van-empty>
   <van-empty v-else-if="!rooms.length" :description="$t('common.no_data')" />
@@ -27,7 +29,7 @@ async function load(reset=true){if(!loggedIn.value)return;if(loading.value)retur
 onMounted(()=>load(true))
 </script>
 <style scoped>
-.welfare { min-height: 100vh; padding-bottom: calc(80px + env(safe-area-inset-bottom)); background: var(--bg-page); }
+.welfare { min-height: 100vh; padding-bottom: calc(80px + env(safe-area-inset-bottom)); background: var(--bg-subtle); }
 .room-controls { display: flex; gap: 12px; padding: 16px; }
 .room-card { display: flex; flex-direction: column; gap: 8px; text-align: start; width: calc(100% - 32px); margin: 0 16px 12px; padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card-solid); color: var(--text-primary); font: inherit; cursor: pointer; }
 .room-card:focus-visible { outline: 2px solid var(--focus-ring); }

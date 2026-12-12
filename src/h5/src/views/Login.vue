@@ -3,11 +3,12 @@
     <van-nav-bar :title="$t('login.title')" />
     <div class="login-form">
       <!-- H05：验证码 / 账密 双 tab（账密 tab 字节保留） -->
-      <van-tabs v-model:active="tab" shrink>
+      <div class="login-brand">{{ $t('app.name') }}</div>
+      <van-tabs v-model:active="tab">
         <van-tab :title="$t('login.tab_sms')">
-          <van-cell-group inset style="margin-top: 12px">
-            <van-field v-model="smsMobile" :label="$t('login.phone')" :placeholder="$t('login.phone_placeholder')" />
-            <van-field v-model="smsCode" center clearable class="code-field" :label="$t('login.sms_code')" placeholder="123456">
+          <van-cell-group>
+            <van-field v-model="smsMobile" type="tel" autocomplete="tel" :label="$t('login.phone')" :placeholder="$t('login.phone_placeholder')" />
+            <van-field v-model="smsCode" inputmode="numeric" autocomplete="one-time-code" center clearable class="code-field" :label="$t('login.sms_code')" placeholder="123456">
               <template #button>
                 <van-button class="code-btn" size="small" type="primary" :disabled="cooldown > 0" @click="sendCode">
                   {{ cooldown > 0 ? cooldown + 's' : $t('login.send_code') }}
@@ -15,13 +16,13 @@
               </template>
             </van-field>
             <van-checkbox v-model="smsAdult" shape="square" style="min-height: 44px; display: flex; align-items: center; padding: 8px 16px">
-              <span style="font-size: 12px">{{ $t('login.adult_confirm') }}</span>
+              <span style="font-size: 14px">{{ $t('login.adult_confirm') }}</span>
             </van-checkbox>
             <div class="legal-links">
               <span class="legal-read">{{ $t('login.legal_read') }}</span>
               <router-link class="legal-link" to="/info/protocol/terms">{{ $t('legal.terms') }}</router-link>
-              <span class="legal-item"><span class="legal-sep" aria-hidden="true">·</span><router-link class="legal-link" to="/info/protocol/privacy">{{ $t('legal.privacy') }}</router-link></span>
-              <span class="legal-item"><span class="legal-sep" aria-hidden="true">·</span><router-link class="legal-link" to="/info/protocol/adult_self_exclusion">{{ $t('legal.adult_self_exclusion') }}</router-link></span>
+              <router-link class="legal-link" to="/info/protocol/privacy">{{ $t('legal.privacy') }}</router-link>
+              <router-link class="legal-link" to="/info/protocol/adult_self_exclusion">{{ $t('legal.adult_self_exclusion') }}</router-link>
             </div>
           </van-cell-group>
           <div class="btn-group">
@@ -29,9 +30,9 @@
           </div>
         </van-tab>
         <van-tab :title="$t('login.tab_password')">
-          <van-cell-group inset style="margin-top: 12px">
-            <van-field v-model="mobile" :label="$t('login.phone')" :placeholder="$t('login.phone_placeholder')" />
-            <van-field v-model="password" type="password" :label="$t('login.password')" :placeholder="$t('login.password_placeholder')" />
+          <van-cell-group>
+            <van-field v-model="mobile" type="tel" autocomplete="tel" :label="$t('login.phone')" :placeholder="$t('login.phone_placeholder')" />
+            <van-field v-model="password" type="password" autocomplete="current-password" :label="$t('login.password')" :placeholder="$t('login.password_placeholder')" />
           </van-cell-group>
           <div class="btn-group">
             <van-button type="primary" block round @click="handleLogin">{{ $t('login.submit_login') }}</van-button>
@@ -156,19 +157,30 @@ const handleLogin = async () => {
 
 <style scoped>
 .login { min-height: 100vh; background: var(--bg-subtle); }
-.login-form { padding: 20px; }
-.btn-group { margin-top: 20px; }
-/* 法律链接：此前三个链接首尾相接连成一串、没有分隔，触控高度只有 37px。链接之间加分隔符，每条链接的触控高度 ≥44px；
- * 分隔符与后面的链接绑成一组，换行时分隔符跟着链接走，不会孤零零留在行尾 */
-.legal-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; padding: 0 16px 4px; font-size: 12px; line-height: 1.8; color: var(--text-secondary); }
-.legal-read { margin-right: 4px; }
-.legal-item { display: inline-flex; align-items: center; column-gap: 4px; }
+.login-form { padding: 0 20px 24px; }
+.login-brand { text-align: center; padding: 32px 0 24px; font-size: 25px; font-weight: 700; letter-spacing: -.04em; }
+.login-form :deep(.van-tabs__wrap) { border-radius: 14px 14px 0 0; }
+.login-form :deep(.van-cell-group) { padding: 8px 0; border-radius: 0 0 14px 14px; }
+.login-form :deep(.van-field) { flex-direction: column; padding: 12px 16px; gap: 6px; }
+.login-form :deep(.van-field__label) { width: 100%; font-weight: 600; margin: 0; }
+.login-form :deep(.van-field__value) { width: 100%; }
+.login-form :deep(.van-field__body) { padding-inline-start: 12px; background: var(--bg-subtle); border: 1px solid var(--border-color-strong); border-radius: 10px; }
+.login-form :deep(.van-field__body:focus-within) { outline: 2px solid var(--focus-ring); }
+.login-form :deep(.van-field__control) { font-size: 16px; outline: none; }
+.login-form :deep(.van-field__button) { padding-inline-start: 4px; }
+.code-btn { border-radius: 8px; padding: 0 10px; font-size: 13px; font-weight: 600; }
+.btn-group { margin-top: 16px; }
+.btn-group .van-button { min-height: 48px; font-size: 16px; font-weight: 700; }
+.legal-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; padding: 0 16px; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+.legal-link + .legal-link { flex-basis: 100%; }
 .legal-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--info); }
-.legal-sep { color: var(--text-secondary); }
-/* 窄屏（≤360px）：「发送验证码」按钮挤占输入框，320 宽时输入框只剩 14px——按钮换到输入框下方整行 */
+@media (max-height: 690px) {
+  .login-brand { padding: 16px 0; font-size: 22px; }
+}
 @media (max-width: 360px) {
+  .login-form { padding-inline: 12px; }
   .code-field :deep(.van-field__body) { flex-wrap: wrap; }
-  .code-field :deep(.van-field__control) { flex: 1 1 calc(100% - 28px); }
-  .code-field :deep(.van-field__button) { flex: 1 0 100%; padding-left: 0; margin-top: 8px; }
+  .code-field :deep(.van-field__control) { flex: 1 1 86px; }
+  .code-field :deep(.van-field__button) { max-width: 100%; }
 }
 </style>

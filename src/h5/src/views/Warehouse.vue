@@ -7,7 +7,8 @@
       <van-tab :title="$t('Warehouse.tab_in_stock')">
         <!-- 游客：以登录引导替代空仓库提示（登录后的各分支保持不变） -->
         <van-empty v-if="!userStore.isLoggedIn" :description="$t('common.login_to_view')">
-          <van-button @click="$router.push('/login')">{{ $t('login.title') }}</van-button>
+          <template #image><van-icon name="bag-o" class="guest-symbol" aria-hidden="true" /></template>
+          <van-button type="primary" round @click="$router.push('/login')">{{ $t('login.title') }}</van-button>
         </van-empty>
         <div v-else-if="loading" class="loading-state">
           <van-loading size="24" />
@@ -15,7 +16,7 @@
         
         <div v-else class="prize-list">
           <div class="prize-item" v-for="p in prizes" :key="p.id">
-            <img :src="p.goods_image || placeholder" class="prize-img" loading="lazy" />
+            <PrizeImage :src="p.goods_image" :name="p.goods_name" class="prize-img" />
             <div class="prize-info">
               <div class="prize-name">{{ p.goods_name }}</div>
               <van-tag :type="levelColor(p.goods_level)">{{ levelLabel(p.goods_level) || 'N' }}</van-tag>
@@ -54,7 +55,7 @@
         </div>
         <div v-else class="prize-list">
           <div class="prize-item" v-for="p in exchangedPrizes" :key="p.id">
-            <img :src="p.goods_image || placeholder" class="prize-img" loading="lazy" />
+            <PrizeImage :src="p.goods_image" :name="p.goods_name" class="prize-img" />
             <div class="prize-info">
               <div class="prize-name">{{ p.goods_name }}</div>
               <van-tag type="success">{{ $t('Warehouse.exchanged') }}</van-tag>
@@ -72,7 +73,7 @@
         </div>
         <div v-else class="prize-list">
           <div class="prize-item" v-for="p in shippedPrizes" :key="p.id">
-            <img :src="p.goods_image || placeholder" class="prize-img" loading="lazy" />
+            <PrizeImage :src="p.goods_image" :name="p.goods_name" class="prize-img" />
             <div class="prize-info">
               <div class="prize-name">{{ p.goods_name }}</div>
               <van-tag type="warning">{{ $t('Warehouse.shipped') }}</van-tag>
@@ -138,7 +139,7 @@ const safeBoxHasMore = ref(true)
 
 // 对话框状态
 
-const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="80" height="80"%3E%3Crect fill="%23eee" width="80" height="80"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="10" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3EImage%3C/text%3E%3C/svg%3E'
+
 
 // 分类奖品
 const prizes = computed(() => allPrizes.value.filter(p => p.status === 0 && !p.in_safe_box))
@@ -243,7 +244,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.warehouse { min-height: 100vh; padding-bottom: 50px; }
+.warehouse { background: var(--bg-subtle); min-height: 100vh; padding-bottom: 50px; }
 .prize-list { padding: 10px; }
 .prize-item {
   display: flex;
@@ -252,13 +253,16 @@ onMounted(() => {
   padding: 10px;
   margin-bottom: 10px;
   align-items: center;
+  flex-wrap: wrap;
+  row-gap: 10px;
 }
-.prize-img { width: 70px; height: 70px; border-radius: 6px; margin-right: 10px; }
-.prize-info { flex: 1; }
+.prize-img { width: 70px; height: 70px; border-radius: 6px; margin-inline-end: 10px; object-fit: contain; padding: 4px; }
+.prize-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .prize-name { font-size: 14px; margin-bottom: 4px; color: var(--text-primary); }
-.prize-value { font-size: 12px; color: var(--danger); margin-top: 4px; }
+.prize-value { font-size: 14px; color: var(--brand-primary-text); margin-top: 4px; }
 .prize-status { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-.prize-actions { display: flex; flex-direction: column; gap: 6px; }
+.prize-actions { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.prize-actions .van-button { flex: 1 1 auto; }
 .loading-state { display: flex; justify-content: center; padding: 40px; }
 .ship-form, .transfer-form { padding: 16px; }
 .load-more { display: flex; justify-content: center; padding: 16px; }

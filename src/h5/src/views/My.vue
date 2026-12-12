@@ -11,12 +11,11 @@
       </div>
     </div>
 
-    <div class="user-card pressable is-guest" v-else @click="$router.push('/login')">
-      <van-image round width="60" height="60" :src="defaultAvatar" alt="" />
-      <div class="user-info">
-        <div class="nickname">{{ $t('My.click_to_login') }}</div>
-      </div>
-    </div>
+    <button type="button" class="user-card pressable is-guest" v-else @click="$router.push('/login')">
+      <van-icon name="user-o" class="guest-icon" aria-hidden="true" />
+      <span class="nickname">{{ $t('My.click_to_login') }}</span>
+      <van-icon name="arrow" aria-hidden="true" />
+    </button>
 
     <van-cell-group inset style="margin-top: 15px">
       <van-cell :title="$t('My.balance')" is-link to="/balance" icon="gold-coin-o" />
@@ -59,20 +58,28 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.my-page { min-height: 100vh; padding-bottom: calc(50px + env(safe-area-inset-bottom)); background: var(--bg-page); }
+.my-page { min-height: 100vh; padding-bottom: calc(50px + env(safe-area-inset-bottom)); background: var(--bg-subtle); }
 .user-card {
   display: flex;
   align-items: center;
-  padding: 20px;
+  margin: 16px;
+  width: calc(100% - 32px);
+  border-radius: 14px;
+  border: none;
+  padding: 18px 16px;
+  text-align: start;
   background: var(--brand-primary);
   color: var(--c-on-light);
 }
 /* 游客态整块可点跳登录 */
-.user-card.is-guest { cursor: pointer; }
-.user-info { margin-left: 15px; min-width: 0; }
+.user-card.is-guest { cursor: pointer; gap: 12px; }
+.guest-icon { background: white; color: var(--c-on-light); border-radius: 50%; padding: 12px; font-size: 24px; }
+.is-guest .nickname { flex: 1; white-space: normal; }
+.my-page :deep(.van-cell__left-icon) { font-size: 20px; margin-inline-end: 12px; color: var(--text-secondary); }
+.user-info { margin-inline-start: 15px; min-width: 0; }
 .nickname { font-size: 18px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .invite-code { font-size: 12px; margin-top: 4px; }
 
 /* 列表行高 48（触达面积）；行内容与路由不变 */
-.my-page :deep(.van-cell) { min-height: 48px; }
+.my-page :deep(.van-cell) { min-height: 52px; align-items: center; }
 </style>
