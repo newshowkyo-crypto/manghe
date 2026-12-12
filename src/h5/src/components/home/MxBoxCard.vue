@@ -1,15 +1,15 @@
 <template>
-  <div class="mx-box-card pressable" @click="$emit('open', box.id)">
-    <div class="sticker">SPEI 24/7</div>
-    <!-- 封面：接口 cover 为空时按盒 id 用本地专属封面；名称只在下方信息区出现一次 -->
-    <!-- 破图时由 ImgFallback 降级（品类图 → 色块）；不传 label，避免名称重复 -->
-    <ImgFallback :src="cover" fallback-kind="box" :eager="eager" class="cover" />
-    <div class="info">
-      <div class="name">{{ box.name }}</div>
-      <div class="price">{{ fmt(box.price_cents) }}</div>
-      <div class="odds-link" @click.stop="$emit('odds', box.id)"><van-icon name="link-o" /> {{ $t('home.mx_view_odds') }}</div>
-    </div>
-  </div>
+  <article class="mx-box-card">
+    <button class="box-main pressable" type="button" @click="$emit('open', box.id)">
+      <ImgFallback :src="cover" fallback-kind="box" :eager="eager" class="cover" />
+      <span class="name">{{ box.name }}</span>
+      <span class="price">{{ fmt(box.price_cents) }}</span>
+      <span class="sticker">SPEI 24/7</span>
+    </button>
+    <button class="odds-link" type="button" :aria-label="$t('home.mx_view_odds') + ' · ' + box.name" @click.stop="$emit('odds', box.id)">
+      <van-icon name="link-o" aria-hidden="true" /> {{ $t('home.mx_view_odds') }}
+    </button>
+  </article>
 </template>
 
 <script>
@@ -29,10 +29,6 @@ export default {
   },
   emits: ['open', 'odds'],
   computed: {
-    placeholder() {
-      return 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="150" height="150"%3E%3Crect fill="%23eee" width="150" height="150"/%3E%3Ctext fill="%23999" font-family="sans-serif" font-size="14" dy="10.5" font-weight="bold" x="50%25" y="50%25" text-anchor="middle"%3ECaja%3C/text%3E%3C/svg%3E'
-    },
-    // 封面：接口 cover 非空时优先；为空时按盒 id 取 /assets/mx/box/{id}.svg（纯前端静态映射，C13）
     cover() { return this.box.cover || boxCover(this.box.id) },
   },
   methods: {
@@ -42,13 +38,57 @@ export default {
 </script>
 
 <style scoped>
-.mx-box-card { background: var(--bg-card-solid); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-card); position: relative; }
-.sticker { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; background: var(--c-solid-success); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 999px; letter-spacing: .5px; }
-.cover { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg-muted); }
-.info { padding: 8px 12px 10px; }
-.name { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-primary); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.price { font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--brand-primary-text); margin-top: 2px; }
-.odds-link { gap: 4px; font-size: 11px; color: var(--info); margin-top: 4px; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
-/* 图标显式给字号与行高：不随外层行高变化，避免渲染成被裁切的字形 */
-.odds-link .van-icon { font-size: 12px; line-height: 1; flex: none; }
+.mx-box-card {
+  background: var(--bg-card-solid);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+button {
+  font: inherit;
+  text-align: start;
+  width: 100%;
+  background: none;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.box-main { position: relative; border-radius: 14px 14px 0 0; padding-bottom: 8px; }
+.cover { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg-muted); border-radius: inherit; }
+.sticker {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  background: var(--bg-card-solid);
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.name, .price { display: block; padding-inline: 12px; overflow-wrap: anywhere; }
+.name { font-size: 15px; font-weight: 600; line-height: 1.3; margin-top: 10px; }
+.price { font-size: 18px; font-weight: 700; color: var(--brand-primary-text); margin-top: 4px; letter-spacing: -.03em; }
+.odds-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: auto;
+  padding: 5px 6px;
+  min-height: 44px;
+  border-top: 1px solid var(--divider);
+  border-radius: 0 0 14px 14px;
+  color: var(--info);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.odds-link .van-icon { font-size: 15px; line-height: 1; flex: none; }
+.odds-link:active { background: var(--bg-muted); }
+@media (max-width: 360px) {
+  .odds-link { font-size: 12px; gap: 3px; }
+  .name, .price { padding-inline: 9px; }
+}
 </style>

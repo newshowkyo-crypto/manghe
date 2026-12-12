@@ -89,9 +89,9 @@ export default {
 </script>
 
 <style scoped>
-.df-card { background: var(--bg-card-solid); border-radius: 12px; margin: 0 12px 12px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.df-card { background: var(--bg-card-solid); border-radius: 12px; margin: 0 16px 14px; flex-wrap: wrap; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 /* 左侧文案可换行收窄，按钮不参与收缩、文字不折行（此前窄屏下「Inicia sesión」被折成两行） */
-.df-left { flex: 1 1 auto; min-width: 0; }
+.df-left { flex: 1 1 160px; min-width: 0; }
 .df-card .van-button { flex: none; white-space: nowrap; }
 .df-right { display: flex; flex-direction: column; gap: 6px; flex: none; }
 .df-title { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 14px; color: var(--text-primary); }

@@ -4,9 +4,9 @@
       <van-icon name="gold-coin-o" /> {{ mxMoney(paidToday) }} pagados hoy
     </div>
     <div class="entries">
-      <div class="entry" @click="go('/campaign/signin')"><van-icon name="calendar-o" /> {{ $t('home.mx_act_signin') }}</div>
-      <div class="entry" :class="{ hot: rainSoon }" @click="go('/campaign/box_rain')"><van-icon name="gift-o" /> {{ rainText }}</div>
-      <div class="entry" @click="go('/pay/mx')"><van-icon name="balance-pay" /> {{ $t('home.mx_act_recharge') }}</div>
+      <button type="button" class="entry" @click="go('/campaign/signin')"><van-icon name="calendar-o" /> {{ $t('home.mx_act_signin') }}</button>
+      <button type="button" class="entry" :class="{ hot: rainSoon }" @click="go('/campaign/box_rain')"><van-icon name="gift-o" /> {{ rainText }}</button>
+      <button type="button" class="entry" @click="go('/pay/mx')"><van-icon name="balance-pay" /> {{ $t('home.mx_act_recharge') }}</button>
     </div>
   </div>
 </template>
@@ -49,7 +49,7 @@ export default {
 .paid-line { display: flex; align-items: center; gap: 4px; color: var(--success); font-weight: 800; font-size: 14px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
 .entries { display: flex; gap: 8px; }
 /* 入口卡（设计稿 P1）：软底 + 图标在上、文案在下；三入口路由与图标名不变 */
-.entry { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; text-align: center; background: var(--bg-subtle); border-radius: 12px; padding: 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.entry { border: 0; min-width: 0; overflow-wrap: anywhere; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; text-align: center; background: var(--bg-subtle); border-radius: 12px; padding: 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
 .entry .van-icon { font-size: 18px; color: var(--brand-primary-text); }
 .entry.hot .van-icon { color: inherit; }
 .entry.hot { background: var(--danger-light); color: var(--danger); animation: pulse 1.2s infinite; }
