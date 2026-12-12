@@ -1,3 +1,49 @@
-<template><section class="review"><h2>提现审核</h2><select v-model="status" @change="load"><option value="review">待审核</option><option value="approved">已批准</option><option value="paid">已打款</option><option value="rejected">已驳回</option></select><table><thead><tr><th>ID</th><th>状态</th><th>渠道方</th><th>CLABE</th><th>操作</th></tr></thead><tr v-for="row in rows" :key="row.cashout_id"><td>{{ row.cashout_id }}</td><td>{{ row.status }}<span v-if="row.view_state && row.view_state !== row.status" class="pv">({{ row.view_state }})</span></td><td><span v-if="row.provider_status">{{ row.provider_status }}</span><span v-else class="muted">—</span></td><td class="mono">{{ row.clabe_masked }}</td><td><button v-if="row.status==='review'" @click="act(row,'approved')">批准</button><button v-if="row.status==='review'" @click="act(row,'rejected')">驳回</button><button v-if="row.status==='approved' && row.provider_status!=='processing'" @click="act(row,'paid')">标记已打款</button><button v-if="row.can_retry" class="retry" @click="retry(row)">重试打款</button></td></tr></table></section></template>
+<template>
+  <section class="review">
+    <h2>提现审核</h2>
+    <label>审核状态
+      <select v-model="status" @change="load">
+        <option value="review">待审核</option>
+        <option value="approved">已批准</option>
+        <option value="paid">已打款</option>
+        <option value="rejected">已驳回</option>
+      </select>
+    </label>
+    <div class="queue" tabindex="0" role="region" aria-label="提现审核列表">
+      <table>
+        <thead><tr><th>ID</th><th>状态</th><th>渠道方</th><th>CLABE</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr v-for="row in rows" :key="row.cashout_id">
+            <td>{{ row.cashout_id }}</td>
+            <td>{{ row.status }}<span v-if="row.view_state && row.view_state !== row.status" class="pv">({{ row.view_state }})</span></td>
+            <td><span v-if="row.provider_status">{{ row.provider_status }}</span><span v-else class="muted">—</span></td>
+            <td class="mono">{{ row.clabe_masked }}</td>
+            <td>
+              <button v-if="row.status==='review'" @click="act(row,'approved')">批准</button>
+              <button v-if="row.status==='review'" class="reject" @click="act(row,'rejected')">驳回</button>
+              <button v-if="row.status==='approved' && row.provider_status!=='processing'" @click="act(row,'paid')">标记已打款</button>
+              <button v-if="row.can_retry" class="retry" @click="retry(row)">重试打款</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</template>
 <script setup>import { ref, onMounted } from 'vue'; import api from '../../utils/api'; const status=ref('review'); const rows=ref([]); async function load(){ const r=await api.get('/cashout/queue',{params:{status:status.value}}); rows.value=r.data?.items||[] } async function act(row, action){ const note=action==='rejected'?window.prompt('请输入理由'):''; if(action==='rejected'&&!note)return; await api.post(`/cashout/${row.cashout_id}/${action}`,{note}); await load() } async function retry(row){ if(!window.confirm('确认重试 '+row.cashout_id+'?'))return; try{ await api.post(`/cashout/${row.cashout_id}/retry`,{}); }catch(e){ window.alert(e?.response?.data?.msg||'重试失败'); } await load() } onMounted(load)</script>
-<style scoped>.review{padding:20px}button{margin:4px;padding:6px 12px}.retry{background:#b36b00;color:#fff}.pv{color:#b36b00;font-size:12px}.muted{color:#999}.mono{font-family:monospace}table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid #eee;text-align:left}</style>
+<style scoped>
+label, table { font-size: 14px; color: var(--el-text-color-regular); }
+select, button { background: white; border: 1px solid var(--el-border-color); border-radius: 6px; padding: 8px 12px; font: inherit; color: inherit; cursor: pointer; }
+select { margin-inline-start: 8px; min-width: 128px; }
+.queue { overflow-x: auto; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--el-fill-color-light); }
+td, th { padding: 12px; text-align: left; border-bottom: 1px solid var(--el-border-color-lighter); white-space: nowrap; }
+button { margin: 2px 6px 2px 0; color: var(--el-text-link); }
+button:hover { background: var(--el-fill-color-light); border-color: currentColor; }
+.reject { color: var(--el-color-danger); }
+.retry, .pv { color: var(--el-color-warning); }
+.pv { margin-left: 4px; }
+.muted { color: var(--el-text-color-secondary); }
+.mono { font-family: monospace; }
+</style>
