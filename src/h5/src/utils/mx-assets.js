@@ -1,15 +1,45 @@
-// MX 本地素材映射（public/assets/mx）：接口 cover 为空时的前端兜底，不改任何接口契约。
-// · boxCover(id)：盒子专属封面 /assets/mx/box/{id}.svg —— 纯静态映射，同步返回（C13）
-// · goodsThumb(id)：商品缩略图 /assets/mx/goods-thumb/{id}.webp —— 由原图（100KB–1.2MB，最大边 3024px）
-//   生成，最长边 480px、WebP，500 张共 6.9MB。商城卡片、盒子详情奖品行、商品详情头图在用
-//  （那几个组件不 import 本模块：既有闸门测试按固定依赖表装载它们，所以直接写了同一个路径）。
-
-/** 盒子专属封面：接口 cover 为空时按盒 id 静态映射（C13：不改 /api/fair/list） */
+// 本地素材只用于展示，接口提供的封面优先。
 export function boxCover(id) {
-  return `/assets/mx/box/${id}.svg`
+  const extension = id >= 8001 && id <= 8012 ? 'webp' : 'svg'
+  return `/assets/mx/box/${id}.${extension}`
 }
 
-/** 商品缩略图：按奖品 id 静态映射（没有封面图的奖品用） */
-export function goodsThumb(id) {
-  return `/assets/mx/goods-thumb/${id}.webp`
+// 奖池行 ID 与橱窗商品 ID 不是同一套编号，旧缩略图也不能按编号确认商品。
+// 只给能识别的名称配品类示意图，不猜测商品型号、金额或价值。
+const illustrations = [
+  [/^Saldo SPEI/i, 'cash'],
+  [/^Tarjeta (Cine|Netflix)/i, 'cinema'],
+  [/^Tarjeta Spotify/i, 'music'],
+  [/^Tarjeta (PlayStation|Steam|Xbox|Nintendo)/i, 'gaming-card'],
+  [/^Tarjeta /i, 'card'],
+  [/^Apple Watch/i, 'watch'],
+  [/^Bicicleta/i, 'bike'],
+  [/^Jersey/i, 'jersey'],
+  [/^(Boletos|Experiencia|Museo|Tour)/i, 'ticket'],
+  [/^Balón/i, 'ball'],
+  [/^Gorra/i, 'cap'],
+  [/^Rebozo/i, 'shawl'],
+  [/^Charro hat/i, 'hat'],
+  [/^Alebrije/i, 'alebrije'],
+  [/^Chamarra/i, 'jacket'],
+  [/^Boxer/i, 'shorts'],
+  [/^Bufanda/i, 'scarf'],
+  [/^(Viaje|Fin de semana)/i, 'travel'],
+  [/^Moto /i, 'moto'],
+  [/^(Cocina|Boiler|Estufa|Refrigerador|Microondas|Juego de comedor|Ventilador)/i, 'home'],
+  [/^(iPhone|Samsung Galaxy)/i, 'phone'],
+  [/^MacBook/i, 'laptop'],
+  [/^AirPods/i, 'earbuds'],
+  [/^(Nintendo|Xbox|PS5)/i, 'game'],
+  [/^iPad/i, 'tablet'],
+  [/^Lavadora/i, 'laundry'],
+  [/^Sala /i, 'sofa'],
+  [/^Colchón/i, 'bed'],
+  [/^Pantalla/i, 'tv'],
+  [/^Talavera/i, 'craft'],
+]
+
+export function prizeIllustration(name) {
+  const match = illustrations.find(([pattern]) => pattern.test(name))
+  return match ? `/assets/mx/cat/${match[1]}.webp` : '/assets/mx/placeholder.svg'
 }

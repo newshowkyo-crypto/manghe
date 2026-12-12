@@ -11,6 +11,7 @@ import { initSite } from './utils/sites'
 import { initRegionAdapter } from './utils/region-adapter'
 import { initLandingPixel } from './utils/pixel-boot'
 import currencyPlugin from './utils/currencyPlugin'
+import PrizeImage from './components/common/PrizeImage.vue'
 import PwaUpdatePrompt from './components/PwaUpdatePrompt.vue'
 import PwaInstallPrompt from './components/PwaInstallPrompt.vue'
 import './styles/tokens.css'
@@ -47,6 +48,8 @@ initAnimations()
 
 // 落地像素加载（归因编排 026）：投放系统 ?adType=&pixel_ID= → 动态注入 fb/tt 浏览器像素
 initLandingPixel()
+
+app.component('PrizeImage', PrizeImage)
 
 // 注册 PWA 组件
 app.component('PwaUpdatePrompt', PwaUpdatePrompt)
