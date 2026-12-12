@@ -4,13 +4,13 @@
       <template #header><b>MX 支付通道配置</b>（红线：OXXO 仅充值；SPEI 上限 MX$8,000）</template>
       <el-table :data="channels" v-loading="loading">
         <el-table-column prop="channel" label="通道" width="120" />
-        <el-table-column label="Activo" width="80">
+        <el-table-column label="启用状态" width="100">
           <template #default="{ row }"><el-switch v-model="row.enabled" /></template>
         </el-table-column>
-        <el-table-column label="单笔下限(分)" width="140">
+        <el-table-column label="单笔下限（分）" width="170">
           <template #default="{ row }"><el-input-number v-model="row.min_mx" :min="1000" :step="1000" size="small" /></template>
         </el-table-column>
-        <el-table-column label="单笔上限(分)" width="160">
+        <el-table-column label="单笔上限（分）" width="190">
           <template #default="{ row }">
             <el-input-number v-model="row.max_mx" :min="row.max_mx || 1000" :step="100000" size="small" :disabled="!row.max_mx" />
             <span v-if="!row.max_mx" class="hint">不限</span>
@@ -48,5 +48,5 @@ export default {
 </script>
 
 <style scoped>
-.hint { color: #999; font-size: 12px; margin-left: 6px; }
+.hint { color: var(--el-text-color-secondary); font-size: 12px; margin-left: 6px; }
 </style>

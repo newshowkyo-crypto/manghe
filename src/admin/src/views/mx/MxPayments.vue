@@ -3,14 +3,14 @@
   <el-form inline>
     <el-form-item label="会员"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
     <el-form-item label="状态">
-      <el-select v-model="f.status" clearable placeholder="Todos" style="width:140px">
-        <el-option label="pending" value="pending" /><el-option label="paid" value="paid" />
-        <el-option label="expired" value="expired" /><el-option label="failed" value="failed" />
+      <el-select v-model="f.status" clearable placeholder="全部" style="width:140px">
+        <el-option label="待支付" value="pending" /><el-option label="已支付" value="paid" />
+        <el-option label="已过期" value="expired" /><el-option label="支付失败" value="failed" />
       </el-select>
     </el-form-item>
     <el-form-item label="渠道"><el-input v-model="f.channel" placeholder="spei / oxxo" style="width:120px" /></el-form-item>
-    <el-form-item label="开始"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item label="结束"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="开始"><el-input v-model="f.from" placeholder="YYYY-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="结束"><el-input v-model="f.to" placeholder="YYYY-MM-DD" style="width:140px" /></el-form-item>
     <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
   </el-form>
   <el-table :data="rows" v-loading="loading" size="small" border>

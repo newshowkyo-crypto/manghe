@@ -14,7 +14,7 @@
           <span class="hint">→ {{ Math.round((form.amount_比索 || 0) * 100) }} 分</span>
         </el-form-item>
         <el-form-item label="请输入理由 (obligatorio)">
-          <el-input v-model="form.reason" type="textarea" :rows="2" maxlength="200" show-word-limit placeholder="5-200 caracteres" />
+          <el-input v-model="form.reason" type="textarea" :rows="2" maxlength="200" show-word-limit placeholder="请输入 5 至 200 个字符" />
         </el-form-item>
         <el-form-item label="请求 ID">
           <el-input v-model="form.request_id" maxlength="100" placeholder="幂等键" style="width: 260px" />
@@ -63,7 +63,7 @@
         <el-table-column label="操作人" width="120">
           <template #default="{ row }">{{ metaOf(row).admin_username || metaOf(row).admin_id || '—' }}</template>
         </el-table-column>
-        <el-table-column prop="request_key" label="Solicitud" width="120" />
+        <el-table-column prop="request_key" label="请求标识" width="120" />
         <el-table-column prop="created_at" label="时间" width="170" />
       </el-table>
       <el-pagination v-if="total > filters.limit" layout="prev, pager, next" :total="total"

@@ -3,8 +3,8 @@
   <el-form inline>
     <el-form-item label="会员"><el-input v-model="f.member_id" placeholder="ID" style="width:110px" /></el-form-item>
     <el-form-item label="盒子"><el-input v-model="f.box_id" placeholder="ID" style="width:110px" /></el-form-item>
-    <el-form-item label="开始"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item label="结束"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="开始"><el-input v-model="f.from" placeholder="YYYY-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="结束"><el-input v-model="f.to" placeholder="YYYY-MM-DD" style="width:140px" /></el-form-item>
     <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
   </el-form>
   <el-table :data="rows" v-loading="loading" size="small" border>

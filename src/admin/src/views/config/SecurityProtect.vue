@@ -18,13 +18,13 @@
             <el-switch v-model="config.sign_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="签名密钥">
-            <el-input v-model="config.sign_secret" type="password" placeholder="SignatureNameSecret Key" show-password />
+            <el-input v-model="config.sign_secret" type="password" placeholder="输入签名密钥" show-password />
           </el-form-item>
           <el-form-item label="时间容差">
-            <el-input v-model="config.sign_timestamp_tolerance" placeholder="TimeTolerance（seconds）" />
+            <el-input v-model="config.sign_timestamp_tolerance" placeholder="单位为秒" />
           </el-form-item>
           <el-form-item label="Nonce 有效期">
-            <el-input v-model="config.sign_nonce_ttl" placeholder="NonceHasValidity（seconds）" />
+            <el-input v-model="config.sign_nonce_ttl" placeholder="单位为秒" />
           </el-form-item>
         </el-form>
       </el-tab-pane>
@@ -37,37 +37,37 @@
             <el-switch v-model="config.rate_limit_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="单 IP 窗口（秒）">
-            <el-input v-model="config.rate_ip_window" placeholder="SingleIPWindow（seconds）" />
+            <el-input v-model="config.rate_ip_window" placeholder="单位为秒" />
           </el-form-item>
           <el-form-item label="单 IP 上限">
-            <el-input v-model="config.rate_ip_limit" placeholder="SingleIPLimitTimes" />
+            <el-input v-model="config.rate_ip_limit" placeholder="输入次数上限" />
           </el-form-item>
           <el-form-item label="单用户窗口（秒）">
-            <el-input v-model="config.rate_uid_window" placeholder="SingleUserWindow（seconds）" />
+            <el-input v-model="config.rate_uid_window" placeholder="单位为秒" />
           </el-form-item>
           <el-form-item label="单用户上限">
-            <el-input v-model="config.rate_uid_limit" placeholder="SingleUserLimitTimes" />
+            <el-input v-model="config.rate_uid_limit" placeholder="输入次数上限" />
           </el-form-item>
-          <el-form-item label="支付费率窗口">
-            <el-input v-model="config.rate_pay_window" placeholder="Payment Rate Window（seconds）" />
+          <el-form-item label="支付限流窗口（秒）">
+            <el-input v-model="config.rate_pay_window" placeholder="单位为秒" />
           </el-form-item>
           <el-form-item label="支付限流上限">
-            <el-input v-model="config.rate_pay_limit" placeholder="Payment Rate LimitTimes" />
+            <el-input v-model="config.rate_pay_limit" placeholder="输入次数上限" />
           </el-form-item>
           <el-form-item label="开盒限流窗口（秒）">
-            <el-input v-model="config.rate_open_window" placeholder="Open Box Rate Window（seconds）" />
+            <el-input v-model="config.rate_open_window" placeholder="单位为秒" />
           </el-form-item>
           <el-form-item label="开盒限流上限">
-            <el-input v-model="config.rate_open_limit" placeholder="Open Box Rate LimitTimes" />
+            <el-input v-model="config.rate_open_limit" placeholder="输入次数上限" />
           </el-form-item>
           <el-form-item label="新用户判定时长（小时）">
-            <el-input v-model="config.new_user_hours" placeholder="New User Judgment Hours（hours）" />
+            <el-input v-model="config.new_user_hours" placeholder="单位为小时" />
           </el-form-item>
           <el-form-item label="新用户支付上限">
-            <el-input v-model="config.new_user_pay_limit" placeholder="New User Payment LimitTimes" />
+            <el-input v-model="config.new_user_pay_limit" placeholder="输入次数上限" />
           </el-form-item>
           <el-form-item label="新用户开盒上限">
-            <el-input v-model="config.new_user_open_limit" placeholder="New User Open Box LimitTimes" />
+            <el-input v-model="config.new_user_open_limit" placeholder="输入次数上限" />
           </el-form-item>
         </el-form>
       </el-tab-pane>
@@ -86,55 +86,55 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item label="复核评分">
-            <el-input v-model="config.payment_risk_review_score" placeholder="Review Score" />
+            <el-input v-model="config.payment_risk_review_score" placeholder="输入复核评分" />
           </el-form-item>
           <el-form-item label="拦截评分">
-            <el-input v-model="config.payment_risk_block_score" placeholder="Intercept Score" />
+            <el-input v-model="config.payment_risk_block_score" placeholder="输入拦截评分" />
           </el-form-item>
           <el-form-item label="拒付评分">
-            <el-input v-model="config.payment_risk_prior_chargeback_score" placeholder="Chargeback Score" />
+            <el-input v-model="config.payment_risk_prior_chargeback_score" placeholder="输入拒付评分" />
           </el-form-item>
           <el-form-item label="大额阈值">
             <el-input v-model="config.payment_risk_high_amount" placeholder="大额阈值" />
           </el-form-item>
           <el-form-item label="新用户时长（小时）">
-            <el-input v-model="config.payment_risk_new_user_hours" placeholder="NewUserHours（hours）" />
+            <el-input v-model="config.payment_risk_new_user_hours" placeholder="单位为小时" />
           </el-form-item>
           <el-form-item label="新用户金额">
-            <el-input v-model="config.payment_risk_new_user_amount" placeholder="New UserAmount" />
+            <el-input v-model="config.payment_risk_new_user_amount" placeholder="输入新用户金额" />
           </el-form-item>
           <el-form-item label="统计窗口（秒）">
-            <el-input v-model="config.payment_risk_velocity_window" placeholder="StatisticsWindow（seconds）" />
+            <el-input v-model="config.payment_risk_velocity_window" placeholder="单位为秒" />
           </el-form-item>
           <el-form-item label="订单次数">
-            <el-input v-model="config.payment_risk_velocity_count" placeholder="OrderTimes" />
+            <el-input v-model="config.payment_risk_velocity_count" placeholder="输入订单次数" />
           </el-form-item>
           <el-form-item label="总金额">
-            <el-input v-model="config.payment_risk_velocity_amount" placeholder="TotalAmount" />
+            <el-input v-model="config.payment_risk_velocity_amount" placeholder="输入总金额" />
           </el-form-item>
           <el-form-item label="启用熔断">
             <el-switch v-model="config.circuit_breaker_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="大额奖品阈值">
-            <el-input v-model="config.circuit_prize_levels" placeholder="LargePrizeLevel（comma separated）" />
+            <el-input v-model="config.circuit_prize_levels" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
-          <el-form-item label="30MinutesThreshold">
-            <el-input v-model="config.circuit_prize_count_30min" placeholder="30MinutesThreshold" />
+          <el-form-item label="30 分钟阈值">
+            <el-input v-model="config.circuit_prize_count_30min" placeholder="输入 30 分钟阈值" />
           </el-form-item>
-          <el-form-item label="24hoursThreshold">
-            <el-input v-model="config.circuit_prize_count_24h" placeholder="24hoursThreshold" />
+          <el-form-item label="24 小时阈值">
+            <el-input v-model="config.circuit_prize_count_24h" placeholder="输入 24 小时阈值" />
           </el-form-item>
           <el-form-item label="自动冻结">
             <el-switch v-model="config.circuit_auto_freeze" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="消费告警">
-            <el-input v-model="config.circuit_spend_alert_amount" placeholder="ConsumptionAlertAmount" />
+            <el-input v-model="config.circuit_spend_alert_amount" placeholder="输入消费告警" />
           </el-form-item>
-          <el-form-item label="UID 白名单（单个）">
-            <el-input v-model="config.whitelist_uids" type="textarea" placeholder="UIDWhiteNameSingle（comma separated）" />
+          <el-form-item label="UID 白名单">
+            <el-input v-model="config.whitelist_uids" type="textarea" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
-          <el-form-item label="IP 白名单（单个）">
-            <el-input v-model="config.whitelist_ips" type="textarea" placeholder="IPWhiteNameSingle（comma separated）" />
+          <el-form-item label="IP 白名单">
+            <el-input v-model="config.whitelist_ips" type="textarea" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
         </el-form>
       </el-tab-pane>

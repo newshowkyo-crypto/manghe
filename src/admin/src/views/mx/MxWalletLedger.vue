@@ -8,8 +8,8 @@
       </el-select>
     </el-form-item>
     <el-form-item label="来源"><el-input v-model="f.source" placeholder="deposit / recycle / …" style="width:150px" /></el-form-item>
-    <el-form-item label="开始"><el-input v-model="f.from" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
-    <el-form-item label="结束"><el-input v-model="f.to" placeholder="AAAA-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="开始"><el-input v-model="f.from" placeholder="YYYY-MM-DD" style="width:140px" /></el-form-item>
+    <el-form-item label="结束"><el-input v-model="f.to" placeholder="YYYY-MM-DD" style="width:140px" /></el-form-item>
     <el-form-item><el-button type="primary" @click="load">搜索</el-button></el-form-item>
     <el-form-item><el-button :loading="reconciling" @click="reconcile">对账</el-button></el-form-item>
   </el-form>

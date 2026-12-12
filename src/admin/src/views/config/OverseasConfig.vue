@@ -9,37 +9,37 @@
         <el-form :model="config" label-width="160px" class="config-form">
           <el-divider content-position="left">站点模式</el-divider>
           <el-form-item label="站点模式">
-            <el-select v-model="config.site_mode" placeholder="Select SiteMode" style="width: 300px">
+            <el-select v-model="config.site_mode" placeholder="选择站点模式" style="width: 300px">
               <el-option label="多站点" value="multi" />
               <el-option label="单站点" value="single" />
             </el-select>
           </el-form-item>
           <el-form-item label="默认语言">
-            <el-input v-model="config.default_locale" placeholder="DefaultLanguage" />
+            <el-input v-model="config.default_locale" placeholder="例如 es-MX" />
           </el-form-item>
           <el-form-item label="支持的语言">
-            <el-input v-model="config.supported_locales" placeholder="SupportedLanguage（comma separated）" />
+            <el-input v-model="config.supported_locales" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
           <el-form-item label="默认币种">
-            <el-input v-model="config.default_currency" placeholder="DefaultCurrency" />
+            <el-input v-model="config.default_currency" placeholder="例如 MXN" />
           </el-form-item>
           <el-form-item label="支持的币种">
-            <el-input v-model="config.supported_currencies" placeholder="SupportedCurrency（comma separated）" />
+            <el-input v-model="config.supported_currencies" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
           <el-form-item label="币种符号">
-            <el-input v-model="config.currency_symbol" placeholder="CurrencySymbol" />
+            <el-input v-model="config.currency_symbol" placeholder="例如 MX$" />
           </el-form-item>
           <el-form-item label="国家代码">
-            <el-input v-model="config.country_code" placeholder="Country Code" />
+            <el-input v-model="config.country_code" placeholder="例如 MX" />
           </el-form-item>
           <el-form-item label="国家">
-            <el-input v-model="config.country" placeholder="Country" />
+            <el-input v-model="config.country" placeholder="输入国家" />
           </el-form-item>
           <el-form-item label="时区">
-            <el-input v-model="config.timezone" placeholder="Timezone" />
+            <el-input v-model="config.timezone" placeholder="例如 America/Mexico_City" />
           </el-form-item>
           <el-form-item label="支付方式">
-            <el-input v-model="config.payment_methods" placeholder="PaymentMethod（comma separated）" />
+            <el-input v-model="config.payment_methods" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
         </el-form>
       </el-tab-pane>
@@ -59,61 +59,61 @@
             <el-switch v-model="config.payment_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="Stripe 密钥">
-            <el-input v-model="config.stripe_secret_key" type="password" placeholder="StripeSecret Key" show-password />
+            <el-input v-model="config.stripe_secret_key" type="password" placeholder="输入 Stripe 密钥" show-password />
           </el-form-item>
           <el-form-item label="Webhook 密钥">
-            <el-input v-model="config.stripe_webhook_secret" type="password" placeholder="WebhookSecret Key" show-password />
+            <el-input v-model="config.stripe_webhook_secret" type="password" placeholder="输入 Webhook 密钥" show-password />
           </el-form-item>
           <el-form-item label="Stripe 币种">
-            <el-input v-model="config.stripe_currency" placeholder="StripeCurrency" />
+            <el-input v-model="config.stripe_currency" placeholder="输入 Stripe 币种" />
           </el-form-item>
           <el-form-item label="成功回跳">
-            <el-input v-model="config.stripe_success_url" placeholder="SuccessRedirectURL" />
+            <el-input v-model="config.stripe_success_url" placeholder="输入回跳地址" />
           </el-form-item>
           <el-form-item label="取消回跳">
-            <el-input v-model="config.stripe_cancel_url" placeholder="CancelRedirectURL" />
+            <el-input v-model="config.stripe_cancel_url" placeholder="输入回跳地址" />
           </el-form-item>
           <el-form-item label="PayPal Client ID">
-            <el-input v-model="config.paypal_client_id" placeholder="PayPal Client ID" />
+            <el-input v-model="config.paypal_client_id" placeholder="输入 PayPal Client ID" />
           </el-form-item>
           <el-form-item label="PayPal Secret">
-            <el-input v-model="config.paypal_client_secret" type="password" placeholder="PayPal Secret" show-password />
+            <el-input v-model="config.paypal_client_secret" type="password" placeholder="输入 PayPal Secret" show-password />
           </el-form-item>
           <el-form-item label="PayPal 环境">
-            <el-select v-model="config.paypal_env" placeholder="PayPalEnvironment" style="width: 300px">
+            <el-select v-model="config.paypal_env" placeholder="选择 PayPal 环境" style="width: 300px">
               <el-option label="沙箱" value="sandbox" />
               <el-option label="生产" value="live" />
             </el-select>
           </el-form-item>
           <el-form-item label="PayPal 币种">
-            <el-input v-model="config.paypal_currency" placeholder="PayPalCurrency" />
+            <el-input v-model="config.paypal_currency" placeholder="输入 PayPal 币种" />
           </el-form-item>
-          <el-form-item label="PayPal H5DomainName">
-            <el-input v-model="config.paypal_h5_url" placeholder="PayPal H5DomainName" />
+          <el-form-item label="PayPal H5 域名">
+            <el-input v-model="config.paypal_h5_url" placeholder="输入 H5 域名" />
           </el-form-item>
           <el-form-item label="PayPal 成功回跳">
-            <el-input v-model="config.paypal_success_url" placeholder="PayPalSuccessRedirect" />
+            <el-input v-model="config.paypal_success_url" placeholder="输入回跳地址" />
           </el-form-item>
           <el-form-item label="PayPal 取消回跳">
-            <el-input v-model="config.paypal_cancel_url" placeholder="PayPalCancelRedirect" />
+            <el-input v-model="config.paypal_cancel_url" placeholder="输入回跳地址" />
           </el-form-item>
           <el-form-item label="模拟支付">
             <el-switch v-model="config.payment_mock_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="模拟密钥">
-            <el-input v-model="config.payment_mock_secret" type="password" placeholder="Mock Secret" show-password />
+            <el-input v-model="config.payment_mock_secret" type="password" placeholder="输入模拟密钥" show-password />
           </el-form-item>
           <el-form-item label="Google Client ID">
-            <el-input v-model="config.google_client_id" placeholder="Google Client ID" />
+            <el-input v-model="config.google_client_id" placeholder="输入 Google Client ID" />
           </el-form-item>
           <el-form-item label="Google Secret">
-            <el-input v-model="config.google_client_secret" type="password" placeholder="Google Secret" show-password />
+            <el-input v-model="config.google_client_secret" type="password" placeholder="输入 Google Secret" show-password />
           </el-form-item>
           <el-form-item label="Google 回跳 URI">
-            <el-input v-model="config.google_redirect_uri" placeholder="Google Redirect URI" />
+            <el-input v-model="config.google_redirect_uri" placeholder="输入回跳地址" />
           </el-form-item>
           <el-form-item label="PayPal Webhook ID">
-            <el-input v-model="config.paypal_webhook_id" placeholder="PayPal Webhook ID" />
+            <el-input v-model="config.paypal_webhook_id" placeholder="输入 PayPal Webhook ID" />
           </el-form-item>
         </el-form>
       </el-tab-pane>
@@ -131,20 +131,20 @@
           <el-form-item label="苹果登录">
             <el-switch v-model="config.apple_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="手机号Login">
+          <el-form-item label="手机号登录">
             <el-switch v-model="config.phone_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="微信登录">
             <el-switch v-model="config.wechat_login_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="地址模式">
-            <el-select v-model="config.address_mode" placeholder="Address Mode" style="width: 300px">
+            <el-select v-model="config.address_mode" placeholder="选择地址模式" style="width: 300px">
               <el-option label="详细地址" value="detail" />
               <el-option label="简版" value="simple" />
             </el-select>
           </el-form-item>
           <el-form-item label="默认国家代码">
-            <el-input v-model="config.address_default_country_code" placeholder="DefaultCountry Code" />
+            <el-input v-model="config.address_default_country_code" placeholder="例如 MX" />
           </el-form-item>
         </el-form>
       </el-tab-pane>
@@ -157,13 +157,13 @@
             <el-switch v-model="config.compliance_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="GA 衡量 ID">
-            <el-input v-model="config.google_analytics_id" placeholder="GA Measurement ID" />
+            <el-input v-model="config.google_analytics_id" placeholder="输入 GA 衡量 ID" />
           </el-form-item>
           <el-form-item label="Meta Pixel ID">
-            <el-input v-model="config.meta_pixel_id" placeholder="Meta Pixel ID" />
+            <el-input v-model="config.meta_pixel_id" placeholder="输入 Meta Pixel ID" />
           </el-form-item>
           <el-form-item label="TikTok Pixel ID">
-            <el-input v-model="config.tiktok_pixel_id" placeholder="TikTok Pixel ID" />
+            <el-input v-model="config.tiktok_pixel_id" placeholder="输入 TikTok Pixel ID" />
           </el-form-item>
           <el-form-item label="合规开关">
             <el-switch v-model="config.compliance_switch" :active-value="1" :inactive-value="0" />
@@ -171,77 +171,77 @@
           <el-form-item label="功能开关">
             <el-switch v-model="config.feature_switch" :active-value="1" :inactive-value="0" />
           </el-form-item>
-          <el-form-item label="禁用Country">
-            <el-input v-model="config.blocked_country_codes" placeholder="禁用 Country Codes（comma separated）" />
+          <el-form-item label="禁用国家">
+            <el-input v-model="config.blocked_country_codes" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
           <el-form-item label="仅浏览国家">
-            <el-input v-model="config.view_only_country_codes" placeholder="View Only CountryCodes（comma separated）" />
+            <el-input v-model="config.view_only_country_codes" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
           <el-form-item label="受限国家">
-            <el-input v-model="config.restricted_country_codes" placeholder="Restricted CountryCodes（comma separated）" />
+            <el-input v-model="config.restricted_country_codes" placeholder="用英文逗号分隔多个值" />
           </el-form-item>
           <el-form-item label="最低年龄">
-            <el-input v-model="config.min_age" placeholder="Minimum Age" />
+            <el-input v-model="config.min_age" placeholder="输入最低年龄" />
           </el-form-item>
           <el-form-item label="年龄提示">
-            <el-input v-model="config.age_gate_notice_text" placeholder="AgeTip" />
+            <el-input v-model="config.age_gate_notice_text" placeholder="输入年龄提示" />
           </el-form-item>
           <el-form-item label="年龄提示（英文）">
-            <el-input v-model="config.age_gate_notice_text_en" placeholder="AgeTipEnglish" />
+            <el-input v-model="config.age_gate_notice_text_en" placeholder="输入年龄提示（英文）" />
           </el-form-item>
           <el-form-item label="年龄提示（西语）">
-            <el-input v-model="config.age_gate_notice_text_es" placeholder="AgeTipSpanish" />
+            <el-input v-model="config.age_gate_notice_text_es" placeholder="输入年龄提示（西语）" />
           </el-form-item>
           <el-form-item label="年龄弹窗">
             <el-switch v-model="config.age_gate_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="年龄弹窗（英文）">
-            <el-input v-model="config.age_gate_modal_text_en" type="textarea" placeholder="Age Modal English" />
+            <el-input v-model="config.age_gate_modal_text_en" type="textarea" placeholder="输入年龄弹窗（英文）" />
           </el-form-item>
           <el-form-item label="年龄弹窗（西语）">
-            <el-input v-model="config.age_gate_modal_text_es" type="textarea" placeholder="Age Modal Spanish" />
+            <el-input v-model="config.age_gate_modal_text_es" type="textarea" placeholder="输入年龄弹窗（西语）" />
           </el-form-item>
           <el-form-item label="风险提示">
             <el-switch v-model="config.loot_box_notice_enabled" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="风险提示（英文）">
-            <el-input v-model="config.loot_box_notice_text_en" type="textarea" placeholder="RiskTipEnglish" />
+            <el-input v-model="config.loot_box_notice_text_en" type="textarea" placeholder="输入风险提示（英文）" />
           </el-form-item>
           <el-form-item label="风险提示（西语）">
-            <el-input v-model="config.loot_box_notice_text_es" type="textarea" placeholder="RiskTipSpanish" />
+            <el-input v-model="config.loot_box_notice_text_es" type="textarea" placeholder="输入风险提示（西语）" />
           </el-form-item>
           <el-form-item label="概率公示">
             <el-switch v-model="config.show_probability" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="概率公示（英文）">
-            <el-input v-model="config.probability_notice_text_en" type="textarea" placeholder="Probability Notice English" />
+            <el-input v-model="config.probability_notice_text_en" type="textarea" placeholder="输入概率公示（英文）" />
           </el-form-item>
           <el-form-item label="概率公示（西语）">
-            <el-input v-model="config.probability_notice_text_es" type="textarea" placeholder="Probability Notice Spanish" />
+            <el-input v-model="config.probability_notice_text_es" type="textarea" placeholder="输入概率公示（西语）" />
           </el-form-item>
-          <el-form-item label="Pre-purchaseAgeConfirm">
+          <el-form-item label="购买前年龄确认">
             <el-switch v-model="config.require_age_confirm_before_purchase" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="购买确认">
             <el-switch v-model="config.require_purchase_confirm" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="支付确认文案">
-            <el-input v-model="config.purchase_confirm_text" placeholder="PaymentConfirmText" />
+            <el-input v-model="config.purchase_confirm_text" placeholder="输入支付确认文案" />
           </el-form-item>
           <el-form-item label="支付确认（英文）">
-            <el-input v-model="config.purchase_confirm_text_en" placeholder="PaymentConfirmEnglish" />
+            <el-input v-model="config.purchase_confirm_text_en" placeholder="输入支付确认（英文）" />
           </el-form-item>
           <el-form-item label="支付确认（西语）">
-            <el-input v-model="config.purchase_confirm_text_es" placeholder="PaymentConfirmSpanish" />
+            <el-input v-model="config.purchase_confirm_text_es" placeholder="输入支付确认（西语）" />
           </el-form-item>
           <el-form-item label="支付协议键">
-            <el-input v-model="config.payment_agreement_keyword" placeholder="PaymentAgreementKey" />
+            <el-input v-model="config.payment_agreement_keyword" placeholder="输入支付协议键" />
           </el-form-item>
           <el-form-item label="玩法协议键">
-            <el-input v-model="config.play_rule_keyword" placeholder="Gameplay AgreementKey" />
+            <el-input v-model="config.play_rule_keyword" placeholder="输入玩法协议键" />
           </el-form-item>
           <el-form-item label="充值协议键">
-            <el-input v-model="config.recharge_agreement_keyword" placeholder="RechargeAgreementKey" />
+            <el-input v-model="config.recharge_agreement_keyword" placeholder="输入充值协议键" />
           </el-form-item>
           <el-form-item label="允许盲盒购买">
             <el-switch v-model="config.allow_blind_box_purchase" :active-value="1" :inactive-value="0" />
@@ -262,13 +262,13 @@
             <el-switch v-model="config.allow_invite_commission" :active-value="1" :inactive-value="0" />
           </el-form-item>
           <el-form-item label="年龄弹窗">
-            <el-input v-model="config.age_gate_modal_text" type="textarea" placeholder="Age Modal" />
+            <el-input v-model="config.age_gate_modal_text" type="textarea" placeholder="输入年龄弹窗" />
           </el-form-item>
           <el-form-item label="风险提示">
-            <el-input v-model="config.loot_box_notice_text" type="textarea" placeholder="RiskTip" />
+            <el-input v-model="config.loot_box_notice_text" type="textarea" placeholder="输入风险提示" />
           </el-form-item>
           <el-form-item label="概率公示">
-            <el-input v-model="config.probability_notice_text" type="textarea" placeholder="Probability Notice" />
+            <el-input v-model="config.probability_notice_text" type="textarea" placeholder="输入概率公示" />
           </el-form-item>
         </el-form>
       </el-tab-pane>

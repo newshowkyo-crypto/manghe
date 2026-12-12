@@ -21,16 +21,16 @@
         <el-table :data="rows" size="small">
           <el-table-column prop="bg_id" label="ID" width="60" />
           <el-table-column prop="goods_name" label="奖品" min-width="140" />
-          <el-table-column label="odds_bps" width="150">
+          <el-table-column label="概率（基点）" width="150">
             <template #default="{ row }"><el-input-number v-model="row.odds_bps" :min="0" :max="10000" size="small" controls-position="right" /></template>
           </el-table-column>
-          <el-table-column label="value_cents" width="150">
+          <el-table-column label="价值（分）" width="150">
             <template #default="{ row }"><el-input-number v-model="row.value_cents" :min="0" size="small" controls-position="right" /></template>
           </el-table-column>
-          <el-table-column label="cashout_rate_bps" width="170">
+          <el-table-column label="回购比例（基点）" width="170">
             <template #default="{ row }"><el-input-number v-model="row.cashout_rate_bps" :min="0" :max="10000" size="small" controls-position="right" /></template>
           </el-table-column>
-          <el-table-column label="fulfill_type" width="150">
+          <el-table-column label="履约方式" width="150">
             <template #default="{ row }">
               <el-select v-model="row.fulfill_type" size="small">
                 <el-option label="digital 数字发货" value="digital" /><el-option label="stock 囤货" value="stock" /><el-option label="dropship 代发" value="dropship" />
