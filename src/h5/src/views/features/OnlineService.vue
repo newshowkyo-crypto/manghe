@@ -17,7 +17,7 @@
         <div class="service-name">{{ $t('onlineService.whatsapp_service') }}</div>
         <div class="service-desc">{{ $t('onlineService.whatsapp_desc') }}</div>
       </a>
-      <div
+      <button type="button"
         v-if="servicePhone"
         class="service-card"
         @click="handlePhone"
@@ -27,7 +27,7 @@
         </div>
         <div class="service-name">{{ $t('onlineService.phone_service') }}</div>
         <div class="service-desc">{{ servicePhone }}</div>
-      </div>
+      </button>
     </div>
 
     <!-- 客服工作时间 -->
@@ -142,7 +142,7 @@ onMounted(() => {
 <style scoped>
 .online-service { min-height: 100vh; background: var(--bg-page); padding-bottom: 80px; }
 .service-grid { display: flex; gap: 12px; padding: 16px 12px 0; }
-.service-card { flex: 1; background: var(--bg-card-solid); border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: var(--shadow-card); color: inherit; text-decoration: none; display: block; }
+.service-card { flex: 1; min-width: 0; font: inherit; overflow-wrap: anywhere; border: 0; cursor: pointer; background: var(--bg-card-solid); border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: var(--shadow-card); color: inherit; text-decoration: none; display: block; }
 .service-icon-wrap { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
 .service-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
 .service-desc { font-size: 12px; color: var(--text-secondary); margin-top: 4px; word-break: break-all; }
@@ -152,6 +152,6 @@ onMounted(() => {
 .section-title-bar { padding: 16px 16px 8px; }
 .section-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
 .faq-list { margin: 0 12px; }
-.bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px 16px; background: var(--bg-page); }
+.bottom-bar { max-width: 500px; margin: auto; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--bg-page); }
 .wa-btn { display: block; text-decoration: none; }
 </style>

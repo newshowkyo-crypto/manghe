@@ -215,9 +215,10 @@ onMounted(() => {
   color: var(--text-secondary);
 }
 
-.password-dialog {
-  padding-bottom: 20px;
-}
+.password-dialog { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.password-dialog :deep(.van-field) { flex-direction: column; gap: 6px; }
+.password-dialog :deep(.van-field__label) { width: auto; font-weight: 600; }
+.password-dialog :deep(.van-field__body) { min-height: 40px; }
 .dialog-title {
   font-size: var(--fs-lg);
   font-weight: var(--fw-bold);

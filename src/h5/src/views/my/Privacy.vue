@@ -201,12 +201,15 @@ onMounted(loadData)
   margin-bottom: 12px;
 }
 .data-item {
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-align: center;
   padding: 12px;
   background: var(--bg-muted);
   border-radius: var(--radius-md);
 }
 .data-value {
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
   color: var(--brand-primary-text);

@@ -173,3 +173,36 @@
 .van-empty__description { text-align: center; line-height: 1.5; }
 .van-button--primary:not(.van-button--plain) { font-weight: 600; }
 .van-button--disabled { --van-button-disabled-opacity: .65; }
+
+/* 适配长译文、放大字体和横屏弹层 */
+.van-button--normal, .van-button--large { height: auto; min-height: 44px; padding-block: 10px; }
+.van-button__text { line-height: 1.35; overflow-wrap: anywhere; }
+.van-field__control:not(:read-only) { font-size: 16px; }
+.van-field:focus-within { box-shadow: inset 0 -2px var(--brand-primary-text); }
+.van-cell__title, .van-cell__value { min-width: 0; overflow-wrap: anywhere; word-break: normal; }
+.van-cell--clickable { min-height: 48px; align-items: center; }
+.van-dialog { max-width: calc(100vw - 24px); max-height: 92dvh; overflow-y: auto; }
+.van-dialog__header { padding-inline: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+.van-dialog__message { word-break: normal; overflow-wrap: anywhere; }
+.van-popup--bottom { max-width: 500px; margin-inline: auto; inset-inline: 0; max-height: 94dvh; }
+.van-popup--bottom .van-button--block { white-space: normal; }
+.van-popup--bottom .van-field__label { overflow-wrap: anywhere; }
+.van-toast, .van-notify { line-height: 1.5; }
+.van-cell-group--inset .van-field__label { font-weight: 500; }
+.van-nav-bar__left:focus-visible, .van-nav-bar__right:focus-visible { outline-offset: -3px; }
+
+/* 协议、帮助、活动详情中的富文本来自同一类内容编辑器。 */
+#app :is(.content-body, .section-body, .rule-content, .faq-answer) {
+  font-size: 15px;
+  line-height: 1.75;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+#app :is(.content-body, .section-body, .rule-content, .faq-answer) :is(h1, h2, h3) {
+  font-size: 17px;
+  line-height: 1.4;
+  margin-block: 20px 8px;
+}
+#app :is(.content-body, .section-body, .rule-content, .faq-answer) img { max-width: 100%; height: auto; }
+#app :is(.content-body, .section-body, .rule-content, .faq-answer) a { color: var(--info); text-decoration: underline; }
