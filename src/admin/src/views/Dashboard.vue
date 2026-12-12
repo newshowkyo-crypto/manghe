@@ -2,13 +2,13 @@
   <div class="dashboard">
     <h2>首页</h2>
     <el-row :gutter="20">
-      <el-col :span="6">
+      <el-col :span="6" :xs="12" :sm="12">
         <el-card shadow="hover">
           <template #header>今日开盒</template>
           <div class="stat-value">{{ stats.today_opens }}</div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="6" :xs="12" :sm="12">
         <el-card shadow="hover">
           <template #header>今日充值</template>
           <div class="stat-value">
@@ -17,13 +17,13 @@
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="6" :xs="12" :sm="12">
         <el-card shadow="hover">
           <template #header>注册用户</template>
           <div class="stat-value">{{ stats.member_count }}</div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="6" :xs="12" :sm="12">
         <el-card shadow="hover">
           <template #header>在售盒子</template>
           <div class="stat-value">{{ stats.box_on_sale }}</div>
@@ -33,14 +33,14 @@
 
     <!-- H04：可视化（echarts 趋势 + 国别饼图） -->
     <el-row :gutter="20" style="margin-top: 20px">
-      <el-col :span="14">
+      <el-col :span="14" :xs="24" :sm="24">
         <el-card shadow="hover">
           <template #header>近 7 天趋势（充值 MXN / 注册 / 开盒）——充值仅含 MXN</template>
           <div v-if="hasTrendData" ref="trendChart" style="height: 320px" />
           <el-empty v-else description="暂无趋势数据" :image-size="80" />
         </el-card>
       </el-col>
-      <el-col :span="10">
+      <el-col :span="10" :xs="24" :sm="24">
         <el-card shadow="hover">
           <template #header>各国充值（USD）</template>
           <div v-if="hasCountryData" ref="countryChart" style="height: 320px" />
@@ -83,7 +83,7 @@
     </div>
 
     <el-row :gutter="20" style="margin-top: 20px">
-      <el-col :span="12">
+      <el-col :span="12" :xs="24" :sm="24">
         <el-card shadow="hover">
           <template #header>对账</template>
           <div v-if="recon">
@@ -101,7 +101,7 @@
           <span v-else>—</span>
         </el-card>
       </el-col>
-      <el-col :span="12">
+      <el-col :span="12" :xs="24" :sm="24">
         <el-card shadow="hover">
           <template #header>累计佣金（已付提现）</template>
           <div class="stat-value stat-small">
@@ -125,7 +125,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import api from '../utils/api'
 
@@ -183,6 +183,23 @@ const countryChart = ref(null)
 const hasTrendData = ref(false)
 const hasCountryData = ref(false)
 
+// 图表随实际列宽变化重排，离开页面时释放画布。
+const charts = new Map()
+const observer = new ResizeObserver(entries => {
+  for (const { target } of entries) charts.get(target)?.resize()
+})
+function mountChart(element) {
+  const chart = echarts.init(element)
+  charts.set(element, chart)
+  observer.observe(element)
+  return chart
+}
+onUnmounted(() => {
+  observer.disconnect()
+  charts.forEach(chart => chart.dispose())
+  charts.clear()
+})
+
 async function renderCharts() {
   try {
     const daily = await api.get('/stats/daily', { params: { days: 7 } })
@@ -190,8 +207,8 @@ async function renderCharts() {
       const d = daily.data
       hasTrendData.value = Array.isArray(d.days) && d.days.length > 0
       await nextTick() // 图表容器随 v-if 才渲染出来，init 前要等一拍
-      if (hasTrendData.value) {
-        const tc = echarts.init(trendChart.value)
+      if (hasTrendData.value && trendChart.value) {
+        const tc = mountChart(trendChart.value)
         tc.setOption({
           tooltip: { trigger: 'axis' },
           legend: { data: ['充值 (MXN)', '注册', '开盒'] },
@@ -213,8 +230,8 @@ async function renderCharts() {
       const rows = (rep.data.by_country_deposits || []).filter((r) => r.usd !== null && r.usd !== undefined)
       hasCountryData.value = rows.length > 0
       await nextTick()
-      if (hasCountryData.value) {
-        const cc = echarts.init(countryChart.value)
+      if (hasCountryData.value && countryChart.value) {
+        const cc = mountChart(countryChart.value)
         cc.setOption({
           tooltip: { trigger: 'item', formatter: '{b}: USD {c} ({d}%)' },
           legend: { bottom: 0 },
@@ -234,5 +251,14 @@ async function renderCharts() {
 .kpi-card { min-width: 0; }
 @media (max-width: 1200px) {
   .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.dashboard .el-row { row-gap: 16px; }
+.dashboard .stat-value { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat-value { font-size: 18px; }
+}
+@media (max-width: 380px) {
+  .kpi-row { grid-template-columns: 1fr; }
 }
 </style>

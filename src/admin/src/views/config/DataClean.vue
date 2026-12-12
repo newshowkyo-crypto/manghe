@@ -128,7 +128,7 @@ onMounted(loadData)
 .page-header h2 { margin: 0 0 4px; font-size: 20px; }
 .subtitle { color: var(--el-text-color-secondary); font-size: 14px; margin: 0; }
 .load-error { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px 16px; border-radius: 8px; background: var(--el-color-danger-light-9); color: var(--el-color-danger); }
-.clean-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.clean-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-bottom: 24px; }
 .clean-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; border: 1px solid #ebeef5; border-radius: 8px; background: #fff; }
 .clean-name { font-weight: 600; margin-bottom: 4px; }
 .clean-desc { font-size: 12px; color: var(--el-text-color-secondary); margin-bottom: 8px; }

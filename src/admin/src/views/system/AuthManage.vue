@@ -116,9 +116,14 @@ onMounted(async () => {
 .role-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; margin-bottom: 8px; border: 1px solid #ebeef5; border-radius: 6px; cursor: pointer; }
 .role-item.active { border-color: #409eff; background: #ecf5ff; }
 .role-name { font-weight: 600; }
-.permission-tree { flex: 1; border: 1px solid #ebeef5; border-radius: 8px; padding: 16px; }
+.permission-tree { flex: 1; min-width: 0; overflow-x: auto; border: 1px solid #ebeef5; border-radius: 8px; padding: 16px; }
 .tree-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .tree-header h3 { margin: 0; font-size: 16px; }
 .tree-node { display: flex; align-items: center; gap: 8px; }
 .node-label { font-size: 14px; font-family: monospace; }
+@media (max-width: 768px) {
+  .auth-layout { flex-direction: column; gap: 12px; }
+  .role-list { width: 100%; }
+  .permission-tree { padding: 12px; }
+}
 </style>

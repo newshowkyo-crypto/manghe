@@ -200,6 +200,16 @@
 .el-alert__description { line-height: 1.65; }
 .el-message { max-width: calc(100vw - 24px); overflow-wrap: anywhere; }
 
+/* 客户、风险和统计看板共用的指标卡 */
+.el-main .stats-grid .stat-value { overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  .el-main .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .el-main .stats-grid .stat-card { padding: 16px 10px; }
+}
+@media (max-width: 420px) {
+  .el-main .stats-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 768px) {
   .el-main { --el-main-padding: 12px; }
   .el-main > :is(section, div):not(.crud-engine) { padding: 12px; }
