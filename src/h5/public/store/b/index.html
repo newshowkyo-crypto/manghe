@@ -6,25 +6,29 @@
 <title>Tu primera caja GRATIS — Caja Misteriosa MX</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
-body { min-height:100vh; background:radial-gradient(1200px 600px at 50% -10%, #7c3aed 0%, #312e81 55%, #0f172a 100%); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; }
-.badge { display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); padding:6px 14px; border-radius:999px; font-size:12px; letter-spacing:1px; }
-h1 { font-size:34px; font-weight:900; margin:16px 0 6px; line-height:1.15; }
-h1 span { color:#fde047; }
-.sub { font-size:15px; opacity:.85; margin-bottom:22px; }
-.countdown { background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.25); border-radius:14px; padding:12px 26px; font-size:26px; font-weight:800; letter-spacing:2px; margin-bottom:22px; }
-.countdown small { display:block; font-size:11px; font-weight:500; opacity:.75; letter-spacing:1px; }
-.cta { width:100%; max-width:380px; background:linear-gradient(90deg,#16a34a,#22c55e); border:none; color:#fff; font-size:19px; font-weight:900; padding:17px; border-radius:14px; cursor:pointer; box-shadow:0 10px 24px rgba(22,163,74,.4); }
-.cta:active { transform:scale(.98); }
-.trust { font-size:11px; opacity:.7; margin-top:12px; }
-.perks { list-style:none; margin-top:22px; font-size:13px; opacity:.9; display:grid; gap:6px; }
+body { min-height:100vh; min-height:100dvh; display:grid; place-items:center; text-align:center; padding:24px 20px calc(24px + env(safe-area-inset-bottom)); background:#1b1d2a; color:#fff; }
+body > div { width:100%; max-width:420px; }
+.badge { font-size:13px; font-weight:600; color:#ffd598; }
+.hero { width:clamp(96px,21vh,190px); display:block; margin:14px auto; border-radius:22%; }
+h1 { font-size:clamp(30px,7vw,40px); font-weight:800; line-height:1.12; text-wrap:balance; }
+h1 span { color:#ffa933; }
+.sub { font-size:15px; line-height:1.55; margin:12px 0 18px; color:#e0e1ea; text-wrap:balance; }
+.countdown { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:1px; margin-bottom:18px; }
+.countdown small { display:block; font-size:13px; letter-spacing:0; font-weight:500; color:#d0d3df; }
+.cta { width:100%; background:#ffa933; border:none; color:#332008; font-size:17px; font-weight:700; padding:16px; border-radius:14px; cursor:pointer; }
+.cta:active { background:#ff9624; }
+.cta:focus-visible { outline:3px solid white; outline-offset:4px; }
+.trust { font-size:13px; color:#e0e1ea; margin-top:10px; }
+.perks { list-style:none; margin:24px auto 0; width:fit-content; text-align:start; font-size:14px; line-height:1.5; display:grid; gap:6px; }
 </style>
 </head>
 <body>
 <div>
   <span class="badge">🎁 SOLO HOY · PARA NUEVOS USUARIOS</span>
+  <img class="hero" alt="" src="/assets/mx/box/8011.webp">
   <h1>Tu primera caja <span>GRATIS</span></h1>
-  <p class="sub">Abre y gana premios reales: saldo SPEI, gift cards y 3C</p>
-  <div class="countdown"><span id="cd">14:59</span><small>TU CAJA GRATIS EXPIRA EN</small></div>
+  <p class="sub">Abre y gana premios reales: saldo SPEI, tarjetas de regalo y electrónica</p>
+  <div class="countdown"><small>Tu caja gratis expira en</small><span id="cd">14:59</span></div>
   <button class="cta" id="installBtn">INSTALAR Y RECLAMAR</button>
   <div class="trust">Al continuar confirmas que tienes 18+ años.</div>
   <ul class="perks">
