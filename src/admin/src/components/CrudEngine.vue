@@ -2,7 +2,7 @@
   <div class="crud-engine">
     <!-- Filter Area -->
     <el-card v-if="searchFields.length" class="filter-card">
-      <el-form :inline="true" :model="filters" @submit.prevent>
+      <el-form aria-label="筛选记录" :inline="true" :model="filters" @submit.prevent>
         <el-form-item v-for="f in searchFields" :key="f.prop" :label="f.label">
           <el-input
             v-if="f.type === 'text'"
@@ -67,7 +67,7 @@
           </el-button>
         </div>
         <div class="toolbar-right">
-          <span class="total">{{ total}} 条记录</span>
+          <span class="total" role="status">{{ total }} 条记录</span>
         </div>
       </div>
 
@@ -122,18 +122,18 @@
             </el-button>
           </template>
         </el-table-column>
+        <template #empty>
+          <el-empty
+            v-if="!loading && list.length === 0"
+            :description="loadError ? '加载失败' : hasFilters ? '没有符合条件的记录' : '暂无数据'"
+            :image-size="100"
+          >
+            <el-button v-if="loadError" @click="loadList">重新加载</el-button>
+            <el-button v-else-if="hasFilters" @click="handleReset">清空筛选</el-button>
+            <el-button v-else-if="canAdd" type="primary" @click="handleAdd">新增</el-button>
+          </el-empty>
+        </template>
       </el-table>
-
-      <!-- Empty State -->
-      <el-empty
-        v-if="!loading && list.length === 0"
-        :description="loadError ? '加载失败' : hasFilters ? '没有符合条件的记录' : '暂无数据'"
-        :image-size="100"
-      >
-        <el-button v-if="loadError" @click="loadList">重新加载</el-button>
-        <el-button v-else-if="hasFilters" @click="handleReset">清空筛选</el-button>
-        <el-button v-else-if="canAdd" type="primary" @click="handleAdd">新增</el-button>
-      </el-empty>
 
       <!-- Pagination -->
       <el-pagination
@@ -590,12 +590,15 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.crud-engine { padding: 16px; }
+.filter-card :deep(.el-card__body) { padding-bottom: 0; }
+.filter-card :deep(.el-form-item) { margin-inline-end: 18px; }
+.table-card :deep(.el-table__empty-text) { line-height: 1.5; width: 100%; }
 .filter-card { margin-bottom: 16px; }
 .table-card { margin-bottom: 16px; }
-.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.toolbar-left { display: flex; gap: 8px; }
-.toolbar-right { color: var(--el-text-color-secondary); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbar-left .el-button { margin: 0; }
+.toolbar-right { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--el-text-color-secondary); }
 .pagination { margin-top: 16px; display: flex; justify-content: flex-end; }
 /* 封面为空：显示占位符而不是组件默认的灰色加载块 */
 .cell-empty { color: var(--el-text-color-placeholder); }

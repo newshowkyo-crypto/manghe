@@ -54,7 +54,7 @@
   --el-text-color-placeholder: #646566;
 
   /* 仅文字用途的主色：菜单激活项、文字按钮、指标数字、分组标题。白底 5.0:1、页面底色 4.7:1
-     （主色 #409eff 作文字用只有 2.8:1）。实底主按钮不取这两个值，品牌主色不变 */
+     （主色 #409eff 作文字用只有 2.8:1）。实底主按钮复用深蓝色，保留全局品牌主色 */
   --el-text-link: #2468bd;
   --el-text-link-hover: #1f62b5;
   --el-menu-active-color: var(--el-text-link);
@@ -97,10 +97,14 @@
   min-height: 24px;
 }
 
-/* 实底主按钮：悬停底色走 dark-2（Element Plus 默认用 light-3，上面的白字只有约 2:1） */
+/* 实底主按钮：加深底色与悬停底色（Element Plus 默认用 light-3，上面的白字只有约 2:1） */
 .el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
-  --el-button-hover-bg-color: var(--el-color-primary-dark-2);
-  --el-button-hover-border-color: var(--el-color-primary-dark-2);
+  --el-button-bg-color: var(--el-text-link);
+  --el-button-border-color: var(--el-text-link);
+  --el-button-hover-bg-color: #19559e;
+  --el-button-hover-border-color: #19559e;
+  --el-button-active-bg-color: #164882;
+  --el-button-active-border-color: #164882;
 }
 
 /* 主色文字 / 链接按钮：悬停与聚焦时字色走 dark-2（默认是 light-5，白底上只有约 1.6:1） */

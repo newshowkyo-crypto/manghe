@@ -7,7 +7,7 @@
       :on-change="onChange"
     >
       <div v-if="modelValue" class="preview-box">
-        <el-image :src="modelValue" alt="" style="width: 100px; height: 100px" fit="cover" :preview-src-list="[modelValue]" preview-teleported />
+        <el-image :src="modelValue" alt="当前图片预览" style="width: 100px; height: 100px" fit="cover" :preview-src-list="[modelValue]" preview-teleported />
         <div class="preview-actions">
           <el-button size="small" @click.stop="triggerReplace">替换</el-button>
           <el-button size="small" type="danger" @click.stop="clearValue">删除</el-button>
@@ -15,8 +15,9 @@
       </div>
       <el-button v-else type="primary" plain>选择图片</el-button>
     </el-upload>
-    <el-input v-model="inner" placeholder="或粘贴 /uploads/… 图片地址" size="small" style="margin-top: 6px" clearable @input="emitValue" />
-    <div v-if="hint" class="upload-hint">{{ hint }}</div>
+    <small class="upload-hint">JPG、PNG、WebP 或 GIF，最大 5 MB</small>
+    <el-input v-model="inner" aria-label="图片地址" placeholder="或粘贴 /uploads/… 图片地址" size="small" style="margin-top: 6px" clearable @input="emitValue" />
+    <div v-if="hint" class="upload-hint" role="status">{{ hint }}</div>
   </div>
 </template>
 
@@ -84,8 +85,8 @@ async function onChange(file) {
 </script>
 
 <style scoped>
-.image-upload { display: flex; flex-direction: column; align-items: flex-start; }
+.image-upload { width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .preview-box { position: relative; display: inline-block; }
 .preview-actions { margin-top: 4px; display: flex; gap: 4px; }
-.upload-hint { font-size: 12px; color: var(--el-text-color-secondary); margin-top: 2px; max-width: 240px; word-break: break-all; }
+.upload-hint { font-size: 12px; color: var(--el-text-color-secondary); margin-top: 6px; line-height: 1.5; overflow-wrap: anywhere; }
 </style>
