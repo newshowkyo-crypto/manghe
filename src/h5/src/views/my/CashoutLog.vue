@@ -52,8 +52,8 @@ export default {
 <style scoped>
 .co-log { min-height: 100vh; background: var(--bg-page); }
 .content { padding: 12px; }
-.log-card { background: var(--bg-card-solid); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-.l-row { display: flex; justify-content: space-between; align-items: center; }
+.log-card { overflow-wrap: anywhere; line-height: 1.5; background: var(--bg-card-solid); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.l-row { gap: 8px; flex-wrap: wrap; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; align-items: center; }
 .l-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
 .time { color: var(--text-secondary); }
 </style>

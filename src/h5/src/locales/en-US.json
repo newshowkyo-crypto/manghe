@@ -2805,6 +2805,7 @@
     "back_home": "Back to home"
   },
   "paymx": {
+    "no_channels": "No payment methods are available right now.",
     "title": "Deposit funds",
     "pick_channel": "Choose payment method",
     "amount": "Amount",

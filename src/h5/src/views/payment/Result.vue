@@ -137,7 +137,7 @@ onMounted(() => {
 .status-icon {
   margin-bottom: 16px;
 }
-.status-text {
+.status-text { text-align: center;
   font-size: var(--fs-2xl);
   font-weight: var(--fw-bold);
   margin-bottom: 24px;
@@ -164,7 +164,9 @@ onMounted(() => {
   margin-bottom: 8px;
 }
 .amount-value {
-  font-size: 36px;
+  font-size: clamp(22px, 7vw, 36px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
   font-weight: var(--fw-bold);
   color: var(--brand-primary-text);
 }
@@ -178,6 +180,8 @@ onMounted(() => {
   box-shadow: var(--shadow-card);
 }
 .info-row {
+  gap: 12px;
+  overflow-wrap: anywhere;
   display: flex;
   justify-content: space-between;
   padding: 8px 0;

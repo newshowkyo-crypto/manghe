@@ -100,11 +100,16 @@ export default {
 <style scoped>
 .cashout-page { min-height: 100vh; background: var(--bg-page); }
 .content { padding: 12px; }
-.quote-card { background: var(--c-solid-success); color: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-.q-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
-.q-row .free { color: #fff; }
-.amount-hint { font-size: 12px; color: var(--text-secondary); padding: 4px 16px; }
-.hint { font-size: 11px; color: var(--text-secondary); padding: 4px 16px; }
+.quote-card { background: var(--bg-card-solid); color: var(--text-primary); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
+.q-row { display: flex; gap: 12px; justify-content: space-between; font-size: 14px; line-height: 1.5; padding: 5px 0; }
+.q-row span { color: var(--text-secondary); }
+.q-row b { text-align: end; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.q-row:first-child { border-bottom: 1px solid var(--divider); margin-bottom: 6px; padding-bottom: 12px; align-items: center; flex-wrap: wrap; }
+.q-row:first-child b { font-size: 22px; }
+.q-row .free { color: var(--success); }
+.content :deep(.van-field) { flex-direction: column; border-radius: 12px; gap: 4px; }
+.content :deep(.van-field__label) { width: auto; font-weight: 600; }
+.amount-hint, .hint { font-size: 13px; line-height: 1.5; color: var(--text-secondary); padding: 6px 8px 14px; }
 .btn { margin-top: 14px; }
 .mt { margin-top: 10px; }
 </style>

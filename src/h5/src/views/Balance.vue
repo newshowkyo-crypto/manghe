@@ -94,19 +94,18 @@ onMounted(async () => {
 
 <style scoped>
 .balance-page { min-height: 100vh; background: var(--bg-subtle); }
-.pool-card { border-radius: 12px; padding: 16px; margin: 12px; color: #fff; }
-.open-pool { background: var(--brand-primary); color: var(--c-on-light); }
-.retirable { background: var(--c-solid-success); }
-.pool-label { font-size: 13px; }
-.tag { background: rgba(0,0,0,.25); border-radius: 999px; padding: 2px 8px; font-size: 11px; margin-left: 6px; }
-.pool-amount { font-size: 28px; font-weight: 800; margin: 6px 0 10px; }
-.pool-actions { display: flex; gap: 8px; }
-.kyc-hint { font-size: 11px; margin-top: 8px; }
-
+.pool-card { border-radius: 16px; padding: 18px; margin: 12px; color: var(--text-primary); background: var(--bg-card-solid); box-shadow: var(--shadow-card); }
+.pool-label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 600; font-size: 14px; }
+.tag { color: var(--brand-primary-text); background: var(--brand-primary-light); border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+.pool-amount { font-size: clamp(24px, 7vw, 32px); font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; margin: 8px 0 14px; }
+.retirable .pool-amount { color: var(--success); }
+.pool-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pool-actions .van-button { flex: 1 1 100px; font-size: 14px; min-height: 44px; }
+.kyc-hint { font-size: 13px; line-height: 1.5; color: var(--text-secondary); margin-top: 10px; }
 .section-title-bar { padding: 12px 16px 4px; }
 .section-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
 .ledger-list { margin: 0 12px; background: var(--bg-card-solid); border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; }
-.ledger-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--divider); }
+.ledger-row { gap: 10px; flex-wrap: wrap; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--divider); }
 .ledger-row:last-child { border-bottom: none; }
 .ledger-source { font-size: 14px; color: var(--text-primary); }
 .ledger-time { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }

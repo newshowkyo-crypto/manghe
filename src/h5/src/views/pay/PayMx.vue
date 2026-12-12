@@ -7,18 +7,21 @@
       <div class="section-title">{{ $t('paymx.pick_channel') }}</div>
       <!-- E03：非 MX 用户提示（通道只剩 card/usdt 时展示） -->
       <div class="foreign-note" v-if="channels.length && !channels.find((c) => c.channel === 'spei')">{{ $t('paymx.foreign_note') }}</div>
+      <div v-if="!channels.length" class="channel-note" role="status">
+        {{ $t(channelsLoading ? 'common.loading' : 'paymx.no_channels') }}
+      </div>
       <div class="chips">
-        <div v-for="c in channels" :key="c.channel" class="chip" :class="{ active: c.channel === channel }" @click="switchChannel(c.channel)">
+        <button type="button" :aria-pressed="c.channel === channel" v-for="c in channels" :key="c.channel" class="chip" :class="{ active: c.channel === channel }" @click="switchChannel(c.channel)">
           <span class="chip-name">{{ channelLabel(c.channel) }}</span>
           <span class="chip-limit">{{ limitText(c) }}</span>
-        </div>
+        </button>
       </div>
 
       <div class="section-title">{{ $t('paymx.amount') }}</div>
       <div class="amounts">
-        <div v-for="a in amounts" :key="a" class="amount" :class="{ active: amountFen === a }" @click="amountFen = a">
+        <button type="button" :aria-pressed="amountFen === a" v-for="a in amounts" :key="a" class="amount" :class="{ active: amountFen === a }" @click="amountFen = a">
           {{ fmt(a) }}
-        </div>
+        </button>
       </div>
       <div class="usd-hint" v-if="usdRate">{{ $t('paymx.usd_hint') }} ≈ USD {{ usdOf(amountFen) }}</div>
 
@@ -91,7 +94,7 @@ export default {
   components: { Countdown },
   data() {
     return {
-      channels: [], usdRate: null,
+      channels: [], channelsLoading: true, usdRate: null,
       channel: 'spei', amounts: [10000, 20000, 30000, 50000, 100000], // MXN 既有静态档（MX 零回归）
       amountFen: 20000,
       dlocalUntil: 0,
@@ -106,6 +109,7 @@ export default {
       if (this.channels.length && !this.channels.find((c) => c.channel === this.channel)) this.channel = this.channels[0].channel
       this.regenAmounts() // F01：非 MXN 档位按通道 min 生成
     } catch (e) { /* interceptor */ }
+    finally { this.channelsLoading = false }
   },
   computed: {
     currentChannelDef() { return (this.channels || []).find((c) => c.channel === this.channel) || null },
@@ -185,16 +189,19 @@ export default {
 <style scoped>
 .pay-mx { min-height: 100vh; background: var(--bg-subtle); }
 /* 页面底 / 卡片底随主题（亮色取值与原先写死的近白灰 / 纯白肉眼不可辨）：卡内文字改用随主题取值的文字令牌后，暗色主题下才压得住 */
-.section { background: var(--bg-card-solid); border-radius: 10px; margin: 12px; padding: 14px; }
-.section-title { font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.chip { border: 1px solid #e5e6eb; border-radius: 8px; padding: 8px 12px; display: flex; flex-direction: column; min-width: 108px; min-height: 44px; justify-content: center; }
+.section { background: var(--bg-card-solid); border-radius: 16px; margin: 12px; padding: 16px; }
+.section-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text-primary); }
+.chips, .amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; }
+.chips { margin-bottom: 20px; }
+.channel-note { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+.chip, .amount { cursor: pointer; background: var(--bg-card-solid); font: inherit; font-size: 14px; overflow-wrap: anywhere; }
+.chip.active, .amount.active { box-shadow: inset 0 0 0 1px var(--brand-primary-text); }
+.chip { border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 8px 12px; display: flex; flex-direction: column; min-width: 108px; min-height: 44px; justify-content: center; }
 .chip.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); }
 /* 通道名、未选中金额、凭证标题 / 值 / 条码原先靠继承 body 的文字色，小节标题靠全局同名类：一律显式写成令牌，暗色主题下不依赖继承 */
 .chip-name { font-weight: 600; font-size: 14px; color: var(--text-primary); }
 .chip-limit { font-size: 12px; color: var(--text-secondary); }
-.amounts { display: flex; flex-wrap: wrap; gap: 8px; }
-.amount { border: 1px solid #e5e6eb; border-radius: 8px; padding: 10px 14px; font-weight: 600; color: var(--text-primary); min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.amount { border: 1px solid var(--border-color-strong); border-radius: 8px; padding: 10px 4px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); min-height: 44px; display: flex; align-items: center; justify-content: center; }
 .amount.active { border-color: var(--brand-primary-text); background: var(--brand-primary-light); color: var(--brand-primary-text); }
 .usd-hint { color: var(--info); font-size: 12px; margin: 10px 0; }
 .foreign-note { color: var(--brand-primary-text); font-size: 12px; margin: 8px 0; }
@@ -202,9 +209,9 @@ export default {
 .voucher h3 { margin: 0 0 10px; color: var(--text-primary); }
 .vrow { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; gap: 12px; }
 .vrow span { color: var(--text-secondary); }
-.vrow b { word-break: break-all; text-align: right; color: var(--text-primary); }
+.vrow b { overflow-wrap: anywhere; text-align: end; color: var(--text-primary); }
 .addr { font-size: 12px; }
-.barcode { font-family: monospace; letter-spacing: 3px; font-size: 18px; text-align: center; padding: 12px; background: var(--bg-muted); border-radius: 8px; margin-bottom: 10px; color: var(--text-primary); }
+.barcode { overflow-wrap: anywhere; font-family: monospace; letter-spacing: 3px; font-size: 18px; text-align: center; padding: 12px; background: var(--bg-muted); border-radius: 8px; margin-bottom: 10px; color: var(--text-primary); }
 .note { color: var(--text-secondary); font-size: 13px; }
 .status-line { text-align: center; color: var(--text-secondary); margin-top: 8px; }
 </style>

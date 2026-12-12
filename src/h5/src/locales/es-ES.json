@@ -2778,6 +2778,7 @@
     "region_sub": "Estamos preparando tu región. Muy pronto."
   },
   "paymx": {
+    "no_channels": "No hay métodos de pago disponibles en este momento.",
     "foreign_note": "Tu región usa canales en USD (tarjeta / USDT)",
     "pay_now": "Pagar ahora",
     "reference": "Referencia",

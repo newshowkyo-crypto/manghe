@@ -2778,6 +2778,7 @@
     "region_sub": "該區域正在準備中，敬請期待"
   },
   "paymx": {
+    "no_channels": "目前沒有可用的付款方式。",
     "foreign_note": "你所在地區暫支援卡支付與 USDT，金額以美元計價",
     "pay_now": "立即支付",
     "reference": "支付參考號",

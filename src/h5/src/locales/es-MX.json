@@ -2803,6 +2803,7 @@
     "retirar_spei": "Retirar vía SPEI"
   },
   "paymx": {
+    "no_channels": "No hay métodos de pago disponibles en este momento.",
     "title": "Recargar saldo",
     "pick_channel": "Elige tu método de pago",
     "amount": "Monto",

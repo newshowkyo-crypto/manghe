@@ -1,11 +1,11 @@
 <template>
   <div class="kyc-page">
     <van-nav-bar :title="$t('kyc.title')" left-arrow @click-left="$router.back()" />
-    <div v-if="loading" />
-    <div v-else-if="status === 'pending'" class="state">{{ $t('kyc.pending') }}</div>
-    <div v-else-if="status === 'approved'" class="state">{{ $t('kyc.approved') }}</div>
+    <div v-if="loading" class="state" role="status">{{ $t('common.loading') }}</div>
+    <div v-else-if="status === 'pending'" class="state" role="status">{{ $t('kyc.pending') }}</div>
+    <div v-else-if="status === 'approved'" class="state" role="status">{{ $t('kyc.approved') }}</div>
     <div v-else class="form">
-      <p v-if="status === 'rejected'">{{ $t('kyc.rejected') }}: {{ reason }}</p>
+      <p role="alert" v-if="status === 'rejected'">{{ $t('kyc.rejected') }}: {{ reason }}</p>
       <van-cell-group inset class="stacked">
         <van-field v-model="fullName" :label="$t('kyc.name')" />
         <van-cell :title="$t('kyc.doc')"><template #value><select v-model="docType" class="doc-select" :aria-label="$t('kyc.doc')"><option value="INE">INE</option><option value="PASSPORT">Pasaporte</option><option value="RESIDENCE">Residencia</option></select></template></van-cell>
@@ -31,7 +31,9 @@ export default {
 <style scoped>
 .kyc-page { min-height: 100vh; background: var(--bg-page); padding-bottom: 24px; }
 .form { padding: 16px; }
-.state { padding: 40px 20px; text-align: center; color: var(--text-primary); }
+.stacked { margin: 0; }
+.form p { line-height: 1.5; margin-bottom: 16px; color: var(--danger); overflow-wrap: anywhere; }
+.state { margin: 16px; border-radius: 14px; background: var(--bg-card-solid); line-height: 1.6; padding: 32px 20px; text-align: center; color: var(--text-primary); }
 button { margin-top: 16px; }
 /* 标签放在控件上方：左侧标签列只有 6.2em，「Nombre completo」「Imagen de identificación」会被拆行、甚至在单词中间断开 */
 .stacked :deep(.van-cell) { flex-wrap: wrap; }
