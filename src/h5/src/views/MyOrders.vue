@@ -103,7 +103,7 @@ onMounted(loadOrders)
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-top: 100px;
+  padding: clamp(24px, 8vh, 80px) 16px;
 }
 .order-list { padding: 12px; }
 .order-card {
@@ -113,6 +113,7 @@ onMounted(loadOrders)
   margin-bottom: 10px;
   box-shadow: var(--shadow-card);
 }
+.order-header, .order-footer { flex-wrap: wrap; gap: 8px; overflow-wrap: anywhere; }
 .order-header {
   display: flex;
   justify-content: space-between;
@@ -125,8 +126,8 @@ onMounted(loadOrders)
 .order-status { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--brand-primary-text); }
 .order-body { display: flex; gap: 10px; margin-bottom: 10px; }
 .goods-img { width: 80px; height: 80px; border-radius: var(--radius-md); object-fit: cover; }
-.goods-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-.goods-name { font-size: var(--fs-md); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goods-info { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.goods-name { font-size: var(--fs-md); color: var(--text-primary); line-height: 1.45; overflow-wrap: anywhere; }
 .goods-price { font-size: var(--fs-sm); color: var(--text-secondary); }
 .order-footer {
   display: flex;
@@ -136,5 +137,5 @@ onMounted(loadOrders)
   border-top: 1px solid var(--divider);
 }
 .order-time { font-size: var(--fs-xs); color: var(--text-placeholder); }
-.order-total { font-size: var(--fs-xs); color: var(--text-placeholder); }
+.order-total { font-size: 14px; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 </style>

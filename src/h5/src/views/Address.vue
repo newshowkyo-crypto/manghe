@@ -150,10 +150,12 @@ onMounted(loadData)
 }
 
 .address-info {
+  overflow-wrap: anywhere;
   margin-bottom: 12px;
 }
 
 .address-header {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -178,6 +180,7 @@ onMounted(loadData)
 }
 
 .address-actions {
+  flex-wrap: wrap;
   display: flex;
   justify-content: flex-end;
   gap: 8px;

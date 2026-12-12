@@ -21,7 +21,7 @@
         <router-link style="color: var(--info)" to="/info/protocol/purchase_shipping">{{ $t('wh.legal_link') }}</router-link>
       </div>
       <van-button type="primary" block :loading="loading" @click="ship">{{ $t('wh.ship_confirm') }}</van-button>
-      <div class="sh-label" v-if="labelNo">{{ $t('wh.label') }}: {{ labelNo }} — <span class="track-link" @click="track">{{ $t('wh.track') }}</span></div>
+      <div class="sh-label" v-if="labelNo">{{ $t('wh.label') }}: {{ labelNo }} — <button type="button" class="track-link" @click="track">{{ $t('wh.track') }}</button></div>
     </div>
   </van-dialog>
 </template>
@@ -87,10 +87,10 @@ export default {
 </script>
 
 <style scoped>
-.sh-body { padding: 12px 14px 16px; max-height: 320px; overflow-y: auto; }
+.sh-body { padding: 12px 14px 16px; line-height: 1.5; overflow-wrap: anywhere; max-height: min(60dvh, 480px); overflow-y: auto; }
 .sh-label { font-size: 13px; font-weight: 600; margin: 8px 0; }
-.addr-detail { font-size: 12px; color: var(--text-secondary); }
-.no-address { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; }
-.sh-fee { font-size: 14px; margin: 10px 0; }
-.track-link { color: var(--info); cursor: pointer; }
+.addr-detail { font-size: 13px; color: var(--text-secondary); }
+.no-address { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; }
+.sh-fee { font-size: 15px; padding: 12px; margin: 10px 0; background: var(--bg-muted); border-radius: 10px; }
+.track-link { font: inherit; background: none; border: 0; min-height: 44px; color: var(--info); cursor: pointer; }
 </style>

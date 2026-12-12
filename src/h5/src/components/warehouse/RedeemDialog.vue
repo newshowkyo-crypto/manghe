@@ -50,8 +50,8 @@ export default {
 </script>
 
 <style scoped>
-.rd-body { padding: 14px 18px 18px; text-align: center; }
+.rd-body { overflow-wrap: anywhere; line-height: 1.5; padding: 14px 18px 18px; text-align: center; }
 .rd-note { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
-.code-box { font-family: monospace; font-size: 22px; letter-spacing: 2px; background: var(--bg-muted); padding: 14px; border-radius: 10px; margin-bottom: 8px; }
+.code-box { user-select: all; font-family: monospace; font-size: 19px; letter-spacing: 1px; background: var(--bg-muted); padding: 14px; border-radius: 10px; margin-bottom: 8px; }
 .rd-line { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
 </style>
