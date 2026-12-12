@@ -476,6 +476,7 @@
     "points_change": "Mudança de Pontos"
   },
   "home": {
+    "less": "Ver menos",
     "recommend": "Recomendado",
     "hot": "Quente",
     "new_arrival": "Novo",
@@ -2837,6 +2838,7 @@
     "done": "Exclusión voluntaria activada"
   },
   "fair": {
+    "ev_note": "O valor esperado é uma média estatística. Ele não garante o valor do seu prêmio.",
     "title": "Probabilidades transparentes",
     "subtitle": "Premios reales · Verificable con provably fair",
     "box_price": "Precio de la caja",
@@ -2963,6 +2965,7 @@
     "settled": "Finalizada"
   },
   "shopWindow": {
+    "illustration": "Imagem ilustrativa",
     "ref_price": "Precio de referencia",
     "in_boxes": "Aparece en estas cajas",
     "open_box": "Abrir esta caja",

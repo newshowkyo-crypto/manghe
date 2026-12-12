@@ -476,6 +476,7 @@
     "points_change": "تغيير النقاط"
   },
   "home": {
+    "less": "عرض أقل",
     "recommend": "موصى به",
     "hot": "ساخن",
     "new_arrival": "جديد",
@@ -2837,6 +2838,7 @@
     "done": "Exclusión voluntaria activada"
   },
   "fair": {
+    "ev_note": "القيمة المتوقعة متوسط إحصائي ولا تضمن قيمة جائزتك.",
     "title": "Probabilidades transparentes",
     "subtitle": "Premios reales · Verificable con provably fair",
     "box_price": "Precio de la caja",
@@ -2963,6 +2965,7 @@
     "settled": "Finalizada"
   },
   "shopWindow": {
+    "illustration": "صورة توضيحية",
     "ref_price": "Precio de referencia",
     "in_boxes": "Aparece en estas cajas",
     "open_box": "Abrir esta caja",

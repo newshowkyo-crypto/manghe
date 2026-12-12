@@ -149,3 +149,27 @@
     --text-placeholder: #A8ABB5;
   }
 }
+
+/* 公共阅读和交互尺寸。可变长度的标题与提示允许自然换行。 */
+:root {
+  --van-button-radius: 10px;
+  --van-nav-bar-height: 50px;
+  --van-nav-bar-title-font-size: 17px;
+  --van-nav-bar-icon-color: var(--text-primary);
+  --van-cell-group-inset-radius: 14px;
+  --van-toast-background: rgba(28, 29, 32, .95);
+}
+.van-nav-bar__left, .van-nav-bar__right { min-width: 44px; min-height: 44px; }
+.van-nav-bar__title { font-weight: 700; }
+.van-nav-bar__content:has(.van-nav-bar__left):not(:has(.van-nav-bar__right)) .van-nav-bar__title {
+  max-width: calc(100% - 108px);
+  white-space: normal;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.van-nav-bar__content { min-height: var(--van-nav-bar-height); height: auto; }
+.van-tag { line-height: 1.5; padding-inline: 5px; border-radius: 4px; }
+.van-toast { word-break: normal; overflow-wrap: anywhere; }
+.van-empty__description { text-align: center; line-height: 1.5; }
+.van-button--primary:not(.van-button--plain) { font-weight: 600; }
+.van-button--disabled { --van-button-disabled-opacity: .65; }

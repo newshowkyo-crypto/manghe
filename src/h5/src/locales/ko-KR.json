@@ -476,6 +476,7 @@
     "points_change": "포인트 변경"
   },
   "home": {
+    "less": "접기",
     "recommend": "추천",
     "hot": "인기",
     "new_arrival": "신규",
@@ -2837,6 +2838,7 @@
     "done": "Exclusión voluntaria activada"
   },
   "fair": {
+    "ev_note": "기댓값은 통계적 평균이며 개별 경품의 가치를 보장하지 않습니다.",
     "title": "Probabilidades transparentes",
     "subtitle": "Premios reales · Verificable con provably fair",
     "box_price": "Precio de la caja",
@@ -2963,6 +2965,7 @@
     "settled": "Finalizada"
   },
   "shopWindow": {
+    "illustration": "예시 이미지",
     "ref_price": "Precio de referencia",
     "in_boxes": "Aparece en estas cajas",
     "open_box": "Abrir esta caja",

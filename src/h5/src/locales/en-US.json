@@ -487,6 +487,7 @@
     "points_change": "Points Change"
   },
   "home": {
+    "less": "Show less",
     "recommend": "Recommended",
     "hot": "Hot",
     "new_arrival": "New",
@@ -1122,7 +1123,7 @@
     "no_desc": "No description",
     "prize_pool": "Prize Pool",
     "rate": "Rate",
-    "view_snapshot": "View Probability",
+    "view_snapshot": "Check probability snapshot",
     "draw_now": "Draw Now",
     "on_sale": "On Sale",
     "off_sale": "Off Sale",
@@ -2775,6 +2776,7 @@
     "cancel_button": "Cancel"
   },
   "fair": {
+    "ev_note": "Expected value is a statistical average. It does not guarantee the value of your prize.",
     "title": "Transparent odds",
     "subtitle": "Real prizes · Provably fair verifiable",
     "box_price": "Box price",
@@ -2946,6 +2948,7 @@
     "settled": "Settled"
   },
   "shopWindow": {
+    "illustration": "Illustrative image",
     "ref_price": "Reference price",
     "in_boxes": "Appears in these boxes",
     "open_box": "Open this box",

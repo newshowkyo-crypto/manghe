@@ -35,9 +35,6 @@ async function onConfirm({ selectedValues }) {
 </script>
 
 <style scoped>
-/* compact 形态 = 首页右上角悬浮的语言入口：可点区域 44px 高（G-72），图标 + 文字 12px */
-/* 透明底，不遮挡 Banner；文字用横幅同款的深棕色（--c-on-light） */
-/* 原来写 color: inherit，暗色主题下继承到浅色文字，压在橙色横幅上看不清 */
 .lang-compact-btn {
   display: inline-flex;
   align-items: center;
@@ -47,7 +44,7 @@ async function onConfirm({ selectedValues }) {
   border: none;
   background: transparent;
   font-size: 12px;
-  color: var(--c-on-light);
+  color: var(--text-secondary);
   white-space: nowrap;
   cursor: pointer;
 }

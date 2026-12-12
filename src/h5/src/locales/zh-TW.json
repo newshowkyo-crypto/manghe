@@ -476,6 +476,7 @@
     "points_change": "積分變動"
   },
   "home": {
+    "less": "收起",
     "recommend": "推薦",
     "hot": "熱門",
     "new_arrival": "新品",
@@ -2847,6 +2848,7 @@
     "done": "Exclusión voluntaria activada"
   },
   "fair": {
+    "ev_note": "期望值為統計平均值，不代表單次獎品價值。",
     "title": "Probabilidades transparentes",
     "subtitle": "Premios reales · Verificable con provably fair",
     "box_price": "Precio de la caja",
@@ -2973,6 +2975,7 @@
     "settled": "Finalizada"
   },
   "shopWindow": {
+    "illustration": "圖片僅供示意",
     "ref_price": "Precio de referencia",
     "in_boxes": "Aparece en estas cajas",
     "open_box": "Abrir esta caja",

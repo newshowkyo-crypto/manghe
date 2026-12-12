@@ -396,6 +396,7 @@
     "delete_cancelled": "削除申請をキャンセルしました"
   },
   "home": {
+    "less": "閉じる",
     "recommend": "おすすめ",
     "hot": "人気",
     "new_arrival": "新着",
@@ -2847,6 +2848,7 @@
     "done": "Exclusión voluntaria activada"
   },
   "fair": {
+    "ev_note": "期待値は統計上の平均値です。個々の賞品の価値を保証するものではありません。",
     "title": "Probabilidades transparentes",
     "subtitle": "Premios reales · Verificable con provably fair",
     "box_price": "Precio de la caja",
@@ -2973,6 +2975,7 @@
     "settled": "Finalizada"
   },
   "shopWindow": {
+    "illustration": "画像はイメージです",
     "ref_price": "Precio de referencia",
     "in_boxes": "Aparece en estas cajas",
     "open_box": "Abrir esta caja",

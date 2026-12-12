@@ -487,8 +487,9 @@
     "points_change": "Cambio de Puntos"
   },
   "home": {
+    "less": "Ver menos",
     "recommend": "Recomendado",
-    "hot": "Popular",
+    "hot": "Cajas populares",
     "new_arrival": "Nuevo",
     "more": "Ver más",
     "all_boxes": "Todas las cajas",
@@ -1118,11 +1119,11 @@
     "lucky_free": "Gratis con suerte",
     "free_skip": "Sorteo gratis",
     "today_only_template": "Solo hoy {price}",
-    "title": "Detalles de Caja",
+    "title": "Detalles de la caja",
     "no_desc": "Sin descripción",
-    "prize_pool": "Pozo de Premios",
+    "prize_pool": "Premios",
     "rate": "Probabilidad",
-    "view_snapshot": "Ver Probabilidad",
+    "view_snapshot": "Consultar versión de probabilidades",
     "draw_now": "Abrir Ahora",
     "on_sale": "En venta",
     "off_sale": "Fuera de venta",
@@ -1131,7 +1132,7 @@
     "stock_status": "Inventario y estado",
     "probability_snapshot": "Instantánea de Probabilidad",
     "load_failed": "Error al cargar",
-    "no_probability_snapshot": "Sin instantánea de probabilidad",
+    "no_probability_snapshot": "No se pudo consultar la versión de probabilidades.",
     "product_offline": "Producto no disponible",
     "stock_insufficient": "Inventario insuficiente",
     "order_success": "Pedido realizado",
@@ -2535,19 +2536,19 @@
   "My": {
     "legal_docs": "Términos y políticas",
     "invite_code_label": "Código de Invitación:",
-    "my_orders": "Mis Pedidos",
-    "shipping_address": "Dirección de Envío",
+    "my_orders": "Mis pedidos",
+    "shipping_address": "Dirección de envío",
     "coupon": "Cupones",
-    "daily_signin": "Registro Diario",
+    "daily_signin": "Registro diario",
     "vip_level": "Nivel VIP",
-    "invite_friends": "Invitar Amigos",
+    "invite_friends": "Invitar amigos",
     "logout": "Cerrar Sesión",
-    "click_to_login": "Clic para Iniciar Sesión",
+    "click_to_login": "Iniciar sesión",
     "balance": "Saldo",
     "points": "Puntos"
   },
   "MyOrders": {
-    "title": "Mis Pedidos",
+    "title": "Mis pedidos",
     "order_list_developing": "Lista de pedidos en desarrollo",
     "no_orders": "Sin pedidos",
     "status_pending": "Pendiente",
@@ -2587,10 +2588,10 @@
     "select_address_toast": "Por favor seleccione dirección de envío"
   },
   "goodsDetails": {
-    "title": "Detalles del Producto",
+    "title": "Detalles del producto",
     "stock_label": "Inventario: ",
     "sales_label": "Ventas: ",
-    "goods_detail_title": "Detalles del Producto",
+    "goods_detail_title": "Detalles del producto",
     "no_detail": "Sin Detalles",
     "add_to_cart": "Agregar al Carrito",
     "buy_now": "Comprar Ahora",
@@ -2622,7 +2623,7 @@
     }
   },
   "SignIn": {
-    "title": "Registro Diario",
+    "title": "Registro diario",
     "signin_developing": "Función de registro en desarrollo",
     "status_title": "Registro de hoy",
     "today_signed": "Ya te registraste hoy",
@@ -2700,7 +2701,7 @@
     "status_welfare_reserved": "Reservado para el sorteo"
   },
   "Welfare": {
-    "title": "Sala de Bienestar",
+    "title": "Sala de beneficios",
     "welfare_developing": "Función de sala de bienestar en desarrollo"
   },
   "Withdraw": {
@@ -2775,8 +2776,9 @@
     "cancel_button": "Cancelar"
   },
   "fair": {
+    "ev_note": "El valor esperado es un promedio estadístico. No garantiza el valor de tu premio.",
     "title": "Probabilidades transparentes",
-    "subtitle": "Premios reales · Verificable con provably fair",
+    "subtitle": "Puedes verificar el resultado de cada apertura.",
     "box_price": "Precio de la caja",
     "ev": "Valor esperado (EV)",
     "item_name": "Premio",
@@ -2829,7 +2831,7 @@
     "balance": "Saldo para abrir",
     "view_odds": "Ver probabilidades",
     "total": "Total",
-    "open_now": "ABRIR",
+    "open_now": "Abrir",
     "go_recharge": "Ir a recargar",
     "insufficient_title": "Saldo insuficiente",
     "insufficient_msg": "No tienes saldo suficiente. Recarga para abrir esta caja."
@@ -2956,6 +2958,7 @@
     "settled": "Finalizada"
   },
   "shopWindow": {
+    "illustration": "Imagen ilustrativa",
     "ref_price": "Precio de referencia",
     "in_boxes": "Aparece en estas cajas",
     "open_box": "Abrir esta caja",
