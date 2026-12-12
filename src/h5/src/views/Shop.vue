@@ -5,18 +5,22 @@
       <!-- 只读屏可见的标签：此前输入框只有占位符，没有无障碍名称 -->
       <template #label><span class="sr-only">{{ $t('Shop.search_placeholder') }}</span></template>
     </van-search>
-    <div class="goods-grid">
-      <div class="goods-card pressable" v-for="(g, i) in visibleGoods" :key="g.id" @click="goDetail(g.id)">
-        <!-- 首屏的前几张是页面的最大内容元素：立即加载、高优先级；首屏以外的降为低优先级并懒加载 -->
-        <!-- 原因：十几张图同时抢带宽会把首屏那几张拖慢（慢速网络下实测差约 0.5 秒） -->
-        <img :src="imgOf(g)" class="goods-img" :class="{ 'is-thumb': imgStep(g) === 0 }" :loading="i < 6 ? 'eager' : 'lazy'" :fetchpriority="i < 6 ? 'high' : 'low'" decoding="async" :alt="g.name" @error="onImgError(g)" />
-        <div class="goods-name">{{ g.name }}</div>
+    <div v-if="loading" class="goods-grid" aria-hidden="true">
+      <div v-for="i in 6" :key="i" class="goods-card">
+        <div class="goods-img skeleton"></div>
+        <div class="skeleton sk-name"></div>
+      </div>
+    </div>
+    <div v-else class="goods-grid">
+      <button type="button" class="goods-card pressable" v-for="(g, i) in visibleGoods" :key="g.id" @click="goDetail(g.id)">
+        <PrizeImage :src="g.cover || g.cover_image" :name="g.name" class="goods-img" :eager="i < 6" :fetchpriority="i < 6 ? 'high' : 'low'" />
+        <span class="goods-name">{{ g.name }}</span>
         <!-- G-14：参考价 + 标注；估值缺来源（null）时不显示金额与标注 -->
-        <div class="goods-price" v-if="g.msrp_mx != null">
+        <span class="goods-price" v-if="g.msrp_mx != null">
           <span class="ref-label">{{ $t('shopWindow.ref_price') }}</span>
           <span class="ref-amount">{{ mxMoney(g.msrp_mx) }}</span>
-        </div>
-      </div>
+        </span>
+      </button>
     </div>
     <van-empty v-if="!loading && goodsList.length === 0" :description="$t('Shop.no_goods')" />
     <van-empty v-else-if="!loading && goodsList.length > 0 && visibleGoods.length === 0" :description="$t('shopWindow.empty')" />
@@ -40,30 +44,6 @@ const goDetail = (id) => {
 const keyword = ref('')
 const loading = ref(true)
 const goodsList = ref([])
-// N38：占位图换成程序生成的 1:1 品牌橙浅底图（public/assets/mx/placeholder.svg）
-const placeholder = '/assets/mx/placeholder.svg'
-// 说明：卡片不直接用清单里的商品原图（500 张共 73MB，多数在 100KB–1MB）；用的是由原图生成的缩略图
-// （/assets/mx/goods-thumb/<id>.webp，最长边 480px，500 张共 6.6MB；卡片约 170 CSS px 宽，3 倍屏也够清晰）。
-// 本组件也不新增模块依赖——既有闸门测试按固定依赖表装载本文件
-// 卡片图：接口 cover → 本地商品缩略图 → 分类品牌插画 → 占位图。分类编号对应 MX 站点的种子分类
-// （101 礼品卡 / 102 直接现金 / 103 高端实物 / 104 电子产品 / 105 墨西哥文化），不认识的编号回落占位图；插画是矢量，体积极小
-const CAT_ART = { 101: 'digital', 102: 'cash', 103: 'big', 104: 'tech', 105: 'cultural' }
-// 缩略图/插画加载失败时逐级回退：记录每个奖品当前退到第几步（0 缩略图 / 1 插画 / 2 占位图）
-const imgFallback = ref(new Map())
-const imgStep = (g) => imgFallback.value.get(g.id) || 0
-const imgOf = (g) => {
-  if (g.cover) return g.cover
-  const step = imgStep(g)
-  if (step === 0) return `/assets/mx/goods-thumb/${g.id}.webp`
-  if (step === 1 && CAT_ART[g.category_id]) return `/assets/mx/cat/${CAT_ART[g.category_id]}.svg`
-  return placeholder
-}
-const onImgError = (g) => {
-  const next = new Map(imgFallback.value)
-  next.set(g.id, imgStep(g) + 1)
-  imgFallback.value = next
-}
-
 const filtered = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
   if (!kw) return goodsList.value
@@ -130,18 +110,30 @@ onMounted(loadGoods)
 </script>
 
 <style scoped>
-.shop { min-height: 100vh; padding-bottom: calc(50px + env(safe-area-inset-bottom)); background: var(--bg-page); }
-.goods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
-.goods-card { background: var(--bg-card-solid); border-radius: 10px; overflow: hidden; padding: 8px; cursor: pointer; }
-.goods-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--bg-muted); }
-/* 本地商品缩略图保持原始比例完整显示（不裁切商品），底色与卡片一致 */
-.goods-img.is-thumb { object-fit: contain; background: var(--bg-page); }
-/* 名称两行：此前单行省略，同类奖品的前半截名称相同（「Bicicleta de…」），卡片之间分不出是哪一件 */
-.goods-name { font-size: 14px; line-height: 1.4; color: var(--text-primary); margin: 6px 0; min-height: 2.8em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-/* 只读屏可见（搜索框的无障碍标签） */
+.shop { min-height: 100vh; background: var(--bg-subtle); }
+.shop :deep(.van-search) { padding: 8px 16px 14px; }
+.shop :deep(.van-search__content) { border-radius: 12px; }
+.sk-name { margin: 12px; width: 70%; height: 16px; }
+.goods-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px; }
+.goods-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-color);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  border-radius: 14px;
+  overflow: hidden;
+  padding-bottom: 12px;
+  cursor: pointer;
+}
+.goods-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.goods-img.prize-illustration { object-fit: contain; padding: 14%; }
+.goods-name { font-size: 14px; font-weight: 600; line-height: 1.4; margin: 10px 12px 0; overflow-wrap: anywhere; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .shop :deep(.van-search__label) { padding: 0; }
-.goods-price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.goods-price { margin: 6px 12px 0; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .ref-label { font-size: 11px; color: var(--text-secondary); }
 .ref-amount { color: var(--brand-primary-text); font-weight: bold; }
 </style>

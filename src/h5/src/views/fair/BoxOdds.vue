@@ -13,15 +13,16 @@
           <span>{{ $t('fair.box_price') }}: <b>{{ fmt(data.price_mx) }}</b></span>
           <span>{{ $t('fair.ev') }}: <b>{{ fmt(data.ev_mx) }}</b></span>
         </div>
+        <p class="ev-note">{{ $t('fair.ev_note') }}</p>
       </div>
 
       <div class="section">
-        <h3>{{ $t('fair.item_name') }} / {{ $t('fair.odds') }}</h3>
+        <h3 class="columns">{{ $t('fair.item_name') }} <span>{{ $t('fair.odds') }}</span></h3>
         <div class="odds-list">
           <div v-for="it in data.items" :key="it.goods_id" class="odds-item">
             <div class="odds-info">
               <span class="name">{{ it.goods_name }}</span>
-              <van-tag :type="levelColor(it.fulfill_type)">{{ fulfillLabel(it.fulfill_type) }}</van-tag>
+              <van-tag plain :type="levelColor(it.fulfill_type)">{{ fulfillLabel(it.fulfill_type) }}</van-tag>
             </div>
             <div class="odds-nums">
               <!-- N47（G-14）：估值为 null（奖品无合法来源）时不显示金额 -->
@@ -101,25 +102,27 @@ export default {
 
 <style scoped>
 .fair-odds { min-height: 100vh; background: var(--bg-subtle); }
-.content { padding: 12px; }
-.hero { background: var(--bg-card-solid); border-radius: 10px; padding: 14px; }
-.hero h2 { margin: 0 0 4px; font-size: 20px; color: var(--text-primary); }
-.subtitle { color: var(--danger); font-weight: 600; margin: 0 0 8px; }
-.price-row { display: flex; gap: 16px; font-size: 14px; color: var(--text-primary); }
-.section { background: var(--bg-card-solid); border-radius: 10px; padding: 14px; margin-top: 12px; }
-.section h3 { margin: 0 0 10px; font-size: 15px; color: var(--text-primary); }
-.odds-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--divider); }
-.odds-item:last-child { border-bottom: none; }
-.odds-info { display: flex; gap: 8px; align-items: center; }
-.odds-info .name { color: var(--text-primary); }
-.odds-nums { display: flex; gap: 12px; font-size: 13px; color: var(--text-secondary); }
-.pct { color: var(--danger); font-weight: 600; }
-.guarantee p { font-size: 13px; color: var(--text-secondary); margin: 0; }
-.hash { word-break: break-all; font-size: 12px; color: var(--text-primary); background: var(--bg-subtle); padding: 8px; border-radius: 6px; display: block; }
-.note { font-size: 12px; color: var(--text-secondary); }
-.loading { text-align: center; padding: 40px; }
-.actions { margin-top: 16px; padding-bottom: 24px; }
-.error-box { padding: 40px 16px; text-align: center; }
+.content { padding: 16px; overflow-wrap: anywhere; }
+.hero h2 { margin: 0 0 6px; font-size: 23px; letter-spacing: -.03em; }
+.subtitle, .note, .guarantee p { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.price-row { display: grid; grid-template-columns: 1fr 1fr; padding: 14px; margin-top: 14px; font-size: 13px; color: var(--text-secondary); background: var(--bg-card-solid); border-radius: 12px; }
+.price-row span { display: flex; flex-direction: column; justify-content: space-between; }
+.price-row span + span { border-inline-start: 1px solid var(--border-color-strong); padding-inline-start: 12px; }
+.ev-note { margin: 8px 4px; font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
+.price-row b { display: block; color: var(--text-primary); margin-top: 4px; font-size: 18px; }
+.price-row span:first-child b { color: var(--brand-primary-text); }
+.section { background: var(--bg-card-solid); border-radius: 14px; padding: 16px; margin-top: 16px; }
+.section h3 { margin: 0 0 8px; font-size: 16px; }
+.columns, .odds-item { display: flex; justify-content: space-between; gap: 12px; }
+.odds-item { align-items: center; padding: 10px 0; border-top: 1px solid var(--divider); }
+.odds-item:last-child { padding-bottom: 0; }
+.odds-info { display: flex; align-items: start; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; }
+.odds-nums { flex: none; max-width: 44%; text-align: end; font-size: 13px; color: var(--text-secondary); }
+.pct { display: block; color: var(--text-primary); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hash { word-break: break-all; font-size: 13px; line-height: 1.5; background: var(--bg-subtle); padding: 10px; border-radius: 8px; display: block; }
+.note { margin: 12px 0; }
+.loading, .error-box { text-align: center; padding: 40px 16px; }
+.actions { margin-top: 16px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 .run-bar { border: 1px dashed #ee0a24; border-radius: 8px; padding: 10px; margin-top: 10px; }
 .run-bar b { display: block; margin-bottom: 6px; color: var(--danger); }
 .last-one { font-weight: 800; color: var(--warning); margin-top: 6px; }

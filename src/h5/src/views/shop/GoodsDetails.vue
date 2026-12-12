@@ -19,7 +19,8 @@
 
     <div v-else class="goods-detail">
       <div class="goods-image-wrap">
-        <img :src="heroSrc" class="goods-image" :class="{ 'is-thumb': heroStep === 0 && !(goodsInfo.cover || goodsInfo.image) }" fetchpriority="high" decoding="async" :alt="goodsInfo.name" @error="onHeroError" />
+        <PrizeImage class="goods-image" :src="goodsInfo.cover || goodsInfo.image || goodsInfo.cover_image" :name="goodsInfo.name" eager fetchpriority="high" />
+        <p v-if="!goodsInfo.cover && !goodsInfo.image && !goodsInfo.cover_image" class="caption">{{ $t('shopWindow.illustration') }}</p>
       </div>
 
       <div class="goods-info-card">
@@ -64,20 +65,6 @@ const loading = ref(true)
 const error = ref(false)
 const goodsInfo = ref(null)
 const boxes = ref([])
-// 头图：接口图 → 本地商品缩略图（/assets/mx/goods-thumb/<id>.webp，按奖品 id 静态映射）→ 占位图。
-// 此前接口没有封面时显示的是内联的灰色占位块（带英文「Image」字样）
-const placeholder = '/assets/mx/placeholder.svg'
-const heroStep = ref(0)
-const heroSrc = computed(() => {
-  const g = goodsInfo.value
-  if (!g) return placeholder
-  const remote = g.cover || g.image
-  if (heroStep.value === 0 && remote) return remote
-  if (heroStep.value <= (remote ? 1 : 0)) return `/assets/mx/goods-thumb/${g.id}.webp`
-  return placeholder
-})
-const onHeroError = () => { heroStep.value += 1 }
-
 // 概率 bps → 百分比（G-10：告诉用户该奖品出现在哪些盒子、概率各是多少）
 const oddsPercent = (bps) => `${(Number(bps || 0) / 100).toFixed(2)}%`
 
@@ -112,7 +99,7 @@ onMounted(loadData)
 <style scoped>
 .goods-details {
   min-height: 100vh;
-  background: var(--bg-page);
+  background: var(--bg-subtle);
   padding-bottom: 40px;
 }
 
@@ -130,6 +117,7 @@ onMounted(loadData)
 }
 .skeleton-line.short { width: 50%; }
 
+.caption { text-align: center; color: var(--text-secondary); font-size: 13px; padding-bottom: 16px; }
 .goods-image-wrap {
   width: 100%;
   background: var(--bg-card-solid);
@@ -139,8 +127,7 @@ onMounted(loadData)
   aspect-ratio: 1;
   object-fit: cover;
 }
-/* 本地商品缩略图保持原始比例完整显示（不裁切商品） */
-.goods-image.is-thumb { object-fit: contain; }
+.goods-image.prize-illustration { height: clamp(160px, 32vh, 260px); padding: 24px; object-fit: contain; }
 
 .goods-info-card {
   padding: 16px;
@@ -150,7 +137,7 @@ onMounted(loadData)
   box-shadow: var(--shadow-card);
 }
 .goods-name {
-  font-size: var(--fs-lg);
+  font-size: 20px;
   font-weight: var(--fw-bold);
   color: var(--text-primary);
   margin-bottom: 8px;
@@ -167,7 +154,7 @@ onMounted(loadData)
   box-shadow: var(--shadow-card);
 }
 .card-title {
-  font-size: var(--fs-md);
+  font-size: 16px;
   font-weight: var(--fw-bold);
   color: var(--text-primary);
   margin-bottom: 12px;
@@ -183,5 +170,5 @@ onMounted(loadData)
 .box-row:last-child { border-bottom: none; }
 .box-info { flex: 1; min-width: 0; }
 .box-name { font-size: var(--fs-md); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.box-odds { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 2px; }
+.box-odds { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 </style>
