@@ -1,12 +1,12 @@
 <template>
   <el-container class="main-layout" @keydown.esc="closeMenu">
     <div v-if="menuOpen" class="backdrop" @click="closeMenu" />
-    <el-aside width="232px" class="sidebar" id="navigation" :class="{ open: menuOpen }">
+    <el-aside ref="sidebar" width="232px" class="sidebar" id="navigation" :class="{ open: menuOpen }">
       <div class="logo">
         盲盒运营后台
         <button ref="closeButton" class="menu-toggle" aria-label="关闭导航" @click="closeMenu"><el-icon><Close /></el-icon></button>
       </div>
-      <el-menu :default-active="$route.path" router @select="closeMenu">
+      <el-menu :default-active="$route.path" :default-openeds="activeGroups" router @select="closeMenu">
         <el-menu-item index="/">
           <el-icon><DataBoard /></el-icon>
           <span>首页</span>
@@ -70,13 +70,21 @@ const router = useRouter()
 const route = useRoute()
 
 const menuOpen = ref(false)
+const sidebar = ref(null)
 const openButton = ref(null)
 const closeButton = ref(null)
 const narrow = window.matchMedia('(max-width: 900px)')
 
+function revealCurrentItem() {
+  sidebar.value?.$el.querySelector('.el-menu-item.is-active')?.scrollIntoView({ block: 'nearest' })
+}
+
 function openMenu() {
   menuOpen.value = true
-  nextTick(() => closeButton.value?.focus())
+  nextTick(() => {
+    closeButton.value?.focus()
+    revealCurrentItem()
+  })
 }
 
 function closeMenu() {
@@ -85,7 +93,10 @@ function closeMenu() {
   nextTick(() => openButton.value?.focus())
 }
 
-watch(() => route.path, closeMenu)
+watch(() => route.path, () => {
+  closeMenu()
+  nextTick(revealCurrentItem)
+})
 onMounted(() => narrow.addEventListener('change', closeMenu))
 onUnmounted(() => narrow.removeEventListener('change', closeMenu))
 
@@ -139,6 +150,10 @@ const modules = computed(() => {
   return m
 })
 
+const activeGroups = computed(() => Object.keys(modules.value).filter(name =>
+  modules.value[name].some(page => page.path === route.path)
+))
+
 // 仅对已通过菜单权限筛选的页面做视觉分组。
 const advancedGroups = computed(() => {
   const groups = {}
@@ -189,6 +204,7 @@ onMounted(async () => {
     const r = await api.get('/me/permissions')
     permissionView.value = r.data || permissionView.value
   } catch { /* backend remains the authorization boundary */ }
+  nextTick(revealCurrentItem)
 })
 </script>
 

@@ -237,5 +237,13 @@
 @media (max-width: 480px) {
   .el-main .el-form--inline .el-form-item { width: 100%; }
   .el-main .el-form--inline .el-form-item__content > :is(.el-input, .el-select, .el-input-number) { width: 100% !important; }
-  .el-main .el-table .el-button.is-link { min-height: 32px; }
+  .el-main .el-table .el-button.is-link { min-height: 36px; }
+  /* 让数据量选择和跳页独占各自一行，上一页与下一页始终紧邻页码。 */
+  .el-main .el-pagination .el-pagination__sizes { flex: 1 0 calc(100% - 80px); margin-inline-end: 0; }
+  .el-main .el-pagination .el-pagination__jump { flex-basis: 100%; margin-inline: 0; }
+  .el-main .el-pagination :is(.btn-prev, .btn-next) { margin-inline: 0; }
+  .el-main .el-form--inline .el-button { min-height: 40px; }
+  .el-main .el-form--inline :is(.el-input__wrapper, .el-select__wrapper) { min-height: 40px; }
+  .el-main .el-form--inline .el-input-number { height: 40px; }
+  .el-main .el-form--inline .el-input-number :is(.el-input-number__increase, .el-input-number__decrease) { line-height: 38px; }
 }
