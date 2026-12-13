@@ -6,7 +6,7 @@ const real = require('./real');
 const { isProd, mockAllowedInProd } = require('../../lib/mock-guard');
 
 function mode() {
-  return process.env.PAYOUT_MODE === 'real' ? 'real' : 'mock';
+  return require('../../lib/credential-resolver').readRuntime('PAYOUT_MODE') === 'real' ? 'real' : 'mock';
 }
 
 function payout(db, cashoutRow) {

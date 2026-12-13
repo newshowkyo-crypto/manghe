@@ -44,7 +44,6 @@ const CHANNEL_GROUPS = {
       { key: 'SMS_ALIYUN_ACCESS_KEY_ID', label: 'Access Key ID', sensitivity: 'internal', format: null, required: true },
       { key: 'SMS_ALIYUN_ACCESS_KEY_SECRET', label: 'Access Key Secret', sensitivity: 'secret', format: 'min:24', required: true },
       { key: 'SMS_ALIYUN_SIGN_NAME', label: 'Nombre de firma', sensitivity: 'public', format: null, required: true },
-      { key: 'SMS_ALIYUN_TEMPLATE_CODE', label: 'Código de plantilla', sensitivity: 'public', format: null, required: true },
     ],
   },
   'push.vapid': {
@@ -109,12 +108,11 @@ function groupState(env, db, groupName) {
 function channelStatus(env, db, channel) {
   if (channel === 'sms') {
     const provider = String((env || {}).SMS_PROVIDER || '') || 'mock';
-    if (provider === 'mock') {
-      return { channel, mode: 'mock', provider, missing: [], groups: {} };
-    }
-    const grpName = provider === 'twilio' ? 'sms.twilio' : 'sms.aliyun';
-    const st = groupState(env, db, grpName);
-    return { channel, mode: st.missing.length === 0 ? 'real' : 'unconfigured', provider, missing: st.missing, groups: { [grpName]: { active: st.active, keys: st.keys } } };
+    const groups = {};
+    for (const name of ['sms.twilio', 'sms.aliyun']) groups[name] = groupState(env, db, name);
+    const selected = groups['sms.' + provider];
+    const mode = provider === 'mock' ? 'mock' : selected && !selected.missing.length && selected.keys.every(k => k.format_ok) ? 'real' : 'unconfigured';
+    return { channel, mode, provider, missing: selected?.missing || [], groups };
   }
   if (channel === 'push') {
     const st = groupState(env, db, 'push.vapid');

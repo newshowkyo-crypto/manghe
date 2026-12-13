@@ -14,7 +14,7 @@
 function dashboardSummary(db, env, opts = {}) {
   const core = require('../scripts/readiness-core');
   const gateMod = require('../scripts/external-gate-report');
-  const e = env || process.env;
+  const e = require('./service-modes').effectiveEnv(db, env || process.env);
   const run = core.runChecks({ env: e, db });
   const checks = run.checks.map((c) => ({ id: c.id, status: c.status, reasons: c.reasons || [] }));
   // gate 三态合成（与 external-gate-report --dry-run 同实现；authFile 不注入 = 无授权 → 全 PENDING/READY）

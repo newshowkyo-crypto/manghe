@@ -36,7 +36,7 @@ test('P10 (a) 通道分组 schema：sms.twilio / sms.aliyun / push.vapid / fx.ra
   assert.strictEqual(s3.active, false);
 });
 
-test('P10 (b) twilio/aliyun 条件字段：各自三/四件、缺列全、vault 供凭证后 ready', () => {
+test('P10 (b) twilio/aliyun 条件字段：国际短信各三件、缺列全、vault 供凭证后 ready', () => {
   const cg = require('../lib/channel-groups');
   const { db, cleanup } = makeDb();
   try {
@@ -49,9 +49,9 @@ test('P10 (b) twilio/aliyun 条件字段：各自三/四件、缺列全、vault 
     vault.set('SMS_TWILIO_FROM', '+52 55 1234 5678');
     const s2 = cg.groupState({ SMS_PROVIDER: 'twilio' }, db, 'sms.twilio');
     assert.strictEqual(s2.missing.length, 0);
-    // aliyun 四件
+    // SendMessageToGlobe 使用发送方和访问密钥，不使用中国内地模板。
     const s3 = cg.groupState({ SMS_PROVIDER: 'aliyun' }, db, 'sms.aliyun');
-    assert.strictEqual(s3.missing.length, 4, 'aliyun 四件全缺');
+    assert.deepStrictEqual(s3.missing, ['SMS_ALIYUN_ACCESS_KEY_ID', 'SMS_ALIYUN_ACCESS_KEY_SECRET', 'SMS_ALIYUN_SIGN_NAME']);
   } finally { cleanup(); }
 });
 

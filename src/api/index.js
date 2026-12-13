@@ -373,6 +373,7 @@ const server=app.listen(PORT, process.env.HOST || '0.0.0.0', (error) => {
   if(error){console.error('API_LISTEN_ERROR',error.code || 'LISTEN_FAILED');db.close();process.exit(1);}
   console.log('RUNTIME_IDENTITY ' + JSON.stringify({ pid:process.pid,run_id:process.env.RUN_ID || null,
     profile:process.env.V6_PROFILE || 'dev',port:server.address().port,db_path:require('fs').realpathSync(db.dbPath) }));
+  require('./routes/callback-3pl').startJobs(db.getDB());
   console.log(`V6MAX API Server running on http://localhost:${PORT}`);
   console.log(`Database: ${require('fs').realpathSync(db.dbPath)}`);
 });

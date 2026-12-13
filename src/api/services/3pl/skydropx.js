@@ -1,8 +1,6 @@
 // Skydropx 3PL Provider（墨西哥多承运商聚合：Estafeta/PaquetExpress/99minutos/DHL/FedEx 一个 API 全覆盖）
-// 凭证：SKYDROPX_API_KEY（skydropx.com 注册 → 面板生成 API Key，有 DEMO 测试键）——一个 key 替代逐家承运商开户
-// 官方 API 参考：https://pro.skydropx.com/es-MX/api-docs ——**[SKYDROPX-NOT-VERIFIED]** 字段名/端点以实测为准
-// 流程：POST /v1/shipments 创建（含地址/包裹）→ 返回 tracking_number + label_url(PDF)；
-//       GET /v1/shipments/{id}/track 轨迹；报价 POST /v1/quotations（本层暂不用，运费按 config）
+// 官方墨西哥接口使用 OAuth 和 /api/v1。自有网关保留旧版地址、报价和面单格式。
+// https://pro.skydropx.com/es-MX/api-docs/ 仍需商户沙箱验收。
 const FLOW = ['queued', 'picked', 'in_transit', 'delivered'];
 const credentials = require('../../lib/credential-resolver');
 
@@ -12,7 +10,8 @@ function ready() {
 }
 
 function baseUrl() {
-  return (process.env.SKYDROPX_URL || 'https://pro.skydropx.com').replace(/\/+$/, '');
+  const url = credentials.readRuntime('SKYDROPX_URL', 'https://api-pro.skydropx.com/api').replace(/\/+$/, '');
+  return url === 'https://api-pro.skydropx.com' ? url + '/api' : url;
 }
 
 /**
@@ -34,7 +33,9 @@ function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scop
   if (!clientId || !clientSecret) return null;
   let cached = null; // { token, expiresAt }
   let refreshing = null; // 并发去重：同 client 并发请求共享一次刷新
-  const base = () => (baseOverride || baseUrl()).replace(/\/+$/, '');
+  const endpoint = (baseOverride || baseUrl()).replace(/\/+$/, '');
+  const base = () => endpoint;
+  const pro = new URL(endpoint).hostname === 'api-pro.skydropx.com';
 
   async function fetchToken() {
     const body = new URLSearchParams({
@@ -45,16 +46,16 @@ function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scop
     }).toString();
     const resp = await fetch(base() + '/v1/oauth/token', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body,
+      headers: { 'Content-Type': pro ? 'application/json' : 'application/x-www-form-urlencoded' },
+      redirect: 'error',
+      body: pro ? JSON.stringify({ client_id: clientId, client_secret: clientSecret, grant_type: 'client_credentials' }) : body,
       signal: AbortSignal.timeout(10000),
     }).catch((e) => {
       throw Object.assign(new Error('ERR_3PL_AUTH: oauth http error (' + e.message.slice(0, 40) + ')'), { code: 'ERR_3PL_AUTH', businessCode: 503 });
     });
     const j = await resp.json().catch(() => null);
     if (!resp.ok || !j || !j.access_token) {
-      const reason = (j && (j.error || j.message)) || ('http ' + resp.status);
-      throw Object.assign(new Error('ERR_3PL_AUTH: oauth failed (' + String(reason).slice(0, 60) + ')'), { code: 'ERR_3PL_AUTH', businessCode: 502 });
+      throw Object.assign(new Error('ERR_3PL_AUTH: oauth failed (' + resp.status + ')'), { code: 'ERR_3PL_AUTH', businessCode: 502 });
     }
     cached = { token: String(j.access_token), expiresAt: Date.now() + Math.max(60, Number(j.expires_in) || 3600) * 1000 - 60000 };
     return cached.token;
@@ -70,7 +71,7 @@ function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scop
   /** 资源请求：带 Bearer；401 → 强制刷新一次重试；再 401 → 显式失败 */
   async function request(method, path, bodyObj) {
     const doReq = async (token) => fetch(base() + path, {
-      method,
+      method, redirect: 'error',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: bodyObj ? JSON.stringify(bodyObj) : undefined,
       signal: AbortSignal.timeout(15000),
@@ -87,13 +88,13 @@ function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scop
   }
 
   return {
-    request,
+    request, pro,
     getToken: () => getToken(false),
     expireToken: () => { if (cached) cached.expiresAt = Date.now() - 1; },
     // L34：自定义头请求（Idempotency-Key 等）——复用 token 缓存与 401 刷新语义
     async requestWithHeaders(method, path, bodyObj, extraHeaders = {}) {
       const doReq = async (token) => fetch(base() + path, {
-        method,
+        method, redirect: 'error',
         headers: { ...extraHeaders, Authorization: 'Bearer ' + token },
         body: bodyObj ? JSON.stringify(bodyObj) : undefined,
         signal: AbortSignal.timeout(15000),
@@ -112,13 +113,41 @@ function createOAuthClient({ clientId, clientSecret, baseUrl: baseOverride, scop
 /** M07：主链凭证路径统一——OAuth 主凭证优先，旧 API_KEY 兼容回退。
  *  有 SKYDROPX_CLIENT_ID/SECRET → 共享 OAuth client（token 缓存/401 刷新由 client 承担）；
  *  仅 SKYDROPX_API_KEY → Bearer 直用（旧形态兼容）；两者全缺 → null（调用方 NOT_READY 阻断）。 */
-let _sharedOAuthClient = null; // 模块级共享（token 缓存跨请求复用）
+let shared;
 function oauthClient() {
   const clientId = credentials.readRuntime('SKYDROPX_CLIENT_ID');
   const clientSecret = credentials.readRuntime('SKYDROPX_CLIENT_SECRET');
-  if (!clientId || !clientSecret) return null;
-  if (!_sharedOAuthClient) _sharedOAuthClient = createOAuthClient({ clientId, clientSecret });
-  return _sharedOAuthClient;
+  const endpoint = baseUrl();
+  if (!clientId || !clientSecret) { shared = null; return null; }
+  if (shared?.id !== clientId || shared.secret !== clientSecret || shared.endpoint !== endpoint) {
+    shared = { id: clientId, secret: clientSecret, endpoint, client: createOAuthClient({ clientId, clientSecret, baseUrl: endpoint }) };
+  }
+  return shared.client;
+}
+
+function shipmentClient() {
+  const client = oauthClient();
+  if (client) return client;
+  const key = credentials.readRuntime('SKYDROPX_API_KEY');
+  if (!key) return null;
+  const endpoint = baseUrl();
+  async function request(method, path, body, headers = {}) {
+    const resp = await fetch(endpoint + path, { method, redirect: 'error',
+      headers: { 'Content-Type': 'application/json', ...headers, Authorization: 'Bearer ' + key },
+      body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
+    return { ok: resp.ok, status: resp.status, body: await resp.json().catch(() => null) };
+  }
+  return { request, requestWithHeaders: request };
+}
+
+function sender() {
+  const { readRuntime } = credentials;
+  return {
+    name: readRuntime('SHIP_FROM_NAME', 'Blindbox MX'), phone: readRuntime('SHIP_FROM_PHONE'), street: readRuntime('SHIP_FROM_STREET'),
+    city: readRuntime('SHIP_FROM_CITY', 'CDMX'), state: readRuntime('SHIP_FROM_STATE', 'CDMX'), postal_code: readRuntime('SHIP_FROM_ZIP', '01000'),
+    country: 'MX', district: readRuntime('SHIP_FROM_DISTRICT'), email: readRuntime('SHIP_FROM_EMAIL'),
+    company: readRuntime('SHIP_FROM_COMPANY'), reference: readRuntime('SHIP_FROM_REFERENCE'),
+  };
 }
 
 /** 统一请求入口：OAuth 态走 client.requestWithHeaders（含 401 单次重试）；旧 key 态 Bearer 直用 */
@@ -151,7 +180,7 @@ async function createLabel(carrier, payload = {}) {
   const a = payload.address || {};
   const body = { // [SKYDROPX-NOT-VERIFIED] 字段名以沙箱实测为准
     carrier: carrier === 'dhl' ? 'DHL' : carrier === 'fedex' ? 'FEDEX' : 'ESTAFETA',
-    origin_address: { name: credentials.readRuntime('SHIP_FROM_NAME', 'Blindbox MX'), phone: credentials.readRuntime('SHIP_FROM_PHONE'), street: credentials.readRuntime('SHIP_FROM_STREET'), city: credentials.readRuntime('SHIP_FROM_CITY', 'CDMX'), state: credentials.readRuntime('SHIP_FROM_STATE', 'CDMX'), postal_code: credentials.readRuntime('SHIP_FROM_ZIP', '01000'), country: 'MX' },
+    origin_address: sender(),
     destination_address: { name: a.name, phone: a.phone, street: a.street, city: a.city, state: a.state, postal_code: a.postcode, country: a.country || 'MX' },
     parcel: { weight: String(payload.parcel && payload.parcel.weight_kg || 1), height: String(payload.parcel && payload.parcel.height_cm || 10), width: String(payload.parcel && payload.parcel.width_cm || 10), length: String(payload.parcel && payload.parcel.length_cm || 10), content: (payload.parcel && payload.parcel.description) || 'premio' },
   };
@@ -174,13 +203,22 @@ function advance(status) {
   return status;
 }
 
+async function trackingStatus(row) {
+  const path = new URL(baseUrl()).hostname === 'api-pro.skydropx.com'
+    ? '/v1/shipments/tracking?tracking_number=' + encodeURIComponent(row.label_no) + '&carrier_name=' + encodeURIComponent(row.carrier)
+    : '/v1/shipments/' + encodeURIComponent(row.label_no) + '/track';
+  const response = await authedFetch('GET', path);
+  if (!response.ok) return null;
+  const j = response.body;
+  if (!Array.isArray(j?.data)) return j?.status || j?.data?.status || null;
+  return j.data.map(e => e.attributes).filter(Boolean).sort((a,b) => Date.parse(b.date) - Date.parse(a.date))[0]?.status || null;
+}
+
 async function queryStatus(carrier, shippingRow) {
   if (!ready()) return { code: 'ERR_3PL_NOT_READY', status: null }
   // [SKYDROPX-NOT-VERIFIED] 沙箱联调须核对状态字段映射
   try {
-    const r = await authedFetch('GET', `/v1/shipments/${encodeURIComponent(shippingRow.label_no)}/track`)
-    const body = r.body
-    const value = String(body?.status || body?.data?.status || '').toLowerCase()
+    const value = String(await trackingStatus(shippingRow) || '').toLowerCase()
     // M09：与 webhook parseEvent 同一张映射表（callback-3pl.STATUS_MAP 导出）——双入口同判
     const { STATUS_MAP } = require('../../routes/callback-3pl');
     return STATUS_MAP[value] || null
@@ -192,10 +230,7 @@ async function trackView(shippingRow) {
   let providerStatus = null;
   if (ready() && shippingRow.label_no) {
     try {
-      const r = await authedFetch('GET', `/v1/shipments/${encodeURIComponent(shippingRow.label_no)}/track`);
-      const j = r.body;
-      // [SKYDROPX-NOT-VERIFIED] 状态字段/枚举以实测为准（Skydropx 用西班牙语状态如 'en_transito'）
-      providerStatus = (j && (j.status || (j.data && j.data.status))) || null;
+      providerStatus = await trackingStatus(shippingRow);
     } catch { /* provider 不可用 → 回退本地 */ }
   }
   const idx = FLOW.indexOf(shippingRow.status);
@@ -244,9 +279,10 @@ function selectRate(quotation, { carrier, service } = {}) {
   const wantCarrier = String(carrier || '').toUpperCase();
   const wantService = String(service || '').toUpperCase();
   for (const r of list) {
-    const rc = String(r.carrier || r.carrier_name || '').toUpperCase();
+    if (r.success === false) continue;
+    const rc = String(r.carrier || r.carrier_name || r.provider_name || '').toUpperCase();
     const rs = String(r.service || r.service_name || r.name || '').toUpperCase();
-    if (rc === wantCarrier && (!wantService || rs === wantService)) return r;
+    if (rc === wantCarrier && (!wantService || rs === wantService)) return r.provider_name ? { ...r, carrier: rc, service: r.provider_service_name } : r;
   }
   return null;
 }
@@ -261,10 +297,24 @@ async function createQuotation(client, { address, parcel } = {}) {
     throw e;
   }
   const body = {
-    origin_address: { name: process.env.SHIP_FROM_NAME || 'Blindbox MX', phone: process.env.SHIP_FROM_PHONE || '', street: process.env.SHIP_FROM_STREET || '', city: process.env.SHIP_FROM_CITY || 'CDMX', state: process.env.SHIP_FROM_STATE || 'CDMX', postal_code: process.env.SHIP_FROM_ZIP || '01000', country: 'MX' },
+    origin_address: sender(),
     destination_address: { name: address.name, phone: address.phone, street: address.street, city: address.city, state: address.state, postal_code: address.postcode, country: address.country || 'MX' },
     parcel: { weight: String(parcel.weight_kg || 1), height: String(parcel.height_cm || 10), width: String(parcel.width_cm || 10), length: String(parcel.length_cm || 10), content: parcel.description || 'premio' },
   };
+  if (client.pro) {
+    const area = a => ({ country_code: 'MX', postal_code: a.postal_code || a.postcode, area_level1: a.state, area_level2: a.city, area_level3: a.district });
+    const quotation = { address_from: area(body.origin_address), address_to: area(address),
+      parcels: [{ weight: parcel.weight_kg, height: parcel.height_cm, width: parcel.width_cm, length: parcel.length_cm }] };
+    let result = await client.request('POST', '/v1/quotations', { quotation });
+    for (let i = 0; result.ok && result.body?.is_completed === false && result.body.id && i < 6; i++) {
+      await new Promise(resolve => setTimeout(resolve, 750));
+      result = await client.request('GET', '/v1/quotations/' + encodeURIComponent(result.body.id));
+    }
+    if (!result.ok || !result.body?.rates || result.body.is_completed === false) {
+      throw Object.assign(new Error('ERR_3PL_QUOTE: cotización no disponible'), { businessCode: 502 });
+    }
+    return result.body;
+  }
   const r = await client.request('POST', '/v1/quotations', body);
   if (!r.ok) {
     throw Object.assign(new Error('ERR_3PL_QUOTE: quotation http ' + r.status), { code: 'ERR_3PL_QUOTE', businessCode: 502 });
@@ -286,7 +336,7 @@ async function createShipment(client, carrier, payload = {}, { idempotencyKey } 
   const a = payload.address || {};
   const body = {
     carrier: carrier === 'dhl' ? 'DHL' : carrier === 'fedex' ? 'FEDEX' : 'ESTAFETA',
-    origin_address: { name: process.env.SHIP_FROM_NAME || 'Blindbox MX', phone: process.env.SHIP_FROM_PHONE || '', street: process.env.SHIP_FROM_STREET || '', city: process.env.SHIP_FROM_CITY || 'CDMX', state: process.env.SHIP_FROM_STATE || 'CDMX', postal_code: process.env.SHIP_FROM_ZIP || '01000', country: 'MX' },
+    origin_address: sender(),
     destination_address: { name: a.name, phone: a.phone, street: a.street, city: a.city, state: a.state, postal_code: a.postcode, country: a.country || 'MX' },
     parcel: { weight: String(payload.parcel && payload.parcel.weight_kg || 1), height: String(payload.parcel && payload.parcel.height_cm || 10), width: String(payload.parcel && payload.parcel.width_cm || 10), length: String(payload.parcel && payload.parcel.length_cm || 10), content: (payload.parcel && payload.parcel.description) || 'premio' },
   };
@@ -305,6 +355,18 @@ async function createShipment(client, carrier, payload = {}, { idempotencyKey } 
   }
   const headers = { 'Content-Type': 'application/json' };
   if (idempotencyKey) headers['Idempotency-Key'] = String(idempotencyKey).slice(0, 64);
+  if (client.pro) {
+    const from = body.origin_address;
+    const shipment = {
+      rate_id: payload.rate.id, unique_shipment: true,
+      address_from: { street1: from.street, name: from.name, company: from.company, phone: from.phone, email: from.email, reference: from.reference },
+      address_to: { street1: a.street, name: a.name, company: a.name, phone: a.phone, email: a.email || from.email },
+      packages: [{ package_number: '1', package_protected: false, consignment_note: credentials.readRuntime('SHIP_CONSIGNMENT_NOTE'), package_type: credentials.readRuntime('SHIP_PACKAGE_TYPE') }],
+    };
+    const result = await client.requestWithHeaders('POST', '/v1/shipments/', { shipment }, headers);
+    if (!result.ok || !result.body?.data?.id) throw Object.assign(new Error('ERR_3PL_CREATE: ' + result.status), { businessCode: 502 });
+    return shipmentResult(result.body);
+  }
   const resp = await client.requestWithHeaders('POST', '/v1/shipments', body, headers);
   if (!resp.ok) {
     // L34：非 2xx（409 重复 / 422 字段错 / 5xx / …）→ 显式业务错误（含状态码与 provider error），不造假面单
@@ -326,4 +388,16 @@ async function createShipment(client, carrier, payload = {}, { idempotencyKey } 
   };
 }
 
-module.exports = { name: 'skydropx', ready, createLabel, advance, queryStatus, trackView, createOAuthClient, createQuotation, selectRate, validateShipmentFields, createShipment };
+function shipmentResult(body) {
+  const { id, attributes } = body.data;
+  const parcel = body.included?.find(item => item.attributes?.tracking_number)?.attributes;
+  const labelNo = parcel?.tracking_number || attributes?.master_tracking_number || null;
+  return { providerRequestId: String(id), labelNo, labelUrl: parcel?.label_url || null, raw: { status: attributes?.workflow_status } };
+}
+
+async function pendingLabel(id) {
+  const result = await authedFetch('GET', '/v1/shipments/' + encodeURIComponent(id));
+  return result.ok && result.body?.data?.id === id ? shipmentResult(result.body) : null;
+}
+
+module.exports = { name: 'skydropx', shipmentClient, pendingLabel, ready, createLabel, advance, queryStatus, trackView, createOAuthClient, createQuotation, selectRate, validateShipmentFields, createShipment };

@@ -62,15 +62,15 @@ function providerStatus(env) {
   const items = [];
   try {
     const sms = require('../services/sms').config();
-    items.push({ name: 'sms', mock: !!sms.mock });
+    items.push({ name: 'sms', mock: sms.unavailable ? null : !!sms.mock });
   } catch { items.push({ name: 'sms', mock: null }); }
   try {
     const tpl = require('../services/3pl');
-    items.push({ name: 'shipping', mock: tpl.mode() === 'mock' });
+    items.push({ name: 'shipping', mock: tpl.mode() === 'mock' ? true : tpl[tpl.mode()].ready() ? false : null });
   } catch { items.push({ name: 'shipping', mock: null }); }
   try {
     const payout = require('../services/payout');
-    items.push({ name: 'payout', mock: payout.mode() !== 'real' });
+    items.push({ name: 'payout', mock: payout.mode() !== 'real' ? true : payout.real.ready() ? false : null });
   } catch { items.push({ name: 'payout', mock: null }); }
   // 生产 readiness 要求全部真实态；非生产不阻塞（如实报告）
   const blocking = isProd && items.some((i) => i.mock !== false);

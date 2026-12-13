@@ -26,6 +26,33 @@ const inventory = require('../lib/config-inventory');
 const { stateOf } = require('../lib/config-model');
 
 const router = express.Router();
+const modes = require('../lib/service-modes');
+
+function protectedKey(db, key) {
+  return modes.routingKeys.has(key) ||
+    (key.startsWith('GENERIC_PAYOUT_') && modes.blocked(db, 'PAYOUT_MODE'));
+}
+
+function writable(req, res, next) {
+  req.params.table = 'config_center';
+  return requirePermission('update')(req, res, next);
+}
+
+// Saving credentials never switches a service. Switching requires its own authenticated action.
+router.post('/config/center/mode', adminAuth, writable, requireReauth, (req, res) => {
+  const { group, mock } = req.body;
+  if (typeof group !== 'string' || !Object.hasOwn(modes.routes, group) || typeof mock !== 'boolean') {
+    return res.json({ code: 422, msg: '请选择有效的服务和模式', data: null });
+  }
+  const db = getDB();
+  const result = modes.switchMode(db, group, mock, req.admin.username);
+  require('../lib/audit').logEvent(db, {
+    req, admin: req.admin, action: 'service_mode', resource: 'config_center', resourceId: group,
+    details: { group, mock, previous: result.previous, outcome: result.ok ? 'success' : 'blocked' },
+  });
+  if (!result.ok) return res.json({ code: 422, msg: result.errors.join('、'), data: result });
+  return res.json({ code: 200, msg: 'success', data: result });
+});
 
 // P01 盘点 → 后台索引（一次构建；secret/sensitive/internal 的可见性在 visibilityFor）
 function centerIndex(db) {
@@ -44,6 +71,9 @@ function centerIndex(db) {
     let state;
     if (visibility === 'hidden') {
       state = 'unconfigured'; // 服务器内部参数不进后台——恒不可见状态
+    } else if (modes.fields.has(item.key) && vaultStatusSafe(item.key).version) {
+      const st = vaultStatusSafe(item.key);
+      state = st.revoked ? 'revoked' : (modes.routingKeys.has(item.key) ? 'configured' : 'pending_verification');
     } else if (item.store === 'vault' || item.sensitivity === 'secret' || item.sensitivity === 'sensitive') {
       // secret/sensitive 面（vault 键或尚未迁移的 env secret）：以 vault 状态为准
       const st = vaultStatusSafe(item.key);
@@ -103,7 +133,9 @@ router.post('/config/center/secret', adminAuth, (req, res, next) => {
   const db = getDB();
   const { key, value } = req.body || {};
   const item = inventory.CONFIG_INVENTORY.find((i) => i.key === key);
+  if (item && protectedKey(db, key)) return res.json({ code: 409, msg: '请通过通道设置切换模式或先处理在途订单', data: null });
   if (!item) return res.json({ code: 404, msg: 'ERR_CONFIG_KEY_UNKNOWN: la clave no existe en el inventario', data: null });
+  if (['SKYDROPX_URL','ESTAFETA_URL','GENERIC_PAYOUT_BASE_URL'].includes(key)) return res.json({ code: 422, msg: '请通过分组表单设置服务地址', data: null });
   if (SERVER_ONLY_KEYS.has(key)) {
     return res.json({ code: 422, msg: 'ERR_CONFIG_KEY_SERVER_ONLY: ' + key + ' solo se gestiona en el entorno/KMS del servidor (nunca por el panel)', data: null });
   }
@@ -131,6 +163,7 @@ router.post('/config/center/secret/revoke', adminAuth, (req, res, next) => {
   const db = getDB();
   const key = String((req.body || {}).key || '');
   const item = inventory.CONFIG_INVENTORY.find((i) => i.key === key);
+  if (item && protectedKey(db, key)) return res.json({ code: 409, msg: '请通过通道设置切换模式或先处理在途订单', data: null });
   if (!item) return res.json({ code: 404, msg: 'ERR_CONFIG_KEY_UNKNOWN: la clave no existe en el inventario', data: null });
   try {
     vaultHandle(db).revoke(key, { updatedBy: req.admin.username });
@@ -153,6 +186,7 @@ router.post('/config/center/secret/rollback', adminAuth, (req, res, next) => {
   const db = getDB();
   const { key, version } = req.body || {};
   const item = inventory.CONFIG_INVENTORY.find((i) => i.key === key);
+  if (item && protectedKey(db, key)) return res.json({ code: 409, msg: '请通过通道设置切换模式或先处理在途订单', data: null });
   if (!item) return res.json({ code: 404, msg: 'ERR_CONFIG_KEY_UNKNOWN: la clave no existe en el inventario', data: null });
   const ver = Number(version);
   if (!Number.isInteger(ver) || ver < 1) return res.json({ code: 422, msg: 'ERR_BAD_VERSION: la versión debe ser un entero ≥ 1', data: null });
@@ -180,8 +214,10 @@ router.get('/config/center/providers', adminAuth, (req, res, next) => {
   const pg = require('../lib/provider-groups');
   const db = getDB();
   const groups = {};
+  const env = modes.effectiveEnv(db);
   for (const name of Object.keys(pg.PROVIDER_GROUPS)) {
-    groups[name] = pg.groupState(process.env, db, name);
+    groups[name] = pg.groupState(env, db, name);
+    if (Object.hasOwn(modes.routes, name)) groups[name].control = modes.check(db, name, env);
   }
   return res.json({ code: 200, msg: 'success', data: { groups } });
 });
@@ -195,7 +231,7 @@ router.post('/config/center/providers/dry-run', adminAuth, (req, res, next) => {
   const db = getDB();
   const group = String((req.body || {}).group || '');
   if (!pg.PROVIDER_GROUPS[group]) return res.json({ code: 404, msg: 'ERR_GROUP_UNKNOWN: grupo desconocido ' + group, data: null });
-  return res.json({ code: 200, msg: 'success', data: pg.dryRunGroup(process.env, db, group) });
+  return res.json({ code: 200, msg: 'success', data: pg.dryRunGroup(modes.effectiveEnv(db), db, group) });
 });
 
 // 分组凭证保存：逐键格式校验（ERR_FORMAT 拒整单）→ vault.set（每键版本+1）→ 审计
@@ -213,21 +249,37 @@ router.post('/config/center/providers/save', adminAuth, (req, res, next) => {
   if (serverOnly.length) return res.json({ code: 422, msg: 'ERR_CONFIG_KEY_SERVER_ONLY: ' + serverOnly.map((s) => s.key).join(','), data: null });
   // 格式校验（只校验提交的键）
   const bad = pg.validateGroupValues(values, group);
+  if (Object.keys(values).some(k => protectedKey(db, k))) return res.json({ code: 409, msg: '请单独切换通道模式，出金处理中不能更换凭证', data: null });
+  // An endpoint change must not forward existing credentials to a different host.
+  for (const [key, secrets] of Object.entries({
+    SKYDROPX_URL: ['SKYDROPX_CLIENT_ID', 'SKYDROPX_CLIENT_SECRET', 'SKYDROPX_API_KEY'],
+    ESTAFETA_URL: ['ESTAFETA_KEY'],
+    GENERIC_PAYOUT_BASE_URL: ['GENERIC_PAYOUT_API_KEY', 'GENERIC_PAYOUT_SECRET'],
+  })) {
+    if (!values[key]) continue;
+    if (!modes.httpsBase(values[key])) bad.push({ key, code: 'ERR_HTTPS_REQUIRED' });
+    const env = modes.effectiveEnv(db);
+    if (env[key] !== values[key] && secrets.some(k => env[k] && !String(values[k] || '').trim())) {
+      return res.json({ code: 422, msg: '更换服务地址时请重新填写该服务已保存的凭证', data: null });
+    }
+  }
   if (bad.length) {
     return res.json({ code: 422, msg: 'ERR_FORMAT: valores con formato inválido → ' + bad.map((b) => b.key).join(','), data: { errors: bad } });
   }
   const vault = vaultHandle(db);
   const saved = [];
   const rejected = [];
-  for (const [k, v] of Object.entries(values)) {
-    const def = pg.PROVIDER_GROUPS[group].keys.find((d) => d.key === k);
-    if (!def) { rejected.push(k); continue; }
-    if (def.routing) { rejected.push(k); continue; } // 路由开关（PSP_<CC>/PAYOUT_MODE/TPL_MODE）属 env 部署面，不经表单改
-    const s = String(v === undefined || v === null ? '' : v);
-    if (!s.trim()) { rejected.push(k); continue; }
-    const out = vault.set(k, s, { updatedBy: req.admin.username });
-    saved.push({ key: k, version: out.version, masked: vault.status(db, k).masked });
-  }
+  db.transaction(() => {
+    for (const [k, v] of Object.entries(values)) {
+      const def = pg.PROVIDER_GROUPS[group].keys.find((d) => d.key === k);
+      if (!def) { rejected.push(k); continue; }
+      if (def.routing) { rejected.push(k); continue; } // 模式切换必须独立确认
+      const s = String(v === undefined || v === null ? '' : v);
+      if (!s.trim()) { rejected.push(k); continue; }
+      const out = vault.set(k, s, { updatedBy: req.admin.username });
+      saved.push({ key: k, version: out.version, masked: vault.status(db, k).masked });
+    }
+  })();
   require('../lib/audit').logEvent(db, {
     req, admin: req.admin, action: 'provider_save', resource: 'config_center', resourceId: group,
     details: { group, saved_keys: saved.map((s) => s.key), rejected_keys: rejected, outcome: 'success' },
@@ -290,8 +342,13 @@ router.get('/config/center/channels', adminAuth, (req, res, next) => {
   const cg = require('../lib/channel-groups');
   const db = getDB();
   const channels = {};
-  for (const ch of ['sms', 'push', 'fx']) channels[ch] = cg.channelStatus(process.env, db, ch);
-  return res.json({ code: 200, msg: 'success', data: { channels } });
+  const env = modes.effectiveEnv(db);
+  for (const ch of ['sms', 'push', 'fx']) channels[ch] = cg.channelStatus(env, db, ch);
+  for (const [name, group] of Object.entries(channels.sms.groups)) group.control = modes.check(db, name, env);
+  const preview = modes.previewOnly(env);
+  let canSave = true;
+  try { require('../lib/config-vault').assertMasterKey(); } catch { canSave = false; }
+  return res.json({ code: 200, msg: 'success', data: { channels, preview, canSave, production: env.NODE_ENV === 'production' } });
 });
 
 // 通道 dry-run（本地形状 + 生产 mock 闸；无真实外呼）
@@ -303,7 +360,7 @@ router.post('/config/center/channels/dry-run', adminAuth, (req, res, next) => {
   const db = getDB();
   const channel = String((req.body || {}).channel || '');
   if (!['sms', 'push', 'fx'].includes(channel)) return res.json({ code: 404, msg: 'ERR_CHANNEL_UNKNOWN: canal desconocido ' + channel, data: null });
-  return res.json({ code: 200, msg: 'success', data: cg.dryRunChannel(process.env, db, channel) });
+  return res.json({ code: 200, msg: 'success', data: cg.dryRunChannel(modes.effectiveEnv(db), db, channel) });
 });
 
 // 通道凭证保存（复用 provider save 的闸门形状：格式校验→vault→审计；键白名单=通道组键）
@@ -317,7 +374,7 @@ router.post('/config/center/channels/save', adminAuth, (req, res, next) => {
   if (!['sms', 'push', 'fx'].includes(channel)) return res.json({ code: 404, msg: 'ERR_CHANNEL_UNKNOWN: canal desconocido ' + channel, data: null });
   if (!values || typeof values !== 'object') return res.json({ code: 422, msg: 'ERR_BAD_VALUES: values debe ser un objeto', data: null });
   // 键白名单：只有通道组的已注册键可写；SMS_PROVIDER（路由）拒改
-  const validKeys = new Set(Object.values(cg.CHANNEL_GROUPS).flatMap((g) => g.keys.map((k) => k.key)));
+  const validKeys = new Set(Object.entries(cg.CHANNEL_GROUPS).filter(([name]) => name.startsWith(channel + '.')).flatMap(([,g]) => g.keys.map((k) => k.key)));
   const badKeys = Object.keys(values).filter((k) => !validKeys.has(k));
   if (badKeys.length) {
     return res.json({ code: 422, msg: 'ERR_KEY_NOT_IN_CHANNEL: claves ajenas al canal → ' + badKeys.join(','), data: null });
@@ -334,12 +391,14 @@ router.post('/config/center/channels/save', adminAuth, (req, res, next) => {
   }
   const vault = vaultHandle(db);
   const saved = [];
-  for (const [k, v] of Object.entries(values)) {
-    const s = String(v === undefined || v === null ? '' : v);
-    if (!s.trim()) continue;
-    const out = vault.set(k, s, { updatedBy: req.admin.username });
-    saved.push({ key: k, version: out.version, masked: vault.status(db, k).masked });
-  }
+  db.transaction(() => {
+    for (const [k, v] of Object.entries(values)) {
+      const s = String(v === undefined || v === null ? '' : v);
+      if (!s.trim()) continue;
+      const out = vault.set(k, s, { updatedBy: req.admin.username });
+      saved.push({ key: k, version: out.version, masked: vault.status(db, k).masked });
+    }
+  })();
   require('../lib/audit').logEvent(db, {
     req, admin: req.admin, action: 'channel_save', resource: 'config_center', resourceId: channel,
     details: { channel, saved_keys: saved.map((s) => s.key), outcome: 'success' },

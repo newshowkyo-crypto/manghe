@@ -732,6 +732,7 @@ router.post('/cashout/:cashout_id/retry', adminAuth, resourceAs('cashout', 'upda
     if (!['failed', 'retryable'].includes(row.provider_status || '')) {
       return res.json({ code: 422, msg: `ERR_RETRY_NOT_FAILED: provider_status=${row.provider_status || 'null'} — solo failed/retryable pueden reintentarse`, data: null });
     }
+    if (require('../services/payout').mode() !== 'real') return res.json({ code: 409, msg: 'ERR_PAYOUT_NOT_REAL: 当前为模拟模式，禁止真实重试', data: null });
     const result = await require('../services/payout').real.payout(db, row); // 锁/幂等键/上限在 L28 实现
     return res.json({ code: 200, msg: 'success', data: { spei_ref: result.spei_ref, provider_status: row.provider_status } });
   } catch (e) {

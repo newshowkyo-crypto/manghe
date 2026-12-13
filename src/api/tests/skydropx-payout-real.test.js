@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const Database = require('better-sqlite3');
+process.env.MX_DB_PATH = path.join(require('node:os').tmpdir(), 'skydropx-payout-real-' + process.pid + '.db');
 const threePL = require('../services/3pl');
 const skydropx = require('../services/3pl/skydropx');
 const payoutReal = require('../services/payout/real');
@@ -121,13 +122,18 @@ test('payout 回调端点：HMAC 验签 + 回执落 cashout.response（paid 终�
   const { handleCallback } = require('../routes/callback-payout');
   const db = memDb();
   db.prepare("UPDATE cashout SET status='paid', spei_ref='PTX-88' WHERE cashout_id='CO-GP'").run();
-  const raw = JSON.stringify({ payout_id: 'CO-GP', txn_id: 'PTX-88', status: 'PAID', amount_minor: 50000 });
+  const raw = JSON.stringify({ payout_id: 'CO-GP', txn_id: 'PTX-88', status: 'PAID', amount_minor: 50000, currency: 'MXN' });
   const sig = crypto.createHmac('sha256', 's'.repeat(32)).update(raw).digest('hex');
   const mk = (headers) => {
     const state = { statusCode: 200, body: null };
     const res = { status(c) { state.statusCode = c; return this; }, json(b) { state.body = b; return this; } };
     return { state, res, req: { rawBody: Buffer.from(raw), headers } };
   };
+  const incomplete = mk({});
+  incomplete.req.rawBody = Buffer.from(JSON.stringify({ payout_id: 'CO-GP', txn_id: 'PTX-88', status: 'PAID', amount_minor: 50000 }));
+  incomplete.req.headers['x-signature'] = crypto.createHmac('sha256', 's'.repeat(32)).update(incomplete.req.rawBody).digest('hex');
+  await handleCallback(db, incomplete.req, incomplete.res);
+  assert.strictEqual(incomplete.state.statusCode, 422, '回执缺币种必须拒绝');
   const ok = mk({ 'x-signature': sig });
   await handleCallback(db, ok.req, ok.res);
   assert.strictEqual(ok.body !== undefined || ok.state.body.code, 200, JSON.stringify(ok.state));
@@ -140,7 +146,7 @@ test('payout 回调端点：HMAC 验签 + 回执落 cashout.response（paid 终�
   await handleCallback(db, bad.req, bad.res);
   assert.strictEqual(bad.state.statusCode, 401);
   // 非 PAID 状态：记 payout_failed 回执仍不反转
-  const rawF = JSON.stringify({ payout_id: 'CO-GP', txn_id: 'PTX-88', status: 'FAILED', amount_minor: 50000 });
+  const rawF = JSON.stringify({ payout_id: 'CO-GP', txn_id: 'PTX-88', status: 'FAILED', amount_minor: 50000, currency: 'MXN' });
   const sigF = crypto.createHmac('sha256', 's'.repeat(32)).update(rawF).digest('hex');
   const f = { state: { statusCode: 200, body: null }, req: { rawBody: Buffer.from(rawF), headers: { 'x-signature': sigF } } };
   f.res = { status(c) { f.state.statusCode = c; return this; }, json(b) { f.state.body = b; return this; } };

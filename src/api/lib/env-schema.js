@@ -38,7 +38,6 @@ function buildRules(env) {
         { key: 'SMS_ALIYUN_ACCESS_KEY_ID', kind: 'optional', required: true },
         { key: 'SMS_ALIYUN_ACCESS_KEY_SECRET', kind: 'secret', required: true, min: 24 },
         { key: 'SMS_ALIYUN_SIGN_NAME', kind: 'optional', required: true },
-        { key: 'SMS_ALIYUN_TEMPLATE_CODE', kind: 'optional', required: true },
       ] : [],
     )
     .concat(pspKeys.map((k) => ({ key: k, kind: 'enum', required: false, values: ['generic', 'dlocal', 'mock'] })))
@@ -120,7 +119,7 @@ function validateEnv(env) {
   }
   // 组合 4：TPL_MODE 非 mock → 对应 key
   const tpl = env.TPL_MODE || '';
-  if (tpl === 'skydropx' && !env.SKYDROPX_API_KEY) comboIssues.push({ diagnostic: 'ERR_ENV_COMBO:TPL:SKYDROPX_API_KEY' });
+  if (tpl === 'skydropx' && !env.SKYDROPX_API_KEY && !(env.SKYDROPX_CLIENT_ID && env.SKYDROPX_CLIENT_SECRET)) comboIssues.push({ diagnostic: 'ERR_ENV_COMBO:TPL:SKYDROPX_API_KEY' });
   if (tpl === 'estafeta' && !env.ESTAFETA_KEY) comboIssues.push({ diagnostic: 'ERR_ENV_COMBO:TPL:ESTAFETA_KEY' });
   // 组合 5：PAYOUT_MODE=real → GENERIC_PAYOUT_ 三件套
   if ((env.PAYOUT_MODE || '') === 'real') {

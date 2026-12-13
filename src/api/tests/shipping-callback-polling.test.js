@@ -11,6 +11,7 @@ const Database = require('better-sqlite3');
 
 const API = path.resolve(__dirname, '..');
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'l35-poll-test-secret-16';
+process.env.MX_DB_PATH = path.join(require('node:os').tmpdir(), 'shipping-callback-polling-' + process.pid + '.db');
 const cb3pl = require('../routes/callback-3pl');
 
 const SECRET = 'l35-callback-secret-32b-ok!';

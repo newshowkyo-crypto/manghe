@@ -26,7 +26,10 @@ function checkSecrets(env, db) {
     reasons.push('1.2 MX_PSP_SECRET 未配置/为 dev 默认值/不足 32 位——配置 ≥32 位强随机密钥');
   }
   // L18：统一 env schema（lib/env-schema.js 单一判定源）——必填缺失/格式错/组合缺凭证逐项稳定诊断码
-  const schema = require('./env-schema').validateEnv(env);
+  // 首轮自检也要读取已保存的通道配置，避免重启时又按旧环境变量判定。
+  const source = db || (env === process.env && env.MX_DB_PATH && require('fs').existsSync(env.MX_DB_PATH)
+    ? require('./db').getDB() : null);
+  const schema = require('./env-schema').validateEnv(require('./service-modes').effectiveEnv(source, env));
   const schemaProblems = schema.items.filter((i) => i.diagnostic).map((i) => i.diagnostic)
     .concat(schema.comboIssues.map((c) => c.diagnostic));
   // 1.3/1.4（CORS_ORIGIN/PUBLIC_BASE_URL）保留键名诊断（下方 1.3/1.4 检查保持兼容），schema 其余项追加
@@ -66,10 +69,12 @@ function checkSecrets(env, db) {
 /** 第 2 项：模拟通道已关闭（短信/收款/出金/物流四条全部真实态）。返回原因数组 */
 function checkMockChannels() {
   const reasons = [];
-  // 短信：config().mock 为假（凭证不齐会静默降级成 mock——一并拦）
+  // 真实通道缺凭证时拒发，不能降级为回显验证码的模拟模式。
   const sms = require('../services/sms').config();
   if (sms.mock) {
-    reasons.push(`2.1 短信是模拟态（provider=${sms.provider}${sms.realReady ? '' : '，凭证不齐已静默降级'}）——生产绝不回显验证码；配置 SMS_PROVIDER=aliyun|twilio 及其凭证`);
+    reasons.push(sms.unavailable
+      ? `2.1 短信凭证不完整（provider=${sms.provider}），已拒绝发送，禁止降级为模拟模式`
+      : '2.1 短信是模拟态，生产环境需要配置并启用真实短信通道');
   }
   // 收款：每个开放国别（BR/AR 未开放；MX/CO/CL/PE）解析出的 Provider 不是 mock 且 ready()
   const gateway = require('../services/psp-gateway');

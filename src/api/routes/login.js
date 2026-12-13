@@ -56,7 +56,7 @@ router.post('/mp_wechat_login', featureRetired);
 router.post('/send_email_code', featureRetired);
 
 // ==================== 发送短信（H05：通道抽象+频控+hash 落库；N18：G-58 规范化 + G-93 生产禁模拟态） ====================
-router.post('/send_sms', (req, res) => {
+router.post('/send_sms', async (req, res) => {
   try {
     const db = getDB();
     const raw = String((req.body || {}).mobile || '').trim();
@@ -70,6 +70,7 @@ router.post('/send_sms', (req, res) => {
     if (process.env.NODE_ENV === 'production' && cfg.mock) {
       return res.json({ code: 503, msg: 'ERR_SMS_MOCK_IN_PROD: SMS no disponible, contacte a soporte', data: null });
     }
+    if (cfg.unavailable) return res.json({ code: 503, msg: 'ERR_SMS_NOT_READY: SMS no disponible', data: null });
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip || '';
     const now = Date.now();
     // 频控：同手机号 60s 内 1 条 / 24h 内 10 条（用规范化后的号码统计）
@@ -83,11 +84,15 @@ router.post('/send_sms', (req, res) => {
     const code = sms.generateCode();
     const codeHash = crypto.createHash('sha256').update(code + '|' + mobile).digest('hex');
     const expires = new Date(now + 10 * 60 * 1000).toISOString();
-    db.prepare(`INSERT INTO sms_code_log (mobile, code_hash, purpose, expires_at, ip, created_at)
+    const attempt = db.prepare(`INSERT INTO sms_code_log (mobile, code_hash, purpose, expires_at, ip, created_at)
                 VALUES (?, ?, 'login', ?, ?, datetime('now'))`).run(mobile, codeHash, expires, ip);
-    sms.send(mobile, code).catch((e) => console.error('[send_sms]', e.message));
-    // MOCK 态回显（仅 SMS_PROVIDER=mock；真实通道绝不回显——MOCK 纪律）
+    const delivery = sms.send(mobile, code);
     if (cfg.mock) return res.json({ code: 200, msg: 'success', data: { mock_code: code, mock: true } });
+    const sent = await delivery.catch(() => null);
+    if (!sent?.ok) {
+      db.prepare('UPDATE sms_code_log SET used=1 WHERE id=?').run(attempt.lastInsertRowid);
+      return res.json({ code: 503, msg: 'ERR_SMS_SEND_FAILED: No se pudo enviar el código', data: null });
+    }
     return res.json({ code: 200, msg: 'Código enviado', data: null });
   } catch (e) {
     console.error('[send_sms]', e.message);
@@ -107,7 +112,7 @@ router.post('/sms_login', (req, res) => {
     if (adult_confirmed !== true) return res.json({ code: 422, msg: 'ERR_ADULT_REQUIRED: confirma ser mayor de 18 años', data: null });
     const smsCfg = require('../services/sms').config();
     // N18 需求 9：生产环境模拟态一律失败，不建号、不消费验证码
-    if (process.env.NODE_ENV === 'production' && smsCfg.mock) {
+    if (smsCfg.unavailable || (process.env.NODE_ENV === 'production' && smsCfg.mock)) {
       return res.json({ code: 503, msg: 'ERR_SMS_MOCK_IN_PROD: SMS no disponible, contacte a soporte', data: null });
     }
     const row = db.prepare("SELECT * FROM sms_code_log WHERE mobile = ? AND purpose = 'login' ORDER BY id DESC LIMIT 1").get(m);

@@ -27,7 +27,8 @@ function scanEnvKeys() {
   for (const r of roots) walk(path.join(API, r));
   files.push(path.join(API, 'index.js'));
   const keys = new Set();
-  const re = /process\.env\.([A-Z_0-9]+)/g;
+  // readRuntime 从凭证库读取，未配置过的键仍会查环境变量。
+  const re = /(?:process\.env\.|\breadRuntime\(')([A-Z_0-9]+)/g;
   for (const f of files) {
     const src = fs.readFileSync(f, 'utf8');
     let m;
@@ -59,7 +60,7 @@ test('P01 (a) 盘点表结构合法：五类域全覆盖、敏感性白名单、
 
 test('P01 (b) env 类条目与运行时代码实际读取的 env 键对账（不漏不虚构）', () => {
   const actual = scanEnvKeys();
-  const declared = new Set(CONFIG_INVENTORY.filter((i) => i.store === 'env').map((i) => i.key));
+  const declared = new Set(CONFIG_INVENTORY.filter((i) => i.store === 'env' || i.store === 'vault').map((i) => i.key));
   // 运行时读了但盘点没有（允许白名单豁免：测试钩子/一次性开关）
   const EXEMPT = new Set([
     'ALLOW_MOCK_IN_PROD', 'I_KNOW_THIS_IS_DEV_DB', 'V6_DB_PATH_SOFT_FAIL', 'V6_ISOLATED_TEST',

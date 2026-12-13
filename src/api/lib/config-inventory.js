@@ -116,9 +116,12 @@ const CONFIG_INVENTORY = [
   { key: 'SKYDROPX_CLIENT_ID', domain: 'provider', store: 'env', sensitivity: 'internal', consumers: ['services/3pl/skydropx.js'], restart_required: false, notes: 'una de dos credenciales OAuth (o grupo con API_KEY)' },
   { key: 'SKYDROPX_CLIENT_SECRET', domain: 'provider', store: 'env', sensitivity: 'secret', consumers: ['services/3pl/skydropx.js'], restart_required: false, notes: 'una de dos credenciales OAuth' },
   { key: 'SKYDROPX_API_KEY', domain: 'provider', store: 'env', sensitivity: 'secret', consumers: ['services/3pl/skydropx.js', 'lib/env-schema.js'], restart_required: false, notes: 'alternativa al par OAuth (criterio O14)' },
-  { key: 'SKYDROPX_URL', domain: 'provider', store: 'env', sensitivity: 'public', consumers: ['services/3pl/skydropx.js'], restart_required: false, notes: 'por defecto https://pro.skydropx.com' },
+  { key: 'SKYDROPX_URL', domain: 'provider', store: 'env', sensitivity: 'public', consumers: ['services/3pl/skydropx.js'], restart_required: false, notes: 'por defecto https://api-pro.skydropx.com/api' },
   { key: 'ESTAFETA_KEY', domain: 'provider', store: 'env', sensitivity: 'secret', consumers: ['services/3pl/estafeta.js', 'lib/env-schema.js'], restart_required: false, notes: 'ver cabecera de config-inventory' },
   { key: 'ESTAFETA_URL', domain: 'provider', store: 'env', sensitivity: 'public', consumers: ['services/3pl/estafeta.js'], restart_required: false, notes: '[EST-NOT-VERIFIED] pendiente de sandbox' },
+  ...['SHIP_FROM_DISTRICT', 'SHIP_FROM_COMPANY', 'SHIP_FROM_EMAIL', 'SHIP_FROM_REFERENCE', 'SHIP_PACKAGE_TYPE', 'SHIP_CONSIGNMENT_NOTE'].map(key => ({
+    key, domain: 'operations', store: 'env', sensitivity: 'internal', consumers: ['services/3pl/skydropx.js'], restart_required: false, notes: 'Skydropx MX',
+  })),
   { key: 'SHIP_FROM_NAME', domain: 'operations', store: 'env', sensitivity: 'public', consumers: ['services/3pl/skydropx.js'], restart_required: false, notes: 'datos del remitente (origin_address de la guía)' },
   { key: 'SHIP_FROM_PHONE', domain: 'operations', store: 'env', sensitivity: 'public', consumers: ['services/3pl/skydropx.js'], restart_required: false, notes: 'ver cabecera de config-inventory' },
   { key: 'SHIP_FROM_STREET', domain: 'operations', store: 'env', sensitivity: 'public', consumers: ['services/3pl/skydropx.js'], restart_required: false, notes: 'ver cabecera de config-inventory' },

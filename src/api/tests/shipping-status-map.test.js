@@ -126,7 +126,7 @@ test('M09 (d) 轮询兜底：creating<10min 不误杀；西语查询态映射与
 test('M09 (e) 西语枚举双入口一致：skydropx.queryStatus 与 webhook parseEvent 同表（源码级）', () => {
   const sky = fs.readFileSync(path.join(API, 'services/3pl/skydropx.js'), 'utf8');
   const cb = fs.readFileSync(path.join(API, 'routes/callback-3pl.js'), 'utf8');
-  assert.match(sky, /en_transito/, 'queryStatus 有西语枚举');
+  assert.match(sky, /return STATUS_MAP\[value\]/, 'queryStatus 读取回调的同一张状态表');
   assert.match(cb, /en_transito/, 'webhook parseEvent 有西语枚举');
   assert.match(cb, /entregado/, 'webhook 有 entregado');
 });

@@ -17,6 +17,10 @@
 const resolver = require('./credential-resolver');
 
 /** 键定义：key/label/sensitivity/format（url|enum:..|min:N|ac|可选） */
+const senderKeys = ['NAME', 'PHONE', 'STREET', 'CITY', 'STATE', 'ZIP', 'DISTRICT', 'EMAIL', 'COMPANY', 'REFERENCE'].map(suffix => ({
+  key: 'SHIP_FROM_' + suffix, label: suffix, sensitivity: 'internal', required: false,
+}));
+const callbackKey = { key: 'TPL_CALLBACK_SECRET', label: '物流回调签名密钥', sensitivity: 'secret', format: 'min:32', required: false };
 const PROVIDER_GROUPS = {
   'psp.dlocal': {
     label: 'dLocal — cobros MX/CO/CL/PE',
@@ -53,7 +57,7 @@ const PROVIDER_GROUPS = {
     mockKey: 'PAYOUT_MODE',
     keys: [
       { key: 'PAYOUT_MODE', label: 'PAYOUT_MODE (real|mock)', sensitivity: 'public', format: 'enum:real,mock', required: false, routing: true },
-      { key: 'PAYOUT_PROVIDER', label: 'PAYOUT_PROVIDER', sensitivity: 'public', format: 'enum:generic,mock', required: false },
+      { key: 'PAYOUT_PROVIDER', label: 'PAYOUT_PROVIDER', sensitivity: 'public', format: 'enum:generic,mock', required: false, routing: true },
       { key: 'GENERIC_PAYOUT_BASE_URL', label: 'Base URL', sensitivity: 'public', format: 'url', required: true },
       { key: 'GENERIC_PAYOUT_API_KEY', label: 'API Key', sensitivity: 'internal', format: 'min:8', required: true },
       { key: 'GENERIC_PAYOUT_SECRET', label: 'Secret', sensitivity: 'secret', format: 'min:32', required: true },
@@ -67,7 +71,10 @@ const PROVIDER_GROUPS = {
     anyGroup: [['SKYDROPX_CLIENT_ID', 'SKYDROPX_CLIENT_SECRET'], ['SKYDROPX_API_KEY']],
     keys: [
       { key: 'TPL_MODE', label: 'TPL_MODE', sensitivity: 'public', format: 'enum:mock,estafeta,skydropx', required: false, routing: true },
-      { key: 'TPL_CARRIER', label: 'TPL_CARRIER', sensitivity: 'public', format: 'enum:estafeta,skydropx,dhl,fedex', required: false },
+      { key: 'TPL_CARRIER', label: 'TPL_CARRIER', sensitivity: 'public', format: 'enum:estafeta,dhl,fedex', required: false },
+      ...senderKeys, callbackKey,
+      { key: 'SHIP_PACKAGE_TYPE', label: '包装代码', sensitivity: 'public', required: false },
+      { key: 'SHIP_CONSIGNMENT_NOTE', label: '货物分类代码', sensitivity: 'public', required: false },
       { key: 'SKYDROPX_URL', label: 'Skydropx URL', sensitivity: 'public', format: 'url', required: false },
       { key: 'SKYDROPX_CLIENT_ID', label: 'OAuth Client ID', sensitivity: 'internal', format: null, required: false, orGroup: 0 },
       { key: 'SKYDROPX_CLIENT_SECRET', label: 'OAuth Client Secret', sensitivity: 'secret', format: 'min:16', required: false, orGroup: 0 },
@@ -79,6 +86,7 @@ const PROVIDER_GROUPS = {
     conditionEnv: 'TPL_MODE',
     activeWhen: (env) => (env.TPL_MODE || '') === 'estafeta',
     keys: [
+      callbackKey,
       { key: 'ESTAFETA_URL', label: 'Estafeta URL', sensitivity: 'public', format: 'url', required: false },
       { key: 'ESTAFETA_KEY', label: 'API Key', sensitivity: 'secret', format: 'min:8', required: true },
     ],
@@ -134,7 +142,7 @@ function groupState(env, db, groupName) {
     const need = active && k.required && !inOrGroup && orSatisfied === null && k.orGroup === undefined;
     const orGroupNeeded = active && grp.anyGroup && !orSatisfied; // 或组全缺 → 列全部候选键
     const present = !!r;
-    if (active && ((need && !present) || (orGroupNeeded && !present))) missing.push(k.key);
+    if (active && ((need && !present) || (orGroupNeeded && k.orGroup !== undefined && !present))) missing.push(k.key);
     keysOut.push({
       key: k.key,
       label: k.label,

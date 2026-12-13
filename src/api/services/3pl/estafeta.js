@@ -9,7 +9,7 @@ function ready() {
 }
 
 function baseUrl() {
-  return process.env.ESTAFETA_URL || 'https://api.estafeta.com/v3'; // [EST-NOT-VERIFIED] 沙箱联调须核对
+  return credentials.readRuntime('ESTAFETA_URL', 'https://api.estafeta.com/v3').replace(/\/+$/, ''); // [EST-NOT-VERIFIED] 沙箱联调须核对
 }
 
 function notReady() {
@@ -24,14 +24,14 @@ function notReady() {
 async function createLabel(carrier, payload = {}) {
   if (!ready()) throw notReady();
   const resp = await fetch(`${baseUrl()}/labels`, {
-    method: 'POST',
+    method: 'POST', redirect: 'error',
     headers: { 'Content-Type': 'application/json', Authorization: `APIKey ${credentials.readRuntime('ESTAFETA_KEY')}` },
     body: JSON.stringify({ carrier, service: payload.service || 'standard', ...payload }),
     signal: AbortSignal.timeout(10000),
   }).catch((e) => { throw Object.assign(new Error('ERR_3PL_HTTP: ' + e.message), { code: 'ERR_3PL_HTTP', businessCode: 503 }); });
   const j = await resp.json().catch(() => null);
   const labelNo = j && (j.labelNumber || j.label_no || j.trackingNumber);
-  if (!labelNo) {
+  if (!resp.ok || !labelNo) {
     throw Object.assign(new Error('ERR_3PL_SHAPE: la respuesta de Estafeta no trae el campo de número de guía (verifica la forma en sandbox)'), { code: 'ERR_3PL_SHAPE', businessCode: 503 });
   }
   return String(labelNo);

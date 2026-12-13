@@ -22,7 +22,7 @@ function config() {
 }
 
 function ready() {
-  return process.env.PAYOUT_PROVIDER !== 'estafeta' && config().realReady; // 当前唯一真实实现=generic
+  return credentials.readRuntime('PAYOUT_PROVIDER', 'generic') === 'generic' && config().realReady; // 当前唯一真实实现=generic
 }
 
 async function payout(db, cashoutRow) {
@@ -60,7 +60,7 @@ async function payout(db, cashoutRow) {
   }
   cashout.recordProviderStatus(db, cashoutRow.id, 'accepted', { note: submitCount > 0 ? `retry #${submitCount}` : 'submit to provider' });
   const resp = await fetch(cfg.baseUrl + '/payouts', {
-    method: 'POST',
+    method: 'POST', redirect: 'error',
     headers: {
       'Content-Type': 'application/json',
       Authorization: 'Bearer ' + cfg.apiKey,
@@ -73,7 +73,7 @@ async function payout(db, cashoutRow) {
       currency: cashoutRow.currency || 'MXN',
       clabe: cashoutRow.clabe,
       payee_name: cashoutRow.clabe_name,
-      callback_url: `${process.env.PUBLIC_BASE_URL || ''}/api/callback/payout/generic`,
+      callback_url: `${(process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '')}/api/callback/payout/generic`,
     }),
     signal: AbortSignal.timeout(15000),
   }).catch((e2) => {
@@ -89,7 +89,7 @@ async function payout(db, cashoutRow) {
   }
   const j = await resp.json().catch(() => null);
   const txn = j && (j.payout_txn_id || j.txn_id || j.transaction_id || j.id);
-  if (!txn) {
+  if (!resp.ok || !txn) {
     try { cashout.recordProviderStatus(db, cashoutRow.id, 'failed', { note: 'shape error: no payout_txn_id' }); } catch { /* 保留原始异常 */ }
     throw Object.assign(new Error('ERR_PAYOUT_SHAPE: la respuesta del pago no trae payout_txn_id (verifica el nombre del campo con la documentación del proveedor)'), { code: 'ERR_PAYOUT_SHAPE', businessCode: 503 });
   }

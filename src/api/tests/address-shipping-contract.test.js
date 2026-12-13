@@ -52,7 +52,7 @@ test('M27 (c) 合法字段原样进 Provider body（fake payload 形状）：des
   const src = fs.readFileSync(path.join(API, 'services/3pl/skydropx.js'), 'utf8');
   for (const frag of ['destination_address: { name: a.name, phone: a.phone, street: a.street, city: a.city, state: a.state, postal_code: a.postcode, country: a.country || \'MX\' }',
     'parcel: { weight:', 'height:', 'width:', 'length:', 'content:',
-    'origin_address: { name: process.env.SHIP_FROM_NAME']) {
+    'origin_address: sender()', "name: readRuntime('SHIP_FROM_NAME'", "phone: readRuntime('SHIP_FROM_PHONE'"]) {
     assert.ok(src.includes(frag), 'body 含 ' + frag.slice(0, 40) + '…');
   }
   // 街区并入街道（G-30/G-35：district 并入 street 传 Provider）

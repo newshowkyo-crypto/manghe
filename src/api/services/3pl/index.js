@@ -11,10 +11,12 @@ const { isProd, mockAllowedInProd } = require('../../lib/mock-guard');
 
 const REAL_PROVIDERS = { estafeta, skydropx };
 
-function carrier() { return process.env.TPL_CARRIER || 'estafeta'; }
+const { readRuntime } = require('../../lib/credential-resolver');
+function carrier() { return mode() === 'estafeta' ? 'estafeta' : readRuntime('TPL_CARRIER', 'estafeta'); }
 
 function mode() {
-  return REAL_PROVIDERS[process.env.TPL_MODE] ? process.env.TPL_MODE : 'mock';
+  const selected = readRuntime('TPL_MODE', 'mock');
+  return Object.hasOwn(REAL_PROVIDERS, selected) ? selected : 'mock';
 }
 
 function assertUsable(name) {
