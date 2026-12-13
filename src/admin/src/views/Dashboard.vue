@@ -185,17 +185,18 @@ const hasCountryData = ref(false)
 
 // 图表随实际列宽变化重排，离开页面时释放画布。
 const charts = new Map()
-const observer = new ResizeObserver(entries => {
-  for (const { target } of entries) charts.get(target)?.resize()
-})
+let observer
 function mountChart(element) {
+  observer ??= new ResizeObserver(entries => {
+    for (const { target } of entries) charts.get(target)?.resize()
+  })
   const chart = echarts.init(element)
   charts.set(element, chart)
   observer.observe(element)
   return chart
 }
 onUnmounted(() => {
-  observer.disconnect()
+  observer?.disconnect()
   charts.forEach(chart => chart.dispose())
   charts.clear()
 })
